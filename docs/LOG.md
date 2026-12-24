@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, Traktor auf der Farm
+- Sisi (Bild): "add pixel tractor", "I can ride it". Ihr Traktor Pixel für Pixel übernommen (51 x 39), Farben auf Garden 72 gelegt. Steht rechts vom Farmweg über dem nächsten Beet-Platz; antippen: hingehen, einsteigen (du sitzt hinter der Scheibe), tippen oder Tasten fährt, nochmal antippen steigt aus. Er bleibt stehen, wo du aussteigst, auch nach dem Neuladen; halten und ziehen verschiebt ihn wie andere Gartensachen.
+- Räder drehen sich mit der gefahrenen Strecke, Auspuffwölkchen, leises Tuckern nur beim Anlassen, nachts Scheinwerferlicht.
+- Annahmen: für alle da und kostenlos, kein Shop-Ding; hilft (noch) nicht bei der Ernte. Journey "tractor".
+
 ## 24 Dec 2026, abends: seitliches Wischen wechselt den Ort nicht mehr (live)
 - Sisi: "if I swipe left / right - I arrive at other locations in the map. pls remove". Garten, Café und Arcade: ein Wisch zur Seite tut nichts mehr (`sideSwipe`, `swipeSlide` gelöscht); ein schräger Wisch scrollt jetzt hoch und runter mit. Zu anderen Orten geht es über die Karte und die Türen. Mehrere leere Beete mit einem Wisch markieren bleibt. Journey "swipe glide" prüft es.
 

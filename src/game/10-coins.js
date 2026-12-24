@@ -293,6 +293,7 @@ function decoItems(t){
   decoSpots('flam').forEach(([x,y],k)=>L.push({y,d:()=>drawFlamingo(x,y,t+k*2.3)}));
   decoSpots('gnome').forEach(([x,y],k)=>L.push({y,d:()=>drawGnome(x,y,k)}));
   if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
+  if(!tracBusy())L.push({y:TRAC.y,d:()=>drawTractor(TRAC.x,TRAC.y,TRAC.dir)});   /* 10-car.js */
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }
@@ -783,6 +784,7 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
+  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-24,-6,24,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */

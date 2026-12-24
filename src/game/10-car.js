@@ -95,6 +95,7 @@ function drawCarStack(x,y,dir,night){
 }
 // the driver sits in the open cockpit: only head and shoulders show above the doors
 function drawCarDriven(x,y,dir,look,t,night,blinkOn){
+  if(dir>31){drawTractor(x,y,dir===32?1:-1,{look,t,night,blink:blinkOn});return;}   /* the tractor, below */
   drawCarStack(x,y,dir,night);
   const phi=dir/CAR_DIRS*Math.PI*2,psi=Math.atan2(CAR_SQ*Math.sin(phi),Math.cos(phi));
   const sx=Math.round(x-Math.cos(phi)*1),sy=Math.round(y-Math.sin(phi)*CAR_SQ*1)-5;   // a pixel behind the middle, on the seat
@@ -104,20 +105,21 @@ function drawCarDriven(x,y,dir,look,t,night,blinkOn){
   g.restore();
 }
 let drive=null,pendDrive=false,carBusy=false;
-function carDir(){return drive?carDirOf(drive.phi):CAR_PARK;}
+function carDir(){return drive&&drive.tr?((av.dir||1)>0?32:33):drive?carDirOf(drive.phi):CAR_PARK;}
 function onCar(lx,ly){if(!hereOwns('car')||carBusy)return false;const [x,y]=DECO_AT.car;return Math.abs(lx-x)<24&&ly>y-18&&ly<y+6;}
 function goCar(){if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
   const [x,y]=DECO_AT.car;pendDrive=true;av.run=false;av.target={x:x+2,y:y+9};}
 function carEnter(){const [x,y]=DECO_AT.car;pendDrive=false;av.target=null;drive={x,y,phi:CAR_PARK/CAR_DIRS*Math.PI*2,v:0,tx:null,ty:null};lastPres='';
   try{Sfx.hop(.5);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*20-10),y:y-1,vy:-4,life:.35});}
-function carExit(){if(!drive)return;const D=drive;drive=null;lastPres='';av.kh=0;
+function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=drive;drive=null;lastPres='';av.kh=0;
   let ox=D.x,oy=D.y+9;if(blocked(ox,oy)||isWater(ox,oy))oy=D.y-9;if(blocked(ox,oy)||isWater(ox,oy)){ox=D.x;oy=D.y;}
   av.x=ox;av.y=oy;av.target=null;av.moving=false;
   for(let i=0;i<5;i++)spawn({kind:'puff',x:D.x+(Math.random()*20-10),y:D.y-1,vy:-4,life:.4});
   const [px,py]=DECO_AT.car;for(let i=0;i<5;i++)spawn({kind:'puff',x:px+(Math.random()*20-10),y:py-1,vy:-4,life:.4});
   try{Sfx.hop(.3);}catch(e){}}
 function carSim(dt){
-  carBusy=!!drive||(scene==='garden'&&livePeers().some(p=>p.cr));
+  carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
+  if(drive&&drive.tr){tracTick(dt);return false;}   /* the tractor moves like you do */
   if(pendDrive&&!drive){const [x,y]=DECO_AT.car;if(!hereOwns('car')||scene!=='garden'||carBusy)pendDrive=false;else if(Math.hypot(av.x-(x+2),av.y-(y+9))<7||Math.abs(av.x-x)<25&&av.y>y-12&&av.y<y+14)carEnter();else if(!av.target)pendDrive=false;}
   if(!drive)return false;
   if(scene!=='garden'||!hereOwns('car')){carExit();return false;}
@@ -138,3 +140,92 @@ function carSim(dt){
 addEventListener('keydown',e=>{if(!drive||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
   if(k===' '||k==='enter'||k==='e'){e.preventDefault();e.stopImmediatePropagation();carExit();}},true);
 window.__carSpot=()=>window.__garden(DECO_AT.car[0],DECO_AT.car[1]-6);window.__drive=()=>drive?{x:Math.round(drive.x),y:Math.round(drive.y),v:Math.round(drive.v),dir:carDir()}:null;   // automated checks
+
+/* ---------- the tractor (Sisi, 24 Dec 2026, after her own picture; "I can ride it") ----------
+   Everyone's farm has one, beside the path. Tap it: you walk over and climb into the cab; tap where to go or use the keys, a tap
+   on it (or space) gets you out. It walks your own way (the ordinary movement in 13-loop.js, with its paths round beds and
+   water) and stays parked where you get out: that spot is the same offset a dragged thing keeps (bg.tractor, BIG_FIX in
+   10-coins.js). It shares `drive` with the car (drive.tr), and its presence letter "cr": 33 facing right, 34 left. */
+const TRAC={x:178,y:690,dir:1};
+const TRAC_COL={k:'#2a2430',t:'#4a3830',d:'#3b2a22',g:'#9f9ca2',r:'#d9483b',q:'#6b4430',p:'#f4a7b9',w:'#eef3f2',v:'#cfd6da',h:'#8fa0d6',n:'#2d2d35',b:'#6fa6e3',c:'#9fc4ef',y:'#ffd23f',o:'#f2a03a'};
+const TRAC_ART=[
+  '..........kkkkkkkkkkkkkkkkkk.......................',
+  '.........kvwwwwwwwwwwwwwwwwvk......................',
+  '.........kvvvvvvvvvvvvvvvvvvk.....kkk..............',
+  '.........krdddddddddddddddrrk.....ddgk.............',
+  '.........krdbbbbbbbbddbbbcdrpk.....ktk.............',
+  '........krrdbbbbbbccddbbccdrpk.....ktk.............',
+  '........krrdbbbbbcccddbccbbdpk.....kdk.............',
+  '........krrdbbbbcccbddccbbbdpk....kdtgk............',
+  '........krrdbbbcccbbddcbbbbdrpk...kdtgk............',
+  '.......krrdbbbbcccbbddbbbbcdrpk...kdtgk............',
+  '.......krrdbbbcccbbbddbbbccdrpk...kdtgk............',
+  '.......krrdbbcccbbbbddbbccbdrpk...kdtgk............',
+  '......kkrrddddddddddddbccbbbdrpkkkkdtgkkkkkkkkkk...',
+  '....kkppppppppppppprrdccbbbbdrqpppppppppppppppppk..',
+  '...kqrrrrrrrrrrrrrrprrdbbbbbdrqrrrrrrrrrrrrrrrrpk..',
+  '...krrrqkkkkkkkkkkrrrprrdddddrqrrrrrrrrrrrrkkkkkk..',
+  '...krrqkgttttttttgkqrrprrrrrrrqrrrrrrrrrrrrkyyywk..',
+  '.....kktttttttttttkktrrrrrrrrrqqqqqqqqqqqqqkoyyyk..',
+  '....kgtttttttttttttgkprrrrrrrrqrrrrrrrrrrrrkoyyyk..',
+  '...kttttttttttttttttttprrrrrrrqrrrrrrrrrrrrkkkkkk..',
+  '..kktttttttddttttttttkkrrrrrrrqrrrrrrrrrrrrrrrrpk..',
+  '.kggtttttdwwwwwdtttttggkrrrrrrqrrrrrrrrrrrrrrrrpk..',
+  '.kktttttdwhhhhhwdtttttdkrrrrrrqwwwwwwwwwwwwwwwwwk..',
+  '..kttttdwhwwwwwhwdtttttrrrrrrrqrrrrrrrrrrrrrrrrrk..',
+  '.kttttdwhwwwwwwwhwtttttkrrrrrrqrrrrrrrdkdddkdrrrkkk',
+  'ktgtttdwhwwttwwwhwttttggkqqqqqqqqqqqqktgtttttkqqggk',
+  'kgttttdwhwwttdwwhwdtttggkknnnnnnnnnkkgttttttttktggk',
+  'kkttttdwhwwddwwwhwdttttkkhhhhhhhhhhkgttttttttttddgk',
+  '.kttttdwhwwwwwwwhwtttttknnnnnnnnnnktttttwwwdttttddk',
+  '..kttttdwhwwwwwhwdttdtkknnnnnnnnnnkttttwhvhwdtttddk',
+  '.kgttttttwhhhhhwdttddgtkknnhhhnkkkktttthwwwhgtttkkk',
+  '.kttttttttwwwwwtttddtddk.nnnnnk...ktttwhwwwhgtttk..',
+  '..kkttttttgggggttdddtdk..kkkkkk...kttttwhhhwtttdk..',
+  '...kttttttttttttdddtdk............ktttttwwwtttddk..',
+  '....kgtttttttttddddgk.............kkttttgggttdddk..',
+  '....kkddttttttddddddk..............kdtttttttdddk...',
+  '.....ktkdgdttdggkkkk................kktttttddkk....',
+  '........kddkkkddk....................kkdttddkk.....',
+  '........kkk..kkk......................kkkkkk.......'];
+const TRAC_W=51,TRAC_H=39,TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
+// two pictures: as drawn, and with the wheels turned half a lug further
+const tracFrames=[0,1].map(f=>{const k=document.createElement('canvas');k.width=TRAC_W;k.height=TRAC_H;const c=k.getContext('2d');
+  const at=(x,y)=>(TRAC_ART[y]||'')[x]||'.';
+  for(let y=0;y<TRAC_H;y++)for(let x=0;x<TRAC_W;x++){let p=at(x,y);
+    if(f){const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
+      if(w&&'tdg'.includes(p)){const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
+        if(r<2.5)p=at(24-x,y);
+        else if(r>(w===TRAC_WHEELS[1]?6:9)){const a=Math.atan2(y-wy,x-wx)-.26,lug=at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g';p=lug?'g':p==='g'?'t':p;}}}
+    if(p!=='.'){c.fillStyle=TRAC_COL[p];c.fillRect(x,y,1,1);}}
+  return k;});
+const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
+TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
+function drawTractor(x,y,dir,o){const px=Math.round(x)-25,py=Math.round(y)-TRAC_H+1,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
+  X.globalAlpha=.25;ell(px+25,py+TRAC_H-1,25,3,'#1e3a1e');X.globalAlpha=1;
+  X.save();if(flip){X.translate(px+TRAC_W,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(tracFrames[f],0,0);X.restore();
+  if(o){X.save();X.beginPath();TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?TRAC_W-a-w:a),py+b,w,1));X.clip();
+    drawAvatar(X,px+(flip?35:15),py+26,o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
+    if(o.night&&X===g)nightLight(x+dir*36,y-10,16);}
+}
+const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
+const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<25&&y>TRAC.y-36&&y<TRAC.y+3;
+const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<23&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
+const tracBeside=()=>[[0,7],[0,-10],[30,0],[-30,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
+function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
+  if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
+  const p=tracBeside()||[TRAC.x,TRAC.y+7];av.run=false;gGo(p[0],p[1],tracEnter);return true;}
+function tracEnter(){if(scene!=='garden'||tracBusy()||drive)return;av.target=null;av.run=false;av.x=TRAC.x;av.y=TRAC.y;av.dir=TRAC.dir;drive={tr:1,x:TRAC.x,y:TRAC.y,pf:0};lastPres='';
+  try{Sfx.putt();}catch(e){}buzz('double');}
+function tracPuff(){spawn({kind:'puff',x:av.x+(av.dir||1)*9-1,y:av.y-38,vy:-9,life:.7});}
+function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
+  if(scene!=='garden')return;
+  if(!visiting&&myId&&bigBase){const b=bigBase.tractor,p=bigNear('tractor',Math.round(D.x-b[0]),Math.round(D.y-b[1]));
+    if(p){const w=wallet();w.bg=w.bg||{};w.bg.tractor=p;saveWallet();bigApply();}}
+  if(Math.hypot(TRAC.x-D.x,TRAC.y-D.y)<70){const p=tracBeside();if(p){av.x=p[0];av.y=p[1];}}   /* a visitor's ride ends here, the host's tractor stands where it stood */
+  for(const x of [D.x,TRAC.x])for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*30-15),y:(x===D.x?D.y:TRAC.y)-1,vy:-4,life:.4});
+  try{Sfx.hop(.3);}catch(e){}}
+function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
+  if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
+  D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}}
+window.__trac={at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
