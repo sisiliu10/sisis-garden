@@ -1322,6 +1322,40 @@ def forest(pw, chk, device):
         c.close()
 
 
+# the savanna (Sisi, 24 Dec 2026: "add a new world, inspired by Tanzania") -----------------
+def safari(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__safari()")
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__safariSpot('{k}')"))
+    at = lambda x, y: (pg.evaluate(f"()=>window.__safariAt({x},{y})"), pg.wait_for_timeout(500))
+    try:
+        c.enter(); c.home()
+        c.menu(); c.press(pg.locator(".wml", has_text="Safari"))
+        inside = wait_text_fn(pg, lambda: F()["room"], 20000)
+        chk("Map -> Safari: you are on the savanna", inside, str(F()))
+        if not inside: return
+        pg.wait_for_timeout(2500)
+        chk("every stop of every animal is on free ground", pg.evaluate("()=>window.__safariOpen()") == [], str(pg.evaluate("()=>window.__safariOpen()")))
+        chk("the whole height is on the screen, the mountain included", F()["view"]["ry"] >= -2, str(F()["view"]))
+        pg.evaluate("()=>window.__safariStill(1000)")   # the animals' clock stands still, so the test can aim
+        z = [b for b in F()["beasts"] if b["n"] == "z1"][0]; at(z["x"] + 50, z["y"] + 8)
+        c.point(*spot("z1"))
+        chk(("tap" if c.mobile else "click") + " a zebra: a photo slides out and you learn something", wait_text_fn(pg, lambda: F()["photo"] == "zebra", 8000) and wait_text_fn(pg, lambda: "same stripes" in (pg.locator("#bubbles").inner_text() or ""), 3000), str(F()))
+        at(420, 352); c.point(*spot("chair"))
+        chk("tap a chair: you sit down by the fire", wait_text_fn(pg, lambda: F()["seat"] == 1, 8000), str(F()["seat"]))
+        at(330, 412); c.point(*spot("jeep"))
+        chk("tap the jeep: you drive it", wait_text_fn(pg, lambda: F()["ride"], 8000), str(F()))
+        x0 = pg.evaluate("()=>window.__avPos()[0]"); j = spot("jeep"); c.point(j[0] + 110, j[1] + 14)
+        chk("it rolls where you tap", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__avPos()[0]") > x0 + 20, 6000), str(x0))
+        pg.wait_for_timeout(1500); c.point(*spot("jeep"))
+        chk("tap it again: you get out, it stays there", wait_text_fn(pg, lambda: not F()["ride"], 4000) and F()["jeep"]["x"] > x0 + 20, str(F()["jeep"]))
+        at(424, 425); pg.wait_for_timeout(600); pg.keyboard.down("ArrowDown")
+        chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 6000), str(F()))
+        pg.keyboard.up("ArrowDown")
+    finally:
+        c.close()
+
+
 def cafe(pw, chk, device):
     # Café Ida: Ida answers through the AI function; here a stand-in answers instead and every call is recorded
     c = Ctx(pw, device); pg = c.pg
@@ -1954,6 +1988,8 @@ JOURNEYS = [
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     ("P kitchen", kitchen, PHONE),
+    ("D safari", safari, DESKTOP),
+    ("P safari", safari, PHONE),
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
@@ -1987,7 +2023,7 @@ def signals(pw, chk, device):
         pl = lambda: pg.evaluate("()=>window.__plSent||[]")
         chk("after 5 seconds in the garden the place 'garden' is counted once for today", wait_text_fn(pg, lambda: "garden" in pl(), 15000) and pl().count("garden") == 1, str(pl()))
         pg.evaluate("()=>window.__scene('cafe')")
-        chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group"}, str(pl()))
+        chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group","safari"}, str(pl()))
         sent = set(fn())
         chk("only known step names are sent, nothing else", sent <= {"open","name","move","sow","harvest","deliver","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
     finally:
@@ -3677,15 +3713,16 @@ def map_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: the night tint darkens the snow
         try:
             c.enter(); pg.wait_for_timeout(600); c.menu()
-            ok = wait_seen(pg, pg.locator("#wmM.show #wmCv"), 5000); pg.wait_for_timeout(400)
+            ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
             res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d');
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(57,30)),roof:snow(p(130,59)),fir:(()=>{const d=x.getImageData(10,66,40,52).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(125,74)};}""")
+              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(28,46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
@@ -3795,7 +3832,7 @@ def book_text(pw, chk, device):
         shelf(); pg.locator("#bkT").fill("Waiting"); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(800)
         # another day (the page is opened again): now there is a text
         ready.append(1); pg.reload(); pg.wait_for_timeout(2500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:'Tidy text.'}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:JSON.stringify({title:'Waiting',author:'A. Writer',description:'Tidy \\x22text\\x22.'})}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
         shelf(); wait_seen(pg, pg.locator("#booksM.show .slot .bk3"), 8000); pg.wait_for_timeout(700)
         chk("the open shelf fetches the text ahead, without the AI", asked and pg.evaluate("()=>window.__aiN") == 0, str(asked))
         c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(300)
@@ -3804,7 +3841,12 @@ def book_text(pw, chk, device):
         pg.wait_for_timeout(4300)
         chk("it doesn't change while you read", ds() == raw, ds())
         c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(200)
-        chk("the next look has the tidied text", ds() == "Tidy text." and pg.evaluate("()=>window.__aiN") == 1, ds())
+        # what an older version saved: the AI's raw JSON, whole or cut off (Sisi, 24 Dec 2026: "What kind of mistake is this?")
+        cut = lambda t: pg.evaluate("t=>window.__bkPlain(t)", t)
+        long = "This book examines the rapid change of a country and what it means for others. It explores"
+        chk("raw JSON saved earlier shows only its text, also cut off; normal text stays", cut('{ "title": "B", "description": "It is\\nabout China." }') == "It is about China."
+            and cut('{"title":"B","description":"' + long) == long[:-len(" It explores")] and cut('{"title":"B"}') == "" and cut(raw) == raw)
+        chk("the next look has the tidied text", ds() == 'Tidy "text".' and pg.evaluate("()=>window.__aiN") == 1, ds())
     finally:
         c.close()
 

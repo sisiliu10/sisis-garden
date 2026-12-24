@@ -328,9 +328,16 @@ const BKEY='garden-books', BK_MAX=1200;
 let books=null, bkTab='currently-reading';
 try{const b=JSON.parse(localStorage.getItem(BKEY));if(b&&Array.isArray(b.list))books=b;}catch(e){}
 const booksM=document.getElementById('booksM');
+// the AI sometimes answers with JSON ({"title":…,"description":"…"}): keep only the text, also in books saved before 24 Dec 2026, also when cut off
+function bkPlain(t){t=str(t,2000).trim();if(!/^(```\w*\s*)?[{\[]\s*["{]/.test(t))return t;
+  const m=t.match(/"(?:description|summary|text|ds)"\s*:\s*"((?:\\.|[^"\\])*)("?)/i);if(!m)return '';
+  let d=m[1];try{d=JSON.parse('"'+d.replace(/[\n\r\t]/g,' ')+'"');}catch(e){}
+  d=d.replace(/\s+/g,' ').trim();if(m[2])return d;
+  const i=d.search(/[.!?][^.!?]*$/);return i>40?d.slice(0,i+1):d.replace(/\s+\S*$/,'')+' …';}
+window.__bkPlain=bkPlain;
 function cleanBooks(b){
   if(!b||!Array.isArray(b.list)) return null;
-  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm,fv:clamp(Math.round(num(x.fv,0)),0,9)}))};
+  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:bkPlain(x.ds).slice(0,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm,fv:clamp(Math.round(num(x.fv,0)),0,9)}))};
 }
 books=cleanBooks(books);
 if(!books) books={saved:1,list:[]};
@@ -460,7 +467,7 @@ async function describeBook(bk){
     const first=ol&&ol.txt&&bkIsEn(ol.txt)?bkShort(ol.txt):'';
     if(first){bk.ds=first.slice(0,420);delete bk.pending;renderBooks();}   // read now; the tidied text comes with the next look, not under your eyes
     let ds='';const ai=window.__book&&window.__book.describe;
-    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
+    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=bkPlain(r.ds);}
     if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
     if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
     if(first){if(!visiting)saveBooks();return;}

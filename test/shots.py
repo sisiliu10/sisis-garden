@@ -34,6 +34,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('arcade', ["goScene('house')", "enterArcade()"], 1.5),
     ('treehouse', ["enterTree()"], 1.5),
     ('forest', ["goScene('forest')"], 2.0),
+    ('safari', ["goScene('safari')"], 3.5),
     ('cafe', ["goScene('cafe')"], 2.0),
     ('cafeterr', ["goScene('cafe')", "av.x=80;av.y=CFH+30;cfCam=null;roomOrigin()"], 2.0),   # the terrace and the little garden in front
     ('island', ["enterIsland()"], 3.5),
