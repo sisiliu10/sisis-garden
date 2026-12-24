@@ -887,9 +887,18 @@ def tractor(pw, chk, device):
         n = pg.evaluate("()=>window.__beats().filter(k=>k==='trac').length"); pg.wait_for_timeout(500)
         chk("the phone putters while it drives, and is still when it stands", n >= 4 and pg.evaluate("()=>window.__beats().filter(k=>k==='trac').length") == n, str(n))
         m = T("me"); chk("it drives where you want", T("on") and abs(m[0] - a0[0]) + abs(m[1] - a0[1]) > 30, str(m))
+        # nobody stands on a tree's crown (Sisi, 24 Dec 2026): a tap on the big tree at the right goes in front of it, wheels off the trunk and the beds
+        tree = pg.evaluate("()=>window.__trees().filter(f=>f[0]>200&&f[1]<236&&f[2]>620&&f[2]<670)[0]")
+        chk("the farm's trees have a foot", bool(tree), str(tree))
+        if tree and c.mobile:
+            pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(500)
+            for _ in range(2): c.point(*pg.evaluate("(f)=>window.__garden(f[0]-12,f[2]-20)", tree)); pg.wait_for_timeout(5000)
+            m = T("me"); chk("a tap on a crown: the tractor stops in front of the tree, not on it", T("on") and m[1] >= tree[2], f"{m} {tree}")
+        hit = pg.evaluate("()=>window.__trac.tight(70,730)"); chk("no driving over a bed", hit, str(hit))
         if c.mobile: c.point(*T("spot"))
         else: pg.keyboard.press("Space")
         pg.wait_for_timeout(700)
+        m = T("me") if T("on") else m
         a1 = T("at"); chk("get out again, it stays parked there", not T("on") and abs(a1[0] - m[0]) + abs(a1[1] - m[1]) < 40, f"{m} {a1}")
         me = T("me"); chk("you stand beside it", 5 < abs(me[0] - a1[0]) + abs(me[1] - a1[1]) < 40, str(me))
         pg.wait_for_timeout(2500); pg.reload(); pg.wait_for_timeout(3500)

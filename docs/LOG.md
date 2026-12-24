@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24.12.2026 abends: Traktor kleiner, niemand steht mehr auf Baumkronen
+- Sisi: "Traktor bisschen zu groß", "nicht auf der Baumkrone", "gilt auch für andere Sachen z.B. Avatar".
+- Traktor neu gezeichnet, 53 x 38 statt 65 x 48 Pixel; die Figur bleibt gleich groß.
+- Bäume und Büsche der Farm sind Dinge mit Fuß (`treeAdd`): Stämme halten auf, Kronen liegen vor allem, was dahinter ist, in allen Gartenstilen. Tippen auf eine Krone führt vor den Baum. Verschobene Sachen rutschen von Kronen, Beeten und Haus.
+- Annahmen: gespeicherte Plätze bleiben, bis man sie selbst verschiebt. Der Traktor passt nicht mehr zwischen zwei Beeten durch.
+
 ## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung, Traktor)
 - Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.
 - Traktor: leises Tuckern, solange er wirklich fährt (`buzzRide('trac')` in `tracTick`).
