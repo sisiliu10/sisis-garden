@@ -785,9 +785,9 @@ const BIG_FIX={
   hive:{a:()=>LV_SPOT.hive,s:(x,y)=>{LV_SPOT.hive[0]=x;LV_SPOT.hive[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=4,hit:(x,y)=>Math.abs(x-LV_SPOT.hive[0])<12&&y>LV_SPOT.hive[1]-26&&y<LV_SPOT.hive[1]+3},
   ggnome:{a:()=>LV_SPOT.ggnome,s:(x,y)=>{LV_SPOT.ggnome[0]=x;LV_SPOT.ggnome[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=10,hit:(x,y)=>Math.abs(x-LV_SPOT.ggnome[0])<12&&y>LV_SPOT.ggnome[1]-26&&y<LV_SPOT.ggnome[1]+3},
   crate:{a:()=>[VCRATE.x,VCRATE.y],s:(x,y)=>{VCRATE.x=x;VCRATE.y=y;},f:[-14,-5,14,2],hit:(x,y)=>vgCrateAt(x,y)},
-  bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
+  bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],on:()=>VBUSH_ON,hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
-  grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
+  grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
   tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-25,-6,25,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;

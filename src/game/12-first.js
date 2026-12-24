@@ -38,7 +38,7 @@ function frFreeSeed(k){return k==='radish'&&frStep()===2;}
 function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radish');}
 function frEmptyPlot(){const m=vgMine();return m.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));}
 /* where the sow tip points: a plot in a bed's lower row first, so on a phone the tip sits over the empty top row and leaves
-   the crate and the berry bush above the bed in view (23 Dec 2026) */
+   the crate above the bed in view (23 Dec 2026) */
 function frSowPlot(){const m=vgMine(),free=i=>!m.p[i]&&vgOwnedPlot(i);
   for(let k=0;k<VBEDS.length;k++)for(const j of [4,3,5])if(free(k*6+j))return k*6+j;
   return frEmptyPlot();}

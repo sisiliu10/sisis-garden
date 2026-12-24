@@ -118,7 +118,7 @@ login: Supabase. Email: Resend.
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
 - Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
   13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
-  costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
+  costs 60 then 150; plot numbers as before). Crate in front of it; the berry bush is OUT (Sisi, 24 Dec 2026: `VBUSH_ON=false`), berries come from the forest and count for the oven and Serve too (`vgCrateB`, `vgTake`). The next bed's price is a light board on two legs (`vgLotSign`, Sisi's pick). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot: you walk over, hop in behind it and pull it out, seen from the front (Sisi: no side
   view; three tugs, it pops, you land on your bottom; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at a
@@ -261,6 +261,8 @@ login: Supabase. Email: Resend.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
+- Help (the ?) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): night sky with a magic wand, each player's wish a star; no how-to pictures, no
+  letter sticker, no import. No links or hints on it either (Sisi): the list of wishes and the vote open only for her, by tapping the sky. Keep for Apple: Blocked list, Sign out, Delete account.
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows). Not boxy (Sisi, 15 Dec 2026):

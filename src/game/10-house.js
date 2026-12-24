@@ -269,19 +269,19 @@ Object.assign(VEG_ART,{
 DISHES.forEach(d=>VEG.push({k:d.k,n:d.n,bush:true,dish:true,sell:d.sell}));
 HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
 const ovenOn=()=>owns('oven');
-const dishHave=(d,m)=>Object.entries(d.need).every(([k,n])=>(m.b[k]||0)>=n);
-function openCookCard(msg){const m=vgMine(),box=vgM.querySelector('#vegL');
+const dishHave=d=>{const b=vgCrateB();return Object.entries(d.need).every(([k,n])=>(b[k]||0)>=n);};   /* the forest's berries count too */
+function openCookCard(msg){const have=vgCrateB(),box=vgM.querySelector('#vegL');
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Cook';
   box.textContent='';box.className='vegl packets pantry houses cook';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
-  DISHES.forEach(d=>{const ok=dishHave(d,m),b=document.createElement('button');b.type='button';b.className='vegs'+(ok?'':' poor');b.dataset.k=d.k;
+  DISHES.forEach(d=>{const ok=dishHave(d),b=document.createElement('button');b.type='button';b.className='vegs'+(ok?'':' poor');b.dataset.k=d.k;
     const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(d.k,4));
     const info=document.createElement('span');info.className='vginfo ckneed';
-    Object.entries(d.need).forEach(([k,n])=>{const it=document.createElement('span');it.className='vegc'+((m.b[k]||0)>=n?'':' short');const st=vegSticker(k,VEG_STK[k]?1:2);st.className='hsw';it.append(st);if(n>1)it.append(pgEl('span','vn','×'+n));info.append(it);});
+    Object.entries(d.need).forEach(([k,n])=>{const it=document.createElement('span');it.className='vegc'+((have[k]||0)>=n?'':' short');const st=vegSticker(k,VEG_STK[k]?1:2);st.className='hsw';it.append(st);if(n>1)it.append(pgEl('span','vn','×'+n));info.append(it);});
     b.append(win,pgEl('b','vgnm',d.n),info);b.setAttribute('aria-label','Cook '+d.n);
-    b.onclick=()=>{if(!dishHave(d,vgMine())){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent='Not enough yet';return;}cookDish(d.k);};box.appendChild(b);});
+    b.onclick=()=>{if(!dishHave(d)){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent='Not enough yet';return;}cookDish(d.k);};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=msg||'';vgM.classList.add('show');}
-function cookDish(k){const d=DISHES.find(q=>q.k===k),m=vgMine();if(!d||visiting||!ovenOn()||!dishHave(d,m))return false;
-  Object.entries(d.need).forEach(([q,n])=>{m.b[q]-=n;if(!m.b[q])delete m.b[q];});m.b[k]=(m.b[k]||0)+1;vgSave();
+function cookDish(k){const d=DISHES.find(q=>q.k===k),m=vgMine();if(!d||visiting||!ovenOn()||!dishHave(d))return false;
+  Object.entries(d.need).forEach(([q,n])=>vgTake(q,n));m.b[k]=(m.b[k]||0)+1;vgSave();
   try{Sfx.sizzle&&Sfx.sizzle(.6);Sfx.yay(.35);}catch(e){}buzz&&buzz('double');
   for(let i=0;i<10;i++)spawn({kind:'ksteam',x:80+Math.random()*16,y:60,vx:(Math.random()-.5)*6,vy:-10-Math.random()*6,life:1.2});
   let seen={};try{seen=JSON.parse(localStorage.getItem('garden-cooked-'+(myId||'me')))||{};}catch(e){}
