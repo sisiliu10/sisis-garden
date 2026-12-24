@@ -3677,15 +3677,16 @@ def map_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: the night tint darkens the snow
         try:
             c.enter(); pg.wait_for_timeout(600); c.menu()
-            ok = wait_seen(pg, pg.locator("#wmM.show #wmCv"), 5000); pg.wait_for_timeout(400)
+            ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
             res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d');
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(57,30)),roof:snow(p(130,59)),fir:(()=>{const d=x.getImageData(10,66,40,52).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(125,74)};}""")
+              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(28,46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]

@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Karte neu geordnet
+- Sisi: "alles besser anordnen nochmal auf der karte" (im Osten war nach der Burgermeister-Insel nur noch leeres Meer). Garten in der Mitte, Wald links, Café Puck rechts, Arcade unten, Berge und See oben; gerade Wege, jedes Schild unter seinem Ort. Die Karte ist 200 x 166 statt 240 x 150, auf dem iPhone ist dadurch alles ein Viertel größer.
+- Orte verschiebt man jetzt an einer Stelle (`WM_OFF`), ihre Lichter kommen mit.
+- Annahme: Sisi schrieb "cafe puck raus", gemeint war die Burgermeister-Insel; Café Puck bleibt auf der Karte.
+
 ## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
 - Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
 - "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
