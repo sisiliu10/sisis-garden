@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet
+- Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
+- "360"-Schild gefiel ihr nicht: zwei Varianten in `VG_LOT` ('spade', 'wood'), sie wählt. Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
+
 ## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
 - Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
 - Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.

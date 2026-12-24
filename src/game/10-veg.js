@@ -517,7 +517,7 @@ function drawVegSoil(t){
     const rand=rng(770+k);
     if(k>=nb){
       // A meadow until purchased. Only the next lot has stakes and a price.
-      const wfl=winterOn()||gsty().city;   /* 2084: no daisies on the night meadow */   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
+      const wfl=winterOn()||gsty().city||(k===nb&&!visiting);   /* the next lot is clear, only its price stands there */   /* 2084: no daisies on the night meadow */   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
       for(const [u,v] of [[15,14],[63,41]]){   /* two small clumps, not a flower carpet */
         const a=x+u+Math.floor(rand()*8),b=y+v+Math.floor(rand()*6);
         for(let j=0;j<3;j++){
@@ -630,6 +630,8 @@ function vgTagTick(){
    own crate at home, with the bush's berries, and sells there. They stay counted in the forest row until sold. */
 function vgForestB(){if(visiting)return 0;try{return wdBag().b||0;}catch(e){return 0;}}
 function vgCrateB(){const b=Object.assign({},vgHere().b),f=vgForestB();if(f)b.berry=(b.berry||0)+f;return b;}
+/* takes n of a kind: out of the crate first, berries then out of the forest bag */
+function vgTake(k,n){const m=vgMine(),a=Math.min(n,m.b[k]||0),f=n-a;m.b[k]=(m.b[k]||0)-a;if(!m.b[k])delete m.b[k];vgSave();if(f>0&&k==='berry'){const w=wdBag();w.b=Math.max(0,(w.b||0)-f);wdSave();}}
 function vgSoldOnce(){try{return !!localStorage.getItem('garden-sold-once');}catch(e){return true;}}
 function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   // something to sell in your own crate: a little coin bobs over it (it pays when you tap it)
@@ -699,7 +701,7 @@ function farmBarn(bx,by,t){
   R(hx-6,hy-9,12,9,OL);R(hx-5,hy-10,10,1,OL);R(hx-5,hy-9,10,8,'#f2d16b');R(hx-5,hy-9,10,1,'#f6ead2');
   R(hx-3,hy-7,6,1,'#dab78c');R(hx-4,hy-5,8,1,'#dab78c');R(hx-2,hy-3,4,1,'#dab78c');R(hx+3,hy-8,2,7,'#dab78c');R(hx-1,hy-9,1,8,'#c99b5c');
   if(snow)R(hx-5,hy-10,10,2,'#ffffff');}
-function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),...(BARN_ON?[{y:681,d:()=>farmBarn(186,681,t)}]:[]),{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,72,64,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
+function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),...(BARN_ON?[{y:681,d:()=>farmBarn(186,681,t)}]:[]),{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,72,64,()=>drawVegCrate(t))},...(VBUSH_ON?[{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}]:[])];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(gsty().bed==='iron'){
     const nb=vgBeds();
     for(const [a,b] of [[170,669],[164,911]]){
@@ -732,13 +734,26 @@ function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-
 function vgFireflies(t){[[150,713],[205,750],[182,860],[230,885],[120,800],[95,745],[165,910]].forEach(([fx,fy],i)=>{
   const x=Math.round(fx+Math.sin(t*.4+i*1.7)*9),y=Math.round(fy+Math.sin(t*.55+i*2.3)*6),on=(Math.sin(t*1.3+i*2.1)+1)/2;if(on<.35)return;
   if(on>.7){R(x-1,y,3,1,'#ffd23f');R(x,y-1,1,3,'#ffd23f');}R(x,y,1,1,'#f6ead2');if(X===g)nightLight(x,y,on>.7?4:3);});}
-function vgLotSign(P){   /* a small wooden sign on a stake (Sisi, 14 Dec 2026: the paper sign was too big and cut the number) */
-  const c=String(VBED_COST[vgBeds()]),w=c.length*4+10,x=P.x0+(VBW>>1),y=P.y0+VBH/2+6,L=x-(w>>1),OL='#3b2a22';   /* two pixels of wood on each side, so the number never touches the frame */
-  R(x,y-5,1,6,OL);R(x+1,y-4,1,4,'#6e4632');   /* the stake */
-  R(L,y-13,w,9,OL);R(L+1,y-12,w-2,7,'#a06c48');R(L+1,y-12,w-2,1,'#cf9670');R(L+1,y-6,w-2,1,'#8a5a36');
-  R(L+4,y-10,2,1,OL);R(L+3,y-9,4,3,OL);R(L+4,y-6,2,1,OL);R(L+4,y-9,2,3,'#ffd23f');R(L+4,y-9,1,1,'#f6ead2');R(L+5,y-7,1,1,'#f2a03a');   /* a round coin, not a plus */
-  pxDigits(L+8,y-9,c);
-  if(gsty().bed==='iron'){R(L+1,y-12,w-2,1,'#f1bd76');R(L+2,y-5,w-4,1,'#5b3325');}else if(winterOn()){R(L,y-14,w,1,'#ffffff');R(L+1,y-15,w-3,1,'#ffffff');}}
+/* the price of the next bed (Sisi, 24 Dec 2026, did not like the dark board: "360 child for new beet gefällt mir nicht vom
+   design"): 'spade' = a spade in a little heap of soil, coin and price on the grass; 'wood' = a light board on two legs */
+let VG_LOT='spade';
+const LOT_NUM={0:['.##.','#..#','#..#','#..#','#..#','.##.'],1:['.#.','##.','.#.','.#.','.#.','###'],2:['###.','...#','...#','.##.','#...','####'],3:['###.','...#','.##.','...#','...#','###.'],4:['..#.','.##.','#.#.','####','..#.','..#.'],5:['####','#...','###.','...#','...#','###.'],6:['.##.','#...','###.','#..#','#..#','.##.']};
+const LOT_SPADE=['..kkkkkk..','..kwwwbk..','..kwkkbk..','..kkwbkk..','...kwbk...','...kwbk...','...kwbk...','...kwbk...','...kwbk...','.kkkwbkkk.','.kllllssk.','.klsssssk.','.klsssssk.','.klsssssk.'];
+const LOT_COIN=['..kkk..','.kyyyk.','kywyyok','kywyyok','kyyyyok','.kyook.','..kkk..'];
+function lotArt(A,x,y,pal){A.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=pal[r[i]];if(c)R(x+i,y+j,1,1,c);}});}
+function lotNumW(s){return [...s].reduce((n,c)=>n+LOT_NUM[c][0].length+2,-2);}
+function lotNum(x,y,s,col,ol){for(const [a,b,c] of ol?[[-1,0,ol],[1,0,ol],[0,-1,ol],[0,1,ol],[0,0,col]]:[[0,0,col]]){let p=x;for(const ch of s){lotArt(LOT_NUM[ch],p+a,y+b,{'#':c});p+=LOT_NUM[ch][0].length+2;}}}
+function vgLotSign(P){const c=String(VBED_COST[vgBeds()]),w=lotNumW(c),x=P.x0+(VBW>>1),y=P.y0+(VBH>>1),coin={k:VEG_K,y:'#ffd23f',w:'#f6ead2',o:'#f2a03a'},L=x-((w+9)>>1),sn=winterOn();
+  if(VG_LOT==='wood'){const l=L-5,W=w+19,OL='#6e4632';
+    for(const q of [l+4,l+W-7]){R(q-1,y+12,6,2,'#2f7a3a');R(q,y+5,3,8,OL);R(q+1,y+5,1,7,'#a06c48');}
+    R(l+1,y-7,W-2,13,OL);R(l,y-6,W,11,OL);R(l+1,y-6,W-2,11,'#dab78c');R(l+1,y-6,W-2,1,'#f6ead2');R(l+1,y+4,W-2,1,'#c99b5c');
+    lotArt(LOT_COIN,L,y-4,coin);lotNum(L+9,y-3,c,'#4a3830');
+    if(sn){R(l+1,y-8,W-2,2,'#ffffff');}
+    return;}
+  ell(x+1,y+3,9,3,'#2f7a3a');ell(x,y+2,8,3,'#6b4430');ell(x,y+1,7,2,'#8a5a36');R(x-4,y,3,1,'#a06c48');R(x+3,y+1,2,1,'#a06c48');
+  lotArt(LOT_SPADE,x-5,y-13,{k:VEG_K,w:'#dab78c',b:'#a06c48',s:'#c4c8d0',l:'#eef3f2'});
+  R(x-5,y,10,1,'#8a5a36');R(x-3,y+1,6,1,'#a06c48');if(sn)R(x-3,y-14,6,1,'#ffffff');
+  lotArt(LOT_COIN,L,y+8,coin);lotNum(L+9,y+9,c,'#fffdf7',VEG_K);}
 function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
   [...str].forEach((ch,k)=>{const f=F[ch];if(!f)return;for(let i=0;i<15;i++)if(f[i]==='1')R(x+k*4+i%3,y+Math.floor(i/3)-1,1,1,VEG_K);});}
 
@@ -762,7 +777,7 @@ const vegBlocked=(x,y)=>{
     const b=VBEDS[k];
     if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;
   }
-  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
+  return (VBUSH_ON&&Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<14&&y>VCRATE.y-20&&y<VCRATE.y+3||
   (gsty().bed==='iron'&&x>=VCRATE.x-24&&x<=VCRATE.x+23&&y>=VCRATE.y-42&&y<VCRATE.y+3&&vgPlotAt(x,y)<0);
 /* no text in the garden (Sisi, 15 Dec 2026: "No text at all"): the line is kept, never shown, so the tests can still read it */
@@ -945,10 +960,12 @@ function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
+/* off since 24 Dec 2026 (Sisi: "dieser kleine mini Busch rechts neben Obstkorb i dont like"): berries come from the forest */
+const VBUSH_ON=false;
 const VBUSH={x:86,y:683};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
-const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;
+const vgBushAt=(x,y)=>VBUSH_ON&&Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;
 function drawVegBush(t){const {x,y}=VBUSH,ripe=vgBushRipe(),sn=winterOn();
   X.globalAlpha=.28;ell(x+1,y,9,2,'#1f5a2e');X.globalAlpha=1;
   const A=['....kkkkk.....','..kkgGgGgkk...','.kgGgGGgGgGk..','kgGgGGDgGGgGk.','kGgGDGgGGDgGk.','kgGGgGGgGgGDk.','.kGgDGgGGDGk..','..kkDDkDDkk...','....k..k......'];
@@ -976,7 +993,7 @@ function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   {const bl=toolLv('barrow');if(bl>=2)sum=Math.round(sum*(1+.05*(bl-1)));}   /* the wheelbarrow's levels: 5% and 10% more */
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}
-  const fromB=Math.min(n,m.b[k]||0),fromF=n-fromB;m.b[k]=(m.b[k]||0)-fromB;if(!m.b[k])delete m.b[k];vgSave();if(fromF){const w=wdBag();w.b=Math.max(0,w.b-fromF);wdSave();}earnCoins(sum,undefined,undefined,'veg');return sum;}
+  vgTake(k,n);earnCoins(sum,undefined,undefined,'veg');return sum;}
 /* ---- the cards: pick a seed, look into the crate ---- */
 const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
 vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div><div class="vegl" id="vegL"></div><p class="vegn" id="vegN"></p><button class="gclose" id="vegX" type="button">Close</button></div>';
