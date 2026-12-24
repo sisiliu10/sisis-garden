@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13528],["10-dogsheet.js",13946],["10-shiba.js",13948],["10-coins.js",14007],["10-paths.js",14929],["10-potion.js",15055],["10-car.js",15327],["10-toys.js",15558],["10-zoo.js",15737],["10-whimsy.js",16163],["10-veg.js",16512],["10-gift.js",17613],["10-hearts.js",17675],["10-letter.js",17741],["10-travel.js",17936],["10-flora.js",18116],["10-lawn.js",18270],["10-alpaca.js",18418],["03-barn.js",18649],["10-folk.js",18863],["10-town.js",18904],["10-serve.js",19042],["10-burger.js",19328],["10-house.js",20825],["10-style.js",21147],["10-cave.js",22726],["10-arcade.js",22951],["10-crush.js",23172],["10-twofold.js",23376],["10-claw.js",23692],["10-booth.js",23877],["10-coop.js",24024],["10-egg.js",24465],["10-hive.js",24577],["11-sfx.js",24759],["12-compost-chat.js",25051],["12-safety.js",25213],["12-pinboard.js",25307],["12-records.js",25386],["12-polish.js",25430],["12-likes.js",25651],["12-levels.js",25774],["12-juice.js",25898],["12-portal.js",26101],["12-first.js",26190],["13-loop.js",26314]],"gl":3,"b":29607};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13528],["10-dogsheet.js",13946],["10-shiba.js",13948],["10-coins.js",14007],["10-paths.js",14929],["10-potion.js",15055],["10-car.js",15327],["10-toys.js",15621],["10-zoo.js",15800],["10-whimsy.js",16226],["10-veg.js",16575],["10-gift.js",17676],["10-hearts.js",17738],["10-letter.js",17804],["10-travel.js",17999],["10-flora.js",18179],["10-lawn.js",18333],["10-alpaca.js",18481],["03-barn.js",18712],["10-folk.js",18926],["10-town.js",18967],["10-serve.js",19105],["10-burger.js",19391],["10-house.js",20888],["10-style.js",21210],["10-cave.js",22789],["10-arcade.js",23014],["10-crush.js",23235],["10-twofold.js",23439],["10-claw.js",23755],["10-booth.js",23940],["10-coop.js",24087],["10-egg.js",24528],["10-hive.js",24640],["11-sfx.js",24822],["12-compost-chat.js",25114],["12-safety.js",25276],["12-pinboard.js",25370],["12-records.js",25449],["12-polish.js",25493],["12-likes.js",25714],["12-levels.js",25837],["12-juice.js",25961],["12-portal.js",26164],["12-first.js",26253],["13-loop.js",26377]],"gl":3,"b":29670};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798134831',
+      release: 'garden@1798135184',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798134831'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798135184'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12443,7 +12443,7 @@ function gardenDown(e){
   if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
-    if(Math.abs(lx0-av.x)<25&&ly0>av.y-38&&ly0<av.y+4)carExit();else gGo(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8));return;}
+    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8));return;}
   if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -17518,7 +17518,7 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
-  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-24,-6,24,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
+  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-30,-6,30,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -18201,6 +18201,9 @@ window.__carSpot=()=>window.__garden(DECO_AT.car[0],DECO_AT.car[1]-6);window.__d
    water) and stays parked where you get out: that spot is the same offset a dragged thing keeps (bg.tractor, BIG_FIX in
    10-coins.js). It shares `drive` with the car (drive.tr), and its presence letter "cr": 33 facing right, 34 left. */
 const TRAC={x:178,y:690,dir:1};
+/* two tractors: the red one with a cab (her first picture) and the open one, light red, where you see the driver (her second,
+   24 Dec 2026: "i want to see the avatar besser"). TRAC_KIND says which one stands on the farms. */
+let TRAC_KIND=1;
 const TRAC_COL={k:'#2a2430',t:'#4a3830',d:'#3b2a22',g:'#9f9ca2',r:'#d9483b',q:'#6b4430',p:'#f4a7b9',w:'#eef3f2',v:'#cfd6da',h:'#8fa0d6',n:'#2d2d35',b:'#6fa6e3',c:'#9fc4ef',y:'#ffd23f',o:'#f2a03a'};
 const TRAC_ART=[
   '..........kkkkkkkkkkkkkkkkkk.......................',
@@ -18242,36 +18245,96 @@ const TRAC_ART=[
   '.....ktkdgdttdggkkkk................kktttttddkk....',
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
-const TRAC_W=51,TRAC_H=39,TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
-// two pictures: as drawn, and with the wheels turned half a lug further
-const tracFrames=[0,1].map(f=>{const k=document.createElement('canvas');k.width=TRAC_W;k.height=TRAC_H;const c=k.getContext('2d');
-  const at=(x,y)=>(TRAC_ART[y]||'')[x]||'.';
-  for(let y=0;y<TRAC_H;y++)for(let x=0;x<TRAC_W;x++){let p=at(x,y);
-    if(f){const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
-      if(w&&'tdg'.includes(p)){const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
-        if(r<2.5)p=at(24-x,y);
-        else if(r>(w===TRAC_WHEELS[1]?6:9)){const a=Math.atan2(y-wy,x-wx)-.26,lug=at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g';p=lug?'g':p==='g'?'t':p;}}}
-    if(p!=='.'){c.fillStyle=TRAC_COL[p];c.fillRect(x,y,1,1);}}
-  return k;});
+const TRAC_ART2=[
+  '..................................................kk.............',
+  '.................................................kwwk............',
+  '................................................kvwv.............',
+  '................................................kvvk.............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '...............................................kwwwk.............',
+  '.............kkkkkk............................kwwwk.............',
+  '............keeeeeek..........kkk..............kwwwk.............',
+  '...........kttettttk.........kttsk.............kwwwk.............',
+  '...........kttettttk.......kkkkktk.............kwwwk.............',
+  '...........kttettttkk.....ktkuk.tk.............kwwwk.............',
+  '...........kttetttttk.....ttkuuktkk............kwwwk.............',
+  '...........kttetttttkkkkkkskkuukrppkkkk........kwwwk.............',
+  '...........kttetttttkppppkkkkkkpppqqqppkkkkkkkkkkkkkkkkkkkkk.....',
+  '......kkkkkkkkkkkkkkkrrrrrrrrkrrpppqppppppppppppppppppppppwwk....',
+  '....kkoppppppppppppkkkkkkkTrkprrrrrqrrrrrrrrrrrppppppprpwwwwwk...',
+  '...kprrrrrrrrrroyopppkeeeekkkrrrrrrqrrrrrrrrrrrrrrrrrrrvvvvwuwk..',
+  '..krrrqqqqqqqqqqoorrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwvkkkkkwk..',
+  '..krrqrrkkkkkkkkrrqrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwueekkkwk..',
+  '..kqrrkkttttttttkkrrrktssskkwwwwwwwqwwwwwwwwwwwwwwwwwwwukkkktwk..',
+  '..krkkttttttttttttkrrktsssvvkwwwwwwqwwwwwwwwwuuuuwwwwwwukkkkkwk..',
+  '...kttttttetttettttkkkuuuukkkpprrrrqrrrrrrrrrrrrrrrrrrwukeektwkk.',
+  '..ktttetttttttttttttkkuuuuuuukkrrrrqqrrrrrrrrrrrrrrrrrwukkkkkwkyk',
+  '.kttttttttttttttttettkkuuuuuwuutqqqqqqqqqqrrrrrkkkkkrrwukkkkkwkyk',
+  '.ktttttttvvvvvttttttttkuuuuwvvvvuvvvuuuuuuqqrrrkoyykrrwueekkewkyk',
+  'kttettttvwwwwwwttttttttkuuuvvvvvuwwwuvvvuuvuqqrkoyykrrwukkkkkwkk.',
+  'kttttttvwwwuuwwwtttttttkvvvvvvvvuvvvuvvvvvvvvvqkoyykrrwukkkuvwk..',
+  'ktttttvwwwwwwwwwvtttettkvvvvvvvvuvvvuvvvuuuuuuqkkkkkrrwvvvvwwwkk.',
+  'ktttttvwvwwppwvwvttttTtkvvvvvvvvuvvvuvvvvvvvvvuvppppppwwvvvwvwkek',
+  'ktetttvwuwwppwuwvtttTTtkvvvvvvvvvuuuuuuuuuuukkkkkuuuuuuwvvvwtktk.',
+  'ktttttvwwwwwwwwwvttTTTtkvvvvvvvvvvvvvvvvvvkktttttkkkuuvuvvvkkttek',
+  'ktttttvwwwwwwwwwvtTTeTtkkkkkkkkkkkkkk.vvkkttttttttttuuvkkkkrtttek',
+  'ktttttTvwwwuuwwvTTTTTTtkssssskkk......kkktttttttttttkkkuqqrrtttek',
+  '.ketttttvwwwwwwTTTTTTTtkkkkkkk..........ktttttTtttttekkurrrrtttek',
+  '..ktttttTvvvvvtTTTTTTTk................kttttrrrrttttetkrrrrttttek',
+  '..ktttttttttTtTTTTTeTk.................ktttrrrrrrTtteTktttttttttk',
+  '..kktttttttttTTTTTTTkk.................ktttrrqqrrTtteTkttttttttk.',
+  '....ktttttttTTTTTTTk...................ktttrrqqrrTtTeTkttttttk...',
+  '.....ktttttTTTTTeTkk...................ktttrrrrrrTTTeTktttttk....',
+  '......kketTTeTTTkk.....................kttttrrrrTTTTetkkkkkk.....',
+  '........kkkkkkkk........................ktttttttTTTTTk...........',
+  '........................................kttttttTTTTTk............',
+  '.........................................kttttTTTTTkk............',
+  '..........................................kktTTTTkk..............',
+  '............................................kkkkk................'];
+const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#ff8a88',p:'#ffaaa5',q:'#c87272',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own colours */
+/* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:65,h:48,ax:32,ay:46,pipe:[51,-1],lamp:42}];
+const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
+// two pictures each: as drawn, and with the wheels turned half a lug further
+function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
+  const at=(x,y)=>(K.art[y]||'')[x]||'.';
+  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f)p=turn(p,x,y,at);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
+  return k;});}
+TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
+  if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
+  if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
+  const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-11,dy=y-33,r=Math.hypot(dx,dy);if(r>10.4)return p;
+  if(r<5.2)return Math.abs(dx)<2&&Math.abs(dy)<2?p:Math.abs(dx)===3&&Math.abs(dy)===3?'u':p==='u'||p==='v'&&r<4.6?'w':p;   /* the hub's four holes */
+  if(!'tTe'.includes(p))return p;
+  for(let k=0;k<14;k++){const a=(k+.5)/14*2*Math.PI+.1;if(Math.round(9.4*Math.cos(a))===dx&&Math.round(9.4*Math.sin(a))===dy)return 'e';}
+  return p==='e'?(dx+dy>7?'T':'t'):p;});
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
-function drawTractor(x,y,dir,o){const px=Math.round(x)-25,py=Math.round(y)-TRAC_H+1,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
-  X.globalAlpha=.25;ell(px+25,py+TRAC_H-1,25,3,'#10241a');X.globalAlpha=1;
-  X.save();if(flip){X.translate(px+TRAC_W,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(tracFrames[f],0,0);X.restore();
-  if(o){X.save();X.beginPath();TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?TRAC_W-a-w:a),py+b,w,1));X.clip();
-    drawAvatar(X,px+(flip?35:15),py+26,o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(o.night&&X===g)nightLight(x+dir*36,y-10,16);}
+function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
+  const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(33),py+44,31,4,'#10241a');else ell(px+25,py+K.h-1,25,3,'#10241a');X.globalAlpha=1;
+  put(0,0,K.w,K.h);
+  if(o){X.save();X.beginPath();
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,57);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
+    X.clip();drawAvatar(X,mx(TRAC_KIND?20:15),py+(TRAC_KIND?23:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
+    if(TRAC_KIND)put(26,10,9,7);   /* the steering wheel in front of you */
+    if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
-const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<25&&y>TRAC.y-36&&y<TRAC.y+3;
-const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<23&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
-const tracBeside=()=>[[0,7],[0,-10],[30,0],[-30,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
+const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
+const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
+const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
   const p=tracBeside()||[TRAC.x,TRAC.y+7];av.run=false;gGo(p[0],p[1],tracEnter);return true;}
 function tracEnter(){if(scene!=='garden'||tracBusy()||drive)return;av.target=null;av.run=false;av.x=TRAC.x;av.y=TRAC.y;av.dir=TRAC.dir;drive={tr:1,x:TRAC.x,y:TRAC.y,pf:0};lastPres='';
   try{Sfx.putt();}catch(e){}buzz('double');}
-function tracPuff(){spawn({kind:'puff',x:av.x+(av.dir||1)*9-1,y:av.y-38,vy:-9,life:.7});}
+function tracPuff(){const K=TRACS[TRAC_KIND];spawn({kind:'puff',x:av.x+(av.dir||1)*(K.pipe[0]-K.ax)-1,y:av.y-K.ay+K.pipe[1],vy:-9,life:.7});}
 function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
   if(scene!=='garden')return;
   if(!visiting&&myId&&bigBase){const b=bigBase.tractor,p=bigNear('tractor',Math.round(D.x-b[0]),Math.round(D.y-b[1]));
@@ -29602,7 +29665,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798134831"></script>
+<script src="config.js?v=1798135184"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29777,7 +29840,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 18:53';
+  const BUILD = '24.12. 18:59';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30797,7 +30860,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 18:53';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 18:59';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

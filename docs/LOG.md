@@ -8,6 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, Traktor auf der Farm
 - Sisi (Bild): "add pixel tractor", "I can ride it". Ihr Traktor Pixel für Pixel übernommen (51 x 39), Farben auf Garden 72 gelegt. Steht rechts vom Farmweg über dem nächsten Beet-Platz; antippen: hingehen, einsteigen (du sitzt hinter der Scheibe), tippen oder Tasten fährt, nochmal antippen steigt aus. Er bleibt stehen, wo du aussteigst, auch nach dem Neuladen; halten und ziehen verschiebt ihn wie andere Gartensachen.
 - Räder drehen sich mit der gefahrenen Strecke, Auspuffwölkchen, leises Tuckern nur beim Anlassen, nachts Scheinwerferlicht.
+- Zweites Bild von Sisi ("i want to see the avatar besser"): offener Traktor in Hellrot, 65 x 48, die Figur sitzt frei vor der Lehne. Farben aus ihrem Bild (`palette:off`), weil Garden 72 kein Lachsrot und kein Schiefergrau hat. `TRAC_KIND` wählt, welcher auf den Farmen steht (1 = offen).
 - Annahmen: für alle da und kostenlos, kein Shop-Ding; hilft (noch) nicht bei der Ernte. Journey "tractor".
 
 ## 24 Dec 2026, abends: seitliches Wischen wechselt den Ort nicht mehr (live)

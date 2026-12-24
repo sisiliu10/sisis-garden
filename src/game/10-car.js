@@ -147,6 +147,9 @@ window.__carSpot=()=>window.__garden(DECO_AT.car[0],DECO_AT.car[1]-6);window.__d
    water) and stays parked where you get out: that spot is the same offset a dragged thing keeps (bg.tractor, BIG_FIX in
    10-coins.js). It shares `drive` with the car (drive.tr), and its presence letter "cr": 33 facing right, 34 left. */
 const TRAC={x:178,y:690,dir:1};
+/* two tractors: the red one with a cab (her first picture) and the open one, light red, where you see the driver (her second,
+   24 Dec 2026: "i want to see the avatar besser"). TRAC_KIND says which one stands on the farms. */
+let TRAC_KIND=1;
 const TRAC_COL={k:'#2a2430',t:'#4a3830',d:'#3b2a22',g:'#9f9ca2',r:'#d9483b',q:'#6b4430',p:'#f4a7b9',w:'#eef3f2',v:'#cfd6da',h:'#8fa0d6',n:'#2d2d35',b:'#6fa6e3',c:'#9fc4ef',y:'#ffd23f',o:'#f2a03a'};
 const TRAC_ART=[
   '..........kkkkkkkkkkkkkkkkkk.......................',
@@ -188,36 +191,96 @@ const TRAC_ART=[
   '.....ktkdgdttdggkkkk................kktttttddkk....',
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
-const TRAC_W=51,TRAC_H=39,TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
-// two pictures: as drawn, and with the wheels turned half a lug further
-const tracFrames=[0,1].map(f=>{const k=document.createElement('canvas');k.width=TRAC_W;k.height=TRAC_H;const c=k.getContext('2d');
-  const at=(x,y)=>(TRAC_ART[y]||'')[x]||'.';
-  for(let y=0;y<TRAC_H;y++)for(let x=0;x<TRAC_W;x++){let p=at(x,y);
-    if(f){const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
-      if(w&&'tdg'.includes(p)){const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
-        if(r<2.5)p=at(24-x,y);
-        else if(r>(w===TRAC_WHEELS[1]?6:9)){const a=Math.atan2(y-wy,x-wx)-.26,lug=at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g';p=lug?'g':p==='g'?'t':p;}}}
-    if(p!=='.'){c.fillStyle=TRAC_COL[p];c.fillRect(x,y,1,1);}}
-  return k;});
+const TRAC_ART2=[
+  '..................................................kk.............',
+  '.................................................kwwk............',
+  '................................................kvwv.............',
+  '................................................kvvk.............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '................................................kwk..............',
+  '...............................................kwwwk.............',
+  '.............kkkkkk............................kwwwk.............',
+  '............keeeeeek..........kkk..............kwwwk.............',
+  '...........kttettttk.........kttsk.............kwwwk.............',
+  '...........kttettttk.......kkkkktk.............kwwwk.............',
+  '...........kttettttkk.....ktkuk.tk.............kwwwk.............',
+  '...........kttetttttk.....ttkuuktkk............kwwwk.............',
+  '...........kttetttttkkkkkkskkuukrppkkkk........kwwwk.............',
+  '...........kttetttttkppppkkkkkkpppqqqppkkkkkkkkkkkkkkkkkkkkk.....',
+  '......kkkkkkkkkkkkkkkrrrrrrrrkrrpppqppppppppppppppppppppppwwk....',
+  '....kkoppppppppppppkkkkkkkTrkprrrrrqrrrrrrrrrrrppppppprpwwwwwk...',
+  '...kprrrrrrrrrroyopppkeeeekkkrrrrrrqrrrrrrrrrrrrrrrrrrrvvvvwuwk..',
+  '..krrrqqqqqqqqqqoorrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwvkkkkkwk..',
+  '..krrqrrkkkkkkkkrrqrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwueekkkwk..',
+  '..kqrrkkttttttttkkrrrktssskkwwwwwwwqwwwwwwwwwwwwwwwwwwwukkkktwk..',
+  '..krkkttttttttttttkrrktsssvvkwwwwwwqwwwwwwwwwuuuuwwwwwwukkkkkwk..',
+  '...kttttttetttettttkkkuuuukkkpprrrrqrrrrrrrrrrrrrrrrrrwukeektwkk.',
+  '..ktttetttttttttttttkkuuuuuuukkrrrrqqrrrrrrrrrrrrrrrrrwukkkkkwkyk',
+  '.kttttttttttttttttettkkuuuuuwuutqqqqqqqqqqrrrrrkkkkkrrwukkkkkwkyk',
+  '.ktttttttvvvvvttttttttkuuuuwvvvvuvvvuuuuuuqqrrrkoyykrrwueekkewkyk',
+  'kttettttvwwwwwwttttttttkuuuvvvvvuwwwuvvvuuvuqqrkoyykrrwukkkkkwkk.',
+  'kttttttvwwwuuwwwtttttttkvvvvvvvvuvvvuvvvvvvvvvqkoyykrrwukkkuvwk..',
+  'ktttttvwwwwwwwwwvtttettkvvvvvvvvuvvvuvvvuuuuuuqkkkkkrrwvvvvwwwkk.',
+  'ktttttvwvwwppwvwvttttTtkvvvvvvvvuvvvuvvvvvvvvvuvppppppwwvvvwvwkek',
+  'ktetttvwuwwppwuwvtttTTtkvvvvvvvvvuuuuuuuuuuukkkkkuuuuuuwvvvwtktk.',
+  'ktttttvwwwwwwwwwvttTTTtkvvvvvvvvvvvvvvvvvvkktttttkkkuuvuvvvkkttek',
+  'ktttttvwwwwwwwwwvtTTeTtkkkkkkkkkkkkkk.vvkkttttttttttuuvkkkkrtttek',
+  'ktttttTvwwwuuwwvTTTTTTtkssssskkk......kkktttttttttttkkkuqqrrtttek',
+  '.ketttttvwwwwwwTTTTTTTtkkkkkkk..........ktttttTtttttekkurrrrtttek',
+  '..ktttttTvvvvvtTTTTTTTk................kttttrrrrttttetkrrrrttttek',
+  '..ktttttttttTtTTTTTeTk.................ktttrrrrrrTtteTktttttttttk',
+  '..kktttttttttTTTTTTTkk.................ktttrrqqrrTtteTkttttttttk.',
+  '....ktttttttTTTTTTTk...................ktttrrqqrrTtTeTkttttttk...',
+  '.....ktttttTTTTTeTkk...................ktttrrrrrrTTTeTktttttk....',
+  '......kketTTeTTTkk.....................kttttrrrrTTTTetkkkkkk.....',
+  '........kkkkkkkk........................ktttttttTTTTTk...........',
+  '........................................kttttttTTTTTk............',
+  '.........................................kttttTTTTTkk............',
+  '..........................................kktTTTTkk..............',
+  '............................................kkkkk................'];
+const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#ff8a88',p:'#ffaaa5',q:'#c87272',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own colours */
+/* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:65,h:48,ax:32,ay:46,pipe:[51,-1],lamp:42}];
+const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
+// two pictures each: as drawn, and with the wheels turned half a lug further
+function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
+  const at=(x,y)=>(K.art[y]||'')[x]||'.';
+  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f)p=turn(p,x,y,at);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
+  return k;});}
+TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
+  if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
+  if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
+  const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-11,dy=y-33,r=Math.hypot(dx,dy);if(r>10.4)return p;
+  if(r<5.2)return Math.abs(dx)<2&&Math.abs(dy)<2?p:Math.abs(dx)===3&&Math.abs(dy)===3?'u':p==='u'||p==='v'&&r<4.6?'w':p;   /* the hub's four holes */
+  if(!'tTe'.includes(p))return p;
+  for(let k=0;k<14;k++){const a=(k+.5)/14*2*Math.PI+.1;if(Math.round(9.4*Math.cos(a))===dx&&Math.round(9.4*Math.sin(a))===dy)return 'e';}
+  return p==='e'?(dx+dy>7?'T':'t'):p;});
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
-function drawTractor(x,y,dir,o){const px=Math.round(x)-25,py=Math.round(y)-TRAC_H+1,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
-  X.globalAlpha=.25;ell(px+25,py+TRAC_H-1,25,3,'#1e3a1e');X.globalAlpha=1;
-  X.save();if(flip){X.translate(px+TRAC_W,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(tracFrames[f],0,0);X.restore();
-  if(o){X.save();X.beginPath();TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?TRAC_W-a-w:a),py+b,w,1));X.clip();
-    drawAvatar(X,px+(flip?35:15),py+26,o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(o.night&&X===g)nightLight(x+dir*36,y-10,16);}
+function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
+  const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(33),py+44,31,4,'#1e3a1e');else ell(px+25,py+K.h-1,25,3,'#1e3a1e');X.globalAlpha=1;
+  put(0,0,K.w,K.h);
+  if(o){X.save();X.beginPath();
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,57);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
+    X.clip();drawAvatar(X,mx(TRAC_KIND?20:15),py+(TRAC_KIND?23:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
+    if(TRAC_KIND)put(26,10,9,7);   /* the steering wheel in front of you */
+    if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
-const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<25&&y>TRAC.y-36&&y<TRAC.y+3;
-const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<23&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
-const tracBeside=()=>[[0,7],[0,-10],[30,0],[-30,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
+const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
+const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
+const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
   const p=tracBeside()||[TRAC.x,TRAC.y+7];av.run=false;gGo(p[0],p[1],tracEnter);return true;}
 function tracEnter(){if(scene!=='garden'||tracBusy()||drive)return;av.target=null;av.run=false;av.x=TRAC.x;av.y=TRAC.y;av.dir=TRAC.dir;drive={tr:1,x:TRAC.x,y:TRAC.y,pf:0};lastPres='';
   try{Sfx.putt();}catch(e){}buzz('double');}
-function tracPuff(){spawn({kind:'puff',x:av.x+(av.dir||1)*9-1,y:av.y-38,vy:-9,life:.7});}
+function tracPuff(){const K=TRACS[TRAC_KIND];spawn({kind:'puff',x:av.x+(av.dir||1)*(K.pipe[0]-K.ax)-1,y:av.y-K.ay+K.pipe[1],vy:-9,life:.7});}
 function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
   if(scene!=='garden')return;
   if(!visiting&&myId&&bigBase){const b=bigBase.tractor,p=bigNear('tractor',Math.round(D.x-b[0]),Math.round(D.y-b[1]));
