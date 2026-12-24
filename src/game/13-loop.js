@@ -264,6 +264,7 @@ function render(t){
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
   if(gsty().fence==='lattice')zhGateDepth(list);
+  if(gsty().id==='gszh')list.push({y:ZH_CHERRY.y,d:()=>zhCherry(ZH_CHERRY.x,ZH_CHERRY.y)});   /* the meadow's cherry tree (10-style.js) */
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // tall grass rooted in front of her feet covers her (10-lawn.js)
   if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);

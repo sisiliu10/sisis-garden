@@ -1577,3 +1577,17 @@ function zhSlide(x,y){
     }
   });
 }
+/* ---- the cherry tree in the middle of the meadow (Sisi, 24 Dec 2026: one focal point like in her picture, nothing more):
+   a short forked trunk, a round crown of blossom clumps, a few petals on the grass. In the depth list, so you walk behind it ---- */
+const ZH_CHERRY={x:182,y:304};
+function zhCherry(x,y){const r=rng(2412);
+  ell(x+2,y+1,17,3,'#4f9e43');
+  for(let i=0;i<10;i++){const u=x-18+Math.floor(r()*38),v=y-2+Math.floor(r()*7);R(u,v,2,1,i%3?'#f4a7b9':'#fffdf7');}
+  R(x-4,y-16,8,17,'#4a3830');R(x-3,y-16,6,16,'#6b4430');R(x-2,y-15,2,13,'#8a5a36');R(x-6,y-1,12,2,'#4a3830');R(x-5,y-2,3,1,'#6b4430');R(x+3,y-2,3,1,'#6b4430');
+  zhBranch(x-2,y-15,x-12,y-27,2,'#4a3830');zhBranch(x+2,y-15,x+12,y-29,2,'#4a3830');zhBranch(x,y-16,x+1,y-33,3,'#6b4430');
+  const K=[];for(let i=0;i<24;i++){const t=r()*Math.PI*2,d=Math.sqrt(r());K.push([Math.round(Math.cos(t)*d*18),Math.round(-37+Math.sin(t)*d*13),5+Math.floor(r()*3)]);}
+  K.sort((p,q)=>p[1]-q[1]);
+  for(const [a,b,k] of K){disc(x+a,y+b,k+1,'#b97a8c');   /* clump by clump from the back: each one's edge shows over the one behind */
+    disc(x+a-1,y+b-1,k-1,'#eba3bb');disc(x+a-2,y+b-3,Math.max(1,k-3),'#f4a7b9');R(x+a-3,y+b-4,2,1,'#fffdf7');}
+  for(let i=0;i<14;i++){const [a,b]=K[i];R(x+a+2,y+b+1,1,1,'#ff5fa8');}
+  for(const [a,b] of [[-9,-24],[8,-23],[-16,-28],[15,-27],[1,-22]])R(x+a,y+b,2,1,'#6b4430');}
