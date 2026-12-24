@@ -513,12 +513,16 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,big);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+  const cu=bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
     // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
     const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
+  // the opened book shows the shelf's cover at once; the sharper big one is laid over it when it is ready
+  const bu=big?bkCovUrl(bk,true):'';if(bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
+    hi.onerror=()=>bkCovBad.add(bu);
+    hi.onload=()=>{const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' stars');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
