@@ -912,6 +912,29 @@ def tractor(pw, chk, device):
         c.close()
 
 
+def tractor_mochi(pw, chk, device):
+    """Driving into Mochi (Sisi, 24 Dec 2026: a gag): the tractor bounces back, Mochi spits, then trots off and you drive on."""
+    c = Ctx(pw, device); pg = c.pg; T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
+    gag = lambda: pg.evaluate("()=>window.__alpGag()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
+        c.point(*T("spot"))
+        if not wait_text_fn(pg, lambda: T("on"), 12000): chk("in the tractor", False); return
+        pg.evaluate("()=>{window.__alpSpot();window.__alpBeside(70);}"); pg.wait_for_timeout(1500)
+        if c.mobile: c.point(*pg.evaluate("()=>window.__alpBeside(70)"))
+        else: pg.keyboard.down("ArrowRight")
+        hit = wait_text_fn(pg, lambda: gag() is not None, 4000)
+        if not c.mobile: pg.keyboard.up("ArrowRight")
+        chk("drive into Mochi: something happens", hit, str(gag()))
+        x0 = T("me")[0]; pg.wait_for_timeout(450)
+        chk("the tractor bounces back", T("me")[0] < x0 + 1, f"{x0} {T('me')}")
+        chk("Mochi spits and it lands", wait_text_fn(pg, lambda: (gag() or {}).get("ph", 0) >= 2 and gag()["spit"], 3000), str(gag()))
+        chk("then it is over and you still sit in the tractor", wait_text_fn(pg, lambda: gag() is None, 8000) and T("on"))
+    finally:
+        c.close()
+
+
 # --- treehouse, telescope, hammock, ice cream cart -------------------------------------------------------
 def whimsy(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1882,6 +1905,8 @@ JOURNEYS = [
     ("P egg", egg, PHONE),
     ("D tractor", tractor, DESKTOP),
     ("P tractor", tractor, PHONE),
+    ("D tractor mochi", tractor_mochi, DESKTOP),
+    ("P tractor mochi", tractor_mochi, PHONE),
     ("D drive", drive, DESKTOP),
     ("P drive", drive, PHONE),
     ("D toys", toys, DESKTOP),

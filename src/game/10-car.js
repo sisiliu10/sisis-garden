@@ -118,12 +118,14 @@ function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=driv
   const [px,py]=DECO_AT.car;for(let i=0;i<5;i++)spawn({kind:'puff',x:px+(Math.random()*20-10),y:py-1,vy:-4,life:.4});
   try{Sfx.hop(.3);}catch(e){}}
 function carSim(dt){
+  alpGagTick(dt);
   carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
   if(drive&&drive.tr){tracTick(dt);return false;}   /* the tractor moves like you do */
   if(pendDrive&&!drive){const [x,y]=DECO_AT.car;if(!hereOwns('car')||scene!=='garden'||carBusy)pendDrive=false;else if(Math.hypot(av.x-(x+2),av.y-(y+9))<7||Math.abs(av.x-x)<25&&av.y>y-12&&av.y<y+14)carEnter();else if(!av.target)pendDrive=false;}
   if(!drive)return false;
   if(scene!=='garden'||!hereOwns('car')){carExit();return false;}
   const D=drive;let ux=0,uy=0;
+  if(alpGagHold()){D.v=0;D.tx=null;alpGagKeep();return true;}
   if(keys.arrowleft||keys.a)ux-=1;if(keys.arrowright||keys.d)ux+=1;if(keys.arrowup||keys.w)uy-=1;if(keys.arrowdown||keys.s)uy+=1;
   if(ux||uy)D.tx=null;else if(D.tx!==null){ux=D.tx-D.x;uy=D.ty-D.y;if(Math.hypot(ux,uy)<6){D.tx=null;ux=uy=0;}}
   if(ux||uy){const want=Math.atan2(uy/CAR_SQ,ux);const da=((want-D.phi)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,turn=3.4*dt;
@@ -135,6 +137,7 @@ function carSim(dt){
     if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;D.tx=null;}
   else{D.x=nx;D.y=ny;if(D.v>50&&Math.random()<dt*14)spawn({kind:'puff',x:D.x-c*20,y:D.y-s*11-1,vy:-2,life:.35});}
   av.x=D.x;av.y=D.y;av.moving=false;av.target=null;av.kh=0;av.dir=c<0?-1:1;
+  if(D.v>12)alpBump(D.x,D.y,c,s,20);
   return true;
 }
 addEventListener('keydown',e=>{if(!drive||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
@@ -197,13 +200,13 @@ const TRAC_ART2=[
   '......................................kwk............',
   '......................................kwk............',
   '......................................kwk............',
-  '.........................kk...........kwk............',
-  '.........................kk..........kwvk............',
-  '...........kkkk.........kk...........kwvk............',
-  '..........kttttk........kk...........kwvk............',
-  '.........kettttk.......kkkk..........kwvk............',
-  '.........kettttk.......kk.kk.........kwvk............',
-  '.........kettttk..........kk.........kwvk............',
+  '.........................et...........kwk............',
+  '.........................et..........kwvk............',
+  '...........kkkk.........et...........kwvk............',
+  '..........kttttk........tT...........kwvk............',
+  '.........kettttk.......etTT..........kwvk............',
+  '.........kettttk.......tT.TT.........kwvk............',
+  '.........kettttk..........TT.........kwvk............',
   '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
   '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
   '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
@@ -281,5 +284,42 @@ function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av
 function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
   if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
   D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
+  if(alpGagHold()){alpGagKeep();return;}
+  const v=Math.hypot(av.vx||0,av.vy||0);if(v>12&&alpBump(av.x,av.y,av.vx/v,av.vy/v,26))return;
   if(av.moving)buzzRide('trac');}
+/* ---------- driving into Mochi (Sisi, 24 Dec 2026: "ein Gag, wenn du gegen das Lama fährst") ----------
+   The tractor (or the sports car) bounces back, Mochi hops, turns to you and spits: a green blob sits on your face for a
+   moment, then Mochi trots off. The other gardens' animals don't spit: you see stars. Only on your own screen. */
+let alpGag=null;   /* {t, x,y: where you were, kx,ky: the bounce, d: side you are on, spit, ph} */
+const alpGagHold=()=>!!alpGag&&alpGag.t<1.05,alpGagOn=()=>!!alpGag&&alpGag.t<1.3;
+const alpSpits=()=>!gsty().city&&!['gszh','gsgoth','gswinter'].includes(gsty().id);
+const alpHopY=()=>alpGag&&alpGag.t<.36?Math.round(Math.sin(alpGag.t/.36*Math.PI)*9):0;
+function alpBump(x,y,ux,uy,w){
+  if(alpGag||scene!=='garden'||!alpIdle())return false;
+  const dx=alp.x-x,dy=alp.y-y;if(Math.abs(dx)>w+9||Math.abs(dy)>8||dx*ux+dy*uy<=0)return false;
+  let kx=-ux*10,ky=-uy*6;if(blocked(x+kx,y+ky)||isWater(x+kx,y+ky))kx=ky=0;
+  alpGag={t:0,x,y,kx,ky,d:x<alp.x?-1:1,spit:alpSpits(),ph:0};av.target=null;
+  for(let i=0;i<6;i++)spawn({kind:'puff',x:x+ux*w+(Math.random()*10-5),y:y-3-Math.random()*8,vy:-6,life:.4});
+  try{Sfx.drop();Sfx.hop(.8);}catch(e){}buzz('drop');return true;}
+function alpGagAt(){const G=alpGag,k=Math.min(1,G.t/.2),e=k*(2-k);return [G.x+G.kx*e,G.y+G.ky*e];}
+function alpGagKeep(){[av.x,av.y]=alpGagAt();av.vx=av.vy=0;av.target=null;av.moving=false;if(drive){drive.x=av.x;drive.y=av.y;}}
+function alpGagTick(dt){const G=alpGag;if(!G)return;
+  if(scene!=='garden'||!drive){alpGag=null;return;}
+  G.t+=dt;if(G.t<1.3){alp.dir=G.d;alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;alp.next=performance.now()+1500;}
+  if(G.ph===0&&G.t>.5){G.ph=1;if(G.spit)try{Sfx.pft();}catch(e){}}
+  if(G.ph===1&&G.t>.8){G.ph=2;try{Sfx.plop();}catch(e){}buzz('double');
+    if(G.spit){const [fx,fy]=alpGagFace();for(let i=0;i<5;i++)spawn({kind:'clod',x:fx,y:fy,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,floor:av.y,life:.7,c:'#b8e0a8'});}}
+  if(G.ph===2&&G.t>1.3){G.ph=3;   /* off it goes, out of your way */
+    for(const [a,b] of [[-G.d*30,26],[-G.d*30,-26],[0,34],[0,-34],[-G.d*44,0]]){const x=alp.x+a,y=alp.y+b;if(!blocked(x,y)&&!isWater(x,y)&&!inPond(x,y,8)){alp.tx=x;alp.ty=y;break;}}}
+  if(G.t>4.2)alpGag=null;}
+/* the middle of the driver's face */
+function alpGagFace(){return drive&&drive.tr?[Math.round(av.x)-(av.dir<0?-10:10),Math.round(av.y)-(TRAC_KIND?35:30)]:[Math.round(av.x),Math.round(av.y)-13];}
+function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagFace();
+  if(!G.spit){if(G.t>.2&&G.t<2.4)dizzyStars(fx,fy-9,t);return;}
+  if(G.t>.5&&G.t<.8){const k=(G.t-.5)/.3,sx=alp.x+G.d*14,sy=alp.y-24,x=Math.round(sx+(fx-sx)*k),y=Math.round(sy+(fy-sy)*k-Math.sin(k*Math.PI)*7);
+    R(x-2,y-1,5,3,'#4a7a32');R(x-1,y-2,3,5,'#4a7a32');R(x-1,y-1,3,3,'#b8e0a8');R(x-1,y-1,1,1,'#fffdf7');}
+  else if(G.t>=.8&&G.t<3.8){const n=Math.min(4,Math.floor((G.t-.8)*2)),s=G.t>3.3;   /* runs down, then it is gone */
+    if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
+    R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
+window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+40,alp.y);};   // automated checks
 window.__trac={tight:(x,y)=>blocked(x,y)&&tracTight(x,y),at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
