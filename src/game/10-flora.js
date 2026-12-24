@@ -51,16 +51,44 @@ function flFree(x,y,m){
   if(ALP_FEED_ON&&Math.abs(x-ALP_BOWL.x)<20&&y>ALP_BOWL.y-14&&y<ALP_BOWL.y+22)return false;   /* Mochi's trough (10-alpaca.js) */
   if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;
   return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<FL_GAP);}
-function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x1),ay=clamp(av.y,FL_ZONE.y0,FL_ZONE.y1);
-  for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=4)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=4){if(!flFree(x,y,m))continue;const d=Math.hypot(x-ax,y-ay);if(d<bd){bd=d;best=[x,y];}}
+/* the free spot nearest to a point: the point itself where it is free */
+function flNear(m,ax,ay){ax=Math.round(clamp(ax,FL_ZONE.x0,FL_ZONE.x1));ay=Math.round(clamp(ay,FL_ZONE.y0,FL_ZONE.y1));if(flFree(ax,ay,m))return [ax,ay];
+  let best=null,bd=1e9;for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=2)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=2){const d=Math.hypot(x-ax,y-ay);if(d<bd&&flFree(x,y,m)){bd=d;best=[x,y];}}
   return best;}
-function flSow(k){const f=floraBy(k),w=wallet(),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||w.n<f.seed)return false;
-  const s=flSpot(m);if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
-  w.n-=f.seed;saveWallet();
-  gGo(s[0],s[1]+5,()=>{av.back=true;const q={k,x:s[0],y:s[1],t:flNow(),b:0,w:0};m.p.push(q);flSave();sqHit('fl'+q.x+','+q.y,-1.2);   // the sprout pops up
-    for(let n=0;n<6;n++)spawn({kind:'puff',x:s[0]+(Math.random()*12-6),y:s[1]+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
-    vgSayAt(s[0],s[1]-8,flName(k)+', grown in '+vgTime(f.ms));});
-  return true;}
+/* ---- you choose the spot (Sisi, 24 Dec 2026: "sollte man vorher auswählen können, wo man die sät") ----
+   After picking a seed the view glides to the meadow and the plant hovers there over a dashed footprint. Tap where it should
+   grow, or drag it there and let go: you walk over and sow it. It is paid for only when it is in the ground. The Plant
+   button is a × meanwhile (Escape too). flPut: {k,x,y, pid while a finger is down, go once you are on your way} */
+let flPut=null;
+function flPutStart(k){const f=floraBy(k),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||wallet().n<f.seed)return false;
+  const far=av.y>FL_ZONE.y1+20,s=flNear(m,far?72:av.x+(av.x<120?24:-24),far?300:av.y);   /* beside you, or on the open grass left of the fountain */
+  if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
+  flPut={k,x:s[0],y:s[1]};flPull=null;scrollFling=null;try{Sfx.lift();}catch(e){}buzz('tap');return true;}
+function flPutStop(){if(!flPut)return;flPut=null;try{Sfx.tick(.3);}catch(e){}}
+function flPutMove(e){const s=flNear(flMine(),e.clientX/S-VX,e.clientY/S+camR-OY);if(!s)return;const d=flPut;
+  if(Math.hypot(s[0]-(d.lx||d.x),s[1]-(d.ly||d.y))>=10){d.lx=s[0];d.ly=s[1];try{Sfx.tick(.2);}catch(er){}}d.x=s[0];d.y=s[1];}
+/* the first look at every touch in the garden (beginTravelTouch): true = the seed took it */
+function flPutDown(e){if(!flPut)return false;if(flPut.go){flPut=null;return false;}if(!e.isPrimary)return true;
+  flPut.pid=e.pointerId;flPutMove(e);try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+cvs.addEventListener('pointermove',e=>{if(flPut&&!flPut.go&&(flPut.pid===e.pointerId||flPut.pid===undefined&&e.pointerType==='mouse'))flPutMove(e);});
+cvs.addEventListener('pointerup',e=>{if(!flPut||flPut.go||flPut.pid!==e.pointerId)return;flPutMove(e);flSow();});
+cvs.addEventListener('pointercancel',e=>{if(flPut&&flPut.pid===e.pointerId)flPut.pid=undefined;});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&flPut&&!flPut.go)flPutStop();});
+function flPutTick(){const d=flPut;if(!d)return;if(scene!=='garden'||visiting||!home||arr){flPut=null;return;}
+  if(d.go){if(!av.target&&++d.idle>20)flPut=null;return;}   /* on the way, but something else came up: let go */
+  const goal=clamp((FL_ZONE.y0+FL_ZONE.y1)/2+OY-H*.46,0,Math.max(0,TH-H));browseY=camY+=Math.abs(goal-camY)<.5?goal-camY:(goal-camY)*.14;}
+function flSow(){const d=flPut,m=flMine(),{k,x,y}=d;d.go=true;d.idle=0;tapInView();buzz('drop');
+  const side=[av.x<x?-14:14,av.x<x?14:-14].find(a=>!blocked(x+a,y+1)&&!isWater(x+a,y+1));   /* you stand beside it, so you see the sprout come up */
+  gGo(x+(side||0),y+(side?1:5),()=>{const w=wallet(),f=floraBy(k);if(flPut===d)flPut=null;if(visiting||m.p.length>=FL_MAX||w.n<f.seed||!flFree(x,y,m))return;w.n-=f.seed;saveWallet();
+    if(side)av.dir=-Math.sign(side);else av.back=true;const q={k,x,y,t:flNow(),b:0,w:0};m.p.push(q);flSave();sqHit('fl'+q.x+','+q.y,-1.2);   // the sprout pops up
+    for(let n=0;n<6;n++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
+    vgSayAt(x,y-8,flName(k)+', grown in '+vgTime(f.ms));});}
+/* the plant in your hand: full grown, so you see how it will look there, bobbing over its footprint */
+function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go?0:2+(Math.sin(t*5)>0?1:0);
+  return [{y:y-.1,d:()=>{g.globalAlpha=.25;ell(x,y+1,10,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,11,5,'#fffdf7');if(d.go)return;
+    g.save();g.translate(0,-up);drawPlant(flObj({k:d.k,x,y,t:0,b:0,w:0},'put'),t);g.restore();}}];}
+window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
+window.__flPut=()=>flPut&&{k:flPut.k,x:flPut.x,y:flPut.y,go:!!flPut.go};
 const flGap=()=>!visiting&&toolLv('can')>=3?FL_WATER_GAP/2:FL_WATER_GAP;   /* the watering can's level 3: twice as often */
 function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   if(flProg(q)>=1){vgSayAt(q.x,q.y-24,flName(q.k));return;}
@@ -78,8 +106,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
-  if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
+function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
+  if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
@@ -145,10 +173,24 @@ function openFloraSeeds(){
     b.setAttribute('aria-label',flName(f.k)+', '+f.seed+' coins, grows in '+vgTime(f.ms));
     const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',flName(f.k)),pgEl('span','','Grows in '+vgTime(f.ms)));
     const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(f.seed)));pr.firstChild.className='ci';
-    b.append(flIcon(f.k),tx,pr);b.onclick=()=>{vgClose();flSow(f.k);};box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent=full?'The meadow is full. Tap a grown plant twice to pull it up.':coins<FLORA[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It grows where you stand. Water it to speed it up.';
+    b.append(flIcon(f.k),tx,pr);b.onclick=()=>{vgClose();flPutStart(f.k);};box.appendChild(b);});
+  vgM.querySelector('#vegN').textContent=full?'The meadow is full. Tap a grown plant twice to pull it up.':coins<FLORA[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'Pick one, then tap where it should grow.';
   vgM.classList.add('show');}
 // for the tests
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
+
+/* ================= the Plant button (Sisi, 24 Dec 2026: planting was "zu dolle versteckt oben" in + Add) =================
+   A tulip sticker beside the map, always there in your own garden; it opens the seed card. The vegetable bed is only for food. */
+const flBtn=document.createElement('button');flBtn.type='button';flBtn.id='bPlant';flBtn.hidden=true;flBtn.title='Plant';flBtn.setAttribute('aria-label','Plant');
+flBtn.onclick=()=>{if(flPut&&!flPut.go){flPutStop();return;}flPut=null;openFloraSeeds();};document.body.appendChild(flBtn);
+const FL_BTN_ART=P=>{   /* a tulip in a little mound of soil; made into a sticker with the others (12-polish.js) */
+  P(4,12,8,1,'#a06c48');P(3,13,10,1,'#8a5a3c');P(2,14,12,1,'#8a5a3c');P(5,13,2,1,'#6e4632');P(10,14,2,1,'#6e4632');
+  P(7,6,2,6,'#2f7a3a');P(3,7,1,2,'#4f9e43');P(4,8,1,2,'#4f9e43');P(5,9,2,2,'#3c8a3a');P(12,6,1,2,'#4f9e43');P(11,7,1,2,'#4f9e43');P(9,8,2,2,'#3c8a3a');
+  P(5,1,6,4,'#e8506c');P(5,0,1,1,'#e8506c');P(7,0,2,1,'#e8506c');P(10,0,1,1,'#e8506c');P(6,5,4,1,'#c9384e');P(10,2,1,3,'#c9384e');P(6,1,1,3,'#ff8fa6');};
+/* every frame (13-loop.js): only in your own garden, and not while you move things (the Store box stands there) */
+function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!moving;if(flBtn.hidden!==h)flBtn.hidden=h;
+  const x=!!flPut&&!flPut.go;if(flBtn.classList.contains('put')!==x){flBtn.classList.toggle('put',x);flBtn.title=x?'Put it back':'Plant';flBtn.setAttribute('aria-label',flBtn.title);}
+  flPutTick();}
+const FL_X_ART=P=>{for(let i=0;i<9;i++){P(3+i,3+i,3,2,'#fffdf7');P(11-i,3+i,3,2,'#fffdf7');}};   /* the × while you choose a spot */

@@ -130,6 +130,7 @@ const HUD_ART={
     const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
   css.textContent=t;document.head.appendChild(css);})();
 // the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with
 // more room between them. The size is a whole number of screen pixels per sticker pixel (18 of them), so they never blur:
@@ -187,9 +188,6 @@ const HELP_LINKS={
    the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
    give it a drawing in ADD_ART. */
 const ADD_ART={
-  aPlant:['Plant',P=>{   /* a tulip */
-    P(7,8,2,7,'#3c8a3a');P(3,10,4,2,'#6bb35c');P(4,9,2,1,'#8fd17c');P(9,11,4,2,'#6bb35c');P(10,10,2,1,'#8fd17c');
-    P(4,2,8,6,'#e8506c');P(5,1,2,1,'#e8506c');P(9,1,2,1,'#e8506c');P(5,8,6,1,'#c9384e');P(5,2,2,3,'#ff8fa6');P(7,0,2,3,'#e8506c');P(10,3,1,4,'#c9384e');}],
   aTodo:['To-do',P=>{   /* a paper note on a peg */
     P(3,3,10,12,'#fffdf7');P(3,14,10,1,'#e6d0a8');P(12,4,1,10,'#e6d0a8');P(6,0,4,5,'#a06c48');P(6,0,4,1,'#c9925e');
     P(5,7,6,1,'#5a5560');P(5,9,5,1,'#5a5560');P(5,11,6,1,'#5a5560');}],
@@ -200,9 +198,10 @@ const ADD_ART={
     P(2,8,12,7,'#f6e7c8');P(2,8,12,1,'#fffdf7');P(11,9,3,6,'#e6d0a8');
     for(let i=0;i<7;i++)P(1+i,7-i,14-2*i,1,i%2?'#d9644a':'#c9503a');P(11,2,2,4,'#9a5a46');
     P(6,11,4,4,'#4f8a5a');P(6,11,4,1,'#6fae7c');P(3,10,2,2,'#9fd4e8');P(11,10,2,2,'#9fd4e8');}],
-  aStyle:['Style',P=>{   /* a paint palette with four dabs (10-style.js) */
-    P(3,3,10,1,'#c69f72');P(2,4,12,8,'#dfa868');P(3,12,9,1,'#dfa868');P(4,13,5,1,'#dfa868');P(13,5,1,6,'#c69f72');P(3,12,9,1,'#c99b5c');
-    P(4,5,2,2,'#f4a7b9');P(7,4,2,2,'#9fc4ef');P(10,5,2,2,'#84bc52');P(4,8,2,2,'#c9a6e8');P(9,9,3,3,'#f6ead2');P(10,10,1,1,'#c99b5c');P(4,5,1,1,'#fffdf7');P(7,4,1,1,'#fffdf7');}],
+  aStyle:['Style',P=>{   /* a house, half cottage, half neon: the garden changes its style (Sisi, 24 Dec 2026, variant B) */
+    P(1,7,7,1,'#d9483b');P(2,6,6,1,'#d9483b');P(3,5,5,1,'#d9483b');P(4,4,4,1,'#d9483b');P(5,3,3,1,'#d9483b');P(6,2,2,1,'#d9483b');
+    P(8,2,2,1,'#6a3aa0');P(8,3,3,1,'#6a3aa0');P(8,4,4,1,'#6a3aa0');P(8,5,5,1,'#6a3aa0');P(8,6,6,1,'#6a3aa0');P(8,7,7,1,'#ff5fa8');
+    P(2,8,6,7,'#fffdf7');P(8,8,6,7,'#221a42');P(4,10,2,2,'#4b9bd6');P(10,10,2,2,'#ff5fa8');P(6,12,4,3,'#8a5a36');P(8,12,2,3,'#a8e0da');P(2,15,12,1,'#3c8a3a');P(7,2,2,13,'#2a2430');P(7,1,2,1,'#ffd23f');}],
   aPath:['Paths',P=>{P(1,3,6,13,'#dab78c');P(6,3,1,13,'#caa476');P(6,9,9,5,'#dab78c');P(6,13,9,1,'#caa476');P(3,6,1,1,'#caa476');P(10,11,2,1,'#caa476');P(0,0,16,3,'#8fd17c');P(9,4,6,4,'#8fd17c');}],
   aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
     P(1,7,10,1,'#c9925e');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');

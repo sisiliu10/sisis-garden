@@ -60,7 +60,7 @@ def visitor_read_only(pw, chk, device):
 
 
 def sow_and_water(pw, chk, device):
-    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): Add -> Sow a plant -> a seed; it goes into the lawn where
+    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): the Plant button -> a seed; it goes into the lawn where
     # you stand and grows on its own; watering takes a third off the time left; a grown one is pulled up with two taps
     c = Ctx(pw, device); pg = c.pg
     me = uid("sow")
@@ -74,16 +74,37 @@ def sow_and_water(pw, chk, device):
         c.home(); pg.wait_for_timeout(1200)   # a new gardener lands in Sisi's garden first
         pg.evaluate("()=>window.__noGroundCoins()")
         chk("no project labels or skill beds in a new garden", pg.locator(".plabel, .lbl").filter(has_text=re.compile("NEW SEED")).count() == 0 and F()["n"] == 0, str(F()))
+        # the Plant button at the bottom beside the map (Sisi, 24 Dec 2026: "zu dolle versteckt oben"), no Plant in + Add any more
+        plant, box = c.btn("Plant"), lambda i: pg.evaluate("i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}", i)
+        P, M, C = box("bPlant"), box("mapBtn"), box("bShop")
+        chk("the Plant button stands beside the map, clear of its neighbours", seen(plant) and P[2] <= M[0] and P[0] >= C[2] and P[3] <= pg.viewport_size["height"], str((P, M, C)))
+        c.press(c.btn("Add")); pg.wait_for_timeout(400)
+        chk("+ Add has no Plant any more", pg.locator("#addM.show").count() == 1 and pg.locator("#aPlant").count() == 0)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        if pg.locator("#addM.show").count(): pg.locator("#addM").click(position={"x": 5, "y": 5}); pg.wait_for_timeout(400)
         for _ in range(3):
-            c.press(c.btn("Add")); wait_seen(pg, c.btn("Sow a plant"), 4000)
-            chk_add = seen(c.btn("Sow a plant")) and not seen(pg.get_by_role("button", name="Add Project")) and not seen(pg.get_by_role("button", name="Add Skill"))
-            c.press(c.btn("Sow a plant"))
+            c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
-            pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
-        chk("+ Add offers Sow a plant (no Add Project, no Add Skill)", chk_add)
+        chk("the Plant button opens the seeds", F()["open"])
         coins = F()["coins"]
-        c.press(pg.locator("#vegL button[data-k=toadstool]"))
-        ok = wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
+        # you choose the spot (Sisi, 24 Dec 2026): the plant hovers over the meadow until you tap or drop it somewhere
+        T = lambda: pg.evaluate("()=>window.__flPut()")
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        chk("picking a seed sows nothing yet: it waits for a spot, nothing paid", T() and not T()["go"] and F()["n"] == 0 and F()["coins"] == coins, str((T(), F())))
+        c.press(c.btn("Put it back")); pg.wait_for_timeout(300)
+        chk("the x puts the seed back for free", T() is None and F()["n"] == 0 and F()["coins"] == coins and seen(plant), str(F()))
+        c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000)
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__garden(120,258)")); pg.wait_for_timeout(150)
+        a = T(); chk("a tap on the fountain takes the nearest free grass", a and pg.evaluate("a=>window.__flFreeAt(a.x,a.y)", a), str(a))
+        pg.wait_for_timeout(200); pg.keyboard.press("Escape")
+        wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
+        c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000); coins = F()["coins"]
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__garden(60,290)"))
+        ok = wait_text_fn(pg, lambda: F()["n"] == 2, 9000)
+        spot = F()["plants"][-1]; chk("it grows exactly where you tapped", ok and abs(spot["x"] - 60) <= 1 and abs(spot["y"] - 290) <= 1, str(spot))
+        pg.evaluate("()=>window.__flDrop(0)"); ok = ok and F()["n"] == 1   # the first one goes, the rest of the journey looks at one plant
         chk("a seed goes into the lawn and costs its price", ok and F()["coins"] == coins - 2 and F()["plants"][0]["k"] == "toadstool", str(F()))
         if not ok: return
         chk("it says when it will be grown", tag("grown in"))
@@ -903,6 +924,36 @@ def tractor(pw, chk, device):
         me = T("me"); chk("you stand beside it", 5 < abs(me[0] - a1[0]) + abs(me[1] - a1[1]) < 40, str(me))
         pg.wait_for_timeout(2500); pg.reload(); pg.wait_for_timeout(3500)
         chk("after a reload it is still parked there", T("at") == a1, f"{a1} {T('at')}")
+    finally:
+        c.close()
+
+
+def tractor_mochi(pw, chk, device):
+    """Driving into Mochi (Sisi, 24 Dec 2026: a gag): the tractor bounces back, Mochi spits, then trots off and you drive on."""
+    c = Ctx(pw, device); pg = c.pg; T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
+    gag = lambda: pg.evaluate("()=>window.__alpGag()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
+        c.point(*T("spot"))
+        if not wait_text_fn(pg, lambda: T("on"), 12000): chk("in the tractor", False); return
+        pg.evaluate("()=>{window.__alpSpot();window.__alpBeside(70);}"); pg.wait_for_timeout(1500)
+        if c.mobile: c.point(*pg.evaluate("()=>window.__alpBeside(70)"))
+        else: pg.keyboard.down("ArrowRight")
+        hit = wait_text_fn(pg, lambda: gag() is not None, 4000)
+        if not c.mobile: pg.keyboard.up("ArrowRight")
+        chk("drive into Mochi: something happens", hit, str(gag()))
+        x0 = T("me")[0]; pg.wait_for_timeout(450)
+        chk("the tractor bounces back", T("me")[0] < x0 + 1, f"{x0} {T('me')}")
+        chk("Mochi spits and it lands", wait_text_fn(pg, lambda: (gag() or {}).get("ph", 0) >= 2 and gag()["spit"], 3000), str(gag()))
+        chk("then it is over and you still sit in the tractor", wait_text_fn(pg, lambda: gag() is None, 8000) and T("on"))
+        # Mochi is solid (Sisi, 24 Dec 2026): keep pushing, also right after the gag, and you are never inside it
+        pg.evaluate("()=>{window.__inn=0;const f=()=>{if(window.__alpIn())window.__inn++;if(window.__inn>=0)requestAnimationFrame(f)};window.__alpBeside(70);f();}")
+        if c.mobile:
+            for _ in range(6): c.point(*pg.evaluate("()=>window.__alpPt(50)")); pg.wait_for_timeout(1000)
+        else:
+            pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(6000); pg.keyboard.up("ArrowRight")
+        chk("you never drive through Mochi", pg.evaluate("()=>window.__inn") == 0, str(pg.evaluate("()=>window.__inn")))
     finally:
         c.close()
 
@@ -1877,6 +1928,8 @@ JOURNEYS = [
     ("P egg", egg, PHONE),
     ("D tractor", tractor, DESKTOP),
     ("P tractor", tractor, PHONE),
+    ("D tractor mochi", tractor_mochi, DESKTOP),
+    ("P tractor mochi", tractor_mochi, PHONE),
     ("D drive", drive, DESKTOP),
     ("P drive", drive, PHONE),
     ("D toys", toys, DESKTOP),
@@ -2998,8 +3051,9 @@ def move_things(pw, chk, device):
         spot0 = pg.evaluate("()=>window.__arr.spots('flam')[0]")
         pg.evaluate("()=>window.__avAt(%d,%d)" % (spot0[0], spot0[1] - 30)); pg.wait_for_timeout(900)
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
-        chk("the Add card offers Move things", seen(c.btn("Move things")))
-        c.press(c.btn("Move things"))
+        chk("the Add card has no Move button (Sisi, 24 Dec 2026)", not seen(c.btn("Move things")))
+        pg.evaluate("()=>document.getElementById('addM').classList.remove('show')"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>window.__arr.start()")
         chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Drag a thing, or tap it."), 3000))
         sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", spot0); c.point(sx, sy); pg.wait_for_timeout(300)
         chk("tapping the flamingo picks it up", (pg.evaluate("()=>window.__arr.state().hold") or {}).get("id") == "flam", str(pg.evaluate("()=>window.__arr.state()")))
@@ -3400,10 +3454,9 @@ def garden_style(pw, chk, device):
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
         chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
-        # templates, then mix (Sisi, 17 Dec 2026): one part from another style you own
+        # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button.gsmini[data-p=s][data-k=gscot]")); pg.wait_for_timeout(900)
-        chk("the mix row swaps only the sky: still Classic, the backdrop is Cottagecore's", G() == "" and pg.evaluate("()=>window.__gstyle.parts()") == "s:gscot" and sky() == after, str(sky()))
+        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
     finally:
         c.close()
 
@@ -3681,3 +3734,82 @@ def alpaca_trough(pw, chk, device):
 
 
 # off since 24 Dec 2026 (Sisi: feeding out, only riding): JOURNEYS += [("D alpaca trough", alpaca_trough, DESKTOP), ("P alpaca trough", alpaca_trough, PHONE)]
+
+
+def book_cover(pw, chk, device):
+    """Sisi, 24 Dec 2026: "the covers load quite slowly when I click on one specific book". The opened book shows the
+    shelf's cover at once, the sharper big one (slow here on purpose) is laid over it later; without a big one it stays."""
+    import json, struct, zlib, urllib.parse as up
+    def png(w, h, rgb):
+        ch = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+        return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", zlib.compress((b"\0" + bytes(rgb) * w) * h)) + ch(b"IEND", b"")
+    c = Ctx(pw, device); pg = c.pg
+    held = []
+    def cover(r):
+        u = r.request.url
+        if "-L.jpg" not in u: r.fulfill(status=200, body=png(180, 270, (200, 60, 60)), content_type="image/png")
+        elif "/102-" in u: r.fulfill(status=404, body="")
+        else: held.append(r)
+    def search(r):   # typing "First" or "Second" finds that book with its cover
+        q = up.parse_qs(up.urlparse(r.request.url).query).get("q", [""])[0]
+        docs = [{"title": q, "author_name": ["A. Writer"], "cover_i": {"First": 101, "Second": 102}[q]}] if q in ("First", "Second") else []
+        r.fulfill(status=200, body=json.dumps({"docs": docs}), headers={"content-type": "application/json", "access-control-allow-origin": "*"})
+    try:
+        pg.route("**/openlibrary.org/**", search)
+        pg.route("**/covers.openlibrary.org/**", cover)
+        c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        for ti in ("Second", "First"):
+            pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
+        chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))
+        top = "()=>{const e=document.querySelector('.bk3.big'),i=e&&[...e.querySelectorAll('img.ci')].filter(x=>x.naturalWidth);return e?{real:e.classList.contains('real'),blank:e.classList.contains('ld'),w:i.length?i[i.length-1].naturalWidth:0}:null}"
+        c.press(pg.get_by_title("First, A. Writer")); pg.wait_for_timeout(250)
+        a = pg.evaluate(top)
+        chk("the opened book shows its cover at once, the big one still loading", held and a and a["real"] and not a["blank"] and a["w"] == 180, str(a))
+        for r in held: r.fulfill(status=200, body=png(500, 750, (60, 60, 200)), content_type="image/png")
+        pg.wait_for_timeout(500); b = pg.evaluate(top)
+        chk("then the sharp one lies on top", b and b["real"] and b["w"] == 500, str(b))
+        c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Second, A. Writer")); pg.wait_for_timeout(500); d = pg.evaluate(top)
+        chk("without a big cover the shelf's one stays", d and d["real"] and not d["blank"] and d["w"] == 180, str(d))
+    finally:
+        c.close()
+
+
+def book_text(pw, chk, device):
+    """Sisi, 24 Dec 2026: "book descriptions also load too slowly". Open Library's text is fetched while the shelf is open and
+    shows at once; the AI (here: 4 s) tidies it up for the next look, not under your eyes."""
+    import json, urllib.parse as up
+    c = Ctx(pw, device); pg = c.pg
+    raw = "The story of a girl and the garden behind her house. It is about the summer in which she learns to wait."
+    asked = []; ready = []
+    def ol(r):
+        u = up.urlparse(r.request.url); q = up.parse_qs(u.query)
+        if u.path.startswith("/works/"): asked.append(1); j = {"description": raw}
+        elif "q" in q: j = {"docs": [{"title": q["q"][0], "author_name": ["A. Writer"]}]}
+        else: j = {"docs": [{"key": "/works/OL1W", "first_publish_year": 1999}] if ready else []}
+        r.fulfill(status=200, body=json.dumps(j), headers={"content-type": "application/json", "access-control-allow-origin": "*"})
+    try:
+        pg.route("**/openlibrary.org/**", ol)
+        c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        shelf = lambda: c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        # added while nothing is known about it yet: no description
+        pg.evaluate("()=>{window.__book={describe:async()=>({ds:''})}}")
+        shelf(); pg.locator("#bkT").fill("Waiting"); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(800)
+        # another day (the page is opened again): now there is a text
+        ready.append(1); pg.reload(); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:'Tidy text.'}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
+        shelf(); wait_seen(pg, pg.locator("#booksM.show .slot .bk3"), 8000); pg.wait_for_timeout(700)
+        chk("the open shelf fetches the text ahead, without the AI", asked and pg.evaluate("()=>window.__aiN") == 0, str(asked))
+        c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(300)
+        ds = lambda: pg.locator("#booksM .ds").inner_text()
+        chk("the opened book shows its description at once", ds() == raw, ds())
+        pg.wait_for_timeout(4300)
+        chk("it doesn't change while you read", ds() == raw, ds())
+        c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(200)
+        chk("the next look has the tidied text", ds() == "Tidy text." and pg.evaluate("()=>window.__aiN") == 1, ds())
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D book text", book_text, DESKTOP), ("P book text", book_text, PHONE)]
+JOURNEYS += [("D book cover", book_cover, DESKTOP), ("P book cover", book_cover, PHONE)]
