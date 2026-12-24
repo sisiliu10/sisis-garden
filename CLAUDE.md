@@ -43,6 +43,7 @@ login: Supabase. Email: Resend.
 - World map (`07-worldmap.js`, Sisi 24 Dec 2026): 200 x 166, garden in the middle, forest west, café east, arcade south, mountains north; signs always under their place; move a place in `WM_OFF` (its lights come along) plus its sign in `WM_PLACES`.
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
+- Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
@@ -115,7 +116,7 @@ login: Supabase. Email: Resend.
 - Plants you sow (`10-flora.js`): the tulip button at the bottom beside the map (`#bPlant`, own garden only; Sisi, 24 Dec 2026: "zu versteckt oben",
   so no Plant in "+ Add"; the vegetable bed is only for food) opens "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins). You choose the
   spot (Sisi, same evening): the plant hovers over the meadow (`flPut`), tap or drag it to where it grows (nearest free spot in
-  `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
+  `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; a grown one stays when tapped, you walk over; only its shovel bubble (`flDig`, 5 s) takes it out (Sisi, 24 Dec 2026: plants vanished);
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
 - Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
   13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row

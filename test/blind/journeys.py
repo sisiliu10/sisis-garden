@@ -119,9 +119,12 @@ def sow_and_water(pw, chk, device):
         chk("after its time it is grown", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] >= 1, 3000), str(F()))
         pg.wait_for_timeout(3200)
         c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
-        chk("a grown plant: the first tap says its name", tag("Tap again"))
-        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
-        chk("the second tap pulls it up", wait_text_fn(pg, lambda: F()["n"] == 0, 8000), str(F()))
+        pg.wait_for_timeout(300); c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(2500)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(1500)
+        chk("a grown plant stays however often you tap it (Sisi, 24 Dec 2026)", F()["n"] == 1, str(F()))
+        dig = pg.evaluate("()=>window.__flDig()"); chk("standing at it, a shovel bubble shows", bool(dig))
+        c.point(*dig)
+        chk("only the shovel takes it out", wait_text_fn(pg, lambda: F()["n"] == 0, 3000), str(F()))
     finally:
         c.close()
 
@@ -3764,7 +3767,7 @@ def book_cover(pw, chk, device):
         pg.route("**/openlibrary.org/**", search)
         pg.route("**/covers.openlibrary.org/**", cover)
         c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
-        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        c.point(*pg.evaluate("()=>window.__room(50,20)"))   # the books above the desk (24 Dec 2026) open the same shelf
         for ti in ("Second", "First"):
             pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
         chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))

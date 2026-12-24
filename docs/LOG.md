@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: Bücherwand im Häuschen
+- Sisi: "Bücherregal bisschen prominenter", aus drei Bildern "Bücherwand" gewählt. Hohes Regal bis unter die Lichterkette, dazu ein Teil über dem Schreibtisch (`shelfItems` in `03-cottage.js`); beide öffnen die Bücher.
+- Es stehen die eigenen Bücher darin, das gerade gelesene mit dem Cover nach vorn, sonst füllen neutrale. Mit Poster ist der Wandteil kürzer.
+- Annahme: wer das Regal verschiebt, behält den Teil über dem Tisch an der Wand.
+
+## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
+- Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
+
 ## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
 - Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
 - Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.
