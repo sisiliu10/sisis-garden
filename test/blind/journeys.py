@@ -1549,6 +1549,7 @@ def password_login(pw, chk, device):
             and pg.locator("#gBoxes .gbx").count() == 6 and pg.locator("#gTok").get_attribute("maxlength") == "6" and seen(pg.get_by_text("You’ve got mail!")))
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
+        wait_text_fn(pg, lambda: pg.evaluate("()=>document.activeElement.id") == "gTok", 2000)   # the field takes the keys 50 ms after it shows
         pg.keyboard.type("12")
         chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""), pg.evaluate("()=>[document.activeElement.id,document.getElementById('gTok').value,[...document.querySelectorAll('#gBoxes .gbx')].map(b=>b.innerText+'|'+b.className).join(',')].join(' / ')"))
         pg.keyboard.type("34"); pg.wait_for_timeout(1500)

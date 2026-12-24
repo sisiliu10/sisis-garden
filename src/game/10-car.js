@@ -279,7 +279,7 @@ const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y
    it would not fit through the gate. */
 let rigMemo=null;   /* while a path is planned (gGo) each spot is looked at once */
 const rigSolid=(x,y)=>{if(!rigMemo)return solidAt(x,y)||inPond(x,y,3);const k=x+','+y;let v=rigMemo.get(k);if(v===undefined){v=solidAt(x,y)||inPond(x,y,3);rigMemo.set(k,v);}return v;};
-function rigHits(x,y,w=24,u=5,d=1){
+function rigHits(x,y,w=22,u=4,d=1){
   let n=solidAt(x,y)?10:0;
   for(const id of BIG_IDS){if(id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id)))continue;
     const [ax,ay]=bigAnchor(id),f=BIG_FOOT[id];if(x+w>ax+f[0]&&x-w<ax+f[2]&&y+d>ay+f[1]&&y-u<ay+f[3])n++;}
@@ -351,5 +351,5 @@ function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagF
   else if(G.t>=.8&&G.t<3.8){const n=Math.min(4,Math.floor((G.t-.8)*2)),s=G.t>3.3;   /* runs down, then it is gone */
     if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
     R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
-window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+40,alp.y);};   // automated checks
+window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+6,alp.y);};   // automated checks
 window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks

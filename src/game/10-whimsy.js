@@ -24,10 +24,12 @@ function gGo1(tx,ty,cb){
   const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
   if(clear(av.x,av.y,tx,ty)){done();return;}
   const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;
-  let found=false;const esc=!!rigMemo&&!ok(av.x,av.y);   // a car standing close to something: the first steps may lead out of there
+  let found=false;
+  const rig=!!rigMemo,tight=(x,y)=>!rigWorse(av.x,av.y,x,y)&&!isWater(x,y);   /* tractor or car: the first steps, and if there is no roomy way all of it, may squeeze through */
+  for(const near of rig?[8,1e9]:[0]){if(found)break;prev.fill(-1);prev[si+sj*nx]=si+sj*nx;Q.length=1;
   for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(esc&&Math.hypot(a-si,b-sj)<8))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
+      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(rig&&Math.hypot(a-si,b-sj)<near&&tight(...P(a,b))))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}}
   if(!found){done();return;}
   const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
   const pts=[];let fx=av.x,fy=av.y,i=0;
