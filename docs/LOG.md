@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: der Farmweg ist eine gerade Linie
+- Sisi: "warum sieht mein weg da so off aus". Der verlegbare Weg liegt auf einem 6er-Raster, der feste Weg zwischen den Beeten lag 3 Pixel daneben. `pthDraw` zieht die Außenkanten über den Beeten jetzt mit; gespeicherte eigene Wege bleiben unverändert.
+
 ## 24 Dec 2026, abends: kein roher Code mehr in Buchbeschreibungen
 - Sisi (Bild von "Breakneck"): die KI hatte die Beschreibung als JSON geschickt, das Spiel zeigte und speicherte es roh. `bkPlain` holt nur den Text heraus, beim Empfangen und beim Laden, also auch bei schon gespeicherten Büchern. `functions/agents` kennt das Feld `description` jetzt auch (wirkt erst beim nächsten Deploy, nicht nötig für die Reparatur). Journey "book text".
 
