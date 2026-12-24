@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, spätabends: der Traktor sieht aus wie auf Sisis neuem Bild (live)
+- Sisi (Bild): "Traktor sollte eher so aussehen". Kirschrot, Gänseblümchen auf der Haube, brauner Sitz, cremefarbene Felgen und Grill, Lampe vorn. Aus dem Bild auf 55 x 37 Spielpixel übertragen, praktisch gleich groß wie vorher.
+- Annahme: die Farben aus ihrem Bild gelten (Garden 72 hat kein Kirschrot), das Lenkrad bleibt grau ohne schwarzen Rand.
+
 ## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
 - Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
 - Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.
