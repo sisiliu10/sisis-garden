@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10185],["08-ideas.js",10462],["09-cuelume.js",10599],["09-sound.js",12651],["10-play.js",12981],["10-fish.js",13603],["10-dogsheet.js",14045],["10-shiba.js",14047],["10-coins.js",14106],["10-paths.js",15033],["10-potion.js",15159],["10-car.js",15431],["10-toys.js",15767],["10-zoo.js",15946],["10-whimsy.js",16372],["10-veg.js",16721],["10-gift.js",17840],["10-hearts.js",17902],["10-letter.js",17968],["10-travel.js",18163],["10-flora.js",18344],["10-lawn.js",18540],["10-alpaca.js",18688],["03-barn.js",18919],["10-folk.js",19133],["10-town.js",19174],["10-serve.js",19312],["10-burger.js",19598],["10-house.js",21095],["10-style.js",21417],["10-cave.js",22985],["10-arcade.js",23210],["10-crush.js",23431],["10-twofold.js",23635],["10-claw.js",23951],["10-booth.js",24136],["10-coop.js",24283],["10-egg.js",24724],["10-hive.js",24836],["11-sfx.js",25018],["12-compost-chat.js",25313],["12-safety.js",25475],["12-pinboard.js",25565],["12-records.js",25644],["12-polish.js",25688],["12-likes.js",25865],["12-levels.js",25988],["12-juice.js",26112],["12-portal.js",26332],["12-first.js",26421],["13-loop.js",26545]],"gl":3,"b":29831};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8410],["07-thought2.js",8929],["07-voyage.js",9278],["07-group.js",9324],["08-garden.js",9499],["08-friendbook.js",10192],["08-ideas.js",10469],["09-cuelume.js",10606],["09-sound.js",12658],["10-play.js",12988],["10-fish.js",13610],["10-dogsheet.js",14052],["10-shiba.js",14054],["10-coins.js",14113],["10-paths.js",15040],["10-potion.js",15166],["10-car.js",15438],["10-toys.js",15774],["10-zoo.js",15953],["10-whimsy.js",16379],["10-veg.js",16728],["10-gift.js",17847],["10-hearts.js",17909],["10-letter.js",17975],["10-travel.js",18170],["10-flora.js",18351],["10-lawn.js",18547],["10-alpaca.js",18695],["03-barn.js",18926],["10-folk.js",19140],["10-town.js",19181],["10-serve.js",19319],["10-burger.js",19605],["10-house.js",21102],["10-style.js",21424],["10-cave.js",22992],["10-arcade.js",23217],["10-crush.js",23438],["10-twofold.js",23642],["10-claw.js",23958],["10-booth.js",24143],["10-coop.js",24290],["10-egg.js",24731],["10-hive.js",24843],["11-sfx.js",25025],["12-compost-chat.js",25320],["12-safety.js",25482],["12-pinboard.js",25572],["12-records.js",25651],["12-polish.js",25695],["12-likes.js",25872],["12-levels.js",25995],["12-juice.js",26119],["12-portal.js",26339],["12-first.js",26428],["13-loop.js",26552]],"gl":3,"b":29838};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798144348',
+      release: 'garden@1798144824',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798144348'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798144824'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4339,9 +4339,16 @@ const BKEY='garden-books', BK_MAX=1200;
 let books=null, bkTab='currently-reading';
 try{const b=JSON.parse(localStorage.getItem(BKEY));if(b&&Array.isArray(b.list))books=b;}catch(e){}
 const booksM=document.getElementById('booksM');
+// the AI sometimes answers with JSON ({"title":…,"description":"…"}): keep only the text, also in books saved before 24 Dec 2026, also when cut off
+function bkPlain(t){t=str(t,2000).trim();if(!/^(```\w*\s*)?[{\[]\s*["{]/.test(t))return t;
+  const m=t.match(/"(?:description|summary|text|ds)"\s*:\s*"((?:\\.|[^"\\])*)("?)/i);if(!m)return '';
+  let d=m[1];try{d=JSON.parse('"'+d.replace(/[\n\r\t]/g,' ')+'"');}catch(e){}
+  d=d.replace(/\s+/g,' ').trim();if(m[2])return d;
+  const i=d.search(/[.!?][^.!?]*$/);return i>40?d.slice(0,i+1):d.replace(/\s+\S*$/,'')+' …';}
+window.__bkPlain=bkPlain;
 function cleanBooks(b){
   if(!b||!Array.isArray(b.list)) return null;
-  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm,fv:clamp(Math.round(num(x.fv,0)),0,9)}))};
+  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:bkPlain(x.ds).slice(0,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm,fv:clamp(Math.round(num(x.fv,0)),0,9)}))};
 }
 books=cleanBooks(books);
 if(!books) books={saved:1,list:[]};
@@ -4471,7 +4478,7 @@ async function describeBook(bk){
     const first=ol&&ol.txt&&bkIsEn(ol.txt)?bkShort(ol.txt):'';
     if(first){bk.ds=first.slice(0,420);delete bk.pending;renderBooks();}   // read now; the tidied text comes with the next look, not under your eyes
     let ds='';const ai=window.__book&&window.__book.describe;
-    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
+    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=bkPlain(r.ds);}
     if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
     if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
     if(first){if(!visiting)saveBooks();return;}
@@ -29826,7 +29833,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798144348"></script>
+<script src="config.js?v=1798144824"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30001,7 +30008,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 21:32';
+  const BUILD = '24.12. 21:40';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31020,7 +31027,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:32';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:40';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
