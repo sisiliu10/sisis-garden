@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, Grill nach Sisis Bild
+- Sisi (Bild): "garden grills should look like this". Der Kugelgrill am Steg ist jetzt die schwarze Wanne im Holzgestell aus ihrem Bild: schräger Rost, Querstange, Griff, Glut (`GRILL_ART` in `10-fish.js`, 31 x 36, Garden 72). Ihr Bild hat etwa doppelt so feine Pixel; auf die Spielpixel neu gezeichnet, nicht verkleinert. Blumen, Erde und Rasen im Bild als Hintergrund gelesen, nicht übernommen.
+- Die Glut glimmt immer, beim Grillen lebhafter; nachts leuchtet sie, im Dezember Schnee auf den Pfosten. Der Grill ist größer, darum steht er 4 Pixel weiter links (`GRILL.x` 90); Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.
+
 ## 24 Dec 2026, Burgermeister-Insel raus
 - Sisi: "Bürgermeister Insel bitte raus". `BURGER_OFF` (oben in `03-cottage.js`) nimmt die Kiosk-Insel samt Steg und Lichtern von der Weltkarte und den Ort aus `WM_PLACES`; `openBurgermeister()` tut nichts mehr, damit kein anderer Weg hinführt. Das Spiel ist ein Fenster, kein Ort, also kann kein Spielstand dort stehen. Code und lokale Punkte bleiben. Journey "burgermeister" auskommentiert.
 - Tests: `--quick` bis auf "map winter" und "cafe winter" grün; beide scheitern auf main genauso (nicht durch diese Änderung, offen).
