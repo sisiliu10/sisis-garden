@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",17982],["10-lawn.js",18136],["10-alpaca.js",18284],["03-barn.js",18514],["10-folk.js",18728],["10-town.js",18769],["10-serve.js",18907],["10-burger.js",19192],["10-house.js",20688],["10-style.js",21010],["10-cave.js",22589],["10-arcade.js",22814],["10-crush.js",23035],["10-twofold.js",23239],["10-claw.js",23555],["10-booth.js",23740],["10-coop.js",23887],["10-egg.js",24328],["10-hive.js",24440],["11-sfx.js",24622],["12-compost-chat.js",24911],["12-safety.js",25073],["12-pinboard.js",25167],["12-records.js",25246],["12-polish.js",25290],["12-likes.js",25511],["12-levels.js",25634],["12-juice.js",25758],["12-portal.js",25961],["12-first.js",26050],["13-loop.js",26174]],"gl":3,"b":29456};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2007],["03-arcroom.js",2197],["03-treehouse.js",2601],["03-forest.js",2741],["03-cafe.js",3471],["03-cafe-art.js",4943],["03-cafe-yard.js",5444],["03-focus.js",5731],["04-quiz.js",6001],["04-games.js",6650],["04-party.js",6851],["04-hang.js",6975],["04-slf.js",7085],["04-draw.js",7186],["05-live.js",7389],["06-ui.js",7494],["07-world.js",7763],["07-worldmap.js",8143],["07-thought.js",8374],["07-thought2.js",8893],["07-voyage.js",9242],["07-group.js",9288],["08-garden.js",9463],["08-friendbook.js",10152],["08-ideas.js",10429],["09-cuelume.js",10518],["09-sound.js",12570],["10-play.js",12898],["10-fish.js",13516],["10-dogsheet.js",13934],["10-shiba.js",13936],["10-coins.js",13995],["10-paths.js",14915],["10-potion.js",15041],["10-car.js",15313],["10-toys.js",15453],["10-zoo.js",15632],["10-whimsy.js",16058],["10-veg.js",16407],["10-gift.js",17508],["10-hearts.js",17570],["10-letter.js",17636],["10-travel.js",17831],["10-flora.js",17988],["10-lawn.js",18142],["10-alpaca.js",18290],["03-barn.js",18520],["10-folk.js",18734],["10-town.js",18775],["10-serve.js",18913],["10-burger.js",19199],["10-house.js",20695],["10-style.js",21017],["10-cave.js",22596],["10-arcade.js",22821],["10-crush.js",23042],["10-twofold.js",23246],["10-claw.js",23562],["10-booth.js",23747],["10-coop.js",23894],["10-egg.js",24335],["10-hive.js",24447],["11-sfx.js",24629],["12-compost-chat.js",24918],["12-safety.js",25080],["12-pinboard.js",25174],["12-records.js",25253],["12-polish.js",25297],["12-likes.js",25518],["12-levels.js",25641],["12-juice.js",25765],["12-portal.js",25968],["12-first.js",26057],["13-loop.js",26181]],"gl":3,"b":29475};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798118820',
+      release: 'garden@1798129813',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798118820'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798129813'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -82,6 +82,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233c8a3a'/%3E%3Crect x='7' y='5' width='2' height='8' fill='%235a3420'/%3E%3Crect x='5' y='3' width='6' height='4' fill='%23e8506c'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Sisi's Garden</title>
+<script>
+/* the iOS app from build 4 (24 Dec 2026): the garden runs to the screen's edges, only buttons and texts keep clear of the
+   Dynamic Island and the home bar (html.edge, --sat, --sab). The app sets __gardenEdge; older builds stay as they were. */
+if(window.__gardenEdge){document.documentElement.classList.add('edge');const m=document.querySelector('meta[name="viewport"]');m.setAttribute('content',m.getAttribute('content')+', viewport-fit=cover');}
+</script>
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2368,6 +2373,13 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 #companionTools:not([hidden]){padding-top:32px}
 #companionTools input{position:absolute;top:0;left:50%;transform:translateX(-50%);width:145px;text-align:center;background:transparent;color:#fffdf7;text-shadow:1px 2px #2a2430;border:0;font:600 16px 'Pixelify Sans',monospace}
 #companionTools input:focus{background:#2a2430}
+/* ---- the iOS app to the screen's edges (Sisi, 24 Dec 2026: "oben und unten so ein Streifen"): the picture runs under the
+   Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
+html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
+html.edge :is(.hud.r,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
+html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
+html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
+html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -3171,7 +3183,13 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
 function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:ARH+4,top:40,bot:64};   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
   if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
-function resize(){
+/* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */
+let SAT=0,SAB=0;const edgeProbe=document.documentElement.classList.contains('edge')?document.createElement('div'):null;
+if(edgeProbe){edgeProbe.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:0;visibility:hidden;pointer-events:none;border-top:var(--sat) solid;border-bottom:var(--sab) solid';document.body.appendChild(edgeProbe);
+  if(window.ResizeObserver)new ResizeObserver(()=>{const a=SAT,b=SAB;edgeRead();if((a!==SAT||b!==SAB)&&typeof started!=='undefined'&&started)resize();}).observe(edgeProbe,{box:'border-box'});}
+function edgeRead(){if(!edgeProbe)return;const c=getComputedStyle(edgeProbe);SAT=parseFloat(c.borderTopWidth)||0;SAB=parseFloat(c.borderBottomWidth)||0;}
+const satR=()=>Math.ceil(SAT/S),sabR=()=>Math.ceil(SAB/S);
+function resize(){edgeRead();
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
@@ -3200,7 +3218,7 @@ function resize(){
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
-  OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
+  OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(satR(),H-WORLD_H); TH=OY+WORLD_H+Math.ceil(((vw<=560?64:56)+SAB)/S); // room below the pond so the chat bar never hides it camR=-1;
   if(cvs.width!==W*HD)cvs.width=W*HD; if(cvs.height!==H*HD)cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
@@ -4033,7 +4051,7 @@ function hbRects(id,off){const o=off||hbOff(id);if(!o[0]&&!o[1])return CB[id].r;
 [['desk',1],['bed',2],['shelf',3],['rec',4],['ward',6]].forEach(([pc,i])=>{const o=HOBJ[i],bx=o.x,by=o.y,bb=o.box;
   Object.defineProperties(o,{x:{get:()=>bx+hbOff(pc)[0]},y:{get:()=>by+hbOff(pc)[1]},box:{get:()=>{const [dx,dy]=hbOff(pc);return [bb[0]+dx,bb[1]+dy,bb[2]+dx,bb[3]+dy];}}});});
 function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   // the forest is bigger than the screen
-  const top=Math.ceil(56/S),bot=Math.ceil(112/S),avail=H-top-bot;
+  const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),avail=H-top-bot;
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
   RX=Math.floor((W-RW)/2);
   if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
@@ -4163,7 +4181,7 @@ function promptPin(sx,sy){
   if(sx==null){if(promptEl.classList.contains('pin')){promptEl.classList.remove('pin');promptEl.style.left=promptEl.style.top='';}return;}
   if(!promptEl.classList.contains('pin'))promptEl.classList.add('pin');
   const w=promptEl.offsetWidth,h=promptEl.offsetHeight;
-  promptEl.style.left=Math.round(clamp(sx-w/2,6,Math.max(6,innerWidth-w-6)))+'px';promptEl.style.top=Math.round(clamp(sy-h-8,48,Math.max(48,innerHeight-h-70)))+'px';}
+  promptEl.style.left=Math.round(clamp(sx-w/2,6,Math.max(6,innerWidth-w-6)))+'px';promptEl.style.top=Math.round(clamp(sy-h-8,48+SAT,Math.max(48+SAT,innerHeight-h-70-SAB)))+'px';}
 promptEl.onclick=()=>{
   if(scene==='house'){ if(hroom===4)forestAct(); else if(houseNear) houseNear.act(); else if(!hroom) av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();
@@ -5507,7 +5525,7 @@ function exitForest(){
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 const wdLead=()=>10+Math.round(Math.max(0,H-160)*.12);   // you sit a little below the middle: more clearing and meadow ahead, less dense wood behind (Sisi, 12 Dec 2026)
-function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
+function forestOrigin(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
   RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
   RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 
@@ -6406,14 +6424,14 @@ const CF_VIEW_IN={x0:0,x1:CFW,y0:-150,y1:CF_TB+70};
 const cfTall=()=>true;   /* phone and computer alike (Sisi, 14 Dec 2026: the computer like the phone) */
 let CF_VIEW=CF_VIEW_OUT;   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeFoot(){return cafeDesk()?CF_HB:CF_TB;}   // where the house sits on a computer: as before the terrace came back
-function cafeView(top,bot){CF_VIEW=cfTall()?CF_VIEW_IN:CF_VIEW_OUT;if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
+function cafeView(top,bot){CF_VIEW=cfTall()?CF_VIEW_IN:CF_VIEW_OUT;if(innerWidth<=560)bot=Math.ceil((64+SAB)/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
   const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=cfTall()?W>=CFW:W>=CFW-6,fy=cfTall()?avail>=CF_VIEW.y1-CF_VIEW.y0:avail>=cafeFoot()+6+(cafeDesk()?0:-CF_TOPY);   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
-function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
+function cafeCamTick(dt){const V=cafeView(Math.ceil((56+SAT)/S),Math.ceil((112+SAB)/S)),a=cafeCamAim(V);
   if(!cfCam){cfBrowse=false;cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
   if(cfBrowse){cafeCamClamp(V,cfCam);return;}
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
@@ -6615,8 +6633,8 @@ function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,T=cfTh(),P=T.wall,Tm=T
 }
 /* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
    a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */
-function cafeUpperWall(t,nt){const top=-160,P=cfTh().wall,ink=CF_INK;
-  R(-10,top,CFW+20,top*-1+2,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
+function cafeUpperWall(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,P=cfTh().wall,ink=CF_INK;
+  R(-10,top,CFW+20,top*-1+2,P);if(SAT)R(-RX-2,top,W+4,-154-top,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
   R(-10,-6,CFW+20,2,cfTh().trim);R(-10,-4,CFW+20,4,P);   /* the picture rail where the old roof was */
   R(-10,top,CFW+20,6,cfTh().trim);   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
@@ -6638,7 +6656,7 @@ function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, pi
       ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
     else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
       [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}   /* a strawberry cake on a mint plate */
-function cafeUpperWall2(t,nt){const top=-160,ink=CF_INK;
+function cafeUpperWall2(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,ink=CF_INK;
   /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#17132e');X.globalAlpha=1;}
 }
@@ -10218,7 +10236,7 @@ function rebuildLabels(){
 function placeLabels(){Object.values(labels).forEach(el=>{el.style.left=snapPx(el._x-el.offsetWidth/2);});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabels());
 function layoutWorldUI(){
-  document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
+  document.getElementById('title').style.top=snapPx(Math.round(satR()+Math.max((OY-satR())*.42+10,innerWidth<=480?46/S:0))*S);
   const sy=snapPx((OY+398)*S);
 
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
@@ -10270,7 +10288,7 @@ function placeDialog(){
   dlg.classList.toggle('dock',dock);dlg.classList.toggle('dl',dock&&ax>innerWidth/2);dlg.classList.toggle('dr',dock&&ax<=innerWidth/2);
   const low=!dock&&ay<innerHeight*.5;
   dlg.classList.toggle('low',low);
-  dlg.style.top=dock?'60px':low?'':Math.max(56,Math.min(titleTop-6,(OY+114)*S-280))+'px';
+  dlg.style.top=dock?'60px':low?'':Math.max(56+SAT,Math.min(titleTop-6,(OY+114)*S-280))+'px';
 }
 function fmtAgo(ts){
   if(!ts) return 'not watered yet';
@@ -11083,7 +11101,7 @@ addEventListener('resize',()=>{if(wmM.classList.contains('show'))wmLayout();});
 // scene==='thought', gxK = which experiment, gxR = which room inside it.
 const GX_W=232,GX_H=200;
 let gxK=null,gxR='in',gxT=0,gxStep=0,gxLine='',gxBlind=0,gxColor=1,gxFact=0,gxAsked=false,gxOX=0,gxOY=0,gxSaid=0;
-function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-GX_H)/2));}
+function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46+satR(),Math.floor((H-GX_H)/2));}
 // boats on the main island that take you to the small islands
 const GX_DOOR={phil:{x:80,y:140,n:'To the Island of Thought Experiments',f:'#c9a6e8',b:'paper'},econ:{x:152,y:140,n:'To Economics Island',f:'#ffd23f',b:'leaf'}};
 function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}
@@ -11998,7 +12016,7 @@ function drawVoyFade(){if(voy&&voy.fade>0){g.globalAlpha=voy.fade;g.fillStyle='#
 // gardens/<uid>/x/grp-<gid>; the person who founds the group also stores its name there.
 const GRW=232,GRH=200,GR_GATE={x:116,y:188},GR_BOARD={x:200,y:46};
 let grpId=null,grpMembers=[],grpLoaded=0,grpBusy=false,grpT=0,grpSig='',grpOX=0,grpOY=0,grpMine=[],grpMode='';
-function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46,Math.floor((H-GRH)/2));}
+function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46+satR(),Math.floor((H-GRH)/2));}
 const grpOk=g=>typeof g==='string'&&/^[a-z0-9]{8}$/.test(g);
 function grpNewId(){const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
 function grpClean(d){d=d&&typeof d==='object'?d:{};return {meta:d.meta&&typeof d.meta==='object'?{n:str(d.meta.n,40),d:str(d.meta.d,120),by:str(d.meta.by,64),at:num(d.meta.at,0)}:null,
@@ -20554,7 +20572,7 @@ function focusArea(key){
   camXf=Math.max(0,(CW-W)/2);camR=-1;
   camY=key==='garden'?0:clamp(y+OY-H*(key==='farm'?.47:.42),0,Math.max(0,TH-H));
   /* a tall view shows the whole farm: the barn's weathervane and the catalogue stand stay in, the empty lawn below gives way (15 Dec 2026) */
-  if(key==='farm'&&H>=FARM_TOP_NEED)camY=clamp(Math.min(camY,FARM_TOP-8+OY),0,Math.max(0,TH-H));
+  if(key==='farm'&&H>=FARM_TOP_NEED+satR())camY=clamp(Math.min(camY,FARM_TOP-8+OY-satR()),0,Math.max(0,TH-H));
   if(!visiting){lastOutdoor=key;try{localStorage.setItem(travelKey(),key);}catch(e){}}   /* a visit never moves where you come home to */
 }
 function travelTo(key){
@@ -21662,9 +21680,10 @@ function closeServe(){if(!srv)return;cancelAnimationFrame(srv.raf);removeEventLi
 function srvFit(){if(!srv)return;const vw=innerWidth,vh=innerHeight,dpr=Math.max(1,Math.round(devicePixelRatio||1));
   /* 15 Dec 2026 (Sisi: "sieht auf mobile nicht gut aus"): the scale comes from the width, so the game fills a phone; the
      wall above the bubbles gives way when the screen is short (up to 70 px), the bands run to both edges */
-  let ps=Math.max(1,Math.floor(vw/SRV_W));while(ps>1&&Math.floor(vh/ps)<SRV_H-70)ps--;
+  let ps=Math.max(1,Math.floor(vw/SRV_W));while(ps>1&&Math.floor((vh-SAT-SAB)/ps)<SRV_H-70)ps--;
   srv.ps=ps;srv.k=ps*dpr;srv.W=Math.floor(vw/ps);srv.H=Math.floor(vh/ps);srv.ox=Math.floor((srv.W-SRV_W)/2);
-  srv.oy=srv.H>=SRV_H?Math.floor((srv.H-SRV_H)/2):Math.max(-70,srv.H-SRV_H);
+  srv.st=Math.ceil(SAT/ps);const h2=srv.H-srv.st-Math.ceil(SAB/ps);   /* st: rows under the Dynamic Island (the app), the awning runs on up there */
+  srv.oy=srv.st+(h2>=SRV_H?Math.floor((h2-SRV_H)/2):Math.max(-70,h2-SRV_H));
   srv.cv.width=srv.W*srv.k;srv.cv.height=srv.H*srv.k;srv.cv.style.width=srv.W*ps+'px';srv.cv.style.height=srv.H*ps+'px';}
 
 /* ---- the round ---- */
@@ -21695,7 +21714,7 @@ const srvJarBox=i=>[6+i*47,268,40,70],srvTopBox=i=>[6+i*47,350,40,44],SRV_BIN=[1
 const srvTrayBox=i=>[24+i*40,218,32,38],srvCustBox=i=>[SRV_SLOTX[i]-23,100,46,108];
 function srvPt(e){const r=srv.cv.getBoundingClientRect();return [(e.clientX-r.left)/srv.ps,(e.clientY-r.top)/srv.ps];}
 function srvDown(e){e.preventDefault();e.stopPropagation();if(!srv)return;
-  const [ax,ay]=srvPt(e);if(ax>=srv.W-26&&ay<=24){srvSnd('paper',.25);closeServe();return;}const x=ax-srv.ox,y=ay-srv.oy;
+  const [ax,ay]=srvPt(e);if(ax>=srv.W-26&&ay<=24+srv.st){srvSnd('paper',.25);closeServe();return;}const x=ax-srv.ox,y=ay-srv.oy;
   /* 15 Dec 2026 (Sisi: dragging a finished drink to a customer should work): press on a filled cup and drag it over */
   if(srv.mode==='play')for(let i=0;i<2;i++)if(srv.tray[i]&&(srv.tray[i].l.length||srv.tray[i].c)&&srvHit(x,y,srvTrayBox(i))){
     srv.drag={i,x0:x,y0:y,x,y,moved:false};try{srv.cv.setPointerCapture(e.pointerId);}catch(_){}break;}
@@ -21794,10 +21813,10 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   c.save();c.translate(ox,oy);const top=-oy;R(X0,top,WW,H,'#fde4d0');
   const hrt=(x,y,col)=>{R(x,y,2,1,col);R(x+3,y,2,1,col);R(x,y+1,5,2,col);R(x+1,y+3,3,1,col);R(x+2,y+4,1,1,col);};
   /* (no heart wallpaper: Sisi wanted it simpler, fewer patterns) */
-  const aw=top,sw=12;for(let x=X0-((X0%(2*sw))+2*sw)%(2*sw)-2*sw,i=0;x<X0+WW;x+=sw,i++){const col=(((x/sw)%2)+2)%2?'#fffdf7':'#f4a7b9';
-    R(x,aw,sw,18,col);R(x+1,aw+18,sw-2,2,col);R(x+3,aw+20,sw-6,1,col);R(x,aw+18,1,1,K);R(x+sw-1,aw+18,1,1,K);R(x+1,aw+20,2,1,K);R(x+sw-3,aw+20,2,1,K);R(x+3,aw+21,sw-6,1,K);}
+  const aw=top+srv.st,sw=12;for(let x=X0-((X0%(2*sw))+2*sw)%(2*sw)-2*sw,i=0;x<X0+WW;x+=sw,i++){const col=(((x/sw)%2)+2)%2?'#fffdf7':'#f4a7b9';
+    R(x,top,sw,18+srv.st,col);R(x+1,aw+18,sw-2,2,col);R(x+3,aw+20,sw-6,1,col);R(x,aw+18,1,1,K);R(x+sw-1,aw+18,1,1,K);R(x+1,aw+20,2,1,K);R(x+sw-3,aw+20,2,1,K);R(x+3,aw+21,sw-6,1,K);}
   R(X0,aw+3,WW,1,'#eba3bb');
-  if(top<40){R(20,58,155,4,K);R(21,58,153,2,'#fffdf7');R(21,60,153,1,'#cfd6da');R(36,62,2,4,K);R(157,62,2,4,K);
+  if(aw<40){R(20,58,155,4,K);R(21,58,153,2,'#fffdf7');R(21,60,153,1,'#cfd6da');R(36,62,2,4,K);R(157,62,2,4,K);
     const mug=(x,col)=>{R(x,51,7,7,K);R(x+1,52,5,5,col);R(x+1,52,1,4,'#fffdf7');R(x+7,53,2,1,K);R(x+8,53,1,3,K);R(x+7,55,2,1,K);};
     const pot=x=>{R(x,52,7,6,K);R(x+1,53,5,4,'#f4a7b9');R(x+1,46,2,6,'#84bc52');R(x+3,43,2,9,'#4f9e43');R(x+5,47,2,5,'#8fd17c');R(x+3,41,2,2,'#ff5fa8');};
     [40,54,68,126,140,154].forEach(x=>mug(x,'#fffdf7'));}
@@ -21861,7 +21880,7 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   /* points flying up */
   srv.fx=srv.fx.filter(f=>now-f.t<900);srv.fx.forEach(f=>{const e=(now-f.t)/900;srvText(f.s,f.x,Math.round(f.y-e*24),11,'#ffd23f','center',true);});
   /* the top line: coins against the goal, the clock, the way out */
-  c.save();c.translate(-ox,-oy);srvCoin(6,7);srvText(srv.score+' / '+SRV_GOAL,17,5,11,P,'left',true);
+  c.save();c.translate(-ox,-oy+srv.st);srvCoin(6,7);srvText(srv.score+' / '+SRV_GOAL,17,5,11,P,'left',true);
   {const t=Math.ceil(srv.left),s=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),hot=srv.mode==='play'&&srv.left<=5;const cx=WW-77;R(cx,5,11,11,K);R(cx+1,6,9,9,hot?'#f2d16b':P);R(cx+5,7,1,4,K);R(cx+5,10,3,1,K);srvText(s,cx+14,5,11,hot?'#ffd23f':P,'left',true);}
   {const bx=WW-21;srvBox(bx,3,17,17,P,K);for(let i=0;i<7;i++){R(bx+5+i,8+i,2,1,K);R(bx+11-i,8+i,2,1,K);}}c.restore();   /* × closes */
   /* start and end cards: stickers, one word each */
@@ -29451,7 +29470,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798118820"></script>
+<script src="config.js?v=1798129813"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29477,7 +29496,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
   function gateCover(on) {
     const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
-    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
+    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on || window.__gardenEdge ? base + ', viewport-fit=cover' : base;
     if (m.getAttribute('content') !== want) m.setAttribute('content', want);
   }
   function gateArt() {
@@ -29625,7 +29644,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 14:27';
+  const BUILD = '24.12. 17:30';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29637,7 +29656,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       let done = null; try { done = sessionStorage.getItem('upd'); } catch (e) {}
       if (auto && done !== v) { try { sessionStorage.setItem('upd', v); } catch (e) {} goNew(v); return; }
       if (!updChip) { updChip = document.createElement('button'); updChip.type = 'button'; updChip.className = 'btn dark';
-        updChip.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:60;white-space:nowrap';
+        updChip.style.cssText = 'position:fixed;left:50%;top:calc(58px + var(--sat,0px));transform:translateX(-50%);z-index:60;white-space:nowrap';
         updChip.textContent = 'New version, tap to update'; document.body.appendChild(updChip); }
       updChip.onclick = () => goNew(v);
     } catch (e) {}
@@ -30645,7 +30664,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 14:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 17:30';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

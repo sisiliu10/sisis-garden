@@ -458,7 +458,13 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
 function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:ARH+4,top:40,bot:64};   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
   if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
-function resize(){
+/* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */
+let SAT=0,SAB=0;const edgeProbe=document.documentElement.classList.contains('edge')?document.createElement('div'):null;
+if(edgeProbe){edgeProbe.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:0;visibility:hidden;pointer-events:none;border-top:var(--sat) solid;border-bottom:var(--sab) solid';document.body.appendChild(edgeProbe);
+  if(window.ResizeObserver)new ResizeObserver(()=>{const a=SAT,b=SAB;edgeRead();if((a!==SAT||b!==SAB)&&typeof started!=='undefined'&&started)resize();}).observe(edgeProbe,{box:'border-box'});}
+function edgeRead(){if(!edgeProbe)return;const c=getComputedStyle(edgeProbe);SAT=parseFloat(c.borderTopWidth)||0;SAB=parseFloat(c.borderBottomWidth)||0;}
+const satR=()=>Math.ceil(SAT/S),sabR=()=>Math.ceil(SAB/S);
+function resize(){edgeRead();
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
@@ -487,7 +493,7 @@ function resize(){
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
-  OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
+  OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(satR(),H-WORLD_H); TH=OY+WORLD_H+Math.ceil(((vw<=560?64:56)+SAB)/S); // room below the pond so the chat bar never hides it camR=-1;
   if(cvs.width!==W*HD)cvs.width=W*HD; if(cvs.height!==H*HD)cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly

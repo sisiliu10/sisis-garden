@@ -18,7 +18,7 @@ function rebuildLabels(){
 function placeLabels(){Object.values(labels).forEach(el=>{el.style.left=snapPx(el._x-el.offsetWidth/2);});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabels());
 function layoutWorldUI(){
-  document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
+  document.getElementById('title').style.top=snapPx(Math.round(satR()+Math.max((OY-satR())*.42+10,innerWidth<=480?46/S:0))*S);
   const sy=snapPx((OY+398)*S);
 
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
@@ -70,7 +70,7 @@ function placeDialog(){
   dlg.classList.toggle('dock',dock);dlg.classList.toggle('dl',dock&&ax>innerWidth/2);dlg.classList.toggle('dr',dock&&ax<=innerWidth/2);
   const low=!dock&&ay<innerHeight*.5;
   dlg.classList.toggle('low',low);
-  dlg.style.top=dock?'60px':low?'':Math.max(56,Math.min(titleTop-6,(OY+114)*S-280))+'px';
+  dlg.style.top=dock?'60px':low?'':Math.max(56+SAT,Math.min(titleTop-6,(OY+114)*S-280))+'px';
 }
 function fmtAgo(ts){
   if(!ts) return 'not watered yet';

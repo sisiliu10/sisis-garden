@@ -1,5 +1,6 @@
 import SwiftUI
 import Capacitor
+import WebKit
 import AuthenticationServices
 
 public struct CapacitorView: UIViewControllerRepresentable {
@@ -14,6 +15,10 @@ public struct CapacitorView: UIViewControllerRepresentable {
 class GardenBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppleLoginPlugin())
+        /* Edge to edge: tells the page (before it loads) to lay itself out for the full screen. */
+        webView?.scrollView.contentInsetAdjustmentBehavior = .never
+        webView?.configuration.userContentController.addUserScript(
+            WKUserScript(source: "window.__gardenEdge=1", injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 }
 

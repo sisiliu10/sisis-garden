@@ -4,7 +4,7 @@
 // gardens/<uid>/x/grp-<gid>; the person who founds the group also stores its name there.
 const GRW=232,GRH=200,GR_GATE={x:116,y:188},GR_BOARD={x:200,y:46};
 let grpId=null,grpMembers=[],grpLoaded=0,grpBusy=false,grpT=0,grpSig='',grpOX=0,grpOY=0,grpMine=[],grpMode='';
-function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46,Math.floor((H-GRH)/2));}
+function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46+satR(),Math.floor((H-GRH)/2));}
 const grpOk=g=>typeof g==='string'&&/^[a-z0-9]{8}$/.test(g);
 function grpNewId(){const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
 function grpClean(d){d=d&&typeof d==='object'?d:{};return {meta:d.meta&&typeof d.meta==='object'?{n:str(d.meta.n,40),d:str(d.meta.d,120),by:str(d.meta.by,64),at:num(d.meta.at,0)}:null,

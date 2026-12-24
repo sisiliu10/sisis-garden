@@ -17,7 +17,7 @@ function focusArea(key){
   camXf=Math.max(0,(CW-W)/2);camR=-1;
   camY=key==='garden'?0:clamp(y+OY-H*(key==='farm'?.47:.42),0,Math.max(0,TH-H));
   /* a tall view shows the whole farm: the barn's weathervane and the catalogue stand stay in, the empty lawn below gives way (15 Dec 2026) */
-  if(key==='farm'&&H>=FARM_TOP_NEED)camY=clamp(Math.min(camY,FARM_TOP-8+OY),0,Math.max(0,TH-H));
+  if(key==='farm'&&H>=FARM_TOP_NEED+satR())camY=clamp(Math.min(camY,FARM_TOP-8+OY-satR()),0,Math.max(0,TH-H));
   if(!visiting){lastOutdoor=key;try{localStorage.setItem(travelKey(),key);}catch(e){}}   /* a visit never moves where you come home to */
 }
 function travelTo(key){

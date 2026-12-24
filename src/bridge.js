@@ -22,7 +22,7 @@
   // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
   function gateCover(on) {
     const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
-    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
+    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on || window.__gardenEdge ? base + ', viewport-fit=cover' : base;
     if (m.getAttribute('content') !== want) m.setAttribute('content', want);
   }
   function gateArt() {
@@ -182,7 +182,7 @@
       let done = null; try { done = sessionStorage.getItem('upd'); } catch (e) {}
       if (auto && done !== v) { try { sessionStorage.setItem('upd', v); } catch (e) {} goNew(v); return; }
       if (!updChip) { updChip = document.createElement('button'); updChip.type = 'button'; updChip.className = 'btn dark';
-        updChip.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:60;white-space:nowrap';
+        updChip.style.cssText = 'position:fixed;left:50%;top:calc(58px + var(--sat,0px));transform:translateX(-50%);z-index:60;white-space:nowrap';
         updChip.textContent = 'New version, tap to update'; document.body.appendChild(updChip); }
       updChip.onclick = () => goNew(v);
     } catch (e) {}
