@@ -507,7 +507,7 @@ def chat_and_panels(pw, chk, device):
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
         c.press(c.btn("Help")); pg.wait_for_timeout(800)
-        chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("How it works|Help", re.I))))
+        chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("Make a wish", re.I))))
         for n in ["Got it", "Close", "×"]:
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
         chk("no Avatar button at the top (the outfit lives in the cottage wardrobe)", not seen(c.btn("Avatar")))
@@ -1025,7 +1025,7 @@ def whimsy(pw, chk, device):
         c.close()
 
 
-# --- safety: report a chat line and block the sender, unblock in Help, write to the keeper -----------------
+# --- safety: report a chat line and block the sender, unblock in Help -----------------
 def safety(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -1049,9 +1049,8 @@ def safety(pw, chk, device):
         if seen(row):
             c.press(row.get_by_role("button", name="Unblock")); pg.wait_for_timeout(300)
             chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
-        c.press(pg.locator("#bKeeper"))
-        chk("Help has a way to write to the garden keeper", wait_seen(pg, pg.get_by_text("Write to the garden keeper"), 3000) and seen(pg.locator("#repNote")))
-        c.press(pg.locator("#repM .mx"))
+        c.press(pg.locator("#wSky"))
+        chk("Sisi taps the sky on the wish card: the list of wishes opens", wait_seen(pg, pg.locator("#ideasT"), 3000))
     finally:
         c.close()
 
@@ -1549,7 +1548,7 @@ def password_login(pw, chk, device):
             and pg.locator("#gBoxes .gbx").count() == 6 and pg.locator("#gTok").get_attribute("maxlength") == "6" and seen(pg.get_by_text("You’ve got mail!")))
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
-        wait_text_fn(pg, lambda: pg.evaluate("()=>document.activeElement.id") == "gTok", 2000)   # the field takes the keys 50 ms after it shows
+        chk("the cursor is in the code field by itself", wait_text_fn(pg, lambda: pg.evaluate("()=>document.activeElement.id==='gTok'"), 2000))   # it gets there after 50 ms, a person never types sooner
         pg.keyboard.type("12")
         chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""), pg.evaluate("()=>[document.activeElement.id,document.getElementById('gTok').value,[...document.querySelectorAll('#gBoxes .gbx')].map(b=>b.innerText+'|'+b.className).join(',')].join(' / ')"))
         pg.keyboard.type("34"); pg.wait_for_timeout(1500)
@@ -1982,9 +1981,12 @@ def signals(pw, chk, device):
         c.point(*( (200, 600) if c.mobile else (700, 600) ))
         chk("walking counts 'walked'", wait_text_fn(pg, lambda: "move" in fn(), 8000), str(fn()))
         pg.evaluate("()=>{window.__playStats={votes:{r1:{pets:3,cinema:1}}}}")
-        c.press(c.btn("Help")); c.press(c.btn("Suggest a feature"))
+        c.press(c.btn("Help")); pg.locator("#ideaIn").fill("a cat that naps on the bench"); c.press(c.btn("Send it to the stars"))
+        chk("Help: your wish flies off and you are told so", wait_seen(pg, pg.get_by_text("Your wish is a star now."), 3000) and pg.locator("#ideaIn").input_value() == "")
+        pg.evaluate("()=>window.__wishes()")
+        chk("and it is among all wishes", wait_seen(pg, pg.locator("#ideaList .itx", has_text="a cat that naps on the bench"), 5000))
         opts = pg.locator(".vopt")
-        chk("the Ideas panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
+        chk("the wishes panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
         c.press(opts.nth(1))
         chk("one tap is your vote: it goes out with the round and the choice", pg.evaluate("()=>window.__votes||[]") == [["r1", "cinema"]], str(pg.evaluate("()=>window.__votes||[]")))
         t = pg.locator("#voteBox").inner_text()
@@ -3682,15 +3684,16 @@ def map_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: the night tint darkens the snow
         try:
             c.enter(); pg.wait_for_timeout(600); c.menu()
-            ok = wait_seen(pg, pg.locator("#wmM.show #wmCv"), 5000); pg.wait_for_timeout(400)
+            ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
             res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d');
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(57,30)),roof:snow(p(130,59)),fir:(()=>{const d=x.getImageData(10,66,40,52).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(125,74)};}""")
+              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(28,46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
@@ -3800,7 +3803,7 @@ def book_text(pw, chk, device):
         shelf(); pg.locator("#bkT").fill("Waiting"); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(800)
         # another day (the page is opened again): now there is a text
         ready.append(1); pg.reload(); pg.wait_for_timeout(2500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:'Tidy text.'}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:JSON.stringify({title:'Waiting',author:'A. Writer',description:'Tidy \\x22text\\x22.'})}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
         shelf(); wait_seen(pg, pg.locator("#booksM.show .slot .bk3"), 8000); pg.wait_for_timeout(700)
         chk("the open shelf fetches the text ahead, without the AI", asked and pg.evaluate("()=>window.__aiN") == 0, str(asked))
         c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(300)
@@ -3809,7 +3812,12 @@ def book_text(pw, chk, device):
         pg.wait_for_timeout(4300)
         chk("it doesn't change while you read", ds() == raw, ds())
         c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(200)
-        chk("the next look has the tidied text", ds() == "Tidy text." and pg.evaluate("()=>window.__aiN") == 1, ds())
+        # what an older version saved: the AI's raw JSON, whole or cut off (Sisi, 24 Dec 2026: "What kind of mistake is this?")
+        cut = lambda t: pg.evaluate("t=>window.__bkPlain(t)", t)
+        long = "This book examines the rapid change of a country and what it means for others. It explores"
+        chk("raw JSON saved earlier shows only its text, also cut off; normal text stays", cut('{ "title": "B", "description": "It is\\nabout China." }') == "It is about China."
+            and cut('{"title":"B","description":"' + long) == long[:-len(" It explores")] and cut('{"title":"B"}') == "" and cut(raw) == raw)
+        chk("the next look has the tidied text", ds() == 'Tidy "text".' and pg.evaluate("()=>window.__aiN") == 1, ds())
     finally:
         c.close()
 

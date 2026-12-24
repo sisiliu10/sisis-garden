@@ -46,11 +46,15 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
     zhPave(111,601,18,98);zhPave(40,686,71,13);return;
   }
   if(L===PTH_DEFAULT&&gsty().ground==='gothic')return daCourtWalk();
-  for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
-    R(x,y,PTH_C,PTH_C,sand);
-    if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
-    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
-    {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
+  /* the farm path between the beds (farmGarden, x 111 to 129) lies half a cell right of the grid: the three cells above it
+     move their outer edges along, so it is one straight line (Sisi, 24 Dec 2026: "warum sieht mein weg da so off aus") */
+  const trunk=r=>r>=100&&r<118&&has(18,r)&&has(19,r)&&has(20,r);
+  for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r),
+      tr=trunk(r),x=c*PTH_C+(tr&&c===18&&!l?3:0),e=(c+1)*PTH_C+(tr&&c===20&&!rt?3:0);
+    R(x,y,e-x,PTH_C,sand);
+    if(!d)R(x,y+PTH_C-1,e-x,1,lip);if(!rt)R(e-1,y,1,PTH_C,lip);
+    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(Math.min(x+1+h%4,e-3),y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
+    {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(e-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(e-1,y+PTH_C-1,1,1,gc);}}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
