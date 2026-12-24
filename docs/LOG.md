@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, style card instead of "+ Add" (thread "Add themed garden styles")
+- Sisi: Mix rows out, Move button out, Style sticker = a house, half cottage, half neon (she picked B). Live (PR 24).
+- Then "Add to your garden macht nicht so viel Sinn" (only Style was left): the top button shows the house and opens the style card straight away; stored things sit in the card's first row. Saved mixes (`gp`) stay in rows but no longer count.
+
 ## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
 - Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
 

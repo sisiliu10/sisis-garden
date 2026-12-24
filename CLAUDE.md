@@ -164,12 +164,12 @@ login: Supabase. Email: Resend.
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
-- Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything
-  in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
+- Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): no "Move things" button any more (Sisi, 24 Dec 2026); the bar (`arrTap` before anything
+  in `gardenDown`) comes from a tap or drag on a thing. Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
   picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
   Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Vegetable beds (Sisi, 15 Dec 2026): hold a built bed ~380 ms, then drag (a swipe still scrolls); offsets `vb`, `vbApply()`/`vbTick()` move VBEDS and VPLOTS in place; the next lot steps aside (`vbLotAside`). The garden's own things (`BIG_FIX`: seesaw, pool, slide, mailbox, compost, level decorations, crate, berry bush, catalogue stand, grill, bucket) move the same way after a hold, never into the Store box, never onto the hedge or the jetty path; the washing line too (`BIG_FIX.line`, both lines and basket, Sisi 16 Dec 2026), and it is the one garden's own thing that goes into the Store box (Sisi, 19 Dec 2026: `off.line`, `lineOff()` hides it, the to-dos stay; "Put back" brings it to its usual spot); fountain and pond stay. Journeys "cottage drag", "big drag", "bed drag", "fixed drag".
-  Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
+  Put away: the thing's shop sticker flies into the Style button (`storeFly`); the style card (first row) and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
   Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): OFF since 16 Dec 2026 (`LAWN_ON=false`, Sisi: no random flowers; journeys "lawn" commented out). Was: while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
@@ -253,7 +253,7 @@ login: Supabase. Email: Resend.
   places only get fixes. What hardly anyone uses moves behind the map or out, decided by Sisi from the place counts.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
-- HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
+- HUD: top-right buttons (Friends, Style, Music, Help; Sisi 24 Dec 2026: `#bAdd` is the half cottage, half neon house and opens the style card straight away, no "+ Add" menu, no Mix rows) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
   tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
   speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
   (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one

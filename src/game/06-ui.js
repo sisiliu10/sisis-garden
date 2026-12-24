@@ -250,9 +250,9 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
-  document.getElementById('aArr').hidden=true;   /* no Move button (Sisi, 24 Dec 2026): things are dragged or tapped straight in the garden */
-  storedMenu();
-  addM.classList.add('show');
+  /* only Style was left in "+ Add" (Sisi, 24 Dec 2026: "Add to your garden macht nicht so viel Sinn"): the button opens the
+     style card itself; stored things sit at the bottom of that card (10-style.js) */
+  gsArm=null;openStyleCard();
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
 document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');arrStart();};

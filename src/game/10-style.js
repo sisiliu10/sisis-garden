@@ -573,6 +573,8 @@ let gsArm=null;
 function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelector('#vegL');
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden style';
   box.textContent='';box.className='vegl packets pantry houses styles';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
+  /* what you put away comes back from here, first thing on the card (the top button opens this card now) */
+  {const ids=storedIds();if(ids.length){box.append(pgEl('b','gsmixh','Stored'));const row=storedTiles(id=>{vgClose();storedPick(id);});row.classList.add('gsstored');box.append(row);}}
   const live=gsty().id;
   GSTYLES.forEach(s=>{const mine=!s.id||owns(s.id),here=live===s.id,poor=!mine&&w.n<s.p;
     const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'');b.dataset.k=s.id||'classic';
