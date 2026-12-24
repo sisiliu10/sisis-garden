@@ -10,7 +10,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Neu (`10-travel.js`): kommt die Ansicht nach dem Wischen zur Ruhe und du bist nicht im Bild, läufst du vom nächsten Rand herein (`comeAlongTick`, ein freier gerader Weg aus `comeWay`). Ein Tipp bewegt die Ansicht nicht mehr; sie folgt erst wieder, wenn du in der Mitte bist oder aus dem Bild läufst, und fährt weich an (`gardenCam`, gedämpfte Feder statt Ruck).
 - Im Café bleibt die Ansicht beim Tippen jetzt auch stehen (`cafeCamTick`); hereinlaufen muss man dort nicht, der Raum ist klein.
 - Sisi überließ mir die Entscheidung ("überleg wie du es am sinnvollsten hältst"). Journey "swipe along".
-- "pool ice" (Schwimmring-Farbe) und "alpaca trough" (Heu-Farbe) waren in dieser Session auch auf main rot.
+- "pool ice", "cafe winter" und "alpaca trough" (Farb-Prüfungen) waren in dieser Session auch auf main rot; "cafe" (Zeile an Ida) unter Last rot, allein grün.
+
+## 24 Dec 2026, Musik überall leiser
+- Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
 
 ## 24 Dec 2026, abends: iOS-App ohne Streifen (App-Build 1.0 (4))
 - Sisi (Screenshot): "Jetzt ist da oben und unten so ein Streifen was auch nicht schön aussieht". Das kam aus Build 3 (Branch `claude/ios-safe-area-1798119106`, nie auf main): das Spiel saß im sicheren Bereich, darum herum Tinte.
