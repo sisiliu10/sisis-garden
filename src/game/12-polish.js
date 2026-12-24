@@ -125,11 +125,11 @@ const HUD_ART={
     P(2,6,12,4,'#f6e7c8');P(3,6,10,1,'#e6d0a8');P(2,6,1,4,'#9a6a3e');P(13,6,1,4,'#9a6a3e');
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
     P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
-  bHelp:P=>{   /* a chubby question mark with a plain round dot (Sisi, 24 Dec 2026: no star, no wand) */
+  bHelp:P=>{   /* a small slim question mark with a plain round dot (Sisi, 24 Dec 2026: no star, no wand, smaller) */
     const b='#4b9bd6',l='#9fc4ef',d='#2f7590';
-    P(4,0,8,1,b);P(3,1,10,1,b);P(2,2,4,3,b);P(10,2,4,4,b);P(9,6,4,1,b);P(7,7,5,1,b);P(6,8,4,2,b);
-    P(4,0,5,1,l);P(3,1,3,1,l);P(2,2,2,1,l);P(2,3,1,1,l);P(10,2,1,1,l);P(13,2,1,4,d);P(12,6,1,1,d);P(10,7,2,1,d);P(9,8,1,2,d);P(2,4,4,1,d);
-    P(6,12,4,4,b);P(6,12,2,1,l);P(6,13,1,1,l);P(9,13,1,3,d);P(7,15,2,1,d);P(6,15,1,1,d);}};
+    P(5,2,6,1,b);P(4,3,8,1,b);P(4,4,3,2,b);P(9,4,3,2,b);P(8,6,4,1,b);P(7,7,4,1,b);P(7,8,3,1,b);
+    P(5,2,4,1,l);P(4,3,2,1,l);P(4,4,1,1,l);P(11,4,1,2,d);P(4,5,3,1,d);P(11,6,1,1,d);P(10,7,1,1,d);P(9,8,1,1,d);
+    P(7,11,3,3,b);P(7,11,2,1,l);P(7,12,1,1,l);P(9,12,1,2,d);P(8,13,1,1,d);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;

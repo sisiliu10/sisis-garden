@@ -267,7 +267,7 @@ login: Supabase. Email: Resend.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
-- Help (a plain blue ? with a round dot in the top row, no star, no wand, Sisi) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it; only the big pink bow became a small lilac one), your own wishes golden stars; no how-to pictures, no
+- Help (a plain blue ? with a round dot in the top row, no star, no wand, Sisi) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it; only her wand was redrawn as one piece, no bow: star and stick lean the same way and share the gold), your own wishes golden stars; no how-to pictures, no
   letter sticker, no import, no links or hints. A wish goes privately to Sisi (`__wish`, agents kind 'report', why 'keeper'); only she reads them, on `admin.html` (button "Wishes", owner only). No shared list, no vote in the game. Keep for Apple: Blocked list, Sign out, Delete account.
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
