@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8410],["07-thought2.js",8929],["07-voyage.js",9278],["07-group.js",9324],["08-garden.js",9499],["08-friendbook.js",10192],["08-ideas.js",10469],["09-cuelume.js",10558],["09-sound.js",12610],["10-play.js",12940],["10-fish.js",13562],["10-dogsheet.js",14013],["10-shiba.js",14015],["10-coins.js",14074],["10-paths.js",15001],["10-potion.js",15131],["10-car.js",15403],["10-toys.js",15739],["10-zoo.js",15918],["10-whimsy.js",16344],["10-veg.js",16693],["10-gift.js",17812],["10-hearts.js",17874],["10-letter.js",17940],["10-travel.js",18135],["10-flora.js",18316],["10-lawn.js",18512],["10-alpaca.js",18660],["03-barn.js",18891],["10-folk.js",19105],["10-town.js",19146],["10-serve.js",19284],["10-burger.js",19570],["10-house.js",21067],["10-style.js",21389],["10-cave.js",22957],["10-arcade.js",23182],["10-crush.js",23403],["10-twofold.js",23607],["10-claw.js",23923],["10-booth.js",24108],["10-coop.js",24255],["10-egg.js",24696],["10-hive.js",24808],["11-sfx.js",24990],["12-compost-chat.js",25285],["12-safety.js",25447],["12-pinboard.js",25541],["12-records.js",25620],["12-polish.js",25664],["12-likes.js",25884],["12-levels.js",26007],["12-juice.js",26131],["12-portal.js",26351],["12-first.js",26440],["13-loop.js",26564]],"gl":3,"b":29862};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8410],["07-thought2.js",8929],["07-voyage.js",9278],["07-group.js",9324],["08-garden.js",9499],["08-friendbook.js",10192],["08-ideas.js",10469],["09-cuelume.js",10558],["09-sound.js",12610],["10-play.js",12940],["10-fish.js",13562],["10-dogsheet.js",14015],["10-shiba.js",14017],["10-coins.js",14076],["10-paths.js",15003],["10-potion.js",15133],["10-car.js",15405],["10-toys.js",15741],["10-zoo.js",15920],["10-whimsy.js",16346],["10-veg.js",16695],["10-gift.js",17814],["10-hearts.js",17876],["10-letter.js",17942],["10-travel.js",18137],["10-flora.js",18318],["10-lawn.js",18514],["10-alpaca.js",18662],["03-barn.js",18893],["10-folk.js",19107],["10-town.js",19148],["10-serve.js",19286],["10-burger.js",19572],["10-house.js",21069],["10-style.js",21391],["10-cave.js",22959],["10-arcade.js",23184],["10-crush.js",23405],["10-twofold.js",23609],["10-claw.js",23925],["10-booth.js",24110],["10-coop.js",24257],["10-egg.js",24698],["10-hive.js",24810],["11-sfx.js",24992],["12-compost-chat.js",25287],["12-safety.js",25449],["12-pinboard.js",25543],["12-records.js",25622],["12-polish.js",25666],["12-likes.js",25886],["12-levels.js",26009],["12-juice.js",26133],["12-portal.js",26353],["12-first.js",26442],["13-loop.js",26566]],"gl":3,"b":29864};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798144956',
+      release: 'garden@1798145041',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798144956'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798145041'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -16642,7 +16642,7 @@ function aqLoop(now){
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
 const GRILL={x:88,y:528};   /* left of the wider jetty */
-function grillAt(x,y){return Math.abs(x-GRILL.x)<16&&y>GRILL.y-26&&y<GRILL.y+3;}
+function grillAt(x,y){return Math.abs(x-GRILL.x)<16&&y>GRILL.y-28&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<12&&y>GRILL.y-5&&y<GRILL.y+3;}
 let grilling=null;
 /* Sisi's second picture (24 Dec 2026, evening), taken over from it at two thirds of its size ("closer to the grill I sent you"): a
@@ -16665,20 +16665,22 @@ const GRILL_ART=[
   "......kbDDDDrrrrrrrrrDDDDbktttk..",
   ".......kbbbbbbbbbbbbbbbbbk.kkk...",
   "........koobbrrrrrrrbbook........",
-  "........kkkooobbbbboookkk........",
-  ".......krrkkkoooooookkkrrk.......",
-  ".......krrk..kkkkkkk..krrk.......",
-  "......krrk....krrrk....krrk......",
-  "......krrk....krrrk....krrk......",
-  ".....kDDk.....krrrk.....kDDk.....",
-  "......kk......krrrk......kk......",
-  "..............kDDDk..............",
+  ".........kkooobbbbboookk.........",
+  "........krkkkoooooookkkrk........",
+  ".......krk...kkkkkkk...krk.......",
+  ".......krk.....krk.....krk.......",
+  "......krk......krk......krk......",
+  "......krk......krk......krk......",
+  ".....kDk.......krk.......kDk.....",
+  ".....kDk.......krk.......kDk.....",
+  ".....kkk.......kDk.......kkk.....",
+  "...............kDk...............",
   "...............kkk..............."];
 const GRILL_PAL={k:'#1d1a22',r:'#a5a3a4',b:'#716c6e',D:'#4a4647',o:'#8a5a36',t:'#eab892'}; /*palette:off*/
 const GRILL_HEAT=['#8a2a12','#d9483b','#f2805a','#ffd23f']; /*palette:off*/
 const GRILL_COALS=[];GRILL_ART.forEach((r,y)=>[...r].forEach((c,x)=>{if(c>='0'&&c<='3')GRILL_COALS.push([x,y,+c]);}));
 let grillCv=null;
-function drawGrill(t){const x0=GRILL.x-16,y0=GRILL.y-23,hot=!!grilling;
+function drawGrill(t){const x0=GRILL.x-16,y0=GRILL.y-25,hot=!!grilling;
   if(!grillCv)grillCv=spriteCanvas(GRILL_ART,GRILL_PAL);
   ell(GRILL.x,GRILL.y-2,13,3,'rgba(30,58,30,.3)');
   g.drawImage(grillCv,x0,y0);
@@ -16687,10 +16689,10 @@ function drawGrill(t){const x0=GRILL.x-16,y0=GRILL.y-23,hot=!!grilling;
   GRILL_COALS.forEach(([x,y,h],i)=>{const n=(i*37+beat*(i%5+3))%11;R(x0+x,y0+y,1,1,GRILL_HEAT[clamp(h+(n===0?-1:n===1||(hot&&n<5)?1:0),0,3)]);});
   // two thin wisps of smoke that sway as they rise (a fish on the coals makes its own puffs)
   if(!hot)[[-5,5],[2,10]].forEach(([dx,n],w)=>{for(let i=0;i<n;i++)R(GRILL.x+dx+Math.round(Math.sin(i*.9-t*1.6+w*2)*.8),y0-2-i,1,1,'#cfd6da');});
-  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-16,hot?22:17);
+  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-18,hot?22:17);
   if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
-    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-16-im.height/2));
-    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-25,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
+    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-18-im.height/2));
+    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-27,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
 }
 const grillCache={};
@@ -16725,7 +16727,7 @@ function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSav
   grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-26,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-28,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
@@ -16736,7 +16738,7 @@ function grillFish(f){
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-26,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-28,'grill');},3000);
 }
 document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');
 grillM.addEventListener('click',e=>{if(e.target===grillM)grillM.classList.remove('show');});
@@ -29857,7 +29859,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798144956"></script>
+<script src="config.js?v=1798145041"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30032,7 +30034,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 21:42';
+  const BUILD = '24.12. 21:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31052,7 +31054,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:42';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:44';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
