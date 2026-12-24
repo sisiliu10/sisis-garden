@@ -8,7 +8,7 @@
     "allowNavigation": ["garden.sisi-liu.de"]
   },
   "ios": {
-    "contentInset": "automatic",
+    "contentInset": "never",
     "backgroundColor": "#3c8a3a",
     "scrollEnabled": false,
     "limitsNavigationsToAppBoundDomains": false

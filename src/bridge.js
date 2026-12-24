@@ -21,6 +21,7 @@
   // so the garden runs on behind it with no strip of another colour (Sisi, 10 Dec 2026: "gar kein Streifen,
   // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
   function gateCover(on) {
+    if (!on && typeof IOS_APP !== 'undefined' && IOS_APP) return;   // the iOS app always reaches under the clock and the home bar; html.iosapp moves the buttons in
     const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
     const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
     if (m.getAttribute('content') !== want) m.setAttribute('content', want);
@@ -129,6 +130,7 @@
   // the iOS app (app/, Capacitor around this page, Sisi 17 Dec 2026): email code only. Google blocks its sign-in inside an
   // app's web view, and with no Google there Apple's rule 4.8 (offer Sign in with Apple too) doesn't apply.
   const IOS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (IOS_APP) { document.documentElement.classList.add('iosapp'); gateCover(true); }
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; it starts at 14px, and when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
   // smaller (whole pixels: the pixel font stays sharp).
