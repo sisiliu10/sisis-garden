@@ -734,26 +734,18 @@ function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-
 function vgFireflies(t){[[150,713],[205,750],[182,860],[230,885],[120,800],[95,745],[165,910]].forEach(([fx,fy],i)=>{
   const x=Math.round(fx+Math.sin(t*.4+i*1.7)*9),y=Math.round(fy+Math.sin(t*.55+i*2.3)*6),on=(Math.sin(t*1.3+i*2.1)+1)/2;if(on<.35)return;
   if(on>.7){R(x-1,y,3,1,'#ffd23f');R(x,y-1,1,3,'#ffd23f');}R(x,y,1,1,'#f6ead2');if(X===g)nightLight(x,y,on>.7?4:3);});}
-/* the price of the next bed (Sisi, 24 Dec 2026, did not like the dark board: "360 child for new beet gefällt mir nicht vom
-   design"): 'spade' = a spade in a little heap of soil, coin and price on the grass; 'wood' = a light board on two legs */
-let VG_LOT='spade';
+/* the price of the next bed: a light board on two legs (Sisi, 24 Dec 2026, chose it over a spade in a heap of soil; the
+   dark board before it: "gefällt mir nicht vom design") */
 const LOT_NUM={0:['.##.','#..#','#..#','#..#','#..#','.##.'],1:['.#.','##.','.#.','.#.','.#.','###'],2:['###.','...#','...#','.##.','#...','####'],3:['###.','...#','.##.','...#','...#','###.'],4:['..#.','.##.','#.#.','####','..#.','..#.'],5:['####','#...','###.','...#','...#','###.'],6:['.##.','#...','###.','#..#','#..#','.##.']};
-const LOT_SPADE=['..kkkkkk..','..kwwwbk..','..kwkkbk..','..kkwbkk..','...kwbk...','...kwbk...','...kwbk...','...kwbk...','...kwbk...','.kkkwbkkk.','.kllllssk.','.klsssssk.','.klsssssk.','.klsssssk.'];
 const LOT_COIN=['..kkk..','.kyyyk.','kywyyok','kywyyok','kyyyyok','.kyook.','..kkk..'];
 function lotArt(A,x,y,pal){A.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=pal[r[i]];if(c)R(x+i,y+j,1,1,c);}});}
 function lotNumW(s){return [...s].reduce((n,c)=>n+LOT_NUM[c][0].length+2,-2);}
-function lotNum(x,y,s,col,ol){for(const [a,b,c] of ol?[[-1,0,ol],[1,0,ol],[0,-1,ol],[0,1,ol],[0,0,col]]:[[0,0,col]]){let p=x;for(const ch of s){lotArt(LOT_NUM[ch],p+a,y+b,{'#':c});p+=LOT_NUM[ch][0].length+2;}}}
-function vgLotSign(P){const c=String(VBED_COST[vgBeds()]),w=lotNumW(c),x=P.x0+(VBW>>1),y=P.y0+(VBH>>1),coin={k:VEG_K,y:'#ffd23f',w:'#f6ead2',o:'#f2a03a'},L=x-((w+9)>>1),sn=winterOn();
-  if(VG_LOT==='wood'){const l=L-5,W=w+19,OL='#6e4632';
-    for(const q of [l+4,l+W-7]){R(q-1,y+12,6,2,'#2f7a3a');R(q,y+5,3,8,OL);R(q+1,y+5,1,7,'#a06c48');}
-    R(l+1,y-7,W-2,13,OL);R(l,y-6,W,11,OL);R(l+1,y-6,W-2,11,'#dab78c');R(l+1,y-6,W-2,1,'#f6ead2');R(l+1,y+4,W-2,1,'#c99b5c');
-    lotArt(LOT_COIN,L,y-4,coin);lotNum(L+9,y-3,c,'#4a3830');
-    if(sn){R(l+1,y-8,W-2,2,'#ffffff');}
-    return;}
-  ell(x+1,y+3,9,3,'#2f7a3a');ell(x,y+2,8,3,'#6b4430');ell(x,y+1,7,2,'#8a5a36');R(x-4,y,3,1,'#a06c48');R(x+3,y+1,2,1,'#a06c48');
-  lotArt(LOT_SPADE,x-5,y-13,{k:VEG_K,w:'#dab78c',b:'#a06c48',s:'#c4c8d0',l:'#eef3f2'});
-  R(x-5,y,10,1,'#8a5a36');R(x-3,y+1,6,1,'#a06c48');if(sn)R(x-3,y-14,6,1,'#ffffff');
-  lotArt(LOT_COIN,L,y+8,coin);lotNum(L+9,y+9,c,'#fffdf7',VEG_K);}
+function lotNum(x,y,s,col){for(const ch of s){lotArt(LOT_NUM[ch],x,y,{'#':col});x+=LOT_NUM[ch][0].length+2;}}
+function vgLotSign(P){const c=String(VBED_COST[vgBeds()]),w=lotNumW(c),y=P.y0+(VBH>>1),L=P.x0+(VBW>>1)-((w+9)>>1),l=L-5,W=w+19,OL='#6e4632';
+  for(const q of [l+4,l+W-7]){R(q-1,y+12,6,2,'#2f7a3a');R(q,y+5,3,8,OL);R(q+1,y+5,1,7,'#a06c48');}
+  R(l+1,y-7,W-2,13,OL);R(l,y-6,W,11,OL);R(l+1,y-6,W-2,11,'#dab78c');R(l+1,y-6,W-2,1,'#f6ead2');R(l+1,y+4,W-2,1,'#c99b5c');
+  lotArt(LOT_COIN,L,y-4,{k:VEG_K,y:'#ffd23f',w:'#f6ead2',o:'#f2a03a'});lotNum(L+9,y-3,c,'#4a3830');
+  if(winterOn())R(l+1,y-8,W-2,2,'#ffffff');}
 function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
   [...str].forEach((ch,k)=>{const f=F[ch];if(!f)return;for(let i=0;i<15;i++)if(f[i]==='1')R(x+k*4+i%3,y+Math.floor(i/3)-1,1,1,VEG_K);});}
 

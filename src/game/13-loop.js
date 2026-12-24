@@ -43,6 +43,7 @@ function drawBubbles(){
 function frame(now){
   if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
+  flBtnTick();
   {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
   {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
@@ -111,10 +112,11 @@ function update(dt,t){
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){av.vx=av.vy=0;startJump(nx+fx*10,ny+fy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
-    const stuck=blocked(av.x,av.y);
+    const stuck=blocked(av.x,av.y),ox=av.x,oy=av.y;
     if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
     if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
+    if(drive&&drive.tr&&scene==='garden'&&!alpGagHold())alpSolid(ox,oy,26,av.vx,av.vy);   // Mochi is solid (10-car.js)
     av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together
     if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
     if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-fx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
@@ -245,7 +247,7 @@ function render(t){
   else if(slide){}
   else if(wsSeat!==null){}   // drawn on the seesaw
   else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
-  else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink)});
+  else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
   else if(fireSeat!==null){}   // drawn on the log by the campfire
   else if(hamOn||climb){}   // in the hammock, on the treehouse ladder
   else if(vgPullDrawing()) list.push(vgPullAvatar(t,myLook));   // pulling a crop, then on your bottom
