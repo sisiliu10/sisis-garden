@@ -174,7 +174,9 @@ const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;
 
 /* what stands in the way of your feet; a tractor is wider than that (rigHits, 10-car.js), and its way is planned with some room to spare */
-function blocked(x,y){return solidAt(x,y)||scene==='garden'&&!!drive&&(drive.tr?(rigMemo?rigHits(x,y,24,6,2):rigHits(x,y)):drive.plan?rigHits(x,y,24,12,5)+(drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26))?1:0):0)>0;}
+function blocked(x,y){
+  if(scene==='garden'&&drive&&rigPlan)return !rigFits(x,y,25,...(drive.tr?[7,3]:[12,5]))||drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26));
+  return solidAt(x,y)||scene==='garden'&&!!drive&&!!drive.tr&&rigHits(x,y)>0;}
 function solidAt(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
