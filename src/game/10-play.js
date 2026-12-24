@@ -356,7 +356,10 @@ function updateAlpaca(dt){
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
     if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
   const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;alpTreatTick(dt);
-  if(alp.moving){const sp=alpTreat||alpGag?30:11;alp.x+=dx/d*sp*dt;alp.y+=dy/d*sp*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
+  if(alp.moving){const sp=alpTreat||alpGag?30:11;const nx=alp.x+dx/d*sp*dt,ny=alp.y+dy/d*sp*dt;
+    /* it doesn't walk into you at the wheel, nor through a parked tractor */
+    const w=drive&&drive.tr?26:20;if(drive&&alpIn({x:nx,y:ny},av.x,av.y,w)&&(!alpIn(alp,av.x,av.y,w)||Math.hypot(nx-av.x,ny-av.y)<Math.hypot(alp.x-av.x,alp.y-av.y))||tracBlocked(nx,ny)&&!tracBlocked(alp.x,alp.y)){alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;return;}
+    alp.x=nx;alp.y=ny;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
 }
 
 /* ================= slide ================= */
