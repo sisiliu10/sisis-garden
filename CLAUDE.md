@@ -249,7 +249,7 @@ login: Supabase. Email: Resend.
   tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
   speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
   (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
-  row of buttons, the online chip a round dot and the number, the map at 2 px per map pixel. In the forest the bag sits
+  row of buttons, the online chip a round dot and the number, the map button Sisi's own picture (24 Dec 2026: a board with a pin, 36 x 32, her colours kept, 2 px per pixel on a computer, 48 px wide on an iPhone; don't redraw it). In the forest the bag sits
   after the coins; Add and the ripe chip are hidden there.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked

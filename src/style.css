@@ -1729,10 +1729,12 @@ button.vegs:disabled{opacity:.45;cursor:default;background:none}
   .chatbtn{height:36px;width:40px}
   .hud.l{bottom:12px;left:60px}
   body.chatOn .hud.l{bottom:62px;left:12px}
-  #mapBtn{bottom:8px;right:8px}#mapBtn svg{width:40px;height:32px}#mapBtn span{display:none}
+  #mapBtn{bottom:8px;right:8px}#mapBtn svg{width:54px;height:48px}#mapBtn span{display:none}
   body.chatOn #mapBtn{bottom:60px}
   #mapMenu{bottom:52px}
 }
+/* the map board is 36 x 32: 3 (2x screens) or 4 (iPhone, 3x) real pixels per art pixel, so it stays sharp */
+@media (max-width:560px) and (min-resolution:3dppx){#mapBtn svg{width:48px;height:calc(128px/3)}}
 
 /* the prompt as a speech bubble on the object (café); no key hint on touch screens anywhere (Sisi, 8 Dec 2026) */
 @media (pointer:coarse){.prompt kbd{display:none}}
