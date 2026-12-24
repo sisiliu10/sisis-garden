@@ -43,6 +43,8 @@ const Lofi=(()=>{
     kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
     // the treehouse: airy and slow, wind chimes high up (Fmaj7 G6 Em7 Am7)
     tree:[[[53,60,64,69],[55,62,64,71],[52,59,62,67],[57,64,67,72]],[41,43,40,45],[84,86,88,91,93,95]],
+    // the savanna: a marimba in G, three against two, a shaker, a warm hum
+    safari:[[[55,59,62,67],[52,55,59,64],[48,55,60,64],[50,57,62,66]],[43,40,36,38],[67,69,71,74,76,79]],
     // the forest: a kalimba in D dorian (Dm C Bb C), wooden knocks, now and then a flute
     forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]],
     // the Cottagecore garden (10-style.js): a folk tune in G (G C Em D), a plucked guitar, a soft shaker, a flute in the meadow
@@ -63,7 +65,7 @@ const Lofi=(()=>{
   const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
     [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
     [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
-  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80,neon:104,fairy:66,gothic:61,courtyard:66,alpine:64,tropical:94},NOVINYL={focus:1,arcade:1};
+  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,safari:84,cottage:80,neon:104,fairy:66,gothic:61,courtyard:66,alpine:64,tropical:94},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
@@ -163,6 +165,14 @@ const Lofi=(()=>{
     if(i===0&&bar%2===0){ch.forEach(m=>pad(mtof(m),t,S16*32,.017));tone(mtof(BASS[c]),t,S16*24,.09,'sine');}
     if(Math.random()<.1)tone(mtof(pick(PENTA)),t,S16*10,.015,'sine');
     if(i===8&&Math.random()<.3)tone(mtof(pick(ch)+12),t,S16*8,.018,'triangle');}
+  // the savanna: a marimba in threes over a slow bass, a shaker, a soft hand drum, now and then a flute far away
+  function playSafari(i,t){const c=bar%4,ch=CH[c],K=[0,2,3,1,2,3];
+    if([0,3,6,8,11,14].includes(i)){const m=ch[K[[0,3,6,8,11,14].indexOf(i)]];tone(mtof(m+12),t,S16*1.8,.034,'sine');tone(mtof(m+24),t,S16*.7,.008,'sine');}
+    if(i===0||i===8)tone(mtof(BASS[c]+(i?7:0)),t,S16*6,.12,'sine');
+    if(i===0&&bar%2===0)ch.slice(0,3).forEach(m=>pad(mtof(m),t,S16*30,.009));
+    if(i%2===0)hit(t,6800,'highpass',i%4?.008:.015,.04);
+    if(i===0||i===6||i===10)kickSoft(t);
+    if(i===4&&bar%8>=4&&Math.random()<.5)flute(mtof(pick(PENTA)),t,S16*7,.022);}
   // the forest: a kalimba going round, a low drum, wooden knocks, a flute calling from somewhere
   function playForest(i,t){const c=bar%4,ch=CH[c],K=[0,1,2,3,2,1,3,2];
     if(i%2===0)tone(mtof(ch[K[(i/2)%8]%ch.length]+12),t,S16*2.2,.03,'sine');
@@ -245,6 +255,7 @@ const Lofi=(()=>{
     if(moodK==='kitchen')return playKitchen(i,t);
     if(moodK==='tree')return playTree(i,t);
     if(moodK==='forest')return playForest(i,t);
+    if(moodK==='safari')return playSafari(i,t);
     const c=bar%4;
     if(i===0){CH[c].forEach((m,k)=>tone(mtof(m),t+k*.018+Math.random()*.01,S16*15,.05,'triangle'));}
     if(i===0||i===10)tone(mtof(BASS[c]),t,S16*(i?5:8),.16,'sine');
