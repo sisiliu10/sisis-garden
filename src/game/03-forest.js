@@ -1,10 +1,8 @@
 /* ================= the forest: hunting, gathering and swinging (hroom 4, Sisi, 4 Dec 2026) =================
-   Along the right edge of the garden a row of trees begins; between the seesaw and the pond a path leads into the
-   forest. The forest is far bigger than the screen (Sisi: it should feel wide) and the view follows you. A stream runs
-   through it from the top to the bottom. On the west bank: an old grove with two giant trees, a fairy ring of fly
-   agarics, and a liana hanging from a giant branch over the water: tap it and you swing across. On the east side: a
-   berry clearing and a meadow where wild boar and rabbits graze. At the top the trees fade into hazy rows far away;
-   a log bridge further down crosses the stream on foot.
+   Only by the map. As wide as the garden, higher than the screen; the view goes up and down with you. From the bottom: the path in,
+   a clearing with berries, boar and rabbits, a stream you cross on a log bridge or swinging on a liana from a giant's branch,
+   an old grove with two giant trees and a fairy ring of fly agarics, and the camp in the meadow at the top, in front of hazy rows
+   of trees far away.
    Berries grow back every day; tap an animal to throw a spear (3 a day). Animals notice you (sooner when you run),
    rabbits zigzag, and when a spear flies the one you aim at may jump aside while the others bolt, so not every throw
    hits (Sisi: "it shouldn't be always successful"). A hit turns into a piece of meat with a puff (never bloody);
@@ -13,17 +11,32 @@
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
 const WD_GATE={get x(){return Math.round(CW+OX-16);},y:612};   // below the vegetable garden (11 Dec 2026), moved down with it when the garden grew
-const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
-const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
-const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
-const wdPathX=y=>Math.round(318+14*Math.sin(y/38));   // it winds (Sisi, 24 Dec 2026)
-// the liana: ground line under it, its length, how far back you swing (rad), the height of the branch it hangs from
-const WD_FORD=468,WD_VG=262,WD_L=56,WD_TH=.84,WD_HV=WD_L+35;
-const WD_PV={x:wdStreamX(WD_VG),y:WD_VG-WD_HV};
-const WD_VX=[Math.round(WD_PV.x-Math.sin(WD_TH)*WD_L),Math.round(WD_PV.x+Math.sin(WD_TH)*WD_L)];   // where you grab it: west bank, east bank
-const WD_BUSH=[{x:276,y:356},{x:352,y:320},{x:392,y:410}], WD_LOG={x:458,y:346}, WD_ROCK={x:502,y:236}, WD_SPEARS=3, WD_BERRIES=6;
-const WD_CLEAR={x:340,y:366,rx:108,ry:70}, WD_MEAD={x:432,y:176,rx:172,ry:62};
-const WD_GTR=[[wdStreamX(WD_FORD)-30,WD_FORD-1],[100,384],[WD_VX[0]-2,WD_VG+10]];   // the trail through the grove
+/* As narrow as the garden since 24 Dec 2026 (Sisi: "Vllt ist das Problem, dass es nach links und rechts weitergeht & im Garten
+   nicht?"): one way from the bottom to the top. The path in, the clearing, the stream (log bridge right, liana left), the old
+   grove, the camp. Left and right only thick wood, drawn WD_MX wide for big screens. */
+const WD_W=240,WD_H=780,WD_M=160,WD_MX=380;
+const wdPathX=y=>Math.round(120+6*Math.sin(y/38));   // it winds (Sisi, 24 Dec 2026)
+// the stream comes in on the left, bends down through the middle and leaves on the right: x and y only ever grow along it
+const WD_STREAM=[[-380,340],[-160,354],[-20,364],[40,371],[88,385],[119,414],[131,450],[134,484],[152,511],[190,524],[240,527],[330,534],[620,548]];
+let wdStrP=null,wdStrG=null;
+// a point for every pixel along it: where, half its width, the direction across
+function wdStr(){if(wdStrP)return wdStrP;const A=wdCurve(WD_STREAM,16),P=[];let d=0;
+  for(let i=1;i<A.length;i++){const [ax,ay]=A[i-1],[bx,by]=A[i],l=Math.hypot(bx-ax,by-ay);if(!l)continue;
+    for(;d<l;d++){const k=d/l,n=P.length;P.push({x:ax+(bx-ax)*k,y:ay+(by-ay)*k,hw:13+Math.round(2*Math.sin(n/41)),nx:-(by-ay)/l,ny:(bx-ax)/l});}d-=l;}
+  return wdStrP=P;}
+function wdStrDist(x,y){let d=1e9;const P=wdStr();for(let i=0;i<P.length;i+=3){const q=P[i],e=Math.hypot(q.x-x,q.y-y)-q.hw;if(e<d)d=e;}return d;}
+// how far to the water (below 0: in it); kept in a map inside the forest, because walking asks all the time
+function wdStreamD(x,y){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=WD_W||y>=WD_H)return wdStrDist(x,y);
+  if(!wdStrG){wdStrG=new Int8Array(WD_W*WD_H);for(let j=0;j<WD_H;j++)for(let i=0;i<WD_W;i++)wdStrG[j*WD_W+i]=clamp(Math.round(wdStrDist(i,j)),-60,120);}
+  return wdStrG[y*WD_W+x];}
+const wdStreamY=x=>{const P=wdStr();let a=0,b=P.length-1;while(a<b){const m=a+b>>1;if(P[m].x<x)a=m+1;else b=m;}return P[a].y;};
+// the log bridge (you cross it upwards); the liana: ground line under it, its length, how far back you swing (rad), the height of the branch
+const WD_BR={x:192,y:524,hw:11,l:21},WD_VG=470,WD_L=56,WD_TH=.84,WD_HV=WD_L+35;
+const WD_PV={x:133,y:WD_VG-WD_HV};
+const WD_VX=[Math.round(WD_PV.x-Math.sin(WD_TH)*WD_L),Math.round(WD_PV.x+Math.sin(WD_TH)*WD_L)];   // where you grab it: the lower bank, the upper bank
+const WD_BUSH=[{x:52,y:600},{x:146,y:580},{x:186,y:650}], WD_LOG={x:62,y:658}, WD_ROCK={x:200,y:284}, WD_SPEARS=3, WD_BERRIES=6;
+const WD_CLEAR={x:118,y:622,rx:92,ry:62}, WD_MEAD={x:120,y:176,rx:100,ry:62};
+const WD_GTR=[[112,640],[84,606],[66,572],[66,546],[78,514],[WD_VX[0]-2,WD_VG+8]];   // from the clearing to the liana
 const WD_MEAT={boar:{n:'Boar ham',coin:12},rabbit:{n:'Rabbit leg',coin:8}};
 let wdAnimals=[],wdSpear=null,wdParts=[],wdSpawnT=0,wdCalm=false,wdSw=null,wdVine={a:0,va:0},wdCam=null;
 
@@ -51,77 +64,83 @@ function goForest(){if(typeof toyBusy==='function'&&toyBusy())return;if(riding)d
 function enterForest(){
   if(scene!=='house')enterHouse();
   hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;wdSw=null;av.kh=0;
-  av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;setPrompt(null);
+  av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;wdBrowse=false;setPrompt(null);
   wdBag();wdWorld();wdBirdsInit();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
 }
 function exitForest(){
   wdSpear=null;wdAnimals=[];wdSw=null;av.kh=0;exitHouse();
   av.x=WD_GATE.x-10;av.y=WD_GATE.y;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;lastPres='';
 }
+// how far the view may go up and down (the middle of the picture, as wdCam.y)
+function wdCamSpan(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),mid=Math.round(top+(H-top-bot)*.5);return [mid,Math.max(mid,mid-(H-bot-WD_H))];}
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 const wdLead=()=>10+Math.round(Math.max(0,H-160)*.12);   // you sit a little below the middle: more clearing and meadow ahead, less dense wood behind (Sisi, 12 Dec 2026)
 function forestOrigin(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
-  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
+  RX=W>=WD_W-24?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
   RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 
 /* ---------- the land: where trees grow, what you can walk on ---------- */
 const wdInEll=(x,y,e,pad)=>((x-e.x)/(e.rx+pad))**2+((y-e.y)/(e.ry+pad))**2<1;
 function wdSegD(x,y,P){let d=1e9;for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],dx=bx-ax,dy=by-ay,k=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1);d=Math.min(d,Math.hypot(x-ax-dx*k,y-ay-dy*k));}return d;}
-function wdWater(x,y){return Math.abs(x-wdStreamX(y))<wdStreamHW(y)+1&&Math.abs(y-WD_FORD)>=7;}
+const wdOnBridge=(x,y,p)=>Math.abs(x-WD_BR.x)<WD_BR.hw-2+(p||0)&&Math.abs(y-WD_BR.y)<WD_BR.l+(p||0);
+function wdWater(x,y){return wdStreamD(x,y)<1&&!wdOnBridge(x,y);}
 // kept free of trees: the water, the clearing, the meadow, the paths and trails, the swing, the fairy ring
 function wdOpen(x,y,pad){
-  if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+8+pad)return true;
+  if(wdStreamD(x,y)<8+pad||wdOnBridge(x,y,16+pad))return true;
   if(wdInEll(x,y,WD_CLEAR,6+pad)||wdInEll(x,y,WD_MEAD,4+pad))return true;
-  if(y>400&&Math.abs(x-wdPathX(y))<16+pad)return true;
-  if(Math.abs(y-WD_FORD-4)<14+pad&&x>wdStreamX(y)-40&&x<wdPathX(y)+8)return true;
+  if(y>680&&Math.abs(x-wdPathX(y))<16+pad)return true;
   if(y>WD_VG-36&&y<WD_VG+14&&x>WD_VX[0]-14&&x<WD_VX[1]+14)return true;
-  if(y>226&&y<304&&Math.abs(x-(392+4*Math.sin(y/14)))<12+pad)return true;
-  if(wdSegD(x,y,WD_GTR)<9+pad||Math.hypot(x-70,(y-318)*1.6)<26)return true;
+  if(wdSegD(x,y,WD_TRAIL)<12+pad||wdSegD(x,y,WD_GTR)<9+pad||Math.hypot(x-WD_RING.x,(y-WD_RING.y)*1.6)<26)return true;
   return false;}
-const WD_TRAIL=[[wdPathX(410),410],[318,394],[334,376],[358,362],[372,344],[376,326],[390,308],[388,286],[384,268],[396,250],[392,232],[400,212],[410,192]];   // from the path through the clearing up to the camp
+const WD_RING={x:36,y:520};   // the fairy ring
+const WD_TRAIL1=[[wdPathX(700),700],[130,668],[142,640],[168,608],[186,578],[WD_BR.x,WD_BR.y+18]];   // through the clearing to the bridge
+const WD_TRAIL2=[[WD_BR.x,WD_BR.y-18],[190,474],[180,434],[160,394],[130,354],[106,316],[100,280],[110,248],[120,222],[122,200]];   // through the grove up to the camp
+const WD_TRAIL=WD_TRAIL1.concat(WD_TRAIL2);
 let WDW=null;
 function wdWorld(){if(WDW)return WDW;
   const r=rng(4021),T=[],add=(k,x,y,h,p)=>T.push({k,x:Math.round(x),y:Math.round(y),h:wdH(h||0),s:(T.length%6)*7+13,p:p||0});   // 6 looks per kind and size, shared
-  add('giant',86,236,128);add('giant',58,420,128,1);   // the liana hangs from the first one
+  add('giant',36,WD_VG-26,128);add('giant',44,334,128,1);   // the liana hangs from the first one
   WD_OLD.forEach(([k,x,y,h,p])=>add(k,x,y,h,p));
   const old=T.slice(),far=(x,y,d)=>T.every(t=>Math.hypot(t.x-x,(t.y-y)*1.25)>=(t.k==='giant'?46:t.k==='aoak'?34:d))&&WD_BUSH.every(b=>Math.hypot(b.x-x,b.y-y)>22)
     &&Math.hypot(WD_LOG.x-x,(WD_LOG.y-y)*2)>30&&Math.hypot(WD_ROCK.x-x,WD_ROCK.y-y)>24;
-  for(let gy=114;gy<WD_H-30;gy+=20)for(let gx=36;gx<WD_W-34;gx+=22){
+  for(let gy=114;gy<WD_H-30;gy+=18)for(let gx=18;gx<WD_W-14;gx+=20){
     const x=gx+(r()-.5)*16+((gy/20)%2)*11,y=gy+(r()-.5)*10;
-    if(x<34||x>WD_W-34||r()<.36||wdOpen(x,y,0)||!far(x,y,24))continue;
-    const west=x<wdStreamX(y),q=r(),z=r();let k,p=Math.floor(r()*3);
+    if(x<16||x>WD_W-16||r()<.3||wdOpen(x,y,0)||!far(x,y,24))continue;
+    const west=y<WD_BR.y,q=r(),z=r();let k,p=Math.floor(r()*3);
     if(q<.07)k='stump';
     else if(west)k=q<.4?'fir':q<.52?'crook':q<.72?'birch':'oak';   // the old grove
     else k=q<.45?'fir':q<.6?'crook':q<.76?'birch':q<.88?'oak':'pine';
     if(k==='crook')p=Math.floor(z*4);
     const h=k==='fir'?28+Math.floor(z*48):k==='oak'?36+Math.floor(z*20):k==='birch'?40+Math.floor(z*20):k==='crook'?44+Math.floor(r()*20):k==='pine'?88+Math.floor(z*32):0;
     if(k==='pine'&&[WD_MEAD,WD_CLEAR].some(e=>wdInEll(x,y-h*.7,e,24)))continue;   // no high crown over the camp or the clearing
-    if(y>400&&Math.abs(x-wdPathX(y))<WD_KIND[k].hw(h)+10)continue;   // nor over the path in
-    if(k!=='stump'&&wdSegD(x,y-h*.6,WD_TRAIL)<WD_KIND[k].hw(h)*.8+8&&y>200)continue;   // you stay in sight on the way up
-    if([WD_LOG,WD_ROCK,...WD_BUSH].some(b=>Math.abs(b.x-x)<WD_KIND[k].hw(h)+16&&b.y<y&&b.y>y-h))continue;
+    if(y>680&&Math.abs(x-wdPathX(y))<WD_KIND[k].hw(h)+10)continue;   // nor over the path in
+    if(k!=='stump'&&Math.min(wdSegD(x,y-h*.6,WD_TRAIL),wdSegD(x,y-h*.6,WD_GTR))<WD_KIND[k].hw(h)*.7+7&&y>200)continue;
+    if(k!=='stump'&&wdOnBridge(x,y-h*.5,WD_KIND[k].hw(h)*.6+8))continue;   // you stay in sight on the way up and on the bridge
+    if(k!=='stump'&&x>70&&wdStreamD(x,y-h*.55)<4)continue;   // the water stays in view
+    if([WD_LOG,WD_ROCK,...WD_BUSH,...WD_SIGNS].some(b=>Math.abs(b.x-x)<WD_KIND[k].hw(h)+16&&b.y<y&&b.y>y-h))continue;
     if(old.some(t=>Math.abs(t.x-x)<WD_KIND[k].hw(h)+(t.k==='giant'?16:8)&&t.y<y&&t.y>y-h))continue;   // nothing hides an old tree's trunk
     add(k,x,y,h,p);}
   // no tree right behind or in front of the fallen log (a birch grew through it, Sisi 12 Dec 2026); taken out afterwards, so the rest stays put
   for(let i=T.length-1;i>=0;i--){const t=T[i];if(t.k!=='giant'&&Math.abs(t.x-WD_LOG.x)<34&&t.y>WD_LOG.y-24&&t.y<WD_LOG.y+t.h*.75)T.splice(i,1);}
   // fly agarics: clusters here and there, more by the giant roots, a fairy ring in the grove
   const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length%5+3});};
-  for(let i=0;i<30;i++){const x=40+r()*(WD_W-80),y=116+r()*(WD_H-150);
-    if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+6||y>400&&Math.abs(x-wdPathX(y))<12||wdInEll(x,y,WD_CLEAR,-24)||wdInEll(x,y,WD_MEAD,-10))continue;mush(x,y,1+Math.floor(r()*3));}
-  mush(114,242,3);mush(66,248,2);mush(86,432,3);mush(30+12,330,2);
-  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(70+Math.cos(a)*15),y:Math.round(318+Math.sin(a)*8),v:3,s:3+i%5});}
+  for(let i=0;i<20;i++){const x=20+r()*(WD_W-40),y=116+r()*(WD_H-150);
+    if(wdStreamD(x,y)<6||wdSegD(x,y,WD_TRAIL)<11||y>680&&Math.abs(x-wdPathX(y))<12||wdInEll(x,y,WD_CLEAR,-24)||wdInEll(x,y,WD_MEAD,-10))continue;mush(x,y,1+Math.floor(r()*3));}
+  mush(62,452,3);mush(20,456,2);mush(72,342,3);mush(60,528,2);
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(WD_RING.x+Math.cos(a)*15),y:Math.round(WD_RING.y+Math.sin(a)*8),v:3,s:3+i%5});}
   // no toadstool half hidden in a trunk or under a crown (Sisi, 12 Dec 2026)
   for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.y>WD_H-48||T.some(t=>{const K=WD_KIND[t.k];return m.y<t.y+2&&m.y>t.y-K.up(t.h)&&Math.abs(m.x-t.x)<Math.max(6,K.hw(t.h));}))M.splice(i,1);}
   // ferns, low bushes, mossy rocks and flowers round the trees and along the edges of the open grass
-  const U=[],free=(x,y)=>x>16&&x<WD_W-16&&y>112&&y<WD_H-34&&!wdOpen(x,y,-3)&&wdSegD(x,y,WD_TRAIL)>11&&U.every(q=>Math.hypot(q.x-x,(q.y-y)*1.6)>13)&&WD_BUSH.every(b=>Math.hypot(b.x-x,b.y-y)>24)&&Math.abs(x-WD_LOG.x)+Math.abs(y-WD_LOG.y)*2>30&&WD_SIGNS.every(b=>Math.hypot(b.x-x,b.y-y)>26),
+  const U=[],free=(x,y)=>x>12&&x<WD_W-12&&y>112&&y<WD_H-34&&!wdOpen(x,y,-3)&&wdSegD(x,y,WD_TRAIL)>11&&U.every(q=>Math.hypot(q.x-x,(q.y-y)*1.6)>13)&&WD_BUSH.every(b=>Math.hypot(b.x-x,b.y-y)>24)&&Math.abs(x-WD_LOG.x)+Math.abs(y-WD_LOG.y)*2>30&&WD_SIGNS.every(b=>Math.hypot(b.x-x,b.y-y)>26),
     put=(x,y)=>{x=Math.round(x);y=Math.round(y);const q=r(),z=r();if(!free(x,y))return;const k=q<.42?'fern':q<.64?'shrub':q<.8?'rock':'bell';
       if(k!=='bell'&&T.some(t=>t.k!=='stump'&&Math.abs(t.x-x)<13&&y>t.y&&y-t.y<16&&k==='shrub'))return;U.push({k,x,y,h:0,s:1+Math.floor(z*3),p:Math.floor(r()*3)});};
   T.slice().forEach(t=>{const K=WD_KIND[t.k];for(let i=0;i<(t.k==='giant'?5:t.k==='aoak'?4:2);i++)put(t.x+(r()<.5?-1:1)*(K.foot[0]+7+r()*13),t.y-3+r()*9);});
   [WD_CLEAR,WD_MEAD].forEach(e=>{for(let i=0;i<34;i++){const a=i/34*6.28+r()*.1;put(e.x+Math.cos(a)*(e.rx+9+r()*6),e.y+Math.sin(a)*(e.ry+7+r()*5));}});
-  for(let y=118;y<WD_H-40;y+=15)[-1,1].forEach(d=>{const yy=y+Math.floor(r()*8),x=wdStreamX(yy)+d*(wdStreamHW(yy)+7+Math.floor(r()*4));   // the banks
-    if(r()<.55&&Math.abs(yy-WD_FORD)>20&&Math.abs(yy-WD_VG)>26&&U.every(q=>Math.hypot(q.x-x,q.y-yy)>(q.k==='rock'?34:13)))U.push({k:r()<.55?'rock':'fern',x,y:yy,h:0,s:1+Math.floor(r()*3),p:Math.floor(r()*3)});});
+  const SP=wdStr();for(let i=0;i<SP.length;i+=15)[-1,1].forEach(d=>{const q=SP[Math.min(SP.length-1,i+Math.floor(r()*8))],o=q.hw+7+Math.floor(r()*4),x=Math.round(q.x+q.nx*d*o),y=Math.round(q.y+q.ny*d*o);   // the banks
+    if(x>8&&x<WD_W-8&&r()<.55&&!wdOnBridge(x,y,14)&&wdSegD(x,y,WD_TRAIL)>13&&wdSegD(x,y,WD_GTR)>11&&(Math.abs(y-WD_VG)>26||Math.abs(x-WD_PV.x)>60)&&U.every(q=>Math.hypot(q.x-x,q.y-y)>(q.k==='rock'?34:13)))U.push({k:r()<.55?'rock':'fern',x,y,h:0,s:1+Math.floor(r()*3),p:Math.floor(r()*3)});});
   // the shining mushrooms: far apart, in the wood, never under a crown (their light would lie on the leaves)
-  const gr=rng(4417),GL=[];for(let i=0;i<1500&&GL.length<11;i++){const x=Math.round(24+gr()*(WD_W-48)),y=Math.round(136+gr()*(WD_H-190));
-    if(wdOpen(x,y,-4)||Math.abs(x-wdStreamX(y))<wdStreamHW(y)+9||wdSegD(x,y,WD_TRAIL)<14||GL.some(o=>Math.hypot(o.x-x,o.y-y)<84)||U.some(o=>Math.abs(o.x-x)<17&&Math.abs(o.y-y)<14)||WD_SIGNS.some(o=>Math.hypot(o.x-x,o.y-y)<28)
+  const gr=rng(4417),GL=[];for(let i=0;i<1500&&GL.length<8;i++){const x=Math.round(16+gr()*(WD_W-32)),y=Math.round(136+gr()*(WD_H-190));
+    if(wdOpen(x,y,-4)||wdStreamD(x,y)<9||wdSegD(x,y,WD_TRAIL)<14||GL.some(o=>Math.hypot(o.x-x,o.y-y)<62)||Math.hypot(TF_FISH[0]-x,TF_FISH[1]-y)<34||U.some(o=>Math.abs(o.x-x)<17&&Math.abs(o.y-y)<14)||WD_SIGNS.some(o=>Math.hypot(o.x-x,o.y-y)<28)
       ||T.some(t=>t.k!=='stump'&&t.y>y-4&&t.y-WD_KIND[t.k].up(t.h)<y+5&&Math.abs(t.x-x)<WD_KIND[t.k].hw(t.h)+7))continue;GL.push({k:'glow',x,y,h:0,s:1,p:0});}
   U.push(...GL);
   // the ground you can't walk through (2 px cells): trunks, bushes, the log, the rock
@@ -133,7 +152,7 @@ function wdWorld(){if(WDW)return WDW;
   return WDW={T,M,U,G,GW};}
 function forestBlocked(x,y){
   if(y>WD_H-3)return Math.abs(x-wdPathX(y))>10;   // only the path leads out
-  if(x<30||x>WD_W-30||y<108)return true;
+  if(x<14||x>WD_W-14||y<108)return true;
   if(y>WD_H-24&&Math.abs(x-wdPathX(y))>13)return true;   // the trees along the bottom edge
   if(wdWater(x,y))return true;
   if(caveBlocked(x,y))return true;
@@ -173,7 +192,7 @@ function wdGo(tx,ty,cb,walk){
 }
 
 // the free spot nearest to where you tapped (a trunk, a rock, the water); in front of a thing rather than behind it
-function wdNear(x,y){x=clamp(x,31,WD_W-31);y=clamp(y,109,WD_H-4);const free=(a,b)=>!forestBlocked(a,b)&&!forestBlocked(a-2,b)&&!forestBlocked(a+2,b)&&!forestBlocked(a,b-2)&&!forestBlocked(a,b+2);
+function wdNear(x,y){x=clamp(x,15,WD_W-15);y=clamp(y,109,WD_H-4);const free=(a,b)=>!forestBlocked(a,b)&&!forestBlocked(a-2,b)&&!forestBlocked(a+2,b)&&!forestBlocked(a,b-2)&&!forestBlocked(a,b+2);
   if(!forestBlocked(x,y))return [x,y];
   let bx=x,by=y,bd=1e9;for(let b=-48;b<=48;b+=3)for(let a=-48;a<=48;a+=3){const d=Math.hypot(a,b)+(b<0?5:0);if(d<bd&&free(x+a,y+b)){bd=d;bx=x+a;by=y+b;}}
   return [bx,by];}
@@ -181,6 +200,7 @@ function wdNear(x,y){x=clamp(x,31,WD_W-31);y=clamp(y,109,WD_H-4);const free=(a,b
 /* ---------- hold and steer (Sisi, 24 Dec 2026: the way you move in the forest isn't user friendly) ----------
    A short tap walks there, on letting go. Rest the finger (or the mouse) and you follow it round the trees: far away you run,
    close by you walk, let go and you stop. The touch itself is travelTouch in 10-travel.js. */
+let wdBrowse=false,wdAvY=0;   /* you swiped the view (10-travel.js) */
 let wdMark=null,wdSteerOn=false,wdSteerT=0;
 const wdSteerTap=p=>performance.now()-p.t0<350&&!p.mv;   // short and still: a tap
 function wdSteerStop(){if(!wdSteerOn)return;wdSteerOn=false;av.target=null;av.run=false;}
@@ -198,7 +218,7 @@ function wdSteerTick(dt){const p=travelTouch&&travelTouch.steer?travelTouch:null
 // it, swing over the stream and let go on the other bank. On its own it swings back and settles.
 const wdVineEnd=a=>[WD_PV.x+Math.sin(a)*WD_L,WD_PV.y+Math.cos(a)*WD_L];   // the hand: 3 px right of your middle, 29 px above your feet
 const wdHang=a=>WD_VG-(WD_PV.y+Math.cos(a)*WD_L)-29;   // how high your feet are while you hold on (hands 30 px above them)
-const wdSideOf=(x,y)=>x<wdStreamX(y)?0:1;
+const wdSideOf=(x,y)=>y>wdStreamY(x)?0:1;   // 0 the clearing's side, 1 the grove's side
 function wdSwingGo(){if(wdSw)return;const sd=wdSideOf(av.x,av.y);wdGo(WD_VX[sd],WD_VG,()=>wdSwingStart(sd));}
 function wdSwingStart(sd){if(wdSw)return;for(const k in keys)keys[k]=false;
   av.target=null;av.moving=false;av.back=false;av.run=false;av.x=WD_VX[sd];av.y=WD_VG;wdSw={sd,ph:'reach',t:0,a0:wdVine.a,kick:0};setPrompt(null);lastPres='';}
@@ -220,11 +240,11 @@ function wdSwingUpdate(dt){
 }
 
 /* ---------- animals ---------- */
-// they live on the east side (meadow and clearing) and come out of the trees at the edges
-const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&x>wdStreamX(y)+20&&y<444&&Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*1.6)>36;   // animals keep clear of the camp fire
+// they live in the clearing and on the camp's meadow and come out of the trees left and right
+const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&!wdOnBridge(x,y,4)&&y<WD_H-90&&Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*1.6)>36;   // animals keep clear of the camp fire
 function wdSpawn(k,inside){for(let n=0;n<30;n++){let x,y;
-    if(inside){const e=Math.random()<.6?WD_MEAD:WD_CLEAR,a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8;x=e.x+Math.cos(a)*e.rx*d;y=e.y+Math.sin(a)*e.ry*d;}
-    else if(Math.random()<.6){x=WD_W-38;y=120+Math.random()*300;}else{x=250+Math.random()*(WD_W-300);y=112;}
+    if(inside){const e=Math.random()<.35?WD_MEAD:WD_CLEAR,a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8;x=e.x+Math.cos(a)*e.rx*d;y=e.y+Math.sin(a)*e.ry*d;}
+    else{const e=Math.random()<.35?WD_MEAD:WD_CLEAR;x=Math.random()<.5?18:WD_W-18;y=e.y+(Math.random()-.5)*e.ry*1.4;}
     if(!wdAnimalFree(x,y))continue;
     wdAnimals.push({k,x,y,vx:0,vy:0,face:x>WD_W/2?-1:1,hop:0,flee:0,wait:Math.random()*2,zig:0,r:k==='boar'?8:5,react:0,dodge:0});return;}}
 function animalUpdate(a,dt){
@@ -241,7 +261,7 @@ function animalUpdate(a,dt){
   }
   const mul=boar?1:(a.hop%1)<.6?1.45:.32,nx=a.x+a.vx*dt*mul,ny=a.y+a.vy*dt*mul;   // rabbits cover ground in the air, not while sitting
   if(!wdAnimalFree(nx,ny)){
-    if(a.flee>0&&(nx>WD_W-34||ny<110)){a.gone=true;return;}   // ran off into the trees
+    if(a.flee>0&&(nx<18||nx>WD_W-18||ny<110)){a.gone=true;return;}   // ran off into the trees
     a.vy=-a.vy;a.vx=a.flee>0?a.vx:-a.vx;if(!wdAnimalFree(a.x+a.vx*dt,a.y+a.vy*dt))a.vx=-a.vx;}
   else{a.x=nx;a.y=ny;}
   if(a.vx)a.face=a.vx>0?1:-1;
@@ -315,11 +335,14 @@ function forestUpdate(dt,t){
   wdParts.forEach(q=>{q.age+=dt;if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
   wdParts=wdParts.filter(q=>q.age<q.life);
   // the view follows you, a little behind
-  const tx=av.x,ty=av.y-(av.kh||0)-wdLead();if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
+  const tx=av.x,ty=av.y-(av.kh||0)-wdLead(),dy=av.y-wdAvY;wdAvY=av.y;
+  if(wdBrowse&&wdCam){   // after a swipe it stays where you look, also when you tap, until you are back in the middle or walk out of the picture (like garden and café)
+    const [a,b]=wdCamSpan(),off=clamp(ty,a,b)-wdCam.y;if(av.moving&&!av.target||(camTap&&!travelTouch||wdSteerOn)&&(Math.abs(off)<H*.2||dy*off>0&&Math.abs(off)>H*.3))wdBrowse=false;else return;}
+  if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
 }
 
 /* ---------- where the trails go (Sisi, 12 Dec 2026: "the paths lead nowhere"): little wooden signs, a picture and an arrow, no words ---------- */
-const WD_SIGNS=[{x:406,y:312,ic:'fire',ar:'u',to:[402,206]},{x:290,y:462,ic:'wave',ar:'l',to:[wdStreamX(WD_FORD),WD_FORD]}];   // the camp up in the meadow, the stream and the grove to the west (the path down is the way you came)
+const WD_SIGNS=[{x:214,y:566,ic:'fire',ar:'u',to:[102,206]},{x:92,y:580,ic:'wave',ar:'l',to:[WD_VX[0]-4,WD_VG+4]}];   // over the bridge up to the camp, left to the stream and the liana (the path down is the way you came)
 function drawWdSign(o,nt){const sh=c=>mix(c,'#16214a',nt*.55),{x,y}=o,bx=x-8,by=y-19;
   X.globalAlpha=.22;ell(x,y+1,4,1,'#13240f');X.globalAlpha=1;
   R(x-1,y-11,3,11,sh('#2a2430'));R(x,y-11,1,11,sh('#7a5434'));   // the post
@@ -514,10 +537,9 @@ function crookCv(h,seed,p){const w=Math.round(h*1.6)|1,r=rng(seed*41+h),v=p%4,ox
     if(wdSnowNow)wdTopSnow(c,w,h+1,h-Math.round(30*u));
   },'#10241a');return (seed>>1)%2?wdFlip(cv):cv;}
 // the big old ones have their places (kind, x, y, height, look); smaller trees fill the gaps between them
-const WD_OLD=[['aoak',560,332,84,0],['aoak',288,270,76,1],['aoak',476,484,76,0],['aoak',118,516,64,1],
-  ['pine',208,146,128],['pine',238,186,112],['pine',212,214,136],['pine',602,470,128],['pine',578,488,112],['pine',604,506,136],['pine',604,200,120],
-  ['pine',368,518,96],['pine',394,532,104],['pine',222,512,112],['pine',44,168,128],['pine',130,140,112],['pine',44,504,120],
-  ['crook',216,330,64,0],['crook',116,366,60,2],['crook',218,424,64,1],['crook',528,392,60,3],['crook',428,472,60,1],['crook',44,310,64,1],['crook',128,428,56,3],['crook',250,514,60,2],['crook',598,268,64,0],['crook',330,264,56,3],['crook',540,512,64,2]];
+const WD_OLD=[['aoak',214,426,76,0],['aoak',26,716,64,1],
+  ['pine',206,336,128],['pine',224,348,112],['pine',190,352,96],['pine',20,574,120],['pine',18,262,112],['pine',224,700,96],
+  ['crook',160,322,60,0],['crook',66,266,56,3],['crook',206,246,60,2],['crook',188,716,60,2]];
 /* half the crown's width and how far up it hides what stands behind, for placing things; the trunk's footprint */
 const WD_KIND={giant:{hw:()=>34,up:()=>90,foot:[17,6]},aoak:{hw:h=>h*.55,up:h=>h*.8,foot:[12,5]},pine:{hw:()=>20,up:h=>h,foot:[4,2]},crook:{hw:h=>h*.6,up:h=>h*.8,foot:[6,3]},
   stump:{hw:()=>9,up:()=>12,foot:[7,3]},oak:{hw:h=>h*.46,up:h=>h*.85,foot:[5,3]},birch:{hw:h=>h*.46,up:h=>h*.85,foot:[3,2]},fir:{hw:h=>h*.46,up:h=>h*.85,foot:[4,2]}};
@@ -570,7 +592,7 @@ function drawWdTree(t,nb){const cv=wdSpr(t.k,t.h,t.s,t.p,nb);
   X.drawImage(cv,t.x-((cv.width-1)>>1),t.y-cv.height+1);}
 function drawFir(x,y,h,seed,nb){drawWdTree({k:'fir',x,y,h:wdH(h),s:13+(seed%6)*7,p:(seed>>2)%3},nb);}
 // the giant branch over the stream, and the liana
-function drawVineBranch(nb){const sh=c=>nb?mix(c,'#16214a',nb*.1375):c,x0=118,x1=WD_PV.x+28,by=x=>Math.round(WD_PV.y-1+Math.sin((x-x0)/11)*1.5-(x-WD_PV.x)*.04);
+function drawVineBranch(nb){const sh=c=>nb?mix(c,'#16214a',nb*.1375):c,x0=68,x1=WD_PV.x+28,by=x=>Math.round(WD_PV.y-1+Math.sin((x-x0)/11)*1.5-(x-WD_PV.x)*.04);
   for(let x=x0;x<=x1;x++){const y=by(x),th=x<x0+20?5:x>x1-10?2:4;R(x,y-1,1,th+2,sh('#2a1c14'));R(x,y,1,th,sh('#6a4a30'));R(x,y,1,1,sh('#8a6a44'));if((x*7)%11<4)R(x,y-1,1,1,sh('#5e9a40'));}
   for(let i=0;i<16;i++){R(x0+16,by(x0+16)+3+i,1,1,sh('#3f6a26'));if(i%4===2)R(x0+15,by(x0+16)+3+i,1,1,sh('#6aa844'));}
   [[x0+4,0,6],[x0+30,-1,4],[WD_PV.x+12,-1,3],[x1-1,0,3]].forEach(([x,dy,rr])=>{const y=by(x)+dy-2;disc(x,y,rr,sh('#1f4a26'));disc(x-1,y-1,rr-1,sh('#2c6532'));R(x-2,y-2,2,1,sh('#5ea24c'));});}
@@ -687,15 +709,15 @@ const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='w
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
 function wdBake(){
-  const M=WD_M,BW=WD_W+2*M,BH=WD_H+2*M,r=rng(77),win=winterOn(),mk=()=>{const c=document.createElement('canvas');c.width=BW;c.height=BH;return c;},bg=mk(),fg=mk(),old=X;
+  const M=WD_M,MX=WD_MX,BW=WD_W+2*MX,BH=WD_H+2*M,r=rng(77),win=winterOn(),mk=()=>{const c=document.createElement('canvas');c.width=BW;c.height=BH;return c;},bg=mk(),fg=mk(),old=X;
   try{
-    X=bg.getContext('2d');X.translate(M,M);
+    X=bg.getContext('2d');X.translate(MX,M);
     // the forest floor: needles, moss, light specks
-    R(-M,-M,BW,BH,'#4a7a32');
+    R(-MX,-M,BW,BH,'#4a7a32');
     const moss=(x,y,n)=>{for(let i=0;i<n;i++){const a=r()*6.28,d=r()*n*.32;R(Math.round(x+Math.cos(a)*d*1.7),Math.round(y+Math.sin(a)*d*.7),2+Math.floor(r()*4),1,['#3c8a3a','#2f7a3a','#5f9a50'][i%3]);}};
     const spk=['#43702c','#548a38','#3f6a28','#5a8f3a','#4e7f34'];
-    for(let i=0;i<Math.round(7000*BW*BH/(832*752));i++)R(Math.floor(r()*BW)-M,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
-    for(let i=0;i<70;i++){X.globalAlpha=.35;ell(Math.floor(r()*WD_W),110+Math.floor(r()*(WD_H-110)),8+Math.floor(r()*14),3+Math.floor(r()*4),r()<.5?'#3f6a28':'#5b8f3c');X.globalAlpha=1;}
+    for(let i=0;i<Math.round(7000*BW*BH/(832*752));i++)R(Math.floor(r()*BW)-MX,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
+    for(let i=0;i<40;i++){X.globalAlpha=.35;ell(Math.floor(r()*WD_W),110+Math.floor(r()*(WD_H-110)),8+Math.floor(r()*14),3+Math.floor(r()*4),r()<.5?'#3f6a28':'#5b8f3c');X.globalAlpha=1;}
     // the clearing and the meadow, lighter, with ragged edges
     const blob=(e,col,j)=>{ell(e.x,e.y,e.rx,e.ry,col);for(let i=0;i<e.rx*5;i++){const a=r()*Math.PI*2,d=Math.floor(r()*r()*j*2);R(Math.round(e.x+Math.cos(a)*(e.rx+d))-Math.floor(r()*j),Math.round(e.y+Math.sin(a)*(e.ry+d*.7)),1+Math.floor(r()*j),1,col);}};   // no hard rim
     const sub=(e,dx,dy)=>({x:e.x,y:e.y,rx:e.rx-dx,ry:e.ry-dy});
@@ -704,8 +726,8 @@ function wdBake(){
     for(let i=0;i<14;i++){const e=i<6?WD_CLEAR:WD_MEAD,a=r()*Math.PI*2,d=r()*.7;X.globalAlpha=.45;ell(Math.round(e.x+Math.cos(a)*e.rx*d),Math.round(e.y+Math.sin(a)*e.ry*d),6+Math.floor(r()*8),2+Math.floor(r()*2),'#93c06a');X.globalAlpha=1;}
     // December: small patches of snow on the floor too (snow on the trees over a fully green floor looked wrong, Sisi 12 Dec 2026);
     // own random, so the rest of the forest stays as it is; paths and the stream are drawn over them
-    if(win){const q=rng(919),done=[];for(let i=0;i<110;i++){const x=24+Math.floor(q()*(WD_W-48)),y=104+Math.floor(q()*(WD_H-100)),open=wdInEll(x,y,WD_CLEAR,0)||wdInEll(x,y,WD_MEAD,0),sz=q();
-      if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+8||open&&q()<.6||done.some(([dx,dy])=>Math.abs(dx-x)<26&&Math.abs(dy-y)<10))continue;done.push([x,y]);   // fewer on the open grass, never two side by side
+    if(win){const q=rng(919),done=[];for(let i=0;i<60;i++){const x=24+Math.floor(q()*(WD_W-48)),y=104+Math.floor(q()*(WD_H-100)),open=wdInEll(x,y,WD_CLEAR,0)||wdInEll(x,y,WD_MEAD,0),sz=q();
+      if(wdStreamD(x,y)<8||open&&q()<.6||done.some(([dx,dy])=>Math.abs(dx-x)<26&&Math.abs(dy-y)<10))continue;done.push([x,y]);   // fewer on the open grass, never two side by side
       // a flat ragged oval, 2-3 px tall, a grey-blue rim along the bottom only (Vera)
       const w=sz<.5?2+Math.floor(q()*2):sz<.85?4+Math.floor(q()*2):6+Math.floor(q()*3),tall=w>=5,j=Math.floor(q()*3)-1;
       if(tall)R(x-w+2+j,y-1,2*w-4,1,SNW.hi);R(x-w,y,2*w,1,SNW.b);R(x-w+1+(j>0?1:0),y+1,2*w-2-(j>0?1:0),1,SNW.lo);}}
@@ -716,51 +738,52 @@ function wdBake(){
       A.forEach(([x,y])=>{if(q()<.5)R(Math.round(x-wv*.6+q()*wv),Math.round(y-1+q()*2),2+Math.floor(q()*2),1,q()<.4?'#8a5a36':'#bc966c');});
       if(thin){const [ex,ey]=A[A.length-1];for(let i=0;i<26;i++)R(Math.round(ex+(q()-.5)*26),Math.round(ey+(q()-.6)*14),1+Math.floor(q()*3),1,'#a06c48');}return A;};
     const slab=(x,y,w)=>{x=Math.round(x);y=Math.round(y);ell(x,y+1,w,2,'#4a3830');ell(x,y,w,2,'#9f9ca2');R(x-w+1,y-1,w+1,1,'#d9c4a3');R(x-w+1,y,w-1,1,'#b5aa93');if(w>4)R(x+2,y+1,2,1,'#5f9a50');};
-    const main=[];for(let y=WD_H+M;y>=410;y-=16)main.push([wdPathX(y),y]);lay(main,8,3);
-    const up=lay(WD_TRAIL,5,5,1);for(let i=5,n=0;i<up.length-12;n++){slab(up[i][0]+[2,-3,0,3,-2][n%5],up[i][1],[5,4,3,5,4][n%5]);i+=[7,6,17,8,21][n%5];}   // stepping stones
-    const west=lay([[wdPathX(470)-6,470],[288,476],[262,472],[236,478],[212,470],[wdStreamX(WD_FORD)+16,WD_FORD]],4,7);for(let i=12;i<west.length-6;i+=17)slab(west[i][0],west[i][1],4);
-    const grove=lay([[wdStreamX(WD_FORD)-18,WD_FORD],[142,452],[120,436],[112,408],[96,384],[106,352],[92,322],[104,292],[128,280],[WD_VX[0]-4,WD_VG+8]],4,9,1);for(let i=8;i<grove.length-6;i+=13)slab(grove[i][0]+(i%2?1:-2),grove[i][1],4+(i%3?1:0));
+    const main=[];for(let y=WD_H+M;y>=690;y-=16)main.push([wdPathX(y),y]);lay(main,8,3);
+    const stones=(A,a,b)=>{for(let i=a,n=0;i<A.length-b;n++){slab(A[i][0]+[2,-3,0,3,-2][n%5],A[i][1],[5,4,3,5,4][n%5]);i+=[7,6,17,8,21][n%5];}};   // stepping stones
+    stones(lay(WD_GTR,4,9,1),14,6);stones(lay(WD_TRAIL1,6,5),12,8);stones(lay(WD_TRAIL2,5,7,1),8,12);
     // fallen leaves under the trees
-    for(let i=0;i<620;i++){const x=14+Math.floor(r()*(WD_W-28)),y=112+Math.floor(r()*(WD_H-116)),in1=wdInEll(x,y,WD_CLEAR,-10)||wdInEll(x,y,WD_MEAD,-10);if(in1&&r()<.86||wdWater(x,y))continue;
+    for(let i=0;i<360;i++){const x=14+Math.floor(r()*(WD_W-28)),y=112+Math.floor(r()*(WD_H-116)),in1=wdInEll(x,y,WD_CLEAR,-10)||wdInEll(x,y,WD_MEAD,-10);if(in1&&r()<.86||wdWater(x,y))continue;
       const c=['#c69f72','#cf7652','#bc966c','#dfa868','#8a5a36'][i%5];R(x,y,2,1,c);if(i%3===0)R(x+1,y-1,1,1,c);}
     // grass growing over the edges of the path and the trails
-    for(let i=0;i<90;i++){const y=432+Math.floor(r()*(WD_H-432)),x=wdPathX(y)+(r()<.5?-1:1)*(6+Math.floor(r()*7));R(x,y-2,1,2,'#3f7a2a');R(x+1,y-3,1,3,'#6aa848');}
+    for(let i=0;i<60;i++){const y=700+Math.floor(r()*(WD_H-700)),x=wdPathX(y)+(r()<.5?-1:1)*(6+Math.floor(r()*7));R(x,y-2,1,2,'#3f7a2a');R(x+1,y-3,1,3,'#6aa848');}
     // the stream: muddy banks, sand, deep water in the middle, ripples, rocks with foam, reeds
-    for(let y=-M;y<WD_H+M;y++){const sx=wdStreamX(y),hw=wdStreamHW(y);
-      R(sx-hw-3,y,2*hw+6,1,'#6b5236');R(sx-hw-2,y,2*hw+4,1,'#8f7550');R(sx-hw,y,2*hw,1,'#3a86a2');R(sx-hw+3,y,2*hw-6,1,'#2f7590');R(sx-hw,y,2,1,'#2a6680');R(sx+hw-1,y,1,1,'#58a6c0');}
-    for(let i=0;i<140;i++){const y=Math.floor(r()*(WD_H+2*M))-M,sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+Math.floor(r()*(2*hw-8)),y,2+Math.floor(r()*3),1,'#5aa8c4');}
-    for(let i=0;i<12;i++){const y=110+Math.floor(r()*(WD_H-140));if(Math.abs(y-WD_FORD)<20||Math.abs(y-WD_VG)<12)continue;const x=wdStreamX(y)+Math.round((r()-.5)*12);
+    const SP=wdStr(),band=(d,dx,dy,c)=>SP.forEach(q=>disc(Math.round(q.x)+dx,Math.round(q.y)+dy,q.hw+d,c));
+    band(3,0,0,'#6b5236');band(2,0,0,'#8f7550');band(0,0,0,'#2a6680');band(-1,1,1,'#58a6c0');band(-2,0,0,'#3a86a2');band(-5,0,1,'#2f7590');
+    const at=k=>SP[Math.min(SP.length-1,Math.floor(k*SP.length))];
+    for(let i=0;i<220;i++){const q=at(r()),o=(r()-.5)*2*(q.hw-5);R(Math.round(q.x+q.nx*o)-1,Math.round(q.y+q.ny*o),2+Math.floor(r()*3),1,'#5aa8c4');}
+    for(let i=0;i<22;i++){const q=at(r()),o=(r()-.5)*12,x=Math.round(q.x+q.nx*o),y=Math.round(q.y+q.ny*o);if(wdOnBridge(x,y,10)||Math.abs(y-WD_VG)<12)continue;
       ell(x,y+1,4,2,'#24576c');ell(x,y,3,2,'#7a7c88');R(x-2,y-1,2,1,'#a4a6b2');R(x-5,y+2,2,1,'#e8f6fa');R(x+4,y+2,2,1,'#e8f6fa');}
-    for(let i=0;i<54;i++){const y=104+Math.floor(r()*(WD_H-120)),s=r()<.5?-1:1;if(Math.abs(y-WD_FORD)<14||Math.abs(y-WD_VG)<16)continue;const x=wdStreamX(y)+s*(wdStreamHW(y)+2+Math.floor(r()*3));
+    for(let i=0;i<90;i++){const q=at(r()),o=(r()<.5?-1:1)*(q.hw+2+Math.floor(r()*3)),x=Math.round(q.x+q.nx*o),y=Math.round(q.y+q.ny*o);if(wdOnBridge(x,y,8)||Math.abs(y-WD_VG)<16)continue;
       for(let k=0;k<3;k++){const hh=5+Math.floor(r()*5),xx=x+k*2-2;R(xx,y-hh,1,hh,'#4f8a34');if(k===1&&r()<.6)R(xx,y-hh-3,1,3,'#7a4a2c');}}
-    {const sx=wdStreamX(WD_FORD),hw=wdStreamHW(WD_FORD);const a=sx-hw-7,b=sx+hw+7,y=WD_FORD;   // the bridge: logs side by side across two beams, posts at the corners
-      R(a+2,y+9,b-a-4,3,'#1d3f4e');for(let x=a,i=0;x<b;x+=5,i++){const o=[0,1,0,-1][i%4];R(x,y-9+o,5,18,'#3b2a22');R(x,y-8+o,4,16,'#8a5a36');R(x,y-8+o,1,16,'#bc966c');R(x+3,y-8+o,1,16,'#6b4430');R(x+1,y-3+o+(i%3)*3,2,1,'#6b4430');}
-      [[a-1,y-9],[b-4,y-9],[a-1,y+7],[b-4,y+7]].forEach(([x,yy])=>{R(x-1,yy-6,6,10,'#2a2430');R(x,yy-5,4,8,'#8a5a36');R(x,yy-5,1,8,'#bc966c');R(x,yy-5,4,2,'#dab78c');});}
+    {const {x,y,hw,l}=WD_BR,a=x-hw;   // the bridge: logs side by side across two beams, posts at the corners
+      R(a-2,y-l+4,2,2*l-6,'#1d3f4e');R(x+hw,y-l+4,3,2*l-6,'#1d3f4e');
+      for(let yy=y-l,i=0;yy<y+l;yy+=5,i++){const o=[0,1,0,-1][i%4];R(a+o,yy,2*hw,5,'#3b2a22');R(a+1+o,yy,2*hw-2,4,'#8a5a36');R(a+1+o,yy,2*hw-2,1,'#bc966c');R(a+1+o,yy+3,2*hw-2,1,'#6b4430');R(a+5+o+(i%3)*4,yy+1,2,1,'#6b4430');}
+      [[a-3,y-l],[x+hw-1,y-l],[a-3,y+l-3],[x+hw-1,y+l-3]].forEach(([px,yy])=>{R(px-1,yy-6,6,10,'#2a2430');R(px,yy-5,4,8,'#8a5a36');R(px,yy-5,1,8,'#bc966c');R(px,yy-5,4,2,'#dab78c');});}
     // grass tufts everywhere, taller ones and flowers in the meadow and the clearing, ferns and pebbles in the woods
     const tuft=(x,y,a,b)=>{R(x,y-2,1,2,a);R(x-1,y-1,1,1,a);R(x+1,y-3,1,3,b);R(x+2,y-1,1,1,a);};
-    for(let i=0;i<520;i++){const x=20+Math.floor(r()*(WD_W-40)),y=100+Math.floor(r()*(WD_H-96));if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+4)continue;tuft(x,y,'#3f7a2a','#6aa848');}
-    for(let i=0;i<330;i++){const e=i%3?WD_MEAD:WD_CLEAR,a=r()*Math.PI*2,d=Math.sqrt(r())*.95,x=Math.round(e.x+Math.cos(a)*e.rx*d),y=Math.round(e.y+Math.sin(a)*e.ry*d);
+    for(let i=0;i<290;i++){const x=20+Math.floor(r()*(WD_W-40)),y=100+Math.floor(r()*(WD_H-96));if(wdStreamD(x,y)<4||wdOnBridge(x,y,4))continue;tuft(x,y,'#3f7a2a','#6aa848');}
+    for(let i=0;i<210;i++){const e=i%3?WD_MEAD:WD_CLEAR,a=r()*Math.PI*2,d=Math.sqrt(r())*.95,x=Math.round(e.x+Math.cos(a)*e.rx*d),y=Math.round(e.y+Math.sin(a)*e.ry*d);
       if(i%2)tuft(x,y,'#5e9a3c','#9ccc6a');else if(win)tuft(x,y,'#5e9a3c','#9ccc6a');else{const col=['#ffffff','#fff2a8','#bfe0ff','#ffc4d6'][i%4];R(x,y,1,1,col);if(i%8===0){R(x-1,y,1,1,col);R(x+1,y,1,1,col);R(x,y-1,1,1,col);R(x,y,1,1,'#f2c94c');}R(x,y+1,1,1,'#4f8a34');}}
-    if(!win)[[300,150,3],[470,200,5],[560,160,8],[360,214,11],[300,330,13],[410,392,15],[250,380,17]].forEach(([x,y,k])=>drawFlowers(x,y,0,k));   // no flowers in the snow (Vera)
-    for(let i=0;i<90;i++){const x=40+Math.floor(r()*(WD_W-80)),y=116+Math.floor(r()*(WD_H-150));if(wdOpen(x,y,-4))continue;drawFern(x,y,0);}
-    for(let i=0;i<70;i++){const x=30+Math.floor(r()*(WD_W-60)),y=110+Math.floor(r()*(WD_H-130));if(wdWater(x,y))continue;R(x,y,2,1,'#7a7c88');R(x,y-1,1,1,'#a4a6b2');}
+    if(!win)[[36,166,3],[196,188,5],[58,222,8],[166,222,11],[96,600,13],[150,668,15],[44,634,17]].forEach(([x,y,k])=>drawFlowers(x,y,0,k));   // no flowers in the snow (Vera)
+    for(let i=0;i<60;i++){const x=16+Math.floor(r()*(WD_W-32)),y=116+Math.floor(r()*(WD_H-150));if(wdOpen(x,y,-4))continue;drawFern(x,y,0);}
+    for(let i=0;i<40;i++){const x=16+Math.floor(r()*(WD_W-32)),y=110+Math.floor(r()*(WD_H-130));if(wdWater(x,y))continue;R(x,y,2,1,'#7a7c88');R(x,y-1,1,1,'#a4a6b2');}
     // the depth of the forest: dark foliage far back, then trees that get lighter the nearer they stand
-    const leafy=(y,step,rad,col)=>{for(let x=-M;x<WD_W+M;x+=step){const q=rad+Math.floor(r()*rad*.6);disc(x+Math.floor(r()*6),y+Math.floor(r()*8),q,col);}};
-    R(-M,-M,BW,M+96,'#10241a');leafy(4,9,8,mix('#10241a','#1f5a2e',.25));leafy(34,10,9,mix('#10241a','#1f5a2e',.5));R(-M,40,BW,56,mix('#10241a','#1f5a2e',.5));leafy(94,12,6,mix('#10241a','#1f5a2e',.8));
+    const leafy=(y,step,rad,col)=>{for(let x=-MX;x<WD_W+MX;x+=step){const q=rad+Math.floor(r()*rad*.6);disc(x+Math.floor(r()*6),y+Math.floor(r()*8),q,col);}};
+    R(-MX,-M,BW,M+96,'#10241a');leafy(4,9,8,mix('#10241a','#1f5a2e',.25));leafy(34,10,9,mix('#10241a','#1f5a2e',.5));R(-MX,40,BW,56,mix('#10241a','#1f5a2e',.5));leafy(94,12,6,mix('#10241a','#1f5a2e',.8));
     const rows=[],tree=(x,y,max)=>{const q=r(),z=r(),k=q<.44?'fir':q<.54&&max>90?'pine':q<.64?'crook':q<.8?'oak':q<.89||max<80?'birch':'aoak';   // max: how tall it may be there
       return {k,x,y,h:k==='pine'?Math.min(max,88+Math.floor(z*48)):k==='fir'?30+Math.floor(z*(Math.min(max,84)-30)):k==='aoak'?64+Math.floor(z*16):38+Math.floor(z*18),p:Math.floor(r()*(k==='crook'?4:3))};};
-    for(let x=-M;x<WD_W+M;x+=15+Math.floor(r()*9)){const y=68+Math.floor(r()*10),z=r();rows.push(z<.3?{k:'pine',x,y,h:72+Math.floor(r()*16),p:0,far:2}:{k:z<.6?'oak':'fir',x,y,h:40+Math.floor(r()*30),p:Math.floor(r()*3),far:2});}
-    for(let x=-M+6;x<WD_W+M;x+=19+Math.floor(r()*12))rows.push(Object.assign(tree(x,92+Math.floor(r()*11),104),{far:r()<.5?1:0}));
-    for(let x=-M;x<WD_W+M;x+=16+Math.floor(r()*18))rows.push({k:r()<.6?'shrub':'fern',x,y:106+Math.floor(r()*5),h:0,p:Math.floor(r()*3)});
+    for(let x=-MX;x<WD_W+MX;x+=15+Math.floor(r()*9)){const y=68+Math.floor(r()*10),z=r();rows.push(z<.3?{k:'pine',x,y,h:72+Math.floor(r()*16),p:0,far:2}:{k:z<.6?'oak':'fir',x,y,h:40+Math.floor(r()*30),p:Math.floor(r()*3),far:2});}
+    for(let x=-MX+6;x<WD_W+MX;x+=19+Math.floor(r()*12))rows.push(Object.assign(tree(x,92+Math.floor(r()*11),104),{far:r()<.5?1:0}));
+    for(let x=-MX;x<WD_W+MX;x+=16+Math.floor(r()*18))rows.push({k:r()<.6?'shrub':'fern',x,y:106+Math.floor(r()*5),h:0,p:Math.floor(r()*3)});
     for(let y=110;y<WD_H;y+=13+Math.floor(r()*6)){
-      for(let x=-M+4;x<=10;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(Math.round((6-x)/34),0,3)}));
-      for(let x=WD_W-10;x<WD_W+M;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(Math.round((x-WD_W-6)/34),0,3)}));}
-    rows.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
+      for(let x=-MX+4;x<=10;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(Math.round((6-x)/34),0,3)}));
+      for(let x=WD_W-10;x<WD_W+MX;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(Math.round((x-WD_W-6)/34),0,3)}));}
+    rows.filter(t=>wdStreamD(t.x,t.y)>9).sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
     // in front of everything: the trees along the bottom, with a gap where the path leads out
-    X=fg.getContext('2d');X.translate(M,M);const fr=[];
-    for(let y=WD_H-14;y<WD_H+M;y+=13+Math.floor(r()*4))for(let x=-M+Math.floor(r()*14);x<WD_W+M;x+=17+Math.floor(r()*9)){
+    X=fg.getContext('2d');X.translate(MX,M);const fr=[];
+    for(let y=WD_H-14;y<WD_H+M;y+=13+Math.floor(r()*4))for(let x=-MX+Math.floor(r()*14);x<WD_W+MX;x+=17+Math.floor(r()*9)){
       const t=tree(x,y+Math.floor(r()*5),clamp(56+(y-WD_H)*.7,56,136)),gap=Math.abs(x-wdPathX(y));if(gap<24||gap<WD_KIND[t.k].hw(t.h)+10)continue;t.far=clamp(Math.round((y-WD_H-10)/38),0,3);fr.push(t);}
-    for(let x=-M;x<WD_W+M;x+=13+Math.floor(r()*12)){const y=WD_H-20+Math.floor(r()*9);if(Math.abs(x-wdPathX(y))>24&&Math.abs(x-wdStreamX(y))>wdStreamHW(y)+8)fr.push({k:r()<.55?'shrub':r()<.7?'fern':'rock',x,y,h:0,p:Math.floor(r()*3)});}   // low green in front of the last trees
+    for(let x=-MX;x<WD_W+MX;x+=13+Math.floor(r()*12)){const y=WD_H-20+Math.floor(r()*9);if(Math.abs(x-wdPathX(y))>24)fr.push({k:r()<.55?'shrub':r()<.7?'fern':'rock',x,y,h:0,p:Math.floor(r()*3)});}   // low green in front of the last trees
     fr.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
   }finally{X=old;wdSprC={0:{}};}   // the edge's many tree pictures are in the baked layers now: let them go (iPhones)
   return {bg,fg};}
@@ -775,25 +798,25 @@ const WD_MOON='#5a659c',WD_MOONADD='#050c22',WD_AMBER='#ffa260',WD_AMBERADD='#60
 let wdLm=null;
 function wdPool(c,x,y,rx,ry,from,to,n){for(let i=1;i<=n;i++){const k=1-(i-1)/n;pxEllPath(c,Math.round(x),Math.round(y),Math.max(1,Math.round(rx*k)),Math.max(1,Math.round(ry*k)));c.fillStyle=mix(from,to,Math.pow(i/n,1.25));c.fill();}}
 function wdLightMaps(nt){const q=Math.round(nt*8)/8;if(wdLm&&wdLm.q===q)return wdLm;   // baked once per step of dusk
-  const mk=(w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;return o;},m=wdLm?wdLm.m:mk(WD_W,WD_H),a=wdLm?wdLm.a:mk(WD_W,WD_H),cm=m.getContext('2d'),ca=a.getContext('2d');
+  const mk=(w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;return o;},LW=WD_W+2*WD_MX,m=wdLm?wdLm.m:mk(LW,WD_H),a=wdLm?wdLm.a:mk(LW,WD_H),cm=m.getContext('2d'),ca=a.getContext('2d');
   const M0=mix('#ffffff',WD_MOON,q),A0=mix('#000000',WD_MOONADD,q),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q),{x,y}=CV_FIRE;
-  cm.globalCompositeOperation=ca.globalCompositeOperation='source-over';cm.fillStyle=M0;cm.fillRect(0,0,WD_W,WD_H);ca.fillStyle=A0;ca.fillRect(0,0,WD_W,WD_H);
+  cm.globalCompositeOperation=ca.globalCompositeOperation='source-over';cm.fillStyle=M0;cm.setTransform(1,0,0,1,0,0);ca.setTransform(1,0,0,1,0,0);cm.fillRect(0,0,LW,WD_H);ca.fillStyle=A0;ca.fillRect(0,0,LW,WD_H);cm.translate(WD_MX,0);ca.translate(WD_MX,0);
   wdPool(cm,x,y-12,132,102,M0,to(WD_AMBER),20);wdPool(ca,x,y-6,108,78,A0,ad(WD_AMBERADD),16);
-  cm.fillStyle=to('#46608a');for(let j=100;j<WD_H;j++){if(Math.abs(j-WD_FORD)<9)continue;const hw=wdStreamHW(j);cm.fillRect(Math.round(wdStreamX(j)-hw),j,2*hw,1);}   /*palette:off*/   /* dark water, only the glints shine */
+cm.fillStyle=to('#46608a');wdStr().forEach(p=>{const n=p.hw;for(let j=-n;j<=n;j++){const k=Math.round(Math.sqrt(n*n-j*j));cm.fillRect(Math.round(p.x)-k,Math.round(p.y)+j,2*k+1,1);}});cm.fillStyle=M0;cm.fillRect(WD_BR.x-WD_BR.hw,WD_BR.y-WD_BR.l,2*WD_BR.hw,2*WD_BR.l);   /*palette:off*/   /* dark water, only the glints shine */
   cm.globalCompositeOperation=ca.globalCompositeOperation='lighten';
-  wdPool(cm,WD_CLEAR.x-10,WD_CLEAR.y,96,58,M0,to(WD_POOL),14);wdPool(ca,WD_CLEAR.x-10,WD_CLEAR.y,80,46,A0,ad('#0a1c3a'),10);   /*palette:off*/   /* the moon on the clearing */
+  wdPool(cm,WD_CLEAR.x,WD_CLEAR.y,104,62,M0,to(WD_POOL),14);wdPool(ca,WD_CLEAR.x,WD_CLEAR.y,86,50,A0,ad('#0a1c3a'),10);   /*palette:off*/   /* the moon on the clearing */
   wdWorld().U.filter(o=>o.k==='glow').forEach(({x:gx,y:gy})=>{wdPool(cm,gx,gy-4,10,8,M0,'#ffffff',4);wdPool(ca,gx,gy-4,11,8,A0,ad('#0a3440'),4);});   /*palette:off*/
   ca.globalCompositeOperation='lighter';   // moonbeams between the crowns
   WD_BEAMS.forEach(([bx,by,w,l])=>[0,1,2,3,4].forEach(i=>{ca.fillStyle=ad('#070511');for(let j=0;j<l-i*9;j++)if(w>i*4)ca.fillRect(bx+j+i*2,by+j,w-i*4,1);}));   /*palette:off*/
   return wdLm={q,m,a,M0,A0};}
-const WD_BEAMS=[[176,96,18,74],[204,96,8,60],[206,276,20,62],[232,272,9,46],[470,236,16,64]];
+const WD_BEAMS=[[92,246,20,62],[118,242,9,46],[150,396,16,64],[172,392,7,48],[30,480,16,60]];
 // where the fireflies are: each keeps to its own corner, drifting, on and off
-const WD_FLIES=(()=>{const r=rng(5501),L=[];for(let i=0;i<26;i++)L.push([30+r()*(WD_W-60),130+r()*(WD_H-170),r()*6.28,.3+r()*.4]);return L;})();
+const WD_FLIES=(()=>{const r=rng(5501),L=[];for(let i=0;i<26;i++)L.push([20+r()*(WD_W-40),130+r()*(WD_H-170),r()*6.28,.3+r()*.4]);return L;})();
 const wdFlyAt=([x,y,p,v],t)=>({x:Math.round(x+Math.sin(t*v+p)*14+Math.sin(t*v*2.3+p)*4),y:Math.round(y+Math.cos(t*v*.8+p)*8),on:Math.sin(t*v*3+p*2)>-.35});
 let wdNm=null,wdNa=null;
 function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   if(!wdNm){wdNm=document.createElement('canvas');wdNa=document.createElement('canvas');}
-  const lay=(cv,base,src)=>{if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle=base;c.fillRect(0,0,W,H);c.translate(RX,RY);c.drawImage(src,0,0);c.globalCompositeOperation='lighten';return c;};
+  const lay=(cv,base,src)=>{if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle=base;c.fillRect(0,0,W,H);c.translate(RX,RY);c.drawImage(src,-WD_MX,0);c.globalCompositeOperation='lighten';return c;};
   const cm=lay(wdNm,L.M0,L.m),ca=lay(wdNa,L.A0,L.a),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q);
   wdPool(cm,av.x,av.y-12,30,26,L.M0,to('#dce2f8'),7);   /*palette:off*/   // the moon finds you, so you never lose yourself
   elfAll().forEach(e=>wdPool(cm,e.x,e.y-8,12,12,L.M0,to('#a8c0c8'),4));   /*palette:off*/
@@ -802,7 +825,7 @@ function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   g.save();g.globalCompositeOperation='multiply';g.drawImage(wdNm,0,0);g.globalCompositeOperation='lighter';g.drawImage(wdNa,0,0);g.restore();
   g.save();g.translate(RX,RY);
   if(q>.4){WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on){R(p.x-1,p.y,3,1,'#c99b5c');R(p.x,p.y-1,1,3,'#c99b5c');R(p.x,p.y,1,1,'#ffd23f');}});
-    for(let i=0;i<34;i++){const y=112+(i*61)%(WD_H-130),x=wdStreamX(y)-wdStreamHW(y)+4+(i*17)%Math.max(1,2*wdStreamHW(y)-9);if(Math.abs(y-WD_FORD)>9&&Math.sin(t*1.6+i*2.1)>.25)R(x,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
+const P=wdStr();for(let i=0;i<60;i++){const p=P[(i*61)%P.length],o=((i*17)%21/10-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>2&&x<WD_W-2&&!wdOnBridge(x,y,4)&&Math.sin(t*1.6+i*2.1)>.25)R(x-1,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
   g.restore();}
 // where you are going: four little corners that breathe
 function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=null;return;}
@@ -817,7 +840,7 @@ function wdOutline(o){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av
   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>B.drawImage(A.canvas,a,b));B.globalCompositeOperation='source-in';B.fillStyle='#fff6e0';B.fillRect(0,0,CW0,CH0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,0,0);
   if(!wdOutM){wdOutM=document.createElement('canvas');wdOutM.width=CW0;wdOutM.height=CH0;const m=wdOutM.getContext('2d');for(let y=0;y<CH0;y++)for(let x=y&1;x<CW0;x+=2)m.fillRect(x,y,1,1);}
   A.globalCompositeOperation='destination-in';A.drawImage(wdOutM,0,0);B.globalCompositeOperation='source-over';B.drawImage(A.canvas,0,0);   // every second pixel of you between the leaves
-  T.forEach(q=>{const cv=wdSpr(q.k,q.h,q.s,q.p,0);C.drawImage(cv,q.x-((cv.width-1)>>1)-ox,q.y-cv.height+1-oy);});C.drawImage(wdLayers().fg,-WD_M-ox,-WD_M-oy);
+  T.forEach(q=>{const cv=wdSpr(q.k,q.h,q.s,q.p,0);C.drawImage(cv,q.x-((cv.width-1)>>1)-ox,q.y-cv.height+1-oy);});C.drawImage(wdLayers().fg,-WD_MX-ox,-WD_M-oy);
   B.globalCompositeOperation='destination-in';B.drawImage(C.canvas,0,0);g.drawImage(B.canvas,ox,oy);}
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=0,sh=c=>c,w=wdWorld();
@@ -826,12 +849,12 @@ function renderForest(t){
   const L=wdLayers();
   g.fillStyle='#10241a';g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
-  g.drawImage(L.bg,-WD_M,-WD_M);
+  g.drawImage(L.bg,-WD_MX,-WD_M);
   // the stream flows
-  for(let i=0;i<64;i++){const y=Math.round(104+((i*37+t*14)%(WD_H-96)));if(Math.abs(y-WD_FORD)<7)continue;const sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+((i*13)%Math.max(1,2*hw-8)),y,3,1,sh('#8fd4e6'));}
+  {const P=wdStr();for(let i=0;i<90;i++){const p=P[Math.floor(i*37+t*14)%P.length],o=((i*13)%17/8-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>2&&x<WD_W-2&&!wdOnBridge(x,y,2))R(x-1,y,3,1,sh('#8fd4e6'));}}
   const x0=-RX-70,x1=-RX+W+70,y0=-RY-10,y1=-RY+H+150,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,blink=(t%4)<.12,nt4=0;
   const list=[{y:WD_LOG.y,d:()=>drawWdLog(nt4)},{y:WD_ROCK.y,d:()=>drawRock(nt4)}];
-  w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0]){drawVineBranch(nb);drawOwl(134,WD_PV.y-2,t,nt>.4);}}});});
+  w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0]){drawVineBranch(nb);drawOwl(84,WD_PV.y-2,t,nt>.4);}}});});
   w.U.forEach(q=>{if(vis(q.x,q.y))list.push({y:q.y,d:()=>drawWdTree(q,0)});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
@@ -860,7 +883,7 @@ function renderForest(t){
     if(q.kind==='puff')RD(x-1,y-1,3,3,'#ffffff',1-k);
     if(q.kind==='berry')R(x,y,2,2,'#e8443a');
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
-  g.drawImage(L.fg,-WD_M,-WD_M);
+  g.drawImage(L.fg,-WD_MX,-WD_M);
   g.restore();
   wdNight(t,nt);
   g.save();g.translate(RX,RY);if(outO)wdOutline(outO);wdMarkDraw(t);g.restore();

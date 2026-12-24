@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: der Wald so schmal wie der Garten (Entwurf, wartet auf "ja")
+- Sisi: "Vllt ist das Problem dass es nach links und rechts weitergeht & im Garten nicht?" Der Wald ist jetzt 240 x 780: ein Weg von unten nach oben (Lichtung, Bach mit Holzbrücke und Liane, Riesenbäume, Lager), kein Blick mehr zur Seite. Schnell wischen schaut sich um wie im Garten, ein ruhender Finger lenkt.
+- Annahme: alles Vorhandene bleibt, nur an neuen Plätzen; neben dem Weg steht auf breiten Bildschirmen nur dichter Wald.
+
 ## 24 Dec 2026, nachts: leichter durch den Wald laufen (Entwurf, wartet auf "live")
 - Sisi: "Navigation des Charakters im Wald ... nicht so ganz user friendly". Finger halten und lenken, Tippen kommt immer so nah wie möglich an (Marker am Ziel), hinter Kronen bleibt man sichtbar, Schilder bringen einen hin, die Trefferfläche der Tiere ist kleiner.
 - Annahme: ein Tipp läuft jetzt beim Loslassen los, nicht schon beim Auflegen (sonst ließe sich Halten nicht unterscheiden).
