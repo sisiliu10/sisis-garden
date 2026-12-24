@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, Burgermeister-Insel raus
+- Sisi: "Bürgermeister Insel bitte raus". `BURGER_OFF` (oben in `03-cottage.js`) nimmt die Kiosk-Insel samt Steg und Lichtern von der Weltkarte und den Ort aus `WM_PLACES`; `openBurgermeister()` tut nichts mehr, damit kein anderer Weg hinführt. Das Spiel ist ein Fenster, kein Ort, also kann kein Spielstand dort stehen. Code und lokale Punkte bleiben. Journey "burgermeister" auskommentiert.
+- Tests: `--quick` bis auf "map winter" und "cafe winter" grün; beide scheitern auf main genauso (nicht durch diese Änderung, offen).
+
 ## 24 Dec 2026, Musik überall leiser
 - Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
 
