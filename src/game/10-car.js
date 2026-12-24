@@ -203,60 +203,62 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '.......................................kkk...........',
-  '......................................kwwk...........',
-  '......................................kwk............',
-  '......................................kwk............',
-  '......................................kwk............',
-  '.........................et...........kwk............',
-  '.........................et..........kwvk............',
-  '...........kkkk.........et...........kwvk............',
-  '..........kttttk........tT...........kwvk............',
-  '.........kettttk.......etTT..........kwvk............',
-  '.........kettttk.......tT.TT.........kwvk............',
-  '.........kettttk..........TT.........kwvk............',
-  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
-  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
-  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
-  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
-  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
-  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
-  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
-  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
-  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
-  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
-  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
-  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
-  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
-  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
-  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
-  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
-  '....kkttTTTTTkk.................kttttrrtTTTk.........',
-  '......kkkkkkk....................ktttttTTTk..........',
-  '.................................kktttTTTkk..........',
-  '...................................kkkkkk............'];
-const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
-   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
+  '.........................................kkk...........',
+  '........................................kEEk...........',
+  '.......................................kEekk...........',
+  '.......................................kek.............',
+  '........khhkk.............ts...........kek.............',
+  '.......kBBhhkk...........tst...........kek.............',
+  '.......kbBhBBk.........tstT...........kkkkk............',
+  '.......kbbBBBk........tstT............kestk............',
+  '.......kbbbBBkk.......tT.tT...........kestk............',
+  '........kbbbBkkkkkkk.....tT....kkkkkkkkkkkkkkkkk.......',
+  '........kbbbbhhhhhhhkk....tTkkkpppppppppppppppRRkk.....',
+  '........kbbbbbbbbbbbbk....kRRpppRRRRRRRRRRRRRRRRRRk....',
+  '.......kkkkkkkkbbbbbbk....kRRrrrrrrrrrrrrrrrrrrrrrkkkkk',
+  '.....kkpppppppkkkkkkkk....kRrrrrrrrrrrrrrrrrrrccccckyYk',
+  '....kpppRRRRRRRRkkkk......krrrrrrrrrcwcrrrrrrrcCCCkkyYk',
+  '...kppRRrrrrrrrrRRkk......krrrrrrrrcwwwcrrrrrrckkkkkyyk',
+  '..kRRrrrkkkkkkkrrrRRk.....krccccccrwwywwrccccrrccckkyyk',
+  '.kRRrrkkkkkkkkkkkrrrrk....krrrrrrrrcwwwcrrrrrrckkkkkkkk',
+  '.krrrkkkkkkkkkkkkkrrrk....kkrrrrrrrrcwcrrrrrrrccccck...',
+  'krrrkkkkkkkkkkkkkkkrrrkkkkkkrrrrrrrrrrrrrrrrrrckkkkk...',
+  'krrkkkkkkkkkkkkkkkkkrrkrrrrqkrrrrrrrkkkkkkkkkrccccck...',
+  'kkkk...............kkrrkqqqqkrrrrrkkppppppppkkckkkkk...',
+  '.....................krrkqqqkrrrrkpRRkkkkkkRRkkcccck...',
+  '.....................krrkqqqkrrrkRRkkkkkkkkkkRRkkkkk...',
+  '.....................krrkeeekrrrkRkkkkkkkkkkkkRrrrrk...',
+  '......................krktttkrrkRkkkkkkkkkkkkkkRrrrk...',
+  '......................krEEEEEErkRkkkkkkkkkkkkkkkrrkk...',
+  '......................kkttttttkkrkkkkkkkkkkkkkkkrkk....',
+  '......................kkkkkkkkkkkk.............kkk.....',
+  '......................kkkEEEEEkkkk.....................',
+  '........................kteeetk........................',
+  '........................kkkkkkk........................'];
+const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
+/* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
+   hubs; the size stays ("bisschen zu groß" before). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
+const TRAC_WHEELS2=[[11.5,26.5,10,5,10],[40.5,29.5,7,3.4,8]];
+function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
+    if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
+      return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
+    if(d<=hub+.8||d>r-.75||d>r-1.8&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
+    return dy>r*.62?'T':'t';}
+  return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:55,h:37,ax:27,ay:36,pipe:[42,-1],lamp:35}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
-function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
+function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
   const at=(x,y)=>(K.art[y]||'')[x]||'.';
-  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f)p=turn(p,x,y,at);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
+  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f||both)p=turn(p,x,y,at,f);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
   return k;});}
 TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y,at,f)=>tracWheel2(p,x,y,f),true);
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;

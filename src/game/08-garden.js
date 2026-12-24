@@ -287,7 +287,7 @@ function gardenDown(e){
   if(onPondTap(lx,ly)){goFish();return;}
   if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
   if(!moving&&catStandAt(lx,ly)){av.run=false;av.target={x:CAT_STAND.x+14,y:CAT_STAND.y+2,onArrive:()=>{av.dir=-1;openShop();}};try{Sfx.click();}catch(e){}return;}   /* the catalogue on its stand */
-  if(!moving&&mailboxAt(lx,ly)){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}   /* gifts first (10-gift.js) */
+  if(!moving&&mailboxAt(lx,ly)&&(!visiting||giftFriend())){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}   /* gifts first (10-gift.js) */
   if(porchTap(lx,ly))return;   /* the porch bench and today's neighbour (10-house.js) */
   if(gsty().house==='conservatory'&&Math.abs(lx-HX)<59&&ly>HB-78&&ly<HB+2){
     if(Math.hypot(lx-HX,ly-HB+49)<17)daSecret();else goToDoor();return;}

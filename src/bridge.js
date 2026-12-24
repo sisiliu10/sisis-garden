@@ -876,7 +876,7 @@
     },
   };
 
-  /* ---------- visitors: the album of animals that came by and the mailbox; friends can read it for the album ---------- */
+  /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};
     const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
