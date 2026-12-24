@@ -53,6 +53,7 @@ login: Supabase. Email: Resend.
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat goes to the Neanderthals' fire; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
+  Trees (Sisi, 24 Dec 2026: no similar silhouettes): ancient oaks, towering pines, crooked trunks, hanging moss (`aoakCv`, `pineCv`, `crookCv`, `wdMoss`), few details each; the big ones stand at fixed spots (`WD_OLD`), sizes per kind in `WD_KIND`; no crown over the camp, the clearing or the path.
   Neanderthals (`10-cave.js`): Arn, Bela, little Kiko camp in the upper meadow (`CV_FIRE`, `CV_HUT`, `CV_LOGS`), shaggy
   custom sprites (not the avatar base: Sisi), walk stops by the town clock, sleep by the fire, one bubble at a time
   (`caveTap`); friendly, never mocking. Tapped with meat in your bag: you walk over, they take one piece and pay 12/8 coins, a

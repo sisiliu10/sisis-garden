@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: der Wald bekommt alte Eichen, hohe Kiefern, krumme Stämme und Moos
+- Sisi: "Too repetitive, similar silhouettes. Instead ancient oaks, towering pines, crooked trunks, hanging moss". Drei neue Baumarten (`aoakCv`, `pineCv`, `crookCv` mit vier Formen), Moos (`wdMoss`), die zwei Riesenbäume im gleichen Stil, schmale und breite Tannen. Die großen alten Bäume haben feste Plätze (`WD_OLD`), kleinere füllen die Lücken; etwa 100 statt 165 Bäume.
+- Lager, Lichtung, Büsche, Stein und Baumstamm bleiben frei; alles ist weiter erreichbar.
+- Offen: "cafe winter" (Blumenkasten) schlägt auch auf main fehl, nicht von dieser Änderung.
+
 ## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
 - Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
 
