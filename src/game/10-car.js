@@ -240,7 +240,7 @@ const TRAC_ART2=[
   '.........................................kttttTTTTTkk............',
   '..........................................kktTTTTkk..............',
   '............................................kkkkk................'];
-const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#ff8a88',p:'#ffaaa5',q:'#c87272',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own colours */
+const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
 const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:65,h:48,ax:32,ay:46,pipe:[51,-1],lamp:42}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
