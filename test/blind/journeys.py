@@ -2345,6 +2345,63 @@ def post_robin(pw, chk, device):
         c.close()
 
 
+# --- "Ask for a letter" (Sisi, 25 Dec 2026: "nudge André to write me letters"): the robin goes to a friend who isn't there ---
+def ask_letter(pw, chk, device):
+    import json
+    B = lambda pg, o=None: pg.evaluate("(o)=>window.__postBird(o)", o)
+    now = int(time.time() * 1000)
+    def start(keys):
+        c = Ctx(pw, device); pg = c.pg
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1200)
+        return c, pg
+    # asking: one button on the friend's page, once a day, only in her own row
+    c, pg = start({})
+    try:
+        def page():
+            c.press(c.btn("Friends")); pg.wait_for_timeout(900)
+            c.press(pg.locator("#glist .apol", has_text="André")); pg.wait_for_timeout(700)
+        page()
+        b = pg.locator("#fbPageBox .fbtn", has_text="Ask for a letter")
+        chk("André's page: Ask for a letter", b.count() == 1)
+        c.press(b); pg.wait_for_timeout(800)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/nud-uid-andre']||{}).data)||null", SISI)
+        chk("it is kept in her own row", row is not None and row["n"] == "Sisi" and row["at"] >= now, str(row))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400); page()
+        d = pg.locator("#fbPageBox .fbtn", has_text="Robin sent")
+        chk("once a day: the button rests", d.count() == 1 and d.is_disabled())
+    finally:
+        c.close()
+    # being asked: the robin comes although nobody is there, and stops once she wrote
+    nud, ltr = "gardens/uid-andre/x/nud-" + SISI, "gardens/%s/x/ltr-uid-andre" % SISI
+    c, pg = start({nud: {"n": "André", "at": now - 3600000}, ltr: {"n": "Sisi", "l": [{"t": "Earlier today", "at": now - 7200000}]}})
+    try:
+        chk("André asked: it is about him, though he isn't here", wait_text_fn(pg, lambda: B(pg)["who"] == "uid-andre", 5000) and B(pg)["here"] == 1, str(B(pg)))
+        B(pg, "now")
+        chk("the robin lands with his face", wait_text_fn(pg, lambda: B(pg)["st"] == "sit", 6000) and B(pg)["ask"], str(B(pg)))
+        c.point(*B(pg)["at"]); pg.wait_for_timeout(500)
+        chk("the card says for whom", pg.locator("#giftCard.show .gto").inner_text() == "To André" and pg.locator("#giftCard .amc").count() == 2)
+        c.press(pg.locator("#giftCard .amc[aria-label=Letter]")); pg.wait_for_timeout(600)
+        pg.fill("#ltrTxt", "Here is your letter!")
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1000)
+        pg.keyboard.press("Escape")
+        wait_text_fn(pg, lambda: B(pg)["st"] == "", 5000)
+        B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1500)
+        chk("written: the asking is over", B(pg)["st"] == "" and B(pg)["who"] == "", str(B(pg)))
+    finally:
+        c.close()
+    # an old one, and one from a stranger, bring nothing
+    c, pg = start({nud: {"n": "André", "at": now - 4 * 86400000}, "gardens/uid-stranger/x/nud-" + SISI: {"n": "X", "at": now}})
+    try:
+        pg.wait_for_timeout(1500); B(pg, "now"); pg.wait_for_timeout(1500)
+        chk("too old or from a stranger: no robin", B(pg)["who"] == "" and B(pg)["st"] == "", str(B(pg)))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -2364,6 +2421,8 @@ JOURNEYS = [
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
+    ("D ask letter", ask_letter, DESKTOP),
+    ("P ask letter", ask_letter, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
     ("P friend hearts", friend_hearts, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
