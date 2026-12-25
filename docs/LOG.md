@@ -27,6 +27,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Wenn ich mit Traktor durch die Gegend fahre und Objekt nähere ruckelt das manchmal und das Spiel bleibt stehen." Ursache: seit `rigHits` (selber Abend) fühlte die Wegsuche nach jedem Tipp den ganzen Traktor an tausenden Stellen ab, und sie durchsuchte dafür den ganzen Garten. Gemessen: Traktor bis 10,5 s, Sportwagen bis 19 s, zu Fuß bis 0,6 s Stillstand.
 - Jetzt: eine Karte pro Wegsuche (`rigPlanMake`, `rigFits`), jeder Punkt wird nur einmal geprüft, und die Suche (`gGo1`) läuft als A* gezielt vom Ziel zu dir. Danach: Traktor unter 0,1 s, Sportwagen unter 0,2 s, zu Fuß unter 0,1 s. Der tractor-Test prüft die Zeit.
 
+## 24 Dec 2026, nachts: neue Arcade nach Sisis Bild (live seit 25 Dec 2026)
+- Sisi: "I don't like you can't see which games exist at once", dazu ihr eigenes Bild und "irgendwo sollte man die Titel sehen können, aber ohne dass es überladen aussieht". Alle 12 Spiele stehen in einem Raster, jeder Automat aus ihrem Bild auf Spielpixel übertragen (`03-arcart.js`), Name klein in Lila darunter, Schild "Sisi's Arcade".
+- Raus: alte Automaten, HI-SCORE-Tafel (lag am Handy unter dem PLAY-Schild), Snackautomat, Wandbildschirm. Neue Spiele: Schlüssel in `AR_ORD`, Bild ins Blatt, die Halle wächst nach unten.
+- Annahmen: ihre Bildfarben gelten; Sternchen, Blüten und Fenster weggelassen; am Handy kein Hinweis mehr am Automaten, weil der Name schon darunter steht (nur wenn dort gerade jemand spielt). Auf niedrigen Fenstern scrollt die Halle.
+
 ## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
 - Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
 - Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.
