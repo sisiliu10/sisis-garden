@@ -1,4 +1,4 @@
-/*edac478a7c*/
+/*65fb5b7435*/
 
 const ISLE_OFF=true;
 const BURGER_OFF=true;
@@ -37,11 +37,8 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}
 const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),avail=H-top-bot;
 if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}
 RX=Math.floor((W-RW)/2);
-if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
-
-
-const dk=cafeDesk(),t2=dk?Math.ceil(40/S):top,b2=dk?Math.ceil(50/S):bot,a2=H-t2-b2;
-RY=ARH<=a2?H-b2-ARH:clamp(Math.round(t2+a2*.55-av.y),H-b2-ARH,t2);}
+if(scene==='house'&&hroom===2){arOrigin();return;}
+RY=Math.max(top,Math.floor(top+(avail-RH)/2));}
 
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
