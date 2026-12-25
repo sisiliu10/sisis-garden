@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
+- Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" verschiebt das Bild.
+- Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
+- Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
+- Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
 ## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
 - Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
 - Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.

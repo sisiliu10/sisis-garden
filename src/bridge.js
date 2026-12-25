@@ -1106,6 +1106,8 @@
       doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(120, Math.round(+v))))) };
       ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
+      // the ground reshaped with the shovel (10-paths.js cleanGr): kind * 1000000 + cell; a list only once there is one
+      if (Array.isArray(o.gr)) doc.gr = o.gr.map(v => Math.floor(+v)).filter(v => v >= 1e6 && v < 4e6).slice(0, 3000);
       doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
       return doc;
