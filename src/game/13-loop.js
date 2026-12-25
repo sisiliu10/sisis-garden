@@ -11,10 +11,12 @@ chatIn.addEventListener('input',()=>{typingAt=performance.now();});chatIn.addEve
 document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=cleanText(chatIn.value.trim().slice(0,80));if(!t)return;
   sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
   logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
+/* a spot in a place, in CSS px on the page (without the slide while you type, `chatShift`) */
+function scrXY(sc,x,y){return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
 function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
-  const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];
+  const toS=(x,y)=>scrXY(sc,x,y);
   const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
   const myLift=deskSit?0:potLift(myPot());
   if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t,lift:myLift});
@@ -25,18 +27,21 @@ function drawBubbles(){
   if(sc==='house'&&hroom===5)cafeBubbles(items);   // Ida, when she takes your order
   if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');   // the residents speak
   if(sc==='house'&&hroom===4){caveBubbles(items);elfBubbles(items);}   // and the Neanderthals, and an elf
-  const keep=new Set();
+  const keep=new Set(),laid=[];
   (sc==='house'&&hroom===4?wdOneBubble(items):items).forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
     if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     // anchored at its bottom centre, on whole pixels (a -50% transform would leave half pixels and blur the text)
-    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh);
+    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh+chatShift);
     // the box is kept on screen, the tail stays above whoever speaks (Vera, 8 Dec 2026: it pointed at a plant)
     el.style.setProperty('--tx',Math.round(clamp(x-lx,12,el._ow-12))+'px');
     // never on top of the little prompt bubble: a speech bubble moves up above it (at least 4 game pixels apart)
-    if(promptEl.classList.contains('pin')&&!promptEl.hidden){const pl=parseFloat(promptEl.style.left)||0,pt=parseFloat(promptEl.style.top)||0,pw=promptEl.offsetWidth,gap=Math.round(4*S);
+    if(promptEl.classList.contains('pin')&&!promptEl.hidden&&!chatOpen()){const pl=parseFloat(promptEl.style.left)||0,pt=parseFloat(promptEl.style.top)||0,pw=promptEl.offsetWidth,gap=Math.round(4*S);
       if(lx<pl+pw+gap&&lx+el._ow>pl-gap&&ty<pt+promptEl.offsetHeight+gap&&ty+el._oh+20>pt-gap)ty=Math.round(pt-gap-20-el._oh);}
+    // two people side by side: the second bubble stands above the first, so both can be read (Sisi, 25 Dec 2026)
+    for(const q of laid)if(!it.ty&&lx<q[2]+4&&lx+el._ow>q[0]-4&&ty<q[3]+14&&ty+el._oh+14>q[1])ty=q[1]-14-el._oh;
+    if(!it.ty){laid.push([lx,ty,lx+el._ow,ty+el._oh]);laid.sort((a,b)=>b[1]-a[1]);}
     el.style.left=lx+'px';el.style.top=ty+'px';});
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
@@ -49,7 +54,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
