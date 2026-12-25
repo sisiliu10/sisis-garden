@@ -338,6 +338,8 @@ login: Supabase. Email: Resend.
   their garden, or they in yours) a robin with an envelope lands beside you, waits 45 s, flies off; no words, no sound. A tap shows
   "Letter" and "Picture" for that friend, the one way to write from your own garden. At most once in 3 hours per friend (on the
   device), never when you wrote to them today. Tests: `__postBird`. Journey "post robin".
+  "Ask for a letter" on a friend's page (Sisi, 25 Dec 2026: "nudge André to write me letters") sends that robin into their own garden, with your face in a bubble, also when you are away:
+  once a day per friend (only `gardens/<you>/x/nud-<friend>`), it comes back every 3 hours until they wrote, at most 3 days. No email, no push. Journey "ask letter".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
