@@ -1,4 +1,4 @@
-/*184d72955d*/
+/*35a803e00c*/
 
 
 
@@ -105,12 +105,7 @@ if(fish||scene!=='garden')return;
 if(riding)dismount();
 av.run=false;fishPickSpot();
 if(atSpot()){castLine();return;}
-const onto={x:FSPOT.x,y:FSPOT.y,onArrive:castLine}, top={x:FSPOT.x,y:DOCK.y0-4,onArrive:()=>{av.target=onto;}};
-if(onDock(av.x,av.y)){av.target=onto;return;}
-if(av.y>POND.y-POND.ry-2){
-const sx=av.x<POND.x?POND.x-POND.rx-9:POND.x+POND.rx+9;
-av.target={x:sx,y:av.y,onArrive:()=>{av.target={x:sx,y:POND.y-POND.ry-8,onArrive:()=>{av.target=top;}};}};return;}
-av.target=top;
+gGo(FSPOT.x,FSPOT.y,castLine);
 }
 function castLine(){
 if(scene!=='garden'||fish)return;

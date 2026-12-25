@@ -1,4 +1,4 @@
-/*d13195f037*/
+/*bd8ab7fcb6*/
 
 
 
@@ -11,6 +11,7 @@ let climb=null;
 
 
 function gGo(tx,ty,cb){
+if(leapWay(tx,ty,cb))return;
 if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
 rigPlan=rigPlanMake();try{
 if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
@@ -19,7 +20,7 @@ function gGo1(tx,ty,cb){
 const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
 const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
 
-const rig=!!rigPlan,ok=(x,y)=>rig?!blocked(x,y)&&!isWater(x,y):!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
+const rig=!!rigPlan,ok=(x,y)=>rig?!blocked(x,y)&&!isWater(x,y):!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x-2,y)&&!isWater(x+2,y)&&!isWater(x,y-2)&&!isWater(x,y+2);
 const clear=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!ok(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
 const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
 if(clear(av.x,av.y,tx,ty)){done();return;}

@@ -5060,6 +5060,68 @@ def trampoline(pw, chk, device):
 JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]
 
 
+# ---------- your animals (Sisi, 25 Dec 2026, André's wish) ----------
+def animals(pw, chk, device):
+    import json
+    c = Ctx(pw, device); pg = c.pg; me = uid("pet")
+    c.context.add_init_script("try{localStorage.setItem('garden-hour','14');if(!localStorage.getItem('garden-coins-%s'))localStorage.setItem('garden-coins-%s',JSON.stringify({n:1400,v:1,own:['lamb']}))}catch(e){}" % (me, me))
+    P = lambda: {p["id"]: p for p in pg.evaluate("()=>window.__pets()")}
+    coins = lambda: int(pg.locator("#coinN").inner_text().strip() or -1)
+    def buy(name, key):
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); pg.evaluate("k=>window.__catGo(k)", key); pg.wait_for_timeout(300)
+        c.press(pg.locator("#shopList .cpg.on .shi", has_text=name).locator(".shb")); c.press(pg.locator("#shopM .cconf").get_by_role("button", name="Buy"))
+        wait_text_fn(pg, lambda: key in P(), 4000); wait_text_fn(pg, lambda: not pg.evaluate("()=>window.__ownAt()"), 9000)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(800)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__alpAt(200,200);window.__avAt(120,312)}"); pg.wait_for_timeout(1200)
+        buy("Puppy", "puppy"); pg.evaluate("()=>window.__avAt(120,312)")
+        chk("a bought puppy is out, for 400 coins", set(P()) == {"lamb", "puppy"} and coins() == 1000, str((coins(), list(P()))))
+        pg.evaluate("()=>window.__avAt(60,300)")
+        chk("the puppy comes along", wait_text_fn(pg, lambda: abs(P()["puppy"]["x"] - 60) < 38 and abs(P()["puppy"]["y"] - 300) < 22, 6000), str(P().get("puppy")))
+        chk("it has a coin for you", wait_text_fn(pg, lambda: P()["puppy"]["g"], 7000))
+        n0 = coins(); c.point(*P()["puppy"]["g"]["at"])
+        chk("a tap on it: five coins, once a day", wait_text_fn(pg, lambda: coins() == n0 + 5, 6000) and not P()["puppy"]["g"], str(coins()))
+        pg.wait_for_timeout(4000); chk("no second one today", not P()["puppy"]["g"])
+        pg.evaluate("()=>{window.__avAt(60,220);window.__petPut('lamb',170,300)}"); pg.wait_for_timeout(1500)
+        c.point(*P()["lamb"]["at"]); chk("a tap on an animal: it hops", wait_text_fn(pg, lambda: P()["lamb"]["hop"], 1000))
+        chk("the lamb's wool lies there", wait_text_fn(pg, lambda: P()["lamb"]["g"], 8000)); c.point(*P()["lamb"]["g"]["at"])
+        chk("the wool goes into the crate", wait_text_fn(pg, lambda: "3" in str(pg.evaluate("()=>JSON.parse(localStorage.getItem('garden-veg-%s')||'{}').b" % me)), 8000), str(pg.evaluate("()=>Object.keys(localStorage)")))
+        # hold and drag, then the box
+        pg.evaluate("()=>{window.__avAt(60,220);window.__petPut('lamb',170,300)}"); pg.wait_for_timeout(1500)
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        x, y = P()["lamb"]["at"]; pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x - 20 * k, y - 10 * k, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
+        l = P()["lamb"]; chk("held and dragged, it stays there", abs(l["x"] - 150) < 6 and abs(l["y"] - 290) < 6, str(l))
+        x, y = l["at"]; pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x, y + 30, steps=4); b = pg.locator("#binBox").bounding_box()
+        pg.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2, steps=6); pg.mouse.up(); pg.wait_for_timeout(900)
+        chk("into the box: put away", set(P()) == {"puppy"}, str(list(P())))
+        # never more than two
+        buy("Hen", "hen"); buy("Hedgehog", "hog")
+        chk("a third one: the longest out goes into the box", set(P()) == {"hen", "hog"}, str(list(P())))
+        chk("the hedgehog sleeps by day", wait_text_fn(pg, lambda: P()["hog"]["z"], 3000))
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
+        chk("Mine says who is stored", "Stored" in pg.locator(".ownT", has_text="Puppy").inner_text() and "Stored" not in pg.locator(".ownT", has_text="Hen").inner_text())
+        c.press(pg.locator(".ownT", has_text="Puppy")); pg.wait_for_timeout(600)
+        chk("a tap brings the puppy out, the hen rests", set(P()) == {"hog", "puppy"}, str(list(P())))
+        pg.reload(); pg.wait_for_timeout(3500); chk("still so after a reload", set(P()) == {"hog", "puppy"}, str(list(P())))
+    finally:
+        c.close()
+    # a friend sees them, presents are not theirs
+    c = Ctx(pw, device); pg = c.pg
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/uid-andre/x/coins']={path:'gardens/uid-andre/x/coins',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % json.dumps({"n": 5, "v": 9, "own": ["lamb", "kitty", "bunny"], "off": {"lamb": 1}}))
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        chk("a friend's animals are out on a visit", wait_text_fn(pg, lambda: set(P()) == {"kitty", "bunny"}, 8000), str(list(P())))
+        pg.wait_for_timeout(5000); chk("their presents are not for visitors", not any(p["g"] for p in P().values()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D animals", animals, DESKTOP), ("P animals", animals, PHONE)]
+
+
 # ---------- riding out into the forest (André's wish, Sisi 25 Dec 2026): three finds, one per ride ----------
 def ride_out(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -5244,3 +5306,45 @@ def smithy(pw, chk, device):
 
 
 JOURNEYS += [("D smithy", smithy, DESKTOP), ("P smithy", smithy, PHONE)]
+
+
+# ---------- over the hedge and the pond (wishes of 25 Dec 2026): a tap on the other side takes you there with a leap ----------
+def leap_over(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    L = lambda p=None: (p or pg).evaluate("()=>window.__leap()")
+    put = lambda x, y: (pg.evaluate("p=>window.__avAt(...p)", [x, y]), pg.wait_for_timeout(700))
+    def tap(x, y):
+        n = L()["n"]; c.point(*pg.evaluate("p=>window.__garden(...p)", [x, y])); pg.wait_for_timeout(150)
+        wait_text_fn(pg, lambda: not L()["go"] and not L()["on"], 9000); l = L(); return l, l["n"] - n
+    near = lambda l, x, y: abs(l["x"] - x) < 4 and abs(l["y"] - y) < 4
+    def push(x, y, key, ms=900):
+        put(x, y); n = L()["n"]; pg.keyboard.down(key); pg.wait_for_timeout(ms); pg.keyboard.up(key); pg.wait_for_timeout(700); l = L(); return l, l["n"] - n
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins()}")
+        b = c.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(2500)
+        b.evaluate("()=>{window.__pk=0;setInterval(()=>{window.__pk=Math.max(window.__pk,...window.__leapPeer())},16)}"); pg.bring_to_front()
+        put(90, 600); l, n = tap(121, 540)
+        chk("from the farm a tap on the jetty: one leap over the water, then you fish", l["dock"] and n == 1 and pg.evaluate("()=>window.__fishPh()") in ("cast", "wait"), str((l, n)))
+        chk("a friend sees the leap", wait_text_fn(b, lambda: b.evaluate("()=>window.__pk") > 12, 3000), str(b.evaluate("()=>window.__pk"))); b.close(); pg.bring_to_front()
+        l, n = tap(80, 600); chk("from the jetty a leap back to the bank", n == 1 and near(l, 80, 600), str((l, n)))
+        put(92, 430); l, n = tap(92, 370); chk("a tap behind the hedge: over it in one leap", n == 1 and near(l, 92, 370), str((l, n)))
+        put(60, 460); l, n = tap(60, 410); chk("a tap into the hedge means its other side", n == 1 and l["y"] < 400, str((l, n)))
+        put(120, 380); l, n = tap(122, 455); chk("through the gate you just walk", n == 0 and near(l, 122, 455), str((l, n)))
+        if not c.mobile:
+            l, n = push(120, 600, "ArrowUp"); chk("keys: walking on against the water leaps onto the jetty", n == 1 and l["dock"], str((l, n)))
+            l, n = push(120, 545, "ArrowDown", 1000); chk("keys: and from its end to the other bank", n == 1 and l["y"] > 580, str((l, n)))
+            l, n = push(60, 388, "ArrowDown", 700); chk("keys: over the hedge", n == 1 and l["y"] > 416, str((l, n)))
+        # on Mochi
+        pg.evaluate("()=>{window.__avAt(90,330);window.__alpAt(70,330)}"); pg.wait_for_timeout(700)
+        c.point(*pg.evaluate("()=>window.__garden(70,318)")); wait_text_fn(pg, lambda: L()["ride"], 5000); pg.wait_for_timeout(300)
+        l, n = tap(75, 470); chk("riding Mochi over the hedge", l["ride"] and n == 1 and near(l, 75, 470), str((l, n)))
+        put(120, 505); l, n = tap(120, 605); chk("riding Mochi over the pond", l["ride"] and n == 1 and near(l, 120, 605), str((l, n)))
+        # the courtyard's wall is no hedge: through its gate
+        pg.evaluate("()=>{window.__gstyle.give('gszh');window.__gstyle.use('gszh')}"); pg.wait_for_timeout(900)
+        put(92, 430); l, n = tap(92, 372); chk("Chinese Courtyard: the way goes through the gate", n == 0 and l["y"] < 400, str((l, n)))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D leap over", leap_over, DESKTOP), ("P leap over", leap_over, PHONE)]
