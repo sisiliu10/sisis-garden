@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: wann Freunde zuletzt online waren
+- Sisi: "so I can see when my friends where online last time". Im Freundebuch steht unter jedem Freund "online" oder wann er zuletzt da war (just now, 25 min ago, today 09:41, yesterday, 3 days ago, 12 Dec); auf seiner Seite heißt es jetzt "last online", bei gestern mit Uhrzeit.
+- Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
+- Test "friend online".
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
