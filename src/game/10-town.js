@@ -14,9 +14,10 @@ function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14]
   const [,,,sx,sy]=CF_SEATS[spot];
   if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];   // the terrace: no need to go in
   return P.concat([[CF_RUG[0],sy],[sx,sy]]);}   /* up the aisle between the tables, then across to the chair (15 Dec 2026) */
-const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
-function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
-  return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}
+const TF_FISH=[157,448],TF_PLAY=[110,640],TF_GUITAR=[158,214],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[100,628]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
+function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10]],up=[...WD_TRAIL1,...WD_TRAIL2];   /* along the trail and over the bridge */
+  if(spot==='fish')return P.concat(up.slice(0,8),[TF_FISH]);if(spot==='guitar')return P.concat(up,[TF_GUITAR]);
+  return P.concat([WD_TRAIL1[0],spot==='play'?TF_PLAY:TF_BUSH[0]]);}
 function tLen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l;}
 // where a resident is right now, and what they are doing (null: away, at home or at work off screen)
 function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now-day*TOWN_DAY;
