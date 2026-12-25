@@ -4,7 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (Entwurf, wartet auf Sisis Ja)
+## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
 - Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
 - Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
 - Beim Einrichten: Möbel antippen, daneben stehen Turn, Colour und Store. Möbel stehen jetzt in vier Richtungen, Bilder, Fenster und Pinnwand gehen an alle vier Wände.
