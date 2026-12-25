@@ -2317,6 +2317,16 @@ body:has(#drawM.show) .coinpop{display:none}   /* the card already says how many
 #arcM.full .arcboard li{background:#f6ead2;color:#2a2430;font-size:16px}#arcM.full .arcboard li b{color:#2a2430}
 #arcM.full .arcboard li.me{outline:0;background:#f2d16b}#arcM.full .arcboard li.live{background:#b8e0a8}#arcM.full .arcboard li.live b{color:#2a2430}
 body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how many coins */
+
+/* ---- Honey Maze (10-hive.js, Sisi, 25 Dec 2026): the points sit in the top row so the maze stays free; "Garden 2" in the middle ---- */
+.hvword{display:none}
+#arcM.full[data-g=hive] .arcnum{top:calc(var(--sat,0px) + 12px);font-size:40px}
+#arcM.full[data-g=hive] .arcnum[data-live]:not([data-live=''])::after{margin-top:4px;font-size:16px;line-height:20px}
+#arcM.full[data-g=hive][data-st=play] .hvword:not(:empty){display:block;position:absolute;left:0;right:0;top:32vh;z-index:1;text-align:center;pointer-events:none;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:52px;line-height:1;color:#ffd23f;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
+.hvword.pop{animation:arcpop .24s steps(4)}
+@media (prefers-reduced-motion:reduce){.hvword.pop{animation:none}}
+
 /* Office Crush (10-crush.js): the words over the scene */
 .crsay{position:absolute;left:0;right:0;z-index:1;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;color:#fffdf7;
   text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}

@@ -12,6 +12,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
 - Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
 
+## 25 Dec 2026, vormittags: Honey Maze auf dem ganzen Bildschirm
+- Sisi: "same for honey maze" (ganzer Bildschirm, "should be more fun to play"). Baut auf dem Vollbild von Bee Flight auf.
+- Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
+- Annahmen: alte Rekorde bleiben (Punkte zählen ungefähr wie vorher); im ersten Garten sind die Wespen langsam, danach schneller und mehr.
+
 ## 25 Dec 2026, vormittags: Bee Flight, Honigblase
 - Sisi: "Warum kann ich manchmal gegen so Ding & Biene stirbt nicht?" Nach dem Honigrausch gab es 1,3 s versteckten Schutz, in dem die Biene nur blinkte. Jetzt fliegt sie im Rausch in einer Honigblase; Blase = sicher, ohne Blase endet jede Berührung mit Blüte oder Stiel die Runde. Der Rausch endet nur, wenn vor ihr frei ist. Blütenränder zählen genauer. Blätter zählen nicht.
 
