@@ -12,6 +12,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
 - Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
 
+## 25 Dec 2026, vormittags: Office Crush auf dem ganzen Bildschirm
+- Sisi: "same for office crush" (ganzer Bildschirm, "should be more fun to play"). Das Büro ist neu gemalt und füllt Handy und Computer; auf dem Handy sitzt der Chef oben, ihr unten.
+- Neu: eine Arbeitswoche statt eines Tages. Montag nur der Chef, Dienstag die Praktikantin, Mittwoch die Katze (verrät nichts, zählt doppelt) und der Chef tut nur so, Donnerstag Stromausfall mit Taschenlampe, Freitag Rundgang; danach schneller. Drei Herzen statt sofort vorbei, volle Herzleiste = Love Rush (5 s, das ganze Büro ist verliebt), "Phew!" für Loslassen im letzten Moment.
+- Annahmen: alte Rekorde bleiben stehen (die neue Runde bringt mehr Punkte). Münzen wie vorher.
+
 ## 25 Dec 2026, vormittags: wann Freunde zuletzt online waren
 - Sisi: "so I can see when my friends where online last time". Im Freundebuch steht unter jedem Freund "online" oder wann er zuletzt da war (just now, 25 min ago, today 09:41, yesterday, 3 days ago, 12 Dec); auf seiner Seite heißt es jetzt "last online", bei gestern mit Uhrzeit.
 - Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
