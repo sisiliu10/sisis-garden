@@ -1192,6 +1192,40 @@ def bee_flight(pw, chk, device):
         c.close()
 
 
+# --- Rain Catch: your avatar with a pail, the whole screen (Sisi, 25 Dec 2026) ----------
+def rain_catch(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    N = lambda: pg.evaluate("()=>window.__rain()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.wait_for_timeout(900)   # the hall's view glides into place first
+        c.point(*pg.evaluate("()=>window.__arcSpot('rain')"))
+        chk(("tap" if c.mobile else "click") + " the rain machine: the game opens", wait_text_fn(pg, lambda: N()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        c.press(pg.locator("#arcGo"))
+        chk("Start starts a round, only the points stay", wait_text_fn(pg, lambda: N()["st"] == "play", 3000) and seen(pg.locator("#arcNum")) and not seen(pg.locator("#arcGo")))
+        w = N()["w"]
+        if c.mobile: pg.mouse.move(vp["width"] * .5, vp["height"] * .8); pg.mouse.down(); pg.mouse.move(vp["width"] * .8, vp["height"] * .8, steps=4); pg.mouse.up()
+        else: pg.mouse.move(vp["width"] * .8, vp["height"] * .5, steps=4)
+        chk("you stand exactly under the " + ("finger" if c.mobile else "mouse"), wait_text_fn(pg, lambda: abs(N()["x"] - w * .8) < 3, 1500), str(N()))
+        s0 = N()["score"]; pg.evaluate("()=>window.__rainDrop('b')")
+        chk("a drop in the pail counts", wait_text_fn(pg, lambda: N()["score"] > s0 and N()["fill"] > 0, 1500), str(N()))
+        l0 = N()["lives"]; pg.evaluate("()=>window.__rainDrop('i')")
+        chk("hail in the pail costs a heart", wait_text_fn(pg, lambda: N()["lives"] < l0, 1500), str(N()))
+        pg.evaluate("()=>{window.__rainFill();window.__rainDrop('b')}")
+        chk("the full pail brings the sun and the rainbow drops", wait_text_fn(pg, lambda: N()["rush"] > 0 and any(d[2] == "r" for d in N()["drops"]), 2500), str(N()))
+        chk("missing them costs nothing, then the next shower comes", wait_text_fn(pg, lambda: N()["pails"] == 1 and N()["rush"] == 0, 9000) and N()["ph"] == "play", str(N()))
+        chk("no more catching: hearts run out, the card says Again", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__rainDrop('i')") or True) and N()["st"] == "over", 12000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(N()))
+        chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(N()["score"]))
+        pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
+        chk("Again starts at zero", wait_text_fn(pg, lambda: N()["st"] == "play" and N()["score"] == 0, 3000))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
 # --- Office Crush: a week at the office on the whole screen (Sisi, 25 Dec 2026) ----------
 def office_crush(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1844,7 +1878,7 @@ def serve(pw, chk, device):
         c.close()
 
 
-# --- a gift in a friend's mailbox: one thing from your crate a day; the friend's game takes it into the crate (15 Dec 2026) ---
+# --- a gift in a friend's mailbox: sending is out since 25 Dec 2026, older gifts still arrive in the crate ---
 def friend_gift(pw, chk, device):
     import json
     now = int(time.time() * 1000)
@@ -1863,13 +1897,9 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and things to write", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher"], str(g))
-        c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
-        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
-        chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
-        chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
-        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher"], str(G(pg)))
+        chk("friend's mailbox: only Letter and Picture, nothing from the crate", g["open"] and g["cells"] == ["Letter", "Picture"], str(g))
+        c.press(pg.locator("#giftCard .amc[aria-label=Picture]")); pg.wait_for_timeout(800)
+        chk("Picture opens the drawing pad", seen(pg.locator("#mailM .ltrpad")))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1925,23 +1955,19 @@ def friend_letter(pw, chk, device):
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there
-    c = ctx({"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"t": "Come fishing tonight?", "at": now - 60000}]}}); pg = c.pg
+    c = ctx({"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"g": "picnic", "t": "Sunday?", "at": now - 90000}, {"t": "Come fishing tonight?", "at": now - 60000}]}}); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
-        chk("home: André's letter is found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 1, 6000), str(L(pg)))
+        chk("home: André's letters are found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2, 6000), str(L(pg)))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new", has_text="André")))
         c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
         chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
         chk("no Reply in your own mailbox", pg.locator("#mailM .ltrstk[aria-label=Reply]").count() == 0)
-        pg.evaluate("()=>window.__ltrWrite('uid-andre','v')"); pg.wait_for_timeout(500)
-        c.press(pg.locator("#mailM .ltrstk[aria-label=Picnic]")); pg.wait_for_timeout(400)
-        pg.fill("#ltrNote", "Sunday?")
-        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
-        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
-        e = (row or {}).get("l", [{}])[-1]
-        chk("a voucher for real life: picnic with a note, in her own row", e.get("g") == "picnic" and e.get("t") == "Sunday?", str(row)[:200])
+        c.press(pg.locator("#mailM .mlback", has_text="All letters")); pg.wait_for_timeout(400)
+        c.press(pg.locator("#mailM .mlt", has_text="André").nth(1)); pg.wait_for_timeout(600)
+        chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
     finally:
         c.close()
 
@@ -2166,6 +2192,8 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("D rain catch", rain_catch, DESKTOP),
+    ("P rain catch", rain_catch, PHONE),
     ("D office crush", office_crush, DESKTOP),
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
@@ -4094,3 +4122,89 @@ def forest_steer(pw, chk, device):
 
 
 JOURNEYS += [("D forest steer", forest_steer, DESKTOP), ("P forest steer", forest_steer, PHONE)]
+
+
+def dg_spell(p, word):
+    for ch in word.replace(" ", ""): c2 = p.locator(".dgtile:not(.out)", has_text=re.compile("^" + ch + "$")).first; c2.click(); p.wait_for_timeout(60)
+
+
+def dg_sketch(p, word, more=lambda: True):
+    bb = p.locator(".dgsheet").bounding_box(); z = bb["width"] / 36; names = ["Eraser", "Black", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Brown", "Pink"]
+    for s in p.evaluate("(w)=>window.__doodlePts(w)", word):
+        if not s["c"]: continue
+        if not more(): break
+        p.locator('.dgcol[aria-label="%s"]' % names[s["c"]]).click(); P = s["p"][::3] + [s["p"][-1]]
+        p.mouse.move(bb["x"] + (P[0][0] + .5) * z, bb["y"] + (P[0][1] + .5) * z); p.mouse.down()
+        for x, y in P: p.mouse.move(bb["x"] + (x + .5) * z, bb["y"] + (y + .5) * z)
+        p.mouse.up()
+
+
+def doodle_guess(pw, chk, device):
+    """Doodle Guess fills the screen (Sisi, 25 Dec 2026): guess with letter tiles, draw and somebody from town guesses; then two friends."""
+    c = Ctx(pw, device); pg = c.pg
+    D = lambda p=pg: p.evaluate("()=>window.__doodle()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000); goto_arcade(c); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__arcSpot('draw')"))
+        chk("the cabinet opens the game", wait_text_fn(pg, lambda: D()["open"], 12000) and wait_seen(pg, pg.locator(".dggo"), 3000))
+        vp = pg.viewport_size; bb = pg.locator(".dgbg").bounding_box()
+        chk("it fills the whole screen", bb["x"] <= 0 and bb["y"] <= 0 and bb["width"] >= vp["width"] and bb["height"] >= vp["height"], str(bb))
+        c.press(pg.locator(".dggo")); chk("a guessing turn", wait_text_fn(pg, lambda: D()["m"] == "guess" and D()["rack"], 4000))
+        tiles = [t.bounding_box() for t in pg.locator(".dgtile").all()]
+        chk("every letter is on the screen", all(t["x"] >= 0 and t["x"] + t["width"] <= vp["width"] and t["y"] + t["height"] <= vp["height"] for t in tiles))
+        w = D()["word"]; n = len(w.replace(" ", ""))
+        if not c.mobile: pg.keyboard.type(w.replace(" ", "").lower())
+        else: dg_spell(pg, w)
+        chk("the right letters win three stars", wait_text_fn(pg, lambda: D()["st"][0] == 3, 3000), str(D()))
+        chk("then you choose a word to draw", wait_text_fn(pg, lambda: D()["m"] == "pick", 6000) and pg.locator(".dgopt").count() == 3)
+        c.press(pg.locator(".dgopt").first); pg.wait_for_timeout(300); w = D()["word"]
+        dg_sketch(pg, w, lambda: D()["m"] == "draw")
+        ok = wait_text_fn(pg, lambda: D()["st"][1] > 0, 4000)
+        if not ok: pg.evaluate("()=>window.__doodleSkip(16000)"); ok = wait_text_fn(pg, lambda: D()["st"][1] > 0, 4000)
+        chk("your drawing is recognised", ok, str(D()))
+        wait_text_fn(pg, lambda: D()["m"] == "guess", 6000); w = D()["word"]; rk = D()["rack"]
+        bad = next(x for x in range(len(rk)) if rk[x] != w[0])   # a wrong word goes back to the tiles
+        m = len(w.replace(" ", "")); pg.locator(".dgtile").nth(bad).click()
+        for k in [x for x in range(len(rk)) if x != bad][:m - 1]: pg.locator(".dgtile").nth(k).click()
+        chk("a wrong word: the letters go back, the turn goes on", wait_text_fn(pg, lambda: pg.locator(".dgslot.on:not(.fix)").count() == 0, 3000) and D()["m"] == "guess")
+        for _ in range(40):
+            d = D()
+            if d["m"] == "end": break
+            if d["m"] == "pick": pg.locator(".dgopt").first.click()
+            elif d["m"] in ("guess", "draw"): pg.evaluate("()=>window.__doodleSkip(60000)")
+            pg.wait_for_timeout(400)
+        chk("after six turns: the exhibition with six pictures", D()["m"] == "end" and pg.locator(".dgpic").count() == 6 and seen(pg.locator(".dggo")), str(D()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes it", not D()["open"])
+    finally:
+        c.close()
+
+
+def doodle_friends(pw, chk, device):
+    """Doodle Guess with a friend: one draws, the other gets letter tiles and never the word."""
+    c = Ctx(pw, device); pg = c.pg
+    D = lambda p=pg: p.evaluate("()=>window.__doodle()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        b = pg.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        for p in (pg, b): p.evaluate("()=>window.__scene('arcade')")
+        pg.wait_for_timeout(1500)
+        for p in (pg, b): p.evaluate("()=>window.__doodleOpen()")
+        chk("a friend is here: 'Friends' starts a round", wait_text_fn(pg, lambda: pg.locator(".dggo", has_text="Friends").count() == 1, 8000))
+        pg.locator(".dggo", has_text="Friends").click()
+        got = wait_text_fn(pg, lambda: sorted([D()["m"], D(b)["m"]]) == ["draw", "guess"] and (D()["rack"] or D(b)["rack"]), 9000)
+        chk("one draws, the other gets the letters", got, str((D(), D(b))))
+        dr, gu = (pg, b) if D()["m"] == "draw" else (b, pg); dg_sketch(dr, "HOUSE"); gu.wait_for_timeout(900)
+        chk("the friend sees the drawing", gu.evaluate("()=>window.__doodle().ink") > 50, str(D(gu)))
+        chk("and never the word", not D(gu)["word"])
+        dg_spell(gu, D(dr)["word"])
+        chk("the right word ends the turn", wait_text_fn(pg, lambda: D(gu)["m"] == "rev", 6000), str(D(gu)))
+        chk("then you swap", wait_text_fn(pg, lambda: D(gu)["m"] == "draw" and D(gu)["word"] and D(dr)["rack"], 9000), str((D(dr), D(gu))))
+        dg_spell(dr, D(gu)["word"])
+        chk("after everyone drew once: the ranking on both screens", wait_text_fn(pg, lambda: all(p.locator(".dgrank div").count() == 2 and seen(p.locator(".dggo")) for p in (pg, b)), 12000), str(D()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D doodle friends", doodle_friends, DESKTOP)]
+JOURNEYS += [("D doodle guess", doodle_guess, DESKTOP), ("P doodle guess", doodle_guess, PHONE)]
