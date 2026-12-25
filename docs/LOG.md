@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: ein weicher Weg auf der Karte (wartet auf Sisis "live")
+- Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür am Brunnen vorbei bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
+- Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
+
 ## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
 - Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
 - Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
