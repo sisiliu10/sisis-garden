@@ -85,6 +85,8 @@ login: Supabase. Email: Resend.
   (`caveTap`); friendly, never mocking. Tapped with meat in your bag: you walk over, they take one piece and pay 12/8 coins, a
   spit turns over their fire 90 s (`caveGive`, `caveSpit`, 21 Dec 2026). Forest elves (`ELF_*`): out one town hour in three and every dusk, shy, once a day
   three coins. Journeys "cave", "elves".
+  Smithy (`10-smith.js`, André's wish, Sisi 25 Dec 2026: "Ja, mit Selberbauen"): left of the Neanderthals' fire. Three sticks and three stones lie about (picked up by walking over them, a new one comes after a while, `smSpotList`);
+  6 + 6 build it (`smPlotDraw` grows in steps), then a stick + a stone = a spear with three taps on the anvil, `SM_DAY` 3 a day. Forged spears go first, never miss (`wdThrow`, `held`), stand in the rack. Counts in the forest row (`st sn ss sg fs fd`, also in `forestDoc` in `bridge.js`). Only pictures in the bubble (`smithTop`). Everyone sees their own. Journey "smithy".
 - Café Puck (named by Sisi 12 Dec 2026; the code keeps cf/ida names, the cake keeps key "mukatz au chocolat"),
   `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
   View (Sisi, 14 Dec 2026: no "box"): phone at the garden's scale, the view stays between the side walls (`CF_VIEW_IN`); above
