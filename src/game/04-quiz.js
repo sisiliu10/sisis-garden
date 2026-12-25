@@ -379,7 +379,7 @@ What is the style around 1900 with flowing ornaments called?|Art Nouveau|Baroque
 ];
 
 
-/* ---- each topic: a soft colour and a small hand-made pixel icon ---- */
+/* ---- each topic: a small hand-made pixel icon (its soft colour: QS_RAY in 04-quiz-art.js) ---- */
 const QI={
  geo:['..#####..','.##.#.##.','##..#..##','#########','##..#..##','#########','##..#..##','.##.#.##.','..#####..'],
  his:['#########','.#.....#.','.##...##.','..##.##..','...#a#...','..#.a.#..','.#.aaa.#.','.#aaaaa#.','#########'],
@@ -391,9 +391,9 @@ const QI={
  tech:['#########','#.......#','#.aa....#','#.......#','#.......#','#########','...###...','.#######.'],
  art:['..#####..','.#######.','##r##b###','#########','###..####','##a###...','.#####...','..##.....'],
 };
-const QCOL={geo:['#cfe3f7','#2f6fb0'],his:['#f7e0b8','#a0681e'],nat:['#d6efc6','#3f8a3a'],sci:['#e3dcf7','#6a4fc0'],food:['#f9d4cc','#c0503a'],pop:['#f8d3e3','#b03a72'],sport:['#cdeee6','#1f8a72'],tech:['#dde3ea','#4a5a6e'],art:['#fbedb4','#a88a10']};
+const QCOL={geo:'#1f3fa8',his:'#8a5a36',nat:'#2f7a3a',sci:'#6a3aa0',food:'#d9483b',pop:'#6a3aa0',sport:'#6b4430',tech:'#221a42',art:'#8a5a36'};
 const qIconC={};
-function qIcon(k){if(qIconC[k])return qIconC[k];const rows=QI[k],c=document.createElement('canvas');c.width=10;c.height=10;const X=c.getContext('2d'),m=QCOL[k][1];
+function qIcon(k){if(qIconC[k])return qIconC[k];const rows=QI[k],c=document.createElement('canvas');c.width=10;c.height=10;const X=c.getContext('2d'),m=QCOL[k];
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;X.fillStyle=ch==='#'?m:ch==='r'?'#e8506c':ch==='b'?'#4f7fe0':'#f2c94c';X.fillRect(x,y,1,1);}));
   return qIconC[k]=c.toDataURL();}
 const QB={};Q_CATS.forEach(([k,,s])=>{if(s)QB[k]=s.trim().split('\n').map(l=>l.trim().split('|')).filter(x=>x.length===4&&x.every(Boolean));});
@@ -480,7 +480,7 @@ function qGenPaint(){const b=document.getElementById('qGenBar');if(!b)return;con
 setInterval(qGenPaint,120);
 function qNew(ph,top,qs,ck){const now=Date.now();qMine={id:'q'+now.toString(36)+Math.random().toString(36).slice(2,5),ph,top,ck:ck||'',by:(me().name||'Friend').slice(0,14),t0:ph==='play'?now+Q_LEAD:0,qs:qs||[],cut:[],at:now};qErr='';qPub();qTick();}
 function qCanStart(){return qOpen&&!qOpenRounds(Date.now()).length;}
-function qStartCat(cat){if(!qCanStart())return;Sfx.click();qNew('play',QCAT_NAME[cat]||'Mixed',qPick(cat),cat);}
+function qStartCat(cat){if(!qCanStart())return;Sfx.click();qOwn=false;qNew('play',QCAT_NAME[cat]||'Mixed',qPick(cat),cat);}
 async function qStartTopic(t){
   t=String(t||'').trim().slice(0,60);if(!t)return;
   if(!qCanStart()){qErr='A round is still running. Wait until it’s over.';qRender(true);return;}
@@ -518,7 +518,7 @@ function qTick(){
   }
   const g=qRound();
   // a finished round counts for the quiz cabinet's leaderboard
-  if(g&&g.ph==='play'&&qMy.id===g.id&&qRecId!==g.id&&qPhase(g,now).ph==='end'){qRecId=g.id;if(typeof arcRecord==='function')arcRecord('quiz',qScore(g,qMy.a,g.qs.length-1));}
+  if(g&&g.ph==='play'&&qMy.id===g.id&&qRecId!==g.id&&qPhase(g,now).ph==='end'){qRecId=g.id;if(typeof arcRecord==='function')arcRecord('quiz',qScore(g,qMy.a,g.qs.length-1))&&(qNewBest=g.id);}
   if(qOpen&&g&&g.ph==='play'&&qPhase(g,now).ph!=='end'){if(qMy.id!==g.id){qMy={id:g.id,a:{}};qPubMe();}qCur=g;}
   // keep who played what, for the results after they leave
   if(g&&g.ph==='play')qPlayers(g).forEach(p=>{if(p.gone)return;(qBook[g.id]=qBook[g.id]||{})[p.peer]={n:p.n,l:p.l,a:p.a};});
@@ -530,7 +530,7 @@ function qTick(){
     const sk=g?g.id+P.ph+(P.i??''):'';
     if(sk!==qSoundK){qSoundK=sk;try{if(P.ph==='rev'&&qMy.id===g.id&&qMy.a[P.i]&&qMy.a[P.i][0]===g.qs[P.i][2])Sfx.yay(.5);else if(P.ph==='rev'&&qMy.id===g.id)Sfx.err();else if(P.ph==='end'&&qMy.id===g.id){Sfx.quack(.5);qTalk=performance.now()+500;}}catch(e){}}
     if(P.ph==='end'&&g.ph==='play'&&qConfId!==g.id&&qMy.id===g.id){qConfId=g.id;const up=g.qs.length-1,ps=qPlayers(g),sc=ps.map(p=>qScore(g,p.a,up)),top=Math.max(0,...sc);
-      if(top>0&&ps.some((p,i)=>p.me&&sc[i]===top)){qConfetti();coinsForWin(ps.length>1?10:3);}}
+      if(top>0&&ps.some((p,i)=>p.me&&sc[i]===top)){qConfetti();qWon=[g.id,ps.length>1?10:3];coinsForWin(qWon[1]);}}
     qRender();}
   const show=!qOpen&&scene==='house'&&g&&!g.mine&&g.ph==='play'&&qPhase(g,now).ph!=='end';
   if(qJoin.hidden===!!show)qJoin.hidden=!show;
@@ -538,7 +538,7 @@ function qTick(){
 }
 setInterval(qTick,100);
 
-function openQuiz(){qOpen=true;qErr='';qOwn=false;quizM.classList.add('show');qPubMe();qTick();qRender(true);}
+function openQuiz(){qOpen=true;qErr='';qOwn=false;qMenu=qCur?qCur.id:'';quizM.classList.add('show');qPubMe();qTick();qRender(true);}
 function closeQuiz(){
   quizM.classList.remove('show');qConf.hidden=true;qOpen=false;qCur=null;qPubMe();
   // a round with friends in it keeps running without me; an empty one or one still being written ends
@@ -547,91 +547,79 @@ function closeQuiz(){
 document.getElementById('qClose').onclick=closeQuiz;
 qJoin.onclick=()=>{qJoin.hidden=true;openQuiz();};
 
-/* ---- drawing: calm and plain. Night blue, cream, one yellow; green and red only for right and wrong ---- */
-const qStage=pxCanvas(document.getElementById('qStage'),{live:true}),qsx=qStage.getContext('2d');
+/* ---- drawing: the whole screen is the stage (04-quiz-art.js); words and buttons lie over it, always at the same height ---- */
 function qRender(force){
   if(!quizM.classList.contains('show'))return;
-  const now=Date.now(),g=qRound(),P=qPhase(g,now),players=qPlayers(g),upto=g&&g.ph==='play'?qUpto(g,P):-1;
-  const board=document.getElementById('qBoard'),opts=document.getElementById('qOpts'),lobby=document.getElementById('qLobby'),info=document.getElementById('qInfo'),bar=document.getElementById('qBar');
+  const now=Date.now(),g0=qRound(),P0=qPhase(g0,now),menu=!g0||(P0.ph==='end'&&qMenu===g0.id),g=menu?null:g0,P=menu?{ph:'none'}:P0;
+  const players=qPlayers(g),upto=g&&g.ph==='play'?qUpto(g,P):-1;
+  const board=document.getElementById('qBoard'),opts=document.getElementById('qOpts'),lobby=document.getElementById('qLobby'),info=document.getElementById('qInfo');
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
-  const pop=(e,t)=>{if(e.textContent===t)return;e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');qTalk=performance.now()+Math.min(1400,300+t.length*18);};
+  const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b;};
+  const pop=(e,t)=>{if(e.textContent===t)return;e.textContent=t;e.classList.toggle('long',t.length>95);e.classList.toggle('xl',t.length>140);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');qTalk=performance.now()+Math.min(1400,300+t.length*18);};
   const keyed=(e,k,build)=>{if(!force&&e.dataset.k===k)return;e.dataset.k=k;const old=e.querySelector('input'),v=old?old.value:'',f=!!old&&document.activeElement===old;e.innerHTML='';build(v,f);};
-  const playing=P.ph==='count'||P.ph==='q'||P.ph==='rev';
-  board.className='qboard'+(P.ph==='count'?' big':'')+(board.classList.contains('pop')?' pop':'');
-  // progress: one small square per question
-  keyed(info,playing&&P.ph!=='count'?'d'+g.qs.length+'|'+P.i+P.ph:playing?'t'+g.top:'',()=>{
-    if(!playing)return;if(P.ph==='count'){info.textContent=String(g.top).toUpperCase();return;}
-    for(let k=0;k<g.qs.length;k++)info.appendChild(el('i',k<P.i||(k===P.i&&P.ph==='rev')?'done':k===P.i?'now':''));});
-  bar.hidden=P.ph!=='q';
-  if(P.ph==='q'){bar.style.setProperty('--w',(100*P.left/Q_T).toFixed(1)+'%');bar.classList.toggle('low',P.left<3500);}
-  if(P.ph==='count'){pop(board,String(Math.ceil(P.left/1000)));keyed(opts,'',()=>{});keyed(lobby,'c'+g.id,()=>lobby.appendChild(el('div','qnote',g.mine?'Starting in a moment':`${g.by} started “${g.top}”`)));}
-  else if(P.ph==='q'||P.ph==='rev'){
-    const q=g.qs[P.i],joined=qMy.id===g.id,x=joined&&qMy.a[P.i],mine=x?x[0]:-1;
+  const st=P.ph==='none'?'menu':P.ph,joined=!!g&&qMy.id===g.id;
+  if(quizM.dataset.st!==st)quizM.dataset.st=st;
+  qsFit(g?g.ck||'mix':'');
+  // one lamp per question: yellow right, grey missed, red now
+  const asked=P.ph==='q'||P.ph==='rev';
+  keyed(info,asked?'d'+g.id+P.i+P.ph:'',()=>{if(!asked)return;
+    for(let k=0;k<g.qs.length;k++){const x=joined&&qMy.a[k],past=k<P.i||(k===P.i&&P.ph==='rev');info.appendChild(el('i',past?(x&&x[0]===g.qs[k][2]?'done':'miss'):k===P.i?'now':''));}});
+  if(qBar.hidden!==!asked)qBar.hidden=!asked;
+  if(P.ph==='q')qDrawLamps(P.left);
+  if(P.ph==='count'){
+    const n=String(Math.ceil(P.left/1000));pop(board,g.mine||!g.by?g.top:`${g.by} picked ${g.top}`);keyed(opts,'',()=>{});
+    keyed(lobby,'c'+g.id+n,()=>lobby.appendChild(el('div','qcount',n)));}
+  else if(asked){
+    const q=g.qs[P.i],x=joined&&qMy.a[P.i],mine=x?x[0]:-1;
     pop(board,q[0]);
     keyed(opts,[g.id,P.i,P.ph,mine,joined?1:0].join('|'),()=>{
-      q[1].forEach((o,i)=>{const b=el('button','qopt',o);b.type='button';
+      q[1].forEach((o,i)=>{const b=btn('qopt'+(o.length>26?' long':''),'',()=>qAnswer(i));b.appendChild(el('i','',QL[i])).setAttribute('aria-hidden','true');b.appendChild(el('span','',o));
         if(P.ph==='rev'){b.disabled=true;b.classList.add(i===q[2]?'right':i===mine?'bad':'wrong');}
         else{if(i===mine)b.classList.add('mine');if(mine>=0||!joined)b.disabled=true;}
-        b.onclick=()=>qAnswer(i);opts.appendChild(b);});});
-    // one quiet line: saved, who we wait for, right or wrong
+        opts.appendChild(b);});});
+    // one word how it went; the lamps on the desks tell who has answered
     let fb='',fc='';
-    if(P.ph==='q'&&x){const wait=players.filter(p=>!p.gone&&!p.me&&!p.a[P.i]).map(p=>p.n);fb=wait.length?'Waiting for '+wait.slice(0,3).join(', '):'';fc='wait';}
-    else if(P.ph==='rev'){if(x&&x[0]===q[2]){fb='Right  +'+(100+Math.round(50*clamp(1-x[1]/Q_T,0,1)));fc='ok';}else{fb=x?'Wrong':'Too late';fc='bad';}}
+    if(P.ph==='rev'){if(x&&x[0]===q[2]){fb='+'+(100+Math.round(50*clamp(1-x[1]/Q_T,0,1)));fc='ok';}else{fb=x?'Wrong':'Too late';fc='bad';}}
     keyed(lobby,'fb|'+fc+fb,()=>{if(fb)lobby.appendChild(el('div','qfb '+fc,fb));});
+  } else if(P.ph==='gen'){
+    pop(board,g.mine?`${g.top}? Let me think …`:`${g.by} picked ${g.top}`);keyed(opts,'',()=>{});
+    keyed(lobby,'g'+g.id,()=>{const b=el('div','qgen'),fill=el('i');fill.id='qGenBar';b.appendChild(fill);lobby.appendChild(b);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();});
+  } else if(P.ph==='end'){
+    const rank=players.map(p=>({p,s:qScore(g,p.a,upto)})).sort((a,b)=>b.s-a.s),solo=rank.length<2,tie=!solo&&rank[0].s===rank[1].s;
+    const ok=g.qs.filter((q,i)=>joined&&qMy.a[i]&&qMy.a[i][0]===q[2]).length,N=g.qs.length;
+    pop(board,solo?(ok===N?'Perfect!':ok>=N*.6?'Well done!':ok>=N*.3?'Not bad!':'Nice try!'):tie?'It’s a draw!':rank[0].p.me?'You win!':`${rank[0].p.n} wins!`);keyed(opts,'',()=>{});
+    keyed(lobby,'e'+g.id+rank.map(r=>r.p.peer+r.s).join(),()=>{const C=el('div','qcard');
+      if(solo){C.appendChild(el('div','qpts',String(rank.length?rank[0].s:0)));C.appendChild(el('div','qhit',`${ok} of ${N} right`));if(qNewBest===g.id)C.appendChild(el('div','qnew','New record!'));}
+      else{const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',r.p.me?'You':r.p.n));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});C.appendChild(R);}
+      if(qWon[0]===g.id)C.appendChild(el('div','qcoin',`+${qWon[1]} coins`));
+      const row=el('div','qrow');row.appendChild(btn('btn qgo','Again',()=>adBreak(()=>qStartCat(g.ck||'mix'))));
+      row.appendChild(btn('btn qgo two','Topics',()=>{Sfx.click();qMenu=g.id;qRender(true);}));C.appendChild(row);lobby.appendChild(C);});
   } else {
-    keyed(opts,'',()=>{});
-    const ended=P.ph==='end'&&g,gen=P.ph==='gen';let rank=[];
-    if(ended)rank=players.map(p=>({p,s:qScore(g,p.a,upto)})).sort((a,b)=>b.s-a.s);
-    const tie=rank.length>1&&rank[0].s===rank[1].s;
-    pop(board,gen?`“${g.top}”`:ended?(tie?'Draw':rank.length?(rank[0].p.me?'You win':`${rank[0].p.n} wins`):'Done'):'What shall we play?');
-    keyed(lobby,['L',gen?g.id:'',ended?g.id+rank.map(r=>r.p.peer+r.s).join():'',qErr,qOwn?1:0].join('|'),(v,f)=>{
-      if(gen){lobby.appendChild(el('div','qnote',g.mine?'Writing the questions …':`${g.by} picked a topic …`));
-        const bar=el('div','qgen'),fill=el('i');fill.id='qGenBar';bar.appendChild(fill);lobby.appendChild(bar);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();
-        if(g.mine){const c=el('button','qlink','Cancel');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
-      if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'You':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
-      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>ended?adBreak(()=>qStartCat(again)):qStartCat(again);lobby.appendChild(go);
-      const C=el('div','qchips');
-      Q_CATS.forEach(([k,n])=>{if(k==='mix')return;const b=el('button','qt');b.type='button';b.style.setProperty('--bg',QCOL[k][0]);b.style.setProperty('--fg',QCOL[k][1]);const im=el('img');im.src=qIcon(k);im.alt='';b.appendChild(im);b.appendChild(el('span','',n));b.onclick=()=>qStartCat(k);C.appendChild(b);});
+    pop(board,qErr||'What shall we play?');keyed(opts,'',()=>{});
+    keyed(lobby,'L'+(qOwn?1:0),(v,f)=>{
       // own topics are written by the AI server, which needs an account (not in the portal build)
-      if(!SOLO){const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);}
+      const row=el('div','qrow'+(qOwn?' own':''));lobby.appendChild(row);
+      if(qOwn){const inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Your own topic';inp.value=v;inp.setAttribute('aria-label','Your own topic');
+        const b=btn('btn qgo','Go',()=>qStartTopic(inp.value));inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});
+        row.append(inp,b);setTimeout(()=>{if(qOwn&&!f)inp.focus();},0);if(f)inp.focus();
+      }else{row.appendChild(btn('btn qgo','Play',()=>qStartCat('mix')));if(!SOLO)row.appendChild(btn('btn qown','Your own topic',()=>{qOwn=true;qRender(true);}));}
+      const C=el('div','qchips');
+      Q_CATS.forEach(([k,n])=>{if(k==='mix')return;const b=btn('qt','',()=>qStartCat(k));b.style.setProperty('--bg',QS_RAY[k]);const im=el('img');im.src=qIcon(k);im.alt='';b.appendChild(im);b.appendChild(el('span','',n));C.appendChild(b);});
       lobby.appendChild(C);
-      if(qOwn){const row=el('div','row'),inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Type a topic';inp.value=v;inp.setAttribute('aria-label','Your own topic');
-        const b=el('button','btn dark','Los');b.type='button';b.onclick=()=>qStartTopic(inp.value);inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});
-        row.appendChild(inp);row.appendChild(b);lobby.appendChild(row);setTimeout(()=>{if(qOwn&&!f)inp.focus();},0);if(f)inp.focus();}
-      if(qErr)lobby.appendChild(el('div','qnote',qErr));
     });
   }
   qStageArgs=[g,P,players,upto];
 }
-let qOwn=false,qTalk=0,qStageArgs=null,qConfAt=0,qConfId='';
+const QL=['A','B','C'];
+// a computer plays with the keys too: 1 2 3 or A B C, Enter for the yellow button
+addEventListener('keydown',e=>{if(!quizM.classList.contains('show')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT')return;
+  const i='123abc'.indexOf(e.key.toLowerCase());if(e.key.length===1&&i>=0){qAnswer(i%3);return;}
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){const b=quizM.querySelector('.qgo');if(b)b.click();}});
+let qOwn=false,qTalk=0,qStageArgs=null,qConfAt=0,qConfId='',qMenu='',qNewBest='',qWon=['',0];
 const Q_CONF=['#f2c94c','#e8506c','#4fb3e8','#7cf08a','#ffffff','#c98aff','#ff9a3c'];
-const qDuckX=pxCanvas(document.getElementById('qDuck'),{live:true}).getContext('2d'),qBuntX=document.getElementById('qBunt').getContext('2d');
-// bunting along the top (also used by Vier gewinnt)
+// bunting along the top of Four in a Row
 function drawBunting(X){const C=['#e8506c','#f2c94c','#4f9a94','#7aa8e0'];X.fillStyle='#8a7f72';X.fillRect(0,1,180,1);for(let i=0;i<18;i++){X.fillStyle=C[i%4];for(let r=0;r<6;r++)X.fillRect(i*10+2+(r/2|0),2+r,7-r,1);}}
-drawBunting(qBuntX);pxCanvas(document.getElementById('qBunt'),{tile:true});
-let qDuckK='';
-function qDrawDuck(){const now=performance.now(),open=now<qTalk&&Math.floor(now/110)%2===0,bob=now<qTalk?0:Math.floor(now/600)%2,k=(open?1:0)+':'+bob;
-  if(k===qDuckK)return;qDuckK=k;qDuckX.clearRect(0,0,24,29);try{qDuckX.drawImage(duckImg['1'][open?1:0],0,bob);}catch(e){}}
-(function qFrame(){requestAnimationFrame(qFrame);if(!qStageArgs||!quizM.classList.contains('show'))return;const [g,,players,upto]=qStageArgs;qDrawStage(g,qPhase(g,Date.now()),players,upto);qDrawDuck();qDrawConf();})();
-// the players: avatars on one line, a small mark over a head when they answered, the winner hops with a crown
-function qDrawStage(g,P,players,upto){
-  const W=160,H=42,X=qsx,t=performance.now(),play=g&&g.ph==='play',end=play&&P.ph==='end';
-  X.clearRect(0,0,W,H);X.fillStyle='#c98a5a';X.fillRect(0,31,W,11);X.fillStyle='#e0a878';X.fillRect(0,31,W,2);X.fillStyle='#a86c40';for(let x=0;x<W;x+=16)X.fillRect(x,33,1,9);for(let x=8;x<W;x+=16)X.fillRect(x,37,1,5);
-  const n=Math.max(1,players.length),sc=players.map(p=>play?qScore(g,p.a,upto):0),top=Math.max(0,...sc),tie=sc.filter(v=>v===top).length>1;
-  const inQ=play&&(P.ph==='q'||P.ph==='rev'),revAt=P.ph==='rev'?P.T.R[P.i]:0;
-  players.forEach((p,i)=>{
-    const cx=Math.round((i+.5)*W/n),win=end&&top>0&&!tie&&sc[i]===top,x=inQ&&p.a[P.i],ok=x&&P.ph==='rev'?x[0]===g.qs[P.i][2]:null;
-    const hop=win?Math.round(Math.abs(Math.sin(t/220))*4):ok?Math.round(Math.abs(Math.sin((Date.now()-revAt)/140))*3*Math.max(0,1-(Date.now()-revAt)/1500)):0;
-    if(!p.gone)drawAvatar(X,cx,32-hop,p.l,{blink:false,t:0});
-    if(win){const y=6-hop;X.fillStyle='#f2c94c';X.fillRect(cx-4,y+2,9,3);X.fillRect(cx-4,y,1,2);X.fillRect(cx,y-1,1,3);X.fillRect(cx+4,y,1,2);
-      for(let k=0;k<16;k++){const yy=((t/1000*(12+k%4*4)+k*9)%30),xx=cx-12+((k*19)%25);X.fillStyle=Q_CONF[k%Q_CONF.length];X.fillRect(xx,yy,(k+Math.floor(t/150))%3?2:1,1);}}
-    else if(x){X.fillStyle='#2a2430';X.fillRect(cx+4,6,6,6);X.fillStyle=ok===null?'#fff6e0':ok?'#5cb85c':'#e8506c';X.fillRect(cx+5,7,4,4);}
-  });
-  const names=document.getElementById('qNames');
-  const nk=players.map((p,i)=>p.peer+':'+p.n+':'+(p.me?1:0)+':'+(play?sc[i]:'')).join(',');
-  if(names.dataset.k!==nk){names.dataset.k=nk;names.innerHTML='';
-    players.forEach((p,i)=>{const d=document.createElement('div');d.textContent=p.me?'You':p.n;if(play){const b=document.createElement('b');b.textContent=sc[i];d.appendChild(b);}names.appendChild(d);});}
-}
+(function qFrame(){requestAnimationFrame(qFrame);if(!qStageArgs||!quizM.classList.contains('show'))return;const [g,,players,upto]=qStageArgs;qDrawStage(g,g?qPhase(g,Date.now()):{ph:'none'},players,upto);qDrawDuck();qDrawConf();})();
 // whoever wins gets confetti over the whole screen
 const qConf=document.getElementById('qConf'),qcx=qConf.getContext('2d');let qBits=[];
 function qConfetti(){
@@ -647,3 +635,5 @@ function qDrawConf(){
   qBits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(t/300+b.s)*.3;qcx.fillStyle=b.c;if((Math.floor(t/120)+b.s*3|0)%3)qcx.fillRect(b.x|0,b.y|0,b.r?2:1,b.r?1:2);else qcx.fillRect(b.x|0,b.y|0,1,1);});
   qcx.globalAlpha=1;
 }
+window.__quizOpen=()=>openQuiz();
+window.__quizShow=()=>{const g=qRound(),P=qPhase(g,Date.now());return {st:quizM.dataset.st||'',i:P.i,a:g&&P.ph==='q'?g.qs[P.i][2]:-1,score:g&&g.ph==='play'?qScore(g,qMy.a,g.qs.length-1):0,size:qsV?[qsV.W*qsV.q,qsV.H*qsV.q]:[]};};
