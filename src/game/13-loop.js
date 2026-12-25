@@ -134,6 +134,7 @@ function update(dt,t){
   av.lx=av.x;av.ly=av.y;
   window.__avPos=()=>[Math.round(av.x*10)/10,Math.round(av.y*10)/10,Math.round(av.vx||0),Math.round(av.vy||0),av.target?[Math.round(av.target.x),Math.round(av.target.y)]:null,scene];   // tests: where you are and how fast
   if(av.swim&&av.moving&&Math.random()<dt*10)spawn({kind:'splash',x:av.x+(Math.random()*12-6),y:av.y-8,vx:(Math.random()-.5)*16,vy:-14,floor:av.y-7,life:.4});
+  if(scene==='garden'&&av.moving&&!av.swim&&grAt(av.x,av.y)===2&&Math.random()<dt*9)spawn({kind:'splash',x:av.x+(Math.random()*8-4),y:av.y-1,vx:(Math.random()-.5)*16,vy:-14,floor:av.y,life:.35});   /* wading through water you laid */
   updateCat(dt);
   return updateRest(dt,t);
 }

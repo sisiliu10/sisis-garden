@@ -3731,6 +3731,50 @@ def paths(pw, chk, device):
 
 JOURNEYS += [("D paths", paths, DESKTOP), ("P paths", paths, PHONE)]
 
+
+# --- the shovel (Sisi, 25 Dec 2026): buy it, reshape the ground (path, flowers, water, wood, grass), undo, reload
+def shovel(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("sh")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Dig")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(150)}")
+        P = lambda js: pg.evaluate("()=>window.__paths." + js)
+        at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y])
+        def draw(a, b, k):
+            c.press(pg.locator("#pthPal [aria-label=%s]" % k)); (x0, y0), (x1, y1) = at(*a), at(*b)
+            pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x1, y1, steps=8); pg.mouse.up(); pg.wait_for_timeout(250)
+        c.press(pg.locator("[aria-label=Shop]")); pg.wait_for_timeout(500); pg.evaluate("()=>window.__catGo('shov')"); pg.wait_for_timeout(700)
+        c.press(pg.locator("[aria-label='Buy Shovel for 150 coins']")); pg.wait_for_timeout(400); c.press(c.btn("Buy")); pg.wait_for_timeout(2500)
+        c.point(*P("shovel()")); pg.wait_for_timeout(500)
+        chk("a tap on the shovel opens the five grounds, Move, Undo and Done", P("dig()") == "p" and all(seen(pg.locator("#pthPal [aria-label=%s]" % k)) for k in ("Path", "Flowers", "Water", "Wood", "Grass", "Move")) and all(seen(pg.locator("#pthBar [aria-label=%s]" % k)) for k in ("Undo", "Done")))
+        draw((40, 246), (90, 246), "Water"); chk("a drag draws water", P("at(45,245)") == 2 and P("at(85,245)") == 2)
+        draw((66, 238), (66, 254), "Wood"); chk("boards go over the water, one thing per cell", P("at(66,245)") == 3 and P("at(45,245)") == 2)
+        draw((40, 262), (80, 262), "Flowers"); chk("flowers", P("at(60,262)") == 1)
+        draw((66, 262), (66, 280), "Path"); chk("a path replaces the flowers under it", P("at(66,262)") == 0 and P("has(66,262)"))
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(250); chk("Undo brings the flowers back", P("at(66,262)") == 1 and not P("has(66,262)"))
+        draw((40, 246), (52, 246), "Grass"); chk("Grass takes it away again", P("at(45,245)") == 0 and P("at(85,245)") == 2)
+        n = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Move]")); y0 = at(120, 240)[1]
+        pg.mouse.move(*at(150, 260)); pg.mouse.down(); x, y = at(150, 260); pg.mouse.move(x, y - 160, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("Move moves the view and draws nothing", at(120, 240)[1] < y0 - 60 and P("gr()") == n, str((y0, at(120, 240)[1])))
+        if c.mobile:
+            c.press(pg.locator("#pthPal [aria-label=Water]")); cdp = pg.context.new_cdp_session(pg); y0 = at(120, 300)[1]
+            two = lambda t, d, n=2: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [{"x": 150 + 70 * i, "y": 500 + d, "id": i} for i in range(n)]})
+            two("touchStart", 0, 1); two("touchMove", 9, 1); two("touchStart", 9)
+            for d in range(20, 130, 15): two("touchMove", d)
+            two("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("two fingers move the view and draw nothing", at(120, 300)[1] > y0 + 50 and P("gr()") == n, str((y0, at(120, 300)[1], n, P("gr()"))))
+        c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(300)
+        chk("Done brings the usual bars back", not P("on()") and not seen(pg.locator("#pthPal")) and seen(pg.locator("#barB")))
+        pg.wait_for_timeout(800); pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)
+        chk("after a reload the ground is still yours, the usual paths too", P("at(66,245)") == 3 and P("at(60,262)") == 1 and P("gr()") == n and P("has(120,450)"))
+    finally:
+        c.close()
+
+JOURNEYS += [("D shovel", shovel, DESKTOP), ("P shovel", shovel, PHONE)]
+
 JOURNEYS += [
     ("D level rewards", level_rewards, DESKTOP),
     ("P level rewards", level_rewards, PHONE),

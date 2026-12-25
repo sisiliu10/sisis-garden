@@ -1,4 +1,4 @@
-/*36f78a4e58*/
+/*abf22ce84a*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -134,6 +134,7 @@ if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x
 av.lx=av.x;av.ly=av.y;
 window.__avPos=()=>[Math.round(av.x*10)/10,Math.round(av.y*10)/10,Math.round(av.vx||0),Math.round(av.vy||0),av.target?[Math.round(av.target.x),Math.round(av.target.y)]:null,scene];
 if(av.swim&&av.moving&&Math.random()<dt*10)spawn({kind:'splash',x:av.x+(Math.random()*12-6),y:av.y-8,vx:(Math.random()-.5)*16,vy:-14,floor:av.y-7,life:.4});
+if(scene==='garden'&&av.moving&&!av.swim&&grAt(av.x,av.y)===2&&Math.random()<dt*9)spawn({kind:'splash',x:av.x+(Math.random()*8-4),y:av.y-1,vx:(Math.random()-.5)*16,vy:-14,floor:av.y,life:.35});
 updateCat(dt);
 return updateRest(dt,t);
 }
