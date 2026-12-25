@@ -45,9 +45,9 @@ login: Supabase. Email: Resend.
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
 - Koi pond, only in the Chinese Courtyard style (`zhKoiWater`, `drawZhKoi` in `10-style.js`, Sisi 25 Dec 2026, her pick of five): turquoise water, thin sandy bank, no grey stones, three lotuses, five koi from above (the first one comes to the float when you fish); the other gardens keep their pond. Journey "garden style".
-- World map (`07-worldmap.js`): the window IS an unfolded paper map (Sisi, 25 Dec 2026: "a real map and not a beige rectangle"), no card round it: folds (`wmFold`),
-  calm paper margin with one fine line and stepped corners (Sisi: "rand besser", no dashes) and ribbon (`wmSheet`), compass rose, ship, whale, names as lettering without boxes, a red pin where you are (`pin`). The land is 200 x 166 (24 Dec 2026): garden in the middle, forest west,
-  café east, arcade south, mountains north; the sheet (`WP`) adds as much sea as the screen has room for. Names always under their place; move a place in `WM_OFF` (its lights come along) plus its name in `WM_PLACES`.
+- World map (`07-worldmap.js`): the whole screen is the map (Sisi, 25 Dec 2026, "Spaziergang", her pick of five; the folded paper map before it is in git): sky, mountains, three hills behind each other, one sandy path from
+  your garden up past café (right) and forest (left) to the arcade under the mountains. Bright and pastel, the same by day and night (only lit windows), nothing blinks, names on small paper strips (`wmTags`), a red one and the red pin where you are.
+  Nothing has a fixed spot: `wmPlan()` lays out hills, places (`WM_AT`, `WM_PLACES`) for the screen; trees grow by themselves beside places, names and path (`plant`, `kept`, `way`). Clouds and sky lie behind the mountains (`wmSky`).
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
 - Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.

@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Die Level-Karte zeigt pro Level das Bild des Stils neben Samen und Deko, beim Aufstieg erscheint der neue Stil groß.
 - Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte pro Level sind unverändert.
 
+## 25 Dec 2026, abends: die Karte ist ein Spaziergang (live)
+- Sisi: "Pls improve style", dann "layout auf handy bitte besser" und fünf Entwürfe; gewählt: "Spaziergang". Die Karte füllt den ganzen Bildschirm: Himmel, Berge, drei Hügel, ein Weg vom Garten hinauf zur Arcade.
+- Passt sich jedem Bildschirm an, am Computer rücken die Orte auseinander. Tag und Nacht hell, nachts leuchten die Fenster; im Dezember Schnee.
+- Das gefaltete Kartenblatt (Knicke, Kompass, Schiff, Wal) ist raus, liegt in git. Wird die Halle zum Jahrmarkt (PR 75), muss ihr Haus auf der Karte mitziehen.
+
 ## 25 Dec 2026, abends: ruhigere Leisten oben und unten (live)
 - Sisi: "how would you improve lower nav bar and upper nav bar", nach Vorher-nachher-Bildern "yes". Oben, was du hast: Level mit Balken und Münzen auf kleinen Schildern, Freunde mit der Zahl, wie viele online sind, Dekorieren, Menü (Musik, Hilfe). Unten, was du tust: vier gleich große Knöpfe, Chat, Laden, Pflanzen, Karte.
 - Im Wald liegt alles in einem Korb: antippen zeigt den Inhalt, beim Sammeln, Jagen und Werfen erscheint kurz nur das Neue. Auf Besuch steht dort das Häuschen nach Hause.
