@@ -2096,7 +2096,7 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 /* ---- the iOS app to the screen's edges (Sisi, 24 Dec 2026: "oben und unten so ein Streifen"): the picture runs under the
    Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
 html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
-html.edge :is(.hud,#barT,#barM,.coinpop,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
+html.edge :is(.hud,#barT,#barM,#whBox,.coinpop,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
 html.edge :is(#barB,.chatbar,#chatWin,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
 html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
 html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
@@ -2152,6 +2152,17 @@ body:has(#barM:not([hidden])) .toast{top:calc(var(--topz) + 122px)}   /* "Music 
 @media (min-width:1101px){#chatWin{bottom:80px}}
 body.binOn #barB{visibility:hidden}
 @media (max-width:370px){#barT{gap:10px}#lvl .lvb{width:calc(12*var(--u))}.hud.r,.frw{gap:12px}}
+/* where your friends are (12-where.js): a sign under the Friends button for somebody in another place, a sticker at the edge for somebody out of the picture */
+#whBox{position:fixed;right:12px;top:calc(var(--topz) + 27px);z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:calc(9*var(--u))}
+#whBox .whc{position:relative;box-sizing:border-box;height:calc(12*var(--u));margin:0;padding:0 calc(4*var(--u)) 0 calc(12*var(--u));border:0;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;line-height:calc(12*var(--u));white-space:nowrap;cursor:pointer;
+  box-shadow:0 calc(-1*var(--u)) 0 #2a2430,0 var(--u) 0 #2a2430,var(--u) 0 0 #2a2430,calc(-1*var(--u)) 0 0 #2a2430,calc(2*var(--u)) calc(2*var(--u)) 0 0 rgba(42,36,48,.22)}
+#whBox .whc::before{content:"";position:absolute;inset:calc(-5*var(--u)) calc(-4*var(--u)) calc(-5*var(--u)) calc(-10*var(--u))}
+#whBox .whc i{position:absolute;left:calc(-13*var(--u));top:calc(-7*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));background:no-repeat center/100% 100%;image-rendering:pixelated}
+#whEdge{position:fixed;left:0;top:0;width:calc(26*var(--u));height:0;z-index:4}
+#whEdge .whe,#wmM .wmf{position:fixed;width:calc(26*var(--u));height:calc(26*var(--u));margin:0;padding:0;border:0;background:no-repeat center/100% 100%;image-rendering:pixelated;box-shadow:none;cursor:pointer}
+#wmM .wmf{position:absolute;z-index:2}
+body.incafe #whBox{top:calc(var(--topz) + 78px)}   /* under the café's two framed prints */
+body.chatKb #whBox,body:has(#creator.show) :is(#whBox,#whEdge),body:has(.modal.show) #whEdge{visibility:hidden}
 /* the basket's bubble */
 #wdBag{position:absolute;left:50%;bottom:calc(100% + 14px);display:flex;gap:18px;padding:12px 16px 9px;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;line-height:16px;white-space:nowrap;
   box-shadow:0 -2px 0 #2a2430,0 2px 0 #2a2430,2px 0 0 #2a2430,-2px 0 0 #2a2430,4px 4px 0 0 rgba(42,36,48,.25)}

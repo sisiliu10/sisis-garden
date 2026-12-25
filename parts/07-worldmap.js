@@ -1,4 +1,4 @@
-/*3becfd3036*/
+/*5cd3321030*/
 
 
 
@@ -219,26 +219,50 @@ wmCv.style.width=(w*wmScale)+'px';wmCv.style.height=(h*wmScale)+'px';
 wmStage.style.setProperty('--wf',Math.max(11,Math.round((WM_TH()-3.4)*wmScale))+'px');
 const cl=wmStage.querySelector('#wmClose'),top=(WP.t+WM_RB)*wmScale;cl.style.top=Math.round(top)+'px';cl.style.right=Math.round(8*wmScale)+'px';
 const h2=wmStage.querySelector('h2');h2.style.left=((w>>1)-33)*wmScale+'px';h2.style.width=66*wmScale+'px';h2.style.top=top+'px';h2.style.height=h2.style.lineHeight=(14*wmScale)+'px';h2.style.fontSize=Math.max(14,Math.round(10*wmScale))+'px';
-wmTags=[];wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
+{const g=WM_PLACES.find(q=>q.k==='garden');wmGuests.forEach(p=>{p.x=Math.round(w/2+(p.of>1?(p.far?1:-1)*w*.25:w*.2));p.y=h-b-WM_TH()-8;p.at=[p.x,p.y-4];p.face=[p.x,p.y];});
+const set=(k,x,y)=>{const p=WM_PLACES.find(q=>q.k===k);if(p)p.face=[x,y];};
+set('garden',g.pin[0]-30,g.pin[1]-52); ['cafe','forest','arcade'].forEach(k=>{const p=WM_PLACES.find(q=>q.k===k);if(p)set(k,p.pin[0]+(k==='cafe'?36:22),p.pin[1]+4);});}
+wmTags=[];wmStage.querySelectorAll('.wml').forEach(el=>{const p=wmAll().find(q=>q.k===el.dataset.k);if(!p)return;
 wmTags.push({x:p.x,y:p.y,w:Math.ceil(el.offsetWidth/wmScale)+8,here:p.k===wmHere()});
-el.style.height=el.style.lineHeight=((WM_TH()-1)*wmScale)+'px';el.style.left=Math.round(p.x*wmScale-el.offsetWidth/2)+'px';el.style.top=Math.round(p.y*wmScale)+'px';});}
-function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
+el.style.height=el.style.lineHeight=((WM_TH()-1)*wmScale)+'px';el.style.left=Math.round(p.x*wmScale-el.offsetWidth/2)+'px';el.style.top=Math.round(p.y*wmScale)+'px';});
+wmFacesAt();}
+
+
+
+let wmMeet=[],wmGuests=[];
+function wmAll(){return WM_PLACES.concat(wmGuests);}
+function wmHome(){return visiting?visiting.id:myId;}
+function wmSpot(f){return (f.k==='garden'||f.k==='house')?(f.g===wmHome()?'garden':'g:'+f.g):f.k;}
+function wmFar(){const ids=[...new Set(wmMeet.map(wmSpot).filter(k=>k.startsWith('g:')))].slice(0,2);
+return ids.map((k,i)=>{const id=k.slice(2),gd=gardensList.find(g=>g.id===id),n=id===myId?'My garden':(gd?cleanText(str(gd.data.name,14)):'Friend')+'’s garden';
+return {k,n,far:i,of:ids.length,go:()=>invGo(k)};});}
+function wmGo(p){const f=(p.k==='cafe'||p.k==='forest')&&wmMeet.find(q=>q.k===p.k&&!q.here);
+if(f&&f.g!==wmHome()){whGo(f);return;}if(p.far!==undefined||wmHere()!==p.k||scene==='house')p.go();}
+function wmFaces(){wmStage.querySelectorAll('.wmf').forEach(n=>n.remove());
+wmMeet.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='wmf';b.dataset.k=wmSpot(f);b.title=f.name;b.setAttribute('aria-label',f.name+': '+whWord(f));
+b.style.backgroundImage='url('+whHead(f.look,'d')+')';b.onclick=()=>{closeWorldMap();if(!f.here)whGo(f);};wmStage.appendChild(b);});}
+function wmFacesAt(){const n={},z=26*Math.max(2/(devicePixelRatio||1),Math.round(wmScale*(devicePixelRatio||1))/(devicePixelRatio||1));
+wmStage.querySelectorAll('.wmf').forEach(b=>{const p=wmAll().find(q=>q.k===b.dataset.k);if(!p){b.remove();return;}const i=n[p.k]=(n[p.k]||0)+1;
+const [ax,ay]=p.face||p.at;b.style.width=b.style.height=b.style.backgroundSize=z+'px';b.style.left=Math.round((ax+(i-1)*20)*wmScale-z/2)+'px';b.style.top=Math.round(ay*wmScale-z)+'px';});}
+function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).filter(p=>{const q=p.presence;return !(q.s==='h'&&(q.hr===4||q.hr===5))&&q.w!=='c'&&q.w!=='f';}).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
 wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
 const here=wmHere();
-WM_PLACES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
+wmMeet=whList();wmGuests=wmFar();
+wmAll().forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
 const n=document.createElement('span');n.className='wn';n.textContent=p.n;b.appendChild(n);
 if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}
-else{const c=wmPeople(p.k);if(c>0){const o=document.createElement('span');o.className='wo';o.textContent=c;o.title=c+' here now';b.appendChild(o);}}
+else{const c=p.far||wmMeet.some(f=>wmSpot(f)===p.k)?0:wmPeople(p.k);if(c>0){const o=document.createElement('span');o.className='wo';o.textContent=c;o.title=c+' here now';b.appendChild(o);}}
 if(here===p.k)b.setAttribute('aria-current','location');
-b.onclick=()=>{if(p.soon){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');try{Sfx.err();}catch(e){}return;}closeWorldMap();if(here!==p.k||scene==='house')p.go();};
+b.onclick=()=>{if(p.soon){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');try{Sfx.err();}catch(e){}return;}closeWorldMap();wmGo(p);};
 wmStage.appendChild(b);});
+wmFaces();
 wmLayout();}
 
 
 wmCv.addEventListener('click',e=>{const r=wmCv.getBoundingClientRect(),x=(e.clientX-r.left)/wmScale,y=(e.clientY-r.top)/wmScale;
-const p=WM_PLACES.filter(q=>!q.soon).map(q=>{const [ax,ay]=q.at;return {q,d:Math.hypot((ax-x)*(q.k==='garden'?.4:1),ay-y)};}).sort((a,b)=>a.d-b.d)[0];
-if(p&&p.d<38){closeWorldMap();p.q.go();}});
+const p=wmAll().filter(q=>!q.soon).map(q=>{const [ax,ay]=q.at;return {q,d:Math.hypot((ax-x)*(q.k==='garden'?.4:1),ay-y)};}).sort((a,b)=>a.d-b.d)[0];
+if(p&&p.d<38){closeWorldMap();wmGo(p.q);}});
 function openWorldMap(){wmM.classList.add('show');wmRender();wmFrame();clearInterval(wmTimer);wmTimer=setInterval(()=>{if(!wmM.classList.contains('show')){clearInterval(wmTimer);return;}wmFrame();},120);
 try{Sfx.paper(1);}catch(e){}setTimeout(()=>{const f=wmStage.querySelector('.wml.here')||wmStage.querySelector('.wml:not(.soon)');if(f&&!matchMedia('(hover:none)').matches)f.focus({preventScroll:true});},60);}
 addEventListener('resize',()=>{if(wmM.classList.contains('show')){wmLayout();wmFrame();}});
