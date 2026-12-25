@@ -42,7 +42,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 
   av.swim=false;av.jump=null;
   scene='house'; hroom=0; kSeat=null; roomOrigin(); try{Sfx.door();}catch(e){}
-  rmFront(); [av.x,av.y]=rmXY(RM_DU,RM_N-7); av.back=true; av.target=null; av.water=0; deskSit=false;
+  [av.x,av.y]=rmXY(RM_DU,RM_N-7); av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
   [cat.x,cat.y]=rmXY(RM_DU+4,RM_N-18);

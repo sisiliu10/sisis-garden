@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26.12.2026: Das Zimmer dreht sich nicht mehr (Sisi: "Das drehen doch raus pls")
+- Immer die gewohnte Ansicht, ein Wisch tut nichts. Vorher ein Entwurf mit vier festen Ansichten, nie live. Möbel einzeln drehen (Turn) bleibt.
+- Bilder und Fenster, die an einer vorderen Wand hingen, kommen an die Wand gegenüber (`rmHang`). Live, auf ihr Wort.
+
 ## 25 Dec 2026, nachts: über Hecke und Teich springen (live)
 - Sisi: "Will dass man besser die Hecke überqueren kann und den Teich, kommt manchmal im Spielfluss blöd", dazu Andrés Wunsch, auf den Steg zu springen. Ein Tipp auf die andere Seite bringt dich jetzt einfach hin, zu Fuß und auf Mochi: ein Sprung über die Hecke, da wo du bist, und über den Teich ans Ufer, auf den Steg, ans andere Ufer. Am Computer weiterlaufen oder Leertaste.
 - Tippst du mitten in die Hecke, meint das die andere Seite, auch im Traktor. Freunde sehen den Sprung. Vor einem Hindernis bleibt die Figur stehen, statt endlos hin und her zu trippeln.
