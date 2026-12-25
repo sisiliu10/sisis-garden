@@ -600,11 +600,8 @@ function drawWinterRink(t){
   }
   for(const x of [x0+3,x1-18]){R(x,y1,15,3,shade);R(x,y1,15,1,red);}
 }
-/* a style with nopool has no play pool at all (Sisi, 25 Dec 2026, Chinese Courtyard: "I don't want 2 ponds"): not drawn, no water, no jump, not draggable */
-function poolOff(){return !!gsty().nopool;}
 function drawPool(t){
-  if(poolOff())return;
-  if(gsty().id==='gszh'){zhPool(POOL,t);gsJadeJetty();return;}
+  if(gsty().id==='gszh'){zhBath(POOL,t);return;}
   if(gsty().id==='gsgoth')return daWater(t);if(gsty().deck==='savanna')return svPool(t);
   if(gsty().id==='gswinter'){drawWinterRink(t);return;}
   const {x0,x1,y0,y1}=POOL;

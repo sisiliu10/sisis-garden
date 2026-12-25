@@ -33,7 +33,7 @@ var GSTYLES=[
     sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
     band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
     lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
-    fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,nopool:1,deck:'stone',bed:'lattice',
+    fence:'lattice',house:'pavilion',spot:{pool:[6,-16]},waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
     path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
     play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
   {id:'gswinter',n:'Winter Wonderland',p:1500,
@@ -1293,6 +1293,26 @@ function zhAir(t){
     R(x-d,y,d,2,'#f2d16b');R(x+1,y,d,2,'#fffdf7');R(x,y+1,1,2,'#6b4430');
   }
   for(let i=0;i<3;i++)ell(48+i*70+Math.round(11*Math.sin(t*.12+i)),87+i*7,33,2,'rgba(255,253,247,.23)');
+}
+/* the play pool of the Chinese Courtyard (Sisi, 25 Dec 2026: "I don't want 2 ponds", "a pool should go there but another design"):
+   a clear rectangular bath, not a pond: warm sandstone deck, red lacquer rim with gold corners, blue tiles with one round
+   longevity medallion on the floor, a red float with a gold band, a short red plank to jump from. No lilies, no bridge. */
+function zhBath(P,t){
+  const {x0,x1,y0,y1}=P,w=x1-x0,h=y1-y0,cx=x0+(w>>1),cy=y0+(h>>1);
+  R(x0-7,y0-7,w+14,h+14,'#dab78c');   /* the deck: big slabs */
+  for(let y=y0-7;y<y1+7;y+=7){R(x0-7,y,w+14,1,'#c69f72');for(let x=x0-7+((y-y0+7)/7%2)*6;x<x1+7;x+=12)R(x,y,1,Math.min(7,y1+7-y),'#c69f72');}
+  R(x0-7,y0-7,w+14,1,'#f6ead2');R(x0-8,y0-6,1,h+13,'#bc966c');R(x1+7,y0-6,1,h+13,'#bc966c');R(x0-7,y1+7,w+14,1,'#bc966c');
+  R(x0-3,y0-3,w+6,h+6,'#d9483b');R(x0-3,y0-3,w+6,1,'#e8506c');R(x0-3,y1+2,w+6,1,'#a83a3a');   /* the red lacquer rim */
+  for(const [a,b] of [[x0-3,y0-3],[x1,y0-3],[x0-3,y1],[x1,y1]]){R(a,b,3,3,'#f2d16b');R(a+1,b+1,1,1,'#f2a03a');}
+  if(poolIce()){drawPoolIce(t);return;}
+  R(x0,y0,w,h,'#4b9bd6');R(x0,y0,w,3,'#2f7590');R(x0,y0+3,2,h-3,'#4796a8');   /* water, the far wall's shadow */
+  for(let y=y0+6;y<y1;y+=5)for(let x=x0+3+((y-y0)/5%2)*2;x<x1-1;x+=5)R(x,y,1,1,'#6fa6e3');   /* tiles */
+  ell(cx,cy+2,8,5,'#6fa6e3');ell(cx,cy+2,6,3,'#4b9bd6');R(cx-3,cy+2,7,1,'#7fb2e8');R(cx,cy,1,5,'#7fb2e8');   /* the medallion */
+  for(let i=0;i<10;i++){const xx=x0+4+((i*37+Math.floor(t*12))%(w-8)),yy=y0+6+((i*13)%(h-9));R(xx,yy,3,1,'#9fc4ef');}
+  const b=Math.sin(t*2)>0?0:1,fx=x1-15,fy=y0+13;
+  if(!winterOn()){ell(fx,fy+b,6,3,'#d9483b');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-4,fy-1+b,2,2,'#f2d16b');R(fx+3,fy-1+b,2,2,'#f2d16b');}
+  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#d9483b');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#e8506c');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#a83a3a');
+  R(BOARD.x1-2,BOARD.y-2,2,3,'#f2d16b');R(BOARD.x1-5,BOARD.y+2,3,5,'#6b4430');
 }
 function zhPool(P,t){
   const x=P.x0+28,y=P.y0+18;

@@ -1,4 +1,4 @@
-/*bf2f363880*/
+/*7c6640f30a*/
 
 
 let winC=null,winT=0;
@@ -600,11 +600,8 @@ if(j%5===2)R(x+j,y+1,2,2,j===7?'#e8506c':'#ffd23f');
 }
 for(const x of [x0+3,x1-18]){R(x,y1,15,3,shade);R(x,y1,15,1,red);}
 }
-
-function poolOff(){return !!gsty().nopool;}
 function drawPool(t){
-if(poolOff())return;
-if(gsty().id==='gszh'){zhPool(POOL,t);gsJadeJetty();return;}
+if(gsty().id==='gszh'){zhBath(POOL,t);return;}
 if(gsty().id==='gsgoth')return daWater(t);if(gsty().deck==='savanna')return svPool(t);
 if(gsty().id==='gswinter'){drawWinterRink(t);return;}
 const {x0,x1,y0,y1}=POOL;
