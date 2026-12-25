@@ -7,9 +7,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (wartet auf Sisis "live")
 - Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
 - Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."
+- Sisi: "Continue with apple besser alignen": Feld und Knöpfe sind gleich hoch, alle Knöpfe haben dieselben Pixelecken, "or" hat oben und unten gleich viel Luft (in der App klebte es am Feld, und der weiße Knopf hatte offene Ecken).
 - Ging keine Mail raus, sagt das Fenster es: "No mail yet", "No email went out.". Der blaue Balken schneidet "waiting." nicht mehr ab.
 - "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
 - Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
+
+## 25 Dec 2026, nachts: du siehst immer, wo deine Freunde sind
+- Sisi: "Ich will immer sehen wo der andere ist", "Also wo André ist". Ein Zeichen überall: der Kopf des Freundes auf einem kleinen Papier-Sticker. Am selben Ort, aber nicht im Bild: am Rand mit Pfeil, ein Tipp und das Bild gleitet hin. Woanders: oben unter Friends mit einem Wort (Café, Forest, Arcade, Cottage, At home), ein Tipp bringt dich hin. Auf der Karte steht er am Ort.
+- Annahmen: nur bestätigte Freunde, die gerade online sind, höchstens drei; nur Orte im Spiel, nichts wird gespeichert. Ist ein Freund im Café oder Wald, führt der Ort auf der Karte zu ihm (jeder Garten hat sein eigenes Café, sonst träfe man sich nicht). Wer noch die alte Version offen hat, steht im Café als "At home".
 
 ## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (live)
 - Sisi: "Improve quiz show game so it covers the whole screen". Jetzt eine Bühne: roter Vorhang, Strahlen in der Farbe des Themas, die Ente auf ihrem Podest, jeder Spieler hinter einem Pult mit Punkten und Lampe, vorne das Publikum, das mitjubelt.

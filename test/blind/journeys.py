@@ -3166,6 +3166,49 @@ JOURNEYS += [
 ]
 
 
+def friend_where(pw, chk, device):
+    # Sisi (25 Dec 2026): "Ich will immer sehen wo der andere ist": another place = a sign under Friends and a sticker on the map, out of the picture = a sticker at the edge
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(2500)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(2500)
+        b.get_by_role("button", name="Boy").first.click(); b.locator("#nm").fill("André"); b.locator("#done").click(); b.wait_for_timeout(600)
+        W = lambda: a.evaluate("()=>window.__where()")
+        b.evaluate("s=>window.__invite.befriend(s)", SISI); a.evaluate("()=>window.__invite.befriend('uid-andre')")
+        def far(word): a.bring_to_front(); return wait_text_fn(a, lambda: W()["far"] == [word], 6000)
+        def go(js, *x): b.bring_to_front(); b.evaluate(js, *x); b.wait_for_timeout(1500)
+        def walk(x, y):   # only walking is sent, a jump isn't
+            b.evaluate("([x,y])=>window.__avAt(x,y)", [x, y]); b.keyboard.down("ArrowDown"); b.wait_for_timeout(900); b.keyboard.up("ArrowDown"); b.wait_for_timeout(500)
+        def edge(d): a.bring_to_front(); return wait_text_fn(a, lambda: W()["edge"] == [d], 6000)
+        chk("he is in his own garden: At home", far("At home"), str(W()))
+        go("()=>window.__scene('cafe')"); chk("he goes to the café: Café", far("Café"), str(W()))
+        c.press(a.locator("#mapBtn")); a.wait_for_timeout(500)
+        chk("on the map his sticker stands at the café", a.locator(".wmf[data-k=cafe]").count() == 1)
+        a.locator(".wml[data-k=cafe]").click()
+        met = wait_text_fn(a, lambda: a.evaluate("()=>window.__invite.place()") == "g:uid-andre:cafe" and W()["far"] == [], 6000)
+        chk("Café Puck on the map leads to the café he is in, no sign any more", met, str(W()))
+        go("()=>window.__scene('forest')"); chk("he goes on to the forest: Forest", far("Forest"), str(W()))
+        c.press(a.locator(".whc")); a.wait_for_timeout(1200)
+        chk("a tap on the sign takes you there", a.evaluate("()=>window.__invite.place()") == "g:uid-andre:forest")
+        b.bring_to_front(); walk(120, 110)
+        chk("he walks up out of the picture: a sticker at the upper edge", edge("u"), str(W()))
+        go("s=>window.__invite.go('g:'+s)", SISI); walk(90, 620)
+        a.bring_to_front(); a.evaluate("s=>window.__invite.go('g:'+s)", SISI); a.wait_for_timeout(900); a.evaluate("()=>window.__area('garden')")
+        chk("in your garden, further down: a sticker at the lower edge", edge("d"), str(W()))
+        if a.locator(".whe").count(): c.press(a.locator(".whe"))
+        chk("a tap on it and the view glides to him", wait_text_fn(a, lambda: W()["edge"] == [], 4000), str(W()))
+        go("()=>window.__scene('arcade')"); chk("he is in the arcade: Arcade", far("Arcade"), str(W()))
+        b.close(); chk("he leaves the game: nothing shows any more", wait_text_fn(a, lambda: W()["far"] == [] and W()["list"] == [], 12000), str(W()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("P friend where", friend_where, PHONE),
+    ("D friend where", friend_where, DESKTOP),
+]
+
+
 def date(pw, chk, device):
     # Sisi (16 Dec 2026): dates between friends. Sisi asks André on a date; both sit at the café's table for two; after a
     # minute together hearts burst and each side adds date points to its own hearts row.
