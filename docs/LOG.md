@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: Honey Maze steuert sich flüssiger
+- Sisi: "navigation beo honey maze noch holprig". Gemessen: Wer nur 30 ms nach einer Ecke wischte, flog immer vorbei. Jetzt zählt das Abbiegen bis gut eine Zehntelsekunde danach, zu frühes Wischen wird gemerkt.
+- Die Biene fliegt Ecken rund, gleitet in feineren Schritten (vorher sprang sie mal 1, mal 2 Spielpixel pro Bild), man kann den Finger liegen lassen und einfach weiterwischen, gehaltene Pfeiltasten zählen an jeder Ecke.
+
 ## 25 Dec 2026, abends: beim Tippen sieht man seine Figur (live)
 - Sisi: "when I type I don't see my character". Solange die Handytastatur offen ist, ruht das Chatfenster: nur die Schreibzeile bleibt, die Worte stehen in Sprechblasen über den Köpfen, und das Bild rutscht so, dass du (und ein Freund in der Nähe) im freien Teil stehst. Überall gleich: Garten, Café, Wald.
 - Schreibt jemand, den man gerade nicht sieht, steht seine Zeile auf einem kleinen Zettel über dem Feld. Tastatur zu = der ganze Verlauf ist wieder da; ein Tipp ins Bild schließt den Chat, der angefangene Text bleibt.
