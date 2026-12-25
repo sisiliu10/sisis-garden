@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6962],["04-slf.js",7072],["04-doodles.js",7173],["04-draw.js",7283],["05-live.js",7595],["06-ui.js",7699],["07-world.js",7969],["07-worldmap.js",8349],["07-thought.js",8583],["07-thought2.js",9102],["07-voyage.js",9451],["07-group.js",9497],["08-garden.js",9672],["08-friendbook.js",10372],["08-ideas.js",10651],["09-cuelume.js",10737],["09-sound.js",12789],["10-play.js",13130],["10-fish.js",13753],["10-dogsheet.js",14203],["10-shiba.js",14205],["10-coins.js",14264],["10-paths.js",15194],["10-potion.js",15324],["10-car.js",15596],["10-toys.js",15968],["10-zoo.js",16148],["10-whimsy.js",16557],["10-veg.js",16920],["10-gift.js",18047],["10-hearts.js",18092],["10-letter.js",18158],["10-postbird.js",18335],["10-travel.js",18403],["10-flora.js",18595],["10-lawn.js",18798],["10-alpaca.js",18946],["03-barn.js",19177],["10-folk.js",19391],["10-town.js",19432],["10-serve.js",19571],["10-burger.js",19857],["10-house.js",21354],["10-style.js",21676],["10-safari.js",23268],["10-cave.js",23563],["10-arcade.js",23805],["10-bee.js",23992],["10-rain.js",24191],["10-crush.js",24341],["10-twofold.js",24627],["10-claw.js",24930],["10-booth.js",25115],["10-coop.js",25262],["10-egg.js",25831],["10-hive.js",25943],["11-sfx.js",26182],["12-compost-chat.js",26477],["12-safety.js",26640],["12-pinboard.js",26730],["12-records.js",26809],["12-polish.js",26853],["12-likes.js",27030],["12-levels.js",27153],["12-juice.js",27277],["12-portal.js",27497],["12-first.js",27586],["13-loop.js",27710]],"gl":3,"b":31049};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6962],["04-hang-art.js",7119],["04-slf.js",7271],["04-doodles.js",7372],["04-draw.js",7482],["05-live.js",7794],["06-ui.js",7898],["07-world.js",8168],["07-worldmap.js",8548],["07-thought.js",8782],["07-thought2.js",9301],["07-voyage.js",9650],["07-group.js",9696],["08-garden.js",9871],["08-friendbook.js",10571],["08-ideas.js",10850],["09-cuelume.js",10936],["09-sound.js",12988],["10-play.js",13329],["10-fish.js",13952],["10-dogsheet.js",14402],["10-shiba.js",14404],["10-coins.js",14463],["10-paths.js",15393],["10-potion.js",15523],["10-car.js",15795],["10-toys.js",16167],["10-zoo.js",16347],["10-whimsy.js",16756],["10-veg.js",17119],["10-gift.js",18246],["10-hearts.js",18291],["10-letter.js",18357],["10-postbird.js",18534],["10-travel.js",18602],["10-flora.js",18794],["10-lawn.js",18997],["10-alpaca.js",19145],["03-barn.js",19376],["10-folk.js",19590],["10-town.js",19631],["10-serve.js",19770],["10-burger.js",20056],["10-house.js",21553],["10-style.js",21875],["10-safari.js",23467],["10-cave.js",23762],["10-arcade.js",24004],["10-bee.js",24191],["10-rain.js",24390],["10-crush.js",24540],["10-twofold.js",24826],["10-claw.js",25129],["10-booth.js",25314],["10-coop.js",25461],["10-egg.js",26030],["10-hive.js",26142],["11-sfx.js",26381],["12-compost-chat.js",26676],["12-safety.js",26839],["12-pinboard.js",26929],["12-records.js",27008],["12-polish.js",27052],["12-likes.js",27229],["12-levels.js",27352],["12-juice.js",27476],["12-portal.js",27696],["12-first.js",27785],["13-loop.js",27909]],"gl":3,"b":31267};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798197050',
+      release: 'garden@1798197206',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798197050'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798197206'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -441,7 +441,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   @media (max-height:500px){.c4p{padding:0 14px 10px}.c4who{margin-top:4px}.c4b{width:calc(min(100%,420px,calc((100dvh - 150px)*7/6)) - 18px);min-width:0}}
   /* party games: one frame, a colour per game */
   .gpnl{width:min(560px,100%);max-height:100%;overflow:auto;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:14px;color:#ffffff;background:linear-gradient(var(--g1),var(--g2))}
-  .gpnl.t-hang{--g1:#1f5a2e;--g2:#1f5a2e}.gpnl.t-slf{--g1:#8a5a36;--g2:#8a5a36}
+  .gpnl.t-slf{--g1:#8a5a36;--g2:#8a5a36}
   .gbody{margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .gbody .row{display:flex;gap:8px;align-items:center}.gbody .inp{flex:1;min-width:0}
   .pstrip{margin-top:12px;border:3px solid var(--ink);background:#221a42}
@@ -452,16 +452,6 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   .btn.gbig{font-size:17px;padding:10px 22px;background:#ffd23f;color:var(--ink);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),inset 3px 3px 0 rgba(255,255,255,.4),3px 3px 0 rgba(0,0,0,.4)}
   .btn.gbig:disabled{opacity:.5;cursor:default}
   .gbody .qnote{color:#f6ead2}
-  /* Galgenmännchen */
-  .hflower{display:block;width:min(100%,300px);height:auto;margin:0 auto;image-rendering:pixelated;border:3px solid var(--ink)}
-  .hword{display:flex;justify-content:center;gap:4px}
-  .hword span{flex:1 1 0;max-width:28px;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;background:#fffdf7;color:var(--ink);border:3px solid var(--ink);font-family:Silkscreen,monospace;font-size:var(--sk18,18px);box-shadow:inset 0 -4px 0 #f6ead2}
-  .hword span.miss{color:#e8506c}
-  .hkeys{display:flex;flex-direction:column;gap:5px;align-items:center}
-  .hrow{display:flex;gap:4px;justify-content:center;width:100%}
-  .hkey{flex:0 1 38px;min-width:0;height:42px;padding:0;font-family:Silkscreen,monospace;font-size:var(--sk15,15px);color:var(--ink);background:#fffdf7;border:3px solid var(--ink);box-shadow:inset -2px -3px 0 #d9c4a3;cursor:pointer}
-  .hkey:active:not([disabled]){transform:translateY(2px);box-shadow:none}
-  .hkey.hit{background:#7dc46c}.hkey.miss{background:#2d2d35;color:#9f9ca2;box-shadow:none}.hkey[disabled]{cursor:default}
   /* Stadt Land Fluss */
   .sletter{display:flex;align-items:center;gap:12px}
   .sL{flex:0 0 auto;width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:#fffdf7;color:#e8506c;border:4px solid var(--ink);font-family:Silkscreen,monospace;font-size:var(--sk34,34px);box-shadow:inset 0 -5px 0 #f6ead2,3px 3px 0 rgba(0,0,0,.35)}
@@ -481,15 +471,44 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   /* every party game its own little world */
   .gpnl .c4logo{color:#f6ead2;text-shadow:2px 2px 0 rgba(0,0,0,.35)}.gpnl .c4logo span{color:#ffd23f}
   .gpnl .qtop .btn{background:#ffffff;color:var(--ink)}
-  /* Galgenmännchen: a flower bed in the garden */
-  .gpnl.t-hang{background:#7dc46c repeating-linear-gradient(90deg,transparent 0 13px,rgba(58,122,58,.35) 13px 14px,transparent 14px 23px,rgba(160,214,128,.5) 23px 24px) 0 0/31px 9px;color:var(--ink)}
-  .gpnl.t-hang .c4logo{color:#ffffff;text-shadow:2px 2px 0 #2f7a3a}.gpnl.t-hang .c4logo span{color:#eba3bb}
-  .gpnl.t-hang .hflower{border:4px solid #8a5a36;box-shadow:0 0 0 3px var(--ink),4px 6px 0 3px rgba(0,0,0,.2)}
-  .gpnl.t-hang .hword span{background:#cf9670;color:#f6ead2;border-color:#5a3420;box-shadow:inset 0 -4px 0 #a06c48,inset 0 2px 0 #cf9670}
-  .gpnl.t-hang .hword span.on{background:#dfa868;color:var(--ink)}.gpnl.t-hang .hword span.miss{color:#f4a7b9}
-  .gpnl.t-hang .hkey{background:#f6ead2}.gpnl.t-hang .hkey.hit{background:#eba3bb}.gpnl.t-hang .hkey.miss{background:#6f9474;color:#b8e0a8}
-  .gpnl.t-hang .gres,.gpnl.t-hang .qnote{color:#ffffff;text-shadow:2px 2px 0 #2f7a3a}
-  .gpnl.t-hang .inp{border:3px solid var(--ink)}
+  /* Hangman: the scene fills the screen (04-hang.js, 04-hang-art.js), the word and the keys lie on the meadow at the bottom */
+  #hangM,html.edge #hangM{padding:0}
+  .hgame{position:relative;width:100%;height:100%;overflow:hidden;background:#84bc52;color:var(--ink);--hgo:-3px 0px 0 var(--ink),3px 0px 0 var(--ink),0px -3px 0 var(--ink),0px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0px 5px 0 var(--ink),-2px 4px 0 var(--ink),2px 4px 0 var(--ink);--hgs:-2px 0px 0 var(--ink),2px 0px 0 var(--ink),0px -2px 0 var(--ink),0px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink),0px 3px 0 var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .hgcv{position:absolute;left:0;top:0;image-rendering:pixelated}
+  .hgame .hgx{float:none;position:absolute;z-index:3;right:12px;top:calc(var(--sat,0px) + 10px);width:44px;height:44px;margin:0;font-size:22px}
+  .hgcat{position:absolute;left:64px;right:64px;top:calc(var(--sat,0px) + 18px);text-align:center;font-size:22px;line-height:28px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs);pointer-events:none}
+  .hgcat.title{left:0;right:0;top:calc(var(--sat,0px) + 9vh);font-size:clamp(40px,min(14vw,9vh),84px);line-height:1;font-weight:700;color:#ffd23f;text-shadow:var(--hgo)}
+  .hgrun{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 50px);text-align:center;font-size:30px;line-height:36px;font-weight:700;color:#ffd23f;text-shadow:var(--hgo);pointer-events:none}
+  .hgnames span{position:absolute;padding:0 5px;white-space:nowrap;font-size:14px;line-height:20px;font-weight:600;background:#fffdf7;pointer-events:none}
+  .hgnames b{color:#c96f6f}
+  .hgbee{position:absolute;width:60px;height:60px;padding:0;border:0;background:none;cursor:pointer;outline-offset:-4px}
+  .hgtip{position:absolute;width:68px;text-align:center;font-size:14px;line-height:24px;font-weight:600;background:#fffdf7;clip-path:var(--sf-small-clip);pointer-events:none}
+  .hglow{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 14px);padding:0 6px;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+  .hgword{display:flex;justify-content:center;gap:4px;width:100%;max-width:calc(var(--n)*50px);min-height:44px}
+  .hgword span{flex:1 1 0;min-width:0;max-width:46px;height:44px;display:flex;align-items:center;justify-content:center;font-size:min(26px,calc(110vw/var(--n)));line-height:1;font-weight:700;background:#f6ead2;box-shadow:inset 0 -4px 0 #d9c4a3;clip-path:var(--sf-small-clip)}
+  .hgword span.on{background:#fffdf7;animation:hgpop .28s steps(5)}
+  .hgword span.miss{color:#e8506c}
+  .hgword span.won{background:#ffd23f;box-shadow:inset 0 -4px 0 #dfa868;animation:hgwon .5s steps(8) both}
+  @keyframes hgpop{0%{transform:translateY(10px)}50%{transform:translateY(-8px)}100%{transform:none}}
+  @keyframes hgwon{0%{transform:none}45%{transform:translateY(-14px)}100%{transform:none}}
+  .hgbox{position:relative;width:100%;max-width:620px;display:grid}
+  .hgbox>*{grid-area:1/1}
+  .hgkeys{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.hgkeys.off{visibility:hidden;pointer-events:none}
+  .hgrow{display:flex;gap:4px;justify-content:center}
+  .hgkey{flex:0 1 58px;min-width:0;height:52px;padding:0 0 3px;border:0;font:700 22px/1 PxNum,"Pixelify Sans",sans-serif;color:var(--ink);background:#fffdf7;box-shadow:inset 0 -5px 0 #d9c4a3;clip-path:var(--sf-small-clip);cursor:pointer;touch-action:manipulation}
+  .hgkey:active:not([disabled]){transform:translateY(2px);box-shadow:inset 0 -2px 0 #d9c4a3}
+  .hgkey[disabled]{cursor:default}.hgkey.hit{background:#f4a7b9;box-shadow:inset 0 -5px 0 #b97a8c}.hgkey.miss{background:#4a7a32;color:#82b05a;box-shadow:none}
+  .hgcard{align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto;animation:hgpop .28s steps(5)}.hgcard[hidden]{display:none}
+  .hgbig{font-size:36px;line-height:40px;font-weight:700;color:#fffdf7;text-shadow:var(--hgo)}
+  .hgsay{font-size:18px;line-height:24px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs)}
+  .hgbest{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:18px;line-height:24px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs)}.hgbest b{color:#ffd23f}
+  .hgame .hggo{min-width:180px;padding:10px 18px 12px;font-size:24px;line-height:30px;font-weight:700;background:#ffd23f;color:var(--ink)}
+  .hgame .hggo:hover{background:#f2d16b}
+  .hgalt{border:0;background:none;padding:6px 10px;font:600 17px/22px PxNum,"Pixelify Sans",sans-serif;color:#fffdf7;text-shadow:var(--hgs);cursor:pointer}
+  .hgown{display:flex;gap:8px;align-items:center}.hgown .inp{width:180px;height:50px;font-size:20px;border:3px solid var(--ink);background:#fffdf7}.hgame .hgown .hggo{min-width:84px}
+  @media (max-height:700px){.hgkey{height:44px;font-size:20px}.hglow{gap:10px}.hgrun{top:calc(var(--sat,0px) + 44px)}}
+  @media (max-height:500px){.hgkey{height:32px;font-size:17px;box-shadow:inset 0 -3px 0 #d9c4a3}.hgword span{height:32px;font-size:20px}.hgword{min-height:32px}.hglow{gap:6px;bottom:calc(var(--sab,0px) + 6px)}.hgkeys{gap:3px}.hgrun{left:12px;right:auto;top:calc(var(--sat,0px) + 12px)}.hgbig{font-size:24px;line-height:26px}.hgcard{gap:4px}.hgame .hggo{padding:3px 14px 5px;font-size:20px}}
+  @media (prefers-reduced-motion:reduce){.hgword span.on,.hgword span.won,.hgcard{animation:none}}
   /* Stadt Land Fluss: a squared notepad with a spiral and a red margin */
   .gpnl.t-slf{background:#fffdf7;background-image:linear-gradient(90deg,transparent 30px,#f4a7b9 30px 32px,transparent 32px),linear-gradient(#cfd6da 1px,transparent 1px),linear-gradient(90deg,#cfd6da 1px,transparent 1px);background-size:100% 100%,16px 16px,16px 16px;color:#221a42;padding-top:22px;position:relative}
   .gpnl.t-slf::before{content:'';position:absolute;left:10px;right:10px;top:6px;height:10px;background:radial-gradient(circle at 50% 50%,#9f9ca2 3px,transparent 4px) 0 0/18px 10px repeat-x}
@@ -502,9 +521,9 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   .gpnl.t-slf .qrank div{background:#ffffff;color:#221a42;border:2px solid #cfd6da}
   /* Montagsmaler: an atelier, the canvas on an easel and a wooden palette */
   .gpnl .pstrip .qnames{color:#f6ead2}
-  .gpnl.t-slf .qinfo{color:var(--ink);font-weight:600}.gpnl.t-hang .qinfo{color:#ffffff;text-shadow:1px 1px 0 #2f7a3a}
+  .gpnl.t-slf .qinfo{color:var(--ink);font-weight:600}
   .gpnl.t-slf .pstrip{border-color:#221a42}.gpnl.t-slf .pstrip .qnames{background:#221a42}
-  @media (max-width:440px){.sform,.svote{grid-template-columns:1fr}.hkey{height:40px;font-size:13px}.hword{gap:3px}.hword span{height:30px;font-size:14px;border-width:2px}}
+  @media (max-width:440px){.sform,.svote{grid-template-columns:1fr}}
   /* quiz show: cosy. Cream paper like the other windows, bunting, the duck hosts, each topic its own soft colour, a wooden stage */
   #quizM .qpanel{width:min(500px,100%);max-height:100%;overflow:auto;background:#f6ead2;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:0 18px 0;color:var(--ink);position:relative}
   #qBunt{display:block;width:calc(100% + 36px);height:20px;margin:0 -18px;image-rendering:pixelated}
@@ -9727,22 +9746,28 @@ function renderMenu(){
 }
 function askQuiz(){const f=renderMenu();askM.classList.add('show');setTimeout(()=>f&&f.focus(),30);}
 setInterval(()=>{if(askM.classList.contains('show'))renderMenu();},800);
-/* ================= Hangman, as a flower =================
-   Everyone guesses letters together; every wrong letter costs the flower a petal (7 petals).
-   A random word from the list, or one that a friend makes up (then they watch). */
+/* ================= Hangman, as a flower that fills the whole screen (Sisi, 25 Dec 2026) =================
+   Everyone guesses letters together; every wrong letter costs the flower a petal and lets the sun sink a bit, with the
+   last petal it is night and the flower falls asleep. Words come in a row: a solved word gives two petals back (all of
+   them without a mistake) and plants a flower in the meadow. Four right letters in a row bring a bee: tap it and it
+   finds a letter. A random word from the list, or one that a friend makes up (then they watch).
+   The round carries n (words solved before it) and p (petals it starts with). The picture is in 04-hang-art.js. */
 const HANG_WORDS={
- 'Animals':'ELEPHANT GIRAFFE PENGUIN BUTTERFLY CROCODILE SQUIRREL TURTLE KANGAROO FLAMINGO MEERKAT DOLPHIN JELLYFISH PARROT RACCOON HEDGEHOG RHINO',
- 'Food':'SPAGHETTI PRETZEL PANCAKE STRAWBERRY CHOCOLATE POTATO CHEESECAKE WATERMELON TANGERINE GARLIC PEACH BROCCOLI GINGERBREAD PIZZA DUMPLING',
- 'At home':'FRIDGE VACUUM BOOKSHELF PILLOW DRAWER BATHTUB CARPET TELEVISION STAIRCASE WINDOW CANDLE BLANKET FLOWERPOT TEAPOT',
- 'Nature':'RAINBOW WATERFALL VOLCANO THUNDERSTORM SUNFLOWER DANDELION SNOWFLAKE GLACIER DESERT MUSHROOM CHESTNUT WATERLILY MEADOW',
- 'Countries':'JAPAN ARGENTINA NORWAY EGYPT AUSTRALIA MEXICO PORTUGAL ICELAND CANADA INDONESIA MOROCCO VIETNAM',
- 'Free time':'BICYCLE ROLLERCOASTER SWIMMING PICNIC GUITAR SKATEBOARD KARAOKE TRAMPOLINE SANDCASTLE CAMPING CARNIVAL',
+ 'Animals':'ELEPHANT GIRAFFE PENGUIN BUTTERFLY CROCODILE SQUIRREL TURTLE KANGAROO FLAMINGO MEERKAT DOLPHIN JELLYFISH PARROT RACCOON HEDGEHOG RHINO OCTOPUS LADYBIRD SEAHORSE CHAMELEON PEACOCK HAMSTER OSTRICH WALRUS ALPACA OTTER',
+ 'Food':'SPAGHETTI PRETZEL PANCAKE STRAWBERRY CHOCOLATE POTATO CHEESECAKE WATERMELON TANGERINE GARLIC PEACH BROCCOLI GINGERBREAD PIZZA DUMPLING CROISSANT AVOCADO BLUEBERRY CINNAMON LASAGNE MARSHMALLOW NOODLES PINEAPPLE POPCORN WAFFLE',
+ 'At home':'FRIDGE VACUUM BOOKSHELF PILLOW DRAWER BATHTUB CARPET TELEVISION STAIRCASE WINDOW CANDLE BLANKET FLOWERPOT TEAPOT CURTAIN WARDROBE MIRROR DOORBELL UMBRELLA FIREPLACE KETTLE ARMCHAIR CUSHION TOOTHBRUSH',
+ 'Nature':'RAINBOW WATERFALL VOLCANO THUNDERSTORM SUNFLOWER DANDELION SNOWFLAKE GLACIER DESERT MUSHROOM CHESTNUT WATERLILY MEADOW LAVENDER MOONLIGHT ISLAND SUNRISE FOREST CORAL PINECONE BREEZE LAGOON',
+ 'Countries':'JAPAN ARGENTINA NORWAY EGYPT AUSTRALIA MEXICO PORTUGAL ICELAND CANADA INDONESIA MOROCCO VIETNAM GREECE BRAZIL IRELAND THAILAND SWITZERLAND TANZANIA FINLAND SINGAPORE',
+ 'Free time':'BICYCLE ROLLERCOASTER SWIMMING PICNIC GUITAR SKATEBOARD KARAOKE TRAMPOLINE SANDCASTLE CAMPING CARNIVAL FISHING KNITTING PAINTING HOLIDAY CINEMA FESTIVAL TREASURE BALLOON PUZZLE',
+ 'In the garden':'WHEELBARROW GREENHOUSE FOUNTAIN SEESAW MAILBOX SCARECROW HAMMOCK COMPOST TRACTOR LANTERN PUMPKIN RADISH TOMATO CARROT TULIP BEEHIVE TREEHOUSE WASHING HEDGE SNAIL',
+ 'In the wardrobe':'SWEATER SNEAKERS RAINCOAT NECKLACE BACKPACK SUNGLASSES SLIPPERS MITTENS PYJAMAS SCARF JACKET EARRINGS DUNGAREES SANDALS HANDBAG COSTUME',
+ 'Jobs':'ASTRONAUT GARDENER BAKER DETECTIVE FIREFIGHTER PHOTOGRAPHER SCIENTIST PILOT TEACHER ARCHITECT FARMER MUSICIAN DENTIST LIBRARIAN CARPENTER BARISTA',
+ 'Fairy tales':'DRAGON PRINCESS UNICORN WIZARD CASTLE MERMAID GIANT POTION KNIGHT CROWN GOBLIN PHOENIX WITCH CARRIAGE SPELLBOOK',
 };
-const HANG_MAX=7, HANG_KEYS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
-let hOpen=false, hMy={id:'',l:{}}, hErr='', hFx={w:0,at:0,id:''}, hDone='';
-const hW=pgWindow('hangM','HANG','MAN','t-hang',()=>closeHang());
+const HANG_MAX=7, HANG_BEE=4, HANG_KEYS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+let hOpen=false, hMy={id:'',l:{}}, hErr='', hDone='', hCombo=0, hBee=null, hRec=false, hRecNew=0, hOwnOn=false, hUI=null, hSeen={id:'',set:new Set(),over:false};
 const hClean=g=>{const w=str(g.w,20);if(typeof g.id!=='string'||!/^h[0-9a-z]{4,16}$/.test(g.id)||!/^[A-Z]{3,20}$/.test(w))return null;
-  return {k:'hang',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',w,cat:str(g.cat,20),own:g.own?1:0};};
+  return {k:'hang',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',w,cat:str(g.cat,20),own:g.own?1:0,n:clamp(Math.floor(num(g.n,0)),0,999),p:clamp(Math.floor(num(g.p,HANG_MAX)),1,HANG_MAX)};};
 const hLoc=(g,o)=>Object.assign(g,{at:g.at+o});
 function hPlayers(g){
   const ps=pgFriends('hang',g?g.id:'');if(hOpen)ps.unshift(pgMe({l:g&&hMy.id===g.id?hMy.l:{}}));
@@ -9754,27 +9779,51 @@ function hState(g,ps){
   ps.forEach(p=>{const L=hLetters(p.j);for(const c in L)if(!(c in first)||L[c]<first[c].t)first[c]={t:L[c],p:p.peer};});
   const set=new Set(Object.keys(first)),need=new Set(g.w.split(''));
   const wrong=[...set].filter(c=>!need.has(c)).sort((a,b)=>first[a].t-first[b].t);
-  const solved=[...need].every(c=>set.has(c)),lost=!solved&&wrong.length>=HANG_MAX;
+  const solved=[...need].every(c=>set.has(c)),lost=!solved&&wrong.length>=g.p,left=Math.max(0,g.p-wrong.length);
   const credit={};[...set].forEach(c=>{if(need.has(c))credit[first[c].p]=(credit[first[c].p]||0)+1;});
-  return {set,wrong,solved,lost,credit,ps};
+  return {set,wrong,solved,lost,left,credit,ps};
 }
 const hOver=(g,now)=>{const s=hState(g);return s.solved||s.lost||now-g.at>1800000;};
 function hRound(){return pgRound('hang',hClean,hLoc,hOver);}
+/* the next word: words with common letters first, harder ones once you are a few words in; none of the last 60 again */
+function hPick(n){
+  let old=[];try{old=JSON.parse(localStorage.getItem('garden-hang-seen')||'[]');if(!Array.isArray(old))old=[];}catch(e){}
+  const all=[];for(const cat in HANG_WORDS)HANG_WORDS[cat].split(' ').forEach(w=>{if(!old.includes(w))all.push({w,cat,hard:[...new Set(w)].filter(c=>!'EAIORTNSL'.includes(c)).length+(w.length<6?2:0)});});
+  all.sort((a,b)=>a.hard-b.hard);
+  const lo=n<6?0:.3,hi=n<3?.45:n<6?.8:1,L=all.slice(Math.floor(all.length*lo),Math.ceil(all.length*hi)),x=L[Math.floor(Math.random()*L.length)];
+  try{localStorage.setItem('garden-hang-seen',JSON.stringify(old.concat(x.w).slice(-60)));}catch(e){}
+  return x;
+}
 function hStart(word,own){
   const g=hRound();if(g&&!hOver(g,Date.now()))return;
-  let cat='';if(!word){const cats=Object.keys(HANG_WORDS);cat=cats[Math.floor(Math.random()*cats.length)];const L=HANG_WORDS[cat].split(' ');word=L[Math.floor(Math.random()*L.length)];}
+  let n=0,p=HANG_MAX,cat='';
+  if(g){const s=hState(g);if(s.solved){n=g.n+1;p=s.wrong.length?Math.min(HANG_MAX,s.left+2):HANG_MAX;}}
+  if(!word){const x=hPick(n);word=x.w;cat=x.cat;}
   word=String(word).toUpperCase().replace(/ß/g,'SS').replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').normalize('NFD').replace(/[^A-Z]/g,'');
-  if(word.length<3||word.length>20){hErr='The word needs 3 to 20 letters, no spaces.';hRender(true);return;}
-  const S=pgS('hang');S.mine={k:'hang',id:pgId('h'),at:Date.now(),by:(me().name||'Friend').slice(0,14),w:word,cat:own?'':cat,own:own?1:0};hErr='';
-  pgPub();Sfx.click();hTick();hRender(true);
+  if(word.length<3||word.length>20){hErr='3 to 20 letters, no spaces.';hRender();return;}
+  const S=pgS('hang');S.mine={k:'hang',id:pgId('h'),at:Date.now(),by:(me().name||'Friend').slice(0,14),w:word,cat:own?'':cat,own:own?1:0,n,p};hErr='';hOwnOn=false;
+  pgPub();Sfx.click();hTick();
 }
 function hGuess(c){
   const g=hRound();if(!hOpen||!g||hOver(g,Date.now())||(g.own&&g.mine))return;
   if(hMy.id!==g.id)hMy={id:g.id,l:{}};
   if(hState(g).set.has(c))return;
-  hMy.l[c]=Date.now()-g.at;pjPub({k:'hang',id:g.id,l:hMy.l});
-  try{g.w.includes(c)?Sfx.click():Sfx.err();}catch(e){}
+  hMy.l=Object.assign({},hMy.l,{[c]:Date.now()-g.at});pjPub({k:'hang',id:g.id,l:hMy.l});   // a new object each time: the live line only sends what differs from the last one
+  if(g.w.includes(c)){hCombo++;try{Sfx.harvest(Math.min(6,hCombo-1));buzz('tick');}catch(e){}
+    if(hCombo%HANG_BEE===0&&!hBee)hBee={at:performance.now(),go:0,c:''};}
+  else{hCombo=0;try{Sfx.err();buzz('drop');}catch(e){}}
   hTick();
+}
+/* the bee carries one missing letter to the word (the one that shows up most often) */
+function hBeeGo(){
+  const g=hRound();if(!hBee||hBee.go||!g||hOver(g,Date.now())||(g.own&&g.mine))return;
+  const set=hState(g).set,L=[...new Set(g.w)].filter(c=>!set.has(c)).sort((a,b)=>g.w.split(b).length-g.w.split(a).length);if(!L.length)return;
+  hBee.go=performance.now();hBee.c=L[0];hBee.id=g.id;try{Sfx.click();buzz('double');localStorage.setItem('garden-hang-bee','1');}catch(e){}
+}
+function hBeeTick(){
+  if(!hBee||!hBee.go||performance.now()-hBee.go<HG_FLY)return;
+  const c=hBee.c,g=hRound(),was=hCombo;hBee=null;if(!g||g.id===undefined)return;
+  hGuess(c);hCombo=was;   // a letter from the bee doesn't count toward the next bee
 }
 function hTick(){
   const S=pgS('hang'),now=Date.now();
@@ -9784,59 +9833,228 @@ function hTick(){
   const g=hRound();
   if(hOpen&&g&&!hOver(g,now)){if(hMy.id!==g.id){hMy={id:g.id,l:{}};pjPub({k:'hang',id:g.id,l:{}});}S.cur=g;}
   if(g&&hOver(g,now)&&S.cur&&S.cur.id===g.id&&!S.cur.endAt)S.cur.endAt=now;
-  if(hOpen)hRender();
+  if(hOpen){hBeeTick();hRender();}
 }
 setInterval(hTick,150);
-function openHang(){hOpen=true;hErr='';hW.m.classList.add('show');pjPub({k:'hang',id:'',l:{}});hTick();hRender(true);}
-function closeHang(){hW.m.classList.remove('show');hOpen=false;pjPub(null);const S=pgS('hang');S.cur=null;
+
+/* ---- the screen: the scene behind everything, the word and the keys at the bottom ---- */
+const hM=pgEl('div','modal pgm');hM.id='hangM';hM._close=()=>closeHang();document.body.appendChild(hM);
+function hBuild(){
+  if(hUI)return;const E=pgEl('div','hgame'),cv=pgEl('canvas','hgcv');E.setAttribute('role','dialog');E.setAttribute('aria-label','Hangman');
+  const x=pgBtn('mx hgx','×',()=>closeHang());x.setAttribute('aria-label','Close');
+  const run=pgEl('div','hgrun'),cat=pgEl('div','hgcat'),names=pgEl('div','hgnames'),bee=pgBtn('hgbee','',hBeeGo),tip=pgEl('div','hgtip','Tap me!');bee.setAttribute('aria-label','The bee finds a letter');
+  const low=pgEl('div','hglow'),word=pgEl('div','hgword'),box=pgEl('div','hgbox'),kb=pgEl('div','hgkeys'),card=pgEl('div','hgcard'),keys={};
+  HANG_KEYS.forEach(r=>{const row=pgEl('div','hgrow');r.split('').forEach(c=>{keys[c]=pgBtn('hgkey',c,()=>hGuess(c));row.appendChild(keys[c]);});kb.appendChild(row);});
+  box.append(kb,card);low.append(word,box);E.append(cv,names,cat,run,bee,tip,low,x);hM.appendChild(E);
+  cv.addEventListener('pointerdown',e=>hgPoke(e.clientX,e.clientY));
+  hUI={E,cv,X:cv.getContext('2d'),run,cat,names,bee,tip,low,word,kb,card,keys,k:'',wk:'',nk:''};
+}
+function openHang(){hBuild();hOpen=true;hErr='';hOwnOn=false;hCombo=0;hBee=null;hM.classList.add('show');pjPub({k:'hang',id:'',l:{}});
+  arcLoadFriends().then(()=>{if(hUI)hUI.k='';}).catch(()=>{});hTick();hgFit();hgLoop();}
+function closeHang(){hM.classList.remove('show');hOpen=false;hBee=null;pjPub(null);const S=pgS('hang');S.cur=null;
   if(S.mine&&!hPlayers(Object.assign({},S.mine,{mine:true})).some(p=>!p.gone)){S.mine=null;pgPub();}}
-document.addEventListener('keydown',e=>{if(!hOpen||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.key.toUpperCase();if(/^[A-Z]$/.test(c)){e.preventDefault();hGuess(c);}});
-function hRender(force){
-  if(!hOpen)return;
-  const now=Date.now(),g=hRound(),B=hW.body,st=g?hState(g):null,over=g&&hOver(g,now),watch=g&&g.own&&g.mine;
-  const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
-  set(hW.info,g&&!over?(g.own?'WORD BY '+String(g.by).toUpperCase():String(g.cat).toUpperCase()):'');
-  // the flower is drawn every frame; the rest only when it changes
-  const key=[g?g.id:'',st?[...st.set].join(''):'',over?1:0,hErr,watch?1:0].join('|');
-  if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';
-    if(g){const cv=pxCanvas(pgEl('canvas','hflower'),{live:true});cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
-      const wd=pgEl('div','hword');g.w.split('').forEach(c=>{const b=pgEl('span',st.set.has(c)?'on':'',st.set.has(c)||over?c:'');if(over&&!st.set.has(c))b.className='miss';wd.appendChild(b);});B.appendChild(wd);}
-    if(g&&!over){
-      if(watch){B.appendChild(pgEl('div','qnote','Your word: '+g.w+'. The others are guessing now.'));}
-      else{const kb=pgEl('div','hkeys');HANG_KEYS.forEach(r=>{const row=pgEl('div','hrow');r.split('').forEach(c=>{const ok=st.set.has(c);const b=pgBtn('hkey'+(ok?(g.w.includes(c)?' hit':' miss'):''),c,()=>hGuess(c));b.disabled=ok;row.appendChild(b);});kb.appendChild(row);});B.appendChild(kb);}
-    } else {
-      if(g){const won=st.solved;B.appendChild(pgEl('div','gres '+(won?'ok':'bad'),won?'Done! The flower is in bloom.':'Wilted. The word was '+g.w+'.'));
-        if(won&&hDone!==g.id&&hMy.id===g.id){hDone=g.id;qConfetti();coinsForWin(5);}}
-      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Random word',()=>hStart('',false)));B.appendChild(row);
-      const r2=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=20;inp.placeholder='Or make up a word for the others';inp.autocomplete='off';inp.setAttribute('aria-label','Your own word');
-      const go=pgBtn('btn','Go',()=>hStart(inp.value,true));inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});r2.appendChild(inp);r2.appendChild(go);B.appendChild(r2);
-      if(hErr)B.appendChild(pgEl('div','qnote',hErr));
-    }
-  }
-  if(g&&hW.flower)hDrawFlower(hW.flower.getContext('2d'),g,st,now);
-  const ps=st?st.ps:hPlayers(null);
-  pgStrip(hW,ps,st?p=>(st.credit[p.peer]||0)+' ✓':null,null,over&&st.solved?p=>(st.credit[p.peer]||0)>0:null);
+document.addEventListener('keydown',e=>{if(!hOpen||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.key.toUpperCase();
+  if(/^[A-Z]$/.test(c)){e.preventDefault();hGuess(c);}
+  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){const b=hUI.card.querySelector('.hggo');if(b){e.preventDefault();b.click();}}});
+const hWords=n=>n+(n===1?' word':' words');
+function hRender(){
+  if(!hOpen||!hUI)return;
+  const now=Date.now(),g=hRound(),st=g?hState(g):null,over=!!(g&&hOver(g,now)),watch=!!(g&&g.own&&g.mine),U=hUI;
+  const txt=(e,t)=>{if(e.textContent!==t)e.textContent=t;},cls=(e,c,on)=>{if(e.classList.contains(c)!==on)e.classList.toggle(c,on);};
+  if(g)hNews(g,st,over);
+  const run=g?g.n+(st.solved?1:0):0;
+  txt(U.run,run&&!(over&&!st.solved)?hWords(run):'');txt(U.cat,g?(g.own?'Word by '+(g.mine?'you':g.by):g.cat):'Hangman');cls(U.cat,'title',!g);
+  // the tiles are built once per word, letters only pop in
+  const wk=g?g.id:'';if(U.wk!==wk){U.wk=wk;U.word.innerHTML='';U.word.style.setProperty('--n',g?g.w.length:1);if(g)g.w.split('').forEach(()=>U.word.appendChild(pgEl('span')));}
+  if(g)g.w.split('').forEach((c,i)=>{const b=U.word.children[i],on=st.set.has(c);txt(b,on||over||watch?c:'');cls(b,'on',on);cls(b,'miss',over&&!on);cls(b,'won',st.solved);b.style.animationDelay=st.solved?i*45+'ms':'';});
+  const play=!!(g&&!over&&!watch);cls(U.kb,'off',!play);
+  if(g)for(const c in U.keys){const b=U.keys[c],used=st.set.has(c);b.disabled=used||!play;cls(b,'hit',used&&g.w.includes(c));cls(b,'miss',used&&!g.w.includes(c));}
+  const key=play?'play':[wk,over?1:0,watch?1:0,hOwnOn?1:0,hErr,hRec?1:0].join('|');
+  if(U.k!==key){const old=U.card.querySelector('input'),v=old?old.value:'';U.k=key;hCard(g,st,over,watch,play,run);const inp=U.card.querySelector('input');if(inp){inp.value=v;if(matchMedia('(pointer:fine)').matches)inp.focus();}hgFit();}
+  hNames(st?st.ps:hPlayers(null),st);
 }
-function hDrawFlower(X,g,st,now){
-  const t=performance.now(),left=Math.max(0,HANG_MAX-st.wrong.length);
-  if(hFx.id!==g.id){hFx={id:g.id,w:st.wrong.length,at:0};}
-  if(st.wrong.length>hFx.w){hFx.w=st.wrong.length;hFx.at=t;}
-  X.fillStyle='#1f5a2e';X.fillRect(0,0,96,56);for(let x=0;x<96;x+=4){X.fillStyle='#1f5a2e';X.fillRect(x,(x*7)%11,1,1);}
-  X.fillStyle='#2f7a3a';X.fillRect(0,48,96,8);X.fillStyle='#4f9e43';for(let x=0;x<96;x+=3)X.fillRect(x,46+(x%2),2,3);
-  const droop=st.lost?6:0,cx=48,cy=16+droop;
-  X.fillStyle='#6f9f4a';X.fillRect(47,cy+4,2,48-cy-4);X.fillRect(40,34,7,2);X.fillRect(38,32,4,2);X.fillRect(49,38,7,2);X.fillRect(54,36,4,2);
-  const A=[0,1,2,3,4,5,6].map(i=>i*Math.PI*2/HANG_MAX-Math.PI/2);
-  for(let i=0;i<HANG_MAX;i++){if(i>=left)continue;const x=Math.round(cx+Math.cos(A[i])*6),y=Math.round(cy+Math.sin(A[i])*6);
-    X.fillStyle=st.lost?'#b97a8c':'#eba3bb';X.fillRect(x-2,y-2,4,4);X.fillStyle=st.lost?'#b97a8c':'#eba3bb';X.fillRect(x-2,y+1,4,1);}
-  X.fillStyle=st.lost?'#c99b5c':'#ffd23f';X.fillRect(cx-2,cy-2,4,4);X.fillStyle='#f2a03a';X.fillRect(cx-1,cy-1,2,2);
-  // the petal that just fell drifts down
-  const k=(t-hFx.at)/1400;if(hFx.at&&k<1){const i=left,x=Math.round(cx+Math.cos(A[i]||0)*6+Math.sin(k*9)*4),y=Math.round(cy+Math.sin(A[i]||0)*6+k*30);X.globalAlpha=1-k;X.fillStyle='#eba3bb';X.fillRect(x-2,y-1,4,3);X.globalAlpha=1;}
-  // a happy flower sparkles
-  if(st.solved)for(let i=0;i<6;i++){const a=t/600+i,x=Math.round(cx+Math.cos(a)*14),y=Math.round(cy+Math.sin(a)*10);X.fillStyle=i%2?'#fffdf7':'#ffd23f';X.fillRect(x,y,1,1);}
-  X.fillStyle='#fffdf7';X.font='7px monospace';X.textAlign='left';
-  for(let i=0;i<HANG_MAX;i++){X.fillStyle=i<st.wrong.length?'#e8506c':'#1f5a2e';X.fillRect(70+(i%4)*6,6+Math.floor(i/4)*6,4,4);}
-  X.fillStyle='#b8e0a8';X.fillText(st.wrong.join(' '),4,8);
+/* what sits where the keys are while nobody is guessing */
+function hCard(g,st,over,watch,play,run){
+  const C=hUI.card;C.innerHTML='';C.hidden=play;if(play)return;
+  if(watch&&!over){C.appendChild(pgEl('div','hgsay','Your friends are guessing.'));return;}
+  if(g&&st.solved)C.appendChild(pgEl('div','hgbig',st.wrong.length?'In bloom!':'Perfect!'));
+  else if(g){C.appendChild(pgEl('div','hgbig',run?hWords(run):'Good night!'));if(hRec)C.appendChild(pgEl('div','hgsay','New record!'));}
+  if(!g||!st.solved){const L=[{n:'You',s:arcBest('hang')}];for(const id in arcFB){const s=arcFB[id].best.hang;if(s)L.push({n:arcName(id),s});}
+    const best=L.filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,3);
+    if(best.length){const r=pgEl('div','hgbest');best.forEach(x=>{const d=pgEl('span','',(best.length===1?'Best':x.n)+' ');d.appendChild(pgEl('b','',String(x.s)));r.appendChild(d);});C.appendChild(r);}}
+  if(hOwnOn){const r=pgEl('div','hgown'),inp=pgEl('input','inp');inp.maxLength=20;inp.placeholder='Your word';inp.autocomplete='off';inp.setAttribute('aria-label','Your own word');
+    const go=pgBtn('btn hggo','Go',()=>hStart(inp.value||'-',true));inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});r.append(inp,go);C.appendChild(r);if(hErr)C.appendChild(pgEl('div','hgsay',hErr));return;}
+  C.appendChild(pgBtn('btn hggo',g?(st.solved?'Next word':'Again'):'Play',()=>hStart('',false)));
+  if(!SOLO)C.appendChild(pgBtn('hgalt','A word for friends',()=>{hOwnOn=true;hErr='';hRender();}));
 }
+/* names only when somebody else is here */
+function hNames(ps,st){
+  const U=hUI,k=ps.length<2?'':ps.map((p,i)=>p.peer+p.n+(st?st.credit[p.peer]||0:'')).join('|')+'|'+HG.W+'|'+HG.gy;if(U.nk===k)return;U.nk=k;U.names.innerHTML='';if(!k)return;
+  ps.slice(0,HG_SPOT.length).forEach((p,i)=>{const d=pgEl('span','',p.me?'You':p.n);if(st)d.appendChild(pgEl('b','',' '+(st.credit[p.peer]||0)));U.names.appendChild(d);
+    const w=Math.ceil(d.getBoundingClientRect().width);d.style.left=Math.round(clamp(hgSpot(i)*HG.ps-w/2,4,innerWidth-w-4))+'px';d.style.top=(HG.gy+4)*HG.ps+'px';});
+}
+/* what just happened, from anyone: the scene reacts, a finished word pays */
+function hNews(g,st,over){
+  if(hSeen.id!==g.id){hSeen={id:g.id,set:new Set(st.set),over};hRec=false;hgRound(g,st);}
+  st.set.forEach(c=>{if(hSeen.set.has(c))return;hSeen.set.add(c);const by=st.ps.findIndex(p=>c in hLetters(p.j));hgEvent(g.w.includes(c)?'hit':'miss',Math.max(0,by),st);});
+  if(over&&!hSeen.over){hSeen.over=true;hBee=hBee&&hBee.go?null:hBee;hgEvent(st.solved?'win':'lose',0,st);
+    if(st.solved){if(hDone!==g.id&&hMy.id===g.id&&!(g.own&&g.mine)){hDone=g.id;if(arcRecord('hang',g.n+1))hRecNew=g.n+1;coinsForWin(5);try{Sfx.yay(.8);buzz('win');}catch(e){}}}
+    else if(st.lost){hCombo=0;hBee=null;hRec=g.n>1&&g.n===arcBest('hang')&&hRecNew===g.n;}}
+}
+window.__hang=()=>{const g=hRound(),s=g&&hState(g);return {open:hOpen,w:g?g.w:'',n:g?g.n:0,left:s?s.left:0,solved:!!(s&&s.solved),lost:!!(s&&s.lost),bee:!!hBee,combo:hCombo,best:arcBest('hang'),scene:[HG.W*HG.ps,HG.H*HG.ps]};};
+window.__openHang=()=>openHang();
+/* ================= Hangman's picture (04-hang.js): a big flower with a face in a wide meadow =================
+   One canvas over the whole screen, whole-number scale (HG.ps CSS px per game pixel). Sky and meadow are painted once per
+   time of day; the sun, clouds, flower, players, bee and flying petals every frame. */
+const HG={W:130,H:280,ps:3,gy:170,top:20,rb:26,cx:65,st:0,sunY:0,back:{},pet:null,flat:null,fx:[],lie:[],run:[],hit:-1e9,miss:-1e9,win:-1e9,lose:-1e9,joy:-1e9,who:{},raf:0,left:HANG_MAX};
+const HG_FLY=1100, HG_SPOT=[-.33,.33,-.44,.44,-.22,.22];
+const HG_SKY=[['#6fa6e3','#7fb2e8','#9fc4ef','#eef3f2'],['#7fb2e8','#9fc4ef','#f6ead2','#f2d16b'],['#8fa0d6','#c9a6e8','#f4a7b9','#f7d3b5'],['#1d1924','#17132e','#221a42','#6a3aa0']];
+const HG_LAND=[['#b8e0a8','#8fd17c','#4f9e43','#84bc52','#6f9f4a','#8fd17c'],['#b8e0a8','#84bc52','#5f9a50','#84bc52','#6f9f4a','#b8e0a8'],['#6f9474','#5f9a50','#2f7a3a','#5f9a50','#4a7a32','#82b05a'],['#221a42','#1f5a2e','#10241a','#1f5a2e','#10241a','#2f7a3a']];
+const HG_PINK={m:'#f4a7b9',l:'#fde4d0',d:'#eba3bb',s:'#c96f6f'};
+const HG_SMALL=[['#ffffff','#ffd23f'],['#c9a6e8','#ffd23f'],['#e8506c','#f6ead2'],['#ffd23f','#cf7652'],['#7fb2e8','#fffdf7'],['#f2a03a','#fffdf7']];
+const hgCalm=matchMedia('(prefers-reduced-motion: reduce)');
+const hgSpot=i=>Math.round(HG.cx+HG_SPOT[i%HG_SPOT.length]*Math.min(HG.W,170));
+const hgStage=left=>left>=5?0:left>=3?1:left>=1?2:3;
+function hgCv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+/* a tilted oval with ink outline, light on its upper left, shade on its lower right */
+function hgOval(X,cx,cy,a,b,ang,C,vein){
+  const c=Math.cos(ang),s=Math.sin(ang),R=Math.ceil(Math.max(a,b))+2,ins=(x,y,g)=>{const u=x*c+y*s,v=-x*s+y*c;return u*u/((a+g)*(a+g))+v*v/((b+g)*(b+g))<=1;};
+  for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const px=Math.round(cx)+x,py=Math.round(cy)+y;
+    if(ins(x,y,0)){X.fillStyle=!ins(x+2,y+2,0)?C.d:!ins(x-2,y-2,0)?C.l:vein&&Math.abs(-x*s+y*c)<.6&&x*c+y*s<a*.5?C.d:C.m;X.fillRect(px,py,1,1);}
+    else if(ins(x-1,y,0)||ins(x+1,y,0)||ins(x,y-1,0)||ins(x,y+1,0)){X.fillStyle='#2a2430';X.fillRect(px,py,1,1);}}
+}
+const hgAng=i=>i*Math.PI*2/HANG_MAX-Math.PI/2;
+/* the order in which the petals let go, so the flower never looks half shaved */
+const HG_DROP=[3,6,1,4,0,5,2];
+function hgPetals(){const r=HG.rb,n=2*r+6,m=n>>1;HG.pet=Array.from({length:HANG_MAX},(_,i)=>{const c=hgCv(n,n),X=c.getContext('2d'),a=hgAng(i);
+  hgOval(X,m+Math.cos(a)*r*.64,m+Math.sin(a)*r*.64,r*.38,r*.29,a,HG_PINK);return c;});HG.flat=null;}
+/* size and scale: called when the screen or the lower part changes */
+function hgFit(){
+  if(!hOpen||!hUI)return;const vw=innerWidth,vh=innerHeight,ps=clamp(Math.floor(Math.min(vw/122,vh/200)),2,6),W=Math.ceil(vw/ps),H=Math.ceil(vh/ps),cv=hUI.cv;
+  const wt=Math.floor(hUI.low.getBoundingClientRect().top/ps),top=Math.ceil((SAT+58)/ps);
+  // the meadow's edge stays put while a word is played: keys and cards are equally high
+  const gy=clamp(wt-(vh<500?12:16),top+36,H-20),rb=clamp(Math.floor((gy-top)*.2),11,30);
+  if(HG.W!==W||HG.H!==H||HG.gy!==gy||!HG.pet||HG.ps!==ps){Object.assign(HG,{W,H,ps,gy,top,cx:W>>1,back:{},lie:[]});cv.width=W;cv.height=H;cv.style.width=W*ps+'px';cv.style.height=H*ps+'px';hUI.nk='';}
+  if(HG.rb!==rb||!HG.pet){HG.rb=rb;hgPetals();}
+}
+addEventListener('resize',()=>{if(hOpen){hgFit();}});
+/* ---- sky and meadow, painted once per time of day ---- */
+function hgBack(st){
+  if(HG.back[st])return HG.back[st];const {W,H,gy}=HG,sky=hgCv(W,H),X=sky.getContext('2d'),S=HG_SKY[st],hz=gy-10;
+  const B=[[0,1],[3,2]];for(let y=0;y<gy+4;y++){const t=clamp(y/hz,0,.999)*3,i=Math.floor(t),f=t-i;for(let x=0;x<W;x+=1){const on=f>.62&&(f-.62)/.38*4>B[y&1][x&1]+.4;X.fillStyle=S[on?i+1:i];X.fillRect(x,y,1,1);}}
+  if(st===3){const r=rng(7);for(let i=0;i<W*gy/520;i++){const x=Math.floor(r()*W),y=Math.floor(r()*gy*.7),b=r()<.25;X.fillStyle='#f6ead2';X.fillRect(x,y,1,1);if(b){X.fillRect(x-1,y,3,1);X.fillRect(x,y-1,1,3);}}}
+  const land=hgCv(W,H),L=land.getContext('2d'),C=HG_LAND[st],r=(x,y,w,h,c)=>{L.fillStyle=c;L.fillRect(x,y,w,h);};
+  for(let x=0;x<W;x++){const h1=Math.round(17+Math.sin(x/31+1)*6+Math.sin(x/13)*2),h2=Math.round(8+Math.sin(x/23+4)*4);
+    r(x,gy-h1,1,h1,C[0]);r(x,gy-h2,1,h2+2,C[1]);}
+  // round trees along the far edge of the meadow, bigger towards the sides
+  const q=rng(31);for(let x=-4;x<W+6;){const far=Math.abs(x-W/2)/(W/2),R=Math.round(4+far*6+q()*3);if(far>.42||q()<.25){const y=gy-R+1;L.fillStyle=C[2];for(let dy=-R;dy<=R;dy++){const w=Math.round(Math.sqrt(R*R-dy*dy));if(y+dy<gy+2)L.fillRect(x-w,y+dy,2*w+1,1);}
+      L.fillStyle=C[4];for(let dy=-R+2;dy<=-1;dy++){const w=Math.round(Math.sqrt((R-2)*(R-2)-dy*dy)*.55)||1;L.fillRect(x-w-1,y+dy,w+1,1);}}
+    x+=Math.round(R*1.5+q()*5);}
+  r(0,gy,W,H-gy,C[3]);for(let x=0;x<W;){const w=3+Math.floor(q()*6);r(x,gy-1-(q()<.4?1:0),w,3,C[3]);x+=w+Math.floor(q()*3);}
+  // grass in little tufts, thicker towards you
+  for(let i=0;i<W*(H-gy)/150;i++){const x=Math.floor(q()*W),y=gy+5+Math.floor(q()*(H-gy-8));r(x,y,1,3,C[4]);r(x+2,y-1,1,4,C[4]);r(x+4,y+1,1,2,C[4]);r(x+1,y+2,3,1,C[5]);}
+  return HG.back[st]={sky,land};
+}
+/* ---- news from the round ---- */
+function hgRound(g,st){HG.left=st.left;HG.fx=[];HG.lie=[];HG.lose=st.lost?-1e8:-1e9;HG.id=g.id;while(HG.run.length<g.n)HG.run.push(-1e9);HG.run.length=g.n;HG.grow=performance.now();if(st.solved)HG.run.push(-1e9);}
+function hgEvent(k,by,st){
+  const t=performance.now();HG[k]=t;if(k==='hit'||k==='miss')HG.who[by]={k,t};
+  if(k==='miss'){const i=HG_DROP[clamp(st.left,0,HANG_MAX-1)],p=hgBloom(t),a=hgAng(HANG_MAX-1-i);HG.left=st.left;
+    HG.fx.push({k:'petal',i:HANG_MAX-1-i,x:p[0]+Math.cos(a)*HG.rb*.64,y:p[1]+Math.sin(a)*HG.rb*.64,t,s:Math.cos(a)>=0?1:-1});}
+  if(k==='win'){HG.run.push(t);const p=hgBloom(t);for(let i=0;i<26;i++){const a=i*2.4,v=22+(i*37)%38;HG.fx.push({k:'bit',x:p[0],y:p[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-26,t,c:['#ffd23f','#f4a7b9','#fffdf7','#c9a6e8'][i%4]});}}
+}
+/* tapping the flower tickles it */
+function hgPoke(x,y){const p=hgBloom(performance.now()),px=x/HG.ps,py=y/HG.ps;if(Math.hypot(px-p[0],py-p[1])<HG.rb){HG.joy=performance.now();try{buzz('tick');Sfx.click();}catch(e){}}}
+/* ---- every frame ---- */
+function hgBloom(t){   // where the middle of the flower is
+  const h=HG.gy-HG.top-HG.rb,sw=hgCalm.matches?0:Math.sin(t/1100)*1.6,by=HG.gy-Math.min(h,Math.round(HG.rb*2.7)),
+    j=(t-Math.max(HG.hit,HG.joy))/420,w=(t-HG.win)/1800,m=(t-HG.miss)/380,l=clamp((t-HG.lose)/1100,0,1),e=l*l*(3-2*l);
+  let x=HG.cx+sw,y=by;if(HG.lose<=-1e9)return end(0);return end(e);
+  function end(e){if(j>=0&&j<1)y-=Math.sin(j*Math.PI)*5;if(w>=0&&w<1)y-=Math.abs(Math.sin(w*Math.PI*3))*7;if(m>=0&&m<1)x+=Math.sin(m*Math.PI*4)*3*(1-m);
+    return [Math.round(x+e*HG.rb*1.05),Math.round(y+e*HG.rb*1.15),e];}
+}
+function hgLoop(){cancelAnimationFrame(HG.raf);if(!hOpen)return;HG.raf=requestAnimationFrame(hgLoop);if(HG.pet)hgDraw(performance.now());}
+function hgDraw(t){
+  const X=hUI.X,{W,H,gy,rb}=HG,g=hRound(),st=g?hState(g):null,left=st?st.left:HANG_MAX,stage=hgStage(left),B=hgBack(stage),r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),w,h);};
+  X.drawImage(B.sky,0,0);
+  // the sun rises when you start and sinks with every petal, at night the moon is up
+  const want=g?HG.top+8+(gy-HG.top-14)*(1-left/HANG_MAX):HG.top+(gy-HG.top)*.4,sx=Math.round(HG.cx+Math.min(W*.36,100));HG.sunY=HG.sunY?HG.sunY+(want-HG.sunY)*.06:want;
+  const disc=(x,y,R,c)=>{X.fillStyle=c;for(let d=-R;d<=R;d++){const w=Math.round(Math.sqrt(R*R-d*d+R*.6));X.fillRect(x-w,y+d,2*w+1,1);}};
+  if(stage<3){const y=Math.round(HG.sunY);disc(sx,y,9,stage<2?'#ffd23f':'#f2a03a');disc(sx-1,y-1,7,stage<2?'#f2d16b':'#ffd23f');}
+  else{const y=HG.top+16;X.fillStyle='#f6ead2';for(let d=-8;d<=8;d++)for(let q=-8;q<=8;q++)if(q*q+d*d<=68&&(q-4)*(q-4)+(d+2)*(d+2)>50)X.fillRect(sx+q,y+d,1,1);}
+  if(stage<3)[[.1,.16,0],[.62,.3,1],[.35,.02,2]].forEach(([fx,fy,i])=>{const wide=W+50,x=Math.round(((fx*W+t/(900+i*350))%wide)-26),y=Math.round(HG.top+fy*(gy-HG.top)),c=stage===2?'#fde4d0':'#ffffff',d=stage===2?'#eba3bb':'#cfd6da';
+    r(x+6,y-6,9,3,c);r(x+3,y-3,17,4,c);r(x,y,25,4,c);r(x+13,y-5,6,3,c);r(x+1,y+4,23,1,d);r(x+4,y+3,8,1,d);});
+  X.drawImage(B.land,0,0);
+  hgRun(X,t);
+  HG.lie.forEach(p=>hgLie(X,p));
+  // the players in the meadow: a hop for a right letter, a little shake for a wrong one
+  const ps=st?st.ps:hPlayers(null);ps.slice(0,HG_SPOT.length).forEach((p,i)=>{if(p.gone)return;const w=HG.who[i],d=w?(t-w.t)/420:9,win=t-HG.win<2600;
+    let x=hgSpot(i),y=gy+7+(i%3);if(d<1&&w.k==='hit')y-=Math.sin(d*Math.PI)*7;if(d<1&&w.k==='miss')x+=Math.round(Math.sin(d*Math.PI*5)*1.4);if(win)y-=Math.abs(Math.sin((t-HG.win)/210+i))*6;
+    r(hgSpot(i)-5,gy+7+(i%3),11,2,HG_LAND[stage][4]);drawAvatar(X,x,Math.round(y),p.l,{blink:(t/170+i*9)%24<1,t:t/1000,shadow:false,cheer:win});});
+  hgFlower(X,t,left,st);
+  HG.fx=HG.fx.filter(f=>hgFx(X,f,t));
+  hgBeeDraw(X,t);
+}
+/* one flower in the meadow for every word in a row */
+function hgRun(X,t){
+  const n=HG.run.length,{W,gy}=HG;for(let i=Math.max(0,n-26);i<n;i++){const r=rng(i*97+5),side=i%2?1:-1;let x=0;do x=Math.round(HG.cx+side*(12+r()*(W/2-17)));while(Math.abs(x-hgSpot(0))<11);const y=gy+4+Math.floor(r()*11),k=clamp((t-HG.run[i]-500)/500,0,1);if(k<=0)continue;
+    const h=Math.round((7+r()*4)*(k<1?k*(1+Math.sin(k*Math.PI)*.35):1)),c=HG_SMALL[Math.floor(r()*HG_SMALL.length)],R=(a,b,w,q,f)=>{X.fillStyle=f;X.fillRect(x+a,y+b,w,q);};
+    R(0,-h,1,h,'#2f7a3a');R(1,-3,2,1,'#2f7a3a');R(-2,-4,2,1,'#2f7a3a');
+    R(-3,-h-2,7,3,'#2a2430');R(-2,-h-3,5,5,'#2a2430');R(-1,-h-4,3,7,'#2a2430');R(-2,-h-1,5,1,c[0]);R(0,-h-3,1,5,c[0]);R(-1,-h-2,3,3,c[0]);R(0,-h-1,1,1,c[1]);}
+}
+function hgLie(X,p){if(!HG.flat){const w=2*Math.ceil(HG.rb*.36)+7;HG.flat=hgCv(w,w);hgOval(HG.flat.getContext('2d'),w>>1,w>>1,HG.rb*.36,HG.rb*.13,0,HG_PINK);}X.drawImage(HG.flat,p.x-(HG.flat.width>>1),p.y-(HG.flat.height>>1));}
+function hgFlower(X,t,left,st){
+  const [bx,by,e]=hgBloom(t),{gy,rb,cx}=HG,r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),w,h);};
+  // the stem: a curve from the ground to the flower
+  const mx=cx-(bx-cx)*.6,my=Math.min(by,gy-rb*2.4)-e*rb*.5,P=[],N=60;for(let i=0;i<=N;i++){const k=i/N,q=1-k;P.push([q*q*cx+2*q*k*(e?cx-2:mx)+k*k*bx,q*q*(gy+6)+2*q*k*(e>0?my:(gy+by)/2)+k*k*by]);}
+  P.forEach(([x,y])=>r(x-2,y-1,5,3,'#2a2430'));P.forEach(([x,y])=>r(x-1,y-1,3,3,'#4f9e43'));P.forEach(([x,y])=>r(x-1,y-1,1,3,'#8fd17c'));
+  // two leaves for arms: up when a letter is right, hanging when it sleeps
+  const joy=t-Math.max(HG.hit,HG.joy)<520||t-HG.win<2600,lift=e?-.6*e:joy?.95+Math.sin(t/70)*.18:left<=2?.1:.35+Math.sin(t/900)*.06,at=P[Math.round(N*.36)],L={m:'#5f9a50',l:'#8fd17c',d:'#2f7a3a'},ll=rb*.42;
+  [-1,1].forEach(s=>{const a=s>0?-lift:Math.PI+lift;hgOval(X,at[0]+Math.cos(a)*(ll+1),at[1]+Math.sin(a)*(ll+1),ll,rb*.17,a,L,true);});
+  // petals, a touch further out while it is glad
+  const m=(HG.rb*2+6)>>1,out=joy&&!hgCalm.matches?1:0,back=clamp((t-HG.grow)/420,0,1);
+  for(let q=0;q<left;q++){const i=HANG_MAX-1-HG_DROP[q],a=hgAng(i),o=out-(back<1?Math.round((1-back)*4):0);X.drawImage(HG.pet[i],Math.round(bx-m+Math.cos(a)*o),Math.round(by-m+Math.sin(a)*o));}
+  // the face
+  const R=Math.round(rb*.42);hgOval(X,bx,by,R,R,0,{m:'#ffd23f',l:'#f6ead2',d:'#dfa868'});hgFace(X,bx,by,R,t,left,e,joy);
+}
+function hgFace(X,x,y,R,t,left,e,joy){
+  const r=(a,b,w,h,c)=>{X.fillStyle=c||'#2a2430';X.fillRect(x+a,y+b,w,h);},ex=Math.max(3,Math.round(R*.42)),ow=t-HG.miss<700,win=t-HG.win<2600,blink=t%3700<130,sm=R<7;
+  const eye=(f)=>{f(-ex);f(ex);};
+  if(e>0){eye(a=>{r(a-1,0,3,1);r(a-2,-1,1,1);r(a+2,-1,1,1);});r(-1,4,3,1);   // asleep
+    if(e>=1)[0,1,2].forEach(i=>{const k=((t/2600+i/3)%1),zx=R+3+Math.round(k*12)+i,zy=-R-Math.round(k*16);if(k<.9){r(zx,zy,4,1,'#f6ead2');r(zx+2,zy+1,1,1,'#f6ead2');r(zx+1,zy+2,1,1,'#f6ead2');r(zx,zy+3,4,1,'#f6ead2');}});return;}
+  if(!sm){r(-ex-3,2,2,2,'#f2a03a');r(ex+2,2,2,2,'#f2a03a');}
+  if(ow){eye(a=>{const s=a<0?1:-1;r(a-s,-3,1,1);r(a,-2,1,1);r(a+s,-1,1,1);r(a,0,1,1);r(a-s,1,1,1);});r(-1,4,3,3);r(0,5,1,1,'#e8506c');return;}
+  if(win||joy){eye(a=>{r(a-2,-1,1,2);r(a-1,-2,3,1);r(a+2,-1,1,2);});r(-3,3,7,1);r(-2,4,5,2);r(-1,6,3,1);r(-1,5,3,1,'#e8506c');return;}
+  if(blink)eye(a=>r(a-1,-1,3,1));
+  else if(left<=2){eye(a=>{r(a-2,-4,5,6);r(a-1,-3,3,4,'#fffdf7');r(a,-2+(t%2400<1200?0:1),1,2);});}
+  else eye(a=>{r(a-1,-3,2,4);r(a-1,-3,1,1,'#fffdf7');});
+  if(left<=2){r(-2,5,1,1);r(-1,4,3,1);r(2,5,1,1);const s=(t/900)%1;r(R-2,-R+1+Math.round(s*5),2,3,'#7fb2e8');}
+  else if(left<=4)r(-2,4,5,1);
+  else{r(-3,3,1,1);r(-2,4,5,1);r(3,3,1,1);}
+}
+/* a petal tumbling down (it stays in the grass), glitter from a solved word */
+function hgFx(X,f,t){
+  const k=(t-f.t)/1000;
+  if(f.k==='petal'){const y=f.y-10*Math.sin(Math.min(1,k*2)*Math.PI/2)+Math.max(0,k-.25)*52,x=f.x+f.s*Math.min(1,k)*9+Math.sin(k*4)*5,ly=HG.gy+6+(f.i%3)*3;
+    if(y>=ly){HG.lie.push({x:Math.round(x),y:ly});return false;}
+    const i=(f.i+Math.floor(k*3))%HANG_MAX,a=hgAng(i),m=(HG.rb*2+6)>>1;X.drawImage(HG.pet[i],Math.round(x-m-Math.cos(a)*HG.rb*.64),Math.round(y-m-Math.sin(a)*HG.rb*.64));return true;}
+  if(k>1.5)return false;const x=Math.round(f.x+f.vx*k),y=Math.round(f.y+f.vy*k+34*k*k);if(k<1.1||Math.floor(t/70)%2){X.fillStyle=f.c;X.fillRect(x-1,y,3,1);X.fillRect(x,y-1,1,3);}return true;
+}
+/* the bee: hums beside the flower until you tap it, then carries its letter to the word */
+function hgBeeDraw(X,t){
+  const U=hUI,b=hBee,g=hRound(),play=!!g&&!hOver(g,Date.now())&&!(g.own&&g.mine),show=!!b&&!b.go&&play;if(U.bee.hidden===show)U.bee.hidden=!show;let tip=false;
+  if(b){const s=HG.W>200?1.9:1.3,hx=clamp(HG.cx-HG.rb*s-6,14,HG.W),hy=HG.gy-HG.rb*2.7-HG.rb*.9;let x=hx+Math.sin(t/520)*4,y=Math.max(HG.top+10,hy)+Math.sin(t/260)*3;
+    const a=clamp((t-b.at)/900,0,1);if(a<1){const q=(1-a)*(1-a);x-=q*(hx+20);y-=q*30;}
+    if(b.go){const i=g?g.w.indexOf(b.c):0,el=U.word.children[Math.max(0,i)],k=clamp((t-b.go)/HG_FLY,0,1),e=k*k*(3-2*k);if(el){const q=el.getBoundingClientRect(),tx=(q.left+q.width/2)/HG.ps,ty=q.top/HG.ps-5;x+=(tx-x)*e;y+=(ty-y)*e-Math.sin(k*Math.PI)*14;}}
+    x=Math.round(x);y=Math.round(y);hgBeeSprite(X,x,y,t);
+    if(show){const w=60;U.bee.style.left=Math.round(x*HG.ps-w/2)+'px';U.bee.style.top=Math.round(y*HG.ps-w/2)+'px';if(!HG.beeTold){try{HG.beeTold=localStorage.getItem('garden-hang-bee')==='1'?1:0;}catch(e){}tip=!HG.beeTold&&a>=1;}
+      if(tip){U.tip.style.left=Math.max(6,Math.round(hx*HG.ps-34))+'px';U.tip.style.top=Math.round((Math.max(HG.top+10,hy)-24)*HG.ps)+'px';}}}
+  if(U.tip.hidden===tip)U.tip.hidden=!tip;
+}
+function hgBeeSprite(X,x,y,t){const r=(a,b,w,h,c)=>{X.fillStyle=c;X.fillRect(x+a,y+b,w,h);},up=Math.floor(t/60)%2;
+  if(up){r(-4,-9,5,6,'#2a2430');r(-3,-8,3,5,'#eef3f2');r(1,-8,4,5,'#2a2430');r(2,-7,2,4,'#cfd6da');}else{r(-6,-6,6,4,'#2a2430');r(-5,-5,4,2,'#eef3f2');r(1,-6,4,3,'#2a2430');r(2,-5,2,2,'#cfd6da');}
+  r(-6,-3,13,8,'#2a2430');r(-5,-4,11,10,'#2a2430');r(-5,-2,11,6,'#ffd23f');r(-4,-3,9,8,'#ffd23f');r(-4,3,8,2,'#dfa868');r(-3,-3,2,8,'#2a2430');r(0,-3,2,8,'#2a2430');r(-7,0,1,2,'#2a2430');
+  r(4,-1,1,2,'#2a2430');r(3,2,2,1,'#e8506c');r(4,-6,1,2,'#2a2430');r(5,-7,1,1,'#2a2430');}
 /* ================= City Country River =================
    A letter is drawn, everyone fills six fields. Whoever has all six can call "Stop", then everyone has 5 more seconds.
    Then everybody checks the answers together: tap a friend's answer to vote it out. Unique answers score more. */
@@ -26575,7 +26793,7 @@ window.__cavePreview=()=>{const cv=document.createElement('canvas');cv.width=120
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
 // Coins per round, at most ARC_DAY_MAX a day from the arcade.
 const ARC_DAY_MAX=30;
-const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'}};
+const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'},hang:{n:'Hangman'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
 // the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
@@ -31044,7 +31262,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798197050"></script>
+<script src="config.js?v=1798197206"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -31219,7 +31437,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 12:10';
+  const BUILD = '25.12. 12:13';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -32217,7 +32435,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:10';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:13';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

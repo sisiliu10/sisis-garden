@@ -269,7 +269,13 @@ def goto_arcade(c):
     """Map -> Arcade: the hall full of games"""
     pg = c.pg
     c.menu(); c.press(pg.locator(".wml", has_text="Arcade"))
-    return wait_text_fn(pg, lambda: pg.evaluate("()=>window.__arcRoom()") is not None, 6000)
+    if not wait_text_fn(pg, lambda: pg.evaluate("()=>window.__arcRoom()") is not None, 6000): return False
+    prev = None   # the view glides into place on arrival: a spot read before it rests has moved by the time of the tap
+    for _ in range(30):
+        v = pg.evaluate("()=>window.__arcView()")
+        if v == prev: break
+        prev = v; pg.wait_for_timeout(200)
+    return True
 
 
 def wait_text_fn(pg, f, ms):
@@ -1144,6 +1150,57 @@ def honey_maze(pw, chk, device):
         chk("all pollen gathered: the next garden", wait_text_fn(pg, lambda: H()["lv"] == 2 and H()["dots"] > 20, 8000), str(H()))
         c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
         chk("the x leads back to the hall", not seen(pg.locator("#arcM")))
+    finally:
+        c.close()
+
+
+# --- Hangman: the flower fills the screen, words in a row, the bee, a friend guesses along ----------
+def hangman(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    H = lambda p=None: (p or pg).evaluate("()=>window.__hang()")
+    def guess(c_, p, letter):
+        k = p.locator(".hgkey", has_text=re.compile("^" + letter + "$"))
+        if c.mobile and p is pg: c.press(k)
+        else: p.keyboard.press(letter.lower())
+        p.wait_for_timeout(220)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); c.point(*pg.evaluate("()=>window.__arcSpot('hang')"))
+        chk("the machine opens Hangman", wait_text_fn(pg, lambda: H()["open"], 12000) and wait_seen(pg, c.btn("Play"), 3000))
+        vw, vh = pg.viewport_size["width"], pg.viewport_size["height"]; bb = pg.locator(".hgcv").bounding_box()
+        chk("the picture reaches every edge of the screen", bb["x"] <= 0 and bb["y"] <= 0 and bb["width"] >= vw and bb["height"] >= vh, str(bb))
+        c.press(c.btn("Play")); wait_text_fn(pg, lambda: H()["w"], 3000); w = H()["w"]
+        chk("Play: a word with one tile per letter", pg.locator(".hgword span").count() == len(w))
+        keys = [pg.locator(".hgkey").nth(i).bounding_box() for i in range(26)]
+        chk("all 26 keys are on the screen and big enough to hit", all(k["x"] >= 0 and k["x"] + k["width"] <= vw and k["y"] + k["height"] <= vh and k["width"] >= 30 and k["height"] >= 40 for k in keys))
+        guess(c, pg, [x for x in "QXZJV" if x not in w][0])
+        chk("a wrong letter costs a petal", H()["left"] == 6, str(H()))
+        need = list(dict.fromkeys(w))
+        for k in need[:4]: guess(c, pg, k)
+        if len(need) > 4:
+            chk("four right letters in a row bring a bee", H()["bee"], str(H())); pg.wait_for_timeout(1000)
+            tiles = pg.locator(".hgword span.on"); n0 = tiles.count(); c.press(pg.get_by_label("The bee finds a letter"))
+            chk("tap the bee: it brings a letter", wait_text_fn(pg, lambda: tiles.count() > n0, 4000))
+        for k in need[4:]:
+            if not H()["solved"] and pg.locator(".hgkey", has_text=re.compile("^" + k + "$")).is_enabled(): guess(c, pg, k)
+        chk("the word is solved, it counts as a record", wait_text_fn(pg, lambda: H()["solved"] and H()["best"] >= 1, 3000), str(H()))
+        c.press(c.btn("Next word")); chk("the next word goes on in the same row, petals grow back", wait_text_fn(pg, lambda: H()["n"] == 1 and H()["left"] == 7, 3000), str(H()))
+        w = H()["w"]
+        for k in [x for x in "QXZJVKWYUBFG" if x not in w]:
+            if not H()["lost"]: guess(c, pg, k)
+        chk("the last petal: the round is over and the word shows", H()["lost"] and "".join(pg.locator(".hgword span").all_inner_texts()) == w, str(H()))
+        # a friend in the same garden: my own word, they guess
+        q = c.context.new_page(); q.goto(BASE + "?u=uid-andre&g=" + SISI); q.wait_for_timeout(3000); q.evaluate("()=>window.__scene('arcade')"); q.wait_for_timeout(1500); q.evaluate("()=>window.__openHang()")   # both in the arcade hall
+        pg.bring_to_front(); c.press(c.btn("A word for friends")); pg.get_by_label("Your own word").fill("Ofen"); c.press(c.btn("Go"))
+        chk("my own word reaches a friend, who sees only empty tiles", wait_text_fn(q, lambda: H(q)["w"] == "OFEN" and "".join(q.locator(".hgword span").all_inner_texts()).strip() == "", 5000), str(H(q)))
+        chk("I can't guess my own word", not seen(pg.locator(".hgkeys")))
+        q.bring_to_front()
+        for k in "OFEN": guess(c, q, k)
+        chk("the friend solves it and I see it too", wait_text_fn(pg, lambda: H()["solved"], 5000), str(H()))
+        chk("names stand under both of us", pg.locator(".hgnames span").count() == 2, pg.locator(".hgnames").inner_text())
+        if os.environ.get("HANG_SHOT"): pg.bring_to_front(); pg.wait_for_timeout(500); pg.screenshot(path=os.environ["HANG_SHOT"] + ("p" if c.mobile else "d") + ".png")
+        pg.bring_to_front(); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes the game", not H()["open"] and not seen(pg.locator("#hangM")))
     finally:
         c.close()
 
@@ -2194,6 +2251,8 @@ JOURNEYS = [
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
+    ("D hangman", hangman, DESKTOP),
+    ("P hangman", hangman, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     # ("P kitchen", kitchen, PHONE),
