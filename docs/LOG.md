@@ -5,7 +5,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, abends: ein weicher Weg auf der Karte (wartet auf Sisis "live")
-- Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür am Brunnen vorbei bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
+- Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür durch das Gartentor bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
+- Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
 
 ## 25 Dec 2026, abends: andere Spieler suchen
