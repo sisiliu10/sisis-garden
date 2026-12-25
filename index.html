@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17879],["10-letter.js",17945],["10-travel.js",18140],["10-flora.js",18332],["10-lawn.js",18535],["10-alpaca.js",18683],["03-barn.js",18914],["10-folk.js",19128],["10-town.js",19169],["10-serve.js",19308],["10-burger.js",19594],["10-house.js",21091],["10-style.js",21413],["10-safari.js",22985],["10-cave.js",23271],["10-arcade.js",23513],["10-bee.js",23724],["10-crush.js",23914],["10-twofold.js",24118],["10-claw.js",24421],["10-booth.js",24606],["10-coop.js",24753],["10-egg.js",25322],["10-hive.js",25434],["11-sfx.js",25587],["12-compost-chat.js",25882],["12-safety.js",26045],["12-pinboard.js",26135],["12-records.js",26214],["12-polish.js",26258],["12-likes.js",26435],["12-levels.js",26558],["12-juice.js",26682],["12-portal.js",26902],["12-first.js",26991],["13-loop.js",27115]],"gl":3,"b":30420};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10428],["09-cuelume.js",10514],["09-sound.js",12566],["10-play.js",12907],["10-fish.js",13530],["10-dogsheet.js",13976],["10-shiba.js",13978],["10-coins.js",14037],["10-paths.js",14967],["10-potion.js",15097],["10-car.js",15369],["10-toys.js",15741],["10-zoo.js",15921],["10-whimsy.js",16330],["10-veg.js",16693],["10-gift.js",17820],["10-hearts.js",17880],["10-letter.js",17946],["10-postbird.js",18141],["10-travel.js",18209],["10-flora.js",18401],["10-lawn.js",18604],["10-alpaca.js",18752],["03-barn.js",18983],["10-folk.js",19197],["10-town.js",19238],["10-serve.js",19377],["10-burger.js",19663],["10-house.js",21160],["10-style.js",21482],["10-safari.js",23054],["10-cave.js",23349],["10-arcade.js",23591],["10-bee.js",23802],["10-crush.js",23992],["10-twofold.js",24196],["10-claw.js",24499],["10-booth.js",24684],["10-coop.js",24831],["10-egg.js",25400],["10-hive.js",25512],["11-sfx.js",25665],["12-compost-chat.js",25960],["12-safety.js",26123],["12-pinboard.js",26213],["12-records.js",26292],["12-polish.js",26336],["12-likes.js",26513],["12-levels.js",26636],["12-juice.js",26760],["12-portal.js",26980],["12-first.js",27069],["13-loop.js",27193]],"gl":3,"b":30499};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798193144',
+      release: 'garden@1798196468',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798193144'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196468'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12457,6 +12457,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
@@ -15932,7 +15933,7 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:gsty().id==='gssafari'?10:9;
+  const saf=gsty().id==='gssafari',front=pass?(saf?-dir:dir*2):saf?-dir*5:-dir,back=-dir*(saf?11:6),sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:saf?16:9;
   drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
   if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
@@ -20872,6 +20873,74 @@ function ltrLook(){
     ltrAll=out;if(mailM.classList.contains('show')&&!ltrTo&&mailOpenI==null)renderMail();}).catch(()=>{});}
 window.__ltrWrite=(id,m)=>ltrWrite(id||'',m);window.__ltrSketch=()=>skStrokes&&skCode(skStrokes);
 window.__ltrDbg=()=>({all:ltrAll.map(e=>({by:e.by,t:e.t})),to:ltrTo&&ltrTo.id,sent:!!ltrSent});   /* the tests */
+/* ================= the post robin (Sisi, 25 Dec 2026: a nudge to write a letter or draw a picture when friends meet,
+   "not too aggressive", her pick of five) =================
+   When you are in a friend's garden, or a friend is in yours, a robin with an envelope lands beside you after a little while and
+   waits. A tap opens Letter and Picture for that friend (10-letter.js). No words, no sound; it flies off by itself. It comes at
+   most once in PB_GAP per friend and never when you already wrote to them today. Friends only, not in the portal build. */
+const PB_WAIT=10000,PB_STAY=45000,PB_GAP=3*36e5,PB_FLY=1700,PB_KEY='garden-postbird';
+let pBird=null,pbWho='',pbSince=0,pbReady='',pbLook=0,pbSeen=0;
+const pbStill=matchMedia('(prefers-reduced-motion:reduce)');
+function pbTimes(){try{const o=JSON.parse(localStorage.getItem(PB_KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function pbMark(id){try{const o=pbTimes(),now=Date.now();for(const k in o)if(!(now-o[k]<PB_GAP))delete o[k];o[id]=now;localStorage.setItem(PB_KEY,JSON.stringify(o));}catch(e){}}
+/* the friend this is about: the host when visiting, at home a friend who is in the garden with me */
+function pbFriend(){if(SOLO||!myId||scene!=='garden')return '';
+  if(visiting)return ltrCan(visiting.id)?visiting.id:'';
+  const p=livePeers().filter(q=>q.scene==='garden'&&ltrCan(q.u)).sort((a,b)=>Math.hypot(a.x-av.x,a.y-av.y)-Math.hypot(b.x-av.x,b.y-av.y));
+  return p.some(q=>q.u===pbWho)?pbWho:p.length?p[0].u:'';}
+const pbCardOpen=()=>mailM.classList.contains('show')||!!(pBird&&pBird.card&&giftCard.classList.contains('show'));
+/* a free spot beside me, in the picture: the bird stands at x, its envelope on the side of d (towards me) */
+function pbSpot(){const ps=livePeers().filter(q=>q.scene==='garden');
+  for(const [dx,dy] of [[24,6],[-24,6],[26,-8],[-26,-8],[24,20],[-24,20],[34,2],[-34,2]]){
+    const x=Math.round(av.x+dx),y=Math.round(av.y+dy),d=dx>0?-1:1,sy=y+OY-camR;
+    if(x+VX<16||x+VX>W-16||sy<60||sy>H-50)continue;
+    if(!zooFree(x,y)||!zooFree(x+d*13,y)||isWater(x,y)||isWater(x+d*13,y))continue;
+    if(ps.some(q=>Math.abs(q.x-x-d*6)<17&&Math.abs(q.y-y)<14)||Math.abs(alp.x-x)<26&&alp.y-y>-10&&alp.y-y<34)continue;
+    return {x,y,d};}
+  return null;}
+function pbLeave(){if(!pBird||pBird.st==='out')return;if(pBird.card)giftClose();pBird.st='out';pBird.t0=performance.now();}
+function pbTick(now){
+  if(now-pbSeen>3000){pBird=null;pbSince=now;}pbSeen=now;   /* the garden was out of sight (another place, another app) */
+  if(pBird){const a=now-pBird.t0;
+    if(pBird.st==='in'&&(a>=PB_FLY||pbStill.matches)){pBird.st='sit';pBird.t0=now;}
+    else if(pBird.st==='out'&&(a>=PB_FLY||pbStill.matches))pBird=null;
+    else if(pBird.st==='sit'){if(!giftCard.classList.contains('show'))pBird.card=false;
+      if(pbCardOpen())pBird.t0=Math.max(pBird.t0,now-PB_STAY+6000);else if(pBird.went||a>PB_STAY)pbLeave();}}
+  if(now-pbLook<500)return;pbLook=now;
+  const id=pbFriend();
+  if(pBird&&pBird.to!==id&&!pbCardOpen())pbLeave();
+  if(id!==pbWho){pbWho=id;pbSince=now;pbReady='';if(id)ltrMine(id).ready.then(()=>{if(pbWho===id)pbReady=id;});}
+  if(!id||pBird||pbReady!==id||now-pbSince<PB_WAIT||av.moving||av.target||comeBusy()||giftCard.classList.contains('show')||ltrToday(id)>0||Date.now()-(pbTimes()[id]||0)<PB_GAP)return;
+  const s=pbSpot();if(!s)return;
+  pbMark(id);pBird=Object.assign(s,{to:id,st:'in',t0:now,card:false,went:false});}
+const pbHit=(lx,ly)=>{const b=pBird;if(!b||b.st!=='sit')return false;const e=b.x+b.d*8;return Math.abs(lx-e)<16&&ly>b.y-20&&ly<b.y+5;};
+function pbTap(lx,ly){if(!pbHit(lx,ly))return false;const id=pBird.to;if(!ltrCan(id)){pbLeave();return true;}
+  giftCard.textContent='';
+  const add=(word,art,m)=>{const i=document.createElement('img');i.alt='';i.src=hudSticker(art);giftCard.appendChild(giftCell(word,i,()=>{giftClose();if(pBird)pBird.went=true;ltrWrite(id,m);}));};
+  add('Letter',LTR_STK);add('Picture',LTR_PIC_STK,'p');
+  pBird.card=true;giftCard.classList.add('show');
+  const [sx,sy]=window.__garden(pBird.x+pBird.d*6,pBird.y+5),up=window.__garden(0,pBird.y-20)[1],w=giftCard.offsetWidth,h=giftCard.offsetHeight;
+  giftCard.style.left=Math.round(clamp(sx-w/2,6,innerWidth-w-6))+'px';giftCard.style.top=Math.round(sy+h+90<innerHeight?sy:Math.max(6,up-h))+'px';   /* under the bird, so nobody's face is covered */
+  try{Sfx.paper();}catch(e){}return true;}
+/* ---- the drawing: x,y = feet, d = which way it looks; the envelope hangs from the beak ---- */
+function pbEnv(x,y){const I='#2a2430',L='#d9c4a3',C='#e8506c';R(x,y,11,8,I);R(x+1,y+1,9,6,'#fffdf7');R(x+1,y+6,9,1,'#d9c4a3');
+  for(let i=0;i<3;i++){R(x+1+i,y+1+i,1,1,L);R(x+9-i,y+1+i,1,1,L);}R(x+4,y+3,1,1,C);R(x+6,y+3,1,1,C);R(x+4,y+4,3,1,C);R(x+5,y+5,1,1,C);}
+function pbDraw(x,y,d,t,wing){const P=(a,b,w,h,c)=>R(d>0?x+a:x-a-w+1,y+b,w,h,c),n=wing<0&&t%3.4<.4?1:0,I='#2a2430';
+  P(-9,-6,3,2,'#6e4632');P(-6,-8,8,6,'#a06c48');P(-5,-9,5,2,'#bc966c');P(-1,-7,4,5,'#d9483b');P(-4,-2,5,1,'#f6ead2');P(1,-3,1,1,'#f6ead2');
+  P(-1,-13+n,5,6,'#a06c48');P(0,-14+n,3,1,'#bc966c');P(1,-10+n,3,4,'#d9483b');P(4,-11+n,2,1,'#3b2a22');
+  if(wing<0&&t%4.3<.14)P(2,-11+n,1,1,I);else{P(2,-12+n,1,2,I);P(2,-12+n,1,1,'#fffdf7');}
+  if(wing<0){P(-6,-5,5,2,'#6e4632');P(-3,-1,1,2,'#8a5a36');P(0,-1,1,2,'#8a5a36');}
+  else if(wing){P(-6,-15,3,3,'#6e4632');P(-5,-13,4,3,'#6e4632');P(-4,-11,5,4,'#a06c48');P(-5,-13,1,3,'#bc966c');}   /* wings up */
+  else{P(-5,-6,5,3,'#6e4632');P(-6,-4,5,3,'#6e4632');P(-7,-2,4,2,'#a06c48');}   /* wings down */
+  pbEnv(d>0?x+5:x-15,y-11+n);}
+function pbItems(t){const now=performance.now();pbTick(now);const b=pBird;if(!b)return [];
+  if(b.st==='sit'){const h=t%5.7<.24?1:0;return [{y:b.y,d:()=>{X.globalAlpha=.22;ell(b.x+b.d*2,b.y,7,1,'#10241a');X.globalAlpha=1;pbDraw(b.x,b.y-h,b.d,t,-1);}}];}
+  /* in the air: it comes down in a curve from behind itself and leaves the way it looks */
+  const k=clamp((now-b.t0)/PB_FLY,0,1),q=b.st==='in'?1-k:k,e=q*q,far=b.st==='in'?-b.d:b.d,x=Math.round(b.x+far*q*120),y=Math.round(b.y-e*(b.y+OY-camR+30)-Math.sin(q*Math.PI)*8);
+  return [{y:1e5,d:()=>pbDraw(x,y,b.d,t,Math.floor(now/90)%2)}];}
+window.__postBird=o=>{   /* the tests: skip the waiting, and what it is doing */
+  if(o==='now')pbSince=-1e9;if(o==='forget')try{localStorage.removeItem(PB_KEY);}catch(e){}if(o==='old'&&pBird)pBird.t0-=PB_STAY;
+  return {st:pBird?pBird.st:'',to:pBird?pBird.to:'',who:pbWho,key:gardenKey(),here:roomPeers().length,at:pBird?window.__garden(pBird.x+pBird.d*6,pBird.y-8):null};};
 // Camera and travel belong to the outdoor map, independently of walking.
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;   /* the weathervane's tip; room down to below where you stand */
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
@@ -21024,7 +21093,7 @@ function beginTravelTouch(e){
     /* holding it opens nothing any more (Sisi, 23 Dec 2026: "man kann nur auf ihm reiten", no extra card) */
     return;
   }
-  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
+  if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
@@ -25798,21 +25867,30 @@ function svBaobab(w,h,seed){const r=rng(seed),B=h-2,P=SVC.bao,cx=Math.round(w*.4
 });}
 
 /* ---------- the animals ---------- */
-/* the little elephant: Mochi's size, blocks, saddle cloth and feet (drawAlpaca), so it belongs to the same family. ph: 0 standing,
-   1-2 walking; lie: asleep, legs folded, head low, eye shut */
-function svBuddy(ph,lie){const c=document.createElement('canvas');c.width=48;c.height=34;const q=c.getContext('2d'),f=lie?0:ph,C=mix('#9f9ca2','#cfd6da',.4),L='#cfd6da',D='#9f9ca2',O='#2a2430',k='#f4a7b9',dy=lie?5:0,hy=lie?9:0;
-  const r=(u,v,w,h,col)=>{q.fillStyle=col;q.fillRect(23+u,33+v,w,h);},p=(u,v,w,h,col)=>r(u,v+dy,w,h,col),n=(u,v,w,h,col)=>r(u,v+hy,w,h,col);
-  if(lie){r(-9,-2,7,2,D);r(2,-2,7,2,D);r(-3,-1,1,1,'#f6ead2');r(8,-1,1,1,'#f6ead2');}
-  else [-8,-3,2,6].forEach((a,i)=>{const l=f&&i%2===f-1?1:0;r(a,-7,4,7-l,i%2?C:D);r(a,-1-l,4,1,'#f6ead2');});
-  p(-12,-14,2,5,D);p(-13,-10,2,2,'#4a3830');
-  p(-10,-16,20,10,C);p(-9,-17,17,1,L);p(-11,-14,1,6,C);p(-9,-6,18,1,D);
-  p(-6,-17,8,4,'#e8506c');p(-6,-14,8,1,'#ffd23f');p(-6,-13,1,2,'#ffd23f');p(1,-13,1,2,'#ffd23f');p(-3,-13,1,1,'#ffd23f');
-  n(6,-27,10,12,C);n(7,-28,8,1,L);n(16,-25,1,8,C);n(9,-29,3,1,D);
-  n(2,-26,7,10,D);n(1,-24,1,6,D);n(3,-27,5,1,D);n(3,-25,5,8,mix(k,L,.45));n(4,-24,3,6,k);
-  if(lie){n(15,-20,4,3,C);n(16,-17,4,6,C);n(18,-11,4,2,C);n(16,-15,4,1,D);}
-  else{n(15,-20,4,3,C);n(16,-17,4,5,C);n(17,-12,3,3,C);n(19,-10,3,2,C);n(21,-12,1,2,D);n(16,-15,4,1,D);n(17,-12,3,1,D);}
-  if(lie)n(12,-22,3,1,O);else n(13,-24,1,2,O);n(12,-20,2,1,k);n(13,-17,2,2,'#fffdf7');
-  return c;}
+/* the little elephant (Sisi, 25 Dec 2026: "nicer"): a round calf in Mochi's size: big head, big soft ear, curled trunk, saddle cloth with
+   a gold hem. ph: 0 standing, 1-2 walking; lie: asleep, legs folded, head low, eye shut */
+const SV_EL=[mix('#9f9ca2','#6a3aa0',.42),mix('#9f9ca2','#8fa0d6',.4),mix('#cfd6da','#8fa0d6',.42),mix('#cfd6da','#c9a6e8',.22),mix('#cfd6da','#fffdf7',.6)];
+function svBuddy(ph,lie){return svPix(48,36,mix('#4a3830','#6a3aa0',.3),A=>{const E=SV_EL,F=E.slice(0,3),O='#2a2430',f=lie?0:ph,dy=lie?5:0,hy=lie?9:0;
+  const leg=(x,y,P,up)=>{A.limb(x,y,2.5,x,31.5-up,2.4,P);A.rect(x-2,34-up,5,1,P[0]);A.set(x-1,33-up,E[4]);A.set(x+1,33-up,E[4]);for(let k=-3;k<4;k++){A.set(x+k,35-up,null);}};
+  if(!lie){const F=[E[0],E[0],E[1]];leg(13,26,F,f===2?1:0);leg(27,26,F,f===1?1:0);}
+  A.limb(8,18+dy,.6,5,23+dy,.6,F);A.rect(4,24+dy,2,2,'#6b4430');
+  A.ell(18,20.5+dy,11.5,lie?8:8.6,E,{b:.12});
+  if(lie){A.limb(11,32,2.2,16,32.4,2,E,{ol:E[0]});A.limb(25,32,2.2,30,32.4,2,E,{ol:E[0]});}
+  else{leg(10,27,E,f===1?1:0);leg(23,27,E,f===2?1:0);}
+  /* cloth: follows the round back */
+  for(let x=12;x<=21;x++){const top=Math.round(20.5+dy-(lie?8:8.6)*Math.sqrt(1-Math.pow((x-18)/11.5,2)))-1;A.rect(x,top,1,8,x<14?'#e8506c':'#e8506c');A.set(x,top+8,'#ffd23f');if(x%2)A.set(x,top+9,'#ffd23f');A.set(x,top,'#f4a7b9');}
+  /* trunk, then the big round head over it */
+  if(lie)A.curve([[36,19+hy,2.8],[39,22+hy,2.3],[42,24+hy,1.7],[45,23+hy,1.2]],E,{b:.1});
+  else A.curve([[37,17,2.9],[39.5,21,2.4],[40,25,2],[42,27.4,1.6],[44.6,25.6,1.2]],E,{b:.1});
+  A.ell(32,13.5+hy,8,7.6,E,{b:.2});
+  A.set(31,5+hy,E[1]);A.set(33,5+hy,E[1]);
+  /* ear */
+  A.ell(25.5,14.5+hy,5.6,7,E,{ol:E[0],b:.1});A.ell(25.3,15+hy,3.4,4.8,['#eba3bb','#f4a7b9','#f4a7b9','#f4a7b9',mix('#f4a7b9','#fde4d0',.5)]);
+  /* face */
+  if(lie){A.set(34,14+hy,O);A.rect(35,15+hy,2,1,O);A.set(37,14+hy,O);}
+  else{A.rect(35,12,2,3,O);A.set(35,12,'#fffdf7');}
+  A.rect(33,17+hy,2,1,'#f4a7b9');
+  A.rect(36,20+hy,2,2,'#fffdf7');A.set(38,22+hy,'#fffdf7');});}
 function svFlamingo(m){const P=['#c96f6f','#eba3bb','#f4a7b9','#fde4d0'],D=m?[
 "......................","......................","......................","......................","......................",
 "...............22.....","..............2112....","..............2..2....","....2222.....22..2....","..222233222.22...2....",".2222333322222...2....","122222222222.....2....","11122222221......2....","..111111111......2....","...11111........22....","...0...0.......222....","...0...0.......22k....","...0...0........kk....","...0...0..............","...0...0..............","...0...0..............","...0...0.............."]:[
@@ -30070,6 +30148,7 @@ function render(t){
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
   whimItems(t,skyState().night>.3).forEach(o=>list.push(o));
+  pbItems(t).forEach(o=>list.push(o));   /* the robin with an envelope (10-postbird.js) */
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
@@ -30415,7 +30494,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798193144"></script>
+<script src="config.js?v=1798196468"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30590,7 +30669,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 11:05';
+  const BUILD = '25.12. 12:01';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31596,7 +31675,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 11:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:01';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
