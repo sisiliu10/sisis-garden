@@ -4,10 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, nachts: Duck Dive im eigenen Fenster
-- Sisi: "Ich will dass das Enten Spiel als separate Mini Game Fenster kommt". Die Ente im Pool öffnet jetzt ein Bild über den ganzen Bildschirm: großer Pool, Riesenblume, dahinter die Landschaft aus Bee Flight. Nach jedem Sprung ist es eine andere Tageszeit, "Again" startet die nächste Runde.
-- Zu zweit: Der Freund tippt im selben Garten auch auf die Ente, dann werft ihr abwechselnd im selben Bild.
-- Annahmen: Münzen und Regeln wie vorher; der Schwimmring treibt weiter und ist dafür größer; man muss nicht mehr zum Pool laufen.
+## 25 Dec 2026, nachts: Duck Dive im eigenen Fenster, mit Sprungturm
+- Sisi: "Ich will dass das Enten Spiel als separate Mini Game Fenster kommt", "soll mehr wie Panfu Spiel sein", "Sprungbrett statt Blume". Die Ente im Pool öffnet ein Bild über den ganzen Bildschirm. Du hüpfst auf einem Trampolin und wirfst Saugnapf-Pfeile an den Sprungturm, sie sind die Leiter für die Ente. Oben springt sie vom Sprungbrett in den Schwimmring. So ging Bolly Hop laut panfu.de und panfutimes.de.tl; Bilder, Figuren und Name sind unsere.
+- Nach jedem Sprung hüpfst du schneller und es ist eine andere Tageszeit. Zu zweit: Der Freund tippt im selben Garten auch auf die Ente, dann wechselt ihr euch auf dem Trampolin ab.
+- Annahmen: 12 Pfeile und Münzen wie vorher; den Absprung tippt man selbst; man muss nicht mehr zum Pool laufen.
 
 ## 25 Dec 2026, nachts: Mit Mochi durch den Wald reiten (live)
 - Wunsch von André ("mit meinem Alpaka ausreiten, Sachen erkunden, evtl. mit kleinen Games"), Sisi: "In den Wald einbauen", dann "Yes" zu allen drei Funden im Wechsel. Auf Mochi steht im Garten statt der Tulpe der Knopf "Ride out", der direkt in den Wald führt. Dort tippst du auf dich zum Absteigen und auf Mochi zum Aufsteigen; Freunde sehen dich reiten.
