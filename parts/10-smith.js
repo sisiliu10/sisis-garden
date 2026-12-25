@@ -1,4 +1,4 @@
-/*cb4955c2b2*/
+/*b35a7fb490*/
 
 
 
@@ -44,7 +44,8 @@ const u=(t+f.x*.13)%2.4;if(u<.4){const a=u<.2?1:0,x=f.x+4,y=f.y-10;R(x,y-a,1,1+2
 let smForge=null;
 function smPuff(x,y,n,w){for(let i=0;i<n;i++)wdParts.push({kind:'puff',x:x+(Math.random()-.5)*w,y:y+(Math.random()-.5)*20,vx:(Math.random()-.5)*26,vy:-8-Math.random()*12,age:0,life:.5+Math.random()*.4});}
 function smClang(big){try{crTone(big?1180:940,big?1120:880,.22,.05,'triangle');crTone(2350,2200,.12,.018,'sine');crTone(180,90,.06,.05,'square');}catch(e){}}
-function smGo(){if(!smBuilt()){wdGo(...SM_STAND,smPut);return;}
+function smGo(){if(riding)rdOff();
+if(!smBuilt()){wdGo(...SM_STAND,smPut);return;}
 if(smForge&&Math.hypot(av.x-SM_STAND[0],av.y-SM_STAND[1])<5){smStrike();return;}
 wdGo(...SM_STAND,smStart);}
 
