@@ -510,7 +510,7 @@ def chat_and_panels(pw, chk, device):
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
         c.press(c.btn("Help")); pg.wait_for_timeout(800)
-        chk("? opens help panel", seen(pg.locator("#wSky")) and pg.get_by_role("heading", name="Make a wish").count() == 1)
+        chk("? opens help panel", seen(pg.locator(".wscene")) and pg.get_by_role("heading", name="Make a wish").count() == 1)
         for n in ["Got it", "Close", "×"]:
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
         chk("no Avatar button at the top (the outfit lives in the cottage wardrobe)", not seen(c.btn("Avatar")))
@@ -1051,7 +1051,7 @@ def safety(pw, chk, device):
         if seen(row):
             c.press(row.get_by_role("button", name="Unblock")); pg.wait_for_timeout(300)
             chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
-        c.press(pg.locator("#wSky")); pg.wait_for_timeout(300)
+        c.press(pg.locator(".wscene")); pg.wait_for_timeout(300)
         chk("a tap on the wand opens nothing, also for Sisi", seen(pg.locator("#help")) and pg.locator("#ideasM").count() == 0)
         chk("Sisi has a Wishes button to her admin page", seen(pg.locator("#bWishes")) and pg.locator("#bWishes").get_attribute("href") == "admin.html")
     finally:
