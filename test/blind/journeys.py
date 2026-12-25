@@ -1422,9 +1422,20 @@ def rain_catch(pw, chk, device):
     N = lambda: pg.evaluate("()=>window.__rain()")
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        goto_arcade(c); pg.wait_for_timeout(900)   # the hall's view glides into place first
-        c.point(*pg.evaluate("()=>window.__arcSpot('rain')"))
-        chk(("tap" if c.mobile else "click") + " the rain machine: the game opens", wait_text_fn(pg, lambda: N()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        goto_arcade(c)
+        cabs = (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", [])
+        chk("the arcade has no Rain Catch any more, the other eleven stay", "rain" not in cabs and len(cabs) == 11, str(cabs))
+        pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__garden(92,520)"))
+        chk("your fish are at the grill now", wait_seen(pg, pg.locator("#fishM #aqGrid"), 9000) and pg.locator("#aqGrid .aqf").count() == 9)
+        n = pg.locator("#aqGrid button.grf").count()
+        if n:
+            c.press(pg.locator("#aqGrid button.grf").first); pg.wait_for_timeout(400)
+            chk("a tap on a fish puts it on the grate, the window closes", not seen(pg.locator("#fishM")))
+        else: c.press(pg.locator("#fishM .mx")); pg.wait_for_timeout(400)
+        c.point(*pg.evaluate("()=>window.__garden(146,531)"))
+        chk(("tap" if c.mobile else "click") + " the bucket by the pond: the game opens", wait_text_fn(pg, lambda: N()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
         bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
         chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
         c.press(pg.locator("#arcGo"))
@@ -1445,7 +1456,7 @@ def rain_catch(pw, chk, device):
         pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
         chk("Again starts at zero", wait_text_fn(pg, lambda: N()["st"] == "play" and N()["score"] == 0, 3000))
         c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
-        chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+        chk("the x leads back to the garden", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__sceneNow()") == "garden")
     finally:
         c.close()
 
@@ -1572,7 +1583,7 @@ def arcade_hall(pw, chk, device):
         chk("Map -> Arcade", goto_arcade(c))
         v = pg.evaluate("()=>window.__arcView()")
         nm = pg.locator(".arnames span")
-        chk("every machine has its name under it, all twelve on the screen at once", nm.count() == 13 and all(seen(nm.nth(i)) for i in range(12)), str(nm.all_inner_texts()))
+        chk("every machine has its name under it, all eleven on the screen at once", nm.count() == 12 and all(seen(nm.nth(i)) for i in range(11)), str(nm.all_inner_texts()))
         if c.mobile: chk("on a phone the fair fills the screen down to the buttons at the bottom", v["bottom"] >= .75 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
