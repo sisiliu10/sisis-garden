@@ -553,7 +553,7 @@ def chat_and_panels(pw, chk, device):
         said = pg.evaluate("()=>window.__said")
         chk("no cloud voice set up: asked once, then the device voice only", "one more line" in sent2 and "and another one" not in sent2 and said[-1][0] == "and another one", str(sent2) + str(said[-2:]))
         if c.mobile: c.press(c.btn("Close the chat")); pg.wait_for_timeout(300)
-        c.press(c.btn("Open the chat")); pg.wait_for_timeout(700)
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(1100)   # on a phone the window waits a moment for the keyboard (12-chatview.js)
         chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
