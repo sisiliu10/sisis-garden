@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
+- Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
+- Offen: Ideen für das ganze Zimmer (persönlicher, in Richtung des Spiels "Rooms"), erst als Bilder.
 ## 25 Dec 2026, abends: die Karte ist ein Spaziergang (live)
 - Sisi: "Pls improve style", dann "layout auf handy bitte besser" und fünf Entwürfe; gewählt: "Spaziergang". Die Karte füllt den ganzen Bildschirm: Himmel, Berge, drei Hügel, ein Weg vom Garten hinauf zur Arcade.
 - Passt sich jedem Bildschirm an, am Computer rücken die Orte auseinander. Tag und Nacht hell, nachts leuchten die Fenster; im Dezember Schnee.
