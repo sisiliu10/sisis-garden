@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
+- Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
+- "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
+- "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
+- "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
+- Den Sand unter den Automaten mochte sie nicht: jetzt stehen sie direkt im Gras, mit Blumen am Fuß (ihre Wahl aus dreien, "erstmal das live bringen").
+- Offen: drei ganz neue Richtungen (Himmel, Spielhalle, Sticker) liegen als Bilder bereit.
+- Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
+
 ## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
 - Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
 - Annahme: Verschieben bleibt an derselben Stelle (Beet halten), nur länger. Andere Sachen im Garten heben sich wie bisher.

@@ -2179,8 +2179,9 @@ body.binOn #barB{visibility:hidden}
 /* the arcade's names under the machines and on its sign (Sisi, 24 Dec 2026: titles, but calm) */
 .arnames{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .arnames[hidden]{display:none}
-.arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#c9a6e8}
-.arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #e8506c}
+.arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#4a3830}
+#c{-webkit-tap-highlight-color:transparent}   /* no blue flash over the whole picture on a tap */
+.arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #6e4632}
 /* Doodle Guess on the whole screen (Sisi, 25 Dec 2026): a meadow to every edge, the sheet as big as fits; places come from dLay() */
 #drawM{padding:0;background:#9fc4ef;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--ol:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
 #drawM .gpnl{position:absolute;inset:0;width:100%;height:100%;max-height:none;padding:0;border:0;box-shadow:none;background:none;overflow:hidden;color:#2a2430}
