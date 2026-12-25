@@ -248,6 +248,7 @@ function drawPeerFishing(p,t){
 function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
   const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#82b05a';   /* 2084: a dark rim with a cyan tube, no stones or lily pads */ /*palette:off*/
+  if(theme.ground==='savanna')svPond(cx,cy,rx,ry);else{
   ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':bank);
   ell(cx,cy-1,rx+1,ry+1,NP?'#5cf5ff':'#a06c48'); /*palette:off*/
   ell(cx,cy+2,rx,ry,'#3d8a9c');
@@ -265,8 +266,10 @@ function drawPondBG(r){
     ell(x,y,s+1,Math.max(1,s-2),'#3f8a3a');ell(x,y-1,s,Math.max(1,s-2),'#5aa84a');R(x+1,y-2,2,2,'#4796a8');R(x-s+1,y-1,2,1,'#7cc46a');
     if(theme.lotus&&(i===0||i===3||i===4)){gsLotus(x,y);}
     else if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#f4a7c4');R(x-1,y-4,2,1,'#fcd3e2');R(x-1,y-3,2,1,'#ffe27a');}});
+  }
   if(theme.ground==='courtyard')zhShore(cx,cy,rx,ry);
   // the dock: planks across, two posts in the water
+  if(theme.ground==='savanna'){X.drawImage(svS('dk',svDeckCv),OX+DOCK.x0-2,OY+DOCK.y0-2);return;}
   const dx=OX+DOCK.x0,dw=DOCK.x1-DOCK.x0,dy0=OY+DOCK.y0,dy1=OY+DOCK.y1;
   R(dx,dy1,dw,2,'#2f7080');
   [[dx+1,dy1-3],[dx+dw-4,dy1-3]].forEach(([px,py])=>{R(px,py,3,6,'#5a3a22');R(px,py,1,6,'#7a4e2e');R(px-1,py+6,5,1,'#86c9c9');});
@@ -279,7 +282,7 @@ function drawPond(t){
   if(gsty().ground==='courtyard')zhReflections(POND,t);
   gsFrogs([[-44,7],[-14,17],[16,-6],[42,2],[54,11],[-33,14]].map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
   for(let i=0;i<9;i++){const x=POND.x-56+((i*31+Math.floor(t*5))%112),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
-    if((Math.floor(t*2)+i)%3)R(x,y,3,1,'#7cc0cc');}
+    if((Math.floor(t*2)+i)%3)R(x,y,3,1,gsty().ground==='savanna'?'#f7d3b5':'#7cc0cc');}
   for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;
     const dir=Math.sin(t*.25*(i+1)*.7+i*2.1)>0?-1:1;
     if(i===0&&fish&&(fish.ph==='bite'||(fish.ph==='wait'&&fish.t>fish.wait-1.4))){const k=fish.ph==='bite'?1:clamp((fish.t-(fish.wait-1.4))/1.4,0,1);x+=(fish.bx-x)*k;y+=(fish.by+2-y)*k;}
@@ -292,6 +295,7 @@ const REEDS=[[POND.x-POND.rx+3,POND.y-1,0],   // the left ones stay clear of the
   [POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
 function drawReeds(x,y,i,t){
   if(gsty().npond){const c=i%2?'#a8e0da':'#ee442f';R(x-1,y-14,2,14,'#1d1a22');R(x-1,y-15,2,2,(Math.floor(t*2)+i)%4?c:'#6a3aa0');return;}   /* 2084: little neon posts */ /*palette:off*/
+  if(gsty().ground==='savanna'){svPut(svS('re'+i,()=>svReedCv(i+1)),x,y);return;}
   const n=[5,3,4,3][i];
   for(let k=0;k<n;k++){const rx=x+k*2-n,h=9+((k*5+i*3)%7),sw=Math.round(Math.sin(t*1.3+k+i)*.6);
     R(rx,y-h,1,h,k%2?'#3c8a3a':'#4f9e43');R(rx+sw,y-h,1,1,'#58a84a');

@@ -78,6 +78,7 @@ const FLAME_C={r:'#d9482b',o:'#f28c28',y:'#ffc93c',w:'#fff2b3'};
 function drawFireStones(x,y,front){if(typeof gsty==='function'&&gsty().firepit)return fgFireStones(x,y,front);for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
   const px=Math.round(x+Math.cos(a)*8),py=Math.round(y-1+s*3);R(px-1,py-1,3,2,'#7d7a84');R(px-1,py-1,2,1,'#a6a3ad');R(px-1,py+1,3,1,'#4e4b56');}}
 function drawCampfire(x,y,t,night,still){
+  if(gsty().camp)return svFire(x,y,t);
   if(night&&X===g)nightLight(x,y-1,24+(Math.sin(t*7)>.85?1:0));   // its light lifts the dark round it in two steps (13 Dec 2026)
   drawFireStones(x,y,false);
   R(x-6,y-3,5,2,'#6a3e24');R(x+1,y-3,5,2,'#7a4a2c');R(x-2,y-4,4,2,'#8a5530');R(x-6,y-3,1,1,'#d8a76a');R(x+5,y-3,1,1,'#d8a76a');
@@ -101,7 +102,7 @@ function drawStick(seat,stage,t){
   R(mx,my,3,3,c);R(mx,my+2,3,1,d);R(mx,my,1,1,shade(c,.15));
   if(stage===3){const f=Math.floor(t*9)%2;R(mx+1,my-1-f,1,1,'#ff8a3a');R(mx+(f?0:2),my-1,1,1,'#ffc93c');}
 }
-function onFire(lx,ly){if(!hereOwns('fire'))return false;return Math.abs(lx-FIRE.x)<10&&ly>FIRE.y-20&&ly<FIRE.y+3;}
+function onFire(lx,ly){if(!hereOwns('fire'))return false;const c=gsty().camp;return Math.abs(lx-FIRE.x)<(c?SV_SEAT+10:10)&&ly>FIRE.y-(c?24:20)&&ly<FIRE.y+(c?7:3);}
 function fireSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='garden'&&p.cf)s.add(p.cf[0]);});return s;}
 function goFire(){
   if(fireSeat!==null){fireEat();return;}
@@ -151,7 +152,7 @@ function toyItems(t,night){
   if(hereOwns('gun')){const [x,y]=GUN_AT,free=!gun&&!livePeers().some(p=>p.scene==='garden'&&p.bb);L.push({y,d:()=>drawGunCrate(x,y,free)});}
   if(hereOwns('fire')){
     L.push({y:FIRE.y,d:()=>drawCampfire(FIRE.x,FIRE.y,t,night)});
-    FIRE_SEATS.forEach(([x,y],i)=>L.push({y:y-1,d:()=>drawLogSeat(x,y,i?-1:1)}));
+    FIRE_SEATS.forEach(([x,y],i)=>L.push({y:y-1,d:()=>gsty().camp?svChair(x,y):drawLogSeat(x,y,i?-1:1)}));
     const sit=(seat,look,stage,blink)=>{const [x,y]=FIRE_SEATS[seat];
       L.push({y,d:()=>drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink})});
       L.push({y:FIRE.y+.5,d:()=>drawStick(seat,stage,t)});};

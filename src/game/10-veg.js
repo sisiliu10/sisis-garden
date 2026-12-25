@@ -248,6 +248,7 @@ window.__trees=()=>TREES.map(q=>q.foot);
 function farmTreesDraw(L){
   const theme=gsty().ground;
   if(!gsIsTheme(theme)&&theme!=='courtyard'&&!gsty().lamps&&FARM_TREES==='none')return;
+  if(theme==='savanna'){treeAdd(...SV_TREE,svSlideTree);treeAdd(14,672,()=>svBaobabAt(14,672));L=L.filter(q=>!(q[0]===34&&q[1]===638)&&!(q[0]===3&&q[1]===628)&&!(q[5]&&q[0]<40&&q[1]>655&&q[1]<675)&&(Math.abs(q[0]-120)<140||svOpen(q[0],q[1])));}   /* the baobab where the apple tree is */
   const apple=q=>q[0]===34&&q[1]===638;   /* the old apple tree beside the harvest stand, with four big apples */
   const one=([x,y,r,w,o,b],i)=>{
     if(theme==='courtyard'){
@@ -273,7 +274,7 @@ function farmLandscape(win){
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/(['courtyard','gothic'].includes(gsty().ground)?480:90));i++){
     const x=Math.floor(grass()*BW)-OX,y=604+Math.floor(grass()*(WORLD_H-608));
     const c=grass()<.5?'#74bd64':'';   /* calmer lawn (Sisi, 15 Dec 2026: "Rasen schöner, keine komischen Striche"): half the tufts, one soft green */
-    if(c){const cc=(NEONF||gsIsTheme(gsty().ground))?gsty().lawn[2]:c;R(x,y,1,2,cc);R(x+2,y,1,2,cc);R(x+1,y+1,1,1,cc);}if(0){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    if(c&&gsty().ground!=='savanna'){const cc=(NEONF||gsIsTheme(gsty().ground))?gsty().lawn[2]:c;R(x,y,1,2,cc);R(x+2,y,1,2,cc);R(x+1,y+1,1,1,cc);}if(0){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
   }
   function trail(x,y,w,h){
     R(x,y,w,h,'#dab78c');
@@ -511,7 +512,7 @@ function farmGarden(t,nb){
 }
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
-  const C=VG_STYLE,plots=vgHere().p,nb=vgBeds();
+  const C=gsty().bed==='thorn'?SV_SOIL:VG_STYLE,plots=vgHere().p,nb=vgBeds();
   farmGarden(t,nb); // paths always sit behind the beds, including during a drag
   if(vgSel.length&&!vgM.classList.contains('show')&&!(travelTouch&&travelTouch.sel))vgSel=[];   /* the card closed (×, a tap beside): let go */
   VBEDS.forEach(({x0:x,y0:y},k)=>{
@@ -601,9 +602,9 @@ function vgStkBounds(k){if(vgStkBox[k])return vgStkBox[k];const [rows,pal]=VEG_S
   return vgStkBox[k]={x0,x1,y1};}
 function vgStkDraw(k,cx,by){const [rows,pal]=VEG_STK[k],b=vgStkBounds(k),ox=cx-Math.round((b.x0+b.x1)/2),oy=by-b.y1;
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(c)R(ox+x,oy+y,1,1,c);}));}
-function vgMound(px,py){if(gsty().bed==='lattice'){ell(px,py,6,2,'#6b4430');ell(px,py-1,5,2,'#a06c48');return;}if(gsty().bed==='iron'){ell(px,py-1,6,2,'#361c19');R(px-4,py,8,1,'#6f3928');return;}const C=VG_STYLE;R(px-6,py,13,1,C.shade);R(px-5,py-1,11,1,C.earth);R(px-4,py-1,3,1,C.glint);R(px-5,py+1,11,1,C.deep);}
+function vgMound(px,py){if(gsty().bed==='lattice'){ell(px,py,6,2,'#6b4430');ell(px,py-1,5,2,'#a06c48');return;}if(gsty().bed==='iron'){ell(px,py-1,6,2,'#361c19');R(px-4,py,8,1,'#6f3928');return;}const C=gsty().bed==='thorn'?SV_SOIL:VG_STYLE;R(px-6,py,13,1,C.shade);R(px-5,py-1,11,1,C.earth);R(px-4,py-1,3,1,C.glint);R(px-5,py+1,11,1,C.deep);}
 function vgPlant1(k,p,px,py){
-  const C=gsty().bed==='lattice'?{earth:'#a06c48',shade:'#4a3830',glint:'#dfa868'}:gsty().bed==='iron'?{earth:'#783e2b',glint:'#ae633b',shade:'#351a18'}:VG_STYLE;
+  const C=gsty().bed==='lattice'?{earth:'#a06c48',shade:'#4a3830',glint:'#dfa868'}:gsty().bed==='iron'?{earth:'#783e2b',glint:'#ae633b',shade:'#351a18'}:gsty().bed==='thorn'?SV_SOIL:VG_STYLE;
   if(p<.15){R(px-4,py-1,9,2,C.earth);R(px-3,py-2,7,1,C.earth);R(px-2,py-2,3,1,C.glint);R(px-4,py+1,9,1,C.shade);return;}   // just sown: a little mound, lit on top
   vgMound(px,py);   // the soil heaped round the stem
   if(p<1){vgBedArt(p<.5?'sprout':'young',px,py-1,1);return;}
@@ -643,7 +644,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   if(stand)return;
   /* 13 Dec 2026, night (Sisi: "die Kiste daneben bitte schöner"): a wooden harvest crate to match the beds: dark weathered
      slats with gaps, sandy post caps, the harvest heaped up over the rim, a paper tag on a nail, grass against its foot */
-  const OL='#3b2a22',L=x-13,W=26;R(L+2,y,W,2,'#5f9a50');R(L+W,y-10,2,11,'#5f9a50');   /* shadow, down and to the right */
+  const OL='#3b2a22',L=x-13,W=26;{const sc=gsty().ground==='savanna'?'#b98a5a':'#5f9a50';R(L+2,y,W,2,sc);R(L+W,y-10,2,11,sc);}   /* shadow, down and to the right */
   R(L,y-15,W,5,OL);R(L+1,y-14,W-2,1,'#6e4632');R(L+1,y-13,W-2,2,'#4a3830');   /* the open top: the back slat's inside, the dark inside */
   [L,L+W-3].forEach(c=>{R(c,y-16,3,2,OL);R(c+1,y-15,1,1,'#c99b5c');});   /* the back posts' tops */
   /* what's inside heaps up over the rim: one round piece per vegetable (up to ten), in the colours of what you have */
@@ -659,9 +660,9 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   R(L+6,y-8,3,1,'#6e4632');R(L+15,y-5,3,1,'#6b4430');R(L+10,y-2,4,1,'#6b4430');   /* grain */
   [L,L+W-3].forEach(c=>{R(c,y-11,3,11,OL);R(c+1,y-10,1,9,'#6e4632');R(c+1,y-11,1,1,'#dab78c');R(c+1,y-10,1,1,'#c99b5c');R(c+1,y-6,1,1,OL);R(c+1,y-3,1,1,OL);});   /* front posts with sandy caps, two nails */
   R(L-1,y-8,1,3,'#caa476');R(L-2,y-7,1,1,'#caa476');R(L+W,y-8,1,3,'#caa476');R(L+W+1,y-7,1,1,'#caa476');   /* rope handles */
-  R(L-2,y-1,1,2,'#4f9e43');R(L-1,y-3,1,4,'#3c8a3a');R(L+7,y-1,1,2,'#5c9a3c');R(L+8,y-2,1,3,'#3c8a3a');R(L+19,y,1,1,'#3c8a3a');R(L+20,y-1,1,2,'#4f9e43');   /* grass tufts */
+  if(gsty().ground!=='savanna'){R(L-2,y-1,1,2,'#4f9e43');R(L-1,y-3,1,4,'#3c8a3a');R(L+7,y-1,1,2,'#5c9a3c');R(L+8,y-2,1,3,'#3c8a3a');R(L+19,y,1,1,'#3c8a3a');R(L+20,y-1,1,2,'#4f9e43');}   /* grass tufts */
   /* no number on it (Sisi, 13 Dec 2026: "sieht nicht schön aus"): the heap shows what's inside, the crate's card counts */
-  if(winterOn())vgSnow(x-12,y-10,24,true);
+  if(gsVisualWinter(winterOn(),gsty()))vgSnow(x-12,y-10,24,true);
 }
 /* the farm's building is a red barn (Sisi, 14 Dec 2026: "the same house twice in the same garden makes no sense"; out of
    four proposals she picked the classic one): seen from the front, a gambrel gable (steep below, shallow on top) with a
@@ -746,7 +747,7 @@ function vgLotSign(P){const c=String(VBED_COST[vgBeds()]),w=lotNumW(c),y=P.y0+(V
   for(const q of [l+4,l+W-7]){R(q-1,y+12,6,2,'#2f7a3a');R(q,y+5,3,8,OL);R(q+1,y+5,1,7,'#a06c48');}
   R(l+1,y-7,W-2,13,OL);R(l,y-6,W,11,OL);R(l+1,y-6,W-2,11,'#dab78c');R(l+1,y-6,W-2,1,'#f6ead2');R(l+1,y+4,W-2,1,'#c99b5c');
   lotArt(LOT_COIN,L,y-4,{k:VEG_K,y:'#ffd23f',w:'#f6ead2',o:'#f2a03a'});lotNum(L+9,y-3,c,'#4a3830');
-  if(winterOn())R(l+1,y-8,W-2,2,'#ffffff');}
+  if(gsVisualWinter(winterOn(),gsty()))R(l+1,y-8,W-2,2,'#ffffff');}
 function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
   [...str].forEach((ch,k)=>{const f=F[ch];if(!f)return;for(let i=0;i<15;i++)if(f[i]==='1')R(x+k*4+i%3,y+Math.floor(i/3)-1,1,1,VEG_K);});}
 
