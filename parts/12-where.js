@@ -1,4 +1,4 @@
-/*e23b269414*/
+/*ecf386f119*/
 
 
 
@@ -45,7 +45,7 @@ const near=whTick.near,F=ckFree(),r=document.documentElement,u=parseFloat(getCom
 if(started&&near&&near.size){
 const top=F?F.top+SAT+4:SAT+12+u*.75+6,bot=F?F.bot-64:innerHeight-SAB-12-u*1.05-6,used=[];
 livePeers().filter(p=>near.has(p.id)&&p.scene===scene&&(scene!=='house'||p.hr===hroom)).slice(0,WH_MAX).forEach(p=>{
-let [x,y]=scrXY(scene,p.x,p.y-14);y+=chatShift;const vt=F?F.top:0,vb=F?F.bot:innerHeight,m=6*S;
+let [x,y]=scrXY(scene,p.x,p.y,14);y+=chatShift;const vt=F?F.top:0,vb=F?F.bot:innerHeight,m=6*S;
 if(whGlide&&whGlide.id===p.id)whGlideTick(p,y,now);
 if(x>-m&&x<innerWidth+m&&y>vt-m+SAT&&y<vb+m-SAB)return;
 const dir=y<=vt-m+SAT?'u':y>=vb+m-SAB?'d':x<0?'l':'r';keep.add(p.id);

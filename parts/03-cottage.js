@@ -1,4 +1,4 @@
-/*8e1c98a610*/
+/*39ca77ed34*/
 
 const ISLE_OFF=true;
 const BURGER_OFF=true;
@@ -42,11 +42,11 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks();
 
 av.swim=false;av.jump=null;
 scene='house'; hroom=0; kSeat=null; roomOrigin(); try{Sfx.door();}catch(e){}
-av.x=RM_CX; av.y=194; av.back=true; av.target=null; av.water=0; deskSit=false;
+rmFront(); [av.x,av.y]=rmXY(RM_DU,RM_N-7); av.back=true; av.target=null; av.water=0; deskSit=false;
 closePanel(); editing=false;
 worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
-cat.x=RM_CX+12; cat.y=186;
-shiba.x=RM_CX-16;shiba.y=184;shiba.mode='walk';shiba.tx=RM_CX-24;shiba.ty=178;shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
+[cat.x,cat.y]=rmXY(RM_DU+4,RM_N-18);
+[shiba.x,shiba.y]=rmXY(RM_DU-11,RM_N-12);shiba.mode='walk';[shiba.tx,shiba.ty]=rmXY(RM_DU-22,RM_N-14);shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
 }
 function exitHouse(){
 scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
@@ -76,10 +76,10 @@ if(hroom===3){treeUpdate(dt,t);return;}
 if(hroom===4){forestUpdate(dt,t);return;}
 if(hroom===5){cafeUpdate(dt,t);return;}
 if(hroom===6){barnUpdate(dt,t);return;}
-if(av.y>206){exitHouse();return;}
+const [avU,avV]=rmUV(av.x,av.y);if(avV>RM_N+2){exitHouse();return;}
 deskSpot();
 houseNear=null; let bd=1e9;
-const door=av.y>188&&Math.abs(av.x-RM_CX)<18;
+const door=avV>90&&Math.abs(avU-RM_DU)<11;
 if(!door)for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.pc==='pin'?14:22)&&d<bd){bd=d;houseNear=o;}}
 if(rmBarOn)setPrompt(null);
 else if(houseNear) setPrompt(houseNear.label,'E');
@@ -105,7 +105,7 @@ document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();};
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k);window.__sceneNow=()=>scene;
-window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S];
+window.__room=(x,y)=>{[x,y]=rmEye(x,y);return [(RX+x)*S,(RY+y)*S];};
 function goScene(k){if(k==='island'&&ISLE_OFF)return;if(voy){voy=null;document.body.classList.remove('voyaging');}
 if(k==='map'){openMap();return;}
 if(k==='groups'){openGroups();return;}
@@ -137,7 +137,7 @@ if(!promptEl.classList.contains('pin'))promptEl.classList.add('pin');
 const w=promptEl.offsetWidth,h=promptEl.offsetHeight;
 promptEl.style.left=Math.round(clamp(sx-w/2,6,Math.max(6,innerWidth-w-6)))+'px';promptEl.style.top=Math.round(clamp(sy-h-8,48+SAT,Math.max(48+SAT,innerHeight-h-70-SAB)))+'px';}
 promptEl.onclick=()=>{
-if(scene==='house'){ if(hroom===4)forestAct(); else if(houseNear) houseNear.act(); else if(!hroom) rmGo(RM_CX,194,()=>{av.target={x:RM_CX,y:209};}); }
+if(scene==='house'){ if(hroom===4)forestAct(); else if(houseNear) houseNear.act(); else if(!hroom) rmOut(); }
 else if(scene==='island') isleAct();
 else if(scene==='thought') gxAct();
 else if(scene==='group') grpAct();
