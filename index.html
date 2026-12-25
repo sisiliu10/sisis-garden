@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10430],["09-cuelume.js",10516],["09-sound.js",12568],["10-play.js",12909],["10-fish.js",13532],["10-dogsheet.js",13982],["10-shiba.js",13984],["10-coins.js",14043],["10-paths.js",14973],["10-potion.js",15103],["10-car.js",15375],["10-toys.js",15747],["10-zoo.js",15927],["10-whimsy.js",16336],["10-veg.js",16699],["10-gift.js",17826],["10-hearts.js",17886],["10-letter.js",17952],["10-postbird.js",18147],["10-travel.js",18215],["10-flora.js",18407],["10-lawn.js",18610],["10-alpaca.js",18758],["03-barn.js",18989],["10-folk.js",19203],["10-town.js",19244],["10-serve.js",19383],["10-burger.js",19669],["10-house.js",21166],["10-style.js",21488],["10-safari.js",23080],["10-cave.js",23375],["10-arcade.js",23617],["10-bee.js",23828],["10-crush.js",24018],["10-twofold.js",24304],["10-claw.js",24607],["10-booth.js",24792],["10-coop.js",24939],["10-egg.js",25380],["10-hive.js",25492],["11-sfx.js",25645],["12-compost-chat.js",25940],["12-safety.js",26103],["12-pinboard.js",26193],["12-records.js",26272],["12-polish.js",26316],["12-likes.js",26493],["12-levels.js",26616],["12-juice.js",26740],["12-portal.js",26960],["12-first.js",27049],["13-loop.js",27173]],"gl":3,"b":30472};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10430],["09-cuelume.js",10516],["09-sound.js",12568],["10-play.js",12909],["10-fish.js",13532],["10-dogsheet.js",13982],["10-shiba.js",13984],["10-coins.js",14043],["10-paths.js",14973],["10-potion.js",15103],["10-car.js",15375],["10-toys.js",15747],["10-zoo.js",15927],["10-whimsy.js",16336],["10-veg.js",16699],["10-gift.js",17826],["10-hearts.js",17886],["10-letter.js",17952],["10-postbird.js",18147],["10-travel.js",18215],["10-flora.js",18407],["10-lawn.js",18610],["10-alpaca.js",18758],["03-barn.js",18989],["10-folk.js",19203],["10-town.js",19244],["10-serve.js",19383],["10-burger.js",19669],["10-house.js",21166],["10-style.js",21488],["10-safari.js",23080],["10-cave.js",23375],["10-arcade.js",23617],["10-bee.js",23828],["10-crush.js",24027],["10-twofold.js",24313],["10-claw.js",24616],["10-booth.js",24801],["10-coop.js",24948],["10-egg.js",25389],["10-hive.js",25501],["11-sfx.js",25654],["12-compost-chat.js",25949],["12-safety.js",26112],["12-pinboard.js",26202],["12-records.js",26281],["12-polish.js",26325],["12-likes.js",26502],["12-levels.js",26625],["12-juice.js",26749],["12-portal.js",26969],["12-first.js",27058],["13-loop.js",27182]],"gl":3,"b":30481};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798196637',
+      release: 'garden@1798196695',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196637'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196695'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -26587,11 +26587,13 @@ const beeHeads=BEE_FL.map(F=>[0,1,2,3,4].map(o=>beeArt(27,27,x=>{
   P.forEach(q=>beeDisc(x,q[0],q[1],r,F.p[2]));P.forEach(q=>beeDisc(x,q[0]*.94+13*.06,q[1]*.94+13*.06-.4,r-.9,F.p[1]));P.forEach(q=>{if(q[0]+q[1]<27)beeDisc(x,q[0]*.94+13*.06,q[1]*.94+13*.06-.6,r-1.8,F.p[0]);});
   beeDisc(x,13,13,F.hr*k+.6,F.h[1]);beeDisc(x,12.4,12.4,F.hr*k-.6,F.h[0]);})));
 const beeLeaf=beeArt(13,8,x=>{[[2,5,9],[1,4,9],[2,3,8],[4,2,6]].forEach(q=>beeR(x,q[0],q[1],q[2],1,'#6f9f4a'));beeR(x,2,5,8,1,'#3c8a3a');beeR(x,5,2,4,1,'#8fd17c');beeR(x,3,4,6,1,'#3c8a3a');});
-/* wisteria: blossoms in a cluster that gets thinner towards its tip */
-const beeWist=[['#c9a6e8','#8fa0d6','#6a3aa0'],['#f4a7b9','#eba3bb','#b97a8c'],['#ffffff','#eef3f2','#cfd6da']].map(C=>beeArt(23,38,x=>{
-  const S=[[5,9],[9,9],[13,8],[17,7],[21,6],[25,4],[29,3],[33,1]];S.forEach(([y,w],i)=>{beeR(x,11-w,y-2,w*2+1,4,C[2]);const n=Math.max(1,Math.round(w*2/5));
-    for(let k=0;k<=n;k++){const a=w<2?11:Math.round(11-w+(k+(i%2?.5:0))*(w*2/n));if(a>12+w)continue;beeDisc(x,a,y+1,2.2,C[2]);beeDisc(x,a,y,1.7,C[1]);beeR(x,a-1,y-1,2,2,C[0]);}});
-  beeR(x,6,0,11,3,'#5c9a3c');beeR(x,4,2,5,2,'#3c8a3a');beeR(x,14,2,5,2,'#3c8a3a');}));
+/* the hanging flower: one big bell with a flared, scalloped rim, ribs and golden stamens (Sisi, 25 Dec 2026: clusters looked like grapes) */
+const beeBell=[['#f7d3b5','#f4a7b9','#eba3bb','#b97a8c'],['#fffdf7','#c9a6e8','#8fa0d6','#6a3aa0'],['#ffffff','#fffdf7','#eef3f2','#cfd6da']].map(C=>beeArt(27,30,x=>{
+  beeR(x,12,22,1,5,'#f2a03a');beeR(x,14,22,1,5,'#f2a03a');beeR(x,11,26,2,2,'#ffd23f');beeR(x,14,26,2,2,'#ffd23f');                    // stamens
+  const W=[4,5,6,6,7,7,7,7,8,8,8,9,9,10,11,11];W.forEach((w,i)=>{const y=5+i;beeR(x,13-w,y,w*2+1,1,C[1]);beeR(x,13+Math.round(w*.45),y,w-Math.round(w*.45)+1,1,C[2]);beeR(x,13+w-1,y,2,1,C[3]);if(i>1&&i<13)beeR(x,13-w+2,y,2,1,C[0]);});
+  [[4,21],[10,22],[16,22],[22,21]].forEach(([a,y],k)=>{beeDisc(x,a,y,2.6,C[k<2?1:2]);beeR(x,a-1,y+2,3,1,C[3]);});                       // the rim's petals
+  beeR(x,9,10,1,10,C[2]);beeR(x,16,10,1,10,C[3]);
+  beeR(x,9,2,9,3,'#5c9a3c');beeR(x,7,4,3,3,'#5c9a3c');beeR(x,12,4,3,4,'#5c9a3c');beeR(x,17,4,3,3,'#3c8a3a');beeR(x,10,2,4,1,'#8fd17c');beeR(x,12,0,3,2,'#3c8a3a');}));
 
 /* ---------- the bee: wings up, middle, down; nose up, level, down (its columns slide, so pixels stay whole) ---------- */
 const beeSprite=[-1,0,1,2].map(tilt=>[0,1,2,3].map(wing=>beeArt(28,30,x=>{
@@ -26626,8 +26628,10 @@ function beeWorld(m,W,H,sat){
       for(let a=0;a<W;a++){const c=rgb[t*16>BEE_BAY[(y&3)*4+(a&3)]+.5?i+1:i],p=(y*W+a)*4;im.data[p]=c[0];im.data[p+1]=c[1];im.data[p+2]=c[2];im.data[p+3]=255;}}
     x.putImageData(im,0,0);
     if(P.night){const r=rng(11);for(let i=0;i<W*gy/900;i++){const a=Math.floor(r()*W),b=sat+22+Math.floor(r()*(gy-130-sat));if(i%4)beeR(x,a,b,1,1,'#f6ead2');else{beeR(x,a-1,b,3,1,'#f6ead2');beeR(x,a,b-1,1,3,'#f6ead2');}}}
-    const sx=Math.round(W*.72),sy=[Math.round(gy*.36),Math.round(gy*.45),gy-62,sat+56][m];
-    if(P.night){const c=beeCv(24,24),q=c.getContext('2d');beeDisc(q,11,12,10,'#f6ead2');q.globalCompositeOperation='destination-out';beeDisc(q,16,9,8,'#1d1a22');x.drawImage(c,sx-11,sy-12);}else{beeDisc(x,sx,sy,m?13:9,m===2?'#f2d16b':'#fffdf7');beeDisc(x,sx,sy,m?11:7,m===2?'#f6ead2':'#ffd23f');}});
+    const sx=Math.round(W*.72),sy=[Math.round(gy*.36),Math.round(gy*.45),gy-56,sat+56][m];
+    if(P.night){const c=beeCv(24,24),q=c.getContext('2d');beeDisc(q,11,12,10,'#f6ead2');q.globalCompositeOperation='destination-out';beeDisc(q,16,9,8,'#1d1a22');x.drawImage(c,sx-11,sy-12);}else if(m===2){beeDisc(x,sx,sy,15,'#f2d16b');beeDisc(x,sx-1,sy-2,12,'#f6ead2');}   // evening: big, low, behind the mountains
+    else{for(let b=-17;b<=17;b++)for(let a=-17;a<=17;a++){const r=Math.hypot(a,b),k=Math.atan2(b,a)/Math.PI*4,t=Math.abs(k-Math.round(k))*2;if(r<16.5-t*7.5)beeR(x,sx+a,sy+b,1,1,'#f2a03a');}   // eight pointed rays that grow out of the disc
+      beeDisc(x,sx,sy,9,'#ffd23f');beeDisc(x,sx,sy,6,'#f2d16b');}});
   o.clouds=[[44,15,[[10,10,5],[19,7,7],[29,8,6],[36,11,4]]],[30,11,[[7,7,4],[15,5,5],[23,7,3.4]]]].map(([w,h,D])=>beeStrip(w+2,h+2,x=>{
     D.forEach(q=>beeDisc(x,q[0],q[1],q[2],P.cl[2]));D.forEach(q=>beeDisc(x,q[0],q[1]-1,q[2]-.4,P.cl[1]));D.forEach(q=>beeDisc(x,q[0]-1,q[1]-2,q[2]-1.6,P.cl[0]));x.clearRect(0,h-2,w+2,4);beeR(x,D[0][0]-3,h-3,D[D.length-1][0]-D[0][0]+6,1,P.cl[2]);}));
   const wave=(n,...q)=>i=>q.reduce((s,[a,k,p])=>s+a*Math.sin(i/n*Math.PI*2*k+p),0);
@@ -26653,6 +26657,7 @@ function beeWorld(m,W,H,sat){
 }
 const beeMask=[...Array(17)].map((_,n)=>{const c=beeCv(4,4),x=c.getContext('2d');x.fillStyle='#1d1a22';BEE_BAY.forEach((b,i)=>{if(b<n)x.fillRect(i&3,i>>2,1,1);});return c;});
 
+const beeBubble=beeStrip(39,39,x=>{for(let b=-19;b<=19;b++)for(let a=-19;a<=19;a++){const r=Math.hypot(a,b);if(r>=16.6&&r<19)beeR(x,19+a,19+b,1,1,r<17.6?'#fffdf7':r<18.2||a+b<0?'#ffd23f':'#f2a03a');}beeR(x,8,9,3,2,'#fffdf7');beeR(x,7,11,2,3,'#fffdf7');});
 const BEE_TRAIL=['#e8506c','#f2a03a','#ffd23f','#fffdf7'];
 const BEE={
   full:true,ownHud:true,quiet:true,minW:130,minH:200,W:130,H:281,sat:0,hud(){},
@@ -26660,7 +26665,7 @@ const BEE={
   world(m){return this.worlds[m]||(this.worlds[m]=beeWorld(m,this.W,this.H,this.sat));},
   bx(){return Math.min(110,Math.floor(this.W*.3));},gy(){return this.H-BEE_GROUND;},
   reset(){this.y=Math.round((this.H-BEE_GROUND+this.sat+BEE_CROWN)/2);this.vy=0;this.t=0;this.road=0;this.cols=[];this.speed=63;this.wing=0;this.bits=[];this.drops=[];this.wasps=[];this.trail=[];this.n=0;this.mid=this.y;
-    this.passed=0;this.honey=0;this.rush=0;this.safe=0;this.end=this.bx()+60;
+    this.passed=0;this.honey=0;this.rush=0;this.end=this.bx()+60;
     this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;this.fill();if(arcState==='idle')this.front();},
   begin(){this.tap();},
   /* what the first card says: only your best, if you have one */
@@ -26670,7 +26675,7 @@ const BEE={
     if(++this.passed%10===0){this.from=this.mood;this.mood=(this.mood+1)%BEE_SKIES.length;this.fade=0;}},
   puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(20+arcRnd()*22),vy:Math.sin(a)*(20+arcRnd()*22)-14,t:.45+arcRnd()*.3,c:C[i%C.length]});}},
   fill(){while(this.end<this.W+130)this.add();},
-  add(){   // the next pair: a flower from below, blossoms from above, never too far from the last gap, honey on the way there
+  add(){   // the next pair: a flower from below, a bell from above, never too far from the last gap, honey on the way there
     const n=this.n++,gap=Math.max(52,82-n*1.2),lid=this.sat+BEE_CROWN,gy=this.gy(),top=lid+20+gap/2,bot=gy-30-gap/2,c=(top+bot)/2,r=Math.min(20+n*5,55,(bot-top)/2);
     const m=clamp(c-r+arcRnd()*r*2,this.mid-58,this.mid+58),wasp=n>=12&&n%3===0,D=(wasp?142:96)+arcRnd()*22,x0=this.end,k0=this.mid;
     this.end+=D;this.mid=m;this.cols.push({x:this.end,m,gap,sw:n>=6&&n%2===0?Math.min(13,5+n*.4):0,ph:arcRnd()*6,g:m-gap/2,b:m+gap/2,done:false,o:0,k:Math.floor(arcRnd()*BEE_FL.length),w:Math.floor(arcRnd()*3),f:arcRnd()<.5});
@@ -26689,9 +26694,11 @@ const BEE={
       this.phT+=dt;if(this.phT<.12)return true;const fl=this.gy()-3;this.vy+=420*dt;this.y+=this.vy*dt;
       if(this.y>fl){this.y=fl;this.vy=this.vy>90?-this.vy*.35:0;}return this.phT<1.1;}
     this.t+=dt;const bx=this.bx(),rush=this.rush>0,want=(63+Math.min(50,this.passed*1.5))*(rush?1.9:1);this.speed+=(want-this.speed)*Math.min(1,dt*6);
-    if(rush){this.rush=Math.max(0,this.rush-dt);this.honey=Math.ceil(this.rush*2);if(!this.rush){this.honey=0;this.safe=1.3;}}else this.safe=Math.max(0,this.safe-dt);
+    if(rush){this.rush-=dt;this.honey=Math.max(0,Math.ceil(this.rush*2));   // it ends only with free air ahead: with the bubble the bee is safe, without it never (Sisi, 25 Dec 2026: "Biene stirbt nicht?")
+      if(this.rush<=0){const near=q=>q.x>bx-16&&q.x<bx+80;if(this.cols.some(near)||this.wasps.some(q=>!q.off&&near(q)))this.rush=.001;else{this.rush=0;for(let i=0;i<14;i++){const k=i/7*Math.PI;this.bits.push({x:bx+Math.cos(k)*17,y:this.y-2+Math.sin(k)*17,vx:Math.cos(k)*46,vy:Math.sin(k)*46-12,t:.5,c:i%2?'#ffd23f':'#fffdf7'});}buzz('tap');try{Sfx.bub();}catch(e){}   // the bubble pops
+        if(this.y>this.gy()-34)this.vy=-117;}}}
     const d=this.speed*dt;this.road+=d;this.end-=d;this.vy=Math.min(260,this.vy+345*dt);this.y+=this.vy*dt;
-    const lid=this.sat+BEE_CROWN+3,strong=rush||this.safe>0;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
+    const lid=this.sat+BEE_CROWN+3,strong=rush;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
     if(strong&&this.y>this.gy()-6){this.y=this.gy()-6;this.vy=-130;}   // in the rush it bounces off the grass
     this.trail.forEach(q=>q.x-=d);this.trail=this.trail.filter(q=>q.x>-4);if(rush)this.trail.push({x:bx-8,y:this.y});else if(this.trail.length)this.trail.splice(0,2);
     this.cols.forEach(c=>{c.x-=d;if(c.sw){const m=c.m+Math.sin(this.t*1.7+c.ph)*c.sw;c.g=m-c.gap/2;c.b=m+c.gap/2;}
@@ -26702,7 +26709,7 @@ const BEE={
     this.wasps=this.wasps.filter(w=>{w.x-=d;if(w.off){w.off+=dt;w.x+=170*dt;w.y-=150*dt;return w.off<1.2;}w.y=w.m+Math.sin(this.t*2+w.ph)*w.a;
       if(rush&&Math.abs(w.x-bx)<20&&Math.abs(w.y-this.y)<24){w.off=.01;this.puff(w.x,w.y,['#ffd23f','#ffffff'],8);buzz('tap');try{Sfx.hop();}catch(e){}}return w.x>-14;});
     this.fill();
-    const hit=!strong&&(this.y>this.gy()-4||this.cols.some(c=>Math.abs(c.x-bx)<10&&(this.y-4<c.g||this.y+4>c.b))||this.wasps.some(w=>!w.off&&Math.abs(w.x-bx)<12&&Math.abs(w.y-this.y)<9));
+    const hit=!strong&&(this.y>this.gy()-4||this.cols.some(c=>{const a=Math.abs(c.x-bx),y=this.y;return y-4<c.g&&a<(y+4>c.g-22?14:10)||y+4>c.b&&a<(y-4<c.b+16?12:10);})||this.wasps.some(w=>!w.off&&Math.abs(w.x-bx)<12&&Math.abs(w.y-this.y)<9));
     if(hit){this.ph='fall';this.phT=0;this.shake=.22;this.vy=-95;this.puff(bx,this.y,['#ffd23f','#fffdf7'],8);buzz('double');try{Sfx.drop();}catch(e){}}
     return true;
   },
@@ -26716,9 +26723,9 @@ const BEE={
   layer(fn){const x=arcX;if(this.fade>=1)return fn.call(this,x,this.mood);fn.call(this,x,this.from);const t=this.tmp.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,this.W,this.H);fn.call(this,t,this.mood);
     t.globalCompositeOperation='destination-in';t.fillStyle=t.createPattern(beeMask[Math.floor(this.fade*16)],'repeat');t.fillRect(0,0,this.W,this.H);x.drawImage(this.tmp,0,0);},
   column(c){const x=arcX,a=Math.round(c.x),g=Math.round(c.g),b=Math.round(c.b),gy=this.gy(),o=Math.round(c.o*4);
-    for(let y=0;y<g-34;y++){const s=Math.round(Math.sin(y*.16+c.k)*1.4);x.fillStyle=BEE_INK;x.fillRect(a-2+s,y,5,1);x.fillStyle='#5c9a3c';x.fillRect(a-1+s,y,2,1);x.fillStyle='#3c8a3a';x.fillRect(a+1+s,y,1,1);}
-    for(let y=g-52,i=0;y>this.sat;y-=19,i++)this.leaf(a,y,i%2);
-    x.drawImage(beeWist[c.w],a-11,g-36);
+    for(let y=0;y<g-26;y++){const s=Math.round(Math.sin(y*.16+c.k)*1.4);x.fillStyle=BEE_INK;x.fillRect(a-2+s,y,5,1);x.fillStyle='#5c9a3c';x.fillRect(a-1+s,y,2,1);x.fillStyle='#3c8a3a';x.fillRect(a+1+s,y,1,1);}
+    for(let y=g-44,i=0;y>this.sat;y-=19,i++)this.leaf(a,y,i%2);
+    x.drawImage(beeBell[c.w],a-13,g-28);
     beeR(x,a-2,b+16,5,gy-b-12,BEE_INK);beeR(x,a-1,b+16,2,gy-b-12,'#5c9a3c');beeR(x,a+1,b+16,1,gy-b-12,'#3c8a3a');
     for(let y=b+27,i=c.f?1:0;y<gy-8;y+=17,i++)this.leaf(a,y,i%2);
     const pop=c.o>0&&c.o<1?Math.round(Math.sin(c.o*Math.PI)*3):0;x.drawImage(beeHeads[c.k][o],a-13-pop,b-3-pop,27+pop*2,27+pop*2);},
@@ -26733,7 +26740,8 @@ const BEE={
     this.trail.forEach((q,i)=>{if(!i)return;const p=this.trail[i-1],a=Math.round(p.x),w=Math.max(1,Math.round(q.x)-a);BEE_TRAIL.forEach((c,k)=>beeR(x,a,q.y-6+k*3,w,3,c));});   // a ribbon of honey behind the bee
     this.bits.forEach(b=>beeR(x,b.x,b.y,b.t>.25?2:1,b.t>.25?2:1,b.c));
     const y=Math.round(this.y+(idle?Math.sin(this.clock*2.6)*5:0)),tilt=idle?0:fall?2:this.vy<-30?-1:this.vy>150?2:this.vy>70?1:0,wing=fall?3:this.wing>.08?0:[0,1,2,1][Math.floor(this.clock*22)%4];
-    if(!(this.safe>0&&!this.rush&&Math.floor(this.clock*12)%2))x.drawImage(beeSprite[tilt+1][wing],bx-13,y-15);
+    if(this.rush>0&&(this.rush>1.2||Math.floor(this.clock*10)%2))x.drawImage(beeBubble,bx-19,y-21);   // the honey bubble: safe; it flickers before it bursts
+    x.drawImage(beeSprite[tilt+1][wing],bx-13,y-15);
     if(fall&&this.phT>.2)for(let i=0;i<3;i++){const a=this.clock*6+i*2.1,sx=Math.round(bx+Math.cos(a)*10),sy=Math.round(y-13+Math.sin(a)*3);beeR(x,sx-1,sy,3,1,'#ffd23f');beeR(x,sx,sy-1,1,3,'#ffd23f');}
     if(arcState==='play'){const full=this.rush>0,up=full?Math.round(Math.abs(Math.sin(this.clock*9))*2):0;x.drawImage(beeJar[clamp(this.honey,0,10)],5,this.sat+5-up);}
     x.restore();
@@ -26742,6 +26750,7 @@ const BEE={
 ARC_GAMES.bee=BEE;
 /* for the tests: what is going on, and a hand on the next gap */
 window.__beeHoney=n=>{BEE.honey=clamp(n,0,9);BEE.drops.push({x:BEE.bx()+2,y:BEE.y});};
+window.__beeWall=()=>{const c=BEE.cols.find(c=>c.x>BEE.bx());c.x=BEE.bx()+30;c.sw=0;c.g=BEE.H-60;c.b=BEE.H-30;};
 window.__bee=()=>({open:arcK==='bee',st:arcState,score:arcScore,ph:BEE.ph,y:BEE.y,w:BEE.W,h:BEE.H,mood:BEE.mood,honey:BEE.honey,rush:BEE.rush,n:BEE.passed,gap:(BEE.cols||[]).filter(c=>c.x>BEE.bx()-11).map(c=>[c.g,c.b,c.x-BEE.bx()])[0]||null});
 /* ================= Office Crush: kiss your crush at work while nobody is looking (full screen since 25 Dec 2026, Sisi) =================
    Hold (mouse, finger or space) to lean over and kiss, let go before someone looks. A week at the office, a day is CR_DAY
@@ -30467,7 +30476,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798196637"></script>
+<script src="config.js?v=1798196695"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30642,7 +30651,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 12:03';
+  const BUILD = '25.12. 12:04';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31648,7 +31657,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:03';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:04';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
