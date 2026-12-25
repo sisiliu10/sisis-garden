@@ -101,12 +101,7 @@ function goFish(){
   if(riding)dismount();
   av.run=false;fishPickSpot();
   if(atSpot()){castLine();return;}
-  const onto={x:FSPOT.x,y:FSPOT.y,onArrive:castLine}, top={x:FSPOT.x,y:DOCK.y0-4,onArrive:()=>{av.target=onto;}};
-  if(onDock(av.x,av.y)){av.target=onto;return;}
-  if(av.y>POND.y-POND.ry-2){ // beside or below the pond: walk around it first
-    const sx=av.x<POND.x?POND.x-POND.rx-9:POND.x+POND.rx+9;
-    av.target={x:sx,y:av.y,onArrive:()=>{av.target={x:sx,y:POND.y-POND.ry-8,onArrive:()=>{av.target=top;}};}};return;}
-  av.target=top;
+  gGo(FSPOT.x,FSPOT.y,castLine);   /* from beside or below the pond with a leap (10-leap.js) */
 }
 function castLine(){
   if(scene!=='garden'||fish)return;

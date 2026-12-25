@@ -1,4 +1,4 @@
-/*3ddbde0b24*/
+/*fa5d0012dd*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -224,6 +224,7 @@ else if(scene==='thought'){gxAct();e.preventDefault();}
 else if(scene==='group'){grpAct();e.preventDefault();}
 else if(fish){if(!e.repeat)fishTap();e.preventDefault();}
 else if(atSpot()){castLine();e.preventDefault();}
+else if(leapKey())e.preventDefault();
 else if(active&&!editing){logPlant=active;submitLog();e.preventDefault();}
 else if(promptEl.dataset.on){goToDoor();e.preventDefault();}
 }
@@ -235,7 +236,7 @@ let lastTap={t:0,x:0,y:0};
 
 
 let tapBuf=null;
-const tapBusy=()=>!!(slide||fling||(scene==='house'&&hroom===4&&typeof wdSw!=='undefined'&&wdSw));
+const tapBusy=()=>!!(slide||fling||av.hop&&av.hop.leap||(scene==='house'&&hroom===4&&typeof wdSw!=='undefined'&&wdSw));
 function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
@@ -250,10 +251,11 @@ function gardenDown(e){
 if(voy||pth)return;
 if(!lvGestBox.hidden){lvGestHide();return;}
 if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}
-if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
+if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
+tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
 pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
 if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
-if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8)));return;}
+if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
 if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
 if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
 if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -311,7 +313,7 @@ if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;
 if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
 if(hit){av.target=besideTarget(hit);return;}
 if(!gsty().camp&&Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){gGo(FOUNT.x,FOUNT.y+(drive?22:16));return;}
-{const [tx,ty]=treeFront(clamp(lx,-OX+6,CW+OX-6),clamp(ly,145,WORLD_H-6));
+{const [tx,ty]=treeFront(clamp(lx,-OX+6,CW+OX-6),clamp(gsty().fence==='lattice'?ly:hedgeTap(lx,ly),145,WORLD_H-6));
 if(gsty().fence==='lattice'){
 
 if(ty>=399&&ty<416){gGo(120,av.y<408?424:394);return;}

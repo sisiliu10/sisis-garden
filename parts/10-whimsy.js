@@ -1,4 +1,4 @@
-/*885ba49b91*/
+/*a60cb12313*/
 
 
 
@@ -11,6 +11,7 @@ let climb=null;
 
 
 function gGo(tx,ty,cb){
+if(leapWay(tx,ty,cb))return;
 if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
 rigPlan=rigPlanMake();try{
 if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
