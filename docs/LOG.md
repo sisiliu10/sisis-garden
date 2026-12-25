@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
+- Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).
+- Gilt für iOS-Icon, Startbild der App, Homescreen-Icons der Webseite und den Browser-Tab. Version 1.0 liegt noch mit der alten Blume bei Apple, das neue Icon kommt mit dem nächsten Build.
+
 ## 25 Dec 2026, abends: die Karte ist eine echte Landkarte (live)
 - Sisi: "i want the map that opens to be a real map and not a beige rectangle". Der beige Kasten ist weg: ein aufgefaltetes Kartenblatt mit Knicken, gedrucktem Rand, rotem Titelband, Kompassrose mit Linien übers Meer, Schiff und (wo Platz ist) Wal. Es klappt beim Öffnen auf.
 - Eine rote Nadel zeigt, wo du bist (statt "you"), die Namen stehen ohne Kasten direkt auf der Karte. Am Computer füllt sie fast den ganzen Bildschirm. Insel und Orte sind unverändert.
