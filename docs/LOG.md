@@ -5,17 +5,17 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-<<<<<<< HEAD
 ## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (Entwurf, wartet auf "live")
 - Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
 - "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
 - "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
 - "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
 - Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
-=======
+
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
 - Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
 - Offen: Ideen für das ganze Zimmer (persönlicher, in Richtung des Spiels "Rooms"), erst als Bilder.
+
 ## 25 Dec 2026, abends: die Karte ist ein Spaziergang (live)
 - Sisi: "Pls improve style", dann "layout auf handy bitte besser" und fünf Entwürfe; gewählt: "Spaziergang". Die Karte füllt den ganzen Bildschirm: Himmel, Berge, drei Hügel, ein Weg vom Garten hinauf zur Arcade.
 - Passt sich jedem Bildschirm an, am Computer rücken die Orte auseinander. Tag und Nacht hell, nachts leuchten die Fenster; im Dezember Schnee.
@@ -25,7 +25,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "how would you improve lower nav bar and upper nav bar", nach Vorher-nachher-Bildern "yes". Oben, was du hast: Level mit Balken und Münzen auf kleinen Schildern, Freunde mit der Zahl, wie viele online sind, Dekorieren, Menü (Musik, Hilfe). Unten, was du tust: vier gleich große Knöpfe, Chat, Laden, Pflanzen, Karte.
 - Im Wald liegt alles in einem Korb: antippen zeigt den Inhalt, beim Sammeln, Jagen und Werfen erscheint kurz nur das Neue. Auf Besuch steht dort das Häuschen nach Hause.
 - Annahmen: die grüne Zahl führt wie vorher der Punkt zur Inselkarte; solange der Chat am Handy offen ist, gehört ihm die untere Reihe.
->>>>>>> origin/main
 
 ## 25 Dec 2026, abends: schneller ernten
 - Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
@@ -93,6 +92,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "same for rain catch" (ganzer Bildschirm, mehr Spaß). Neu gebaut mit dem Vollbild von Bee Flight: der eigene Avatar trägt einen Glaseimer, man sieht das Wasser steigen.
 - Neu: Tropfen fallen in Figuren (Schlange, Treppe, Turm), Serien zählen doppelt und dreifach, voller Eimer = Sonne, Regenbogen und sechs Sekunden bunte Tropfen, ein Teil der Wiese blüht auf, ein Herz kommt zurück. Grimmige Hagelkörner weicht man aus. Danach kommt der nächste Schauer in einer neuen Tageszeit und schneller. Am Ende landet der Eimer auf dem Kopf.
 - Annahmen: alte Rekorde bleiben stehen (die neuen Punkte fallen höher aus), Münzen wie bisher höchstens 30 am Tag aus der Arcade.
+
 ## 25 Dec 2026, vormittags: Honey Maze auf dem ganzen Bildschirm
 - Sisi: "same for honey maze" (ganzer Bildschirm, "should be more fun to play"). Baut auf dem Vollbild von Bee Flight auf.
 - Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
