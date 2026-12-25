@@ -2492,6 +2492,17 @@ def veg_swipe(pw, chk, device):
         y = spot(0)[1]; x = spot(1)[0]
         pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 2, y - 60, steps=6); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("an up or down swipe on the bed still scrolls, nothing gets marked", sel() == [] and not V()["open"], str(sel()))
+        # ripe: one sideways swipe harvests everything it crosses (Sisi, 25 Dec 2026: "schneller ernten")
+        pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(1200)
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x0 + 1, y0 - 60, steps=4); pg.mouse.up(); pg.wait_for_timeout(900)
+        chk("an up or down swipe from a ripe plot harvests nothing", V()["crate"] == {}, str(V()["crate"]))
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1200)
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x2, y2, steps=2)
+        chk("a quick sideways swipe over ripe plots harvests all of them, finger still down", V()["crate"].get("radish") == 3 and not any(V()["plots"][3:6]), str(V()))
+        pg.mouse.up(); pg.wait_for_timeout(400)
+        chk("letting go opens nothing", not V()["open"] and sel() == [], str(sel()))
     finally:
         c.close()
 
@@ -2548,7 +2559,7 @@ def veg(pw, chk, device):
         pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(500)
         chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
         pg.wait_for_timeout(2800); c.point(*spot(0))
-        chk("you walk over, grab it and pull (Sisi, 14 Dec 2026)", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__vgPull()") or {}).get("ph") == "pull", 6000), str(pg.evaluate("()=>window.__vgPull()")))
+        chk("you walk over, grab it and pull (Sisi, 14 Dec 2026)", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__vgPull()") or {}).get("ph") in ("pull", "snap", "yay"), 6000), str(pg.evaluate("()=>window.__vgPull()")))
         chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
         chk("no text in the garden (Sisi, 15 Dec 2026): the harvest line +1 Radish is kept but never shown", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000) and not pg.locator(".vgsay").is_visible())
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
