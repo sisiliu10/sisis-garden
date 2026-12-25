@@ -151,6 +151,7 @@
   }
   function msgFit() { fitLines(gMsg, 16, 12); const n = document.querySelector('#gCode .gnote'); if (n) fitLines(n, 13, 11); }
   addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
+  try { document.fonts.addEventListener('loadingdone', () => { countFit(); msgFit(); }); } catch (e) {}   // measured before the pixel font was there, the banner's end was cut off
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
     if (counted || !sbRef()) return; counted = true;
@@ -1231,11 +1232,11 @@
     const inv = inviteCode() || KEEPER;
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
     if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
-      console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
+      console.warn('[garden] invite only', error); return ['No email went out.', 'Try again in a minute.']; }
     // Supabase refuses a new email that comes too soon: the last one still works, but nothing new went out, so the resend
     // must not say "New code sent!" (13 Dec 2026)
     if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return 'soon'; }
-    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
+    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['No email went out.', 'Too many this hour.'] : /invalid|validate/i.test((error.code || '') + ' ' + (error.message || '')) ? ['No email went out.', 'Check the address.'] : ['No email went out.', 'Try again in a minute.']; }
     setSent(email); return '';
   }
   /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
@@ -1272,7 +1273,8 @@
   gResend.addEventListener('click', async e => {
     e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
     gSay('Sending…'); const bad = await sendMail(codeEmail);
-    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.'])); tickResend();
+    gHead(bad && bad !== 'soon');
+    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.', gChip(codeEmail)])); tickResend();
   });
   // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
   // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
@@ -1289,11 +1291,15 @@
     c.append(email.slice(0, i), gAt(), email.slice(i + 1));
     return c;
   }
+  // no "You've got mail!" over a mail that never went out
+  const gHead = failed => { gate.querySelector('.gh').textContent = failed ? 'No mail yet' : 'You\u2019ve got mail!'; };
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
+    gHead(false);
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; $('gAlt').hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
+    // web.de, GMX and co. really have a folder called "Unbekannt": it stands in quotes, as the name it is (25 Dec 2026)
     const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt).' : 'Check your spam folder.';
+    $('gNoteT').textContent = spamy ? 'Look in \u201cUnbekannt\u201d and \u201cSpam\u201d.' : 'Check your spam folder.';
     if (note) gSay(...note);
     else gSay('I sent a login code to', gChip(email));
     tickResend();

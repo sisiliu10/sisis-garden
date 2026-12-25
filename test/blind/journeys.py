@@ -1826,6 +1826,7 @@ def password_login(pw, chk, device):
         chk("Delete account asks once more first", seen(c.btn("Tap again: all gone")) and not pg.evaluate("()=>(window.__ai||[]).some(b=>b&&b.kind==='delete-me')"))
         c.press(c.btn("Tap again: all gone")); pg.wait_for_timeout(1200)
         chk("the second tap asks the server to delete the account", pg.evaluate("()=>sessionStorage.getItem('delme')==='1'"))
+        pg.route("**/auth/v1/settings", lambda r: r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body='{"external":{"apple":true}}'))
         pg.goto(BASE + "?u=out")
         em = pg.get_by_placeholder("your@email.com")
         chk("the login screen is one email field and one button", wait_seen(pg, em, 8000) and pg.locator("#gate input[type=password]").count() == 0
@@ -1837,6 +1838,7 @@ def password_login(pw, chk, device):
         tok = pg.locator("#gBoxes")
         chk("the code step: 'You’ve got mail!' and six boxes for the 6-digit code (Supabase Email OTP Length)", wait_seen(pg, tok, 4000) and pg.evaluate("()=>!!window.__otp")
             and pg.locator("#gBoxes .gbx").count() == 6 and pg.locator("#gTok").get_attribute("maxlength") == "6" and seen(pg.get_by_text("You’ve got mail!")))
+        chk("no other sign-in button between the text and the code boxes (25 Dec 2026)", not seen(pg.locator("#gApple")) and not seen(pg.locator("#gAlt")))
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
         chk("the cursor is in the code field by itself", wait_text_fn(pg, lambda: pg.evaluate("()=>document.activeElement.id==='gTok'"), 2000))   # it gets there after 50 ms, a person never types sooner
@@ -1860,7 +1862,10 @@ def password_login(pw, chk, device):
         pg.wait_for_timeout(1300); pg.locator("#gResend").click(); pg.wait_for_timeout(600)
         chk("a resend Supabase refuses does not claim a new code went out", "Not sent yet." in pg.locator("#gMsg").inner_text(), pg.locator("#gMsg").inner_text())
         pg.evaluate("()=>{window.__otpErr=null;localStorage.removeItem('garden-sent')}"); pg.wait_for_timeout(1300); pg.locator("#gResend").click(); pg.wait_for_timeout(600)
-        chk("a resend that goes out says so", "New code sent!" in pg.locator("#gMsg").inner_text(), pg.locator("#gMsg").inner_text())
+        chk("a resend that goes out says so, and to which address", "New code sent!" in pg.locator("#gMsg").inner_text() and pg.locator("#gMsg .gmail").text_content().strip() == "noa@x", pg.locator("#gMsg").inner_text())
+        pg.evaluate("()=>{window.__otpErr={message:'Error sending confirmation email',code:'unexpected_failure'};localStorage.removeItem('garden-sent')}"); pg.wait_for_timeout(1300); pg.locator("#gResend").click(); pg.wait_for_timeout(600)
+        chk("a mail the server could not send is said honestly", "No email went out." in pg.locator("#gMsg").inner_text() and "got mail" not in pg.locator("#gate .gh").inner_text().lower(), pg.locator("#gMsg").inner_text())
+        pg.evaluate("()=>{window.__otpErr=null}")
         pg.locator("#gTok").focus()
         pg.keyboard.type("123456"); pg.wait_for_timeout(1500)
         chk("all six typed digits go in by themselves", pg.evaluate("()=>(window.__vo||[]).some(o=>o.token==='123456')"))
