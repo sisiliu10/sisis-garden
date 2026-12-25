@@ -119,7 +119,7 @@ function abedSleep(t){const id=abedKind(),own=gsty(),mochi=!own.city&&!['gszh','
 /* the z's over him (Sisi, 25 Dec 2026: the old ones "nicht gut"): white, each a size bigger, one after the other up to the side, never over each other */
 const SLP_Z=[['zzzz','..z.','.z..','zzzz'],['zzzzz','...z.','..z..','.z...','zzzzz'],['zzzzzz','zzzzzz','...zz.','..zz..','.zz...','zzzzzz','zzzzzz']],SLP_AT=[[0,0],[6,-10],[14,-22]];
 function slpZs(x,y,t){const c=t%5;SLP_Z.forEach((a,n)=>{if(c<n*.9||c>4.3)return;const up=Math.floor(t*1.2+n)%2,[dx,dy]=SLP_AT[n];
-  a.forEach((row,j)=>{const i=row.indexOf('z');R(x+dx+i,y+dy-a.length+j-up,row.lastIndexOf('z')-i+1,1,'#fffdf7');});});}
+  a.forEach((row,j)=>{const i=row.indexOf('z');R(x+dx+i,y+dy-a.length+j-up,row.lastIndexOf('z')-i+1,1,gsty().id==='gswinter'?'#7a90c2':'#fffdf7');});});}
 window.__abed=()=>({k:abedKind(),x:ABED.x,y:ABED.y,in:abedIn(),nap:alpNapping(alpHere()),at:window.__garden(ABED.x,ABED.y-4)});   /* tests */
 function alpDrawHere(t){if(abedIn()&&!alpGagOn()){abedSleep(t);alpCareFX(Math.round(alp.x),Math.round(alp.y));return;}
   const st=alpHere(),bed='hay',nap=alpNapping(st)&&!alpGagOn();
