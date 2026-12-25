@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, mittags: der Garten lädt schneller (live)
+- Sisi: "Warum growing the garden … am Anfang so lange laden", "Manchmal kommt da auch andere font". Nach jeder neuen Version lädt das Handy die ganze Seite neu (1,04 MB gepackt, am 23. Dez. noch 0,91), erst danach kamen Supabase und zwei Nachfragen nacheinander.
+- Gebaut: Kommentare bleiben aus der fertigen Seite (jetzt 0,85 MB), Supabase und `config.js` laden parallel, die Kennung der Gärtnerin merkt sich das Gerät, die Schrift des Ladetexts steckt in der Seite.
+- Sisi: "Soll generell nicht so lange laden". Alle Orte gemessen: nur der Wald hing beim ersten Betreten (1,4 s, am Rechner gemessen), jetzt 0,6 s. Der Abstand zum Bach wird erst ausgerechnet, wo er gebraucht wird; der Wald sieht genau gleich aus.
+- Geprüft: Spielcode vorher und nachher mit esbuild verkleinert, Zeichen für Zeichen gleich.
+
 ## 25 Dec 2026, mittags: ruhigerer Wald (live)
 - Sisi: "Do u think forest looks too messy?" und "Yo" zu fünf Punkten: am Rand nur noch Tanne und runder Baum, dunkler; halb so viele Pilze, Farne, Steine, Blätter und Moos, in Gruppen; Schnee nur auf den großen alten Kronen; ein Hauptweg (zur Liane nur Trittsteine); eine Meldung zur Zeit (`wdOneBubble`, `wdHush`).
 - An den Beeren stehst du jetzt auf der Seite der Lichtung, damit man dich sieht. Alte Eichen, Kiefern, krumme Stämme, Lager und Bach bleiben.

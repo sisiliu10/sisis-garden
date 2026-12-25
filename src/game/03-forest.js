@@ -27,8 +27,8 @@ function wdStr(){if(wdStrP)return wdStrP;const A=wdCurve(WD_STREAM,16),P=[];let 
 function wdStrDist(x,y){let d=1e9;const P=wdStr();for(let i=0;i<P.length;i+=3){const q=P[i],e=Math.hypot(q.x-x,q.y-y)-q.hw;if(e<d)d=e;}return d;}
 // how far to the water (below 0: in it); kept in a map inside the forest, because walking asks all the time
 function wdStreamD(x,y){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=WD_W||y>=WD_H)return wdStrDist(x,y);
-  if(!wdStrG){wdStrG=new Int8Array(WD_W*WD_H);for(let j=0;j<WD_H;j++)for(let i=0;i<WD_W;i++)wdStrG[j*WD_W+i]=clamp(Math.round(wdStrDist(i,j)),-60,120);}
-  return wdStrG[y*WD_W+x];}
+  if(!wdStrG)wdStrG=new Int8Array(WD_W*WD_H).fill(127);   // 127: not asked yet. Filled as you go (25 Dec 2026): all at once froze the first step into the forest
+  const i=y*WD_W+x;if(wdStrG[i]===127)wdStrG[i]=clamp(Math.round(wdStrDist(x,y)),-60,120);return wdStrG[i];}
 const wdStreamY=x=>{const P=wdStr();let a=0,b=P.length-1;while(a<b){const m=a+b>>1;if(P[m].x<x)a=m+1;else b=m;}return P[a].y;};
 // the log bridge (you cross it upwards); the liana: ground line under it, its length, how far back you swing (rad), the height of the branch
 const WD_BR={x:192,y:524,hw:11,l:21},WD_VG=470,WD_L=56,WD_TH=.84,WD_HV=WD_L+35;

@@ -26,6 +26,8 @@ login: Supabase. Email: Resend.
 - `index.html` is built, never edit it. `python3 build.py` builds `index.html`, `version.txt` and the CrazyGames version
   (`dist/`, not committed; `docs/CRAZYGAMES.md`). It stops when a top-level name is declared twice: game files share one
   scope, so give every function a place-specific name.
+- Fast start (25 Dec 2026): the build takes the comments out (`tools/strip_comments.py`, line breaks stay for Sentry), Supabase and `config.js` are preloaded in the head,
+  the keeper's id is remembered on the device (`garden-owner`), Silkscreen is inside the page (`__SILK__`) so the loading text never shows another font. Every push makes every player download the page again (~850 KB): bundle small changes.
 - CrazyGames version: `src/solo.js` stands in for Supabase (no login, saved in CrazyGames Data or the browser), `SOLO`
   and `PLAT` in the game. Anything needing an account or other players is hidden there (`.solo`, `if(!SOLO)`) or works
   alone. Ads only through `PLAT`, off until `GARDEN_ADS` in `build.py`. Sisi uploads portal builds.
