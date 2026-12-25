@@ -1875,7 +1875,7 @@ def serve(pw, chk, device):
         c.close()
 
 
-# --- a gift in a friend's mailbox: one thing from your crate a day; the friend's game takes it into the crate (15 Dec 2026) ---
+# --- a gift in a friend's mailbox: sending is out since 25 Dec 2026, older gifts still arrive in the crate ---
 def friend_gift(pw, chk, device):
     import json
     now = int(time.time() * 1000)
@@ -1894,13 +1894,9 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and things to write", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher"], str(g))
-        c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
-        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
-        chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
-        chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
-        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher"], str(G(pg)))
+        chk("friend's mailbox: only Letter and Picture, nothing from the crate", g["open"] and g["cells"] == ["Letter", "Picture"], str(g))
+        c.press(pg.locator("#giftCard .amc[aria-label=Picture]")); pg.wait_for_timeout(800)
+        chk("Picture opens the drawing pad", seen(pg.locator("#mailM .ltrpad")))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1956,23 +1952,19 @@ def friend_letter(pw, chk, device):
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there
-    c = ctx({"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"t": "Come fishing tonight?", "at": now - 60000}]}}); pg = c.pg
+    c = ctx({"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"g": "picnic", "t": "Sunday?", "at": now - 90000}, {"t": "Come fishing tonight?", "at": now - 60000}]}}); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
-        chk("home: André's letter is found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 1, 6000), str(L(pg)))
+        chk("home: André's letters are found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2, 6000), str(L(pg)))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new", has_text="André")))
         c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
         chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
         chk("no Reply in your own mailbox", pg.locator("#mailM .ltrstk[aria-label=Reply]").count() == 0)
-        pg.evaluate("()=>window.__ltrWrite('uid-andre','v')"); pg.wait_for_timeout(500)
-        c.press(pg.locator("#mailM .ltrstk[aria-label=Picnic]")); pg.wait_for_timeout(400)
-        pg.fill("#ltrNote", "Sunday?")
-        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
-        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
-        e = (row or {}).get("l", [{}])[-1]
-        chk("a voucher for real life: picnic with a note, in her own row", e.get("g") == "picnic" and e.get("t") == "Sunday?", str(row)[:200])
+        c.press(pg.locator("#mailM .mlback", has_text="All letters")); pg.wait_for_timeout(400)
+        c.press(pg.locator("#mailM .mlt", has_text="André").nth(1)); pg.wait_for_timeout(600)
+        chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
     finally:
         c.close()
 

@@ -48,6 +48,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Es landet nach etwa 10 Sekunden neben dir, wartet und fliegt wieder weg. Ein Tipp zeigt "Letter" und "Picture", auch im eigenen Garten.
 - Annahmen: höchstens einmal in drei Stunden pro Freund, gar nicht, wenn man der Person heute schon geschrieben hat; beim Freund auch, wenn er schläft; nur im Garten, nicht im Café oder Wald.
 
+## 25 Dec 2026, vormittags: Briefkasten beim Freund nur noch Letter und Picture
+- Sisi (Bild vom Menü an Andrés Briefkasten): "Here only Letter or Picture please". Geschenke aus der Kiste und Gutscheine kann man nicht mehr schicken.
+- Annahme: schon verschickte Geschenke und Gutscheine kommen weiter an und lassen sich öffnen, nichts Gespeichertes ist gelöscht.
+
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
