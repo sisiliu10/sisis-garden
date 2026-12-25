@@ -103,7 +103,7 @@ if len(sys.argv) > 1:
             if row:
                 for j, r in enumerate(lie):
                     for q, ch in enumerate(r):
-                        if ch in lc: put(9 + q, 8 + j, lc[ch])
+                        if ch in lc: put(9 + q, 6 + j, lc[ch])
             for (x, y), c in fr.items(): put(x, y, c)
     im.resize((im.width * 5, im.height * 5), 0).save(sys.argv[1])
 else:
