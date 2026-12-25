@@ -12,6 +12,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
 - Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
 
+## 25 Dec 2026, vormittags: Bee Flight, Honigblase
+- Sisi: "Warum kann ich manchmal gegen so Ding & Biene stirbt nicht?" Nach dem Honigrausch gab es 1,3 s versteckten Schutz, in dem die Biene nur blinkte. Jetzt fliegt sie im Rausch in einer Honigblase; Blase = sicher, ohne Blase endet jede Berührung mit Blüte oder Stiel die Runde. Der Rausch endet nur, wenn vor ihr frei ist. Blütenränder zählen genauer. Blätter zählen nicht.
+
+## 25 Dec 2026, vormittags: Bee Flight, Glockenblumen statt Trauben
+- Sisi: "diese Trauben sehen weird aus / Sonne". Von oben hängen jetzt Glockenblumen (rosa, lila, weiß), die Sonne ist gemalt mit Strahlen statt Scheibe mit weißem Ring, abends geht sie hinter den Bergen unter.
+
 ## 25 Dec 2026, vormittags: Office Crush auf dem ganzen Bildschirm
 - Sisi: "same for office crush" (ganzer Bildschirm, "should be more fun to play"). Das Büro ist neu gemalt und füllt Handy und Computer; auf dem Handy sitzt der Chef oben, ihr unten.
 - Neu: eine Arbeitswoche statt eines Tages. Montag nur der Chef, Dienstag die Praktikantin, Mittwoch die Katze (verrät nichts, zählt doppelt) und der Chef tut nur so, Donnerstag Stromausfall mit Taschenlampe, Freitag Rundgang; danach schneller. Drei Herzen statt sofort vorbei, volle Herzleiste = Love Rush (5 s, das ganze Büro ist verliebt), "Phew!" für Loslassen im letzten Moment.
