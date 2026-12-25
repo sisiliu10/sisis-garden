@@ -1935,6 +1935,32 @@ body.binOn #prompt{visibility:hidden}
 @keyframes binPop{0%{transform:translateY(24px)}100%{transform:none}}
 @keyframes binGulp{0%{transform:scale(1.2,.8)}50%{transform:scale(.9,1.12)}100%{transform:none}}
 
+/* ---- the room's bar: Walls, Floor, Things, Colours (03-room.js, Sisi 25 Dec 2026) ---- */
+#rmBar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:7;box-sizing:border-box;width:min(366px,calc(100% - 20px));padding:6px 10px 12px;font-family:'Pixelify Sans',monospace;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+#rmBar[hidden]{display:none}
+@media (min-width:1180px){#rmBar{margin:auto 0!important;top:0;bottom:0;margin:auto 0;height:fit-content}}
+.rmt{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rmt button{min-height:44px;padding:0 4px;border:0;background:none;font:500 18px/24px 'Pixelify Sans',monospace;color:#8a5a36;cursor:pointer}
+.rmt .on{color:#2a2430;box-shadow:inset 0 -9px 0 #fffdf7,inset 0 -12px 0 #f4a7b9}
+.rmt .rmx{width:40px;font-size:30px;color:#2a2430}
+.rmg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 0;height:146px;align-content:center}
+.rmg[data-k=Things]{grid-template-columns:repeat(5,1fr)}.rmg[data-k=Colours]{grid-template-columns:repeat(6,1fr)}
+.rmc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;height:68px;padding:0 0 4px;border:0;background:none;color:inherit;font:500 14px/16px 'Pixelify Sans',monospace;cursor:pointer}
+.rmc canvas,.rmc img{image-rendering:pixelated;transition:transform .12s steps(2)}
+.rmc img{width:54px;height:54px}
+.rmg[data-k=Walls] canvas{width:52px;height:56px}.rmg[data-k=Floor] canvas{width:84px;height:52px;margin-bottom:8px}
+.rmg:not([data-k=Things]) .on :is(canvas,img){transform:translateY(-4px)}
+.rmg:not([data-k=Things]) .on{box-shadow:inset 0 -3px 0 #f4a7b9}
+.rmg[data-k=Things] .on .rmw{box-shadow:0 3px 0 #f4a7b9}
+.rmc:active{transform:translateY(1px)}
+.rmp{display:flex;align-items:center;gap:3px;font-style:normal}
+.rmn{grid-column:1/-1;margin:0;text-align:center;font-size:18px}
+body.rmon :is(#barB,.chatbar,#chatWin,#prompt){display:none!important}
+body.binOn #rmBar{visibility:hidden}
+/* the room's furniture on stickers keeps its own size */
+.stT canvas.rmst{width:auto;height:auto;max-width:64px;max-height:56px;margin:auto 0 0}
+.stFly.rmst{width:auto!important;height:auto!important}
+
 /* ---- your island, likes and views (12-likes.js, Sisi 15 Dec 2026) ---- */
 .isl canvas{width:96px;height:64px}
 .isl .ilk{display:flex;align-items:center;gap:3px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:14px;color:#fffdf7;text-shadow:0 1px 0 #1e4e7a,1px 0 0 #1e4e7a,-1px 0 0 #1e4e7a,0 -1px 0 #1e4e7a}

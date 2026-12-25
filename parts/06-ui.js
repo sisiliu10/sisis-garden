@@ -1,4 +1,4 @@
-/*8b5776680a*/
+/*d2fb7c86e0*/
 const labelsEl=document.createElement('div'); worldEl.appendChild(labelsEl);
 const signMine=document.createElement('div'); signMine.className='sign mine'; signMine.textContent='YOUR GARDEN'; signMine.hidden=true; worldEl.appendChild(signMine);
 signMine.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();hideHomeHint(true);goHome();});
@@ -250,6 +250,7 @@ persist(); rebuildLabels(); refreshChrome();
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
 if(!home||visiting) return;
+if(scene==='house'&&hroom===0){if(rmBarOn)rmShut();else rmOpen();return;}
 document.getElementById('aArr').hidden=true;
 storedMenu();
 addM.classList.add('show');

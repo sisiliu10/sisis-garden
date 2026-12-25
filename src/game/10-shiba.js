@@ -5,7 +5,7 @@
 // hops and wags when you pet it, and looks sad when nobody petted it for a while.
 const dogImg=new Image();dogImg.src=DOG_SHEET;
 const shiba={x:60,y:140,tx:60,ty:140,dir:-1,mode:'idle',next:0,t:0,hop:0,heart:0,wagT:0,eatT:0,after:null,run:false};
-const BOWL={x:46,y:200};
+const BOWL={x:54,y:172};
 function shibaHere(){return scene==='house'&&(visiting?visiting.id===OWNER_ID:(isOwner||myId===OWNER_ID));}
 function dogKey(k){return 'shiba-'+k+'-'+(myId||'me');}
 function dogGet(k){try{return localStorage.getItem(dogKey(k));}catch(e){return null;}}
@@ -27,8 +27,8 @@ function shibaUpdate(dt){
   // next thing to do: eat if the bowl is full, nap on the rug, come over to you, or trot somewhere
   const r=Math.random();D.run=false;D.after=null;D.mode='walk';
   if(bowlFull()&&r<.2){D.tx=BOWL.x+12;D.ty=BOWL.y;D.after='eat';}
-  else if(r<.35){D.tx=96;D.ty=121;D.after='sleep';}
-  else if(r<.6&&!napping){D.tx=clamp(av.x+(av.x>D.x?-16:16),12,RW-12);D.ty=clamp(av.y+2,WALL+16,RH-6);D.run=Math.hypot(av.x-D.x,av.y-D.y)>70;}
+  else if(r<.35){[D.tx,D.ty]=rmRugMid();D.after='sleep';}
+  else if(r<.6&&!napping){D.tx=av.x+(av.x>D.x?-16:16);D.ty=av.y-1;D.run=Math.hypot(av.x-D.x,av.y-D.y)>70;}
   else{for(let k=0;k<10;k++){const tx=14+Math.random()*(RW-28),ty=WALL+16+Math.random()*(RH-WALL-22);if(!houseBlocked(tx,ty)){D.tx=tx;D.ty=ty;break;}}}
 }
 function dogFrame(t){
