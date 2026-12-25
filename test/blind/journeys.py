@@ -1181,6 +1181,9 @@ def honey_maze(pw, chk, device):
             pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx * 30, y + dy * 30, steps=4); pg.mouse.move(x + dx * 60, y + dy * 60, steps=4); pg.mouse.up()
         else: pg.keyboard.press(dict(l="ArrowLeft", r="ArrowRight", u="ArrowUp", d="ArrowDown")[way])
         chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee, it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
+        late = pg.evaluate("""()=>{const H=__hiveG(),M=H.M,b=H.bee,keep=Object.assign({},b);   // a turn 12 px after the corner still takes it
+          for(let r=3;r<M.R-1;r+=2)for(let c=3;c<M.C-2;c+=2)if(H.open(c-1,r)&&H.open(c+1,r)&&H.open(c,r-1)){Object.assign(b,{c,r,dx:1,dy:0,p:11,want:null});H.steer('u');const ok=b.dy===-1&&b.c===c&&b.r===r;Object.assign(b,keep);return ok;}}""")
+        chk("a turn a moment too late still takes the corner", late is True, str(late))
         pg.evaluate("()=>window.__hiveDo('baby')")
         chk("a lost little bee follows you", wait_text_fn(pg, lambda: H()["kids"] == 1, 3000), str(H()))
         pg.evaluate("()=>window.__hiveDo('wasp')")
