@@ -4525,3 +4525,37 @@ def quiet_frames(pw, chk, device):
 
 
 JOURNEYS += [("D quiet frames", quiet_frames, DESKTOP), ("P quiet frames", quiet_frames, PHONE)]
+
+
+# --- Quiz Show: the whole screen, answers stay at one height, keys, the result card (Sisi, 25 Dec 2026) ----------
+def quiz_show(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    Q = lambda: pg.evaluate("()=>window.__quizShow()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); c.point(*pg.evaluate("()=>window.__arcSpot('quiz')"))
+        chk("the machine opens the Quiz Show", wait_seen(pg, c.btn("Play"), 12000) and seen(pg.locator("#quizM .qlogo")))
+        vw, vh = pg.viewport_size["width"], pg.viewport_size["height"]; bb = pg.locator("#qBack").bounding_box()
+        chk("the stage reaches every edge of the screen", bb["x"] <= 0 and bb["y"] <= 0 and bb["width"] >= vw and bb["height"] >= vh, str(bb))
+        chk("nine topics, all on the screen", pg.locator("#quizM .qt").count() == 9 and all(seen(pg.locator("#quizM .qt").nth(i)) for i in range(9)))
+        c.press(pg.locator("#quizM .qt", has_text="Science"))
+        chk("a topic starts the countdown", wait_text_fn(pg, lambda: Q()["st"] == "count", 3000), str(Q()))
+        tops = []; first = 0
+        for i in range(8):
+            if not wait_text_fn(pg, lambda: Q()["st"] == "q" and Q()["i"] == i, 9000): chk("question %d comes" % (i + 1), False, str(Q())); break
+            a = Q()["a"]; o = pg.locator("#quizM .qopt"); tops.append(round(o.nth(0).bounding_box()["y"]))
+            pick = (a + 1) % 3 if i == 0 else a
+            if c.mobile: c.press(o.nth(pick))
+            else: pg.keyboard.press("abc"[pick] if i % 2 else str(pick + 1))
+            wait_text_fn(pg, lambda: Q()["st"] == "rev", 4000); fb = pg.locator("#quizM .qfb").inner_text()
+            if i == 0: chk("a wrong answer says so and shows the right one", fb == "Wrong" and pg.locator("#quizM .qopt.right").count() == 1, fb)
+            if i == 1: chk("a right answer brings points", fb.startswith("+1") and Q()["score"] >= 100, fb)
+        chk("the answers never jump between questions", len(tops) == 8 and max(tops) - min(tops) <= 2, str(tops))
+        chk("the end: points, 7 of 8 right, Again and Topics", wait_seen(pg, c.btn("Again"), 6000) and "7 of 8 right" in pg.locator("#quizM .qcard").inner_text() and seen(c.btn("Topics")))
+        c.press(c.btn("Topics")); chk("Topics leads back to the choice", wait_seen(pg, c.btn("Play"), 3000))
+        c.press(pg.locator("#qClose")); pg.wait_for_timeout(300); chk("the x closes it", not pg.locator("#quizM.show").count())
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D quiz show", quiz_show, DESKTOP), ("P quiz show", quiz_show, PHONE)]
