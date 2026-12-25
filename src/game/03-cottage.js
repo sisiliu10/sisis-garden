@@ -25,11 +25,8 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
     if(rmWide()){const l=Math.max(14,Math.floor((W-RW-400/S)/2)),x=Math.round((l+RW+20)*S)+'px';RX=l;RY=Math.max(top,Math.floor((H-RH)/2));if(rmBar.style.left!==x){rmBar.style.left=x;rmBar.style.right='auto';}}
     else{RY=Math.max(top-2,Math.floor(top+(H-top-Math.ceil((rmBar.offsetHeight+14+SAB)/S)-RH)/2));if(rmBar.style.left)rmBar.style.left=rmBar.style.right='';}
     return;}
-  if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
-  // the arcade hall is taller: its front edge sits just above the buttons at the bottom and its ceiling fills what is
-  // left above; where the screen is too short for it, the view follows you up and down
-  const dk=cafeDesk(),t2=dk?Math.ceil(40/S):top,b2=dk?Math.ceil(50/S):bot,a2=H-t2-b2;   /* desktop: the chat bar is narrow, so the hall may reach close to it and PLAY keeps headroom (Vera) */
-  RY=ARH<=a2?H-b2-ARH:clamp(Math.round(t2+a2*.55-av.y),H-b2-ARH,t2);}
+  if(scene==='house'&&hroom===2){arOrigin();return;}   // the arcade: taller than the screen, the view follows you or your swipe
+  RY=Math.max(top,Math.floor(top+(avail-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){

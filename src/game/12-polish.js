@@ -115,6 +115,8 @@ const HUD_ART={
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
     P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
   bMenu:P=>{for(const y of [2,7,12]){P(1,y,14,3,'#fffdf7');P(1,y+2,14,1,'#e6d0a8');}},   /* three bars; a gear read as a blue flower */
+  /* sits on the menu button's corner while the music is off, else nobody sees it from outside (Sisi, 25 Dec 2026) */
+  menuMute:P=>{const c='#8f919e';P(4,10,4,3,c);P(5,9,3,1,c);P(7,3,1,7,c);P(8,3,2,3,c);P(10,4,1,4,c);P(5,10,1,1,'#fffdf7');P(8,3,1,1,'#c9cbd4');},
   bHelp:P=>{   /* a small slim question mark with a plain round dot (Sisi, 24 Dec 2026: no star, no wand, smaller) */
     const b='#4b9bd6',l='#9fc4ef',d='#2f7590';
     P(5,2,6,1,b);P(4,3,8,1,b);P(4,4,3,2,b);P(9,4,3,2,b);P(8,6,4,1,b);P(7,7,4,1,b);P(7,8,3,1,b);
@@ -122,6 +124,7 @@ const HUD_ART={
     P(7,11,3,3,b);P(7,11,2,1,l);P(7,12,1,1,l);P(9,12,1,2,d);P(8,13,1,1,d);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  t+=`#bMenu.mute::before{background-image:url(${hudSticker(HUD_ART.menuMute)})}`;
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
   css.textContent=t;document.head.appendChild(css);})();
 // the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with

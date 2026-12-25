@@ -2,7 +2,6 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
-
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, abends: das Zimmer als kleine Welt (Entwurf, wartet auf Sisis "live")
@@ -10,6 +9,25 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.
 - Drei neue Sachen im Laden: Beanbag 70, Teddy 90, Fish tank 150.
 - Annahmen: Wände, Böden und Farben sind gratis; die Preise der drei neuen Sachen; jedes Möbel steht am Anfang an einem neuen Platz (alles Gekaufte bleibt).
+
+## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (live)
+- Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
+- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 4, 6, 8, 10, 12 und 14 (Sisi: "Größere Sprünge", "sollte etwas besonderes sein"); dafür gibt es vier neue Level, 11 und 13 bringen einmal 200 und 300 Münzen. Beim Aufstieg erscheint der neue Stil groß.
+- Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten"; aus drei Entwürfen gewählt: "die kombi". Style: ein Bild vom eigenen Garten, darunter acht Sticker; ein Tipp und der Garten trägt den Stil (gesperrte nur zur Ansicht). Level: eine ruhige Reihe pro Level nur mit Stickern, ein Tipp zeigt den Namen. Der Balken mit den Punkten steht nur noch oben in der Leiste.
+- Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte bis Level 10 sind unverändert, Level 11 bis 14 liegen bei 16800, 21800, 27400 und 33800.
+
+## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
+- Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
+- Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
+
+## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
+- Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
+- "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
+- "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
+- "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
+- Den Sand unter den Automaten mochte sie nicht: jetzt stehen sie direkt im Gras, mit Blumen am Fuß (ihre Wahl aus dreien, "erstmal das live bringen").
+- Offen: drei ganz neue Richtungen (Himmel, Spielhalle, Sticker) liegen als Bilder bereit.
+- Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
 
 ## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
 - Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
@@ -21,6 +39,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "nicht 2x arcade oder 2x cafe puck": keine Schrift mehr an den Häusern, nur die Schilder darunter; an der Arcade ein großes Herz.
 - Sisi: "garten aber mehr zusammenhängend": Haus, Brunnen und Tier stehen auf einem Rasen in einer Hecke mit Tor, der Weg führt außen vorbei statt mitten durch.
 - Annahme: beim Besuch zeigt die Karte den Garten, in dem man gerade ist.
+
+## 25 Dec 2026, abends: man sieht, wenn die Musik aus ist (live)
+- Sisi: "im Wald gibts grad keine musik". Die Waldmusik läuft (nachgemessen, etwa 2 dB leiser als der Garten); auf ihrem Screenshot von 19:43 war die Musik ausgeschaltet, das gilt überall. Der Schalter liegt seit heute im Menü, von außen war "aus" nicht zu sehen.
+- Mit ihrem "jo": solange die Musik aus ist, hängt eine kleine graue Note an der Ecke des Menüknopfs. Nicht auf einem echten iPhone geprüft.
 
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
 - Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
@@ -438,7 +460,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
   nichts abgeschnitten. Journey "sign in" grün.
 
-
 ## 19 Dec 2026: iOS-App bei Apple eingereicht
 - Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
   (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
@@ -587,7 +608,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 18:05: Café ohne Regal (live)
 - Sisi: langes Regal unter dem Namen "echt nicht schön"; aus drei Varianten (kein Regal, kleines Brett, Wimpelkette) wählte sie: kein Regal.
 - Die 2 Ida-Chat-Checks in "cafe" schlagen auch auf main ohne diese Änderung fehl.
-
 
 ## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.

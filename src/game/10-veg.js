@@ -911,7 +911,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
 let vgLast=null;
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
    at least 2). Each level opens one new seed. Kept in the veg row (x). */
-const VG_LV=[0,120,360,800,1500,2600,4000,6000,8800,12400];   /* Sisi 14 Dec 2026: Münz-Rechnung, level 10 after about 12 days */
+const VG_LV=[0,120,360,800,1500,2600,4000,6000,8800,12400,16800,21800,27400,33800];   /* Sisi 14 Dec 2026: Münz-Rechnung, level 10 after about 12 days; 11 to 14 since 25 Dec 2026, so a garden style comes only every second level ("sollte etwas besonderes sein") */
 const vgXP=()=>vgHere().x||0;
 function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
 function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
@@ -934,12 +934,10 @@ setInterval(paintVgLv,1000);setTimeout(paintVgLv,300);
 /* the level card: the level and its bar, how to grow, and the next seed as a grey sticker */
 function openVegLevel(){const box=vgM.querySelector('#vegL'),p=vgM.querySelector('.vegp');p.classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden level';
   box.textContent='';box.className='vegl lvcard';const L=vgLvMine();
-  const hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-  hd.append(pgEl('b','','Level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);
   lvRewardRows(box,L.l);   /* the level rewards list (12-levels.js) */
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);paintVgLv();
-  if(l1>l0){const nv=VEG.find(v=>v.lv===l1);vgLevelUp={l:l1,k:nv&&nv.k,t:performance.now()};
+  if(l1>l0){const gc=LV_GIFTS.reduce((q,g)=>q+(g.c&&g.lv>l0&&g.lv<=l1?g.c:0),0);if(gc)earnCoins(gc);const nv=VEG.find(v=>v.lv===l1);vgLevelUp={l:l1,k:nv&&nv.k,t:performance.now()};
     setTimeout(()=>{lvUpWow(l1);buzz('win');vgSayAt(Math.round(av.x),Math.round(av.y)-6,'Level '+l1+'!'+(nv?' '+nv.n:''));vgStars={x:Math.round(av.x),y:Math.round(av.y)-14,t:performance.now()};},500);}}
 /* the level-up party (Vera): eight sun-gold stars fly out round you and twinkle off */
 let vgStars=null;

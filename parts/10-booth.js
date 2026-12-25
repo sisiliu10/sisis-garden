@@ -1,4 +1,4 @@
-/*5f3e9bcb94*/
+/*0c782ad1fe*/
 
 
 
@@ -129,6 +129,7 @@ const BOOTH_FONT={P:['111','101','111','100','100'],H:['101','101','111','101','
 function drawBooth(t,n){const {x,y}=BOOTH;
 X.globalAlpha=.3;ell(x,y+1,22,3,'#1d1a22');X.globalAlpha=1;
 R(x-20,y-52,40,52,'#1d1924');R(x-19,y-51,38,50,'#cfd6da');R(x-19,y-51,38,2,'#ffffff');R(x+17,y-49,2,48,'#9fc4ef');
+for(let i=0;i<11;i++){const c=i%2?'#fffdf7':'#e8506c';R(x-22+i*4,y-58,4,6,c);R(x-21+i*4,y-52,2,1,c);}R(x-22,y-59,44,1,'#2a2430');R(x-23,y-58,1,6,'#2a2430');R(x+22,y-58,1,6,'#2a2430');
 
 R(x-17,y-49,34,9,'#221a42');let sx=x-15;['P','H','O','T','O'].forEach((ch,i)=>{const on=n||Math.floor(t*2+i)%5;BOOTH_FONT[ch].forEach((row,j)=>[...row].forEach((c,k)=>{if(c==='1')R(sx+k,y-47+j,1,1,on?'#ff5fa8':'#5a3420');}));sx+=6;});
 
