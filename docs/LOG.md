@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Geschenke liegen neben dem Tier: 5 Münzen, 1 Ei (neu, bringt 10) oder 2 Beeren am Tag, 3 Wolle oder ein freier Samen alle drei Tage. Freunde sehen und streicheln die Tiere, die Geschenke sind nur für dich.
 - Annahmen: höchstens zwei Tiere draußen, sonst wird es voll; kommt ein drittes, geht das älteste in die Kiste. Preise und Geschenke sind mein Vorschlag, Sisi hat sie auf dem Auswahlbild gesehen. Die alte Katze aus der 7-Tage-Serie bleibt, wie sie ist.
 
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
 ## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
 - Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
 - Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
