@@ -10,6 +10,34 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
 - Alter Fehler behoben: Freunde sahen nur den ersten geratenen Buchstaben des anderen, die Live-Verbindung bekam immer dasselbe Objekt.
 
+## 25 Dec 2026, vormittags: Honey Maze auf dem ganzen Bildschirm
+- Sisi: "same for honey maze" (ganzer Bildschirm, "should be more fun to play"). Baut auf dem Vollbild von Bee Flight auf.
+- Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
+- Annahmen: alte Rekorde bleiben (Punkte zählen ungefähr wie vorher); im ersten Garten sind die Wespen langsam, danach schneller und mehr.
+
+## 25 Dec 2026, vormittags: Bee Flight, Honigblase
+- Sisi: "Warum kann ich manchmal gegen so Ding & Biene stirbt nicht?" Nach dem Honigrausch gab es 1,3 s versteckten Schutz, in dem die Biene nur blinkte. Jetzt fliegt sie im Rausch in einer Honigblase; Blase = sicher, ohne Blase endet jede Berührung mit Blüte oder Stiel die Runde. Der Rausch endet nur, wenn vor ihr frei ist. Blütenränder zählen genauer. Blätter zählen nicht.
+
+## 25 Dec 2026, vormittags: Bee Flight, Glockenblumen statt Trauben
+- Sisi: "diese Trauben sehen weird aus / Sonne". Von oben hängen jetzt Glockenblumen (rosa, lila, weiß), die Sonne ist gemalt mit Strahlen statt Scheibe mit weißem Ring, abends geht sie hinter den Bergen unter.
+
+## 25 Dec 2026, vormittags: Office Crush auf dem ganzen Bildschirm
+- Sisi: "same for office crush" (ganzer Bildschirm, "should be more fun to play"). Das Büro ist neu gemalt und füllt Handy und Computer; auf dem Handy sitzt der Chef oben, ihr unten.
+- Neu: eine Arbeitswoche statt eines Tages. Montag nur der Chef, Dienstag die Praktikantin, Mittwoch die Katze (verrät nichts, zählt doppelt) und der Chef tut nur so, Donnerstag Stromausfall mit Taschenlampe, Freitag Rundgang; danach schneller. Drei Herzen statt sofort vorbei, volle Herzleiste = Love Rush (5 s, das ganze Büro ist verliebt), "Phew!" für Loslassen im letzten Moment.
+- Annahmen: alte Rekorde bleiben stehen (die neue Runde bringt mehr Punkte). Münzen wie vorher.
+
+## 25 Dec 2026, vormittags: wann Freunde zuletzt online waren
+- Sisi: "so I can see when my friends where online last time". Im Freundebuch steht unter jedem Freund "online" oder wann er zuletzt da war (just now, 25 min ago, today 09:41, yesterday, 3 days ago, 12 Dec); auf seiner Seite heißt es jetzt "last online", bei gestern mit Uhrzeit.
+- Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
+- Test "friend online".
+
+## 25 Dec 2026, 11:35: Koi-Teich im Chinese Courtyard
+- Sisi hat aus fünf Teich-Entwürfen den Koi-Teich gewählt, "bitte bei Chinese courtyard garden". Dort jetzt türkises Wasser, schmales Sandufer statt grauer Steine, drei Seerosen und fünf Koi, die langsam ihre Runden schwimmen; beim Angeln kommt einer zum Schwimmer.
+- Annahme: Der Teich im normalen Garten und in den anderen Stilen bleibt, wie er ist. Steg, Laternen, Größe und Angeln unverändert.
+
+## 25 Dec 2026, a nicer little elephant (Safari style)
+- Sisi: "Kannst du Elefanten nicer gestalten". Redrawn round (`svBuddy`, colours `SV_EL`): big head and ear, curled trunk, toes, cloth with a gold hem, outline like the other Safari things; walking, asleep and ridden. You sit on the cloth behind the ear.
+
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
@@ -20,6 +48,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "when Andre is in my garden or I am in his there should be a nudge in the game to write letter or draw pic, not too aggressive". Aus fünf Bildern (`freunde/anstupser` in den Projektdateien) nahm sie das Rotkehlchen mit dem Umschlag.
 - Es landet nach etwa 10 Sekunden neben dir, wartet und fliegt wieder weg. Ein Tipp zeigt "Letter" und "Picture", auch im eigenen Garten.
 - Annahmen: höchstens einmal in drei Stunden pro Freund, gar nicht, wenn man der Person heute schon geschrieben hat; beim Freund auch, wenn er schläft; nur im Garten, nicht im Café oder Wald.
+
+## 25 Dec 2026, vormittags: Briefkasten beim Freund nur noch Letter und Picture
+- Sisi (Bild vom Menü an Andrés Briefkasten): "Here only Letter or Picture please". Geschenke aus der Kiste und Gutscheine kann man nicht mehr schicken.
+- Annahme: schon verschickte Geschenke und Gutscheine kommen weiter an und lassen sich öffnen, nichts Gespeichertes ist gelöscht.
+
 
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".

@@ -1016,7 +1016,7 @@ function gsThemeFence(k,fy,x0,x1,w){
   gsThemeRail(k,-4,fy-8,x0+4);gsThemeRail(k,x1+3,fy-8,w+8-x1);for(const [x,s] of [[x0,-1],[x1,1]]){R(x,fy-16,3,20,'#4a3830');R(x,fy-15,1,19,k==='lattice'?'#d9483b':'#c69f72');if(k==='iron'){daGate(x,fy,s);disc(x+1,fy-17,2,'#f2d16b');for(let j=0;j<3;j++)daRose(x+s*(4+5*j),fy-j%2*4);}else gsThemeLantern(x+s*5,fy-4,false,k==='lattice'?'#d9483b':'#dfa868');}
   if(k==='lattice'){R(x0-4,fy-23,x1-x0+11,3,'#2d2d35');R(x0-7,fy-20,x1-x0+17,2,'#2f7590');R(x0-5,fy-18,x1-x0+13,1,'#dfa868');}}
 function gsThemeFarmTree(k,x,y,r,b,n){if(k==='savanna')return svFarmTree(x,y,r,b,n);const base=y+Math.round(r*.8);if(b){if(k==='gothic')gsDarkRose(x,base,n);else if(k==='tropical')gsTropicalFlower(x,base,n);else if(k==='courtyard')gsBamboo(x,base,Math.max(8,r*2),n);else{ell(x,base,r,Math.max(2,Math.round(r/3)),'#cfd6da');ell(x-1,base-1,r-1,Math.max(1,Math.round(r/4)),'#ffffff');}return;}if(k==='alpine')gsSnowFir(x,base,Math.round(r*2.35));else if(k==='tropical'){gsPalm(x-4,base,Math.round(r*1.6)+8,n);if(r>20){gsPalm(x+7,base+3,Math.round(r*1.15),n+1);gsTropicalFruit(x+10,base+4,n);}}else if(k==='courtyard'){gsBamboo(x-4,base,Math.round(r*2.2),n);gsBamboo(x+5,base,Math.round(r*1.65),n+1);}else{R(x-2,y,4,r,'#4a3830');disc(x,y,r,'#10241a');disc(x-2,y-2,r-2,'#1f5a2e');disc(x-4,y-4,Math.max(2,Math.round(r*.52)),'#4a7a32');}}
-function gsLotus(x,y){ell(x,y,6,3,'#2f7a3a');ell(x-1,y-1,5,2,'#84bc52');R(x+3,y-2,3,2,'#4796a8');R(x-3,y-4,7,2,'#b97a8c');R(x-2,y-6,5,3,'#f4a7b9');R(x-4,y-5,3,2,'#f4a7b9');R(x+2,y-5,3,2,'#f4a7b9');R(x-1,y-5,3,2,'#fffdf7');R(x,y-4,1,1,'#ffd23f');}
+function gsLotus(x,y,w){ell(x,y,6,3,'#2f7a3a');ell(x-1,y-1,5,2,'#84bc52');R(x+3,y-2,3,2,w||'#4796a8');R(x-3,y-4,7,2,'#b97a8c');R(x-2,y-6,5,3,'#f4a7b9');R(x-4,y-5,3,2,'#f4a7b9');R(x+2,y-5,3,2,'#f4a7b9');R(x-1,y-5,3,2,'#fffdf7');R(x,y-4,1,1,'#ffd23f');}
 function gsThemeFountain(k,t){const x=FOUNT.x,y=FOUNT.y,ph=Math.floor(t*9);
   if(k==='gothic')return daFountain(x,y,t);if(k==='camp')return;   /* the camp fire itself: 10-toys.js */
   if(k==='bloom')return fairyBloom(x,y,t);
@@ -1461,16 +1461,36 @@ function zhFarmBanks(){
   for(const [x,y] of [[55,560],[183,570],[72,593],[167,611],[182,659],[64,479],[197,482]])zhBank(x,y,9);
   zhStep(120,590,7,3,1);zhStep(118,597,7,3,2);
 }
-function zhShore(cx,cy,rx,ry){
-  const r=rng(889);
-  for(let i=0;i<44;i++){
-    const a=i/44*6.283,x=cx+Math.round(rx*Math.cos(a)),y=cy+Math.round(ry*Math.sin(a));
-    if(Math.abs(x-cx)<18)continue;
-    if(i%5===0){zhBank(x,y,6);continue;}
-    const w=2+Math.floor(r()*5);
-    ell(x,y+1,w,3,'#526658');ell(x-1,y,w,2,'#9f9ca2');R(x-3,y-2,w,1,'#cfd6da');
-  }
-  for(const [u,v] of [[-60,1],[-51,-4],[52,-8],[61,1],[27,14]])gsLotus(cx+u,cy+v);
+/* The koi pond (Sisi, 25 Dec 2026: "Koi Teich bitte bei Chinese courtyard garden", her pick of five): turquoise water,
+   a thin sandy bank instead of the grey stones, few lotuses, so the koi are what you look at. */
+const ZH_KOI_LOTUS=[[-56,8],[-46,14],[42,15]];
+function zhKoiWater(cx,cy,rx,ry){
+  const layer=(grow,dy,c)=>{const a=rx+grow,b=ry+grow*.62;
+    for(let y=-ry-8;y<=ry+8;y++){let l=null,r=0;
+      for(let x=-rx-8;x<=rx+8;x++){const v=y-dy,q=Math.atan2(v/ry,x/rx),k=1+.022*Math.sin(3*q+2.6)+.014*Math.sin(5*q+1);
+        if((x*x)/(a*a)+(v*v)/(b*b)<=k*k){if(l===null)l=x;r=x;}}
+      if(l!==null)R(cx+l,cy+y,r-l+1,1,c);}};
+  layer(4,1,'#679a42');layer(3,0,'#b5976c');layer(2.4,-1,'#d9c4a3');
+  layer(-2,1,'#52a3b4');layer(-5,3,'#6fbcc6');layer(-19,5,'#8accd0'); /*palette:off*/
+}
+/* koi from above, heading right: w body, o patch, f fins and tail */
+const ZH_KOI=['f....ff......','ff.wwooowww..','.fwwooowwwow.','ff.wwwoowww..','f....ff......'];
+const ZH_KOI_TURN=['..w..','.wow.','fwowf','.www.','..w..','.fff.'];   /* while it turns round */
+/* centre, swing left/right and up/down, speed, start, body, patch, fins; every path stays in open water beside or below the jetty */
+const ZH_KOI_SWIM=[[-35,-3,13,3,.17,0,'#f28c28','#fffdf7','#f7a54a'],[30,3,13,3,.14,2.2,'#fffdf7','#e8643a','#eef3f2'],[-9,12,22,3,.12,4.1,'#fffdf7','#f28c28','#eef3f2'],
+  [37,-8,12,3,.19,5.2,'#e8643a','#fffdf7','#f28c28'],[12,15,15,2,.15,1.1,'#ffd23f','#fffdf7','#f2d16b']];
+function zhKoiArt(rows,x,y,flip,w,o,f){rows.forEach((row,j)=>{const n=row.length;for(let i=0;i<n;i++){const ch=row[flip?n-1-i:i];
+  if(ch!=='.')R(x-(n>>1)+i,y-2+j,1,1,ch==='w'?w:ch==='o'?o:f);}});}
+function drawZhKoi(P,t){
+  const at=(k,t)=>{const [x,y,ax,ay,v,s]=ZH_KOI_SWIM[k],q=t*v+s;return[P.x+x+Math.cos(q)*ax,P.y+y+Math.sin(q)*ay,-Math.sin(q)];};
+  ZH_KOI_SWIM.forEach((K,k)=>{let [x,y,go]=at(k,t);
+    if(k===0){const b=pondBite();if(b){go=Math.abs(x-fish.bx)<2?go:fish.bx-x;x+=(fish.bx-x)*b;y+=(fish.by+2-y)*b;}}
+    x=Math.round(x);y=Math.round(y);const turn=Math.abs(go)<.16,art=turn?ZH_KOI_TURN:ZH_KOI;
+    zhKoiArt(art,x+1,y+2,go<0,'#5fb0bd','#5fb0bd','#6fbcc6');zhKoiArt(art,x,y,go<0,K[6],K[7],K[8]);}); /*palette:off*/
+}
+window.__zhKoi=()=>{let off=0;for(const [x,y,ax,ay] of ZH_KOI_SWIM)for(let q=0;q<6.3;q+=.1)for(const d of [-6,6]){const u=POND.x+x+Math.cos(q)*ax+d,v=POND.y+y+Math.sin(q)*ay;if(!inPond(u,v,-3)||onDock(u,v-2))off++;}return{n:ZH_KOI_SWIM.length,off};};   /* tests */
+function zhShore(cx,cy){
+  for(const [u,v] of ZH_KOI_LOTUS)gsLotus(cx+u,cy+v,'#6fbcc6'); /*palette:off*/
   for(const d of [-1,1]){
     const x=cx+19*d,y=cy-24;
     R(x-1,y-21,3,23,'#4a3830');R(x-4,y-22,9,2,'#6b4430');zhLantern(x+3*d,y-19);
