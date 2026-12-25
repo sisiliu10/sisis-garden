@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Sun & Rain auf dem ganzen Bildschirm
+- Sisi: "same for sun and rain" (ganzer Bildschirm, mehr Spaß). Das Spiel geht bis an alle Kanten, spielt jetzt draußen im Garten statt im Keller, vier Tageszeiten, am Handy läuft das Bild mit; runde Knöpfe in der Erde, man kann mit dem Daumen von einem zum anderen rutschen.
+- Mehr Spaß: wer hineinfällt, ist nach einer Sekunde zurück (vorher fing das ganze Level neu an), jeder Edelstein lässt einen Regenbogen wachsen, wo beide laufen, blüht das Gras, auf den Kopf des anderen springen schleudert hoch, Pilze auch, in jedem Level ein Regenbogenstern. Vier neue Level (zwölf insgesamt), ein leichtes zum Anfang.
+- Geprüft: alle zwölf Level mit der Physik des Spiels durchgerechnet (alle Türen, Hebel und Edelsteine erreichbar), zu zweit online mit zwei Tabs.
+- Annahmen: der Stern für Tempo ist weg (dafür der Regenbogenstern), alte Sterne bleiben; der Schlamm ist jetzt Marmelade; Münzen wie vorher.
+
 ## 25 Dec 2026, vormittags: Hangman füllt den ganzen Bildschirm (live)
 - Sisi: "same for hangman" (wie Bee Flight: ganzer Bildschirm, mehr Spaß). Große Blume mit Gesicht auf einer Wiese, mit jedem Fehler fällt ein Blütenblatt und die Sonne sinkt, am Ende schläft sie. Wörter am Stück mit Rekord bei den Freunden, Biene als Helferin nach vier richtigen Buchstaben, 204 statt 80 Wörter, leichte zuerst.
 - Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
