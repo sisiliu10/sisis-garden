@@ -2140,6 +2140,8 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 #live.on{background:#3c8a3a}
 #live::after{content:"";position:absolute;inset:-4px -10px -14px -4px}   /* the way to the islands map: easier to hit */
 #bMenu{position:relative}
+#bMenu.mute{clip-path:none}
+#bMenu.mute::before{content:"";position:absolute;inset:0;background:0 0/100% 100% no-repeat;image-rendering:pixelated;transform:translate(38.8889%,27.7778%)}   /* music off: seven and five sticker pixels over the corner */
 #barM{position:fixed;right:12px;top:calc(var(--topz) + 24px);z-index:7;display:flex;gap:16px;padding:10px 16px 8px;background:#fffdf7;box-shadow:0 -2px 0 #2a2430,0 2px 0 #2a2430,2px 0 0 #2a2430,-2px 0 0 #2a2430,4px 4px 0 0 rgba(42,36,48,.25)}
 #barM[hidden]{display:none}
 #barM::before,#wdBag::after{content:"";position:absolute;width:12px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 0h6v2h-1v1h-1v1h-2v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fffdf7' d='M1 0h4v2h-1v1h-2v-1h-1z'/%3E%3C/svg%3E") 0 0/12px 8px no-repeat}
