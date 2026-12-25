@@ -2,6 +2,7 @@
 const COMP={x:18,y:166};
 function compostOf(){const d=V();return (d&&d.compost)||[];}
 function drawCompost(t){
+  if(gsty().ground==='savanna'){svWood(COMP.x,COMP.y);return;}
   const x0=COMP.x-12,y=COMP.y,n=compostOf().length,lv=n?Math.min(4,1+Math.floor(n/2)):1;
   const WL='#d9a35e',WM='#b98245',WD='#7a5230',GAP='#2e1c10',OL='#3b2416',S0='#2e1c10',S1='#4a2f1c',S2='#644126';
   // shadow

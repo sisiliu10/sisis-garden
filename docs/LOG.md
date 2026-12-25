@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, Safari is a garden style now
+- Sisi: "you put safari as a separate location but I wanted it to be another style, so like dark academia, put it under style catalogue."
+- Built: style "Safari" (1500 coins, keeper owns it) on your own garden: `10-safari.js`. All garden things keep working; the camp fire in the middle is the garden's campfire, two can sit and toast.
+- Out: the place on the map with its sign, scene, jeep, hammock, photos and presence (in git as `03-safari.js`). Nothing was stored there, so nothing is lost.
+- Assumptions: price like the other styles, tractor stays the red one, always golden hour.
+- `test/garden-themes.test.mjs` fails on main too (its stand-in canvas is out of date), not touched.
+
 ## 24 Dec 2026, nachts: der Wald so schmal wie der Garten (live seit 25 Dec 2026)
 - Sisi: "Vllt ist das Problem dass es nach links und rechts weitergeht & im Garten nicht?" Der Wald ist jetzt 240 x 780: ein Weg von unten nach oben (Lichtung, Bach mit Holzbrücke und Liane, Riesenbäume, Lager), kein Blick mehr zur Seite. Schnell wischen schaut sich um wie im Garten, ein ruhender Finger lenkt.
 - Annahme: alles Vorhandene bleibt, nur an neuen Plätzen; neben dem Weg steht auf breiten Bildschirmen nur dichter Wald.
