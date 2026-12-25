@@ -1,4 +1,4 @@
-/*371a902520*/
+/*0fbda6494d*/
 
 
 
@@ -18,7 +18,7 @@ return {x:av.x,y:av.y,mv:av.moving,look:myWetUntil>performance.now()?wetLook(me(
 }
 function lovePeer(id,L){
 const p=L.find(q=>q.id===id);if(!p||p.scene!=='garden')return null;
-if(p.sg||p.ws||p.cf||p.hm||p.pl||p.sl||p.ride||p.swim||p.cr||p.fl||p.pt||p.fi)return null;
+if(p.sg||p.ws||p.cf||p.hm||p.pl||p.sl||p.ride||p.swim||p.cr||p.fl||p.pt||p.fi||p.tf)return null;
 return {x:p.x,y:p.y,mv:p.moving,look:wetL(p)};
 }
 

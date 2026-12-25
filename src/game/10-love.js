@@ -18,7 +18,7 @@ function loveMe(){
 }
 function lovePeer(id,L){
   const p=L.find(q=>q.id===id);if(!p||p.scene!=='garden')return null;
-  if(p.sg||p.ws||p.cf||p.hm||p.pl||p.sl||p.ride||p.swim||p.cr||p.fl||p.pt||p.fi)return null;
+  if(p.sg||p.ws||p.cf||p.hm||p.pl||p.sl||p.ride||p.swim||p.cr||p.fl||p.pt||p.fi||p.tf)return null;
   return {x:p.x,y:p.y,mv:p.moving,look:wetL(p)};
 }
 /* once a frame, before the people are drawn */
