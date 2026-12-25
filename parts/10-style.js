@@ -1,4 +1,4 @@
-/*b1f872c022*/
+/*55010c0ef0*/
 
 
 
@@ -1104,19 +1104,26 @@ function zhBranch(x,y,u,v,w,c){
 const n=Math.max(Math.abs(x-u),Math.abs(y-v),1);
 for(let i=0;i<=n;i++)R(x+Math.round((u-x)*i/n),y+Math.round((v-y)*i/n),w,w,c);
 }
+
+
+
+
+
+
+const ZH_WILLOW_PX={w:70,h:78,c:['#1f5a2e','#84bc52','#8fd17c','#5c9a3c','#4a7a32','#2f7a3a','#5a3420','#8a5a36','#6b4430','#3b2a22'],p:'......................................................................|......................................................................|...............................aaaaaaa................................|............................aaabccccbdaaaa............................|..........................aacccbccccbdddda............................|.........................abcccccccbcbdddddaaa.........................|.........................abcccccbcbbbddedddeda........................|........................acbcccbccccdbdbedddeeea.......................|......................aaccbcbbbccbbdbdbedddeeea.......................|..................aa..acccccbbbbbbbdddbedddeeea...aa..................|.................abcaabccbcbbbbbbbbddbdeeedecbcaaabbaaaa..............|..............aaacbcbbcccbcbbdcbdbddeddedeeccccbbbbbdbbea.............|............aaccccbddbbbcbbbddcdddddededdeeccccbbbbbdbddea............|...........accbcccbddbbbbbbbddbbddddededecbcccbbcbbbdbddea............|..........abccbccbbdddbbbddbddbdedddedeeecbbcbbbcbcbddddeea...........|..........abcbbccbcddddbbddbddddeeddeeeebcbbbbbcbbbbdddddeeaa.........|.........acbcbbbbdcddddbdddbddededdeeeebbcbbbbbcbbbbeddedeefa.........|........abbbcbdbbdbdddddddddddededdeeeebbcbbdbbbbdbbeededeefa.........|........abbbcbbbbdbddeeecbbbededeedeefbbbcbddbbbbdddeddeefeffa........|........abbdcddbbddddedeccbcdbedeeeeefccccbdbdbeddddeddeeffffa........|........abbdcddbbddedbcbccbccddbdeeecbcbccbdbbbededeedeeeffffa........|........abddbddbdddbcbccccbbbddedeefcbcbbbbdbbbededeeefeeffffa........|........adddddbddecbccccccbbbddededccccbbbbbbdbedeeeeefeeffffa........|........adbbbbbddccbbccccbbbbdbedbcccccbcbddbddddeeeeeffffdffa........|........acbbbcbedbccbcccbbddbbdedcccbcbccbddbbdddeeeeccbcbdbdda.......|......aaccbbbbbecbccbcbcbbddbbddccccbcbbcbddbbdedeeeeecbcbdbddda......|......accbbbbbddccccdbbcbbdbdbddcccccbbbbbddddeedeeeeffbcbdbbddea.....|.....acccbbbbbddcccbdbcbbddbddddcccccbbbbbdddddedeeeeffbbbbdbddeea....|....accbcbbbdbebbbcbdbbbbddddeccccccbbddbbdddededfeefffcbbdbdedeea....|....accbcddbddebdbcbdbbddddddcccccccbbddddeeeedeeeeefffcbbdddedeeea...|..aabccccbddddeddbbbdbbeddddccccccccbddddeeeeedfeefffffbddddeeeeefa...|..abbbbbbbddddeddbddbddeddecccbcbcbddddddeefeeefeefffffbbdddeeeeffa...|..adddbbdbeddeedbbedddeeedccccbcbdbdddeddeefeeefeffffffddddeeeeffffa..|..adddbbdddedefdddedddededccccbcbdddddedeeefeefffffffffddeeefeeffffa..|..addddddddeeeeeddedddeeeccbcbdcdddddeeeeeeffeffffffffeeddefeefffffa..|...aeeddeddeefffdeddeeeeebcdbbbbbddddeeefeefffffffffffeeeeefeefffffa..|...aeeddeeefefffeedeeeeeebcdbcbbbddddeeefeeffffffffffffeeeefffffffa...|...aafeeeeffeffffefeeeefedbdbbbdbdeddeeeffffffffffffffeeeeffffffff....|.....feffefeffffffffefefbdbbbbdddeeeeeeefffffffffffffefffeffffffff....|.....feffffffffffffffffffddbdbdddeddefeeffffffffffffffffffffffffaf....|.....faffffffffffaffffffdedddeeddeeeeffffffffffffaffafffffffffaf.e....|.....d.aaffffaaaa.effffaffdddeeeeeeefffffffffffffaed.aafafffaf.e.e....|.....d...ffff.....eefffgafdedeeeeeeefffffffaaafaf.ed...f.fff.f.e.e....|.....d...edde.....eeedegafaeeefffffffffffffhhif.f.ed...d.efe.d.e.e....|.....d...edde.....eeedeigf.aeffffffffffffffhige.e.ed...d.ede.d.e.e....|.....d...edde.....eeedehieg.affffffffffffafig.e.e.ed...d.ede.d.e.e....|.....d...edde.....eeede.heg..ffffffffffafhfg..e.e.ed...d.ede.d.e.e....|.....d...edde.....eeede..eig.ffaffaafaa.fid...e.e.ed...d.ede.d.e.e....|.....d...edde.....aeede..eiggef.ff..f..hdgd...e.e.ed...d.ede.d.e.e....|.....d...edde......eede..ehiged.ed..d.hid.d...e.e.ed...a.ede.d.e.e....|.....d...edde......eeae..e.hiediedgjdhhid.d...e.e.ea.....ede.d.e.a....|.....d...eade......ee.e..e..hediedgjdhigd.d...a.e.e......ade.d.e......|.....a...e.de......ee.a..a..hedgedjjaigjd.d.....e.e.......da.d.a......|.........e.de......ea.......jeagedjhigj.a.d.....e.a.......a..a........|.........e.de......a.........ehiedhigj....a.....a.....................|.........e.aa................ejhedigj.................................|.........e...................ajjaagjj.................................|.........a....................jhiiggj.................................|..............................jhiiggj.................................|..............................jhiiggjj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................jhiiggj................................|...............................hhiiggg................................|...............................hhiiggg................................|..............................hhiiggg.................................|..............................hhiiggg.................................|..............................hhiiggg.................................|.............................jhhiiiggj................................|.............................jhhiiiggj................................|.............................jhhiiiggj................................|.............................jhhiiiggj................................|.............................jhhiiiggj................................'};
+const ZH_CHERRY_PX={w:60,h:62,c:['#c96f6f','#fde4d0','#fffdf7','#f4a7b9','#eba3bb','#b97a8c','#ff5fa8','#8a5a36','#6b4430','#4a3830','#3b2a22'],p:'............................................................|............................................................|............................aaaaa...........................|.........................aaabcdddaa.........................|.......................aabbbbbdddddaa.......................|......................abbcbbbbcddcddea......................|.....................abbbbbbddcccddeeea.....................|....................abbcbbbddddddddeeeea....................|....................acbdbbdcbdcdeeeeeeefa...................|....................acddbbddcddceeeeeegfa...................|...................addddddddddeeeeeeefgfa...................|..............aaaaabcdddddddddeeeeeeffbbbaaaaaa.............|............aabbcdcdddcdcddedeeeeeeefbbbbcddddeaaa..........|...........abbbcdddddddcddeegeeeeeebbbbdbbdcddeeeea.........|..........abbddcddcddddddcddeeeeeebbbbbbbbdddeeeeeea........|.........abbdddddddddddededdeeeeeebbbbbbbddddeeeeefa........|........abbbdddddedceeeeeeeeeeegeebbbbcddcddeeeeeffa........|.......abbbbdddcddeeeeeeeeeeefeeefcbbbcddddgeeeeffffa.......|.......acddddcdddeeeeeeeeeeeeeeffdbccddddeddeeeefffffa......|.......addddddddddeeeecdeeeeeffffdbbdddceedeeeegfffffa......|......addcddddeeeeebbbbbddfffffffbbbbdcddeeeeeeffffffa......|......adcddddceeebbbbbcbddeeeebcbbbbbddddeeeeefffffffa......|.......adcddeedebbbbbbbbddeeebbbbbddbbddeeeefffffddda.......|.......adbeeeeecbbbbbbbdddeebbbbbbdcbdddeeeeffcbbdddda......|.......addcdceddbbdddcdddddedbbbddddddddeeeeefccbdddeeaa....|.....aaddcdddedcbbcdddddddebdddddddcdedeeeeffffbddddeeea....|....abcbddcdeeddbbcdddddddebdddddddddddceeefffbbdcdceeea....|...adddddddceddcbbdddddddgeddddddddddedeeefgfffddddceeefa...|...abbbbdcdeedddddddddeeegbbbbbceddccdeeeeffffffddeeeffffa..|...adddcddeeeccdddddddeeebbbbbbdeeedceeeeeffffffdeeefffffa..|..adddddeeeedddcdeeeegeebccdddddceeefeeffffffffdeeeeefffa...|..aeeeddeeeeecddeeeeeeedcbddddddeeeefegffffffffeeeefffffa...|...aeeeeeeffeeddeeeeeeedddbbcedeeeeefefffffffffeefffffffa...|...aeeeeeffffeeeeeeeeffdddddeeeeeeefffffffffffffffffffffa...|...afffffffffeeeeeeeefdddcdeeeeeeefffffffffffffffffffgffa...|....afffgfffffffffeeffddddeeeeefeffffgffffffffffffgffaaa....|.....affffffffaaffgfffeddeeeeeeefffffffffffffaaaaaffa.......|......afaafaaa..affffffeeeegefefffffffffffffa.....aa........|.......a..a......afffffeeeeeffffffffffffffaa................|..................aaaaaaaffffffffffaaaaaaa..................|.......................hiaffffffgfa.........................|........................hiaaffaaaa..........................|........................hhijaa..............................|.......................khihijkk.............................|........................khkhijk.............................|........................khiijjk.............................|........................khiijjkk............................|.........................khiijjk............................|.........................khiijjk............................|..........................khiijjk...........................|..........................khiijjk...........................|..........................khiijjk...........................|..........................khiijjk...........................|..........................khiijjk...........................|..........................khiijjk...........................|..........................khiijjk...........................|.........................khiijjk............................|.........................hhiijjj............................|.........................hhiijjj............................|.........................hhiijjj............................|.........................hhiijjj............................|......................kjkhhiijjjkjk.........................'};
+
+
+const ZH_TREE_CV={};
+function zhTreeCv(P,flip){const k=P.w+'x'+P.h+(flip?'f':'');if(ZH_TREE_CV[k])return ZH_TREE_CV[k];
+const c=document.createElement('canvas');c.width=P.w;c.height=P.h;const x=c.getContext('2d');
+P.p.split('|').forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;x.fillStyle=P.c[ch.charCodeAt(0)-97];x.fillRect(flip?P.w-1-i:i,j,1,1);}});
+return ZH_TREE_CV[k]=c;}
+
 function zhPlum(x,y,s){
-const r=rng(591);
-for(const [j,k,l,m,w] of [[0,0,4,-21,5],[4,-21,-4,-34,4],[-4,-34,-2,-50,3],[2,-22,19,-29,3],[19,-29,28,-42,2],[13,-26,31,-22,2],[22,-33,34,-35,1],[-3,-39,14,-49,2],[14,-49,21,-59,1],[9,-46,16,-57,1],[21,-25,27,-15,1]]){
-zhBranch(x+j*s,y+k,x+l*s,y+m,w,'#4e3029'); /*palette:off*/
-if(w>2)zhBranch(x+j*s,y+k,x+l*s,y+m,1,'#a46b46'); /*palette:off*/
-}
-for(const [a,b] of [[-2,-50],[9,-47],[18,-56],[25,-41],[33,-35],[19,-30],[30,-22],[26,-16],[2,-35]]){
-for(let i=0;i<9;i++){
-const u=x+s*(a+Math.floor(r()*13)-6),v=y+b+Math.floor(r()*9)-4;
-ell(u,v,2,2,'#e87085');R(u-2,v-1,4,2,'#ffbac9');R(u-1,v-2,2,2,'#fff5ee');R(u,v,1,1,'#d54e54'); /*palette:off*/
-}
-}
-zhBank(x,y+3,10);
+ell(x,y+1,14,3,'rgba(28,66,34,.28)');
+const r=rng(591+x);for(let i=0;i<8;i++){const u=x-15+Math.floor(r()*30),v=y-1+Math.floor(r()*5);R(u,v,2,1,i%3?'#f4a7b9':'#fffdf7');}
+const f=s<0;X.drawImage(zhTreeCv(ZH_CHERRY_PX,f),f?x-(ZH_CHERRY_PX.w-1-28):x-28,y-61);
 }
 function zhRock(x,y,r){
 const h=Math.round(r*.7);
@@ -1227,28 +1234,16 @@ zhLantern(x+s*24,y-31);
 }
 }
 
+
+
+
+
+
+
+
 function zhWillow(x,y){
-const r=rng(752);
-ell(x,y+1,17,4,'rgba(28,66,34,.31)');
-for(const [a,b,c,d,w] of [[-5,-3,1,-27,7],[1,-27,-9,-48,6],[-9,-48,-15,-66,4],[-4,-35,13,-57,5],[13,-57,20,-68,3],[2,-27,12,-40,3],[-5,-38,-19,-53,3]]){
-zhBranch(x+a,y+b,x+c,y+d,w,'#543627');zhBranch(x+a+1,y+b,x+c+1,y+d,Math.max(1,w-3),'#98613c'); /*palette:off*/
-zhBranch(x+a+1,y+b,x+c+1,y+d,1,'#c18a51'); /*palette:off*/
-}
-for(const [a,b,l] of [[-16,-65,46],[13,-68,38],[23,-59,28],[-4,-77,48],[-23,-56,46],[6,-62,36]]){
-const u=x+a,v=y+b;
-ell(u,v+1,11,8,'#285e36');ell(u-1,v-1,10,7,'#559835');ell(u-3,v-4,7,4,'#9cc844'); /*palette:off*/
-for(let i=-10;i<=10;i+=2){
-const h=l-Math.floor(r()*15),bend=i<0?-1:1;
-for(let j=0;j<h;j++){
-const f=j/h,dx=u+i+Math.round(bend*(4*Math.sin(f*3.6)+f*1.5)+Math.sin(f*8+i)*1.3),dy=v+j-5+Math.round(i*i*.055);
-const light=(i+10)%6===0;
-R(dx,dy,2,2,light?'#528631':'#2e7135'); /*palette:off*/
-R(dx-1,dy,1,2,light?'#b6d84b':'#6aa934'); /*palette:off*/
-if(j%4===0)R(dx-2,dy+1,2,2,light?'#c5e661':'#8fc83d'); /*palette:off*/
-}
-}
-}
-zhRock(x-9,y+2,8);zhRock(x+9,y+3,7);
+ell(x+1,y+1,18,4,'rgba(28,66,34,.31)');
+X.drawImage(zhTreeCv(ZH_WILLOW_PX,false),x-33,y-77);
 }
 function zhPavilion(x,y){
 const rail='#8b281e',gold='#ffd456'; /*palette:off*/
