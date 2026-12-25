@@ -27,7 +27,9 @@ login: Supabase. Email: Resend.
   (`dist/`, not committed; `docs/CRAZYGAMES.md`). It stops when a top-level name is declared twice: game files share one
   scope, so give every function a place-specific name.
 - Fast start (25 Dec 2026): the build takes the comments out (`tools/strip_comments.py`, line breaks stay for Sentry), Supabase and `config.js` are preloaded in the head,
-  the keeper's id is remembered on the device (`garden-owner`), Silkscreen is inside the page (`__SILK__`) so the loading text never shows another font. Every push makes every player download the page again (~850 KB): bundle small changes.
+  the keeper's id is remembered on the device (`garden-owner`), Silkscreen is inside the page (`__SILK__`) so the loading text never shows another font. The game itself
+  is in `parts/`, one built file per file of `src/game` (never edit them), named with a mark of their content: after an update a phone loads the page (~100 KB) and only the changed parts
+  (`#partsJs` in `page.html`; wrong mark = the site is being updated, it asks again). The game in one page: `dist/whole.html` (tools, palette test) and the CrazyGames build.
 - CrazyGames version: `src/solo.js` stands in for Supabase (no login, saved in CrazyGames Data or the browser), `SOLO`
   and `PLAT` in the game. Anything needing an account or other players is hidden there (`.solo`, `if(!SOLO)`) or works
   alone. Ads only through `PLAT`, off until `GARDEN_ADS` in `build.py`. Sisi uploads portal builds.
@@ -269,7 +271,7 @@ login: Supabase. Email: Resend.
      the full suite (`run.py`, ~10 min) in the background; fix forward at once.
    A failed journey runs once more by itself; only a second failure counts. 3 workers. Screenshots only where they decide
    something.
-4. Commit `src/`, `index.html` AND `version.txt` together (without `version.txt` the live page asks to update forever).
+4. Commit `src/`, `index.html`, `version.txt` AND `parts/` together (without `version.txt` the live page asks to update forever, without `parts/` every start waits 8 s and shows old code). After a merge of main always build again.
 5. Commit messages in German, describing what changed for the player.
 
 ## Design rules (from Sisi, keep them)

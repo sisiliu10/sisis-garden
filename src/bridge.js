@@ -1159,7 +1159,10 @@
     window.__OWNER_ID = ownerId || '__none__';
     window.claude = { use: async n => ({ db, user, room })[n] || null };
     rebuild(); connectAll();
-    const s = document.createElement('script'); s.textContent = $('gameSrc').textContent + '\n//# sourceURL=game.js'; document.body.appendChild(s);
+    let src; if ($('gameSrc')) src = $('gameSrc').textContent;   // all in one page (CrazyGames, dist/whole.html)
+    else try { src = await window.__game; }
+    catch (e) { const l = $('loading'); l.textContent = 'No connection. Tap to try again.'; l.onclick = () => location.reload(); return; }
+    const s = document.createElement('script'); s.textContent = src + '\n//# sourceURL=game.js'; document.body.appendChild(s);
     addAccountUi();
     whereFrom();
   }

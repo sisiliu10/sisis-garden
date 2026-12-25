@@ -1,6 +1,6 @@
 """Screenshots of the main places on phone (390x844) and desktop (1460x890), for the daily look check.
 usage: python3 test/shots.py [outdir] [place,place,...]    (default outdir: /tmp/garden-shots, all places)
-Uses the built index.html with the mock Supabase (test/mock-supabase.js) and test/fixture.json, real clock.
+Uses the built dist/whole.html (the game in one page) with the mock Supabase (test/mock-supabase.js) and test/fixture.json, real clock.
 Each place: <outdir>/<place>_<width>.png plus <place>_<width>.err.txt when the page threw errors, and one contact sheet per size.
 SEASON=winter|none pins the season (default: the date). INDEX=<file> shoots another build (a "before": git show origin/main:index.html > /tmp/before.html). Takes about 2.5 min for all 20 shots.
 The phone is shot at device pixel ratio 3, like a real iPhone (8 Dec 2026: at ratio 1 the game falls back to its smallest
@@ -15,7 +15,7 @@ TMP = '/tmp/garden-shots-page'; os.makedirs(TMP, exist_ok=True)
 MOCK = open(R + '/test/mock-supabase.js').read()
 CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
 open(TMP + '/config.js', 'w').write(CFG)  # file:// pages can't be routed, so the mock config sits next to the page
-h = open(os.environ.get('INDEX') or R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+h = open(os.environ.get('INDEX') or R + '/dist/whole.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
 # Google Fonts can't be reached here: the game's own font files (the CrazyGames build bundles them) stand in, so text looks real
 FF = ''.join('@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-%d-normal.woff2) format("woff2");font-weight:%d}' % (w, w) for w in (400, 500, 600, 700))
 FF += '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2")}'

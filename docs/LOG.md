@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachmittags: nach einem Update nur noch das Neue laden (Entwurf)
+- Sisi: "Ja" zum Umbau. Das Spiel liegt in 84 Teilen in `parts/` (einer pro Datei in `src/game`), das Handy behält sie und lädt nur geänderte. Start nach einem Update bei langsamem Netz 4,8 s vorher, 1,1 s jetzt; der allererste Besuch dort etwa 1 s länger.
+- Geprüft: zusammengesetzt Zeichen für Zeichen dasselbe Spiel, Start mitten im Update, fehlender und vergessener Teil, CrazyGames (bleibt eine Seite).
+
 ## 25 Dec 2026, mittags: der Garten lädt schneller (live)
 - Sisi: "Warum growing the garden … am Anfang so lange laden", "Manchmal kommt da auch andere font". Nach jeder neuen Version lädt das Handy die ganze Seite neu (1,04 MB gepackt, am 23. Dez. noch 0,91), erst danach kamen Supabase und zwei Nachfragen nacheinander.
 - Gebaut: Kommentare bleiben aus der fertigen Seite (jetzt 0,85 MB), Supabase und `config.js` laden parallel, die Kennung der Gärtnerin merkt sich das Gerät, die Schrift des Ladetexts steckt in der Seite.
