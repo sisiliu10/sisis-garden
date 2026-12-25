@@ -5,10 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: die Orte auf der Karte sehen aus wie im Spiel (wartet auf Sisis "live")
+## 25 Dec 2026, abends: die Orte auf der Karte sehen aus wie im Spiel (live)
 - Sisi: "think about how to improve each place in this map visually". Der Garten ist jetzt das eigene Haus mit Brunnen und Mochi, gezeichnet mit der Kunst aus dem Spiel, also auch im eigenen Stil (Pilzhaus, Pavillon, Safari ...).
 - Wald: die echte alte Eiche, Tannen, Zelt und Feuer. Café: Creme, Mint und Rosa, große Tasse mit Dampf, Sonnenschirm. Arcade: Regenbogenbogen, Automaten in den Fenstern, Ballons.
 - Sisi: "nicht 2x arcade oder 2x cafe puck": keine Schrift mehr an den Häusern, nur die Schilder darunter; an der Arcade ein großes Herz.
+- Sisi: "garten aber mehr zusammenhängend": Haus, Brunnen und Tier stehen auf einem Rasen in einer Hecke mit Tor, der Weg führt außen vorbei statt mitten durch.
 - Annahme: beim Besuch zeigt die Karte den Garten, in dem man gerade ist.
 
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
