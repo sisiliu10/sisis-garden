@@ -140,7 +140,7 @@ function updateFling(dt){const F=fling;
 // quarter turns only (whole pixels, no smudged in-between angles): 1, 2, 3 while flying, 4 = standing on your head
 function myFl(){if(!fling)return 0;if(fling.ph==='head')return 4;const q=Math.floor(Math.min(1,fling.t)*6.99)%4;return fling.dir>0?q:(4-q)%4;}
 window.__fling=()=>fling?fling.ph:null;   // automated checks
-function withTurn(q,x,y,fn){q=q===4?2:q|0;if(!q){fn();return;}const cx=Math.round(x),cy=Math.round(y)-11;g.save();g.translate(cx,cy);g.rotate(q*Math.PI/2);g.translate(-cx,-cy);fn();g.restore();}
+function withTurn(q,x,y,fn,up=11){q=q===4?2:q|0;if(!q){fn();return;}const cx=Math.round(x),cy=Math.round(y)-up;g.save();g.translate(cx,cy);g.rotate(q*Math.PI/2);g.translate(-cx,-cy);fn();g.restore();}
 // little stars circling the head of whoever just landed on it
 function dizzyStars(x,y,t){for(let i=0;i<3;i++){const a=t*5+i*2.09,sx=Math.round(x+Math.cos(a)*7),sy=Math.round(y-2+Math.sin(a)*2);R(sx,sy,1,1,'#ffe27a');if(Math.sin(a)>0){R(sx-1,sy,3,1,'#ffe27a');R(sx,sy-1,1,3,'#ffe27a');}}}
 
@@ -496,10 +496,11 @@ function drawSeesaw(t){if(daPlay())return daBench(t);
 }
 
 /* ================= trampoline (from the shop) ================= */
-// Tap it: you climb on and bounce, a little higher every time. Tap it again for a big one, tap anywhere else to get off.
+// Tap it: you climb on and bounce, a little higher every time. Tap it (or yourself in the air)
+// again for a somersault, tap anywhere else to get off.
 let tramp=null,pendTramp=false;
-function onTramp(lx,ly){if(!hereOwns('tramp'))return false;const [x,y]=DECO_AT.tramp;return Math.abs(lx-x)<18&&ly>y-28&&ly<y+4;}
-function goTramp(){if(tramp){tramp.big=1;return;}if(av.swim||av.jump||knock||fling||slide||passOf||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
+function onTramp(lx,ly){if(!hereOwns('tramp'))return false;const [x,y]=DECO_AT.tramp;return Math.abs(lx-x)<18&&ly>y-28-(tramp?av.kh:0)&&ly<y+4;}
+function goTramp(){if(tramp){trampFlip();return;}if(av.swim||av.jump||knock||fling||slide||passOf||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
   const [x,y]=DECO_AT.tramp;pendTramp=true;av.run=false;av.target={x,y:y+7};}
 function trampOn(){pendTramp=false;av.target=null;tramp={t:0,n:0,big:0,d:.5,h:6};av.moving=false;av.back=false;lastPres='';try{Sfx.hop(.35);}catch(e){}}
 function trampOff(walkTo){if(!tramp)return;const [x,y]=DECO_AT.tramp;tramp=null;av.kh=0;av.x=x;av.y=y+8;lastPres='';
@@ -510,17 +511,37 @@ function trampSim(dt){
   if(!tramp)return false;
   if(scene!=='garden'||!hereOwns('tramp')){tramp=null;av.kh=0;return false;}
   const T=tramp,[x,y]=DECO_AT.tramp;T.t+=dt/T.d;
-  if(T.t>=1){T.t=0;T.n++;T.h=T.big?Math.min(34,T.h+12):Math.min(22,8+T.n*4);T.big=0;T.d=.32+T.h/55;try{Sfx.hop(.25+T.h/90);}catch(e){}
+  if(T.t>=1){T.t=0;T.n++;if(T.fl)for(let i=0;i<4;i++)spawn({kind:'spark',x:x+[-15,-9,9,15][i],y:y-14-(i%3)*3,vy:-9,life:.5});
+    T.fl=null;T.h=T.big?34:Math.min(22,8+T.n*4);T.d=.32+T.h/55;try{Sfx.hop(.25+T.h/90);}catch(e){}if(T.big)trampSpin();T.big=0;
     for(let i=0;i<3;i++)spawn({kind:'puff',x:x+(Math.random()*16-8),y:y-8,vy:-3,life:.3});}
   av.x=x;av.y=y+1;av.kh=9+T.h*Math.sin(Math.PI*T.t)-(T.t<.08||T.t>.92?1:0);av.moving=false;av.target=null;
   return true;}
 function trampDip(){return tramp&&(tramp.t<.1||tramp.t>.9)?1:0;}   // the mat gives a little as you land
+/* the somersault (Sisi, 25 Dec 2026: "auch auf dem Trampolin ein Salto"): from the side, knees pulled in, once round in quarter
+   turns (whole pixels, no smudged angles), arms up for the landing. A tap early in a good bounce turns at once, any other tap
+   makes the next bounce a high one with a somersault. */
+let trN=0;const trGh={};
+function trampFlip(){const T=tramp;if(!T.fl&&T.t<.3&&T.h>=16)trampSpin();else T.big=1;}
+function trampSpin(){trN=trN%999+1;tramp.fl={n:trN,t0:tramp.t,dir:av.dir<0?-1:1};lastPres='';try{Sfx.whee(.35);}catch(e){}buzz('tap');}
+// where in the turn: k is the whole bounce 0..1, k0 where the turn began; q quarter turns, st 0 taking off, 1 tucked, 2 arms up
+function trPose(k,k0,dir){const s=(k-k0)/(.84-k0);if(s<.1)return {st:0,q:0,dir};if(s>=1)return {st:2,q:0,dir};const q=Math.floor((s-.1)/.9*5)%4;return {st:1,q:dir>0?q:(4-q)%4,dir};}
+function myFlip(){return tramp&&tramp.fl?trPose(tramp.t,tramp.fl.t0,tramp.fl.dir):null;}
+function trDraw(x,y,look,P,id,pot,t){const pk=pot&&pot!=='f'?{pk:id,pot}:{},up=pot==='g'?30:pot==='w'?22:pot==='h'?18:14;
+  withTurn(P.q,x,y,()=>drawAvatar(g,x,y,look,Object.assign(P.st===1?{side:true,tuck:true,dir:P.dir}:{frame:P.st?0:1,cheer:P.st===2},{shadow:false,happy:true,t},pk)),up);}
+// what friends get: which somersault, which way, how long and high the bounce is, where in it the turn began; they play it themselves
+function trSend(){const F=tramp&&tramp.fl;return F&&scene==='garden'?[F.n,F.dir,Math.round(tramp.d*1000),Math.round(tramp.h),Math.round(F.t0*100)]:0;}
+function trApply(o,id,q){const now=performance.now();
+  if(Array.isArray(q)&&q.length===5&&q.every(v=>Number.isFinite(v))&&(!trGh[id]||trGh[id].n!==q[0]))
+    trGh[id]={n:q[0],dir:q[1]<0?-1:1,d:clamp(q[2],300,1200),h:clamp(q[3],0,34),k0:clamp(q[4]/100,0,.3),at:now};
+  const F=trGh[id];if(!F)return;const k=F.k0+(now-F.at)/F.d;
+  if(k>=1||!hereOwns('tramp')){if(!q)delete trGh[id];return;}
+  const [x,y]=DECO_AT.tramp;o.x=x;o.y=y+1-9-F.h*Math.sin(Math.PI*k);o.moving=false;o.tf=trPose(k,F.k0,F.dir);}
 // friends bouncing on it are drawn in front of it
 function trSortY(p){if(!hereOwns('tramp'))return p.y;const [x,y]=DECO_AT.tramp;return Math.abs(p.x-x)<3&&p.y<y+2&&p.y>y-50?y+1:p.y;}
 addEventListener('keydown',e=>{if(!tramp||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
-  if(k===' '){e.preventDefault();e.stopImmediatePropagation();tramp.big=1;}
+  if(k===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)trampFlip();}
   else if(['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k))trampOff();},true);
-window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);window.__tramp=()=>tramp?{n:tramp.n,kh:Math.round(av.kh)}:null;   // automated checks
+window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);window.__tramp=()=>tramp?{n:tramp.n,kh:Math.round(av.kh),fl:tramp.fl?tramp.fl.n:0,pose:myFlip()}:null;window.__trampPeer=()=>livePeers().map(p=>p.tf||null);   // automated checks
 
 /* ================= clotheslines = to-do list ================= */
 const GD={"G":[{"r":["...ooooooooo...",".ooaaaxxxaaaoo.","oahaaaaxaaaaaao","oaaaaaaaaaaaaao","oabaaaaaaaaabao",".oooxxxxxxxooo.","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...obbbbbbbo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oxxkxxxkxxo","oahaaaaaaao","oahaabaaabo","oahaaoaaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","owwwo.owwwo","ooooo.ooooo"],"p":[2,8]},{"r":["oooo...oooo..","oxxo...oxxo..","owwo...owwo..","oxxo...oxxo..","oaao...oaao..","ohao...ohao..","oaaoo..oaaoo.","oaaaxo.oaaaxo","obbbxo.obbbxo",".oooo...oooo."],"p":[1,8]},{"r":["...oo...oo...","..oaao.oaao..","..oaaoooaao..","..oaaaaaaao..","..ohaaaaaao..","...oxxxxxo...","..oaaaaaaao..",".oahaaaaaaao.",".oaaaawaaaao.","oahaaaaaaaaao","oaawaaaaawaao","oaaaaaaaaaaao","obbbbbbbbbbbo","ooooooooooooo"],"p":[3,9]},{"r":[".....ooooo.....","....obbbbbo....","..ooobbbbbooo..",".oaaaowbwoaaao.","oaahaawawaaaaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoabbbbbaoaao","oaaoabaaabaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...ooooooooo..."],"p":[6,8]},{"r":["ooooooooooooo","oxxxxxwxxxxxo","oahaaawaaaaao","oaawaaaaawaao","oahaaaoaaaabo","oaawao.oawabo","oahaao.oaaabo","obbbbo.obbbbo","oooooo.oooooo"],"p":[2,10]},{"r":[".ooooooo.","oaaaaaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oaaaobbbo","oxxxowowo","oahao....","oaaao....","oxxxo....","obbbo....","owowo...."],"p":[4]},{"r":["....ooooooo....","..oooxxxxxooo..",".oaaaaaaaaaaao.","oaahaaaaaaaaaao","oaaowxwxwxwoaao","oaaoxwxwxwxoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...oxxxxxxxo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oaaaaaaaaao","oxxxxxxxxxo","oahaaaaaaao","oahaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oxxxxxxxxxo","oaaaaaaaaao","oxxxxxxxxxo","obbbbbbbbbo","owowowowowo"],"p":[2,8]},{"r":["....ooo....","...owwwo...","...owwwo...","..ooooooo..",".oaahaaaao.","oaahaaaaaao","oaaaaaaaaao","oxwxwxwxwxo","oxxxxxxxxxo","oxbxbxbxbxo",".ooooooooo."],"p":[5]}],"COL":[["#f08aa0","#fff3e0"],["#6f9fd8","#f2d16b"],["#f2cf63","#e2603c"],["#7fcf9a","#fff3e0"],["#b99ae6","#5f4a9a"],["#fff3e0","#e8506c"],["#f08a5c","#fff3e0"],["#6fc9cf","#2f6fa8"]],"BASKET":["..oooooooo..",".owwxxwwaao.","oooooooooooo","okbkbkbkbkbo","obkbkbkbkbko","okbkbkbkbkbo",".obkbkbkbko.","..oooooooo.."]};
