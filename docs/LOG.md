@@ -10,6 +10,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
 - Alter Fehler behoben: Freunde sahen nur den ersten geratenen Buchstaben des anderen, die Live-Verbindung bekam immer dasselbe Objekt.
 
+## 25 Dec 2026, mittags: Doodle Guess auf dem ganzen Bildschirm und mit mehr Spiel (live)
+- Sisi (zu Bee Flight, dann "same for doodle guess"): "I want this to stretch the whole screen", "should be more fun to play".
+- Gebaut: Wiese bis an jeden Rand, großes Blatt auf einer Staffelei, die anderen schauen oben drüber. Alleine sechs Runden mit jemandem aus der Stadt: drei Mal malt die Figur (52 neue Bilder, Strich für Strich) und du legst das Wort aus Buchstabenkacheln, drei Mal malst du und sie rät laut mit. Bis zu drei Sterne pro Bild, am Ende eine kleine Ausstellung und der Rekord. Neue Werkzeuge: dick, füllen, zurück.
+- Das Raten rechnet das Gerät selbst (Umriss, Linien, Farben gegen die 52 Bilder), keine KI, nichts wird verschickt.
+- Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
+- Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
+
+## 25 Dec 2026, vormittags: Rain Catch auf dem ganzen Bildschirm
+- Sisi: "same for rain catch" (ganzer Bildschirm, mehr Spaß). Neu gebaut mit dem Vollbild von Bee Flight: der eigene Avatar trägt einen Glaseimer, man sieht das Wasser steigen.
+- Neu: Tropfen fallen in Figuren (Schlange, Treppe, Turm), Serien zählen doppelt und dreifach, voller Eimer = Sonne, Regenbogen und sechs Sekunden bunte Tropfen, ein Teil der Wiese blüht auf, ein Herz kommt zurück. Grimmige Hagelkörner weicht man aus. Danach kommt der nächste Schauer in einer neuen Tageszeit und schneller. Am Ende landet der Eimer auf dem Kopf.
+- Annahmen: alte Rekorde bleiben stehen (die neuen Punkte fallen höher aus), Münzen wie bisher höchstens 30 am Tag aus der Arcade.
 ## 25 Dec 2026, vormittags: Honey Maze auf dem ganzen Bildschirm
 - Sisi: "same for honey maze" (ganzer Bildschirm, "should be more fun to play"). Baut auf dem Vollbild von Bee Flight auf.
 - Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
@@ -351,6 +362,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
   (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
   App-Datenschutz, Kontakt, DSA und Formulare hat Sisi selbst ausgefüllt. Status: wartet auf Prüfung. agents neu deployt (Delete account).
+
 ## 19 Dec 2026, 13:13: Die Karte im Dezember (tägliche Session)
 - **Live stand still seit 08:10:** GitHub Pages brach bei jedem Push ab (Upload: der iOS-Link `app/ios/App/CapApp-SPM/symlinks/capacitor-ios` zeigt ins fehlende `node_modules`). Damit waren weder die iOS-Änderungen (Delete account, Datenschutz-Seite) noch die heutigen live. Link aus dem Repo genommen (gitignore), `npm install` in `app/` legt ihn per `postinstall` wieder an; APPSTORE.md ergänzt.
 - Weltkarte (Map-Knopf) im Dezember: Schnee weiter die Berge hinunter, Schnee auf den Tannenstufen und Baumkronen im Wald, auf den Büschen an der Küste und dem Baum im Garten, auf dem Dach der Hütte und dem Schornstein, auf dem Flachdach des Cafés (unregelmäßige Haufen), auf dem Arcade-Dach links und rechts vom Schild, auf den Dachstufen des Burger-Kiosks und seinen zwei Bäumen. Keine Blüten in den Wiesen, den Gartenbeeten (dort Schnee obendrauf), dem Teich und den Café-Blumenkästen (nur Grün); nachts im Dezember keine Glühwürmchen. Rasen bleibt grün wie im Garten, Wasser offen (wie im Spiel bei unbekanntem Wetter). Rest des Jahres pixelgleich (Desktop-Shot vorher/nachher identisch; die Zufallsfolge läuft weiter).
@@ -401,6 +413,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Art-Pass Fairy Garden (Sisi "Jo" zu Style-Sheet + Komposition): Style-Sheet `/mnt/project-files/motto/fairy-style-sheet.png` (Umriss im dunkleren Eigenton, Licht oben links, Bodenschatten, Detail-Dichte, Dreieck Haus-Feuer-Teich). Vogelbad neu nach den Regeln, Hase mit Umriss und nur noch einer, Krokusse 11 -> 6 neben den Helden, dritte Wildblumenwiese raus, Blütenkronen hinten im festen Rhythmus statt zufällig, Teichsteine mit Licht oben links.
 - 18.12., Sisi "Ja" zu Schritt 3: Pilzhaus als handschattiertes Sprite (`tools/fg_heroes.py` -> `FG_MUSH`, `fgSprite`), Feuerring aus Feldsteinen nach dem Style-Sheet (`fgFireStones`, nur mit `firepit`). Sisi "Ja" (Preis 1500 bleibt, Wege/verschobene Möbel auf den Server): `bridge.js` `doc()` speichert jetzt hp/hb/bg/vb/pa/dug/cut; beim ersten Laden gewinnt der Server, die eigenen nur wo der Server keine hat. --quick: nur sign in (Codeboxen) und pool ice, beide schon auf main rot.
 - 18.12.: Admin hat alle Styles (`gsAdminOwn`). Neon-Runde: Pool/Flamingo/Wippe gezeigt, Sisi "wie vorher" -> zurück; live gingen Agenten-Lama (Brille, Ohrstöpsel, schwarze Decke) und "Your house" als Kachel in der Style-Karte (Haus-Knopf im + Add weg). Fix: Hintergrund zeigte nach dem Laden noch Classic, obwohl Haus/Brunnen schon Neon waren (gsTick merkte sich den Stil, nicht den des gezeichneten Hintergrunds; jetzt `window.__gsBg`).
+
 ## 17 Dec 2026: iOS-App vorbereitet (Branch, nicht live)
 - Sisi: "will App Store app daraus machen". `app/`: Capacitor-9-Hülle (Swift Package Manager), lädt garden.sisi-liu.de,
   Offline-Seite, Icon und Startbild aus dem Blumen-Icon, nur iPhone, Hochformat, Texte für Kamera/Mikro/Sprache.
@@ -479,9 +492,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026 18:15, café round edges and pictures
 - Built: round pink/mint frames with cup and cake beside the name (Sisi picked A of round/arch/none); rounded wainscot panels, chalkboard, counter panels and Serve boxes (`cfRR`); "Café Puck" at the same height as the garden title, scrolls with the room.
+
 ## 15 Dec 2026, evening: catalogue and crate (thread furniture catalogue)
 - Built: stickers without rim (catalogue, crate, seed catalogue), white coin chip; Outfit is its own third catalogue (lilac); a tap in the crate sells one, "Sell everything" stays.
 - Decisions: Sisi chose "ganz ohne Rand"; "Outfit bitte separater Katalog"; "nicht automatisch alles von einer Sorte verkaufen".
+
 ## 15 Dec 2026, 18:15: Lichtpunkte auf der Farm weg (live, Sisi: "Die Lichter Punkte da raus")
 - Die drei runden Lichtkugeln nachts auf der Farm waren der Schein der entfernten Laternen, gezeichnet in `07-world.js`; jetzt raus.
 
@@ -497,6 +512,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
 - Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.
 - z z z ruhiger: langsamerer Zyklus (4.5 s), steigen 1 Pixel pro Schritt.
+
 ## 15 Dec 2026, 17:25: Wischen mit Schwung, nach rechts in die Arcade (live)
 - Sisi: "hoch und runter wischen im garten und im cafe sollte smoother sein". Garten: kein 8-px-Ruck am Anfang, nach dem Loslassen gleitet die Ansicht mit Schwung aus (`scrollFling`, 10-travel.js), Antippen stoppt sie nur. Café: Wischen scrollt jetzt (`cfBrowse`), Tippen läuft beim Loslassen.
 - Sisi: "wenn ich nach rechts swipe will ich im arcade landen". Finger nach rechts im Garten -> Arcade, nach links in der Arcade -> Garten (schnell, >=70 px, seitlich; das alte Bild gleitet weg, `swipeSlide`). Annahme: "rechts" = Fingerrichtung.
@@ -521,6 +537,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026 ~15:30, Mochi's sleep pose after Sisi's reference (alpaca thread)
 - Sisi rejected the bowed neck ("Schlafpose hässlich", "klapprig, nicht natürlich") and sent a reference. Lying down is now its own pixel map (`ALP_LIE`, `drawAlpacaLying` in 10-play.js), used in the garden and on the screen: a round loaf, the head resting in front on the ground, ears up with pink, a closed lid with one lash, a pink cheek. It is mirrored when facing right. On the screen it lies on the bed.
+
 ## 15 Dec 2026, 14:55: Briefe an Freunde (live)
 - Sisi: "Freunden Briefe schreiben, kommen in deren Briefkasten an". `10-letter.js`, Zeile `ltr-<host>` (letzte 5, 200 Zeichen, 3/Tag/Freund). Schreiben: "Write" im Briefkasten, "Letter" am Briefkasten des Freundes, Freundebuch, Reply. Report im Brief. Herz +2.
 - Sisi als Nächstes: ein Bild malen oder ein Erlebnis schenken, beides soll im Briefkasten landen.
@@ -541,8 +558,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
 - Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
 - The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
+
 ## 15 Dec 2026, 13:50: Rasen ruhiger
 - Sisi: "keine komischen Striche im Rasen". Dunkle Grashalme (Hof, Wegränder, leere Beetflächen) raus, helle Büschel halb so viele und nur ein sanftes Grün (02-draw.js, 10-veg.js; rand-Aufrufe bleiben, nichts verrutscht). Live.
+
 ## 15 Dec 2026, 13:55: alles im Garten ziehbar, Pool-Eis nach Wetter (live)
 - Sisi: "alles movable auch Vogelscheuche auch Wippe" und "pool ist vereist obwohl es draußen nicht vereist ist".
 - `BIG_FIX` in 10-coins.js: Wippe, Pool (+Deck, jetzt in drawPool statt im Hintergrund), Rutsche, Briefkasten, Kompost, Level-Deko, Kiste, Beerenbusch, Katalogständer, Grill, Eimer: kurz halten (380 ms), dann ziehen; kein Store-Box; nicht auf Hecke oder Weg zum Steg. Offsets wie die großen Sachen in `bg`. Journey "fixed drag".
@@ -564,6 +583,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
 - Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
+
 ## 15 Dec 2026, 13:13: erste Runde zeigt richtig zur Farm (live, tägliche Session)
 - Der Tipp der ersten Runde sagte oben beim Cottage "Your farm is by the cottage" und zeigte nach unten: die Farm liegt seit 14 Dez unter dem Garten. Jetzt "Your farm is down the path. Sow a radish there: the first seeds are free." und "Your radish is ripe! It's down on your farm."
 - Am Computer (1460 x 890) war beim Start auf der Farm das Scheunendach mit Wetterfahne und das Katalog-Pult oben abgeschnitten: die Kamera ruht jetzt so, dass die Wetterfahne drin ist (`FARM_TOP` in `10-travel.js`, nur wenn der Bildschirm hoch genug ist). Handy, 1280 und 1920 unverändert (gemessen mit `window.__cam()`).
@@ -589,6 +609,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Der Katalog liegt auf einem kleinen Pult links am Hofweg (aufgeschlagenes Buch, Blumentopf); antippen, hinlaufen, er geht auf (Sisi: "sehr versteckt").
 - Titelseite als Stoffeinband mit Blumen, Titelschild, Jahreszeit-Band, Wiese; Kapitelfarben im Inhalt und als Reiter; Innenseiten mit Naht und Zweigen (Sisi: "lieblos").
 - Doppeltes Schließen-Kreuz weg (mxFit kennt `.catx`).
+
 ## 15 Dec 2026, 12:05: Betten für Mochi (live)
 - Sisi: "verschiedene Betten für sein Lama haben und kaufen können". Heunest gratis, Kissenbett 80, Korbbett 150, Wolkenbett 300, Königsbett 600 (Katalog-Kapitel "Alpaca", SHOP g 'Alpaca'). Nap zeigt das Bett (hintere Schicht hinter Mochi, vorderer Rand davor) und eine Leiste mit allen Betten: eigene wählen, fremde mit Preis antippen = kaufen ("NEW BED!"). Gewähltes Bett im Lama-Zeilenfeld `b`. Bilder aus `tools/alp_stickers.py`.
 
@@ -622,6 +643,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Weg von Insel-Karte und Weltkarte (samt Leuchtturm und Bootsroute), aus goScene und Einladungen; `ISLE_OFF` in 03-cottage.js. Code und Daten bleiben. Insel-Karte jetzt ein Raster (Handy 2, Computer 3 Spalten).
 
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (Entwurf, Branch claude/project-thread-fzx7f7)
+
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (live, Sisi: "Live")
 - Sisi: "jeder gestaltet seine Spaces, bekommt Likes und Aufrufe", "Map individualisieren, jeder ein Home", dann Community. Konzept abgenickt ("Mach").
 - Insel-Karte (Online-Chip): jede Insel aus dem echten Garten gemalt (Haus-Art, Beete mit Gemüse, Pflanzen, Lama, Flagge), Name, Herz und Aufrufe darunter; "My island" = Name und Flagge (6 Farben, 5 Motive). Handy: zwei versetzte Spalten.
@@ -673,6 +695,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi schickte einen Farm-Entwurf (Beete im Raster, ein Wegkreuz, Scheune, Bäume am Rand, offene Wiese) und "generell minimalistischer".
 - Weg: Kisten, Fass, Gießkanne und Gänseblümchen am Rand, der kleine Teich auf der leeren Farm; auf freien Beetplätzen nur noch zwei kleine Blumengruppen. Layout sonst unverändert.
 - Next (angeboten): den oberen Garten genauso Schritt für Schritt entrümpeln, nur mit Vorher/Nachher.
+
 ## 15 Dec 2026, 08:50: Geschenk in den Briefkasten (live)
 - Sisi: "Ja" (bauen), "Live". Beim Freund öffnet der Briefkasten eine Sticker-Karte mit der eigenen Kiste und "Album"; ein Geschenk pro Freund und Tag (`gift-<host>`, 10-gift.js). Zuhause: Päckchen mit Schleife schaut raus, Fahne oben, ein Tipp -> "Pumpkin from André" -> in die Kiste (veg row `gs`).
 - Next: Freundschafts-Herzen, Tee auf der Bank, zusammen ernten.
@@ -727,6 +750,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Trampolin (ohne Schattenblock), Seifenblasen (Wolke), Laternen (warmes Glas, auch im Garten), Stehlampe (Schirm, auch im
   Haus), Köder (Wurmdose), Baumhaus (das echte), Lagerfeuer (ohne losen Funken). Neue Journey "catalogue".
 - Offen: neue Möbel fürs Cottage (Sofa, Tisch, Regal)?
+
 ## 15 Dec 2026, 00:05: Haus-Upgrades, Bank mit Tageswunsch, Upgrade-Moment (live)
 - Sisi: "man sollte sein Haus upgraden können", "mehrere Häuser kaufen und austauschen (Iglu, Baumhaus, Villa)", "Dinger gut upgraden", "mehr Wow-Effekt" (Bild mit LEVEL UP!-Band).
 - Built (`10-house.js`): Häuser am Platz der Hütte, Tür immer bei HX: Hütte (gratis), Iglu 600 (nur Dez.-Feb. kaufbar), Villa 6000 + 40 Holz. "+ Add" -> Haus-Sticker -> Karte "Your house" (Sticker, ein Wort, Preis, erster Tipp "Build?", zweiter kauft). Gewohnt wird in `hs` der Münz-Zeile (öffentlich, Besucher sehen es).
