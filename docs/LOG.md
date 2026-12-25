@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Salto von vorne und ganz hoch springen
+- Sisi: "Animation von Salto sieht nicht gut aus, mag Seitenprofil nicht, vielleicht Vorwärts/Rückwärtssalto". Man sieht die Figur jetzt von vorne: Gesicht, Kopf von oben, Rücken, Füße, wieder Gesicht. Vorwärts und rückwärts wechseln sich ab, die Arme sind ausgestreckt.
+- André wünschte sich: "Beim Trampolin ganz hoch springen, wenn man klickt, wenn man unten ist". Genau unten tippen = Hochsprung, dreimal hintereinander getroffen immer höher; oben ist dann Platz für einen doppelten Salto.
+- Annahmen: Wer in der Luft tippt, macht den Salto; auf einem Pferd (Zaubertrank) gibt es nur den hohen Sprung. Auf breiten, niedrigen Bildschirmen geht es nur so hoch, wie das Bild Platz hat.
+
 ## 25 Dec 2026, nachts: Salto auf dem Trampolin
 - Sisi: "Man sollte auch auf dem Trampolin ein salto machen können". Beim Hüpfen noch einmal auf das Trampolin oder die eigene Figur tippen (Computer: Leertaste): Knie anziehen, einmal rundherum, Arme hoch bei der Landung. Mehrmals tippen = ein Salto nach dem anderen.
 - Freunde im selben Garten sehen ihn ruckelfrei, weil ihr Spiel ihn selbst abspielt. Geht mit jedem Outfit und jedem Zaubertrank.
