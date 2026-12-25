@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10428],["09-cuelume.js",10514],["09-sound.js",12566],["10-play.js",12907],["10-fish.js",13530],["10-dogsheet.js",13980],["10-shiba.js",13982],["10-coins.js",14041],["10-paths.js",14971],["10-potion.js",15101],["10-car.js",15373],["10-toys.js",15745],["10-zoo.js",15925],["10-whimsy.js",16334],["10-veg.js",16697],["10-gift.js",17824],["10-hearts.js",17884],["10-letter.js",17950],["10-postbird.js",18145],["10-travel.js",18213],["10-flora.js",18405],["10-lawn.js",18608],["10-alpaca.js",18756],["03-barn.js",18987],["10-folk.js",19201],["10-town.js",19242],["10-serve.js",19381],["10-burger.js",19667],["10-house.js",21164],["10-style.js",21486],["10-safari.js",23078],["10-cave.js",23373],["10-arcade.js",23615],["10-bee.js",23826],["10-crush.js",24016],["10-twofold.js",24220],["10-claw.js",24523],["10-booth.js",24708],["10-coop.js",24855],["10-egg.js",25296],["10-hive.js",25408],["11-sfx.js",25561],["12-compost-chat.js",25856],["12-safety.js",26019],["12-pinboard.js",26109],["12-records.js",26188],["12-polish.js",26232],["12-likes.js",26409],["12-levels.js",26532],["12-juice.js",26656],["12-portal.js",26876],["12-first.js",26965],["13-loop.js",27089]],"gl":3,"b":30383};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10430],["09-cuelume.js",10516],["09-sound.js",12568],["10-play.js",12909],["10-fish.js",13532],["10-dogsheet.js",13982],["10-shiba.js",13984],["10-coins.js",14043],["10-paths.js",14973],["10-potion.js",15103],["10-car.js",15375],["10-toys.js",15747],["10-zoo.js",15927],["10-whimsy.js",16336],["10-veg.js",16699],["10-gift.js",17826],["10-hearts.js",17886],["10-letter.js",17952],["10-postbird.js",18147],["10-travel.js",18215],["10-flora.js",18407],["10-lawn.js",18610],["10-alpaca.js",18758],["03-barn.js",18989],["10-folk.js",19203],["10-town.js",19244],["10-serve.js",19383],["10-burger.js",19669],["10-house.js",21166],["10-style.js",21488],["10-safari.js",23080],["10-cave.js",23375],["10-arcade.js",23617],["10-bee.js",23828],["10-crush.js",24018],["10-twofold.js",24222],["10-claw.js",24525],["10-booth.js",24710],["10-coop.js",24857],["10-egg.js",25298],["10-hive.js",25410],["11-sfx.js",25563],["12-compost-chat.js",25858],["12-safety.js",26021],["12-pinboard.js",26111],["12-records.js",26190],["12-polish.js",26234],["12-likes.js",26411],["12-levels.js",26534],["12-juice.js",26658],["12-portal.js",26878],["12-first.js",26967],["13-loop.js",27091]],"gl":3,"b":30385};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798196432',
+      release: 'garden@1798196576',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196432'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196576'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1159,7 +1159,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 #fbTools{position:static;margin:10px 0 0 -6px}
 .fenv{align-self:flex-start}
 .falb h2,.asub{max-width:none}
-.apols{grid-template-columns:repeat(4,1fr)}
+.apols{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}   /* wide enough for "12 days ago" */
 @media (max-width:760px){.fenv .elab{display:inline}}
 .fenvform{border:1px solid #d9c4a3}
 /* friend book, compact */
@@ -1170,7 +1170,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 .falb h2{font-size:20px}.asub{font-size:9px;margin-top:4px}
 #fbTools{margin-top:6px}.fenv canvas{width:34px;height:22px}.fenv .elab{font-size:11.5px}
 .areq{margin-top:8px;padding:7px 9px;gap:8px}.areq b{font-size:12.5px}.areq .fbav.sm{width:20px;height:30px}.fbrb .fbtn{padding:4px 9px;font-size:12px}
-.apols{gap:7px;margin-top:10px}.apol{padding:4px 4px 5px}.apol .ph canvas{width:24px;height:36px}.apol b{font-size:11.5px;margin-top:2px}.apol .pst{font-size:9.5px}
+.apols{gap:7px;margin-top:10px}.apol{padding:4px 4px 5px}.apol .ph canvas{width:24px;height:36px}.apol b{font-size:11.5px;margin-top:2px}.apol .pst{font-size:11px;line-height:13px;white-space:nowrap}
 .asec{margin:12px 0 4px;font-size:9px}.aoth{font-size:12px;padding:2px 8px 2px 3px}
 .ahead h3{font-size:20px}
 .apage{column-gap:10px}
@@ -12903,11 +12903,12 @@ function handleError(h){if(!/^[a-z0-9_]{3,15}$/.test(h))return 'Use 3 to 15 lett
 function suggestHandle(){const b=(home&&home.name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_]/g,'').slice(0,12)||'gardener';
   let h=b.length<3?b+'_gr':b,i=1;while(handleTaken(h)&&i<99){h=(b+i).slice(0,15);i++;}return h;}
 
-function deAgo(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.round(m/5)*5+' min ago';
+// full: with the time of day for yesterday too (the friend's page has room for it, the list doesn't)
+function deAgo(t,full){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.min(55,Math.round(m/5)*5)+' min ago';
   if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return 'today '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
+  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday'+(full?' '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'');if(d<30)return Math.max(2,Math.round(d))+' days ago';
   return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
-function fbStatusDe(gd){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t):''};}
+function fbStatusDe(gd,full){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t,full):''};}
 
 /* ---------- handmade pixel stickers ---------- */
 const FA={k:'#5a3420',w:'#fffdf7',r:'#e8506c',R:'#e8506c',p:'#f4a7b9',y:'#f2d16b',Y:'#f2a03a',b:'#9fc4ef',B:'#6fa6e3',g:'#8fd17c',G:'#5f9a50',o:'#f2a03a',n:'#a06c48',e:'#1d1a22',c:'#fde4d0'};
@@ -12995,7 +12996,8 @@ function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,
   if((fbPage||'')===(mine?'me':gd.id))t.classList.add('sel');
   const ph=el('span','ph');ph.style.backgroundColor=b.c;ph.appendChild(avatarCv(d.look));t.appendChild(ph);
   t.appendChild(el('b','',mine?'You':d.name));
-  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','in the garden'));}
+  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','online'));
+    else if(st.t&&isFriend(gd)){t.appendChild(el('span','pst',st.t));t.title='Last online '+st.t;}}   /* when a friend was last online (Sisi, 25 Dec 2026) */
   t.onclick=()=>openFb(mine?'me':gd.id);return t;}
 function garland(items){const w=el('div','garland');const tw=el('div','twine');w.appendChild(tw);const row=el('div','gpols');items.forEach(n=>row.appendChild(n));w.appendChild(row);return w;}
 function note(txt,cls,rot){const n=el('div','anote '+(cls||''));n.style.setProperty('--rot',(rot||0)+'deg');n.innerHTML='';txt.forEach(([t,c])=>n.appendChild(el(c||'span','',t)));return n;}
@@ -13065,10 +13067,10 @@ function renderFbPage(){
   if(!own){const more=FB_Q.filter(([k])=>!['flower','bday','food'].includes(k)&&fb[k]);if(more.length){const m=el('div','amore');more.forEach(([k,lab])=>{const r=el('div','');r.appendChild(el('span','small',lab+':'));r.appendChild(el('b','',fb[k]));m.appendChild(r);});pg.appendChild(m);}
     if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
-    const tk=el('div','atix');const st=fbStatusDe(gd);
+    const tk=el('div','atix');const st=fbStatusDe(gd,true);
     const tick=(a,b,c,ic)=>{const t=el('div','tix');t.appendChild(el('span','small',a));const v=el('b','',b);if(ic)v.appendChild(ic);t.appendChild(v);tk.appendChild(t);};
     if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
-    if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
+    if(st.t)tick(st.on?'right now':'last online',st.on?'in the garden':st.t,'blue');
     const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',String(fc),'yellow',fbFishIcon());
     if(lvl>1)tick('Garden level',String(lvl),'green');
     pg.appendChild(tk);
@@ -30378,7 +30380,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798196432"></script>
+<script src="config.js?v=1798196576"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30553,7 +30555,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 12:00';
+  const BUILD = '25.12. 12:02';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31559,7 +31561,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:00';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:02';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
