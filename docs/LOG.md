@@ -5,10 +5,21 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, vormittags: Hangman füllt den ganzen Bildschirm (Entwurf, wartet auf Sisi)
+## 25 Dec 2026, vormittags: Hangman füllt den ganzen Bildschirm (live)
 - Sisi: "same for hangman" (wie Bee Flight: ganzer Bildschirm, mehr Spaß). Große Blume mit Gesicht auf einer Wiese, mit jedem Fehler fällt ein Blütenblatt und die Sonne sinkt, am Ende schläft sie. Wörter am Stück mit Rekord bei den Freunden, Biene als Helferin nach vier richtigen Buchstaben, 204 statt 80 Wörter, leichte zuerst.
 - Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
 - Alter Fehler behoben: Freunde sahen nur den ersten geratenen Buchstaben des anderen, die Live-Verbindung bekam immer dasselbe Objekt.
+
+## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
+- Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
+- Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
+- Sisi: "should be more fun to play". Honigtropfen zeigen den Weg und füllen ein Glas; nach zehn startet der Honigrausch (5 s unaufhaltsam, Blumen platzen, zählen doppelt). Ab Blume 6 schwingen manche, ab 12 stehen Wespen dazwischen. Die ersten Lücken sind breiter.
+- Annahmen: alte Rekorde bleiben. Oben am Blätterdach stößt man sich nur, man verliert nicht mehr. Die anderen Automaten behalten ihr Fenster.
+
+## 25 Dec 2026, mittags: ein Rotkehlchen lädt zum Schreiben oder Malen ein
+- Sisi: "when Andre is in my garden or I am in his there should be a nudge in the game to write letter or draw pic, not too aggressive". Aus fünf Bildern (`freunde/anstupser` in den Projektdateien) nahm sie das Rotkehlchen mit dem Umschlag.
+- Es landet nach etwa 10 Sekunden neben dir, wartet und fliegt wieder weg. Ein Tipp zeigt "Letter" und "Picture", auch im eigenen Garten.
+- Annahmen: höchstens einmal in drei Stunden pro Freund, gar nicht, wenn man der Person heute schon geschrieben hat; beim Freund auch, wenn er schläft; nur im Garten, nicht im Café oder Wald.
 
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
