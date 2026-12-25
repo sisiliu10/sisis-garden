@@ -1,4 +1,4 @@
-/*311670f8b3*/
+/*57a0eee34a*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -17,6 +17,7 @@ const VEG=[
 {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
 {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},
 {k:'berry',n:'Berries',bush:true,sell:4},
+{k:'egg',n:'Egg',bush:true,sell:10},
 {k:'wool',n:'Wool',bush:true,sell:12},
 {k:'wood',n:'Firewood',bush:true,sell:8},
 ];
@@ -35,6 +36,7 @@ carrot:[['..k.k.k..','.kgkgkgk.','.kgGgGgk.','..kGgGk..','.kgGDGgk.','..kkDkk..'
 cabbage:[['...kkkkkkk...','..kLLlgglgk..','.kLlgGGGgGGk.','kLlgGgggGgGDk','klgGgGgGgGGDk','klgGgGGGgGGDk','kLlgGgggGgGDk','.klggGGGgGDk.','..kDDDDDDDk..','...kkkkkkk...'],{k:VEG_K,L:'#f6ead2',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#4a7a32'}],
 straw:[['.k.k.k.','kgkgkgk','kgGgGgk','.kGDGk.','kkGGGkk','kRrrrrk','kryrrrk','krrryrk','.kryrk.','..krk..','...k...'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b',y:'#f2d16b'}],
 beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#e8506c',R:'#e8506c',r:'#c96f6f'}],
+egg:[['...kkk...','..kwwLk..','.kwwLLLk.','.kwLLLLk.','kwLLLLLDk','kLLLLLLDk','kLLLLLDDk','.kLLLDDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#dab78c'}],
 wool:[['..kkkkk..','.kwLwLLk.','kwLLwLLDk','kLwLLwLDk','kLLwLLwDk','kwLLLwDDk','.kDLDLDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#d9c4a3'}],
 wood:[['...kkk...','..kOoOk..','..kOyOk..','..kOoOk..','.kkkkkkk.','kOoOkOoOk','kOyOkOyOk','kOoOkOoOk','.kkk.kkk.'],{k:VEG_K,O:'#a06c48',o:'#cf9670',y:'#dfa868'}],
 berry:[['...kk....','..kgGk...','.kGgk.kk.','..kkkkrrk','.krrkrRrk','krRrkrrrk','krrrkkkk.','.krrrRrk.','..krrrrk.','...kkkk..'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b'}],
