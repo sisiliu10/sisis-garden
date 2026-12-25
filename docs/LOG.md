@@ -4,10 +4,17 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+<<<<<<< HEAD
 ## 25 Dec 2026, spät nachts: Mochis Betten neu, er schläft nicht mehr von allein (wartet auf Sisis Live)
 - Sisi: "Lama Bett sieht ugly aus". Alle vier Betten neu gezeichnet: weiche, ovale Tierbetten schräg von oben, Mochi liegt darin statt dahinter (`tools/bed_sprites.py`).
 - Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, noch ein Tipp weckt ihn, ein Tipp auf ihn reitet los.
 - Annahmen: ein Nickerchen dauert drei Minuten; bei mehreren Betten steht das draußen, das man in "Mine" antippt.
+=======
+## 25 Dec 2026, nachts: Salto von vorne und ganz hoch springen
+- Sisi: "Animation von Salto sieht nicht gut aus, mag Seitenprofil nicht, vielleicht Vorwärts/Rückwärtssalto". Man sieht die Figur jetzt von vorne: Gesicht, Kopf von oben, Rücken, Füße, wieder Gesicht. Vorwärts und rückwärts wechseln sich ab, die Arme sind ausgestreckt.
+- André wünschte sich: "Beim Trampolin ganz hoch springen, wenn man klickt, wenn man unten ist". Genau unten tippen = Hochsprung, dreimal hintereinander getroffen immer höher; oben ist dann Platz für einen doppelten Salto.
+- Annahmen: Wer in der Luft tippt, macht den Salto; auf einem Pferd (Zaubertrank) gibt es nur den hohen Sprung. Auf breiten, niedrigen Bildschirmen geht es nur so hoch, wie das Bild Platz hat.
+>>>>>>> origin/main
 
 ## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
 - Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
