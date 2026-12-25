@@ -11,6 +11,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, vormittags: Bee Flight, Glockenblumen statt Trauben
 - Sisi: "diese Trauben sehen weird aus / Sonne". Von oben hängen jetzt Glockenblumen (rosa, lila, weiß), die Sonne ist gemalt mit Strahlen statt Scheibe mit weißem Ring, abends geht sie hinter den Bergen unter.
 
+## 25 Dec 2026, a nicer little elephant (Safari style)
+- Sisi: "Kannst du Elefanten nicer gestalten". Redrawn round (`svBuddy`, colours `SV_EL`): big head and ear, curled trunk, toes, cloth with a gold hem, outline like the other Safari things; walking, asleep and ridden. You sit on the cloth behind the ear.
+
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
