@@ -1,4 +1,4 @@
-/*28295808d7*/
+/*709c92832b*/
 
 
 
@@ -11,7 +11,7 @@ wmM.innerHTML='<div class="wmp" role="dialog" aria-label="Map"><div class="wmsta
 document.body.appendChild(wmM);
 const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage');
 
-const WP={w:0,h:0,l:0,t:0,folds:4},WM_ZIG=7,WM_RIM=6;
+const WP={w:0,h:0,l:0,t:0,folds:4},WM_ZIG=7;
 let wmMask=null,wmPaper=null;
 let wmBase=null,wmBaseWin=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 
@@ -146,24 +146,23 @@ point(1,0,14,3,'#dab78c','#4a3830');point(-1,0,14,3,'#dab78c','#4a3830');point(0
 }finally{X=keep;}
 return c;}
 
-function wmRose(){return [WP.w-WP.l-26,WP.h-WP.t-30];}
+function wmRose(){return [WP.w-WP.l-29,WP.h-WP.t-36];}
 
-function wmFold(x){const p=WP.w/WP.folds,k=(x/p)%2;return Math.round(WM_ZIG*(k<1?k:2-k));}
+function wmFold(x){const p=WP.w/WP.folds,k=(x/p)%2;return Math.floor(WM_ZIG*(k<1?k:2-k)+.25);}
 
 function wmSheet(){
 const mk=()=>{const c=document.createElement('canvas');c.width=WP.w;c.height=WP.h;return c;},keep=X,W=WP.w,B=WP.h-WM_ZIG-4;
 wmMask=mk();wmPaper=mk();
 try{
-X=wmMask.getContext('2d');for(let x=1;x<W-1;x++)R(x,wmFold(x)+1,1,B-2,'#2a2430');
+X=wmMask.getContext('2d');for(let x=1;x<W-1;x++)R(x,wmFold(x)+4,1,B-8,'#2a2430');
 X=wmPaper.getContext('2d');
-const P='#f6ead2',ink='#6b4430';
-for(let x=0;x<W;x++){const y=wmFold(x),side=Math.min(x,W-1-x),end=side<2?2-side:0;
-if(!side){R(x,y+end,1,B-end*2,ink);continue;}
-const h=side<WM_RIM?B>>1:WM_RIM;R(x,y+end,1,h,P);R(x,y+B-h-end,1,h,P);if(side<WM_RIM)R(x,y+end,1,B-end*2,P);
-R(x,y+end,1,1,ink);R(x,y+B-1-end,1,1,ink);
-if(side>=3&&side<WM_RIM)for(let j=3;j<B-3;j++)R(x,y+j,1,1,side===5?ink:(j>>3)%2?ink:P);
-if(side>=3){const c=(x>>3)%2?ink:P;R(x,y+3,1,2,c);R(x,y+B-5,1,2,c);}
-if(side>=5){R(x,y+5,1,1,ink);R(x,y+B-6,1,1,ink);}}
+
+
+const print=(dx,dy)=>dx>=7&&dy>=7&&(dx>=12||dy>=12),ink='#8a5a36';
+for(let x=0;x<W;x++){const y=wmFold(x),dx=Math.min(x,W-1-x);
+for(let j=0;j<B;j++){const dy=Math.min(j,B-1-j);if(print(dx,dy)){j=B-1-j>j?B-1-dy:j;continue;}
+if(dx+dy<3)continue;
+R(x,y+j,1,1,!dx||!dy||dx+dy===3?ink:(dx===5||dx===6)&&(dy===5||dy===6)?ink:print(dx+2,dy+2)&&!print(dx+1,dy+1)?ink:j===B-2||x===W-2?'#d9c4a3':j===1||x===1?'#fffdf7':'#f6ead2');}}
 
 const p=W/WP.folds;X.fillStyle='#2a2430';
 for(let x=1;x<W-1;x++)if(Math.floor(x/p)%2){X.globalAlpha=.1;X.fillRect(x,wmFold(x)+1,1,B-2);}
@@ -172,7 +171,8 @@ for(let x=1;x<W-1;x++){X.globalAlpha=.18;X.fillStyle='#fffdf7';X.fillRect(x,wmFo
 X.globalAlpha=1;
 
 const m=W>>1,y=WM_RB;for(const s of [-1,1])for(let i=0;i<13;i++){const x=m+s*(27+i)-(s<0?1:0),cut=i>8?i-8:0;
-R(x,y+4,1,13,'#e8506c');R(x,y+4,1,1,'#4a3830');R(x,y+16,1,1,'#4a3830');if(cut){X.clearRect(x,y+10-cut,1,cut*2+1);R(x,y+9-cut,1,1,'#4a3830');R(x,y+11+cut,1,1,'#4a3830');}else if(i<5)R(x,y+13,1,3,'#6e4632');}
+if(cut){R(x,y+4,1,6-cut,'#e8506c');R(x,y+11+cut,1,6-cut,'#e8506c');R(x,y+9-cut,1,1,'#4a3830');R(x,y+11+cut,1,1,'#4a3830');}else R(x,y+4,1,13,'#e8506c');
+R(x,y+4,1,1,'#4a3830');R(x,y+16,1,1,'#4a3830');if(i<5)R(x,y+13,1,3,'#6e4632');}
 R(m-33,y,66,15,'#4a3830');R(m-32,y+1,64,13,'#d9483b');R(m-32,y+1,64,1,'#cf7652');R(m-32,y+12,64,2,'#e8506c');
 }finally{X=keep;}}
 const WM_RB=1;
@@ -270,6 +270,7 @@ const dpr=devicePixelRatio||1,bw=(innerWidth-12)*dpr,bh=(innerHeight-SAT-SAB-20)
 const k=Math.max(1,Math.floor(Math.min(bw/nw,bh/nh))),w=Math.max(nw,Math.min(300,Math.floor(bw/k))),h=Math.max(nh,Math.min(256,Math.floor(bh/k)));wmScale=k/dpr;
 if(w!==WP.w||h!==WP.h){WP.w=w;WP.h=h;WP.l=(w-WM_W)>>1;WP.t=20+Math.round((h-nh)*.45);WP.folds=w>250?6:4;wmCv.width=w;wmCv.height=h;wmCv.dataset.at=WP.l+' '+WP.t; wmBase=null;}
 wmStage.style.width=wmCv.style.width=(w*wmScale)+'px';wmStage.style.height=wmCv.style.height=(h*wmScale)+'px';
+const cl=wmStage.querySelector('#wmClose');cl.style.top=cl.style.right=Math.round(13*wmScale)+'px';
 const h2=wmStage.querySelector('h2');h2.style.top=(WM_RB*wmScale)+'px';h2.style.height=h2.style.lineHeight=(14*wmScale)+'px';
 wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
 el.style.left=Math.round((WP.l+p.x)*wmScale-el.offsetWidth/2)+'px';el.style.top=Math.round((WP.t+p.y)*wmScale)+'px';});}

@@ -1345,7 +1345,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #wmM.show .wmstage{animation:wmopen .28s steps(5)}
 @keyframes wmopen{from{clip-path:inset(0 42%)}to{clip-path:inset(0 0)}}
 #wmM h2{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:20px;font-weight:700;color:#fffdf7;pointer-events:none}
-#wmM #wmClose{position:absolute;top:12px;right:8px}
+#wmM #wmClose{position:absolute}
 #wmM canvas{display:block;image-rendering:pixelated;cursor:pointer}
 #wmM .wml{position:absolute;display:flex;align-items:center;gap:5px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;font-weight:600;line-height:20px;
   padding:3px 10px 10px;background:none;color:#2a2430;border:0;cursor:pointer;white-space:nowrap}
