@@ -4,7 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, nachts: Bee Flight zu zweit
+## 25 Dec 2026, nachts: Bee Flight zu zweit (live)
 - Sisi: "bee flight sollte man auch zu zweit spielen können (oder alleine)". Neben "Fly" steht jetzt "With a friend": du wartest, kannst Freunde, die gerade da sind, mit einem Tipp fragen, und sie landen direkt im Spiel. Beide fliegen durch dieselbe Wiese, du gelb, der andere rosa.
 - Punkte zählen zusammen, ein gemeinsames Honigglas. Wer anstößt, hängt in einer Seifenblase, bis der andere fünf Blumen weiter ist oder der Honigrausch kommt. Hängen beide, ist die Runde vorbei.
 - Annahmen: jeder am eigenen Gerät, eigener Rekord für zu zweit, Münzen für die eigenen Punkte. Geht jemand raus, fliegt der andere allein weiter. Alleine ist alles wie vorher.
