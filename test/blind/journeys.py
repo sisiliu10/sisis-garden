@@ -1595,7 +1595,7 @@ def winter(pw, chk, device):
             pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(2500)   # the name banner fades
             w, h = pg.evaluate("()=>[innerWidth,innerHeight]")
             fclip = dict(x=0, y=int(h * .2), width=int(w), height=int(h * .6))
-            fsnow[season] = snow_white(pg, fclip)
+            fsnow[season] = pg.evaluate("()=>window.__forestSnow()")
             fmove[season] = moving_white(pg, fclip, n=4)
             fflakes[season] = wait_text_fn(pg, lambda: fl()["ago"] < 500 and fl()["n"] > 0 and fl()["where"] == "h4", 3000)
         finally:
@@ -1606,7 +1606,10 @@ def winter(pw, chk, device):
     chk("the rest of the year red and orange flowers bloom in the hedges", flowers["none"] > 0.004, str(flowers))
     chk("in December the hedges carry no flowers between the snow (Vera: no flowers in snow)", flowers["winter"] < flowers["none"] * 0.15, str(flowers))
     chk("in December a light snow falls in the garden, and only then", flakes["winter"] and not flakes["none"], str(flakes) + str(moving))
-    chk("in December the forest's trees carry snow too", fsnow.get("winter", 0) > fsnow.get("none", 1) + 0.01, str(fsnow))
+    big, small = ("giant", "aoak", "pine"), ("fir", "oak")
+    fw, fn = fsnow.get("winter", {}), fsnow.get("none", {})
+    chk("in December the forest's big old crowns carry snow, the small trees don't (Sisi: calmer)",
+        all(fw.get(k, 0) > fn.get(k, 0) + 20 for k in big) and all(fw.get(k, 99) == fn.get(k, 0) for k in small), str(fsnow))
     chk("and the light snow falls in the forest as well", fflakes.get("winter") and not fflakes.get("none"), str(fflakes) + str(fmove))
 
 

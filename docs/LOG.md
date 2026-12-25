@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, mittags: ruhigerer Wald (Entwurf, wartet auf Sisis "live")
+- Sisi: "Do u think forest looks too messy?" und "Yo" zu fünf Punkten: am Rand nur noch Tanne und runder Baum, dunkler; halb so viele Pilze, Farne, Steine, Blätter und Moos, in Gruppen; Schnee nur auf den großen alten Kronen; ein Hauptweg (zur Liane nur Trittsteine); eine Meldung zur Zeit (`wdOneBubble`, `wdHush`).
+- An den Beeren stehst du jetzt auf der Seite der Lichtung, damit man dich sieht. Alte Eichen, Kiefern, krumme Stämme, Lager und Bach bleiben.
+- Annahme: Chat von Freunden wird nie zurückgehalten. Test "winter" prüft jetzt: große Kronen mit Schnee, kleine ohne.
+
 ## 25 Dec 2026, vormittags: Honey Maze auf dem ganzen Bildschirm
 - Sisi: "same for honey maze" (ganzer Bildschirm, "should be more fun to play"). Baut auf dem Vollbild von Bee Flight auf.
 - Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
