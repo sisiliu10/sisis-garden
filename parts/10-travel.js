@@ -1,4 +1,4 @@
-/*ebce4e2260*/
+/*75bc4c2cb5*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -154,7 +154,7 @@ if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTo
 if(bigDragDown(e)){travelTouch=null;return;}
 vbDown(e);pthHoldDown(e);
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
-{const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}
+{const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
@@ -169,6 +169,10 @@ const dy=e.clientY-p.y,dx=e.clientX-p.x;
 if(p.sel||p.vg!==undefined&&!p.drag&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
 if(!p.sel){p.sel=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgSel=[];vgSelAdd(p.vg);}
 vgSelAdd(vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY));return;}
+
+if(p.rip&&(p.pick||!p.drag&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6)){
+if(!p.pick){p.pick=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgPullStop();}
+const w=(a,b)=>[a/S-VX,b/S+camR-OY];vgSwipePick(...w(...p.rip),...w(e.clientX,e.clientY));p.rip=[e.clientX,e.clientY];return;}
 if(!p.drag&&Math.abs(dy)<8)return;
 if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}
 scrollSetY(p.start-(e.clientY-p.y)/S);
@@ -178,6 +182,7 @@ const p=travelTouch;if(!p||p.id!==e.pointerId)return;
 travelTouch=null;
 if(p.steer){if(p.noTap&&!wdSteerOn)return;camTap=true;if(wdSteerTap(p)||performance.now()-p.t0<350&&!wdSteerOn){wdSteerOn=false;gardenDown(e);}else wdSteerStop();return;}
 if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
+if(p.pick)return;
 if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
 if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
 if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}

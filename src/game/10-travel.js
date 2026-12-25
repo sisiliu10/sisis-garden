@@ -154,7 +154,7 @@ function beginTravelTouch(e){
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
-  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
+  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
@@ -169,6 +169,10 @@ cvs.addEventListener('pointermove',e=>{
   if(p.sel||p.vg!==undefined&&!p.drag&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
     if(!p.sel){p.sel=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgSel=[];vgSelAdd(p.vg);}
     vgSelAdd(vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY));return;}
+  /* the same swipe starting on a ripe plot harvests every ripe one it crosses (Sisi, 25 Dec 2026) */
+  if(p.rip&&(p.pick||!p.drag&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6)){
+    if(!p.pick){p.pick=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgPullStop();}
+    const w=(a,b)=>[a/S-VX,b/S+camR-OY];vgSwipePick(...w(...p.rip),...w(e.clientX,e.clientY));p.rip=[e.clientX,e.clientY];return;}
   if(!p.drag&&Math.abs(dy)<8)return;
   if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
   scrollSetY(p.start-(e.clientY-p.y)/S);
@@ -178,6 +182,7 @@ cvs.addEventListener('pointerup',e=>{
   travelTouch=null;
   if(p.steer){if(p.noTap&&!wdSteerOn)return;camTap=true;if(wdSteerTap(p)||performance.now()-p.t0<350&&!wdSteerOn){wdSteerOn=false;gardenDown(e);}else wdSteerStop();return;}
   if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
+  if(p.pick)return;
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
