@@ -1,4 +1,4 @@
-/*f748150ddf*/
+/*6bf59c028f*/
 
 
 let winC=null,winT=0;
@@ -295,6 +295,7 @@ if(o.pour){r(16,16,2,1,'#52a3b4');r(18,17,1,1,'#52a3b4');}else{r(16,14,1,1,'#52a
 
 function drawPlantTile(p,t){
 X=pctx; pctx.clearRect(0,0,64,56);
+if(RD_WILD.includes(p.kind)){rdWildTile(p.kind,stageOf(p),p.id==='ic');X=g;return;}
 const st=stageOf(p),w=shownWater(p),d=clamp((40-w)/40,0,1);
 const c={L:mix('#4f9e43','#c99b5c',d),LL:mix('#84bc52','#c99b5c',d),LD:mix('#2f7a3a','#8a5a36',d),
 fl:col=>mix(col,'#b5aa93',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};

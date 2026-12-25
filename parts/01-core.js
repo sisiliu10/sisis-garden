@@ -1,4 +1,4 @@
-/*17545bdc46*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
+/*08948e0a3a*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
 
 
 
@@ -18,7 +18,8 @@ const KIND_LABEL={tree:'Tree',sunflower:'Sunflower',lantern:'Lantern plant',plum
 toadstool:'Fairy toadstool',lollipop:'Lollipop tree',cloud:'Cloud tree',balloon:'Balloon flower',flytrap:'Snap trap',crystal:'Crystal sprout',star:'Star bloom'};
 const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],[166,276]];
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
-toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
+toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31],
+bell:[5,6,6,9,12],fern:[5,6,8,12,16],glow:[5,6,6,9,12]};
 const FOUNT={x:120,y:258};
 const WORLD_H=1010, BED_W=46, BED_H=28;
 
