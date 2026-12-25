@@ -1,4 +1,4 @@
-/*dd4b098252*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
+/*08948e0a3a*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
 
 
 
@@ -353,7 +353,7 @@ function zoomWhere(){return '';}
 function compactFarm(){
 return scene==='garden'&&av.y>600&&innerWidth>=320&&innerWidth<360&&innerHeight>=560&&realDpr()===2;
 }
-function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
+function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===0?'room':hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
 
 
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -463,7 +463,8 @@ function cafeCover(){return false;}
 
 
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?Math.min(ARH,384)+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};
+function sceneBox(){if(scene==='house'&&hroom===0)return {w:276,h:CH,top:0,bot:0};
+if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?Math.min(ARH,384)+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};
 if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}
 
 let SAT=0,SAB=0;const edgeProbe=document.documentElement.classList.contains('edge')?document.createElement('div'):null;
