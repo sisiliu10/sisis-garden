@@ -284,19 +284,6 @@ const TWOFOLD={
   },
 };
 
-/* ---------- the screen on the arcade wall: today's board in small, a pair blinking now and then; a gold one once solved ---------- */
-function tfScreen(x0,y0,w,h,t){
-  const P=tfPuzzle(tfToday()),m=tfMine(),done=m.d===tfToday(),q=Math.min(Math.floor((w-4)/P.C),Math.floor((h-4)/P.R)),bx=x0+Math.floor((w-q*P.C)/2),by=y0+Math.floor((h-q*P.R)/2);
-  R(x0,y0,w,h,'#130d2e');
-  const blink=Math.floor(t*1.5)%3===0,[si,sj]=P.sol[0];
-  for(let i=0;i<P.R*P.C;i++){const x=bx+(i%P.C)*q,y=by+Math.floor(i/P.C)*q,v=P.b[i],e=Math.round(Math.log2(v));
-    let c=TF_COL[Math.min(e,TF_COL.length-1)];if(done)c=mix(c,'#3a2a6e',.7);else if(blink&&(i===si||i===sj))c='#ffffff';
-    R(x+1,y+1,q-1,q-1,c);R(x+1,y+q-1,q-1,1,mix(c,'#2a2430',.35));}
-  if(done){const cx=x0+Math.floor(w/2),cy=y0+Math.floor(h/2),k=Math.round(Math.sin(t*3));
-    R(cx-6,cy-6+k,13,13,'#2a2430');R(cx-5,cy-5+k,11,11,'#ffd23f');R(cx-5,cy-5+k,11,1,'#fff0a6');
-    [[-3,0],[-2,1],[-1,2],[0,1],[1,0],[2,-1],[3,-2]].forEach(([a,b])=>R(cx+a,cy+b+k,1,2,'#2a2430'));}
-}
-
 /* ---------- into the arcade ---------- */
 ARC.two={n:'Twofold',s:'One number puzzle a day'};
 ARC_GAMES.two=TWOFOLD;
