@@ -1,4 +1,4 @@
-/*06ce28deb4*/
+/*a33eca3314*/
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -290,13 +290,14 @@ drawRider(x,y+6,dir,look,false,t,heart,pass);g.restore();
 const k=Math.floor(t*4)%2;ell(Math.round(x),wl,14+k,2,'#9fc4ef');ell(Math.round(x),wl,11,1,'#4b9bd6');
 if(moving){R(Math.round(x-dir*15),wl,3,1,'#cfd6da');R(Math.round(x-dir*18),wl+1,2,1,'#cfd6da');}
 }
-function drawRider(x,y,dir,look,moving,t,heart,pass){
+function drawRider(x,y,dir,look,moving,t,heart,pass,duck){
 const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
 const saf=gsty().id==='gssafari',front=pass?(saf?-dir:dir*2):saf?-dir*5:-dir,back=-dir*(saf?11:6),sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:saf?16:9;
 drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
-if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
-drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
+if(pass)drawAvatar(X,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
+drawAvatar(X,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
 R(Math.round(x+front)-2,Math.round(y)-sy-4-bob,4,2,'#e8506c');
+if(duck)rdPut(rdDuckCv(false),x-dir*10,y-sy-5-bob,dir);
 }
 
 let passOf=null,pendPass=null;
@@ -343,6 +344,7 @@ const mine=myPeer(),low=ps.reduce((a,p)=>String(p.id)<String(a.id)?p:a,ps[0]);
 return String(mine)<String(low.id)?{me:true}:{peer:low};
 }
 function updateAlpaca(dt){
+rdWatch(dt);
 updatePillion();
 if(!alpTools.hidden&&(scene!=='garden'||!alpIdle()||visiting||document.querySelector('.modal.show')))alpTools.hidden=true;
 if(scene!=='garden')return;

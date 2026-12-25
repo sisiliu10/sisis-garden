@@ -298,6 +298,7 @@ function drawAvatar(ctx,fx,fy,look,o){
 /* ================= plants (drawn at 1x into an offscreen tile, then scaled) ================= */
 function drawPlantTile(p,t){
   X=pctx; pctx.clearRect(0,0,64,56);
+  if(RD_WILD.includes(p.kind)){rdWildTile(p.kind,stageOf(p),p.id==='ic');X=g;return;}   /* wild plants from the forest (10-ride.js) */
   const st=stageOf(p),w=shownWater(p),d=clamp((40-w)/40,0,1);
   const c={L:mix('#4f9e3f','#a3954a',d),LL:mix('#78c65e','#c2b26a',d),LD:mix('#2f6f2c','#76662f',d),
     fl:col=>mix(col,'#a8937c',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};

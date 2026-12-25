@@ -243,6 +243,7 @@ function render(t){
   list.push({y:CLN.by,d:()=>drawBasket()});}
   list.push({y:COMP.y,d:()=>drawCompost(t)});
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
+  rdPondItems(t).forEach(o=>list.push(o));   /* the duckling on the pond (10-ride.js) */
   abedItems().concat(ownMark(t)).forEach(o=>list.push(o));   /* Mochi's bed; the frame round a thing you were led to (10-coins.js) */
   alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
@@ -256,7 +257,7 @@ function render(t){
   else if(av.swim) list.push({y:av.y,d:()=>drawSwimmer(av.x,av.y,myLook,{t,moving:av.moving,back:av.back,blink})});
   else if(slide){}
   else if(wsSeat!==null){}   // drawn on the seesaw
-  else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
+  else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()),rdDuckOn)});
   else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
   else if(fireSeat!==null){}   // drawn on the log by the campfire
   else if(hamOn||climb){}   // in the hammock, on the treehouse ladder
@@ -268,7 +269,7 @@ function render(t){
     drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-(av.kh||0),myWetUntil>performance.now()&&!av.swim?wetLook(myLook):myLook,{pk:'me',pot:kn?'':myPot(),run:rn||!!kn,frame:kn?1:fr,back:av.back,blink:blink||!!kn,can:!gun&&!rn&&!kn&&!tramp&&!visiting&&!!active&&av.water<=0,pour:false,happy:av.water>0&&av.water<.7||!!tramp,heart:myHeartUntil>performance.now()?'#e8506c':(visiting?null:moodColor(gardenAvg(home))),t,shadow:!kn&&!tramp});if(sq)g.restore();})});
   if(fling&&fling.ph==='head')list.push({y:av.y+.2,d:()=>dizzyStars(av.x,av.y,t)});
   if(hasCat()) list.push({y:cat.y,d:()=>drawCat(t)});
-  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id)):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.tf?trDraw(p.x,p.y,wetL(p),p.tf,p.id,p.pt,t):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.fl?'':p.pt,shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t}))}));
+  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id),p.rdk):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.tf?trDraw(p.x,p.y,wetL(p),p.tf,p.id,p.pt,t):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.fl?'':p.pt,shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t}))}));
   livePeers().forEach(p=>{if(p.scene==='garden'&&p.fl===4)list.push({y:p.y+.2,d:()=>dizzyStars(p.x,p.y,t)});});
   {const nowp=performance.now(),drip=(x,y)=>{if(Math.random()<.6)spawn({kind:'drop',x:x+Math.round(Math.random()*10-5),y:y-20+Math.random()*10,vy:10,floor:y,life:1});};
    // soaked by a water balloon: darker wet clothes and hair (wetLook), shiny drops on the head, a puddle at the feet
@@ -310,6 +311,7 @@ function render(t){
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3a2a2a');});
   g.restore();
   drawAtmosphere(t);
+  rdGlowDraw();   /* moon mushrooms shine through the night (10-ride.js) */
   if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
   g.save();g.translate(VX,OY-camR);waveBubbles(t);g.restore();   /* friends waving (10-play.js) */   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden').map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);

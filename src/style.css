@@ -2175,8 +2175,8 @@ body:has(#barM:not([hidden])) .toast{top:calc(var(--topz) + 122px)}   /* "Music 
 #barB{position:fixed;left:14px;right:14px;bottom:12px;z-index:6;display:grid;grid-template-columns:repeat(4,var(--barz,48px));justify-content:space-between;align-items:end;pointer-events:none}
 #barB>*,#barS>*{pointer-events:auto}
 #barS{grid-column:3;position:relative;width:var(--barz,48px);height:var(--barz,48px);pointer-events:none!important}
-#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bBag){display:block;position:relative;left:auto;bottom:auto;width:var(--barz,48px);height:var(--barz,48px);min-height:0;margin:0;padding:0;border:0;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:100% 100%;image-rendering:pixelated;box-shadow:none;color:transparent;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));transition:transform .12s}
-#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bBag):hover{transform:translateY(-2px)}#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bBag):active{transform:translateY(1px)}
+#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bRide,#bBag){display:block;position:relative;left:auto;bottom:auto;width:var(--barz,48px);height:var(--barz,48px);min-height:0;margin:0;padding:0;border:0;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:100% 100%;image-rendering:pixelated;box-shadow:none;color:transparent;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));transition:transform .12s}
+#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bRide,#bBag):hover{transform:translateY(-2px)}#barB :is(.chatbtn,#bShop,#bHome,#bPlant,#bRide,#bBag):active{transform:translateY(1px)}
 #barB [hidden],body.inforest #bHome{display:none!important}
 #barB .chatbtn{grid-column:1}#barB #bShop{grid-column:2}
 .chatbtn b{top:-4px;right:-6px}

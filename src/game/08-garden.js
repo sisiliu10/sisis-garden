@@ -283,6 +283,7 @@ function gardenDown(e){
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(digTap(lx,ly))return;   /* the shovel's dig spot (03-barn.js) */
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
+  if(rdPondTap(lx,ly))return;   /* the duckling on the pond (10-ride.js) */
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
