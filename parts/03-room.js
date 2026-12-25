@@ -1,4 +1,4 @@
-/*6eec781dc5*/
+/*0238cd8c70*/
 
 
 
@@ -141,10 +141,13 @@ const rmInside=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [Math.round(clamp(p[0]
 function rmNear(id,p,L){p=rmInside(id,p);if(rmFits(id,p,L))return p;let best=null,bd=1e9;const [a,b]=rmDim(id,p[2]);
 for(let u=1;u<=RM_N-1-a;u+=2)for(let v=1;v<=RM_N-1-b;v+=2){const d=(u-p[0])**2+(v-p[1])**2;if(d<bd&&rmFits(id,[u,v,p[2]],L)){bd=d;best=[u,v,p[2]];}}return best;}
 
+function rmHang(id,p,L){if(p[2]<2)return p;const it=RM_IT[id],free=(o,r)=>!Object.keys(L).some(k=>RM_IT[k].wall&&L[k][2]===r&&rmOver([o,p[1],o+it.w,p[1]+it.h],[L[k][0]-1,L[k][1]-1,L[k][0]+RM_IT[k].w+1,L[k][1]+RM_IT[k].h+1]));
+for(const r of [p[2]-2,3-p[2]])for(let i=0;i<RM_N;i++)for(const o of [p[0]+i,p[0]-i])if(o>1&&o<RM_N-1-it.w&&free(o,r))return [o,p[1],r];return it.at;}
+
 let rmMemo=null;
 function rmLay(){const own=RM_IDS.filter(rmHere),P=rmOf().p||{},k=JSON.stringify([own,P,xmasOn()]);if(rmMemo&&rmMemo.k===k)return rmMemo;
 const L={},M={k,L,spot:{}};own.forEach(id=>{const it=RM_IT[id],w=P[id]||it.at;
-if(it.wall)L[id]=[clamp(w[0],1,RM_N-1-it.w),clamp(w[1],25,RM_WH-2-it.h),w[2]];else L[id]=rmNear(id,w,L)||rmNear(id,[w[0],w[1],(w[2]+1)%4],L)||rmInside(id,w);});
+if(it.wall)L[id]=rmHang(id,[clamp(w[0],1,RM_N-1-it.w),clamp(w[1],25,RM_WH-2-it.h),w[2]],L);else L[id]=rmNear(id,w,L)||rmNear(id,[w[0],w[1],(w[2]+1)%4],L)||rmInside(id,w);});
 M.solid=RM_STAND.filter(id=>L[id]).map(id=>rmBody(id,L[id]));rmMemo=M;
 own.forEach(id=>{const p=L[id],it=RM_IT[id];let q;
 if(it.wall){const o=p[0]+it.w/2;q=[[o,8],[8,o],[o,RM_N-8],[RM_N-8,o]][p[2]];}
@@ -289,7 +292,7 @@ const w=mix('#fffdf7','#8fa0d6',nt*1.6>1?1:nt*1.6);[[.1,.14],[.86,.09],[.9,.66],
 const rmPicCv=rmCv(RV_W,RV_H);
 function renderRoom(t){
 setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id),[x,y]=z?[z.x,z.y-6]:p.dk?rmEye(DESK.x,DESK.y):rmEye(p.x,p.y);return Object.assign({},p,{x,y:y-(p.dk?14:0)});}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
-rmSpin();rmBackdrop(skyState().night);roomOrigin();deskSpot();
+rmBackdrop(skyState().night);roomOrigin();deskSpot();
 rmScene();rmView.begin();rmAlive(t);rmPeople(t);rmView.show(rmPicCv.getContext('2d'));
 g.save();g.translate(RX,RY);g.drawImage(rmPicCv,RV_X,RV_Y);
 const rec=rmAt('rec');if(rec&&!rmLifted('rec')&&typeof Lofi!=='undefined'&&Lofi.on){const [a,b]=rmView.pic(...rmMap(rec,20,15)(9.5,7.5,19)).map(Math.round);R(Math.round(a+Math.cos(t*6)*5),Math.round(b+Math.sin(t*6)*2),1,1,'#fffdf7');
@@ -307,24 +310,13 @@ rmView1.still(F,id==='rug'?{}:{1:rmLine(id)},[],null,null);rmView1.begin();const
 c=rmCv(rmPics[k].width,rmPics[k].height);c.getContext('2d').drawImage(rmPics[k],0,0);return c;}
 
 
-
-
-let rmGoal=RV_YAW,rmSwing=0,rmSpinT=0;
-const RM_SWIPE=.0096;
-function rmFront(){rmGoal=RV_YAW;rmView.cam(RV_YAW,RV_TILT);let known=true;try{known=!!localStorage.getItem('garden-room-turn');}catch(e){}rmSwing=known||matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now();}
-function rmSpin(){const now=performance.now(),dt=Math.min(.05,(now-rmSpinT)/1000);rmSpinT=now;
-if(rmSwing){const k=(now-rmSwing)/900;if(k>=1){rmSwing=0;rmView.cam(RV_YAW,RV_TILT);}else rmView.cam(RV_YAW+Math.pow(1-k,3)*.5,RV_TILT);return;}
-if(hfDrag&&hfDrag.moved&&!hfDrag.id||rmView.yaw===rmGoal)return;const q=rmGoal-rmView.yaw;
-if(Math.abs(q)<.012){rmGoal=RV_YAW+((Math.round((rmGoal-RV_YAW)*2/Math.PI)%4+4)%4)*Math.PI/2;rmView.cam(rmGoal,RV_TILT);}else rmView.cam(rmView.yaw+q*(1-Math.exp(-11*dt)),RV_TILT);}
-
 function rmKeys(dx,dy){const [u,v]=rmView.dirIn(dx,dy),x=u-v,y=(u+v)/2,l=Math.hypot(x,y)||1,k=Math.hypot(dx,dy);return [x/l*k,y/l*k];}
 
 
 
 let hfDrag=null;
 function hfDragDown(e){if(scene!=='house'||hroom!==0)return false;if(!e.isPrimary||hfDrag)return true;
-if(rmSwing){rmSwing=0;rmView.cam(RV_YAW,RV_TILT);}
-const lx=e.clientX/S-RX,ly=e.clientY/S-RY,id=rmBarOn&&!visiting?rmHit(lx,ly):null,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,ts:[],id,moved:false};
+const lx=e.clientX/S-RX,ly=e.clientY/S-RY,id=rmBarOn&&!visiting?rmHit(lx,ly):null,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,id,moved:false};
 if(id){const p=d.p=rmAt(id).slice();if(RM_IT[id].wall){const w=rmView.wall(p[2],lx,ly)||[p[0],p[1]];d.go=w[0]-p[0];d.gz=w[1]-p[1];}else{const [a,b]=rmDim(id,p[2]);d.m=[p[0]+a/2,p[1]+b/2];}}
 try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 function rmDragTo(d,e){const lx=e.clientX/S-RX,ly=e.clientY/S-RY,it=RM_IT[d.id];
@@ -333,17 +325,16 @@ const [r,o,z]=best,same=r===d.p[2],q=[Math.round(clamp(o-(same?d.go:it.w/2),2,RM
 if(r===2&&rmOver(box,[RM_DU-12,0,RM_DU+12,51]))return;
 if(!RM_IDS.some(k=>k!==d.id&&RM_IT[k].wall&&L[k]&&L[k][2]===r&&rmOver(box,[L[k][0]-1,L[k][1]-1,L[k][0]+RM_IT[k].w+1,L[k][1]+RM_IT[k].h+1])))d.p=q;return;}
 const [x,y]=rmView.dirIn((e.clientX-d.cx)/S,(e.clientY-d.cy)/S),u=clamp(d.m[0]+x,0,RM_N),v=clamp(d.m[1]+y,0,RM_N);let r=d.p[2];
-if(it.w!==it.d&&d.id!=='rug'){const h=Math.min(it.w,it.d)/2,far=[v-h,u-h,RM_N-v-h,RM_N-u-h],k=far.indexOf(Math.min(...far));if(far[k]<7)r=k;}
+if(it.w!==it.d&&d.id!=='rug'){const h=Math.min(it.w,it.d)/2,far=[v-h,u-h,RM_N-v-h,RM_N-u-h],k=far.indexOf(Math.min(...far));if(far[k]<7&&k<2)r=k;}
 const [a,b]=rmDim(d.id,r);d.p=rmInside(d.id,[u-a/2,v-b/2,r]);[[0,a],[1,b]].forEach(([i,w])=>{if(d.p[i]<5)d.p[i]=1;if(d.p[i]>RM_N-5-w)d.p[i]=RM_N-1-w;});}
 cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
-if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(d.id){d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}else{try{localStorage.setItem('garden-room-turn','1');}catch(er){}d.yaw=rmView.yaw;d.x=e.clientX;}}
-if(!d.id){rmView.cam(d.yaw-clamp((e.clientX-d.x)/S*RM_SWIPE,-Math.PI/2,Math.PI/2),RV_TILT);d.ts.push([performance.now(),e.clientX]);while(d.ts.length>2&&d.ts[d.ts.length-1][0]-d.ts[0][0]>100)d.ts.shift();return;}
+if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(!d.id)return;d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}
+if(!d.id)return;
 rmDragTo(d,e);if(RM_IT[d.id].s||d.id==='rug'&&hereOwns('rug'))binShow(true,e);
 if(Math.abs(d.p[0]-d.lp[0])+Math.abs(d.p[1]-d.lp[1])>=10){d.lp=d.p;try{Sfx.tick(.2);}catch(er){}}});
 cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;
 if(!d.moved){gardenDown(e);return;}
-if(!d.id){const w=e.clientX-d.x,a=d.ts[0],b=d.ts[d.ts.length-1],fast=d.ts.length>1&&performance.now()-b[0]<80&&(b[1]-a[1])/Math.max(8,b[0]-a[0]);
-if(Math.abs(w)>Math.min(90,innerWidth/6)||Math.abs(w)>16&&Math.abs(fast)>.3&&fast*w>0){rmGoal-=Math.sign(w)*Math.PI/2;buzzNow('tap');try{Sfx.tick(.2);}catch(er){}}return;}
+if(!d.id)return;
 const inBin=!binEl.hidden&&binOver(e);binShow(false);if(inBin){rmStow(d.id);return;}
 const p=RM_IT[d.id].wall?d.p:rmNear(d.id,d.p,rmLay().L);if(!p){try{Sfx.tick(.6);}catch(er){}return;}
 rmPut(d.id,p);try{Sfx.drop();}catch(er){}buzz('drop');if(rmBarOn)rmPaint();});
@@ -408,5 +399,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&rmBarOn&&!document.querySele
 
 window.__hf={at:id=>(rmAt(id)||[]).slice(),drag:()=>hfDrag?{id:hfDrag.id,moved:hfDrag.moved}:null,free:(id,u,v,r)=>rmFits(id,[u,v,r||0],rmLay().L),rm:()=>JSON.parse(JSON.stringify(hereW().rm||{})),
 near:id=>{const [x,y]=rmEye(...rmSpot(id));return [(RX+x)*S,(RY+y)*S];},floor:(u,v)=>{const [x,y]=rmView.pic(u,v,0);return [(RX+x)*S,(RY+y)*S];},reach:()=>RM_IDS.filter(id=>rmAt(id)).map(id=>[id,!rmSolid(...rmUV(...rmSpot(id)))]),
-view:(yaw,tilt)=>{if(yaw!==undefined){rmSwing=0;rmGoal=yaw*Math.PI/180;rmView.cam(rmGoal,tilt*Math.PI/180);}return [Math.round(rmView.yaw*180/Math.PI),Math.round(rmView.tilt*180/Math.PI),!!(rmView.yaw!==rmGoal||rmSwing)];},
+view:(yaw,tilt)=>{if(yaw!==undefined){rmView.cam(yaw*Math.PI/180,tilt*Math.PI/180);}return [Math.round(rmView.yaw*180/Math.PI),Math.round(rmView.tilt*180/Math.PI)];},
 screen:id=>{const b=rmBoxOf(id),[ax,ay]=rmEye(av.x,av.y),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;let best=[mx,my],bd=1e9;for(let y=Math.ceil(b[1]);y<b[3];y+=2)for(let x=Math.ceil(b[0]);x<b[2];x+=2){const d=Math.hypot(x-mx,y-my);if(d<bd&&rmHit(x,y)===id&&Math.hypot(x-ax,(y-ay+10)*.8)>12){bd=d;best=[x,y];}}return [(best[0]+RX)*S,(best[1]+RY)*S];}};

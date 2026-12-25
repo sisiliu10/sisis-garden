@@ -4,9 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26.12.2026: Zimmer dreht in vier festen Ansichten (Sisi: "Finde das drehen des Zimmers confusing")
-- Ein Wisch zur Seite folgt dem Finger und rastet an der nächsten Ecke ein (`rmGoal`), kein Kippen, kein Nachgleiten. Kurzer Wisch federt zurück.
-- Entwurf, wartet auf Sisis Wahl (vier Ansichten, nur beim Einrichten, gar nicht drehen).
+## 26.12.2026: Das Zimmer dreht sich nicht mehr (Sisi: "Das drehen doch raus pls")
+- Immer die gewohnte Ansicht, ein Wisch tut nichts. Vorher ein Entwurf mit vier festen Ansichten, nie live. Möbel einzeln drehen (Turn) bleibt.
+- Bilder und Fenster, die an einer vorderen Wand hingen, kommen an die Wand gegenüber (`rmHang`). Live, auf ihr Wort.
 
 ## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (live)
 - Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
