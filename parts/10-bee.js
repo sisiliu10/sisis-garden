@@ -1,4 +1,4 @@
-/*6893d2e2cd*/
+/*3aa6abddf0*/
 
 
 
@@ -41,10 +41,10 @@ beeR(x,9,10,1,10,C[2]);beeR(x,16,10,1,10,C[3]);
 beeR(x,9,2,9,3,'#5c9a3c');beeR(x,7,4,3,3,'#5c9a3c');beeR(x,12,4,3,4,'#5c9a3c');beeR(x,17,4,3,3,'#3c8a3a');beeR(x,10,2,4,1,'#8fd17c');beeR(x,12,0,3,2,'#3c8a3a');}));
 
 
-const beeSprite=[-1,0,1,2].map(tilt=>[0,1,2,3].map(wing=>beeArt(28,30,x=>{
+const beeBees=(body,low)=>[-1,0,1,2].map(tilt=>[0,1,2,3].map(wing=>beeArt(28,30,x=>{
 const c=beeCv(28,30),b=c.getContext('2d');
 const oval=(cx,cy,rx,ry,col)=>{b.fillStyle=col;for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(1-(y/(ry+.6))**2));b.fillRect(cx-w,cy+y,w*2+1,1);}};
-oval(13,16,8,5,'#f2a03a');oval(13,15,8,4,'#ffd23f');b.globalCompositeOperation='source-atop';
+oval(13,16,8,5,low);oval(13,15,8,4,body);b.globalCompositeOperation='source-atop';
 beeR(b,7,10,3,12,BEE_INK);beeR(b,12,10,3,12,BEE_INK);beeR(b,10,11,2,1,'#fffdf7');beeR(b,15,11,3,1,'#fffdf7');b.globalCompositeOperation='source-over';
 beeR(b,3,15,2,1,BEE_INK);
 if(wing===3){beeR(b,16,13,1,1,BEE_INK);beeR(b,18,13,1,1,BEE_INK);beeR(b,17,14,1,1,BEE_INK);beeR(b,16,15,1,1,BEE_INK);beeR(b,18,15,1,1,BEE_INK);}
@@ -55,6 +55,7 @@ const W=beeCv(28,30),w=W.getContext('2d'),dy=Math.round(-tilt*.6);
 const wg=[[[9,4,3.4],[8,7,2.6]],[[7,6,3.2],[9,9,2.4]],[[6,10,2.8],[9,11,2]],[[7,6,3.2],[9,9,2.4]]][wing];
 wg.forEach(q=>beeDisc(w,q[0],q[1]+dy,q[2]+1,BEE_INK));wg.forEach(q=>beeDisc(w,q[0],q[1]+dy,q[2],'#cfd6da'));wg.forEach(q=>beeDisc(w,q[0]-.6,q[1]-.6+dy,q[2]-.9,'#ffffff'));x.drawImage(W,0,0);
 },x=>{const u=Math.round(4*tilt*.3);[[17,9,1,1],[18,7,1,2],[19,6,2,1],[20,10,1,1],[21,8,1,2],[22,7,2,1]].forEach(q=>beeR(x,q[0],q[1]+u,q[2],q[3],BEE_INK));})));
+const beeSprite=beeBees('#ffd23f','#f2a03a');
 const beeDrop=beeArt(11,13,x=>{beeDisc(x,5,7,3.4,'#f2a03a');beeR(x,5,2,1,3,'#f2a03a');beeR(x,4,3,3,2,'#f2a03a');beeDisc(x,4.6,6.6,2.4,'#ffd23f');beeR(x,3,5,1,2,'#fffdf7');});
 
 const beeWasp=[0,1].map(w=>beeArt(23,21,x=>{beeDisc(x,14,12,4,'#cf7652');beeDisc(x,14,11,3.4,'#f2a03a');beeR(x,10,9,2,7,BEE_INK);beeR(x,14,8,2,9,BEE_INK);beeR(x,18,11,2,3,'#f2a03a');beeR(x,20,12,1,1,BEE_INK);
@@ -111,24 +112,26 @@ world(m){return this.worlds[m]||(this.worlds[m]=beeWorld(m,this.W,this.H,this.sa
 bx(){return Math.min(110,Math.floor(this.W*.3));},gy(){return this.H-BEE_GROUND;},
 reset(){this.y=Math.round((this.H-BEE_GROUND+this.sat+BEE_CROWN)/2);this.vy=0;this.t=0;this.road=0;this.cols=[];this.speed=63;this.wing=0;this.bits=[];this.drops=[];this.wasps=[];this.trail=[];this.n=0;this.mid=this.y;
 this.passed=0;this.honey=0;this.rush=0;this.end=this.bx()+60;
-this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;this.fill();if(arcState==='idle')this.front();},
+this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.soap=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;if(this.duo)this.duo.start();this.fill();if(arcState==='idle')this.front();},
 begin(){this.tap();},
+rnd(){return this.duo?this.duo.rnd():arcRnd();},
 
 front(){const b=arcBest('bee');arcMsg.textContent=b?'Best '+b:'';arcGo.textContent='Fly';},
-tap(){if(this.ph!=='fly')return;this.vy=-117;this.wing=.16;try{Sfx.tick();}catch(e){}},
-score(n){arcPoints(n);
+tap(){if(this.ph!=='fly')return;this.vy=-117;this.wing=.16;if(this.duo)this.duo.sendT=0;try{Sfx.tick();}catch(e){}},
+score(n){if(this.ph==='fly')arcPoints(n);
 if(++this.passed%10===0){this.from=this.mood;this.mood=(this.mood+1)%BEE_SKIES.length;this.fade=0;}},
 puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(20+arcRnd()*22),vy:Math.sin(a)*(20+arcRnd()*22)-14,t:.45+arcRnd()*.3,c:C[i%C.length]});}},
 fill(){while(this.end<this.W+130)this.add();},
 add(){
-const n=this.n++,gap=Math.max(52,82-n*1.2),lid=this.sat+BEE_CROWN,gy=this.gy(),top=lid+20+gap/2,bot=gy-30-gap/2,c=(top+bot)/2,r=Math.min(20+n*5,55,(bot-top)/2);
-const m=clamp(c-r+arcRnd()*r*2,this.mid-58,this.mid+58),wasp=n>=12&&n%3===0,D=(wasp?142:96)+arcRnd()*22,x0=this.end,k0=this.mid;
-this.end+=D;this.mid=m;this.cols.push({x:this.end,m,gap,sw:n>=6&&n%2===0?Math.min(13,5+n*.4):0,ph:arcRnd()*6,g:m-gap/2,b:m+gap/2,done:false,o:0,k:Math.floor(arcRnd()*BEE_FL.length),w:Math.floor(arcRnd()*3),f:arcRnd()<.5});
-if(wasp){const c0=(k0+m)/2,up=c0-lid>gy-c0?1:0,w=c0+(up?-32:32);this.wasps.push({x:x0+D/2,m:w,y:w,up,a:Math.min(20,10+n*.3),ph:arcRnd()*6});}
-else{const bow=n%3===1?(arcRnd()<.5?-1:1)*16:0;[.28,.5,.72].forEach((f,i)=>{const e=f*f*(3-2*f);this.drops.push({x:x0+D*f,y:clamp(k0+(m-k0)*e+(i===1?bow:bow*.6),lid+14,gy-14)});});}},
+const n=this.n++,gap=Math.max(52,82-n*1.2),mid0=(this.gy()+this.sat+BEE_CROWN)/2,hh=this.duo?this.duo.hh:mid0*2-2*(this.sat+BEE_CROWN),lid=mid0-hh/2,gy=mid0+hh/2,top=lid+20+gap/2,bot=gy-30-gap/2,c=(top+bot)/2,r=Math.min(20+n*5,55,(bot-top)/2);
+const m=clamp(c-r+this.rnd()*r*2,this.mid-58,this.mid+58),wasp=n>=12&&n%3===0,D=(wasp?142:96)+this.rnd()*22,x0=this.end,k0=this.mid;
+this.end+=D;this.mid=m;this.cols.push({x:this.end,m,gap,sw:n>=6&&n%2===0?Math.min(13,5+n*.4):0,ph:this.rnd()*6,g:m-gap/2,b:m+gap/2,done:false,o:0,k:Math.floor(this.rnd()*BEE_FL.length),w:Math.floor(this.rnd()*3),f:this.rnd()<.5});
+if(wasp){const c0=(k0+m)/2,up=c0-lid>gy-c0?1:0,w=c0+(up?-32:32);this.wasps.push({x:x0+D/2,m:w,y:w,up,a:Math.min(20,10+n*.3),ph:this.rnd()*6});}
+else{const bow=n%3===1?(this.rnd()<.5?-1:1)*16:0;[.28,.5,.72].forEach((f,i)=>{const e=f*f*(3-2*f);this.drops.push({x:x0+D*f,y:clamp(k0+(m-k0)*e+(i===1?bow:bow*.6),lid+14,gy-14)});});}},
 sip(q){
 this.puff(q.x,q.y,['#ffd23f','#fffdf7'],5);try{Sfx.harvest(Math.min(6,this.honey*.7|0));}catch(e){}
-if(this.rush>0)return;if(++this.honey>=10){this.honey=10;this.rush=5;this.shake=.15;this.puff(this.bx(),this.y,['#ffd23f','#f2a03a','#fffdf7'],16);buzz('win');try{Sfx.yay();}catch(e){}}},
+if(this.rush>0)return;if(this.duo)this.duo.sip();else if(++this.honey>=10)this.feast();},
+feast(){this.honey=10;this.rush=5;this.shake=.15;this.puff(this.bx(),this.y,['#ffd23f','#f2a03a','#fffdf7'],16);buzz('win');try{Sfx.yay();}catch(e){}},
 smash(c){c.gone=true;const F=BEE_FL[c.k],W=['#c9a6e8','#f4a7b9','#ffffff'][c.w];for(let y=c.b+6,i=0;y<this.gy()&&i<5;y+=14,i++)this.puff(c.x,y,i?['#5c9a3c','#8fd17c']:[F.p[0],F.p[1],'#ffd23f'],i?4:12);for(let y=c.g-6,i=0;y>this.sat&&i<4;y-=14,i++)this.puff(c.x,y,i?['#5c9a3c',W]:[W],i?4:10);
 this.shake=.12;buzz('tap');try{Sfx.pluck();}catch(e){}},
 step(dt){
@@ -138,23 +141,25 @@ this.cols.forEach(c=>{if(c.done)c.o=Math.min(1,c.o+dt*4);});
 if(this.ph==='fall'){
 this.phT+=dt;if(this.phT<.12)return true;const fl=this.gy()-3;this.vy+=420*dt;this.y+=this.vy*dt;
 if(this.y>fl){this.y=fl;this.vy=this.vy>90?-this.vy*.35:0;}return this.phT<1.1;}
-this.t+=dt;const bx=this.bx(),rush=this.rush>0,want=(63+Math.min(50,this.passed*1.5))*(rush?1.9:1);this.speed+=(want-this.speed)*Math.min(1,dt*6);
+if(this.duo&&this.duo.tick(dt))return true;
+const flies=this.ph==='fly';this.t+=dt;const bx=this.bx(),rush=this.rush>0,want=(63+Math.min(50,this.passed*1.5))*(rush?1.9:1);this.speed+=(want-this.speed)*Math.min(1,dt*6);
 if(rush){this.rush-=dt;this.honey=Math.max(0,Math.ceil(this.rush*2));
 if(this.rush<=0){const near=q=>q.x>bx-16&&q.x<bx+80;if(this.cols.some(near)||this.wasps.some(q=>!q.off&&near(q)))this.rush=.001;else{this.rush=0;for(let i=0;i<14;i++){const k=i/7*Math.PI;this.bits.push({x:bx+Math.cos(k)*17,y:this.y-2+Math.sin(k)*17,vx:Math.cos(k)*46,vy:Math.sin(k)*46-12,t:.5,c:i%2?'#ffd23f':'#fffdf7'});}buzz('tap');try{Sfx.bub();}catch(e){}
 if(this.y>this.gy()-34)this.vy=-117;}}}
-const d=this.speed*dt;this.road+=d;this.end-=d;this.vy=Math.min(260,this.vy+345*dt);this.y+=this.vy*dt;
-const lid=this.sat+BEE_CROWN+3,strong=rush;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
-if(strong&&this.y>this.gy()-6){this.y=this.gy()-6;this.vy=-130;}
+const d=this.speed*dt+(this.duo?this.duo.pull(dt):0);this.road+=d;this.end-=d;if(flies){this.vy=Math.min(260,this.vy+345*dt);this.y+=this.vy*dt;}
+const lid=this.sat+BEE_CROWN+3,strong=rush||this.soap>0||!flies;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
+if(strong&&flies&&this.y>this.gy()-6){this.y=this.gy()-6;this.vy=-130;}
 this.trail.forEach(q=>q.x-=d);this.trail=this.trail.filter(q=>q.x>-4);if(rush)this.trail.push({x:bx-8,y:this.y});else if(this.trail.length)this.trail.splice(0,2);
 this.cols.forEach(c=>{c.x-=d;if(c.sw){const m=c.m+Math.sin(this.t*1.7+c.ph)*c.sw;c.g=m-c.gap/2;c.b=m+c.gap/2;}
 if(!c.done&&c.x<bx+(rush?10:0)){c.done=true;this.score(rush?2:1);if(rush)this.smash(c);else{this.puff(c.x,c.b+10,[BEE_FL[c.k].p[0],'#ffd23f'],7);try{Sfx.coin(false);}catch(e){}}}});
 this.cols=this.cols.filter(c=>c.x>-16&&!c.gone);
 this.drops=this.drops.filter(q=>{q.x-=d;if(rush&&q.x<bx+46&&q.x>bx-20){q.y+=(this.y-q.y)*Math.min(1,dt*14);}
-if(Math.abs(q.x-bx)<13&&Math.abs(q.y-this.y)<13){this.sip(q);return false;}return q.x>-10;});
+if(flies&&Math.abs(q.x-bx)<13&&Math.abs(q.y-this.y)<13){this.sip(q);return false;}return q.x>-10;});
 this.wasps=this.wasps.filter(w=>{w.x-=d;if(w.off){w.off+=dt;w.x+=170*dt;w.y-=150*dt;return w.off<1.2;}w.y=w.m+Math.sin(this.t*2+w.ph)*w.a;
 if(rush&&Math.abs(w.x-bx)<20&&Math.abs(w.y-this.y)<24){w.off=.01;this.puff(w.x,w.y,['#ffd23f','#ffffff'],8);buzz('tap');try{Sfx.hop();}catch(e){}}return w.x>-14;});
 this.fill();
 const hit=!strong&&(this.y>this.gy()-4||this.cols.some(c=>{const a=Math.abs(c.x-bx),y=this.y;return y-4<c.g&&a<(y+4>c.g-22?14:10)||y+4>c.b&&a<(y-4<c.b+16?12:10);})||this.wasps.some(w=>!w.off&&Math.abs(w.x-bx)<12&&Math.abs(w.y-this.y)<9));
+if(hit&&this.duo&&this.duo.caught())return true;
 if(hit){this.ph='fall';this.phT=0;this.shake=.22;this.vy=-95;this.puff(bx,this.y,['#ffd23f','#fffdf7'],8);buzz('double');try{Sfx.drop();}catch(e){}}
 return true;
 },
@@ -184,8 +189,9 @@ this.drops.forEach(q=>x.drawImage(beeDrop,Math.round(q.x)-5,Math.round(q.y-7+Mat
 this.wasps.forEach(w=>x.drawImage(beeWasp[Math.floor(this.clock*18)%2],Math.round(w.x)-11,Math.round(w.y)-11));
 this.trail.forEach((q,i)=>{if(!i)return;const p=this.trail[i-1],a=Math.round(p.x),w=Math.max(1,Math.round(q.x)-a);BEE_TRAIL.forEach((c,k)=>beeR(x,a,q.y-6+k*3,w,3,c));});
 this.bits.forEach(b=>beeR(x,b.x,b.y,b.t>.25?2:1,b.t>.25?2:1,b.c));
-const y=Math.round(this.y+(idle?Math.sin(this.clock*2.6)*5:0)),tilt=idle?0:fall?2:this.vy<-30?-1:this.vy>150?2:this.vy>70?1:0,wing=fall?3:this.wing>.08?0:[0,1,2,1][Math.floor(this.clock*22)%4];
+const y=Math.round(this.y+(idle?Math.sin(this.clock*2.6)*5:0)),tilt=idle?0:fall?2:this.vy<-30?-1:this.vy>150?2:this.vy>70?1:0,wing=fall||this.ph==='bub'?3:this.wing>.08?0:[0,1,2,1][Math.floor(this.clock*22)%4];
 if(this.rush>0&&(this.rush>1.2||Math.floor(this.clock*10)%2))x.drawImage(beeBubble,bx-19,y-21);
+if(this.duo)this.duo.draw(x,bx,y);
 x.drawImage(beeSprite[tilt+1][wing],bx-13,y-15);
 if(fall&&this.phT>.2)for(let i=0;i<3;i++){const a=this.clock*6+i*2.1,sx=Math.round(bx+Math.cos(a)*10),sy=Math.round(y-13+Math.sin(a)*3);beeR(x,sx-1,sy,3,1,'#ffd23f');beeR(x,sx,sy-1,1,3,'#ffd23f');}
 if(arcState==='play'){const full=this.rush>0,up=full?Math.round(Math.abs(Math.sin(this.clock*9))*2):0;x.drawImage(beeJar[clamp(this.honey,0,10)],5,this.sat+5-up);}

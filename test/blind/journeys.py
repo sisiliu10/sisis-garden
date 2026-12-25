@@ -1327,6 +1327,58 @@ def bee_flight(pw, chk, device):
         c.close()
 
 
+def bee_two(pw, chk, device):
+    # Bee Flight for two (Sisi, 25 Dec 2026): two tabs of one browser; one waits and asks, the other comes along and joins
+    c = Ctx(pw, device); a = c.pg
+    D = lambda p: p.evaluate("()=>window.__beeDuo()")
+    B = lambda p: p.evaluate("()=>window.__bee()")
+    FLY = """()=>{window.__pilot=setInterval(()=>{const b=__bee(),d=__beeDuo();if(d.ph!=='fly'||window.__noFly)return;const g=b.gap,to=g&&g[2]<70?g[1]-13:b.h*.5+8;
+      if(b.y>to)document.getElementById('arcCv').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:5,clientY:5}));},30);}"""
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        if seen(b.locator("#nm")): b.locator("#nm").fill("Andre"); b.locator('#wBody button[aria-label="Boy"]').click(); b.locator("#done").click(); b.wait_for_timeout(1200)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI)
+        a.bring_to_front(); a.evaluate("()=>window.__scene('arcade')"); a.wait_for_timeout(2400)
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*a.evaluate("()=>window.__arcSpot('bee')"))
+        w = a.get_by_role("button", name="With a friend", exact=True)
+        chk("the start has Fly and With a friend", wait_seen(a, w, 12000) and a.locator("#arcGo").inner_text() == "Fly")
+        w.click(); ask = a.get_by_role("button", name=re.compile("^Ask "))
+        chk("waiting: an online friend can be asked", wait_seen(a, ask, 4000))
+        ask.first.click()
+        chk("the friend sees the invite", wait_text_fn(b, lambda: "Bee Flight" in (b.evaluate("()=>window.__invite.card()") or ""), 6000))
+        b.bring_to_front(); b.locator(".invcard .invgo").click()
+        join = b.get_by_role("button", name=re.compile("^Join "))
+        chk("Go leads straight to the game, with Join", wait_seen(b, join, 12000))
+        join.first.click()
+        chk("both count down and fly, one hosts", wait_text_fn(a, lambda: D(a)["ph"] == "fly" and D(b)["ph"] == "fly", 12000) and D(a)["role"] == "host" and D(b)["role"] == "guest", str(D(a)) + str(D(b)))
+        for p in (a, b): p.evaluate(FLY)
+        a.wait_for_timeout(6000); x, y = D(a), D(b)
+        ca = {q[0] // 8: q for q in x["cols"]}; same = [q for q in y["cols"] if any(abs(q[0] - r[0]) < 3 and abs(q[1] - r[1]) < 3 and q[2] == r[2] for r in x["cols"])]
+        chk("both screens grow the same flowers", len(same) >= 2, str(x["cols"]) + str(y["cols"]))
+        chk("both are at the same spot of the meadow", abs(D(a)["road"] - D(b)["road"]) < 25, f"{D(a)['road']} {D(b)['road']}")
+        chk("the points of both add up", wait_text_fn(a, lambda: D(a)["p"] > 0 and D(a)["sum"] == B(a)["score"] + D(a)["p"], 5000), str(D(a)))
+        b.evaluate("()=>{window.__noFly=1;}")
+        chk("one hits something: a bubble catches them, the other sees it and flies on", wait_text_fn(b, lambda: D(b)["ph"] == "bub", 6000) and wait_text_fn(a, lambda: D(a)["down"] and D(a)["ph"] == "fly", 1500), str(D(a)) + str(D(b)))
+        b.evaluate("()=>{window.__noFly=0;}")
+        a.evaluate("()=>window.__beeJar(19)")
+        chk("the full jar starts the rush for both and frees the friend", wait_text_fn(a, lambda: D(a)["rush"] > 0 and D(b)["rush"] > 0 and D(b)["ph"] == "fly", 3000), str(D(a)) + str(D(b)))
+        chk("after the rush they still fly side by side", wait_text_fn(a, lambda: D(a)["rush"] == 0 and D(b)["rush"] == 0, 9000) and wait_text_fn(a, lambda: abs(D(a)["road"] - D(b)["road"]) < 25, 4000), f"{D(a)['road']} {D(b)['road']}")
+        for p in (a, b): p.evaluate("()=>{window.__noFly=1;}")
+        chk("both in a bubble: the round ends for both", wait_text_fn(a, lambda: B(a)["st"] == "over" and B(b)["st"] == "over", 12000), str(D(a)) + str(D(b)))
+        n = [p.locator("#arcMsg .bn").inner_text() for p in (a, b)]
+        chk("both cards show the same sum", n[0] == n[1] == str(D(a)["sum"]), str(n))
+        b.wait_for_timeout(700); b.locator("#arcGo").click()
+        chk("Again, tapped by either, takes both along", wait_text_fn(a, lambda: B(a)["st"] == "play" and B(b)["st"] == "play" and D(a)["on"] and D(b)["on"], 4000))
+        b.locator("#arcX").click()
+        chk("one leaves: the other flies on alone", wait_text_fn(a, lambda: not D(a)["on"] and B(a)["st"] == "play", 4000), str(D(a)))
+        chk("alone a touch ends the round", wait_text_fn(a, lambda: B(a)["st"] == "over", 12000), str(D(a)))
+        a.wait_for_timeout(700); a.locator("#arcGo").click()
+        chk("the next round is a normal one", wait_text_fn(a, lambda: B(a)["st"] == "play" and D(a)["ph"] == "fly" and D(a)["role"] == "", 3000), str(D(a)))
+    finally:
+        c.close()
+
+
 # --- Rain Catch: your avatar with a pail, the whole screen (Sisi, 25 Dec 2026) ----------
 def rain_catch(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -2461,6 +2513,7 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("P bee two", bee_two, PHONE),
     ("D rain catch", rain_catch, DESKTOP),
     ("P rain catch", rain_catch, PHONE),
     ("D claw machine", claw_machine, DESKTOP),
