@@ -5,13 +5,27 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 24 Dec 2026, nachts: der Wald so schmal wie der Garten (Entwurf, wartet auf "ja")
+## 24 Dec 2026, nachts: der Wald so schmal wie der Garten (live seit 25 Dec 2026)
 - Sisi: "Vllt ist das Problem dass es nach links und rechts weitergeht & im Garten nicht?" Der Wald ist jetzt 240 x 780: ein Weg von unten nach oben (Lichtung, Bach mit Holzbrücke und Liane, Riesenbäume, Lager), kein Blick mehr zur Seite. Schnell wischen schaut sich um wie im Garten, ein ruhender Finger lenkt.
 - Annahme: alles Vorhandene bleibt, nur an neuen Plätzen; neben dem Weg steht auf breiten Bildschirmen nur dichter Wald.
 
-## 24 Dec 2026, nachts: leichter durch den Wald laufen (Entwurf, wartet auf "live")
+## 24 Dec 2026, nachts: leichter durch den Wald laufen (live seit 25 Dec 2026)
 - Sisi: "Navigation des Charakters im Wald ... nicht so ganz user friendly". Finger halten und lenken, Tippen kommt immer so nah wie möglich an (Marker am Ziel), hinter Kronen bleibt man sichtbar, Schilder bringen einen hin, die Trefferfläche der Tiere ist kleiner.
 - Annahme: ein Tipp läuft jetzt beim Loslassen los, nicht schon beim Auflegen (sonst ließe sich Halten nicht unterscheiden).
+
+## 24 Dec 2026, nachts: neue Welt Safari (live seit 25 Dec 2026)
+- Sisi: "add a new world (pls inspired by Tanzania)" mit ausführlicher Bildbeschreibung (Kilimandscharo, Akazien, Baobab, Wasserloch, Zelt-Camp, Jeep, Ballons, goldene Stunde). Alles selbst gezeichnet, in `03-safari.js`.
+- Machen kann man: laufen, am Feuer sitzen, Jeep fahren, Tiere fotografieren (je ein kurzer Fakt), Freunde treffen.
+- Zweite Runde (Sisi: "vom Layout näher an den anderen Welten, einheitlich, aber unterschiedliche Stile", Pixel kritisch prüfen): Aufbau jetzt wie im Garten (Name und Berg oben, Zelt, Feuer, Wasserloch, gerader Weg nach unten, Blick geht hoch und runter statt seitwärts), ruhiger Boden mit Grasbüscheln, runde Schatten, Baumkronen nach dem Rezept der Farmbäume; Berg, Baobab, Flamingos, Gazellen und Stühle neu gemalt.
+- Dritte Runde (Sisi: "eher wie ein Zoo auf einer gelben Fläche", Art Direction "Serengeti Golden Hour"): breites Bergmassiv, gerasterter Himmel, goldenes Gras mit Oliv und roter Erde, geschwungener Weg, schlammiges Wasserloch mit Spiegelungen, Herden im hohen Gras, knorriger Baobab, Lodge mit beleuchteter Veranda, Hängematte an der großen Akazie (man kann drin liegen), lange violette Schatten, ein Ballon, Vögel, Reifenspuren. Weg gerade und runde Schatten aus der zweiten Runde sind damit überholt.
+- Vierte Runde (Sisi: "wie eine alternative Version deines ursprünglichen Gartens", "gleiches Layout, andere Objekte"): alles steht jetzt, wo es im Garten steht (Lodge = Häuschen, Lagerfeuer = Springbrunnen, Elefantentümpel = Pool, Dornenhecke mit Tor, Wasserloch mit Steg, Jeep = Traktor). Neu gemalt: kleinere Lodge, Holzstapel, Briefkasten, Baumstamm mit Zwergmangusten, Leine mit Tüchern, Kochkessel, Korb, Kiste, Schild. Annahme: eigener Ort auf der Karte, kein Garten-Stil.
+- Fünfte Runde (Sisi: "Nicht so viele Tiere", "wirklich näher am Garten", "Lama vibe"): Herden raus (stehen in 91aaf7b), dafür ein kleiner Elefant so groß wie Mochi mit derselben Satteldecke, zum Reiten; ein Flamingo im Wasserloch. Ruhiger Boden, gerade Wege, grüne Hecke, Wippe aus einem Stamm, Aloe-Beet. Annahme: Elefant ist meine Wahl.
+- Titel (Sisi: "Sisi's Safari statt the"): gleiche zwei Zeilen, Schrift, Farbe und Schatten wie der Gartentitel, mit demselben Namen (beim Besuch der des Freundes).
+- Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
+
+## 24 Dec 2026, nachts: das Spiel hängt beim Fahren nicht mehr (live)
+- Sisi: "Wenn ich mit Traktor durch die Gegend fahre und Objekt nähere ruckelt das manchmal und das Spiel bleibt stehen." Ursache: seit `rigHits` (selber Abend) fühlte die Wegsuche nach jedem Tipp den ganzen Traktor an tausenden Stellen ab, und sie durchsuchte dafür den ganzen Garten. Gemessen: Traktor bis 10,5 s, Sportwagen bis 19 s, zu Fuß bis 0,6 s Stillstand.
+- Jetzt: eine Karte pro Wegsuche (`rigPlanMake`, `rigFits`), jeder Punkt wird nur einmal geprüft, und die Suche (`gGo1`) läuft als A* gezielt vom Ziel zu dir. Danach: Traktor unter 0,1 s, Sportwagen unter 0,2 s, zu Fuß unter 0,1 s. Der tractor-Test prüft die Zeit.
 
 ## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
 - Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
@@ -63,7 +77,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "alles besser anordnen nochmal auf der karte" (im Osten war nach der Burgermeister-Insel nur noch leeres Meer). Garten in der Mitte, Wald links, Café Puck rechts, Arcade unten, Berge und See oben; gerade Wege, jedes Schild unter seinem Ort. Die Karte ist 200 x 166 statt 240 x 150, auf dem iPhone ist dadurch alles ein Viertel größer.
 - Orte verschiebt man jetzt an einer Stelle (`WM_OFF`), ihre Lichter kommen mit.
 - Annahme: Sisi schrieb "cafe puck raus", gemeint war die Burgermeister-Insel; Café Puck bleibt auf der Karte.
-
 
 ## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
 - Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".

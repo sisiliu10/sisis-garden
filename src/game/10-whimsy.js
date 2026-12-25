@@ -12,26 +12,33 @@ let climb=null;   // climbing the treehouse ladder: {t, up}
 // of the garden, then only the corners of the way are kept
 function gGo(tx,ty,cb){
   if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
-  rigMemo=new Map();try{   /* tractor or car: to the nearest place where all of it fits */
+  rigPlan=rigPlanMake();try{   /* tractor or car: to the nearest place where all of it fits */
     if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
-    gGo1(tx,ty,cb);}finally{rigMemo=null;}}
+    gGo1(tx,ty,cb);}finally{rigPlan=null;}}
 function gGo1(tx,ty,cb){
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
-  const ok=(x,y)=>!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
+  const rig=!!rigPlan,ok=(x,y)=>rig?!blocked(x,y)&&!isWater(x,y):!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
   const clear=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!ok(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
   const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
   if(clear(av.x,av.y,tx,ty)){done();return;}
-  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;
-  let found=false;
-  const rig=!!rigMemo,tight=(x,y)=>!rigWorse(av.x,av.y,x,y)&&!isWater(x,y);   /* tractor or car: the first steps, and if there is no roomy way all of it, may squeeze through */
-  for(const near of rig?[8,1e9]:[0]){if(found)break;prev.fill(-1);prev[si+sj*nx]=si+sj*nx;Q.length=1;
-  for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
-    for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(rig&&Math.hypot(a-si,b-sj)<near&&tight(...P(a,b))))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}}
-  if(!found){done();return;}
-  const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
+  /* A*, searched from the goal back to you (Sisi, 24 Dec 2026: "das Spiel hackt"): it heads for you instead of looking at the
+     whole garden, and a goal with no way out is noticed after a few steps. Steps cost 5 straight, 7 aslant; open[f] holds the
+     cells whose way is f long at best. */
+  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),S0=si+sj*nx,T0=ti+tj*nx,prev=new Int32Array(nx*ny),cost=new Int32Array(nx*ny),shut=new Uint8Array(nx*ny);
+  const left=(i,j)=>{const a=Math.abs(i-si),b=Math.abs(j-sj);return a>b?5*a+2*b:5*b+2*a;};
+  const tight=rig&&blocked(av.x,av.y)?rigHits(av.x,av.y):-1;   /* tractor or car standing close to something: the first steps may squeeze out */
+  const nearMe=(a,b,x,y)=>{if(tight<0||Math.hypot(a-si,b-sj)>=8||isWater(x,y))return false;const n=rigHits(x,y);return !n||tight>0&&n<=tight;};
+  const search=free=>{prev.fill(-1);shut.fill(0);prev[T0]=T0;cost[T0]=0;const open=[];let f=left(ti,tj);open[f]=[T0];
+    for(;f<open.length;f++){const B=open[f];while(B&&B.length){const c=B.pop();if(shut[c])continue;shut[c]=1;if(c===S0)return true;const i=c%nx,j=(c-i)/nx;
+      for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;
+        const k=a+b*nx,n=cost[c]+(di&&dj?7:5);if(shut[k]||prev[k]>=0&&cost[k]<=n)continue;
+        if(prev[k]<0&&k!==S0){const [x,y]=P(a,b);if(!free(x,y)&&!nearMe(a,b,x,y)){shut[k]=1;continue;}}
+        prev[k]=c;cost[k]=n;const F=n+left(a,b);(open[F]||(open[F]=[])).push(k);}}}
+    return false;};
+  if(!(S0!==T0&&(search(ok)||rig&&search((x,y)=>rigFits(x,y,22,4,1)&&!isWater(x,y))))){done();return;}   /* no roomy way for tractor or car: a tight one */
+  const path=[];for(let k=S0,d=0;k!==T0;k=prev[k]){const n=prev[k];if(n-k!==d&&k!==S0)path.push(P(k%nx,(k-k%nx)/nx));d=n-k;}path.push([tx,ty]);   /* only where it turns */
   const pts=[];let fx=av.x,fy=av.y,i=0;
   while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
   const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
