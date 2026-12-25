@@ -4054,15 +4054,15 @@ def map_winter(pw, chk, device):
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.cafe[0]+14,A.cafe[1]-1)),fir:(()=>{const d=x.getImageData(Math.max(0,A.forest[0]-20),A.forest[1]-40,40,42).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(A.cafe[0]+9,A.cafe[1]+14)};}""")
+              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.roof[0]-20,A.roof[1]-1)),fir:(()=>{const d=x.getImageData(A.forest[0]-42,A.forest[1]-76,84,40).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(...A.box)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
-    purple = lambda q: q[2] > q[0] + 30 and q[2] > q[1] + 60
-    chk("the rest of the year: grey rock below the peaks, no snow on the café, purple flowers in its window box",
-        not s["mtn"] and not s["roof"] and purple(s["box"]) and s["fir"] < 5, str(s))
+    purple = lambda q: q[0] > 220 and q[1] < 200   # a pink or yellow flower, not a leaf
+    chk("the rest of the year: grey rock below the peaks, no snow on the café, flowers in its window box",
+        not s["mtn"] and not s["roof"] and purple(s["box"]), str(s))
     chk("in December: snow further down the mountains and on the café's roof", w["mtn"] and w["roof"], str(w))
-    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > 40 and not purple(w["box"]), str(w))
+    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > s["fir"] + 20 and not purple(w["box"]), str(w))
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
