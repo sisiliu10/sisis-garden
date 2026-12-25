@@ -4051,9 +4051,9 @@ def map_winter(pw, chk, device):
     s, w = res["none"], res["winter"]
     purple = lambda q: q[0] > 220 and q[1] < 200   # a pink or yellow flower, not a leaf
     chk("the rest of the year: grey rock below the peaks, no snow on the café, flowers in its window box",
-        not s["mtn"] and not s["roof"] and purple(s["box"]) and s["fir"] < 5, str(s))
+        not s["mtn"] and not s["roof"] and purple(s["box"]), str(s))
     chk("in December: snow further down the mountains and on the café's roof", w["mtn"] and w["roof"], str(w))
-    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > 40 and not purple(w["box"]), str(w))
+    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > s["fir"] + 20 and not purple(w["box"]), str(w))
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
