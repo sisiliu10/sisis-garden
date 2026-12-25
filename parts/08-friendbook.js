@@ -1,4 +1,4 @@
-/*13b6bdd34b*/
+/*fa288326ef*/
 
 
 
@@ -85,10 +85,9 @@ const fbFindIn=document.getElementById('gFind'),fbNorm=x=>String(x||'').toLowerC
 let fbFindT=0,fbFound='';
 function fbFindQ(){return fbNorm(fbFindIn.value).replace(/^@/,'');}
 function fbFindClear(){fbFindIn.value='';fbFound='';fbFindRender();}
-function fbFindList(q){const vis=new Set(fbVisible().map(g=>g.id)),on=onlineIds();
+function fbFindList(q){const on=onlineIds();
 const rank=g=>{const h=g.data.handle||'',n=fbNorm(g.data.name);
 if(h===q||n===q)return isFriend(g)?0:1;
-if(q.length<3&&!vis.has(g.id))return 9;
 return h.startsWith(q)||n.startsWith(q)?2:q.length>2&&n.includes(q)?3:9;};
 return gardensList.filter(g=>g.id!==myId&&g.data&&!isBlocked(g.id)).map(g=>[rank(g),g]).filter(x=>x[0]<9)
 .sort((a,b)=>a[0]-b[0]||on.has(b[1].id)-on.has(a[1].id)||lastAround(b[1].data)-lastAround(a[1].data)).slice(0,12).map(x=>x[1]);}
@@ -202,6 +201,8 @@ iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.i
 acts.appendChild(iv);}
 if(friend&&!SOLO&&onlineIds().has(gd.id)){const dn=dateSent[gd.id]&&Date.now()-dateSent[gd.id]<60000,db=el('button','fbtn fpaper',dn?'Asked':'♥ Ask on a date');db.type='button';db.disabled=!!dn;
 db.onclick=()=>{gardensM.classList.remove('show');fbPage=null;if(!dateAsk(gd.id))toast('Couldn’t reach '+gd.data.name+' just now.',2400);};acts.appendChild(db);}
+if(ltrCan(gd.id)){const re=()=>{if(gardensM.classList.contains('show'))renderFbPage();},an=nudAsked(gd.id,re),nb=el('button','fbtn fpaper',an?'Robin sent':'Ask for a letter');nb.type='button';nb.disabled=an;
+nb.onclick=()=>{nb.disabled=true;nb.textContent='Robin sent';try{Sfx.paper();buzz('double');}catch(e){}nudAsk(gd.id).then(ok=>{if(!ok)re();});};acts.appendChild(nb);}
 if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
 a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
 else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));

@@ -941,6 +941,27 @@
       try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- "Ask for a letter" (Sisi, 25 Dec 2026): when you last asked a friend, only in your own row
+     gardens/<you>/x/nud-<friend>; the robin in the friend's garden brings it (10-postbird.js) ---------- */
+  const nudDoc = o => { o = o && typeof o === 'object' ? o : {}; return { n: String(o.n || '').slice(0, 14), at: Math.max(0, Math.min(4e12, Math.floor(+o.at || 0))) }; };
+  window.__nudge = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/nud-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/nud-/.exec(r.path); return m && m[1] !== host ? Object.assign({ by: m[1] }, nudDoc(r.data)) : null; }).filter(r => r && r.at);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/nud-' + host); return d.exists ? nudDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/nud-' + host, nudDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
   /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
      A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
      visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).
