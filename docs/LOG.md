@@ -11,6 +11,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, vormittags: Bee Flight, Glockenblumen statt Trauben
 - Sisi: "diese Trauben sehen weird aus / Sonne". Von oben hängen jetzt Glockenblumen (rosa, lila, weiß), die Sonne ist gemalt mit Strahlen statt Scheibe mit weißem Ring, abends geht sie hinter den Bergen unter.
 
+## 25 Dec 2026, vormittags: Office Crush auf dem ganzen Bildschirm
+- Sisi: "same for office crush" (ganzer Bildschirm, "should be more fun to play"). Das Büro ist neu gemalt und füllt Handy und Computer; auf dem Handy sitzt der Chef oben, ihr unten.
+- Neu: eine Arbeitswoche statt eines Tages. Montag nur der Chef, Dienstag die Praktikantin, Mittwoch die Katze (verrät nichts, zählt doppelt) und der Chef tut nur so, Donnerstag Stromausfall mit Taschenlampe, Freitag Rundgang; danach schneller. Drei Herzen statt sofort vorbei, volle Herzleiste = Love Rush (5 s, das ganze Büro ist verliebt), "Phew!" für Loslassen im letzten Moment.
+- Annahmen: alte Rekorde bleiben stehen (die neue Runde bringt mehr Punkte). Münzen wie vorher.
+
+## 25 Dec 2026, vormittags: wann Freunde zuletzt online waren
+- Sisi: "so I can see when my friends where online last time". Im Freundebuch steht unter jedem Freund "online" oder wann er zuletzt da war (just now, 25 min ago, today 09:41, yesterday, 3 days ago, 12 Dec); auf seiner Seite heißt es jetzt "last online", bei gestern mit Uhrzeit.
+- Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
+- Test "friend online".
+
 ## 25 Dec 2026, 11:35: Koi-Teich im Chinese Courtyard
 - Sisi hat aus fünf Teich-Entwürfen den Koi-Teich gewählt, "bitte bei Chinese courtyard garden". Dort jetzt türkises Wasser, schmales Sandufer statt grauer Steine, drei Seerosen und fünf Koi, die langsam ihre Runden schwimmen; beim Angeln kommt einer zum Schwimmer.
 - Annahme: Der Teich im normalen Garten und in den anderen Stilen bleibt, wie er ist. Steg, Laternen, Größe und Angeln unverändert.

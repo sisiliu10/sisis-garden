@@ -174,6 +174,8 @@ login: Supabase. Email: Resend.
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Bee Flight (`10-bee.js`, Sisi 25 Dec 2026: "I want this to stretch the whole screen"): the whole screen is the game. A cabinet game with `full:true` (`arcFit`, `#arcM.full`) gets the
   screen with one canvas pixel per game pixel and `size(W,H,sat)`, words and card are DOM on top; the other cabinets keep their window. A passed flower opens (+1); ten honey drops fill the jar = honey rush (5 s, a honey bubble round the bee, nothing stops it; bubble = safe, no bubble = every touch ends the round, never a hidden grace time; it ends only with free air ahead; flowers burst, +2 each; Sisi: "should be more fun to play"); flowers sway from the 6th, wasps (`wasps`) from the 12th; every ten flowers the time of day changes (`BEE_SKIES`). First gaps wide, then tighter. Journey "bee flight".
+- Office Crush (`10-crush.js`, Sisi 25 Dec 2026: whole screen, "more fun to play"): also `full:true`; upright the boss sits above you, on a wide screen beside you (`size`). Hold to kiss, let go before
+  someone looks. A week, `CR_DAY` s a day, each adds one thing: boss, intern, cat (never tells, counts double) and fakes, power cut with torch, the boss's rounds; then faster weeks. Three hearts, love meter on the desk, full = Love Rush. Words over the scene `say()` (`.crsay`). Journey "office crush".
 - Arcade hall (`03-arcroom.js`, Sisi 24 Dec 2026, after her own picture): all games at a glance, a grid of three (`AR_ORD`), each machine a little sculpture (sheet in `03-arcart.js`, her colours, not Garden 72), its name small and lilac under it (`.arnames`; replaces "gar keine Beschriftungen"; must not look crowded: no stars, flowers or extras), sign "Sisi's Arcade", sofa, plant and booth below. New game: key in `AR_ORD` plus a picture in `AR_ART`; a full grid grows a row (`ARH`). A name hides while someone stands on it.
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
@@ -318,6 +320,7 @@ login: Supabase. Email: Resend.
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
   (place `g:<garden>:date`); both sit at the café's candle table (seats 7/8), hearts rise, after 60 s +3 points once a day (`dt`). Friends only, not on CrazyGames. Journey "date". No harvesting together (Sisi, 15 Dec 2026).
+  Last online (Sisi, 25 Dec 2026): the friend book shows under each mutual friend "online" or when they were last there (`fbStatusDe`, field `seen`, noted every 10 min and on leaving). Journey "friend online".
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
