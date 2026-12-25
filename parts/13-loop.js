@@ -1,4 +1,4 @@
-/*abf22ce84a*/
+/*34618a52ef*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -55,7 +55,7 @@ flBtnTick();rmTick();
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
 frameT=t;
 
-bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }
@@ -230,6 +230,7 @@ lvItems(t).forEach(o=>list.push(o));
 toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
 zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
 whimItems(t,skyState().night>.3).forEach(o=>list.push(o));
+dvIdleDuck(t);dvItems(t).forEach(o=>list.push(o));
 pbItems(t).forEach(o=>list.push(o));
 REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
 list.push({y:BUCKET.y,d:()=>drawBucket(t)});
@@ -315,7 +316,7 @@ flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=
 g.restore();
 drawAtmosphere(t);
 if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
-g.save();g.translate(VX,OY-camR);waveBubbles(t);g.restore();
+g.save();g.translate(VX,OY-camR);waveBubbles(t);dvMarkDraw();g.restore();
 placeTags(livePeers().filter(p=>p.scene==='garden').map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){

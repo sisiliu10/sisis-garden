@@ -113,6 +113,9 @@ login: Supabase. Email: Resend.
   (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), or a cake slice from the stand (strawberry/chocolate, `srvCake`), drag the cup to the person (or tap cup, then person); they leave
   coins on the counter you tap to collect (left-overs count at the end); pastel look (Sisi: "cuter", no dark wood); 60 s, goal 40 pays 15 coins, at most 3
   paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
+- Duck Dive (`10-dive.js`, Sisi 25 Dec 2026: a mini game in the garden, "like Bolly Hop in Panfu", "at the pool", own art): played in the garden itself, no window. A tap on the pool's duck (bubble when you stand close): a giant flower grows behind the pool, a mark glides
+  along the stalk, a tap throws one of 12 seeds there = a leaf; the duck hops as far as the light part (`DV_REACH`), then jumps off the flower, best into the swim ring (frozen: a heap of snow). Everything hangs on `POOL`, all styles; styles without a pool duck get one (`dvIdleDuck`). Faster after every dive (`dvLv`).
+  4 coins + seeds left + 4 for the ring, at most 3 paid dives a day (`garden-dive-<uid>`). With a friend: they tap the flower, you throw in turns (presence `dv` = the round, `dj` = the helper's throws, checked in `dvRead`); nothing stored. Bars hidden by `body.dvplay`. Journeys "pool dive", "pool dive two" (`__dive`).
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
   same for everyone; they sit in the café (seats count as taken), fish, pick berries, play in the forest, say a line when
   tapped (in the forest before the bush behind them). Tapped in the forest with berries in your bag, they take a handful,

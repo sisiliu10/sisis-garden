@@ -11,6 +11,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Technik: `03-roomview.js`, eigener kleiner Zeichner mit Tiefe pro Pixel, keine Bibliothek. Ruhig etwa 0,7 ms, beim Drehen etwa 5 ms pro Bild (Rechner). Die alten Sprites pro Drehung sind weg.
 - Annahmen: Möbel bewegen sich nur noch mit offener Farbrolle, sonst dreht der Finger. Besucher dürfen drehen. Bis man einmal selbst gedreht hat, schwingt das Zimmer beim Hereinkommen kurz ein, als Hinweis ohne Worte.
 
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
 ## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
 - Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
 - Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
