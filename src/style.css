@@ -2304,3 +2304,9 @@ body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how 
   text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
 .hvword.pop{animation:arcpop .24s steps(4)}
 @media (prefers-reduced-motion:reduce){.hvword.pop{animation:none}}
+
+/* Office Crush (10-crush.js): the words over the scene */
+.crsay{position:absolute;left:0;right:0;z-index:1;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;color:#fffdf7;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
+.crsay.bad{color:#e8506c}.crsay.love{color:#ffd23f}.crsay.in{animation:arcpop .18s steps(3)}
+#arcM:not([data-st=play]) .crsay{display:none}
