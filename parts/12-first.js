@@ -1,4 +1,4 @@
-/*41be20d1ce*/
+/*ae20654320*/
 
 
 
@@ -60,7 +60,7 @@ else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
 if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
 frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
 frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
-function frHide(){frTip.hidden=true;frGo=null;}
+function frHide(){if(!frTip.hidden)frTip.hidden=true;frGo=null;}
 function frTick(){
 requestAnimationFrame(frTick);
 const s=frStep();if(!s||s>=FR_DONE||!started){frHide();return;}

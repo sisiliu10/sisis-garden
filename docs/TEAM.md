@@ -255,6 +255,13 @@ Names in older entries below are history.
 - **Status:** shipped 13 Dec. Vera: ship (round 1).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Café speed, step 2 (25 Dec): still parts of the room (bar, windows, chairs, wall tops, flower boxes) are drawn again every
+  frame; one cached layer per theme and season, like the forest's, would bring the café to 60 fps on a 4x slowed phone. Sisi
+  changes the café often: the cache key must include `cfTh()` and winter. Impact 2, effort 2, no.
+- Post robin (25 Dec, Sisi's pick of five): no dark ink outline, unlike every other sprite. Show her before/after with an
+  outline. Impact 1, effort 1, needs Sisi.
+- `edgeTint` reads two pixels of the main canvas every 0.5 s (a GPU readback on phones): take the colours from the scene
+  instead, or read only when the scene or camera changes. Impact 1, effort 1, no.
 - Vegetable garden (Vera's walk, 11 Dec, the new lower garden): (1) crops hug the top of each plot and leave the lower half
   bare, beds read top-heavy; a growing plot should show a sprout (partly the screenshot's set-up: check in play first);
   (2) the pond in December: open blue water, pink lilies in bloom, green cattails (winter variant: ice rim, no blossoms,
@@ -402,6 +409,27 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (25. Dez, Session 13:13)
+- **Plan (2 lines):** the café ran at half the garden's frame rate on a slowed phone (measured, `test/perf.py`). Smallest:
+  stop work nobody sees (the sky behind the café's wall, ~90 pictures re-laid every frame); no visible change. Risk: a picture
+  that only appeared thanks to the constant re-layout: a size watcher (`ResizeObserver`) covers that.
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty since). Places 11-25 Dec: garden 75, café 37,
+  forest 26, arcade 23, cottage 11, visits 9, island 3, kitchen 2, thought experiment, photo booth, desk 1 each. Votes: pets 1.
+  Ideas 0. Sentry: no errors in 7 days. Main was green this morning after all of Sisi's merges (170 journeys).
+- **Shipped:** smoother on older phones everywhere: the café on a 4x slowed phone from ~33 to ~53 frames a second; garden,
+  farm and forest ~10-12 % less work per frame (for everyone past the first round, the first-round tip re-laid every pixel
+  picture on every frame). On phones where the whole café fits (390x844 at 2x) a strip of blue sky showed above the café's
+  wall and tinted the browser bar blue: the wall now goes to the top edge, as in the iOS app. Journey "quiet frames".
+- **Found while playing (phone + desktop, December):** all places load; Sisi's new full-screen games, robin, koi pond and
+  calmer forest show as described. The post robin is drawn without the dark outline every other sprite has (her pick of
+  five: backlog, needs Sisi). Loading got faster today in another session (comments stripped from the page).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload (Sisi's seven full-screen arcade games, the calmer forest, the speed-up).
+- **Question for Sisi (one, still open from yesterday):** two weeks of place counts: garden 75, café 37, forest 26, arcade 23,
+  cottage 11; island 3, kitchen 2, thought experiment, photo booth, desk 1 each; treehouse 0. (a) leave every place where it
+  is; (b) take treehouse, kitchen, photo booth and focus desk out of sight like the island (code and data stay); (c) (b) and
+  also the thought-experiment island for good.
 
 ### Heute (24. Dez, Session 13:13)
 - **Plan (2 lines):** yesterday's trough for Mochi works, but it is a flat box without outline, plants can be sown onto it,

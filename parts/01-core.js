@@ -1,4 +1,4 @@
-/*e2ceb15173*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
+/*9fd6ff2753*/window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];
 
 
 
@@ -373,6 +373,9 @@ if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;
 
 
 const PXW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),PXH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
+
+
+const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>pxSoon()):null;
 function pxCanvas(cv,o){
 if(!cv||cv._src)return cv;o=o||{};
 const s=document.createElement('canvas');s.width=PXW.get.call(cv);s.height=PXH.get.call(cv);
@@ -381,7 +384,7 @@ cv._src=s;cv._mode=o.edge?'edge':o.tile?'tile':'';cv._live=!!o.live;cv._g=null;
 Object.defineProperty(cv,'width',{configurable:true,get:()=>s.width,set:v=>{s.width=v;cv._g=null;pxSoon();}});
 Object.defineProperty(cv,'height',{configurable:true,get:()=>s.height,set:v=>{s.height=v;cv._g=null;pxSoon();}});
 cv.getContext=function(){return s.getContext.apply(s,arguments);};
-cv.dataset.px=cv._live?'live':'1';pxSoon();return cv;
+cv.dataset.px=cv._live?'live':'1';if(pxRO)pxRO.observe(cv);pxSoon();return cv;
 }
 
 function pxMeasure(cv){
@@ -405,14 +408,16 @@ if(cv._mode==='edge'){
 if(G.ox>0){x.drawImage(s,0,0,1,s.height,0,G.oy,G.ox,dh);x.drawImage(s,s.width-1,0,1,s.height,G.ox+dw,G.oy,G.W-G.ox-dw,dh);}
 if(G.oy>0){x.drawImage(cv,0,G.oy,G.W,1,0,0,G.W,G.oy);x.drawImage(cv,0,G.oy+dh-1,G.W,1,0,G.oy+dh,G.W,G.H-G.oy-dh);}}
 }
-let pxPend=false;
-function pxSoon(){if(pxPend)return;pxPend=true;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
+let pxPend=false,pxRuns=0;
+window.__pxRuns=()=>pxRuns;
+function pxSoon(){if(pxPend)return;pxPend=true;pxRuns++;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
 
 (function pxLoop(){requestAnimationFrame(pxLoop);document.querySelectorAll('canvas[data-px="live"]').forEach(cv=>{if(cv._g)pxBlit(cv);});})();
 addEventListener('resize',pxSoon);
 
-new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
-.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='attributes'&&m.oldValue===t.getAttribute(m.attributeName))continue;
+if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
+.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 

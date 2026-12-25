@@ -102,7 +102,7 @@ function arNamesPlace(){arNames.hidden=false;const sy=arPlayY(),key=[RX,RY,S,sy,
     document.fonts?.ready.then(()=>{arNameKey='';});}
   [...arNames.children].forEach((e,i)=>{const m=AR_M[i],fs=Math.max(m?11:16,Math.round(S*(m?8:13)));e.style.fontSize=fs+'px';e.style.lineHeight=fs+2+'px';
     const w=e.offsetWidth;e.style.left=Math.round((RX+(m?m.x:RW/2))*S-w/2)+'px';e.style.top=Math.round((RY+(m?m.y+3:sy+12))*S-(m?0:(fs+2)/2))+'px';});}
-setInterval(()=>{if(!(scene==='house'&&hroom===2))arNames.hidden=true;},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===2)&&!arNames.hidden)arNames.hidden=true;},250);
 function renderArcade(t){
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
   setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
