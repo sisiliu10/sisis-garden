@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: über Hecke und Teich springen (live)
+- Sisi: "Will dass man besser die Hecke überqueren kann und den Teich, kommt manchmal im Spielfluss blöd", dazu Andrés Wunsch, auf den Steg zu springen. Ein Tipp auf die andere Seite bringt dich jetzt einfach hin, zu Fuß und auf Mochi: ein Sprung über die Hecke, da wo du bist, und über den Teich ans Ufer, auf den Steg, ans andere Ufer. Am Computer weiterlaufen oder Leertaste.
+- Tippst du mitten in die Hecke, meint das die andere Seite, auch im Traktor. Freunde sehen den Sprung. Vor einem Hindernis bleibt die Figur stehen, statt endlos hin und her zu trippeln.
+- Annahmen: Traktor und Auto springen nicht, sie fahren durchs Tor und um den Teich. Die Mauer im chinesischen Garten wird nicht übersprungen, dort geht es durchs Tor. Am Garten selbst ist nichts verschoben.
+
 ## 25 Dec 2026, nachts: sechs eigene Tiere (live)
 - Andrés Wunsch "Würde gerne mehr Tiere haben können", Sisi: "Pls implement this", dann "Yes" zu allen sechs Entwürfen. Im Garten-Katalog gibt es das Kapitel "Animals": Puppy 400, Cat 350, Hen 500 (mit Küken), Bunny 300, Lamb 800, Hedgehog 250.
 - Der Welpe läuft dir nach, die Katze döst und setzt sich zu dir, der Igel schläft am Tag. Antippen: Hüpfer und Herz. Halten und ziehen: dort wohnt es, oder ab in die Store-Kiste.

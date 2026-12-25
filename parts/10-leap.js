@@ -1,0 +1,86 @@
+/*2fbaa80e2f*/
+
+
+
+
+
+
+const HEDGE={y0:403,y1:416,mid:410,top:398,bot:420};
+const hedgeLow=()=>gsty().fence!=='lattice';
+const leapOk=()=>scene==='garden'&&!drive&&!av.swim&&!av.jump&&!av.hop&&!passOf&&av.water<=0;
+const leapFree=(a,b)=>!isWater(a,b)&&!blocked(a,b)&&!blocked(a-1,b)&&!blocked(a+1,b)&&!blocked(a,b-1)&&!blocked(a,b+1);
+let leapPushT=0;
+function leapTo(x,y,cb){
+const d=Math.hypot(x-av.x,y-av.y);startHop(x,y);leapPushT=0;
+if(av.hop)Object.assign(av.hop,{leap:true,h:16+d*.16,d:.42+d/320});
+av.target={x,y,onArrive:cb,w:1};}
+
+function hedgeSpot(x,max){for(let i=0;i<=max;i++)for(const s of i?[1,-1]:[1]){const a=Math.round(x)+i*s;if(leapFree(a,HEDGE.top)&&leapFree(a,HEDGE.bot))return a;}return null;}
+function hedgeWay(tx,ty,cb){
+const up=av.y>HEDGE.mid;if(up===ty>HEDGE.mid)return false;
+const on=()=>gGo(tx,ty,cb),ty1=up?HEDGE.top:HEDGE.bot,x=av.x+(tx-av.x)*(HEDGE.mid-av.y)/(ty-av.y||1);
+const hx=hedgeLow()&&Math.abs(x-FOUNT.x)>13?hedgeSpot(clamp(x,-OX+12,CW+OX-12),60):null;
+if(hx===null){gGo1(120,ty1+(up?-3:3),on);return true;}
+const go=()=>leapTo(hx,ty1,on);
+if(Math.abs(av.x-hx)<4&&Math.abs(av.y-HEDGE.mid)<18)go();else gGo(hx,up?HEDGE.bot:HEDGE.top,go);
+return true;}
+
+function pondBank(x,y,tx,ty){
+const d=Math.hypot(tx-x,ty-y)||1;
+for(let r=6;r<100;r++){const a=x+(tx-x)/d*r,b=y+(ty-y)/d*r;if(!inPond(a,b,3)&&!onDock(a,b)&&leapFree(a,b))return [a,b];}
+return null;}
+
+function pondWay(tx,ty,cb){
+const here=onDock(av.x,av.y),onto=!here&&onDock(tx,ty)&&av.y>POND.y-POND.ry-2,down=(here||av.y<DOCK.y0)&&ty>POND.y&&!onDock(tx,ty),up=av.y>POND.y&&ty<DOCK.y0;
+if(!down&&!up&&!onto)return false;
+const end=here&&av.y>DOCK.y1-12,jx=onto?tx:end?av.x:POND.x+clamp(((down?tx:av.x)-POND.x)/8,-7,7),jy=onto?Math.min(ty,DOCK.y1-3):end?av.y:DOCK.y1-3;
+const via=(x,y)=>Math.hypot(x-av.x,y-av.y)+Math.hypot(tx-x,ty-y),side=POND.rx+8;
+if(!onto&&via(jx,jy)>Math.min(via(POND.x-side,POND.y),via(POND.x+side,POND.y)))return false;
+const b=down?pondBank(jx,jy,tx,ty):pondBank(jx,jy,av.x,av.y);if(!b)return false;
+const on=()=>gGo(tx,ty,cb);
+if(down){const go=()=>leapTo(b[0],b[1],on);if(end)go();else gGo1(jx,jy,go);}
+else gGo1(b[0],b[1],()=>leapTo(jx,jy,on));
+return true;}
+
+const leapWay=(tx,ty,cb)=>leapOk()&&(hedgeWay(tx,ty,cb)||pondWay(tx,ty,cb));
+
+function leapCheck(){const q=av.target;if(!q||q.w||!leapOk())return;q.w=1;const r=av.run;if(leapWay(q.x,q.y,q.onArrive))av.run=r;}
+
+const hedgeTap=(x,y)=>y>HEDGE.y0-7&&y<HEDGE.y1+3&&Math.abs(x-FOUNT.x)>13?(av.y<HEDGE.mid?HEDGE.bot+4:HEDGE.top-4):y;
+
+function leapAim(ux,uy){
+if(Math.abs(uy)>.5&&hedgeLow()&&Math.abs(av.x-FOUNT.x)>=15&&(uy>0?av.y<=HEDGE.y0&&av.y>HEDGE.y0-14:av.y>=HEDGE.y1&&av.y<HEDGE.y1+14)){
+const x=hedgeSpot(av.x+ux*8,10);return x===null?null:[x,uy>0?HEDGE.bot:HEDGE.top];}
+if(onDock(av.x,av.y))return uy>.5&&av.y>DOCK.y1-6?pondBank(av.x,av.y,av.x+ux,av.y+uy):null;
+if(!inPond(av.x,av.y,18))return null;
+for(let r=4;r<100;r++){const x=av.x+ux*r,y=av.y+uy*r;
+if(x>DOCK.x0-3&&x<DOCK.x1+3&&y>DOCK.y0+4&&y<DOCK.y1)return [clamp(x,DOCK.x0+5,DOCK.x1-5),Math.min(y,DOCK.y1-3)];
+if(r>16&&!inPond(x,y,3))return null;}
+return null;}
+
+function leapPush(dt,ux,uy){
+const to=leapOk()&&blocked(av.x+ux*3,av.y+uy*3)?leapAim(ux,uy):null;if(!to){leapPushT=0;return false;}
+leapPushT+=dt;if(leapPushT<.14)return false;
+leapTo(...to);return true;}
+
+function leapKey(){
+if(!leapOk()||riding||onDock(av.x,av.y))return false;
+let to=leapAim(0,av.y<HEDGE.mid?1:-1);
+if(!to&&av.y>POND.y-POND.ry&&inPond(av.x,av.y,18)){fishPickSpot();to=[FSPOT.x,FSPOT.y];}
+if(!to)return false;leapTo(...to);return true;}
+
+function leapLand(){
+buzz('drop');if(!onDock(av.x,av.y))return;
+try{Sfx.sit(.45);}catch(e){}for(const x of [DOCK.x0-1,DOCK.x1+1])spawn({kind:'ring',x,y:DOCK.y1+4,r:6,life:.7});}
+function hopShadow(x,y,lift,h,big){g.globalAlpha=.22*(1-lift/(h+20));ell(x,y,Math.max(3,(big?11:7)-lift*.12),2,'#1d1a22');g.globalAlpha=1;}
+
+let hopN=0,hopLast=null;const hopGh={};
+function hopSend(){const J=hopLast;return J&&scene==='garden'&&performance.now()-J.at<J.d*1000+500?[J.n,Math.round(J.fx),Math.round(J.fy),Math.round(J.tx),Math.round(J.ty),Math.round(J.h),Math.round(J.d*1000)]:0;}
+function hopApply(o,id,q){const now=performance.now();
+if(Array.isArray(q)&&q.length===7&&q.every(v=>Number.isFinite(v))&&(!hopGh[id]||hopGh[id].n!==q[0])){const X1=v=>clamp(v,-OX,CW+OX),Y1=v=>clamp(v,0,WORLD_H+30);
+hopGh[id]={n:q[0],fx:X1(q[1]),fy:Y1(q[2]),tx:X1(q[3]),ty:Y1(q[4]),h:clamp(q[5],0,40),d:clamp(q[6],200,1200),at:now};}
+const F=hopGh[id];if(!F)return;const k=(now-F.at)/F.d;
+if(k>=1){if(!F.down){F.down=true;for(let i=0;i<5;i++)spawn({kind:'puff',x:F.tx+(Math.random()*12-6),y:F.ty-1,vy:-4,life:.4});}if(!q)delete hopGh[id];return;}
+const y=F.fy+(F.ty-F.fy)*k,lift=Math.sin(Math.PI*k)*F.h;
+o.x=F.fx+(F.tx-F.fx)*k;o.y=y-lift;o.moving=!!o.ride;o.fi=0;o.back=F.ty<F.fy-Math.abs(F.tx-F.fx);o.hop={k,y,lift,h:F.h};}
+window.__leap=()=>({on:!!(av.hop&&av.hop.leap),dock:onDock(av.x,av.y),n:hopN,x:av.x,y:av.y,ride:!!riding,go:!!av.target});window.__leapPeer=()=>livePeers().map(p=>p.hop?Math.round(p.hop.lift):0);

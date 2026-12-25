@@ -5318,3 +5318,45 @@ def smithy(pw, chk, device):
 
 
 JOURNEYS += [("D smithy", smithy, DESKTOP), ("P smithy", smithy, PHONE)]
+
+
+# ---------- over the hedge and the pond (wishes of 25 Dec 2026): a tap on the other side takes you there with a leap ----------
+def leap_over(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    L = lambda p=None: (p or pg).evaluate("()=>window.__leap()")
+    put = lambda x, y: (pg.evaluate("p=>window.__avAt(...p)", [x, y]), pg.wait_for_timeout(700))
+    def tap(x, y):
+        n = L()["n"]; c.point(*pg.evaluate("p=>window.__garden(...p)", [x, y])); pg.wait_for_timeout(150)
+        wait_text_fn(pg, lambda: not L()["go"] and not L()["on"], 9000); l = L(); return l, l["n"] - n
+    near = lambda l, x, y: abs(l["x"] - x) < 4 and abs(l["y"] - y) < 4
+    def push(x, y, key, ms=900):
+        put(x, y); n = L()["n"]; pg.keyboard.down(key); pg.wait_for_timeout(ms); pg.keyboard.up(key); pg.wait_for_timeout(700); l = L(); return l, l["n"] - n
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins()}")
+        b = c.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(2500)
+        b.evaluate("()=>{window.__pk=0;setInterval(()=>{window.__pk=Math.max(window.__pk,...window.__leapPeer())},16)}"); pg.bring_to_front()
+        put(90, 600); l, n = tap(121, 540)
+        chk("from the farm a tap on the jetty: one leap over the water, then you fish", l["dock"] and n == 1 and pg.evaluate("()=>window.__fishPh()") in ("cast", "wait"), str((l, n)))
+        chk("a friend sees the leap", wait_text_fn(b, lambda: b.evaluate("()=>window.__pk") > 12, 3000), str(b.evaluate("()=>window.__pk"))); b.close(); pg.bring_to_front()
+        l, n = tap(80, 600); chk("from the jetty a leap back to the bank", n == 1 and near(l, 80, 600), str((l, n)))
+        put(92, 430); l, n = tap(92, 370); chk("a tap behind the hedge: over it in one leap", n == 1 and near(l, 92, 370), str((l, n)))
+        put(60, 460); l, n = tap(60, 410); chk("a tap into the hedge means its other side", n == 1 and l["y"] < 400, str((l, n)))
+        put(120, 380); l, n = tap(122, 455); chk("through the gate you just walk", n == 0 and near(l, 122, 455), str((l, n)))
+        if not c.mobile:
+            l, n = push(120, 600, "ArrowUp"); chk("keys: walking on against the water leaps onto the jetty", n == 1 and l["dock"], str((l, n)))
+            l, n = push(120, 545, "ArrowDown", 1000); chk("keys: and from its end to the other bank", n == 1 and l["y"] > 580, str((l, n)))
+            l, n = push(60, 388, "ArrowDown", 700); chk("keys: over the hedge", n == 1 and l["y"] > 416, str((l, n)))
+        # on Mochi
+        pg.evaluate("()=>{window.__avAt(90,330);window.__alpAt(70,330)}"); pg.wait_for_timeout(700)
+        c.point(*pg.evaluate("()=>window.__garden(70,318)")); wait_text_fn(pg, lambda: L()["ride"], 5000); pg.wait_for_timeout(300)
+        l, n = tap(75, 470); chk("riding Mochi over the hedge", l["ride"] and n == 1 and near(l, 75, 470), str((l, n)))
+        put(120, 505); l, n = tap(120, 605); chk("riding Mochi over the pond", l["ride"] and n == 1 and near(l, 120, 605), str((l, n)))
+        # the courtyard's wall is no hedge: through its gate
+        pg.evaluate("()=>{window.__gstyle.give('gszh');window.__gstyle.use('gszh')}"); pg.wait_for_timeout(900)
+        put(92, 430); l, n = tap(92, 372); chk("Chinese Courtyard: the way goes through the gate", n == 0 and l["y"] < 400, str((l, n)))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D leap over", leap_over, DESKTOP), ("P leap over", leap_over, PHONE)]
