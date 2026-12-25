@@ -106,12 +106,12 @@ const BEE={
   bx(){return Math.min(110,Math.floor(this.W*.3));},gy(){return this.H-BEE_GROUND;},
   reset(){this.y=Math.round((this.H-BEE_GROUND+this.sat+BEE_CROWN)/2);this.vy=0;this.t=0;this.road=0;this.cols=[];this.speed=63;this.wing=0;this.bits=[];this.drops=[];this.wasps=[];this.trail=[];this.n=0;this.mid=this.y;
     this.passed=0;this.honey=0;this.rush=0;this.safe=0;this.end=this.bx()+60;
-    this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;arcNum.textContent='0';this.fill();if(arcState==='idle')this.front();},
+    this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;this.fill();if(arcState==='idle')this.front();},
   begin(){this.tap();},
   /* what the first card says: only your best, if you have one */
   front(){const b=arcBest('bee');arcMsg.textContent=b?'Best '+b:'';arcGo.textContent='Fly';},
   tap(){if(this.ph!=='fly')return;this.vy=-117;this.wing=.16;try{Sfx.tick();}catch(e){}},
-  score(n){arcScore+=n;arcNum.textContent=arcScore;arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');
+  score(n){arcPoints(n);
     if(++this.passed%10===0){this.from=this.mood;this.mood=(this.mood+1)%BEE_SKIES.length;this.fade=0;}},
   puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(20+arcRnd()*22),vy:Math.sin(a)*(20+arcRnd()*22)-14,t:.45+arcRnd()*.3,c:C[i%C.length]});}},
   fill(){while(this.end<this.W+130)this.add();},
@@ -151,9 +151,6 @@ const BEE={
     if(hit){this.ph='fall';this.phT=0;this.shake=.22;this.vy=-95;this.puff(bx,this.y,['#ffd23f','#fffdf7'],8);buzz('double');try{Sfx.drop();}catch(e){}}
     return true;
   },
-  /* the end card: points big, the record, coins */
-  result(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
-    add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest('bee'));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');},
   back(x,m){const w=this.world(m),W=this.W,gy=this.gy(),run=(c,s,y)=>{for(let a=-(Math.floor(s)%c.width);a<W;a+=c.width)x.drawImage(c,a,y);},r=this.road+this.clock*4;
     x.drawImage(w.sky,0,0);
     const span=W+60,hi=this.sat+34,lo=gy-150;for(let i=0;i<Math.ceil(span/62);i++){const a=((i*62+(i%2)*14-r*.08-this.clock*1.5)%span+span)%span-50;x.drawImage(w.clouds[i%2],Math.round(a),Math.round(hi+Math.max(20,lo-hi)*[.1,.62,.34,.9][i%4]));}

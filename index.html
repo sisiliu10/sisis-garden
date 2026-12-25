@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17879],["10-letter.js",17945],["10-travel.js",18140],["10-flora.js",18332],["10-lawn.js",18535],["10-alpaca.js",18683],["03-barn.js",18914],["10-folk.js",19128],["10-town.js",19169],["10-serve.js",19308],["10-burger.js",19594],["10-house.js",21091],["10-style.js",21413],["10-safari.js",22985],["10-cave.js",23271],["10-arcade.js",23513],["10-bee.js",23720],["10-crush.js",23913],["10-twofold.js",24117],["10-claw.js",24420],["10-booth.js",24605],["10-coop.js",24752],["10-egg.js",25321],["10-hive.js",25433],["11-sfx.js",25586],["12-compost-chat.js",25881],["12-safety.js",26044],["12-pinboard.js",26134],["12-records.js",26213],["12-polish.js",26257],["12-likes.js",26434],["12-levels.js",26557],["12-juice.js",26681],["12-portal.js",26901],["12-first.js",26990],["13-loop.js",27114]],"gl":3,"b":30419};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17879],["10-letter.js",17945],["10-travel.js",18140],["10-flora.js",18332],["10-lawn.js",18535],["10-alpaca.js",18683],["03-barn.js",18914],["10-folk.js",19128],["10-town.js",19169],["10-serve.js",19308],["10-burger.js",19594],["10-house.js",21091],["10-style.js",21413],["10-safari.js",22985],["10-cave.js",23271],["10-arcade.js",23513],["10-bee.js",23724],["10-crush.js",23914],["10-twofold.js",24118],["10-claw.js",24421],["10-booth.js",24606],["10-coop.js",24753],["10-egg.js",25322],["10-hive.js",25434],["11-sfx.js",25587],["12-compost-chat.js",25882],["12-safety.js",26045],["12-pinboard.js",26135],["12-records.js",26214],["12-polish.js",26258],["12-likes.js",26435],["12-levels.js",26558],["12-juice.js",26682],["12-portal.js",26902],["12-first.js",26991],["13-loop.js",27115]],"gl":3,"b":30420};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798192612',
+      release: 'garden@1798193144',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798192612'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798193144'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -26356,7 +26356,11 @@ function openArcade(k){
 }
 // full-screen games: which part of the page shows (idle, play or over)
 let arcOverT=0;
-function arcStage(){arcM.dataset.st=arcState;}
+function arcStage(){arcM.dataset.st=arcState;if(arcState!=='over')arcNum.textContent=arcScore;}
+function arcPoints(n){arcScore+=n;arcNum.textContent=arcScore;arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');}   // the big number on top, with a little hop
+/* the end card: points big, the record, coins */
+function arcResult(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
+  add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest(arcK));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');}
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
 function arcStart(){if(arcG.full&&arcState==='over'&&performance.now()-arcOverT<550)return;   // the last wild taps of a round don't start the next one
   if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
@@ -26368,7 +26372,7 @@ function arcOver(){
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
   arcMsg.textContent=(rec?'New record: '+arcScore+'!':'Score: '+arcScore)+(c?'  +'+c+' coins':'');
-  if(arcG.result)arcG.result(rec,c);
+  if(arcG.full)arcResult(rec,c);
   arcGo.textContent='Again';arcGo.hidden=false;arcStage();arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
 }
 function arcBoardPaint(){
@@ -26560,12 +26564,12 @@ const BEE={
   bx(){return Math.min(110,Math.floor(this.W*.3));},gy(){return this.H-BEE_GROUND;},
   reset(){this.y=Math.round((this.H-BEE_GROUND+this.sat+BEE_CROWN)/2);this.vy=0;this.t=0;this.road=0;this.cols=[];this.speed=63;this.wing=0;this.bits=[];this.drops=[];this.wasps=[];this.trail=[];this.n=0;this.mid=this.y;
     this.passed=0;this.honey=0;this.rush=0;this.safe=0;this.end=this.bx()+60;
-    this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;arcNum.textContent='0';this.fill();if(arcState==='idle')this.front();},
+    this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;this.fill();if(arcState==='idle')this.front();},
   begin(){this.tap();},
   /* what the first card says: only your best, if you have one */
   front(){const b=arcBest('bee');arcMsg.textContent=b?'Best '+b:'';arcGo.textContent='Fly';},
   tap(){if(this.ph!=='fly')return;this.vy=-117;this.wing=.16;try{Sfx.tick();}catch(e){}},
-  score(n){arcScore+=n;arcNum.textContent=arcScore;arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');
+  score(n){arcPoints(n);
     if(++this.passed%10===0){this.from=this.mood;this.mood=(this.mood+1)%BEE_SKIES.length;this.fade=0;}},
   puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(20+arcRnd()*22),vy:Math.sin(a)*(20+arcRnd()*22)-14,t:.45+arcRnd()*.3,c:C[i%C.length]});}},
   fill(){while(this.end<this.W+130)this.add();},
@@ -26605,9 +26609,6 @@ const BEE={
     if(hit){this.ph='fall';this.phT=0;this.shake=.22;this.vy=-95;this.puff(bx,this.y,['#ffd23f','#fffdf7'],8);buzz('double');try{Sfx.drop();}catch(e){}}
     return true;
   },
-  /* the end card: points big, the record, coins */
-  result(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
-    add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest('bee'));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');},
   back(x,m){const w=this.world(m),W=this.W,gy=this.gy(),run=(c,s,y)=>{for(let a=-(Math.floor(s)%c.width);a<W;a+=c.width)x.drawImage(c,a,y);},r=this.road+this.clock*4;
     x.drawImage(w.sky,0,0);
     const span=W+60,hi=this.sat+34,lo=gy-150;for(let i=0;i<Math.ceil(span/62);i++){const a=((i*62+(i%2)*14-r*.08-this.clock*1.5)%span+span)%span-50;x.drawImage(w.clouds[i%2],Math.round(a),Math.round(hi+Math.max(20,lo-hi)*[.1,.62,.34,.9][i%4]));}
@@ -30414,7 +30415,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798192612"></script>
+<script src="config.js?v=1798193144"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30589,7 +30590,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 10:56';
+  const BUILD = '25.12. 11:05';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31595,7 +31596,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 10:56';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 11:05';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
