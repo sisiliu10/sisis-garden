@@ -59,7 +59,7 @@ login: Supabase. Email: Resend.
   use it (or `scrXY(sc,x,y,up)`, `up` = pixels above the feet) for anything placed over the room. All pieces are in `RM_IT` with one drawing each (`RM_DRAW`, pen `rmPen`: box, front, top, ball, leaf). New piece = a line in `RM_IT`, a drawing, a `SHOP` item. Coming in shows the usual view (45/30 degrees).
   A swipe always turns the room, on a visit too; furniture moves only while the bar is open. The paint roller (`#bAdd` in your own room, "Decorate") opens `#rmBar`: Walls, Floor, Things (a tap puts one out or away), Colours. A tapped piece gets a white rim and its buttons beside it (`#rmAsk`: Turn in four steps, Colour, Store).
   Walls, floors and colours are free. Dragging (`hfDrag`): dashed green place, near a wall a piece turns its back to it, bought things into the Store box, every piece keeps a way to it (`__hf.reach`).
-  Saved in the coins row as `rm` {w,f,c,p}; the old `hp`/`hb` are kept but not read. The tall shelf shows the player's own books (`shelfItems`). Journeys "cottage drag", "menu+cottage".
+  Saved in the coins row as `rm` {w,f,c,p,z}; the old `hp`/`hb` are kept but not read. The tall shelf shows the player's own books (`shelfItems`). Journeys "cottage drag", "menu+cottage".
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - The cottage's kitchen is OUT for now (Sisi, 24 Dec 2026: "entferne Küche for now"): `KITCHEN_OFF` (top of `03-cottage.js`) hides the doorway and takes

@@ -7,7 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26.12.2026: Zimmer luftiger (Sisi: "nicht so cramped")
 - Boden 132 statt 108 Einheiten (halb so viel Fläche dazu), auf dem Handy eine ganze Stufe weiter weg, damit rundherum Luft bleibt (`sceneBox`, nur `hroom` 0; Garten unverändert).
 - Möbel stehen ab Werk an den Wänden, Mitte frei; Rahmen dünner und heller. Selbst gestellte Möbel wandern mit (`rmGrow`, Marke `z` im Feld `rm`).
-- Annahme: noch nicht live, wartet auf Sisis Ja.
+- Live am 26.12.2026, Sisi: "Ja, live".
 
 ## 25 Dec 2026, nachts: Mit Mochi durch den Wald reiten (live)
 - Wunsch von André ("mit meinem Alpaka ausreiten, Sachen erkunden, evtl. mit kleinen Games"), Sisi: "In den Wald einbauen", dann "Yes" zu allen drei Funden im Wechsel. Auf Mochi steht im Garten statt der Tulpe der Knopf "Ride out", der direkt in den Wald führt. Dort tippst du auf dich zum Absteigen und auf Mochi zum Aufsteigen; Freunde sehen dich reiten.
