@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",530],["03-cottage.js",1305],["03-kitchen.js",2056],["03-arcart.js",2246],["03-arcroom.js",2260],["03-treehouse.js",2447],["03-forest.js",2587],["03-cafe.js",3504],["03-cafe-art.js",4983],["03-cafe-yard.js",5484],["03-focus.js",5771],["04-quiz.js",6041],["04-quiz-art.js",6680],["04-games.js",6773],["04-party.js",6974],["04-hang.js",7100],["04-hang-art.js",7257],["04-slf.js",7409],["04-doodles.js",7510],["04-draw.js",7620],["05-live.js",7932],["06-ui.js",8036],["07-world.js",8306],["07-worldmap.js",8686],["07-thought.js",8954],["07-thought2.js",9473],["07-voyage.js",9822],["07-group.js",9868],["08-garden.js",10043],["08-friendbook.js",10731],["08-ideas.js",11000],["09-cuelume.js",11086],["09-sound.js",13138],["10-play.js",13479],["10-fish.js",14102],["10-dogsheet.js",14552],["10-shiba.js",14554],["10-coins.js",14613],["10-paths.js",15545],["10-potion.js",15675],["10-car.js",15947],["10-toys.js",16319],["10-zoo.js",16499],["10-whimsy.js",16908],["10-veg.js",17271],["10-gift.js",18402],["10-hearts.js",18447],["10-letter.js",18513],["10-postbird.js",18690],["10-travel.js",18758],["10-flora.js",18956],["10-lawn.js",19159],["10-alpaca.js",19307],["03-barn.js",19538],["10-folk.js",19752],["10-town.js",19793],["10-serve.js",19932],["10-burger.js",20218],["10-house.js",21715],["10-style.js",22037],["10-safari.js",23631],["10-cave.js",23926],["10-arcade.js",24168],["10-bee.js",24355],["10-rain.js",24554],["10-crush.js",24704],["10-twofold.js",24990],["10-claw.js",25293],["10-booth.js",25495],["10-coop.js",25643],["10-egg.js",26212],["10-hive.js",26324],["11-sfx.js",26586],["12-compost-chat.js",26881],["12-chatview.js",27045],["12-safety.js",27094],["12-pinboard.js",27184],["12-records.js",27263],["12-polish.js",27307],["12-likes.js",27491],["12-levels.js",27614],["12-juice.js",27746],["12-portal.js",27966],["12-where.js",28055],["12-bars.js",28119],["12-first.js",28138],["13-loop.js",28262]],"gl":3,"b":2810};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",530],["03-cottage.js",1305],["03-kitchen.js",2056],["03-arcart.js",2246],["03-arcroom.js",2260],["03-treehouse.js",2447],["03-forest.js",2587],["03-cafe.js",3504],["03-cafe-art.js",4983],["03-cafe-yard.js",5484],["03-focus.js",5771],["04-quiz.js",6041],["04-quiz-art.js",6680],["04-games.js",6773],["04-party.js",6974],["04-hang.js",7100],["04-hang-art.js",7257],["04-slf.js",7409],["04-doodles.js",7510],["04-draw.js",7620],["05-live.js",7932],["06-ui.js",8036],["07-world.js",8306],["07-worldmap.js",8686],["07-thought.js",8954],["07-thought2.js",9473],["07-voyage.js",9822],["07-group.js",9868],["08-garden.js",10043],["08-friendbook.js",10731],["08-ideas.js",11000],["09-cuelume.js",11086],["09-sound.js",13138],["10-play.js",13479],["10-fish.js",14102],["10-dogsheet.js",14552],["10-shiba.js",14554],["10-coins.js",14613],["10-paths.js",15545],["10-potion.js",15675],["10-car.js",15947],["10-toys.js",16319],["10-zoo.js",16499],["10-whimsy.js",16908],["10-veg.js",17271],["10-gift.js",18402],["10-hearts.js",18447],["10-letter.js",18513],["10-postbird.js",18690],["10-travel.js",18758],["10-flora.js",18956],["10-lawn.js",19159],["10-alpaca.js",19307],["03-barn.js",19538],["10-folk.js",19752],["10-town.js",19793],["10-serve.js",19932],["10-burger.js",20218],["10-house.js",21715],["10-style.js",22037],["10-safari.js",23631],["10-cave.js",23926],["10-arcade.js",24168],["10-bee.js",24355],["10-rain.js",24554],["10-crush.js",24704],["10-twofold.js",24990],["10-claw.js",25293],["10-booth.js",25495],["10-coop.js",25643],["10-egg.js",26212],["10-hive.js",26324],["11-sfx.js",26586],["12-compost-chat.js",26881],["12-chatview.js",27045],["12-safety.js",27094],["12-pinboard.js",27184],["12-records.js",27263],["12-polish.js",27307],["12-likes.js",27491],["12-levels.js",27614],["12-juice.js",27746],["12-portal.js",27966],["12-where.js",28055],["12-bars.js",28119],["12-first.js",28138],["13-loop.js",28262]],"gl":3,"b":2818};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798235276',
+release: 'garden@1798235543',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798235276'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798235543'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798235276" as="script">
+<link rel="preload" href="config.js?v=1798235543" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2803,9 +2803,17 @@ window.__game=(()=>{const L=[["01-core.js","b38582bf94"],["02-draw.js","30330b7f
 @media (max-width:360px){#gate{padding-left:12px;padding-right:12px}.gcard{padding-left:16px;padding-right:16px}.gcard.code{padding-left:16px;padding-right:16px}}
 .gcard.code #gBack{margin-top:-8px}
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
-.gcard.code .gnote{margin-top:-4px}</style>
+.gcard.code .gnote{margin-top:-4px}
+/* the sign-in buttons are one set (Sisi, 25 Dec 2026: "Continue with apple besser alignen"): field and buttons the same height, the game's
+   stepped corners on every button, "or" with the same air above and below, wherever Apple stands (below on the web, on top in the app) */
+#gEmail,#gBtn,#gBtn.galt,#gAlt .galt{box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;line-height:20px}
+#gBtn,#gAlt .galt{clip-path:var(--sf-small-clip);box-shadow:none}
+#gBtn.galt,#gAlt .galt:not(.gapple){border-color:transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM1 1h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM3 0h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 0h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM5 1h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E") 3 3 4 3/6px 6px 8px 6px stretch}
+#gAlt .galt:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+#gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
+.gaLogo{line-height:1}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798235276"></script>
+<script src="config.js?v=1798235543"></script>
 <script>
 
 
@@ -2960,6 +2968,7 @@ for (let fs = max; fs >= min; fs--) { box.style.fontSize = fs + 'px'; if (ls.eve
 }
 function msgFit() { fitLines(gMsg, 16, 12); const n = document.querySelector('#gCode .gnote'); if (n) fitLines(n, 13, 11); }
 addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
+try { document.fonts.addEventListener('loadingdone', () => { countFit(); msgFit(); }); } catch (e) {}
 
 async function showCount() {
 if (counted || !sbRef()) return; counted = true;
@@ -2980,7 +2989,7 @@ try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '25.12. 22:47';
+const BUILD = '25.12. 22:52';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -3990,7 +3999,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 22:47';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 22:52';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -4042,11 +4051,11 @@ async function sendMail(email) {
 const inv = inviteCode() || KEEPER;
 const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
 if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
-console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
+console.warn('[garden] invite only', error); return ['No email went out.', 'Try again in a minute.']; }
 
 
 if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return 'soon'; }
-if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
+if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['No email went out.', 'Too many this hour.'] : /invalid|validate/i.test((error.code || '') + ' ' + (error.message || '')) ? ['No email went out.', 'Check the address.'] : ['No email went out.', 'Try again in a minute.']; }
 setSent(email); return '';
 }
 
@@ -4083,7 +4092,8 @@ gResend.classList.toggle('off', !!left); if (left) resendT = setTimeout(tickRese
 gResend.addEventListener('click', async e => {
 e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
 gSay('Sending…'); const bad = await sendMail(codeEmail);
-gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.'])); tickResend();
+gHead(bad && bad !== 'soon');
+gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.', gChip(codeEmail)])); tickResend();
 });
 
 
@@ -4100,11 +4110,12 @@ if (i < 0) { c.textContent = email; return c; }
 c.append(email.slice(0, i), gAt(), email.slice(i + 1));
 return c;
 }
+
+const gHead = failed => { gate.querySelector('.gh').textContent = failed ? 'No mail yet' : 'You\u2019ve got mail!'; };
 function askCode(email, note) {
-codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';
+gHead(false);
+codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; $('gAlt').hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';
 gate.querySelector('.gcard').classList.add('code'); envDraw();
-const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-$('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt).' : 'Check your spam folder.';
 if (note) gSay(...note);
 else gSay('I sent a login code to', gChip(email));
 tickResend();
@@ -4237,8 +4248,8 @@ watchTicket();
 const appleNative = () => { try { return !!(IOS_APP && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppleLogin')); } catch (e) { return false; } };
 function appleFirst() {
 const ga = $('gAlt'), gb = $('gApple'), card = gate.querySelector('.gcard'); if (!ga || !gb || !card) return;
-$('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span> Continue with Apple';
-ga.insertBefore(gb, ga.firstChild); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
+$('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span><span>Continue with Apple</span>';
+ga.insertBefore(gb, ga.firstChild); ga.classList.add('top'); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
 GATE_HI = ['Sign in with Apple', 'or with an email code.']; if (!gForm.hidden) { ga.hidden = false; gSay(...GATE_HI); }
 }
 async function appleSignIn() {
