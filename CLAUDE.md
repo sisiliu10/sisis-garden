@@ -58,7 +58,7 @@ login: Supabase. Email: Resend.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH`, the view follows; see "Arcade hall"),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Safari is a garden STYLE since 25 Dec 2026 (`10-safari.js`, id `gssafari` in `GSTYLES`, 1500 coins; Sisi: "I wanted it to be another style, so like dark academia"),
+- Safari is a garden STYLE since 25 Dec 2026 (`10-safari.js`, id `gssafari` in `GSTYLES`; Sisi: "I wanted it to be another style, so like dark academia"),
   no place on the map any more (the walkable one is in git, `03-safari.js`). Your own garden, same layout and functions, other clothes: lodge = cottage, wood pile = compost,
   slide under an acacia (`SV_TREE`), camp fire with two chairs = fountain (style field `camp`: the garden's own campfire stands on `FOUNT`, always out, not draggable), little elephant = Mochi,
   trunk on a rock = seesaw, pool among rocks, thorn hedge with lamps, watering hole, acacias and a baobab. Always golden hour (no night, no winter). Look: her "Serengeti Golden Hour":
@@ -172,6 +172,8 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. No level over other players' names (Sisi, 24 Dec 2026). Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
+- Garden styles are locked and open with the garden level, no coins (Sisi, 25 Dec 2026): `lv` in `GSTYLES` (`10-style.js`): 2 Fairy Garden, 3 Tropical, 4 Winter, 5 Chinese Courtyard, 6 Safari, 8 Dark Academia, 10 2084; Classic is everyone's. What someone already has in `own` stays theirs at any level; using one puts it there (`gsUse`).
+  The style card shows lock and level, a tap on a locked one opens the level card; that one (tap on the star) shows per level the style's picture and the stickers. A new style needs a `lv`. Journeys "garden style", "level rewards".
 - Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
   (the `alpShowTools` bar is unused); no feeding (Sisi, 24 Dec 2026: "Tier füttern Funktion weg, nur darauf reiten und absteigen"; the trough `ALP_BOWL` is hidden by `ALP_FEED_ON=false`, its code stays; journey "alpaca trough" off); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap

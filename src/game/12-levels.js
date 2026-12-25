@@ -17,18 +17,21 @@ const LV_GIFTS=[
   {lv:10,k:'badge',n:'Badge'},
 ];
 const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();
-/* one row per level: the number, then the stickers (seeds first) */
+/* one row per level: the number, the garden style it opens as a picture (GSTYLES lv, Sisi 25 Dec 2026: "it should state what you
+   unlock with each level"), then the stickers (seeds first) */
 function lvRewardRows(box,l){const list=document.createElement('div');list.className='lvlist';
   for(let n=1;n<=VG_LV.length;n++){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l+1?' nxt':'');
-    r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div');st.className='lvstk';
+    r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div'),row=document.createElement('div');st.className='lvstk';row.className='lvhas';
     const cell=(k,word)=>{const c=document.createElement('div');c.className='lvcell';c.dataset.k=k;c.append(vegSticker(k),pgEl('b','',word));st.appendChild(c);};
     VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(v.k,v.n));
     LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(g.k,g.n));
-    r.appendChild(st);list.appendChild(r);}
+    GSTYLES.filter(s=>s.lv===n).forEach(s=>{const c=document.createElement('div');c.className='lvcell lvsty';c.dataset.k=s.id;c.append(gsCanvas(s),pgEl('b','',s.n));row.appendChild(c);row.classList.add('sty');});
+    if(st.childNodes.length)row.appendChild(st);r.appendChild(row);list.appendChild(r);}
   box.appendChild(list);
-  requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at&&l>2)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
+  requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
 /* the level-up moment: the house's big band (upWow, 10-house.js) with the new reward */
-function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l);if(typeof upWow!=='function')return;
+function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l),s=GSTYLES.find(x=>x.lv===l);if(typeof upWow!=='function')return;
+  if(s){upWow('LEVEL UP!',gsCanvas(s),'Level '+l+'! New style: '+s.n);return;}   /* a new garden style is the big one */
   upWow('LEVEL UP!',vegSticker(g?g.k:nv?nv.k:'radish'),'Level '+l+'! '+(g?g.w:nv?nv.n+'!':''));}
 
 /* ---------- in the garden: scarecrow, beehive with bees, gold gnome, fireflies at night ---------- */

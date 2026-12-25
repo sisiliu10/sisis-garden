@@ -1,4 +1,5 @@
-/*b1f872c022*/
+/*5c2b494dd9*/
+
 
 
 
@@ -8,41 +9,41 @@
 
 
 var GSTYLES=[
-{id:'',n:'Classic',p:0},
+{id:'',n:'Classic'},
 
 
-{id:'gscot',n:'Fairy Garden',p:1500,
+{id:'gscot',n:'Fairy Garden',lv:2,
 sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:'none',
 band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
 lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
 play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
 pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
-{id:'gsneon',n:'2084',p:1500,
+{id:'gsneon',n:'2084',lv:10,
 sky:['#040e21','#235478'],haze:['#345973','#437899'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#1d3547','#112434','#39586a'],ground:'neongrass', /*palette:off*/
 path:['#375368','#122b3e','#859fac'], /*palette:off*/
 play:{post:'#091a2a',postL:'#748fa3',chute:'#1b5267',chuteL:'#75ffff',chuteD:'#082437',plank:'#283d52',plankL:'#87e9fc',plankD:'#081729',seat:'#e44733',seatD:'#742735'}, /*palette:off*/
 mail:['#203849','#f3422d','#102a3c','#081726'],fence:'wall',house:'tower',deck:'neon',basin:1,bed:'concrete',music:'neon'}, /*palette:off*/
-{id:'gsgoth',n:'Dark Academia',p:1500,
+{id:'gsgoth',n:'Dark Academia',lv:8,
 sky:['#221a42','#b97a8c'],haze:['#221a42','#221a42'],back:'gothic',cloud:['#7a90c2','#cfd6da'],
 band:'#10241a',bush:['#10241a','#1f5a2e','#3c8a3a'],rose:['#221a42','#2a2430'],
 lawn:['#10241a','#10241a','#6f9474'],ground:'gothic',wild:['#221a42','#b97a8c','#f6ead2'],
 fence:'iron',house:'conservatory',ivy:1,waterFeature:'gothic',deck:'stone',bed:'iron',
 path:['#9f9ca2','#4a3830','#9f9ca2'],mail:['#4a3830','#6b4430','#3b2a22','#1d1a22'],
 play:{academy:true,post:'#2d2d35',postL:'#9f9ca2',chute:'#6a3aa0',chuteL:'#c9a6e8',chuteD:'#221a42',plank:'#8a5a36',plankL:'#c69f72',plankD:'#4a3830',seat:'#6a3aa0',seatD:'#221a42'},music:'gothic'},
-{id:'gszh',n:'Chinese Courtyard',p:1500,
+{id:'gszh',n:'Chinese Courtyard',lv:5,
 sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
 band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
 lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
 fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
 path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
 play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
-{id:'gswinter',n:'Winter Wonderland',p:1500,
+{id:'gswinter',n:'Winter Wonderland',lv:4,
 sky:['#7a90c2','#9fc4ef'],haze:['#cfd6da','#eef3f2'],back:'alpine',cloud:['#cfd6da','#ffffff'],
 band:'#2f7a3a',bush:['#10241a','#2f7a3a','#b8e0a8'],lawn:['#eef3f2','#cfd6da','#9fc4ef'],ground:'alpine',
 fence:'winterrail',house:'igloo',waterFeature:'winter',deck:'wood',bed:'winterrail',
 path:['#cfd6da','#9f9ca2','#fffdf7'],mail:['#d9483b','#f6ead2','#8a5a36','#4a3830'],
 play:{post:'#8a5a36',postL:'#c69f72',chute:'#7fb2e8',chuteL:'#eef3f2',chuteD:'#7a90c2',plank:'#a06c48',plankL:'#f6ead2',plankD:'#6b4430',seat:'#d9483b',seatD:'#6b4430'},music:'alpine'},
-{id:'gstrop',n:'Tropical Paradise',p:1500,
+{id:'gstrop',n:'Tropical Paradise',lv:3,
 sky:['#4b9bd6','#a8e0da'],haze:['#9fc4ef','#fffdf7'],back:'tropical',cloud:['#a8e0da','#fffdf7'],
 band:'#2f7a3a',bush:['#1f5a2e','#4f9e43','#84bc52'],rose:['#e8506c','#f2a03a'],
 lawn:['#84bc52','#5c9a3c','#b8e0a8'],ground:'tropical',wild:['#e8506c','#f2a03a','#ffd23f'],
@@ -50,13 +51,13 @@ fence:'bamboo',house:'beachhut',waterFeature:'waterfall',pond:1,deck:'wood',bed:
 path:['#f6ead2','#d9c4a3','#fffdf7'],mail:['#52a3b4','#f2d16b','#4796a8','#6b4430'],
 play:{post:'#a06c48',postL:'#dfa868',chute:'#52a3b4',chuteL:'#a8e0da',chuteD:'#2f7590',plank:'#dfa868',plankL:'#f6ead2',plankD:'#8a5a36',seat:'#f2d16b',seatD:'#f2a03a'},music:'tropical'},
 
-{id:'gssafari',n:'Safari',p:1500,
+{id:'gssafari',n:'Safari',lv:6,
 sky:['#8fa0d6','#f7d3b5'],haze:['#f7d3b5','#f7d3b5'],back:'savanna',cloud:'none',
 lawn:['#dfa868','#c99b5c','#f2d16b'],ground:'savanna',fence:'thorn',house:'lodge',camp:1,firepit:1,waterFeature:'camp',deck:'savanna',bed:'thorn',
 path:['#cf9670','#a06c48','#eab892'],mail:['#cf7652','#eab892','#a06c48','#6b4430'],
 play:{rock:1,post:'#8a5a36',postL:'#c69f72',chute:'#cf7652',chuteL:'#eab892',chuteD:'#8a5a36',plank:'#a06c48',plankL:'#cf9670',plankD:'#6b4430',seat:'#d9483b',seatD:'#d9483b'},music:'safari'},
 ];
-GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
+GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:0,g:'Style'});});
 
 
 
@@ -575,38 +576,33 @@ else if(k==='t'){R(0,0,32,24,lawn[0]);const Q=st.play||{chute:'#e8506c',chuteL:'
 for(let i=0;i<14;i++)R(6+i,4+i,3,2,Q.chute);R(6,4,2,16,Q.post);R(22,4,2,16,Q.post);R(5,3,4,1,Q.chuteL);}
 else{R(0,0,32,24,sky[1]);const col=st.music==='neon'?'#ff5fa8':st.music==='fairy'?'#6a3aa0':st.music==='cottage'?'#4a7a32':'#2a2430';R(12,5,2,12,col);R(12,5,9,2,col);R(19,5,2,10,col);ell(10,17,3,2,col);ell(17,15,3,2,col);}}
 finally{X=keep;}c.style.width='64px';c.style.height='48px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
-let gsArm=null;
-function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelector('#vegL');
+const gsOpen=s=>!s.id||owns(s.id)||vgLvMine().l>=s.lv;
+function openStyleCard(){if(visiting)return;const box=vgM.querySelector('#vegL');
 vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden style';
 box.textContent='';box.className='vegl packets pantry houses styles';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
 const live=gsty().id;
-GSTYLES.forEach(s=>{const mine=!s.id||owns(s.id),here=live===s.id,poor=!mine&&w.n<s.p;
-const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'');b.dataset.k=s.id||'classic';
+
+GSTYLES.slice().sort((p,q)=>(p.lv||0)-(q.lv||0)).forEach(s=>{const mine=gsOpen(s),here=live===s.id;
+const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'')+(mine?'':' locked');b.dataset.k=s.id||'classic';
 const win=document.createElement('span');win.className='vgwin';win.append(gsCanvas(s));
 const info=document.createElement('span');info.className='vginfo';
-if(here)info.append(pgEl('span','vgmeta','Yours'));
-else if(mine)info.append(pgEl('span','vgmeta','Use'));
-else if(gsArm===s.id)info.append(pgEl('b','vgmeta hsok','Buy?'));
-else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(s.p)));info.append(pr);}
-b.append(win,pgEl('b','vgnm',s.n),info);b.disabled=here;if(poor)b.classList.add('poor');
-b.setAttribute('aria-label',s.n+(here?', your style':mine?', use it':', '+s.p+' coins'));
-b.onclick=()=>{
-if(mine){w.gt=s.id;w.gp='';saveWallet();gsArm=null;hsPuff();openStyleCard();return;}
-if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=(s.p-w.n)+' more coins';return;}
-if(gsArm!==s.id){gsArm=s.id;try{Sfx.click();}catch(e){}openStyleCard();return;}
-gsBuy(s.id);};
+if(!mine){const lk=document.createElement('i');lk.className='vglock';info.append(lk);}
+info.append(pgEl('span','vgmeta',here?'Yours':mine?'Use':'Level '+s.lv));
+b.append(win,pgEl('b','vgnm',s.n),info);b.disabled=here;
+b.setAttribute('aria-label',s.n+(here?', your style':mine?', use it':', opens at level '+s.lv));
+b.onclick=()=>{if(gsUse(s.id)){hsPuff();openStyleCard();return;}try{Sfx.click();}catch(e){}openVegLevel();};
 box.appendChild(b);});
 
 
 vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
-function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
-w.n-=s.p;w.own.push(id);w.gt=id;w.gp='';saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
+function gsUse(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||visiting||!gsOpen(s))return false;
+if(s.id&&!owns(s.id))w.own.push(s.id);w.gt=s.id;w.gp='';saveWallet();return true;}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aStyle';b.type='button';b.textContent='Style';
 const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
-b.onclick=()=>{a.classList.remove('show');gsArm=null;openStyleCard();};
+b.onclick=()=>{a.classList.remove('show');openStyleCard();};
 new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
 window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
-card:()=>openStyleCard(),buy:id=>gsBuy(id),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
+card:()=>openStyleCard(),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
 
 
 function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical','savanna'].includes(k);}

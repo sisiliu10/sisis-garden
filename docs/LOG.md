@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (Entwurf, wartet auf Sisi)
+- Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
+- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Die Level-Karte zeigt pro Level das Bild des Stils neben Samen und Deko, beim Aufstieg erscheint der neue Stil groß.
+- Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte pro Level sind unverändert.
+
 ## 25 Dec 2026, abends: schneller ernten
 - Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
 - Neu: seitlich über reife Pflanzen wischen erntet alle auf einmal, wie beim Säen. Hoch und runter scrollt weiter.

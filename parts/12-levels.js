@@ -1,4 +1,4 @@
-/*af3737e6b9*/
+/*1817cc1d80*/
 
 
 
@@ -18,17 +18,20 @@ const LV_GIFTS=[
 ];
 const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();
 
+
 function lvRewardRows(box,l){const list=document.createElement('div');list.className='lvlist';
 for(let n=1;n<=VG_LV.length;n++){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l+1?' nxt':'');
-r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div');st.className='lvstk';
+r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div'),row=document.createElement('div');st.className='lvstk';row.className='lvhas';
 const cell=(k,word)=>{const c=document.createElement('div');c.className='lvcell';c.dataset.k=k;c.append(vegSticker(k),pgEl('b','',word));st.appendChild(c);};
 VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(v.k,v.n));
 LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(g.k,g.n));
-r.appendChild(st);list.appendChild(r);}
+GSTYLES.filter(s=>s.lv===n).forEach(s=>{const c=document.createElement('div');c.className='lvcell lvsty';c.dataset.k=s.id;c.append(gsCanvas(s),pgEl('b','',s.n));row.appendChild(c);row.classList.add('sty');});
+if(st.childNodes.length)row.appendChild(st);r.appendChild(row);list.appendChild(r);}
 box.appendChild(list);
-requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at&&l>2)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
+requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
 
-function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l);if(typeof upWow!=='function')return;
+function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l),s=GSTYLES.find(x=>x.lv===l);if(typeof upWow!=='function')return;
+if(s){upWow('LEVEL UP!',gsCanvas(s),'Level '+l+'! New style: '+s.n);return;}
 upWow('LEVEL UP!',vegSticker(g?g.k:nv?nv.k:'radish'),'Level '+l+'! '+(g?g.w:nv?nv.n+'!':''));}
 
 
