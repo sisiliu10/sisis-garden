@@ -4703,3 +4703,39 @@ def quiz_show(pw, chk, device):
 
 
 JOURNEYS += [("D quiz show", quiz_show, DESKTOP), ("P quiz show", quiz_show, PHONE)]
+
+
+# ---------- a somersault on the trampoline (Sisi, 25 Dec 2026: "auf dem Trampolin ein Salto") ----------
+def trampoline(pw, chk, device):
+    c = Ctx(pw, device); a = c.pg
+    row = "gardens/%s/x/coins" % SISI   # both pages know that she owns the trampoline
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const k='%s',o=v[k]||(v[k]={path:k,data:{n:20,own:[]}});o.data.own=(o.data.own||[]).concat('tramp');"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % row)
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(2500)
+        a.evaluate("()=>{window.__firstSet&&window.__firstSet(9);const p=window.__big.anchor('tramp');window.__avAt(p[0]+30,p[1]+14)}"); a.wait_for_timeout(1500)
+        T = lambda: a.evaluate("()=>window.__tramp()")
+        c.point(*a.evaluate("()=>window.__trampSpot()"))
+        chk("a tap and you bounce", wait_text_fn(a, lambda: T() and T()["n"] >= 2, 8000), str(T()))
+        chk("just bouncing is no somersault", T()["fl"] == 0)
+        # every pose of the next somersault, as drawn
+        rec = "()=>{window.__po=[];clearInterval(window.__pi);window.__pi=setInterval(()=>{const t=%s;if(t)window.__po.push(t.st===1?t.q:t.st?'up':'off')},15)}"
+        got = lambda pg: pg.evaluate("()=>window.__po.filter((v,i,l)=>v!==l[i-1])")
+        a.evaluate(rec % "(window.__tramp()||{}).pose")
+        if c.mobile: c.point(*a.evaluate("()=>window.__trampSpot()"))
+        else: a.keyboard.press(" ")
+        chk("a tap in the air: once all the way round, arms up at the end", wait_text_fn(a, lambda: "up" in got(a), 5000) and [q for q in got(a) if isinstance(q, int)] in ([0, 1, 2, 3, 0], [0, 3, 2, 1, 0]), str(got(a)))
+        a.wait_for_timeout(1500); chk("then the bouncing goes on", T() is not None and T()["fl"] == 0, str(T()))
+        # a friend in the same garden sees it too
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
+        b.evaluate(rec % "window.__trampPeer()[0]"); a.bring_to_front()
+        c.point(*a.evaluate("()=>window.__trampSpot()"))
+        chk("a friend sees the somersault", wait_text_fn(b, lambda: "up" in got(b) and len({q for q in got(b) if isinstance(q, int)}) == 4, 6000), str(got(b)))
+        b.close(); a.bring_to_front()
+        x, y = a.evaluate("()=>{const p=window.__big.anchor('tramp');return window.__garden(p[0]+40,p[1]+20)}"); c.point(x, y)
+        chk("a tap beside it: you get off", wait_text_fn(a, lambda: T() is None, 3000), str(T()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]
