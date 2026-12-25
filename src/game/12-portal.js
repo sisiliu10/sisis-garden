@@ -31,9 +31,9 @@ setInterval(()=>{
     if(av&&av.moving)fnStep('move');
     if(home&&home.projects&&home.projects.length)fnStep('plant');
     if(home&&home.projects&&home.projects.some(p=>p.last>0))fnStep('water');
-    if(scene==='house'&&hroom!==4&&hroom!==2&&hroom!==5)fnStep('cottage');
+    if(scene==='house'&&hroom!==4&&hroom!==2&&hroom!==5&&hroom!==7)fnStep('cottage');
     if(wmM.classList.contains('show'))fnStep('map');
-    if(scene==='island'||scene==='thought'||(scene==='house'&&(hroom===2||hroom===4||hroom===5)))fnStep('place');
+    if(scene==='island'||scene==='thought'||(scene==='house'&&(hroom===2||hroom===4||hroom===5||hroom===7)))fnStep('place');
     try{if(wallet().n>0||wallet().v>0)fnStep('coin');}catch(e){}
     try{if(Object.values((myFish()||{}).c||{}).some(v=>v>0))fnStep('fish');}catch(e){}
   }
@@ -45,14 +45,14 @@ setInterval(()=>{
    uses goes behind the map or out, and for that we need the numbers). Every player, new or not, sends each place once a
    day when they first spend 5 seconds there: only the place's name, web or portal, phone or computer. No id, no name.
    The `play` function counts players per place per day; admin.html and ?stats=1 show it. ---------- */
-const PL_KEYS=['garden','visit','home','kitchen','arcade','booth','treehouse','forest','cafe','desk','island','thought','group'];
+const PL_KEYS=['garden','visit','home','kitchen','arcade','booth','treehouse','forest','cafe','desk','island','thought','group','safari'];
 function plWhere(){
   if(scene==='garden')return visiting&&visiting.id!==OWNER_ID?'visit':'garden';   // new players start in the keeper's garden: that counts as the garden
   if(scene==='island'||scene==='thought'||scene==='group')return scene;
   if(scene!=='house')return '';
   if(hroom===2)return typeof inBooth!=='undefined'&&inBooth?'booth':'arcade';
   if(hroom===0&&typeof deskSit!=='undefined'&&deskSit)return 'desk';
-  return ['home','kitchen','arcade','treehouse','forest','cafe'][hroom]||'';
+  return ['home','kitchen','arcade','treehouse','forest','cafe','','safari'][hroom]||'';
 }
 let plSt=null,plQ=[],plT=0,plAt='',plN=0;
 function plRead(){if(plSt&&plSt.day===fnDay())return plSt;try{const o=JSON.parse(localStorage.getItem('garden-pl')||'null');if(o&&o.day===fnDay()&&o.done)return plSt=o;}catch(e){}return plSt={day:fnDay(),done:{}};}

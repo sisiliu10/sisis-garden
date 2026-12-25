@@ -52,6 +52,18 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
+- Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 720 x 800,
+  always golden hour (no night, no winter). An alternative version of the original garden (Sisi, same night): "gleiches Layout, andere Objekte", x = garden x + 240, y the
+  same: lodge = cottage, wood pile = compost, letter post = mailbox, acacia with hammock = slide, camp fire = fountain, little elephant = alpaca, trunk on a rock = seesaw,
+  pool, thorn hedge with gate = hedge, cloths = washing line, pot = grill, basket = bucket, watering hole with deck = pond, aloe bed = bed, jeep = tractor.
+  As calm as the garden (Sisi, same night: "nicht so viele Tiere", "wirklich näher am Garten", "Lama vibe"): ONE animal, the little elephant (`svBuddy`: Mochi's size,
+  blocks and saddle, tap to ride, tap to get off, `svOn`), one flamingo; straight paths, open ground, no herds (they are in 91aaf7b).
+  Something new goes where the garden has its counterpart. Title "Sisi's Safari" (`svTitle`): the garden title's own style and name. A phone shows the middle (`SV_CX`).
+  Look: her "Serengeti Golden Hour" (24 Dec 2026): broad Kilimanjaro, dithered sky (`svBay`), gold grass with olive and red earth, straight sand paths (`SV_WAY`),
+  lopsided water with reflections, a few tufts (`SV_GRASS`), long violet shadows (`svShadow`), ONE balloon, ruts
+  behind the jeep. Every sprite from the sculptor (`svPix`): three tones and an outline, colours only from `SVC`, no finer detail than the avatar's.
+  The animals stroll by the clock (`SV_BEASTS`), tap the flamingo: photo and a fact (`SV_SAY`); chairs by the fire, the jeep (`svRide`); presence `sv` 1-9 (7 the hammock, 8/9 the elephant). Nothing is
+  stored, no coins. No brand names. On the map south east (`wmSafari`). Journey "safari".
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat goes to the Neanderthals' fire; December snow painted into the sprites
