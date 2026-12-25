@@ -9,7 +9,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida or a line is being read (Vera, 10 Dec)
+function hovList(){if(scene!=='house')return [];return hroom===0?rmHov():hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida or a line is being read (Vera, 10 Dec)
 function hovFrame(){
   let o=null;
   if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')&&!(typeof hfDrag!=='undefined'&&hfDrag&&hfDrag.moved)){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
@@ -40,17 +40,6 @@ function hovGlow(fn,t,box){
     if(!hlRing)hlRing=document.createElement('canvas');hlRing.width=w;hlRing.height=h;hlRing.getContext('2d').putImageData(ring,0,0);
     g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(hlRing,x0,y0);}
   g.restore();
-}
-function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
-
-/* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */
-function drawHouseShadows(){g.globalAlpha=.16;const o=id=>hbDraw(id);   /* each moves with its furniture (10-coins.js) */
-  [['shelf',20,67,15,3],['desk',70,77,30,3],['night',111+HDX,65,11,2],['ward',174+HDX,69,18,3],['rec',19,151+HDY,13,3],['plant',178+HDX,164+HDY,10,2]].forEach(([id,x,y,a,b])=>{const [dx,dy]=o(id);ell(x+dx,y+dy,a,b,'#3a2416');});g.globalAlpha=1;}
-
-/* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
-function drawHouseLight(t,nt){
-  // palette colours only (13 Dec 2026): no see-through glows any more; the lamp, candle, screen and fairy lights are lit in their
-  // own drawings (painted light, the right choice for a cosy room)
 }
 
 /* ---------- zoom in the garden (Sisi, 7 Dec 2026): two fingers on a touch screen, smooth, not in jumps. While the

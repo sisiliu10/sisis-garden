@@ -43,7 +43,7 @@ function drawBubbles(){
 function frame(now){
   if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
-  flBtnTick();
+  flBtnTick();rmTick();
   {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
   {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
@@ -118,6 +118,7 @@ function update(dt,t){
     if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;const aside=rig?(drive.stk=(drive.stk||0)+dt)<1.2&&[[sx,sy],[av.x-uy*sp,av.y+ux*sp]].find(p=>!blocked1(...p)):!blocked(sx,sy)&&[sx,sy];
       if(aside){[av.x,av.y]=aside;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
+    if(!mx&&!my&&!av.target&&len>0&&scene==='house'&&hroom===0)mx=rmSlide(ux,uy,spd*dt);   // the room's walls are slanted (03-room.js)
     if(drive&&drive.tr&&scene==='garden'&&!alpGagHold())alpSolid(ox,oy,26,av.vx,av.vy);   // Mochi is solid (10-car.js)
     av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together
     if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
