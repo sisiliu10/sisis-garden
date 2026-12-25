@@ -5,9 +5,10 @@
    height. Everyone still walks in the room's own picture coordinates (x, y as in the usual view), so what friends send stays the
    same; rmUV/rmXY convert, rmEye says where such a spot is in the picture right now. Every piece is drawn once in its own
    coordinates (a = along its width, b = from its back to its front) and stands with its back to one of the four walls:
-   turn 0 to v=0, 1 to u=0, 2 to v=108, 3 to u=108.
-   What you changed is in the coins row, field rm: w walls, f floor, c a colour per piece, p places {id:[u,v,turn]}. */
-const RM_N=108,RM_WH=90,RM_CX=106,RM_CY=94,RM_DU=91;   /* RM_DU: the middle of the door in the wall v=108 */
+   turn 0 to v=0, 1 to u=0, 2 to v=132, 3 to u=132.
+   What you changed is in the coins row, field rm: w walls, f floor, c a colour per piece, p places {id:[u,v,turn]},
+   z 1 = the places belong to the bigger floor (132, 26 Dec 2026); older ones (108) are spread over it once, what stood at a wall stays at it. */
+const RM_N=132,RM_WH=90,RM_CX=106,RM_CY=94,RM_DU=111;   /* RM_DU: the middle of the door in the wall v=108 */
 const rmUV=(x,y)=>{const a=x-RM_CX,b=(y-RM_CY)*2;return [(b+a)/2,(b-a)/2];},rmXY=(u,v)=>[RM_CX+u-v,RM_CY+(u+v)/2];
 const rmView=rvMake();
 /* a spot in the house (x, y) in the picture as it is turned now; only the living room turns */
@@ -50,19 +51,20 @@ const rmPick=(L,id)=>L.find(x=>x.id===id)||L[0];
 
 /* ---------- the pieces: w wide, d deep, h high; at = their usual place; s = bought in the catalogue ---------- */
 const RM_IT={
-  ward:{n:'Wardrobe',w:28,d:14,c:'cream',at:[2,1,0]},night:{n:'Nightstand',w:12,d:12,c:'cream',at:[34,1,0]},bed:{n:'Bed',w:32,d:50,c:'pink',at:[49,1,0]},
-  plant:{n:'Plant',w:11,d:11,c:'pink',at:[93,3,0]},shelf:{n:'Bookshelf',w:30,d:11,c:'cream',at:[1,18,1]},desk:{n:'Desk',w:38,d:18,c:'cream',at:[1,55,1]},rec:{n:'Records',w:20,d:15,c:'oak',at:[85,55,0]},
-  sofa:{n:'Sofa',w:38,d:18,c:'pink',at:[43,55,0],s:1},ctab:{n:'Table',w:18,d:14,c:'cream',at:[53,82,0],s:1},pshelf:{n:'Plants',w:28,d:11,c:'cream',at:[84,24,1],s:1},lamp:{n:'Lamp',w:8,d:8,c:'sun',at:[34,58,0],s:1},
-  tank:{n:'Fish tank',w:22,d:12,c:'cream',at:[24,95,0],s:1},bean:{n:'Beanbag',w:16,d:16,c:'mint',at:[24,24,0],s:1},teddy:{n:'Teddy',w:11,d:11,c:'oak',at:[2,95,0],s:1},
-  rug:{n:'Rug',w:48,d:36,c:'lilac',at:[38,64,0]},
-  win:{n:'Window',wall:1,w:40,h:40,c:'pink',at:[45,42,0]},pin:{n:'Pinboard',wall:1,w:28,h:20,at:[61,56,1]},poster:{n:'Poster',wall:1,w:20,h:24,at:[87,50,0],s:1}};
+  ward:{n:'Wardrobe',w:28,d:14,c:'cream',at:[2,1,0]},night:{n:'Nightstand',w:12,d:12,c:'cream',at:[50,1,0]},bed:{n:'Bed',w:32,d:50,c:'pink',at:[65,1,0]},
+  plant:{n:'Plant',w:11,d:11,c:'pink',at:[116,3,0]},shelf:{n:'Bookshelf',w:30,d:11,c:'cream',at:[1,28,1]},desk:{n:'Desk',w:38,d:18,c:'cream',at:[1,68,1]},rec:{n:'Records',w:20,d:15,c:'oak',at:[116,64,1]},
+  sofa:{n:'Sofa',w:38,d:18,c:'pink',at:[43,66,0],s:1},ctab:{n:'Table',w:18,d:14,c:'cream',at:[53,94,0],s:1},pshelf:{n:'Plants',w:28,d:11,c:'cream',at:[119,24,1],s:1},lamp:{n:'Lamp',w:8,d:8,c:'sun',at:[36,4,0],s:1},
+  tank:{n:'Fish tank',w:22,d:12,c:'cream',at:[30,118,0],s:1},bean:{n:'Beanbag',w:16,d:16,c:'mint',at:[34,27,0],s:1},teddy:{n:'Teddy',w:11,d:11,c:'oak',at:[2,114,0],s:1},
+  rug:{n:'Rug',w:48,d:36,c:'lilac',at:[38,74,0]},
+  win:{n:'Window',wall:1,w:40,h:40,c:'pink',at:[61,42,0]},pin:{n:'Pinboard',wall:1,w:28,h:20,at:[74,56,1]},poster:{n:'Poster',wall:1,w:20,h:24,at:[108,50,0],s:1}};
 const RM_IDS=Object.keys(RM_IT),RM_STAND=RM_IDS.filter(id=>!RM_IT[id].wall&&id!=='rug');
 const rmHere=id=>!RM_IT[id].s||hereOwns(id);
+function rmGrow(id,p,z){const it=RM_IT[id];if(z||!it)return p;const f=(x,w)=>Math.round(1+(x-1)*(RM_N-2-w)/(106-w));if(it.wall)return [f(p[0],it.w),p[1],p[2]];const s=p[2]%2;return [f(p[0],s?it.d:it.w),f(p[1],s?it.w:it.d),p[2]];}
 /* the field as it is saved; only what was really changed is in it (bridge.js keeps the same shape) */
-function cleanRm(o){const r={};if(!o||typeof o!=='object')return r;const k8=x=>/^[a-z]{2,8}$/.test(x);
+function cleanRm(o){const r={z:1};if(!o||typeof o!=='object')return r;const k8=x=>/^[a-z]{2,8}$/.test(x);
   ['w','f'].forEach(k=>{if(typeof o[k]==='string'&&k8(o[k]))r[k]=o[k];});
   if(o.c&&typeof o.c==='object')Object.keys(o.c).filter(k8).slice(0,30).forEach(k=>{if(typeof o.c[k]==='string'&&k8(o.c[k]))(r.c=r.c||{})[k]=o.c[k];});
-  if(o.p&&typeof o.p==='object')Object.keys(o.p).filter(k8).slice(0,30).forEach(k=>{const p=o.p[k];if(Array.isArray(p)&&p.length===3&&p.every(v=>Number.isFinite(+v)))(r.p=r.p||{})[k]=[Math.round(clamp(+p[0],0,120)),Math.round(clamp(+p[1],0,120)),Math.round(clamp(+p[2],0,3))];});
+  if(o.p&&typeof o.p==='object')Object.keys(o.p).filter(k8).slice(0,30).forEach(k=>{const p=o.p[k];if(Array.isArray(p)&&p.length===3&&p.every(v=>Number.isFinite(+v)))(r.p=r.p||{})[k]=rmGrow(k,[Math.round(clamp(+p[0],0,RM_N)),Math.round(clamp(+p[1],0,RM_N)),Math.round(clamp(+p[2],0,3))],o.z);});
   return r;}
 const rmOf=()=>hereW().rm||{};
 const rmColKey=id=>{const k=(rmOf().c||{})[id];return RM_COL[k]?k:id==='rug'&&hereOwns('rug')?'mint':RM_IT[id].c;};
@@ -132,7 +134,7 @@ const rmBody=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [p[0],p[1],p[0]+a,p[1]+b
 const rmChair=p=>{const m=rmMap(p,38,18),a=m(11,20,0),b=m(23,32,0);return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];};
 const rmFeet=(id,p)=>id==='desk'?[rmBody(id,p),rmChair(p)]:[rmBody(id,p)];
 const rmOver=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-const RM_DOOR=[RM_DU-9,88,RM_DU+9,RM_N+9];
+const RM_DOOR=[RM_DU-9,RM_N-20,RM_DU+9,RM_N+9];
 function rmFits(id,p,L){if(id==='rug')return true;
   return rmFeet(id,p).every(f=>f[0]>=1&&f[1]>=1&&f[2]<=RM_N-1&&f[3]<=RM_N-1&&!rmOver(f,RM_DOOR)&&!RM_STAND.some(o=>o!==id&&L[o]&&rmFeet(o,L[o]).some(q=>rmOver(f,q))));}
 const rmInside=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [Math.round(clamp(p[0],1,RM_N-1-a)),Math.round(clamp(p[1],1,RM_N-1-b)),p[2]];};
@@ -195,10 +197,10 @@ function rmFloorTex(F0,L){const N=RM_N,base=rmTexOf('f'+F0.id,()=>{const d=new U
 /* a flat picture on wall r, from o along it and z up */
 const rmOnWall=(id,r,o,z,w,h,t,b)=>({O:[[o,0,z],[0,o,z],[o,RM_N,z],[RM_N,o,z]][r],A:r%2?[0,w,0]:[w,0,0],B:[0,0,h],n:RM_FACE[r],t,id,b:b||.6,w0:r});
 const rmFlatTex=(cv,r)=>rvTex(cv,r===1||r===2);   /* seen from inside, two of the walls run the other way */
-function rmShell(F,W0,F0,L){const N=RM_N,H0=RM_WH,e=W0.e,E=[shade(e,-.3),shade(e,-.12),shade(e,.18)],xm=xmasOn();
-  rmBox(F,0,-5,-5,-9,N+10,N+10,9,[shade(e,-.3),shade(e,-.12),shade(e,.1)]);rmBox(F,0,RM_DU-9,N+5,-9,18,9,5,[shade(e,-.3),shade(e,-.12),shade(e,.25)]);   /* the step outside the door */
+function rmShell(F,W0,F0,L){const N=RM_N,H0=RM_WH,e=W0.e,E=[shade(e,-.06),shade(e,.1),shade(e,.34)],xm=xmasOn();
+  rmBox(F,0,-3,-3,-6,N+6,N+6,6,[shade(e,-.1),shade(e,.06),shade(e,.28)]);rmBox(F,0,RM_DU-9,N+3,-6,18,9,3,[shade(e,-.1),shade(e,.06),shade(e,.34)]);   /* the step outside the door */
   F.push({O:[0,0,0],A:[N,0,0],B:[0,N,0],n:[0,0,1],b:.05,t:rmFloorTex(F0,L)});
-  [[-5,-5,N+10,5],[-5,-5,5,N+10],[-5,N,N+10,5],[N,-5,5,N+10]].forEach(([u,v,du,dv],r)=>{rmBox(F,0,u,v,0,du,dv,H0,E,{w0:r});F.push(rmOnWall(0,r,0,0,N,H0,rmWallTex(W0,[0,-.07,-.03,-.1][r],xm),.3));});
+  [[-3,-3,N+6,3],[-3,-3,3,N+6],[-3,N,N+6,3],[N,-3,3,N+6]].forEach(([u,v,du,dv],r)=>{rmBox(F,0,u,v,0,du,dv,H0,E,{w0:r});F.push(rmOnWall(0,r,0,0,N,H0,rmWallTex(W0,[0,-.07,-.03,-.1][r],xm),.3));});
   F.push(rmOnWall(0,2,RM_DU-11,0,22,50,RM_DOORTEX(),.5));}
 function rmFaces(F,id,p,extra){const it=RM_IT[id]||{w:12,d:12};RM_DRAW[id](rmPen(F,rmKey(id),p,it.w,it.d),id==='stool'?RM_COL[rmColKey('desk')==='pink'?'sun':'pink']:RM_COL[rmColKey(id)],extra);}
 function rmLine(id){const k=rmColKey(id==='stool'?'desk':id);return k==='night'&&id!=='bed'&&id!=='stool'?'#7a90c2':k==='walnut'?'#2a2430':'#8a5a36';}
@@ -232,7 +234,7 @@ function rmPointer(lx,ly){const id=rmHit(lx,ly),w=rmView.sees(2)&&rmView.wall(2,
   if(rmBarOn){if(id){rmSelect(id);return;}if(rmHeld){rmHeld=false;return;}}
   if(bowlAt(...rmBy(lx,ly,BOWL))){rmGo(BOWL.x-10,BOWL.y+2,fillBowl);return;}
   if(shibaAt(...rmBy(lx,ly,shiba))){rmGo(shiba.x+(av.x<shiba.x?-14:14),shiba.y+1,petShiba);return;}
-  if(!id&&(v>90&&v<RM_N+15&&Math.abs(u-RM_DU)<10||w&&Math.abs(w[0]-RM_DU)<11&&w[1]>0&&w[1]<50)){rmOut();return;}
+  if(!id&&(v>RM_N-18&&v<RM_N+15&&Math.abs(u-RM_DU)<10||w&&Math.abs(w[0]-RM_DU)<11&&w[1]>0&&w[1]<50)){rmOut();return;}
   const o=id&&rmHobj(id);
   if(!visiting&&deskSit&&id==='desk'){if(foRun())openFocus();else openDash();return;}   /* already sitting: the card, and you stay seated */
   if(o){rmGo(o.x,o.y,o.act);return;}
@@ -345,7 +347,7 @@ cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)r
   rmPut(d.id,p);try{Sfx.drop();}catch(er){}buzz('drop');if(rmBarOn)rmPaint();});
 cvs.addEventListener('pointercancel',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;binShow(false);});
 function rmStow(id){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;saveWallet();try{Sfx.stow();}catch(er){}binStore(id);if(rmSel===id){rmSel='bed';rmHeld=false;}if(rmBarOn)rmPaint();}
-function rmPut(id,p){const w=wallet();w.rm=w.rm||{};w.rm.p=w.rm.p||{};w.rm.p[id]=p;saveWallet();
+function rmPut(id,p){const w=wallet();w.rm=w.rm||{z:1};w.rm.p=w.rm.p||{};w.rm.p[id]=p;saveWallet();
   if(rmBlocked(av.x,av.y)){const [u,v]=rmUV(av.x,av.y);let b=null,bd=1e9;for(let a=6;a<RM_N-4;a+=2)for(let c=6;c<RM_N-4;c+=2){const d=(a-u)**2+(c-v)**2;if(d<bd&&!rmSolid(a,c,2)){bd=d;b=[a,c];}}if(b)[av.x,av.y]=rmXY(...b);}}   /* never stuck inside it */
 
 /* ---------- the bar: Walls, Floor, Things, Colours ---------- */
@@ -355,7 +357,7 @@ const rmWide=()=>innerWidth>=1180;
 function rmOpen(tab){if(visiting||scene!=='house'||hroom!==0)return;if(deskSit)standDesk();napping=false;napT=0;rmBarOn=true;rmHeld=true;if(tab)rmTab=tab;if(!rmLay().L[rmSel])rmSel='bed';document.body.classList.add('rmon');rmBar.hidden=false;setPrompt(null);rmPaint();try{Sfx.paper();}catch(e){}}
 function rmShut(){if(!rmBarOn)return;rmBarOn=false;document.body.classList.remove('rmon');rmBar.hidden=true;}
 function rmSelect(id){rmSel=id;rmHeld=true;try{Sfx.click();}catch(e){}rmPaint();}
-function rmSet(k,v){const w=wallet();w.rm=w.rm||{};if(k==='c'){w.rm.c=w.rm.c||{};w.rm.c[rmSel]=v;}else w.rm[k]=v;saveWallet();try{Sfx.pop();}catch(e){}buzz('tap');rmPaint();}
+function rmSet(k,v){const w=wallet();w.rm=w.rm||{z:1};if(k==='c'){w.rm.c=w.rm.c||{};w.rm.c[rmSel]=v;}else w.rm[k]=v;saveWallet();try{Sfx.pop();}catch(e){}buzz('tap');rmPaint();}
 /* a roll of wallpaper, a tile of floor, a pot of paint */
 function rmRollPic(w){const c=rmCv(26,28);rmInto(c.getContext('2d'),()=>{R(2,0,22,28,'#2a2430');R(1,1,24,26,'#2a2430');for(let o=0;o<22;o++)for(let z=0;z<24;z++)R(2+o,25-z,1,1,w.f(o+1,z)||w.w);R(2,1,22,1,shade(w.w,.35));R(22,1,2,25,shade(w.w,-.2));});return c;}
 function rmTilePic(f){const c=rmCv(42,26);rmInto(c.getContext('2d'),()=>{const N=18,each=(dx,dy,h,col)=>{for(let y=0;y<N;y++)for(let x=-2*Math.min(y,N-1-y)-2;x<=2*Math.min(y,N-1-y)+1;x++){const u=Math.floor(y+x/2+.25),v=Math.floor(y-x/2+.25);if(u>=0&&v>=0&&u<N&&v<N)R(21+x+dx,2+y+dy,1,h,col||f.f(Math.floor(u*4/3),Math.floor(v*4/3)));}};

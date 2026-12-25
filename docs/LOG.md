@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Geschenke liegen neben dem Tier: 5 Münzen, 1 Ei (neu, bringt 10) oder 2 Beeren am Tag, 3 Wolle oder ein freier Samen alle drei Tage. Freunde sehen und streicheln die Tiere, die Geschenke sind nur für dich.
 - Annahmen: höchstens zwei Tiere draußen, sonst wird es voll; kommt ein drittes, geht das älteste in die Kiste. Preise und Geschenke sind mein Vorschlag, Sisi hat sie auf dem Auswahlbild gesehen. Die alte Katze aus der 7-Tage-Serie bleibt, wie sie ist.
 
+## 26.12.2026: Zimmer luftiger (Sisi: "nicht so cramped")
+- Boden 132 statt 108 Einheiten (halb so viel Fläche dazu), auf dem Handy eine ganze Stufe weiter weg, damit rundherum Luft bleibt (`sceneBox`, nur `hroom` 0; Garten unverändert).
+- Möbel stehen ab Werk an den Wänden, Mitte frei; Rahmen dünner und heller. Selbst gestellte Möbel wandern mit (`rmGrow`, Marke `z` im Feld `rm`).
+- Live am 26.12.2026, Sisi: "Ja, live".
+
 ## 25 Dec 2026, nachts: Rain Catch wohnt im Eimer (live)
 - Sisi: "wenn man auf eimer klickt öffnet sich das Spiel", "Und aus Arcade dann raus". Eimer am Steg antippen, du läufst hin, Rain Catch geht auf; das × führt zurück in den Garten. Ab und zu fällt ein Tropfen hinein, als Hinweis ohne Worte. Spielt ein Freund gerade, blinkt dort der grüne Punkt aus der Arcade.
 - In der Arcade stehen noch elf Automaten; das Ei steht auf dem Platz von Rain Catch, die letzte Reihe hat zwei (links und rechts).
