@@ -2217,6 +2217,7 @@ def friend_letter(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
         chk("home: André's letters are found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2, 6000), str(L(pg)))
+        chk("unread post: the envelope floats over the mailbox", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__mailNews()"), 6000))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new", has_text="André")))
         c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
@@ -2457,6 +2458,7 @@ def ask_letter(pw, chk, device):
     try:
         chk("André asked: it is about him, though he isn't here", wait_text_fn(pg, lambda: B(pg)["who"] == "uid-andre", 5000) and B(pg)["here"] == 1, str(B(pg)))
         B(pg, "now")
+        chk("her game tells André's about it", (B(pg)["send"] or [0] * 5)[4] == "uid-andre" or wait_text_fn(pg, lambda: (B(pg)["send"] or [0] * 5)[4] == "uid-andre", 6000), str(B(pg)))
         chk("the robin lands with his face", wait_text_fn(pg, lambda: B(pg)["st"] == "sit", 6000) and B(pg)["ask"], str(B(pg)))
         c.point(*B(pg)["at"]); pg.wait_for_timeout(500)
         chk("the card says for whom", pg.locator("#giftCard.show .gto").inner_text() == "To André" and pg.locator("#giftCard .amc").count() == 2)
@@ -2467,6 +2469,24 @@ def ask_letter(pw, chk, device):
         wait_text_fn(pg, lambda: B(pg)["st"] == "", 5000)
         B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1500)
         chk("written: the asking is over", B(pg)["st"] == "" and B(pg)["who"] == "", str(B(pg)))
+    finally:
+        c.close()
+    # she visits André while his robin lands: she sees it, for her only, and can't tap it
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1200)
+        def host(rb):
+            pg.evaluate("(rb)=>{const g=window.__postBird().key;window.__remote['p-a']={u:'uid-andre',s:Date.now(),at:Date.now(),p:{g,x:150,y:215,s:'g',n:'André',u:'uid-andre',rb}};}", rb)
+        host([174, 221, -1, 0, "uid-stranger", 1]); wait_text_fn(pg, lambda: B(pg)["here"] == 2, 9000); pg.wait_for_timeout(500)
+        chk("a robin about someone else stays unseen", B(pg)["guest"] == "", str(B(pg)))
+        host([174, 221, -1, 0, SISI, 1])
+        chk("visiting André: she sees his robin land", wait_text_fn(pg, lambda: B(pg)["guest"] == "sit", 14000), str(B(pg)))
+        B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1000)
+        chk("her own waits meanwhile, she can't open his", B(pg)["st"] == "" and pg.locator("#giftCard.show").count() == 0, str(B(pg)))
+        host(0)
+        a = pg.evaluate("()=>window.__garden(110,250)"); c.point(*a)   # the pretend lobby is only read again when she moves
+        chk("it leaves for her too", wait_text_fn(pg, lambda: B(pg)["guest"] == "", 14000), str(B(pg)))
     finally:
         c.close()
     # an old one, and one from a stranger, bring nothing
@@ -4921,19 +4941,27 @@ def trampoline(pw, chk, device):
         c.point(*a.evaluate("()=>window.__trampSpot()"))
         chk("a tap and you bounce", wait_text_fn(a, lambda: T() and T()["n"] >= 2, 8000), str(T()))
         chk("just bouncing is no somersault", T()["fl"] == 0)
-        # every pose of the next somersault, as drawn
-        rec = "()=>{window.__po=[];clearInterval(window.__pi);window.__pi=setInterval(()=>{const t=%s;if(t)window.__po.push(t.st===1?t.q:t.st?'up':'off')},15)}"
+        # every picture of the next somersault, and a tap at a chosen moment of a bounce
+        rec = "()=>{window.__po=[];clearInterval(window.__pi);window.__pi=setInterval(()=>{const t=%s;if(t)window.__po.push(t.st===1?t.q:t.st?'up':'off')},10)}"
         got = lambda pg: pg.evaluate("()=>window.__po.filter((v,i,l)=>v!==l[i-1])")
+        def tap(cond):
+            a.wait_for_function("()=>{const t=window.__tramp();return t&&(%s)}" % cond, timeout=8000, polling=8)
+            if c.mobile: c.point(*a.evaluate("()=>window.__trampSpot()"))
+            else: a.keyboard.press(" ")
         a.evaluate(rec % "(window.__tramp()||{}).pose")
-        if c.mobile: c.point(*a.evaluate("()=>window.__trampSpot()"))
-        else: a.keyboard.press(" ")
-        chk("a tap in the air: once all the way round, arms up at the end", wait_text_fn(a, lambda: "up" in got(a), 5000) and [q for q in got(a) if isinstance(q, int)] in ([0, 1, 2, 3, 0], [0, 3, 2, 1, 0]), str(got(a)))
-        a.wait_for_timeout(1500); chk("then the bouncing goes on", T() is not None and T()["fl"] == 0, str(T()))
+        tap("t.h>=22&&t.t>.2&&t.t<.3")
+        ok = wait_text_fn(a, lambda: "up" in got(a), 5000); g = [q for q in got(a) if isinstance(q, int)]
+        chk("a tap in the air: all the way round, arms up at the end", ok and len(set(g)) >= 9 and (g == sorted(g) or g == sorted(g, reverse=True)), str(got(a)))
+        a.wait_for_timeout(1500); chk("then the bouncing goes on, low again", T() is not None and T()["fl"] == 0 and T()["h"] <= 22, str(T()))
+        tap("!t.fl&&(1-t.t)*t.d<.12"); first = wait_text_fn(a, lambda: T()["lv"] == 1 and T()["h"] >= 45, 1500)
+        chk("a tap right at the bottom: a high jump", first, str(T()))
+        tap("t.lv===1&&(1-t.t)*t.d<.12"); chk("hit it again: higher still", wait_text_fn(a, lambda: T()["lv"] == 2, 1500) and T()["h"] > 50, str(T()))
+        a.wait_for_timeout(2600); chk("no tap: back to small bounces", T()["lv"] == 0 and T()["h"] <= 22, str(T()))
         # a friend in the same garden sees it too
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
         b.evaluate(rec % "window.__trampPeer()[0]"); a.bring_to_front()
         c.point(*a.evaluate("()=>window.__trampSpot()"))
-        chk("a friend sees the somersault", wait_text_fn(b, lambda: "up" in got(b) and len({q for q in got(b) if isinstance(q, int)}) == 4, 6000), str(got(b)))
+        chk("a friend sees the somersault", wait_text_fn(b, lambda: "up" in got(b) and len({q for q in got(b) if isinstance(q, int)}) >= 9, 6000), str(got(b)))
         b.close(); a.bring_to_front()
         x, y = a.evaluate("()=>{const p=window.__big.anchor('tramp');return window.__garden(p[0]+40,p[1]+20)}"); c.point(x, y)
         chk("a tap beside it: you get off", wait_text_fn(a, lambda: T() is None, 3000), str(T()))
