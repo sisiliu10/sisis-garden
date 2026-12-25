@@ -2128,6 +2128,7 @@ def friend_letter(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
         chk("home: André's letters are found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2, 6000), str(L(pg)))
+        chk("unread post: the envelope floats over the mailbox", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__mailNews()"), 6000))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new", has_text="André")))
         c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
@@ -2368,6 +2369,7 @@ def ask_letter(pw, chk, device):
     try:
         chk("André asked: it is about him, though he isn't here", wait_text_fn(pg, lambda: B(pg)["who"] == "uid-andre", 5000) and B(pg)["here"] == 1, str(B(pg)))
         B(pg, "now")
+        chk("her game tells André's about it", (B(pg)["send"] or [0] * 5)[4] == "uid-andre" or wait_text_fn(pg, lambda: (B(pg)["send"] or [0] * 5)[4] == "uid-andre", 6000), str(B(pg)))
         chk("the robin lands with his face", wait_text_fn(pg, lambda: B(pg)["st"] == "sit", 6000) and B(pg)["ask"], str(B(pg)))
         c.point(*B(pg)["at"]); pg.wait_for_timeout(500)
         chk("the card says for whom", pg.locator("#giftCard.show .gto").inner_text() == "To André" and pg.locator("#giftCard .amc").count() == 2)
@@ -2378,6 +2380,24 @@ def ask_letter(pw, chk, device):
         wait_text_fn(pg, lambda: B(pg)["st"] == "", 5000)
         B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1500)
         chk("written: the asking is over", B(pg)["st"] == "" and B(pg)["who"] == "", str(B(pg)))
+    finally:
+        c.close()
+    # she visits André while his robin lands: she sees it, for her only, and can't tap it
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1200)
+        def host(rb):
+            pg.evaluate("(rb)=>{const g=window.__postBird().key;window.__remote['p-a']={u:'uid-andre',s:Date.now(),at:Date.now(),p:{g,x:150,y:215,s:'g',n:'André',u:'uid-andre',rb}};}", rb)
+        host([174, 221, -1, 0, "uid-stranger", 1]); wait_text_fn(pg, lambda: B(pg)["here"] == 2, 9000); pg.wait_for_timeout(500)
+        chk("a robin about someone else stays unseen", B(pg)["guest"] == "", str(B(pg)))
+        host([174, 221, -1, 0, SISI, 1])
+        chk("visiting André: she sees his robin land", wait_text_fn(pg, lambda: B(pg)["guest"] == "sit", 14000), str(B(pg)))
+        B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1000)
+        chk("her own waits meanwhile, she can't open his", B(pg)["st"] == "" and pg.locator("#giftCard.show").count() == 0, str(B(pg)))
+        host(0)
+        a = pg.evaluate("()=>window.__garden(110,250)"); c.point(*a)   # the pretend lobby is only read again when she moves
+        chk("it leaves for her too", wait_text_fn(pg, lambda: B(pg)["guest"] == "", 14000), str(B(pg)))
     finally:
         c.close()
     # an old one, and one from a stranger, bring nothing

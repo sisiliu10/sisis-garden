@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
+- Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
+- Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
+- Annahme: das eigene Rotkehlchen wartet so lange, bis seins weg ist.
+
 ## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)
 - Sisi: "Wenn ich player suchen will geht anzeige so nach oben und seh nix richtig". Das iPhone schiebt für die Tastatur die ganze Seite hoch, das Fenster rutschte oben aus dem Bild. Jetzt steht jedes Fenster mit Textfeld im freien Teil über der Tastatur (Suche, Wunsch, Brief, Pinnwand, Insel ...).
 - "Ni" fand niemanden, weil Teile eines Namens erst ab drei Buchstaben zählten. Jetzt reichen zwei.
