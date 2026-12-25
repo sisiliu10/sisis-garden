@@ -149,7 +149,7 @@ function updateRest(dt,t){
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
   if(av.x>55&&av.x<65&&av.y<(gsty().house==='pavilion'&&!houseKind()?160:150.5)){if(riding)dismount();enterHouse();return;}
-  fishUpdate(dt);coinsUpdate(dt);
+  fishUpdate(dt);coinsUpdate(dt);petsUpdate(dt);
   setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
   smokeT+=dt;const smk=houseSmokeAt();if(smk&&smokeT>.45){smokeT=0;spawn({kind:'smoke',x:smk[0]+Math.random()*2,y:smk[1],vx:3+Math.random()*3,vy:-6-Math.random()*3,life:2.2});}
   let best=null,bd=1e9;
@@ -253,6 +253,7 @@ function render(t){
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
   rdPondItems(t).forEach(o=>list.push(o));   /* the duckling on the pond (10-ride.js) */
   abedItems().concat(ownMark(t)).forEach(o=>list.push(o));   /* Mochi's bed; the frame round a thing you were led to (10-coins.js) */
+  petItems(t).forEach(o=>list.push(o));   /* your animals (10-pets.js) */
   alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
