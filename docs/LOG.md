@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: andere Spieler suchen
+- Sisi: "somewhere in the game I also want to search for other users that have an account eg focus or nico". Die Suche gab es, aber versteckt hinter "+ Add friend", und ein Tipp schickte sofort eine Anfrage. Jetzt steht oben im Freundebuch das Feld "Find a player": Name oder Username tippen, Tipp öffnet die Seite (Garten besuchen, Anfrage), "Add" fragt direkt an.
+- Annahmen: Gefunden wird jeder mit Garten, auch wer nicht in der offenen Liste steht (war bei "+ Add friend" schon so); zu sehen sind nur Avatar, Name und Username. Einladen und Einstellungen stehen jetzt klein unten. Am Server ist nichts zu ändern.
+
 ## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (live)
 - Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
 - Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 4, 6, 8, 10, 12 und 14 (Sisi: "Größere Sprünge", "sollte etwas besonderes sein"); dafür gibt es vier neue Level, 11 und 13 bringen einmal 200 und 300 Münzen. Beim Aufstieg erscheint der neue Stil groß.
