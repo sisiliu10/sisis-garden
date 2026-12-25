@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese
+- Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).
+- Gilt für iOS-Icon, Startbild der App, Homescreen-Icons der Webseite und den Browser-Tab. Version 1.0 liegt noch mit der alten Blume bei Apple, das neue Icon kommt mit dem nächsten Build.
+
 ## 25 Dec 2026, nachmittags: nach einem Update nur noch das Neue laden (live)
 - Sisi: "Ja" zum Umbau. Das Spiel liegt in 84 Teilen in `parts/` (einer pro Datei in `src/game`), das Handy behält sie und lädt nur geänderte. Start nach einem Update bei langsamem Netz 4,8 s vorher, 1,1 s jetzt; der allererste Besuch dort etwa 1 s länger.
 - Geprüft: zusammengesetzt Zeichen für Zeichen dasselbe Spiel, Start mitten im Update, fehlender und vergessener Teil, CrazyGames (bleibt eine Seite).

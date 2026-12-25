@@ -8,7 +8,7 @@ Started 17 Dec 2026 (Sisi: "will App Store app daraus machen"). Not submitted ye
   too, without a new App Store version. Only changes to `app/` itself (icon, permissions, plugins) need a new upload.
 - Bundle id `de.sisiliu.garden`, name "Sisi's Garden", iPhone only (runs on iPad as an iPhone app), portrait, iOS 16+.
 - No connection: `app/www/offline.html` (the flower, "Try again").
-- Icon and launch picture: the web icon's 16 x 16 flower, nearest-neighbour (`app/ios/App/App/Assets.xcassets`).
+- Icon and launch picture: Sisi's own Mochi picture (25 Dec 2026), pixel by pixel in `tools/app_icon.py`, which writes the iOS icon, launch picture, web icons and the tab icon (`app/ios/App/App/Assets.xcassets`). 1.0 went to Apple with the old flower; the new icon comes with the next build.
 - In the game, `IOS_APP` (`src/bridge.js`): only the email code to sign in (Google and Apple buttons hidden: Google blocks
   sign-in in app web views, and without Google, Apple's rule 4.8 does not ask for Sign in with Apple). Haptics go through the
   Taptic Engine (`buzzCap` in `12-juice.js`, `@capacitor/haptics`).
