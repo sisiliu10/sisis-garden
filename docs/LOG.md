@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Das Z Z Z z sieht aber noch nich gut aus". Neue weiße Z, die größer werden und sich nie überlappen.
 - Annahmen: gekaufte Betten bleiben, sie sehen nur neu aus (Pillow = Cosy bed, Basket = Tent, Cloud = Cloud bed, Royal = Royal tent), Preise wie vorher; ein Nickerchen dauert drei Minuten.
 
+## 26.12.2026: Zimmer luftiger (Sisi: "nicht so cramped")
+- Boden 132 statt 108 Einheiten (halb so viel Fläche dazu), auf dem Handy eine ganze Stufe weiter weg, damit rundherum Luft bleibt (`sceneBox`, nur `hroom` 0; Garten unverändert).
+- Möbel stehen ab Werk an den Wänden, Mitte frei; Rahmen dünner und heller. Selbst gestellte Möbel wandern mit (`rmGrow`, Marke `z` im Feld `rm`).
+- Live am 26.12.2026, Sisi: "Ja, live".
+
 ## 25 Dec 2026, nachts: Rain Catch wohnt im Eimer (live)
 - Sisi: "wenn man auf eimer klickt öffnet sich das Spiel", "Und aus Arcade dann raus". Eimer am Steg antippen, du läufst hin, Rain Catch geht auf; das × führt zurück in den Garten. Ab und zu fällt ein Tropfen hinein, als Hinweis ohne Worte. Spielt ein Freund gerade, blinkt dort der grüne Punkt aus der Arcade.
 - In der Arcade stehen noch elf Automaten; das Ei steht auf dem Platz von Rain Catch, die letzte Reihe hat zwei (links und rechts).
