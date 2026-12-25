@@ -12,6 +12,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
 - Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
 
+## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
+- Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
+- Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
+- Sisi: "should be more fun to play". Honigtropfen zeigen den Weg und füllen ein Glas; nach zehn startet der Honigrausch (5 s unaufhaltsam, Blumen platzen, zählen doppelt). Ab Blume 6 schwingen manche, ab 12 stehen Wespen dazwischen. Die ersten Lücken sind breiter.
+- Annahmen: alte Rekorde bleiben. Oben am Blätterdach stößt man sich nur, man verliert nicht mehr. Die anderen Automaten behalten ihr Fenster.
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
