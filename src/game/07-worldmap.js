@@ -1,25 +1,30 @@
-/* ================= world map: one drawn pixel map of the world, tap a place to go there =================
-   Opened with the MAP button. Drawn in game pixels (200 x 166) and enlarged by a whole number, so it stays sharp.
-   Your garden in the middle, a path to each place round it: forest west, café east, arcade south, mountains north
-   (since 24 Dec 2026, when the islands in the east were gone). Every sign sits under its place. Name signs are real buttons; hovering one makes an arrow bob above it. */
-const WM_W=200,WM_H=166;   /* 200 wide: five screen pixels per map pixel on an iPhone; 166 high: three on a 720 px laptop */
+/* ================= world map: an unfolded paper map of the world, tap a place to go there =================
+   Opened with the MAP button. The map itself is the window (Sisi, 25 Dec 2026: "a real map and not a beige rectangle"): a folded
+   sheet with a printed frame, creases, a title ribbon, a compass rose with its lines over the sea, a ship and a whale; a red pin says where you are.
+   Drawn in game pixels and enlarged by a whole number, so it stays sharp. The world is 200 x 166 (WM_W, WM_H); the sheet (WP) adds as much
+   sea round it as the screen has room for. Your garden in the middle, a path to each place round it: forest west, café east,
+   arcade south, mountains north. Every name sits under its place and is a real button; hovering one makes an arrow bob above it. */
+const WM_W=200,WM_H=166;   /* the land's own picture */
 const wmM=document.createElement('div');wmM.className='modal';wmM.id='wmM';
-wmM.innerHTML='<div class="panel wmp" role="dialog" aria-label="Map"><div class="wmh"><h2>Map</h2><button class="btn" id="wmClose" type="button" aria-label="Close">×</button></div>'+
-  '<div class="wmbox" id="wmBox"><div class="wmstage" id="wmStage"><canvas id="wmCv" width="'+WM_W+'" height="'+WM_H+'"></canvas></div></div></div>';
+wmM.innerHTML='<div class="wmp" role="dialog" aria-label="Map"><div class="wmstage" id="wmStage"><canvas id="wmCv"></canvas><div class="wmh"><h2>Map</h2>'+
+  '<button class="btn" id="wmClose" type="button" aria-label="Close">×</button></div></div></div>';
 document.body.appendChild(wmM);
-const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage'),wmBox=wmM.querySelector('#wmBox');
+const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage');
+// the sheet in map pixels: its size and how much sea lies left of and above the world; folds: the panels it was folded into
+const WP={w:0,h:0,l:0,t:0,folds:4},WM_ZIG=7;   /* how far a fold stands up */
+let wmMask=null,wmPaper=null;
 let wmBase=null,wmBaseWin=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // how far each drawing is moved from the spot its art is written for: move a place here and its lights, paths' ends aside, come along
 const WM_OFF={garden:[23,-14],forest:[18,-20],cafe:[132,53],arcade:[70,10],peaks:[33,-3]};
 function wmAt(k,fn){const o=WM_OFF[k];X.save();X.translate(o[0],o[1]);fn();X.restore();}
-// x: the middle of the name sign, y: its top edge, just under the place (so a sign that is taller on a phone never covers it); at: the drawn place a tap on the map goes to
+// pin: where the red pin's tip stands while you are there. x: the middle of the name sign, y: its top edge, just under the place (so a sign that is taller on a phone never covers it); at: the drawn place a tap on the map goes to
 const WM_PLACES=[
-  {k:'garden',n:'Garden',x:100,y:90,at:[100,70],go:()=>travelTo(lastOutdoor||'garden')}   /* back to the part of the garden you left (farm, meadow or home) */,
+  {k:'garden',n:'Garden',x:100,y:90,at:[100,70],pin:[119,68],go:()=>travelTo(lastOutdoor||'garden')}   /* back to the part of the garden you left (farm, meadow or home) */,
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
-  {k:'arcade',n:'Arcade',x:113,y:132,at:[113,118],go:()=>goScene('arcade')},
+  {k:'arcade',n:'Arcade',x:113,y:132,at:[113,118],pin:[113,104],go:()=>goScene('arcade')},
   {k:'burger',n:'Burgermeister',x:210,y:88,at:[210,63],go:()=>openBurgermeister()},
-  {k:'forest',n:'Forest',x:49,y:94,at:[49,71],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
-  {k:'cafe',n:'Café Puck',x:149,y:77,at:[149,63],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
+  {k:'forest',n:'Forest',x:49,y:94,at:[49,71],pin:[49,56],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
+  {k:'cafe',n:'Café Puck',x:149,y:77,at:[149,63],pin:[149,52],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
   /* the two islands are out; before one comes back it needs a new spot on the narrower map */
 ].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island')&&!(BURGER_OFF&&p.k==='burger'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
@@ -44,20 +49,25 @@ function wmSegD(x,y,[x0,y0],[x1,y1]){const dx=x1-x0,dy=y1-y0,k=clamp(((x-x0)*dx+
 function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L.ry+m))**2<1)return true;
   return WM_RIVER.some(p=>p.some((q,i)=>i<p.length-1&&wmSegD(x,y,q,p[i+1])<m));}
 function wmBuild(){
-  const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42),win=winterOn();wmBaseWin=win;
+  const c=document.createElement('canvas');c.width=WP.w;c.height=WP.h;const keep=X;X=c.getContext('2d');X.translate(WP.l,WP.t);const r=rng(42),win=winterOn();wmBaseWin=win;
   try{
     // sea, beach, grass (remembered per pixel, so the foam can find the waterline later)
-    const cls=new Uint8Array(WM_W*WM_H);
-    for(let y=0;y<WM_H;y++)for(let x=0;x<WM_W;x++){
+    const x0=-WP.l,y0=-WP.t,x1=x0+WP.w,y1=y0+WP.h,cls=new Uint8Array(WP.w*WP.h),at=(x,y)=>cls[(y-y0)*WP.w+x-x0];
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
       const L=wmLand(x,y,1)||wmIsle(x,y,1),S=wmLand(x,y,1.07)||wmIsle(x,y,1.1),W=wmLand(x,y,1.16)||wmIsle(x,y,1.24);
-      cls[y*WM_W+x]=L?3:S?2:W?1:0;
+      cls[(y-y0)*WP.w+x-x0]=L?3:S?2:W?1:0;
       if(L){const n=Math.sin(x*.27+y*.19)+Math.sin(x*.07-y*.21)*1.2+(r()-.5)*.7;R(x,y,1,1,n>1.15?'#8fd46a':n<-1.25?'#5aa847':'#72c052');}
       else if(S)R(x,y,1,1,(wmLand(x,y-2,1)||wmIsle(x,y-2,1))?'#4f9a44':'#efd79c');
       else if(W)R(x,y,1,1,'#6cc3dc');
-      else R(x,y,1,1,((x*7+y*13)%97===0)?'#6fb4e2':'#4f9bd6');
+      else R(x,y,1,1,wmLand(x,y,1.235)&&!wmLand(x,y,1.22)?'#6fa6e3':'#4f9bd6');   /* one depth line round the coast, like on a printed map */
     }
+    // the compass rose's lines run over the open sea
+    const [cx,cy]=wmRose();
+    for(let i=0;i<16;i++){const a=i*Math.PI/8,dx=Math.cos(a),dy=Math.sin(a);for(let d=19;d<420;d++){const x=Math.round(cx+dx*d),y=Math.round(cy+dy*d);
+      if(x>=x0&&x<x1&&y>=y0&&y<y1&&!at(x,y)&&(i%2===0||d%4<2))R(x,y,1,1,'#6fa6e3');}}
     wmShore=[];
-    for(let y=1;y<WM_H-1;y++)for(let x=1;x<WM_W-1;x++){const i=y*WM_W+x;if(cls[i]===1&&(cls[i-1]===2||cls[i+1]===2||cls[i-WM_W]===2||cls[i+WM_W]===2))wmShore.push([x,y]);}
+    for(let y=y0+1;y<y1-1;y++)for(let x=x0+1;x<x1-1;x++){if(at(x,y)===1&&(at(x-1,y)===2||at(x+1,y)===2||at(x,y-1)===2||at(x,y+1)===2))wmShore.push([x,y]);
+      if(at(x,y)===2&&(at(x-1,y)===1||at(x+1,y)===1||at(x,y-1)===1||at(x,y+1)===1))R(x,y,1,1,'#a06c48');}   /* the coast is inked */
     // mountains in the north, with snow
     const peak=(cx,by,h,w)=>{for(let y=by-h;y<=by;y++){const k=(y-(by-h))/h,hw=Math.round(w*k);for(let x=cx-hw;x<=cx+hw;x++){const snow=k<(win?.58:.32);R(x,y,1,1,snow?(x<cx?'#ffffff':'#dfe6ee'):(x<cx?'#9a9aa6':'#7d7d8a'));}}};
     wmAt('peaks',()=>{peak(40,46,18,13);peak(58,44,24,16);peak(76,47,15,11);});
@@ -128,10 +138,51 @@ function wmBuild(){
     R(33,108,4,3,'#120f24');R(49,108,4,3,'#120f24');R(40,109,6,7,'#120f24');
     R(29,112,1,5,'#3a2f38');R(56,112,1,5,'#3a2f38');
     if(win){R(30,101,6,1,'#fffdf7');R(49,101,5,1,'#fffdf7');R(54,101,2,1,'#dfe6ee');}   /* snow on the arcade's roof either side of the sign */});
-    // a compass in the sea
-    const cx=184,cy=150;R(cx,cy-6,1,13,'#fffdf7');R(cx-6,cy,13,1,'#fffdf7');R(cx-1,cy-1,3,3,'#e8506c');R(cx,cy-8,1,1,'#fffdf7');
+    // the compass rose: eight points, light and dark halves, north in red
+    disc(cx,cy,15,'#f6ead2');disc(cx,cy,13,'#4796a8');disc(cx,cy,12,'#f6ead2');
+    const point=(ux,uy,len,w,a,b)=>{for(let d=0;d<=len;d++){const h=Math.round(w*(1-d/len));for(let j=-h;j<=h;j++)R(cx+ux*d-uy*j,cy+uy*d+ux*j,1,1,j<0?a:b);}};
+    for(const [ux,uy] of [[1,1],[1,-1],[-1,1],[-1,-1]])for(let d=2;d<8;d++){R(cx+ux*d,cy+uy*d,1,1,'#8a5a36');if(d<5)R(cx+ux*(d+1),cy+uy*d,1,1,'#dab78c');}
+    point(1,0,14,3,'#dab78c','#4a3830');point(-1,0,14,3,'#dab78c','#4a3830');point(0,1,14,3,'#dab78c','#4a3830');point(0,-1,14,3,'#d9483b','#ff8f7f');disc(cx,cy,1,'#fffdf7');
   }finally{X=keep;}
   return c;}
+// where the compass rose lies: in the free sea at the bottom right
+function wmRose(){return [WP.w-WP.l-29,WP.h-WP.t-36];}
+// the sheet was folded: every other fold stands up a little, so its upper and lower edge go up and down
+function wmFold(x){const p=WP.w/WP.folds,k=(x/p)%2;return Math.floor(WM_ZIG*(k<1?k:2-k)+.1);}
+/* wmMask: the printed area, cut out of the picture each frame. wmPaper: what lies over it (paper edge, printed frame, creases, ribbon) */
+function wmSheet(){
+  const mk=()=>{const c=document.createElement('canvas');c.width=WP.w;c.height=WP.h;return c;},keep=X,W=WP.w,B=WP.h-WM_ZIG-4;   /* B: the sheet's height without folds and shadow */
+  wmMask=mk();wmPaper=mk();
+  try{
+    X=wmMask.getContext('2d');for(let x=1;x<W-1;x++)R(x,wmFold(x)+4,1,B-8,'#2a2430');
+    X=wmPaper.getContext('2d');
+    // the edge (Sisi, 25 Dec 2026: "rand doch besser machen"): a calm paper margin with soft corners and one fine printed line that
+    // steps in at the corners round a small dot; no dashes. dx, dy: how far a spot lies inside the sheet
+    const print=(dx,dy)=>dx>=7&&dy>=7&&(dx>=12||dy>=12),ink='#8a5a36';
+    for(let x=0;x<W;x++){const y=wmFold(x),dx=Math.min(x,W-1-x);
+      for(let j=0;j<B;j++){const dy=Math.min(j,B-1-j);if(print(dx,dy)){j=B-1-j>j?B-1-dy:j;continue;}   /* the printed middle stays open: jump to its lower end */
+        if(dx+dy<3)continue;
+        R(x,y+j,1,1,!dx||!dy||dx+dy===3?ink:(dx===5||dx===6)&&(dy===5||dy===6)?ink:print(dx+2,dy+2)&&!print(dx+1,dy+1)?ink:j===B-2||x===W-2?'#d9c4a3':j===1||x===1?'#fffdf7':'#f6ead2');}}
+    // panels turned away from the light are a little darker, the creases are worn light
+    const p=W/WP.folds;X.fillStyle='#2a2430';
+    for(let x=1;x<W-1;x++)if(Math.floor(x/p)%2){X.globalAlpha=.1;X.fillRect(x,wmFold(x)+1,1,B-2);}
+    for(let i=1;i<WP.folds;i++){const x=Math.round(p*i);X.globalAlpha=.22;X.fillStyle='#fffdf7';X.fillRect(x,wmFold(x)+1,1,B-2);}
+    for(let x=1;x<W-1;x++){X.globalAlpha=.18;X.fillStyle='#fffdf7';X.fillRect(x,wmFold(x)+Math.round(B*.62),1,1);X.globalAlpha=.1;X.fillStyle='#2a2430';X.fillRect(x,wmFold(x)+Math.round(B*.62)+1,1,1);}
+    X.globalAlpha=1;
+    // the title ribbon over the upper edge (the word is real text on top)
+    const m=W>>1,y=WM_RB;for(const s of [-1,1])for(let i=0;i<13;i++){const x=m+s*(27+i)-(s<0?1:0),cut=i>8?i-8:0;
+      if(cut){R(x,y+4,1,6-cut,'#b13a4a');R(x,y+11+cut,1,6-cut,'#b13a4a');R(x,y+9-cut,1,1,'#4a3830');R(x,y+11+cut,1,1,'#4a3830');}else R(x,y+4,1,13,'#b13a4a');   /* the notch stays open, the paper shows */
+      R(x,y+4,1,1,'#4a3830');R(x,y+16,1,1,'#4a3830');if(i<5)R(x,y+13,1,3,'#7a2a3a');}
+    R(m-33,y,66,15,'#4a3830');R(m-32,y+1,64,13,'#d9483b');R(m-32,y+1,64,1,'#ff8f7f');R(m-32,y+12,64,2,'#b13a4a');
+  }finally{X=keep;}}
+const WM_RB=1;   /* the ribbon's upper edge */
+// one letter per pixel: a little sailing ship, a whale, the red pin
+const WM_ART={k:'#4a3830',w:'#fffdf7',g:'#cfd6da',r:'#d9483b',l:'#ff8f7f',b:'#8a5a36',d:'#6b4430',u:'#2f7590',s:'#4796a8',i:'#2a2430'};
+const WM_SHIP=['.......rrr.....','.......k.......','....wwwkwww....','...wwwwkwwgg...','...wwwwkwwgg...','....wwwk.gg....','..wwwwwkwwwgg..','..wwwwwkwwwgg..','...wwwwkwwgg...','.......k.......','bb.....k.....bb','bbbbbbbbbbbbbbb','.bdbdbdbdbdbdb.','..ddddddddddd..'];
+const WM_WHALE=['................u..u','.................uu.','...uuuuuuu.......u..','..uuuuuuuuuu....uu..','.uuiuuuuuuuuuuuuuu..','.uuuuuuuuuuuuuuuu...','.uuuuuuuuuuuuuu.....','..ssssssssssss......'];
+const WM_PIN=['..iiiii..','.irlrrri.','irlrrrrri','irrwwwrri','irrwwwrri','irrwwwrri','irrrrrrri','.irrrrri.','..irrri..','...iri...','....i....'];
+function wmArt(a,x,y){a.forEach((q,j)=>{for(let i=0;i<q.length;i++){const c=WM_ART[q[i]];if(c)R(x+i,y+j,1,1,c);}});}
+function wmHere(){return scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='house'&&hroom===5?'cafe':scene==='garden'||scene==='house'?'garden':'';}
 // a soft glow in pixel steps, added on top of the picture
 function wmGlow(x,y,r,col,a){if(a<=.01)return;X.globalCompositeOperation='lighter';X.fillStyle=col;
   for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const d=Math.hypot(dx,dy)/r;if(d>=1)continue;X.globalAlpha=a*Math.ceil((1-d)*(1-d)*4)/4;X.fillRect(x+dx,y+dy,1,1);}
@@ -142,15 +193,19 @@ const WM_ARC=[['.#.','#.#','###','#.#','#.#'],['##.','#.#','##.','#.#','#.#'],['
 const WM_BULBS=(()=>{const b=[];for(let x=36;x<=48;x++)b.push([x,95]);for(let y=96;y<=101;y++)b.push([48,y]);for(let x=47;x>=36;x--)b.push([x,101]);for(let y=100;y>=96;y--)b.push([36,y]);return b;})();
 const WM_FLIES=[[58,58],[128,62],[70,120],[150,104],[132,86],[36,40],[30,88],[156,46],[84,50],[62,134]];
 function wmFrame(){
-  if(!wmBase||wmBaseWin!==winterOn())wmBase=wmBuild();
+  if(!wmBase||wmBaseWin!==winterOn()){wmBase=wmBuild();wmSheet();}
   const t=(performance.now()-wmT0)/1000,keep=X;X=wmX;
   let n=0;try{n=skyState().night;}catch(e){}
   try{
-    X.imageSmoothingEnabled=false;X.drawImage(wmBase,0,0);
+    X.imageSmoothingEnabled=false;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,WP.w,WP.h);X.drawImage(wmBase,0,0);X.translate(WP.l,WP.t);
     // foam comes and goes along the waterline
     for(let i=0;i<wmShore.length;i++)if(Math.sin(t*1.6+i*.61+Math.sin(i*.13)*3)>.8){const [x,y]=wmShore[i];R(x,y,1,1,'#d4eef8');}
     // waves drifting by
-    for(let i=0;i<26;i++){const x=Math.round((i*37+t*4)%(WM_W+20))-10,y=(i*53)%WM_H;if(!wmLand(x,y,1.2)&&!wmIsle(x,y,1.3)&&!wmLand(x+3,y,1.2))R(x,y,3,1,'#86c4ea');}
+    for(let i=0,n=Math.round(WP.w*WP.h/1300);i<n;i++){const x=Math.round((i*37+t*4)%(WP.w+20))-10-WP.l,y=(i*53)%WP.h-WP.t;if(!wmLand(x,y,1.3)&&!wmIsle(x,y,1.3)&&!wmLand(x+3,y,1.3))R(x,y,3,1,'#86c4ea');}
+    // a ship at the bottom left, a whale at the top left (the × lies at the right) where the sheet has room for one
+    {const x=12-WP.l+(WP.w>240?14:0),y=WP.h-WP.t-37+Math.round(Math.sin(t*1.4));wmArt(WM_SHIP,x,y);R(x-1,y+14,6,1,'#d4eef8');R(x+9,y+14,7,1,'#d4eef8');
+      if(WP.w>260){const wx=18-WP.l,wy=18-WP.t+Math.round(Math.sin(t*1.1+2));wmArt(WM_WHALE,wx,wy+14);R(wx+1,wy+22,15,1,'#d4eef8');
+        if(t%5<1.6){R(wx+6,wy+10,1,4,'#d4eef8');R(wx+4,wy+9,2,1,'#d4eef8');R(wx+7,wy+9,2,1,'#d4eef8');R(wx+3,wy+10,1,2,'#d4eef8');R(wx+9,wy+10,1,2,'#d4eef8');}}}
     // the garden fountain splashes, the lake glints now and then
     {const f=Math.floor(t*4)%2;wmAt('garden',()=>{R(86,81,1,1,'#e8f8ff');R(85-f,82+f,1,1,'#bfe6f6');R(87+f,82+f,1,1,'#bfe6f6');});}
     if(Math.floor(t*1.5)%3===0)R(WM_LAKE.x+2,WM_LAKE.y-1,2,1,'#e8f8ff');
@@ -176,13 +231,13 @@ function wmFrame(){
     // smoke from the cottage chimney
     wmAt('garden',()=>{for(let i=0;i<3;i++){const k=((t*.35+i/3)%1);X.globalAlpha=.7*(1-k);R(Math.round(72+k*4),Math.round(64-k*10),2,2,'#f2f2f6');}X.globalAlpha=1;});
     // gulls over the sea by day
-    if(n<.5)for(let i=0;i<2;i++){const x=Math.round((t*7+i*140)%(WM_W+30))-15,y=Math.round(12+i*120+Math.sin(t*.9+i*2)*3),u=Math.floor(t*3+i)%2?-1:1;
+    if(n<.5)for(let i=0;i<2;i++){const x=Math.round((t*7+i*140)%(WP.w+30))-15-WP.l,y=Math.round(12+i*120+Math.sin(t*.9+i*2)*3),u=Math.floor(t*3+i)%2?-1:1;
       R(x-2,y+u,1,1,'#fffdf7');R(x-1,y,3,1,'#fffdf7');R(x+2,y+u,1,1,'#fffdf7');}
     // two clouds drift over, their shadows on the ground below
-    [[0,20,1],[150,142,.75]].forEach(([o,cy,s])=>{const x=Math.round((t*1.6*s+o)%(WM_W+60))-30;
+    [[0,20,1],[150,142,.75]].forEach(([o,cy,s])=>{const x=Math.round((t*1.6*s+o)%(WP.w+60))-30-WP.l;
       X.globalAlpha=.13;wmCloud(x+5,cy+9,'#1a2a40','#1a2a40');X.globalAlpha=.94;wmCloud(x,cy,'#fffdf7','#dfe6ee');X.globalAlpha=1;});
     // night falls over the map as it does in the garden
-    if(n>.02){X.globalAlpha=.55*n;R(0,0,WM_W,WM_H,'#0e1330');X.globalAlpha=1;}
+    if(n>.02){X.globalAlpha=.55*n;R(-WP.l,-WP.t,WP.w,WP.h,'#0e1330');X.globalAlpha=1;}
     // the lights, drawn after the dark so they stay bright
     if(!BURGER_OFF){for(const x of [197,200,218,221])R(x,52,2,4,'#ffd23f');   /* the burger kiosk lit */
     R(198,58,24,1,'#f2d16b');R(200,63,2,3,'#d9483b');R(203,62,2,4,'#ffd23f');
@@ -203,32 +258,38 @@ function wmFrame(){
       wmAt('cafe',()=>{lit(9,12,3,2);lit(15,12,3,3);lit(21,12,7,2);wmGlow(18,13,9,'#ffb347',.26*n);});   // Café Puck lit up
       // fireflies over the meadows
       if(!winterOn())WM_FLIES.forEach(([fx,fy],i)=>{if(Math.sin(t*1.3+i*2.1)<.2)return;const x=Math.round(fx+Math.sin(t*.5+i)*3),y=Math.round(fy+Math.cos(t*.4+i*1.7)*2);X.globalAlpha=n;R(x,y,1,1,'#eaff8a');X.globalAlpha=1;});}
+    // cut to the sheet, the paper over it, its shadow on the ground under it
+    X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='destination-in';X.drawImage(wmMask,0,0);X.globalCompositeOperation='source-over';X.drawImage(wmPaper,0,0);
+    X.globalCompositeOperation='destination-over';X.globalAlpha=.3;for(let x=3;x<WP.w;x++)R(x,wmFold(x)+4,1,WP.h-WM_ZIG-4,'#2a2430');X.globalAlpha=1;X.globalCompositeOperation='source-over';
+    const p=WM_PLACES.find(q=>q.k===wmHere());if(p&&p.pin)wmArt(WM_PIN,WP.l+p.pin[0]-4,WP.t+p.pin[1]-10-(Math.floor(t*2)%2));
   }finally{X=keep;}
 }
 function wmLayout(){
-  const dpr=devicePixelRatio||1,bw=Math.max(200,wmBox.clientWidth),bh=Math.max(140,innerHeight*.7);
-  // the biggest whole-number enlargement that fits the box (in screen pixels), so every map pixel is the same size
-  const k=Math.max(1,Math.floor(Math.min(bw*dpr/WM_W,bh*dpr/WM_H)));wmScale=k/dpr;
-  wmStage.style.width=(WM_W*wmScale)+'px';wmStage.style.height=(WM_H*wmScale)+'px';
-  wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
+  const dpr=devicePixelRatio||1,bw=(innerWidth-12)*dpr,bh=(innerHeight-SAT-SAB-20)*dpr,nw=WM_W+16,nh=WM_H+37;
+  // the biggest whole-number enlargement the sheet fits in (in screen pixels), then as much sea round the land as there is room for
+  const k=Math.max(1,Math.floor(Math.min(bw/nw,bh/nh))),w=Math.max(nw,Math.min(300,Math.floor(bw/k))),h=Math.max(nh,Math.min(256,Math.floor(bh/k)));wmScale=k/dpr;
+  if(w!==WP.w||h!==WP.h){WP.w=w;WP.h=h;WP.l=(w-WM_W)>>1;WP.t=20+Math.round((h-nh)*.45);WP.folds=w>250?6:4;wmCv.width=w;wmCv.height=h;wmCv.dataset.at=WP.l+' '+WP.t;/* where the land starts, for the tests */wmBase=null;}
+  wmStage.style.width=wmCv.style.width=(w*wmScale)+'px';wmStage.style.height=wmCv.style.height=(h*wmScale)+'px';
+  const cl=wmStage.querySelector('#wmClose');cl.style.top=cl.style.right=Math.round(13*wmScale)+'px';   /* inside the printed line, clear of the corner */
+  const h2=wmStage.querySelector('h2');h2.style.top=(WM_RB*wmScale)+'px';h2.style.height=h2.style.lineHeight=(14*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
-    const w=el.offsetWidth;el.style.left=Math.round(p.k==='burger'?Math.min(p.x*wmScale-w/2, WM_W*wmScale-w-4):p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.y*wmScale)+'px';});}
+    el.style.left=Math.round((WP.l+p.x)*wmScale-el.offsetWidth/2)+'px';el.style.top=Math.round((WP.t+p.y)*wmScale)+'px';});}
 function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
-  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='house'&&hroom===5?'cafe':scene==='garden'||scene==='house'?'garden':'';
+  const here=wmHere();
   WM_PLACES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
     const n=document.createElement('span');n.className='wn';n.textContent=p.n;b.appendChild(n);
     if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}
     else{const c=wmPeople(p.k);if(c>0){const o=document.createElement('span');o.className='wo';o.textContent=c;o.title=c+' here now';b.appendChild(o);}}
-    if(here===p.k){const y=document.createElement('span');y.className='wy';y.textContent='you';b.appendChild(y);}
+    if(here===p.k)b.setAttribute('aria-current','location');
     b.onclick=()=>{if(p.soon){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');try{Sfx.err();}catch(e){}return;}closeWorldMap();if(here!==p.k||scene==='house')p.go();};
     wmStage.appendChild(b);});
   wmLayout();}
 // tapping the drawn map near a place counts too
-wmCv.addEventListener('click',e=>{const r=wmCv.getBoundingClientRect(),x=(e.clientX-r.left)/wmScale,y=(e.clientY-r.top)/wmScale;
+wmCv.addEventListener('click',e=>{const r=wmCv.getBoundingClientRect(),x=(e.clientX-r.left)/wmScale-WP.l,y=(e.clientY-r.top)/wmScale-WP.t;
   const p=WM_PLACES.filter(q=>!q.soon).map(q=>{const [ax,ay]=q.at||[q.x,q.y];return {q,d:Math.hypot(ax-x,ay-y)};}).sort((a,b)=>a.d-b.d)[0];
   if(p&&p.d<26){closeWorldMap();p.q.go();}});
 function openWorldMap(){wmM.classList.add('show');wmRender();wmFrame();clearInterval(wmTimer);wmTimer=setInterval(()=>{if(!wmM.classList.contains('show')){clearInterval(wmTimer);return;}wmFrame();},120);
   try{Sfx.paper(1);}catch(e){}setTimeout(()=>{const f=wmStage.querySelector('.wml.here')||wmStage.querySelector('.wml:not(.soon)');if(f&&!matchMedia('(hover:none)').matches)f.focus({preventScroll:true});},60);}
-addEventListener('resize',()=>{if(wmM.classList.contains('show'))wmLayout();});
+addEventListener('resize',()=>{if(wmM.classList.contains('show')){wmLayout();wmFrame();}});

@@ -227,6 +227,14 @@ def menu_and_cottage(pw, chk, device):
         c.enter()
         c.menu()
         chk("map lists Garden, no Idea Island", seen(c.btn("Garden", exact=False)) and not seen(c.btn("Idea Island", exact=False)) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")))
+        # the map is the sheet itself (Sisi, 25 Dec 2026: no beige card round it): it fits the screen, marks where you are, and the drawing takes taps
+        pg.wait_for_timeout(500); B = pg.locator("#wmCv").bounding_box(); V = pg.viewport_size; N = pg.locator(".wml[data-k=garden]").bounding_box()
+        chk("the map sheet fits the screen, no card round it", B["x"] >= 0 and B["y"] >= 0 and B["x"] + B["width"] <= V["width"] and B["y"] + B["height"] <= V["height"] and pg.locator("#wmM .panel").count() == 0, str((B, V)))
+        chk("every name lies on the sheet", pg.evaluate("()=>{const b=document.querySelector('#wmCv').getBoundingClientRect();return [...document.querySelectorAll('.wml')].every(e=>{const r=e.getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=b.top&&r.bottom<=b.bottom})}"))
+        chk("the map marks the garden as the place you are in", pg.locator(".wml[aria-current]").count() == 1 and pg.locator(".wml[data-k=garden][aria-current]").count() == 1)
+        c.point(N["x"] + N["width"] / 2, N["y"] - 12); pg.wait_for_timeout(1500)
+        chk("a tap on the drawn garden closes the map and goes there", pg.locator("#wmM.show").count() == 0 and pg.evaluate("()=>window.__sceneNow()") == 'garden')
+        c.menu()
         c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
         chk("map: Garden goes back to a garden", pg.evaluate("()=>window.__sceneNow&&window.__sceneNow()") == 'garden')   # the view may open on the farm, below the title
         # the cottage is entered through its door; jump in directly to check what is inside
@@ -4017,11 +4025,11 @@ def map_winter(pw, chk, device):
             c.enter(); pg.wait_for_timeout(600); c.menu()
             ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
-            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d');
-              const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
+            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),[ol,ot]=document.getElementById('wmCv').dataset.at.split(' ').map(Number);
+              const p=(a,b)=>Array.from(x.getImageData(ol+a,ot+b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(28,46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
+              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(ol+28,ot+46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
