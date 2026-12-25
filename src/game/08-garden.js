@@ -242,7 +242,7 @@ window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 /* the alpaca answers a tap only where it is in front (20 Dec 2026): it grazes in the plant meadow, and a friend or a plant
    standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
-function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
+function alpBehindTap(lx,ly){const pt=petHit(lx,ly);if(pt&&pt.y>=alp.y||petGiftAt(lx,ly))return true;const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
   const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
 function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
   if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
@@ -278,6 +278,7 @@ function gardenDown(e){
   if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
+  if(!moving&&petTap(lx,ly))return;   /* your animals and what they brought (10-pets.js) */
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
@@ -289,7 +290,7 @@ function gardenDown(e){
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
-  if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
+  if(bucketAt(lx,ly)){goBucket();return;}   /* Rain Catch (10-rain.js) */
   if(grillAt(lx,ly)){goGrill();return;}
   if(onPondTap(lx,ly)){goFish();return;}
   if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
@@ -627,7 +628,7 @@ const gardensM=document.getElementById('gardens');
 document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);fbFindClear();renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
-function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
+function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
   if(typeof closeModal==='function')document.querySelectorAll('.modal.show').forEach(closeModal);}   // anything not listed above (groups, the world map, …)
 
 /* ================= gardens (visiting) ================= */

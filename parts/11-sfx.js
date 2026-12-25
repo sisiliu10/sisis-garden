@@ -1,4 +1,4 @@
-/*08acb4be1b*/
+/*07aebfc7d3*/
 
 
 const UiCue=(()=>{
@@ -211,6 +211,12 @@ function woof(){const c=ready();if(!c)return;const t0=c.currentTime+.01;[[0,1],[
 o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(260,t+.09);lp.type='lowpass';lp.frequency.value=1400;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09*v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.12);
 o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13);});}
 
+function pet(k){const c=ready();if(!c)return;const t0=c.currentTime+.01;({kitty:[[0,.34,560,820,480,7,.05]],hen:[[0,.07,430,520,380,0,.06],[.13,.07,430,520,380,0,.06],[.27,.16,480,760,420,0,.07]],lamb:[[0,.42,400,430,350,16,.06]]}[k]||[]).forEach(([dt,d,a,b,e,wob,v])=>{
+const t=t0+dt,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(a,t);o.frequency.linearRampToValueAtTime(b,t+d*.35);o.frequency.exponentialRampToValueAtTime(e,t+d);
+if(wob){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=wob;lg.gain.value=a*(wob>10?.06:.02);l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d+.02);}
+lp.type='lowpass';lp.frequency.value=1500;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);});}
+
 function coin(big){if(typeof Cue!=='undefined'){UiCue.cue('success',{emphasis:big?'strong':'subtle'},2);return;}const c=ready();if(!c)return;const t0=c.currentTime+.01;(big?[988,1319,1976]:[988,1319]).forEach((f,i)=>{const t=t0+i*.07,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;
 g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+(i===(big?2:1)?.28:.08));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3);});}
 
@@ -290,6 +296,6 @@ function pluck(){const c=ready();if(!c)return;const t=c.currentTime+.005;
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
 {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
 g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-return {pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
