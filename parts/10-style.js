@@ -1,4 +1,4 @@
-/*b435f994e4*/
+/*2adcf46d8a*/
 
 
 
@@ -1368,34 +1368,19 @@ R(u-6*d-1,v-1+Math.round(Math.sin(t*5+i)),3,3,'#fffdf7'); /*palette:off*/
 }
 
 
-function zhPanda(x,y,d,f,t,sleep,happy,mounted){
-const ink='#2a2430',k='#2d2d35',w='#fffdf7',sh='#cfd6da',pk='#f4a7b9';
-const p=(a,b,h,l,c)=>R(x+(d>0?a:1-a-h),y+b,h,l,c);
-if(sleep){
-ell(x,y,12,2,'rgba(33,62,35,.26)');
-ell(x-1,y-5,11,5,ink);ell(x-1,y-5,10,4,w);ell(x-1,y-3,9,2,sh);
-p(-10,-5,5,5,ink);p(2,-8,3,8,ink);
-ell(x+d*8,y-5,6,4,ink);ell(x+d*8,y-5,5,3,w);p(4,-10,3,2,ink);p(10,-10,3,2,ink);
-p(6,-6,2,1,ink);p(10,-6,2,1,ink);p(13,-4,1,1,ink);p(6,-1,5,2,ink);
-const z=Math.floor(t*1.5)%3;p(13+z,-14-z*2,2,1,'#9fc4ef');
-return;
-}
-const hop=happy?Math.round(2*Math.abs(Math.sin(t*9))):0;
-ell(x,y,11,2,'rgba(33,62,35,.26)');y-=hop;
 
-for(const [a,ph] of [[-8,1],[-5,-1],[3,-1],[6,1]]){
-const st=f?(f===1?ph:-ph):0;p(a+st,-6,3,6,ink);p(a+st,-1,3,1,k);
+const ZH_PANDA_PX={c:{"o": "#2a2430", "k": "#2d2d35", "h": "#2d2d35", "w": "#fffdf7", "s": "#cfd6da", "p": "#f4a7b9", "e": "#ffffff"},n:'................ooo......ooo...|...............ohkko....ohkko..|..............ohkkkooooookkkko.|..............okkoowwwwwwookko.|..............okowwwwwwwwwwoko.|...............owwwwwwwwwwwwo..|..............owwwwwwwwwwwwwwo.|.......oooooooowwwwwwwwwwwwwwo.|.....oowwwwwwkowwwkkwwwwkkwwwo.|...oowwwwwwwwowwwkkewwwwkekwwwo|..owwwwwwwwwwkowwkkkwwwwkkkwwo.|..okkkkwwwwwwkowwkkkwwwwkkkwwo.|.ohkkkkkwwwwwkowppwwwoowwwwppo.|.okkkkkkwwwwwkkowwwwwowwwwwwo..|.okkkkkkwwwwwkkkosssssssssso...|.okkkkkkwwwwwkkkkoossssssoo....|.okkkkkkssssskkkkksoooooo......|..okkkkkksssskkkkko............|..okkkkkksssskkkkko............|..okkkkkkooookkkkko............|..okkkkoo...okkkko.............|...oooo......oooo..............',w1:'................ooo......ooo...|...............ohkko....ohkko..|..............ohkkkooooookkkko.|..............okkoowwwwwwookko.|..............okowwwwwwwwwwoko.|...............owwwwwwwwwwwwo..|..............owwwwwwwwwwwwwwo.|.......oooooooowwwwwwwwwwwwwwo.|.....oowwwwwwkowwwkkwwwwkkwwwo.|...oowwwwwwwwowwwkkewwwwkekwwwo|..owwwwwwwwwwkowwkkkwwwwkkkwwo.|..okkkkwwwwwwkowwkkkwwwwkkkwwo.|.ohkkkkkwwwwwkowppwwwoowwwwppo.|.okkkkkkwwwwwkkowwwwwowwwwwwo..|.okkkkkkwwwwwkkkosssssssssso...|.okkkkkkwwwwwkkkkoossssssoo....|.okkkkkkssssskkkkksoooooo......|..okkkkkksssskkkkko............|..okkkkkksssskkkkko............|..okkkkkkooookkkkko............|...oooooo...okkkko.............|.............oooo..............',w2:'................ooo......ooo...|...............ohkko....ohkko..|..............ohkkkooooookkkko.|..............okkoowwwwwwookko.|..............okowwwwwwwwwwoko.|...............owwwwwwwwwwwwo..|..............owwwwwwwwwwwwwwo.|.......oooooooowwwwwwwwwwwwwwo.|.....oowwwwwwkowwwkkwwwwkkwwwo.|...oowwwwwwwwowwwkkewwwwkekwwwo|..owwwwwwwwwwkowwkkkwwwwkkkwwo.|..okkkkwwwwwwkowwkkkwwwwkkkwwo.|.ohkkkkkwwwwwkowppwwwoowwwwppo.|.okkkkkkwwwwwkkowwwwwowwwwwwo..|.okkkkkkwwwwwkkkosssssssssso...|.okkkkkkwwwwwkkkkoossssssoo....|.okkkkkkssssskkkkksoooooo......|..okkkkkksssskkkkko............|..okkkkkksssskkkkko............|..okkkkkkooookkkkko............|..okkkkoo....ooooo.............|...oooo........................',z:'................ooo......ooo...|...............ohkko....ohkko..|..............ohkkkooooookkkko.|..............okkoowwwwwwookko.|..............okowwwwwwwwwwoko.|...............owwwwwwwwwwwwo..|..............owwwwwwwwwwwwwwo.|.......oooooooowwwwwwwwwwwwwwo.|.....oowwwwwwkowwwwwwwwwwwwwwo.|...oowwwwwwwwowwwwwwwwwwwwwwwwo|..owwwwwwwwwwkowwooowwwwooowwo.|..okkkkwwwwwwkowwwwwwwwwwwwwwo.|.ohkkkkkwwwwwkowppwwwoowwwwppo.|.okkkkkkwwwwwkkowwwwwowwwwwwo..|.okkkkkkwwwwwkkkosssssssssso...|.okkkkkkwwwwwkkkkoossssssoo....|.okkkkkkssssskkkkksoooooo......|..okkkkkksssskkkkko............|..okkkkkksssskkkkko............|..okkkkkkooookkkkko............|..okkkkoo...okkkko.............|...oooo......oooo..............'};
+const ZH_PANDA_CV={};
+function zhPandaCv(k,flip){
+const key=k+(flip?'l':'');if(ZH_PANDA_CV[key])return ZH_PANDA_CV[key];
+const rows=ZH_PANDA_PX[k].split('|'),w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=rows.length;const x=c.getContext('2d');
+rows.forEach((r,v)=>{for(let u=0;u<w;u++){const ch=r[u];if(ch!=='.'){x.fillStyle=ZH_PANDA_PX.c[ch];x.fillRect(flip?w-1-u:u,v,1,1);}}});
+return ZH_PANDA_CV[key]=c;
 }
-ell(x-1,y-10,10,6,ink);ell(x-1,y-10,9,5,w);ell(x-1,y-7,8,2,sh);
-p(-11,-13,2,2,w);p(-12,-12,1,1,ink);
-p(-9,-8,4,3,ink);p(0,-16,4,11,ink);p(1,-16,2,1,'#2d2d35');
-const hx=11,hy=mounted?-15:-14;
-ell(x+d*hx,y+hy,7,5,ink);ell(x+d*hx,y+hy,6,4,w);ell(x+d*hx,y+hy+2,5,2,w);
-p(hx-6,hy-6,4,3,ink);p(hx+3,hy-6,4,3,ink);p(hx-5,hy-5,2,1,k);
-p(hx-3,hy-2,3,3,ink);p(hx+2,hy-2,3,3,ink);
-if(t%4>3.86){p(hx-2,hy,2,1,w);p(hx+3,hy,2,1,w);}else{p(hx-2,hy-1,1,1,w);p(hx+3,hy-1,1,1,w);}
-p(hx,hy+2,2,1,ink);p(hx-5,hy+1,2,1,pk);p(hx+5,hy+1,2,1,pk);
-if(!mounted&&!f)p(hx+6,hy+3,1,4,'#4f9e43'),p(hx+7,hy+2,2,1,'#84bc52');
+function zhPanda(x,y,d,f,t,sleep,happy,mounted){
+const k=sleep?'z':f===1?'w1':f===2?'w2':'n',c=zhPandaCv(k,d<0),hop=happy?Math.round(2*Math.abs(Math.sin(t*9))):0;
+ell(x,y,12,2,'rgba(33,62,35,.26)');
+X.drawImage(c,d<0?x-c.width+15:x-15,y-c.height+1-hop);
 }
 function zhCrane(x,y,d,f,t,sleep,happy,mounted){
 const ink='#2a2430',w='#fffdf7',shade='#cfd6da',gold='#dfa868';
