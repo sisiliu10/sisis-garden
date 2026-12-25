@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: sechs eigene Tiere (live)
+- Andrés Wunsch "Würde gerne mehr Tiere haben können", Sisi: "Pls implement this", dann "Yes" zu allen sechs Entwürfen. Im Garten-Katalog gibt es das Kapitel "Animals": Puppy 400, Cat 350, Hen 500 (mit Küken), Bunny 300, Lamb 800, Hedgehog 250.
+- Der Welpe läuft dir nach, die Katze döst und setzt sich zu dir, der Igel schläft am Tag. Antippen: Hüpfer und Herz. Halten und ziehen: dort wohnt es, oder ab in die Store-Kiste.
+- Geschenke liegen neben dem Tier: 5 Münzen, 1 Ei (neu, bringt 10) oder 2 Beeren am Tag, 3 Wolle oder ein freier Samen alle drei Tage. Freunde sehen und streicheln die Tiere, die Geschenke sind nur für dich.
+- Annahmen: höchstens zwei Tiere draußen, sonst wird es voll; kommt ein drittes, geht das älteste in die Kiste. Preise und Geschenke sind mein Vorschlag, Sisi hat sie auf dem Auswahlbild gesehen. Die alte Katze aus der 7-Tage-Serie bleibt, wie sie ist.
+
 ## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (live)
 - Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
 - Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, der nächste weckt ihn.

@@ -1,4 +1,4 @@
-/*5e806fd3e0*/
+/*85b87cb467*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -242,7 +242,7 @@ window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 
 
-function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
+function alpBehindTap(lx,ly){const pt=petHit(lx,ly);if(pt&&pt.y>=alp.y||petGiftAt(lx,ly))return true;const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
 const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
 function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
 if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
@@ -278,6 +278,7 @@ if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;
 if(pbTap(lx,ly))return;
 if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}
 if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}
+if(!moving&&petTap(lx,ly))return;
 if(!moving&&tracTap(lx,ly))return;
 if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;
 if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;
