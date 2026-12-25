@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10428],["09-cuelume.js",10514],["09-sound.js",12566],["10-play.js",12907],["10-fish.js",13530],["10-dogsheet.js",13980],["10-shiba.js",13982],["10-coins.js",14041],["10-paths.js",14971],["10-potion.js",15101],["10-car.js",15373],["10-toys.js",15745],["10-zoo.js",15925],["10-whimsy.js",16334],["10-veg.js",16697],["10-gift.js",17824],["10-hearts.js",17884],["10-letter.js",17950],["10-postbird.js",18145],["10-travel.js",18213],["10-flora.js",18405],["10-lawn.js",18608],["10-alpaca.js",18756],["03-barn.js",18987],["10-folk.js",19201],["10-town.js",19242],["10-serve.js",19381],["10-burger.js",19667],["10-house.js",21164],["10-style.js",21486],["10-safari.js",23078],["10-cave.js",23364],["10-arcade.js",23606],["10-bee.js",23817],["10-crush.js",24007],["10-twofold.js",24211],["10-claw.js",24514],["10-booth.js",24699],["10-coop.js",24846],["10-egg.js",25287],["10-hive.js",25399],["11-sfx.js",25552],["12-compost-chat.js",25847],["12-safety.js",26010],["12-pinboard.js",26100],["12-records.js",26179],["12-polish.js",26223],["12-likes.js",26400],["12-levels.js",26523],["12-juice.js",26647],["12-portal.js",26867],["12-first.js",26956],["13-loop.js",27080]],"gl":3,"b":30374};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10151],["08-ideas.js",10428],["09-cuelume.js",10514],["09-sound.js",12566],["10-play.js",12907],["10-fish.js",13530],["10-dogsheet.js",13980],["10-shiba.js",13982],["10-coins.js",14041],["10-paths.js",14971],["10-potion.js",15101],["10-car.js",15373],["10-toys.js",15745],["10-zoo.js",15925],["10-whimsy.js",16334],["10-veg.js",16697],["10-gift.js",17824],["10-hearts.js",17884],["10-letter.js",17950],["10-postbird.js",18145],["10-travel.js",18213],["10-flora.js",18405],["10-lawn.js",18608],["10-alpaca.js",18756],["03-barn.js",18987],["10-folk.js",19201],["10-town.js",19242],["10-serve.js",19381],["10-burger.js",19667],["10-house.js",21164],["10-style.js",21486],["10-safari.js",23078],["10-cave.js",23373],["10-arcade.js",23615],["10-bee.js",23826],["10-crush.js",24016],["10-twofold.js",24220],["10-claw.js",24523],["10-booth.js",24708],["10-coop.js",24855],["10-egg.js",25296],["10-hive.js",25408],["11-sfx.js",25561],["12-compost-chat.js",25856],["12-safety.js",26019],["12-pinboard.js",26109],["12-records.js",26188],["12-polish.js",26232],["12-likes.js",26409],["12-levels.js",26532],["12-juice.js",26656],["12-portal.js",26876],["12-first.js",26965],["13-loop.js",27089]],"gl":3,"b":30383};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798194373',
+      release: 'garden@1798196432',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798194373'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798196432'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -15921,7 +15921,7 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:gsty().id==='gssafari'?10:9;
+  const saf=gsty().id==='gssafari',front=pass?(saf?-dir:dir*2):saf?-dir*5:-dir,back=-dir*(saf?11:6),sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:saf?16:9;
   drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
   if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
@@ -25879,21 +25879,30 @@ function svBaobab(w,h,seed){const r=rng(seed),B=h-2,P=SVC.bao,cx=Math.round(w*.4
 });}
 
 /* ---------- the animals ---------- */
-/* the little elephant: Mochi's size, blocks, saddle cloth and feet (drawAlpaca), so it belongs to the same family. ph: 0 standing,
-   1-2 walking; lie: asleep, legs folded, head low, eye shut */
-function svBuddy(ph,lie){const c=document.createElement('canvas');c.width=48;c.height=34;const q=c.getContext('2d'),f=lie?0:ph,C=mix('#9f9ca2','#cfd6da',.4),L='#cfd6da',D='#9f9ca2',O='#2a2430',k='#f4a7b9',dy=lie?5:0,hy=lie?9:0;
-  const r=(u,v,w,h,col)=>{q.fillStyle=col;q.fillRect(23+u,33+v,w,h);},p=(u,v,w,h,col)=>r(u,v+dy,w,h,col),n=(u,v,w,h,col)=>r(u,v+hy,w,h,col);
-  if(lie){r(-9,-2,7,2,D);r(2,-2,7,2,D);r(-3,-1,1,1,'#f6ead2');r(8,-1,1,1,'#f6ead2');}
-  else [-8,-3,2,6].forEach((a,i)=>{const l=f&&i%2===f-1?1:0;r(a,-7,4,7-l,i%2?C:D);r(a,-1-l,4,1,'#f6ead2');});
-  p(-12,-14,2,5,D);p(-13,-10,2,2,'#4a3830');
-  p(-10,-16,20,10,C);p(-9,-17,17,1,L);p(-11,-14,1,6,C);p(-9,-6,18,1,D);
-  p(-6,-17,8,4,'#e8506c');p(-6,-14,8,1,'#ffd23f');p(-6,-13,1,2,'#ffd23f');p(1,-13,1,2,'#ffd23f');p(-3,-13,1,1,'#ffd23f');
-  n(6,-27,10,12,C);n(7,-28,8,1,L);n(16,-25,1,8,C);n(9,-29,3,1,D);
-  n(2,-26,7,10,D);n(1,-24,1,6,D);n(3,-27,5,1,D);n(3,-25,5,8,mix(k,L,.45));n(4,-24,3,6,k);
-  if(lie){n(15,-20,4,3,C);n(16,-17,4,6,C);n(18,-11,4,2,C);n(16,-15,4,1,D);}
-  else{n(15,-20,4,3,C);n(16,-17,4,5,C);n(17,-12,3,3,C);n(19,-10,3,2,C);n(21,-12,1,2,D);n(16,-15,4,1,D);n(17,-12,3,1,D);}
-  if(lie)n(12,-22,3,1,O);else n(13,-24,1,2,O);n(12,-20,2,1,k);n(13,-17,2,2,'#fffdf7');
-  return c;}
+/* the little elephant (Sisi, 25 Dec 2026: "nicer"): a round calf in Mochi's size: big head, big soft ear, curled trunk, saddle cloth with
+   a gold hem. ph: 0 standing, 1-2 walking; lie: asleep, legs folded, head low, eye shut */
+const SV_EL=[mix('#9f9ca2','#6a3aa0',.42),mix('#9f9ca2','#8fa0d6',.4),mix('#cfd6da','#8fa0d6',.42),mix('#cfd6da','#c9a6e8',.22),mix('#cfd6da','#fffdf7',.6)];
+function svBuddy(ph,lie){return svPix(48,36,mix('#4a3830','#6a3aa0',.3),A=>{const E=SV_EL,F=E.slice(0,3),O='#2a2430',f=lie?0:ph,dy=lie?5:0,hy=lie?9:0;
+  const leg=(x,y,P,up)=>{A.limb(x,y,2.5,x,31.5-up,2.4,P);A.rect(x-2,34-up,5,1,P[0]);A.set(x-1,33-up,E[4]);A.set(x+1,33-up,E[4]);for(let k=-3;k<4;k++){A.set(x+k,35-up,null);}};
+  if(!lie){const F=[E[0],E[0],E[1]];leg(13,26,F,f===2?1:0);leg(27,26,F,f===1?1:0);}
+  A.limb(8,18+dy,.6,5,23+dy,.6,F);A.rect(4,24+dy,2,2,'#6b4430');
+  A.ell(18,20.5+dy,11.5,lie?8:8.6,E,{b:.12});
+  if(lie){A.limb(11,32,2.2,16,32.4,2,E,{ol:E[0]});A.limb(25,32,2.2,30,32.4,2,E,{ol:E[0]});}
+  else{leg(10,27,E,f===1?1:0);leg(23,27,E,f===2?1:0);}
+  /* cloth: follows the round back */
+  for(let x=12;x<=21;x++){const top=Math.round(20.5+dy-(lie?8:8.6)*Math.sqrt(1-Math.pow((x-18)/11.5,2)))-1;A.rect(x,top,1,8,x<14?'#e8506c':'#e8506c');A.set(x,top+8,'#ffd23f');if(x%2)A.set(x,top+9,'#ffd23f');A.set(x,top,'#f4a7b9');}
+  /* trunk, then the big round head over it */
+  if(lie)A.curve([[36,19+hy,2.8],[39,22+hy,2.3],[42,24+hy,1.7],[45,23+hy,1.2]],E,{b:.1});
+  else A.curve([[37,17,2.9],[39.5,21,2.4],[40,25,2],[42,27.4,1.6],[44.6,25.6,1.2]],E,{b:.1});
+  A.ell(32,13.5+hy,8,7.6,E,{b:.2});
+  A.set(31,5+hy,E[1]);A.set(33,5+hy,E[1]);
+  /* ear */
+  A.ell(25.5,14.5+hy,5.6,7,E,{ol:E[0],b:.1});A.ell(25.3,15+hy,3.4,4.8,['#eba3bb','#f4a7b9','#f4a7b9','#f4a7b9',mix('#f4a7b9','#fde4d0',.5)]);
+  /* face */
+  if(lie){A.set(34,14+hy,O);A.rect(35,15+hy,2,1,O);A.set(37,14+hy,O);}
+  else{A.rect(35,12,2,3,O);A.set(35,12,'#fffdf7');}
+  A.rect(33,17+hy,2,1,'#f4a7b9');
+  A.rect(36,20+hy,2,2,'#fffdf7');A.set(38,22+hy,'#fffdf7');});}
 function svFlamingo(m){const P=['#c96f6f','#eba3bb','#f4a7b9','#fde4d0'],D=m?[
 "......................","......................","......................","......................","......................",
 "...............22.....","..............2112....","..............2..2....","....2222.....22..2....","..222233222.22...2....",".2222333322222...2....","122222222222.....2....","11122222221......2....","..111111111......2....","...11111........22....","...0...0.......222....","...0...0.......22k....","...0...0........kk....","...0...0..............","...0...0..............","...0...0..............","...0...0.............."]:[
@@ -30369,7 +30378,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798194373"></script>
+<script src="config.js?v=1798196432"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30544,7 +30553,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 11:26';
+  const BUILD = '25.12. 12:00';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31550,7 +31559,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 11:26';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 12:00';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
