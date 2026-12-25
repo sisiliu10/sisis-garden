@@ -2262,3 +2262,36 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 .arnames[hidden]{display:none}
 .arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#c9a6e8}
 .arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #e8506c}
+
+/* ---- Bee Flight on the whole screen (10-bee.js, Sisi, 25 Dec 2026): the game runs to every edge, only points, × and one card on top ---- */
+.arccard{display:contents}.arcnum{display:none}
+#arcM.full{padding:0;background:#9fc4ef;user-select:none;-webkit-user-select:none}
+#arcM.full .arcp{width:100%;height:100%;max-height:none;padding:0;background:none;border:0;box-shadow:none;overflow:hidden}
+#arcM.full #arcCv,#arcM.full #arcCv:focus-visible{position:absolute;left:0;top:0;max-width:none;border:0;box-shadow:none;background:none;aspect-ratio:auto}
+#arcM.full .arctop{position:absolute;inset:calc(var(--sat,0px) + 10px) 12px auto;margin:0;z-index:2;pointer-events:none}
+#arcM.full .arcx{pointer-events:auto;width:44px!important;height:44px;padding:0!important;font-size:34px;line-height:1;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);text-decoration:none;background:#f6ead2!important;color:#2a2430!important}
+#arcM.full .arct{position:absolute;left:0;right:0;top:clamp(48px,15vh,150px);text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:clamp(46px,14vw,84px);line-height:1;letter-spacing:1px;color:#ffd23f;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 7px #2a2430}
+#arcM.full:not([data-st=idle]) .arct{display:none}
+#arcM.full[data-st=play] .arcnum{display:block;position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 58px);z-index:1;text-align:center;pointer-events:none;font-weight:700;font-size:56px;line-height:1;color:#fffdf7;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
+.arcnum[data-live]:not([data-live=''])::after{content:attr(data-live);display:block;margin-top:8px;font-size:18px;line-height:22px;color:#b8e0a8;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430}
+.arcnum.pop{animation:arcpop .18s steps(3)}@keyframes arcpop{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.arcnum.pop{animation:none}}
+#arcM.full .arccard{display:block;position:absolute;left:0;right:0;margin:0 auto;width:min(300px,calc(100% - 48px));box-sizing:border-box;padding:16px 16px 18px;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+#arcM.full[data-st=idle] .arccard{bottom:calc(var(--sab,0px) + 2px)}
+#arcM.full[data-st=over] .arccard{top:24vh;max-height:66vh;overflow:auto}
+#arcM.full[data-st=play] .arccard{display:none}
+#arcM.full[data-st=idle].alone .arccard{background:none;border-image:none;clip-path:none}
+#arcM.full .arcsub,#arcM.full .arclive,#arcM.full .arcboard .hint,#arcM.full.alone .arcboard{display:none}
+#arcM.full .arcmsg{margin:0 0 12px;word-spacing:4px;min-height:0;color:#2a2430;font-size:20px;line-height:24px;display:flex;flex-direction:column;align-items:center}#arcM.full .arcmsg:empty{display:none}
+#arcM.full[data-st=idle].alone .arcmsg{color:#fffdf7;font-weight:700;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
+#arcM.full .arcmsg .bn{font-size:72px;line-height:68px;font-weight:700}
+#arcM.full .arcmsg .br.new{color:#e8506c;font-weight:700}
+#arcM.full .arcmsg .bc{font-size:17px;color:#8a5a36}
+#arcM.full .arcgo{margin:0;font-size:24px;font-weight:700;background:#ffd23f!important;color:#2a2430!important}
+#arcM.full[data-st=idle] .arcgo{width:180px;margin:0 auto}
+#arcM.full .arcboard{margin:14px 0 0}
+#arcM.full .arcboard li{background:#f6ead2;color:#2a2430;font-size:16px}#arcM.full .arcboard li b{color:#2a2430}
+#arcM.full .arcboard li.me{outline:0;background:#f2d16b}#arcM.full .arcboard li.live{background:#b8e0a8}#arcM.full .arcboard li.live b{color:#2a2430}
+body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how many coins */
