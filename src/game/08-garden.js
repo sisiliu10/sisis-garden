@@ -218,7 +218,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){
-    if(scene==='house'){if(hroom===4)forestAct();else if(houseNear)houseNear.act();e.preventDefault();}
+    if(scene==='house'){if(hroom===4)forestAct();else if(hroom===7)safariAct();else if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(scene==='group'){grpAct();e.preventDefault();}
