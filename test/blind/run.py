@@ -23,7 +23,7 @@ TOUCHES = {
     "10-fish": ["fishing"], "10-paths": ["paths", "sow+water"], "10-egg": ["egg"], "10-car": ["drive", "tractor", "tractor mochi"], "10-toys": ["toys"], "10-whimsy": ["whimsy"],
     "10-play": ["seesaw", "toys", "friend water"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall", "bee flight", "honey maze", "twofold"], "10-bee": ["arcade hall", "bee flight"], "10-hive": ["arcade hall", "honey maze"], "10-burger": ["map"], "10-twofold": ["twofold"],
     "07-worldmap": ["map+island", "map winter"], "07-world": ["map+island", "island", "likes"], "07-thought": ["island"], "07-group": ["island"],
-    "08-garden": ["sow+water", "visitors", "alpaca ride"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "10-letter": ["friend letter"], "10-zoo": ["visitors", "friend letter"], "10-hearts": ["date", "friend hearts", "friend gift", "friend water"], "08-friendbook": ["visitors", "chat+panels"],
+    "08-garden": ["sow+water", "visitors", "alpaca ride"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "10-letter": ["friend letter", "post robin"], "10-postbird": ["post robin"], "10-zoo": ["visitors", "friend letter"], "10-hearts": ["date", "friend hearts", "friend gift", "friend water"], "08-friendbook": ["visitors", "chat+panels"],
     "12-likes": ["likes", "map+island"],
     "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
