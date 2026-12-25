@@ -20,7 +20,7 @@ function updateCat(dt){
 }
 function drawCat(t){
   const x=Math.round(cat.x),y=Math.round(cat.y),B='#8d929c',D='#5f646e',L='#c3c8d0',P='#f2a0b0',E='#7ddc6a';
-  g.fillStyle='rgba(40,80,40,.25)';g.fillRect(x-5,y,10,1);g.fillRect(x-4,y+1,8,1);
+  R(x-5,y,10,1,'rgba(40,80,40,.25)');R(x-4,y+1,8,1,'rgba(40,80,40,.25)');
   if(cat.moving){
     const f=cat.face,ox=x-6,oy=y-8,fr=Math.floor(t*10)%2;
     const r=(a,b,w,h,c)=>R(f>0?ox+a:ox+(12-a-w),oy+b,w,h,c);
