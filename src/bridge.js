@@ -1147,8 +1147,15 @@
     try { if (localStorage.getItem('garden-uid') !== uid) { DEVICE_KEYS.forEach(k => localStorage.removeItem(k)); localStorage.setItem('garden-uid', uid); } } catch (e) {}
     gate.hidden = true; gateCover(false);
     // claim or read who owns this app (the database only lets Sisi's own login claim it)
-    try { await setDoc('app/owner', { id: uid }); isOwner = true; ownerId = uid; }
-    catch (e) { try { const o = await getDoc('app/owner'); if (o.exists && o.data() && o.data().id) ownerId = o.data().id; } catch (e2) {} }
+    // it never changes, so this device remembers it and the next start does not wait for the answer (25 Dec 2026); what the
+    // keeper may do is checked by the database, not by this
+    try { ownerId = localStorage.getItem('garden-owner') || ''; } catch (e) {}
+    if (ownerId) isOwner = ownerId === uid;
+    else {
+      try { await setDoc('app/owner', { id: uid }); isOwner = true; ownerId = uid; }
+      catch (e) { try { const o = await getDoc('app/owner'); if (o.exists && o.data() && o.data().id) ownerId = o.data().id; } catch (e2) {} }
+      try { if (ownerId) localStorage.setItem('garden-owner', ownerId); } catch (e) {}
+    }
     window.__OWNER_ID = ownerId || '__none__';
     window.claude = { use: async n => ({ db, user, room })[n] || null };
     rebuild(); connectAll();
