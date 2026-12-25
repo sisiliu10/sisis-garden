@@ -3,7 +3,7 @@
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
 // Coins per round, at most ARC_DAY_MAX a day from the arcade.
 const ARC_DAY_MAX=30;
-const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'}};
+const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'},hang:{n:'Hangman'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
 // the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
