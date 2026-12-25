@@ -1,4 +1,4 @@
-/*a109912cea*/
+/*290692859c*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -607,7 +607,7 @@ function homeHintSeen(){try{return localStorage.getItem('garden-homehint')==='1'
 function hideHomeHint(done){homeHint.classList.remove('show');document.getElementById('bHome').classList.remove('nudge');if(done){try{localStorage.setItem('garden-homehint','1');}catch(e){}}}
 function showHomeHint(){const b=document.getElementById('bHome');if(!visiting||!home||b.hidden||homeHintSeen())return;
 homeHint.textContent='This is '+visiting.data.name+'’s garden. Your own garden is waiting here.';
-const r=b.getBoundingClientRect(),up=r.top>innerHeight/2;homeHint.classList.toggle('up',up);homeHint.style.left=Math.max(6,r.left)+'px';homeHint.style.top=(up?Math.max(6,r.top-10-(homeHint.offsetHeight||60)):(r.bottom+10))+'px';
+const r=b.getBoundingClientRect(),up=r.top>innerHeight/2;homeHint.classList.toggle('up',up);const hl=Math.max(6,Math.min(r.left,innerWidth-homeHint.offsetWidth-6));homeHint.style.left=hl+'px';homeHint.style.setProperty('--ax',Math.round(r.left+r.width/2-hl-6)+'px');homeHint.style.top=(up?Math.max(6,r.top-10-(homeHint.offsetHeight||60)):(r.bottom+10))+'px';
 homeHint.classList.add('show');b.classList.add('nudge');setTimeout(()=>hideHomeHint(false),12000);}
 addEventListener('resize',()=>hideHomeHint(false));
 

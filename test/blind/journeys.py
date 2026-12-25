@@ -136,7 +136,7 @@ def map_and_island(pw, chk, device):
     try:
         c.enter(); c.home()
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
-        chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and " ".join(lv.inner_text().split()) == ("1" if c.mobile else "1 online") and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
+        chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and lv.inner_text().strip() == "1" and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
         chk("tapping the chip opens the Map", c.open_map_via_chip())
         # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
         chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
@@ -1501,12 +1501,17 @@ def forest(pw, chk, device):
         if not inside: return
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]
-        bag = pg.locator("#wdBag")
-        chk("in the forest a chip shows what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
+        bag = pg.locator("#bBag")
+        chk("in the forest a basket holds what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
         chk("the forest is higher than the screen; on a wide one thick wood fills the sides (no box)", view["rx"] <= 380 and view["ry"] <= 0, str(view))
         near = lambda k: (pg.evaluate(f"()=>window.__forestNear('{k}')"), pg.wait_for_timeout(700))
         near("bush0"); c.point(*spot("bush0"))
         chk(("tap" if c.mobile else "click") + " a berry bush: you walk over and pick 6 berries", wait_text_fn(pg, lambda: F()["berries"] >= 6, 12000), str(F()))
+        cells = lambda: pg.evaluate("()=>[...document.querySelectorAll('#wdBag .wbc')].filter(e=>e.offsetParent).length")
+        chk("picking shows only the berries over the basket for a moment", wait_text_fn(pg, lambda: cells() == 1, 1500), str(cells()))
+        chk("then the bubble goes away", wait_text_fn(pg, lambda: cells() == 0, 5000), str(cells()))
+        c.press(bag); chk("a tap on the basket shows everything in it", wait_text_fn(pg, lambda: cells() == 4, 2000), str(cells()))
+        c.press(bag); chk("another tap closes it", wait_text_fn(pg, lambda: cells() == 0, 2000), str(cells()))
         if not c.mobile:
             pg.mouse.move(*spot("bush0")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
@@ -1526,7 +1531,7 @@ def forest(pw, chk, device):
         near("exit")
         c.point(*spot("exit"))
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
-        chk("back in the garden the forest chip is gone", wait_text_fn(pg, lambda: not seen(pg.locator("#wdBag")), 2000))
+        chk("back in the garden the basket is gone", wait_text_fn(pg, lambda: not seen(bag), 2000))
         if a and F()["boar"] + F()["rabbit"] >= 1:
             # only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"): the meat stays in the bag
             pg.wait_for_timeout(1200)
@@ -3117,8 +3122,8 @@ def seesaw_two(pw, chk, device):
     try:
         a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(4500)
-        seen = wait_text_fn(a, lambda: a.evaluate("()=>document.querySelector('#live').innerText").find("2 here") >= 0, 8000)
-        chk("André is in Sisi's garden with her", seen, a.evaluate("()=>document.querySelector('#live').innerText"))
+        seen = wait_text_fn(a, lambda: a.evaluate("()=>document.querySelector('#live').title").find("2 here") >= 0, 8000)
+        chk("André is in Sisi's garden with her", seen, a.evaluate("()=>document.querySelector('#live').title"))
         b.evaluate("()=>window.__flingMe(160)")
         fly = wait_text_fn(a, lambda: a.evaluate("()=>window.__ghFl()") is not None, 3000)
         chk("on Sisi's screen André flies off right away", fly, str(a.evaluate("()=>window.__ghFl()")))

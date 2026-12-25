@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Die Level-Karte zeigt pro Level das Bild des Stils neben Samen und Deko, beim Aufstieg erscheint der neue Stil groß.
 - Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte pro Level sind unverändert.
 
+## 25 Dec 2026, abends: ruhigere Leisten oben und unten (live)
+- Sisi: "how would you improve lower nav bar and upper nav bar", nach Vorher-nachher-Bildern "yes". Oben, was du hast: Level mit Balken und Münzen auf kleinen Schildern, Freunde mit der Zahl, wie viele online sind, Dekorieren, Menü (Musik, Hilfe). Unten, was du tust: vier gleich große Knöpfe, Chat, Laden, Pflanzen, Karte.
+- Im Wald liegt alles in einem Korb: antippen zeigt den Inhalt, beim Sammeln, Jagen und Werfen erscheint kurz nur das Neue. Auf Besuch steht dort das Häuschen nach Hause.
+- Annahmen: die grüne Zahl führt wie vorher der Punkt zur Inselkarte; solange der Chat am Handy offen ist, gehört ihm die untere Reihe.
+
 ## 25 Dec 2026, abends: schneller ernten
 - Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
 - Neu: seitlich über reife Pflanzen wischen erntet alle auf einmal, wie beim Säen. Hoch und runter scrollt weiter.
@@ -118,7 +123,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, vormittags: Briefkasten beim Freund nur noch Letter und Picture
 - Sisi (Bild vom Menü an Andrés Briefkasten): "Here only Letter or Picture please". Geschenke aus der Kiste und Gutscheine kann man nicht mehr schicken.
 - Annahme: schon verschickte Geschenke und Gutscheine kommen weiter an und lassen sich öffnen, nichts Gespeichertes ist gelöscht.
-
 
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
@@ -412,7 +416,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
   nichts abgeschnitten. Journey "sign in" grün.
 
-
 ## 19 Dec 2026: iOS-App bei Apple eingereicht
 - Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
   (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
@@ -561,7 +564,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 18:05: Café ohne Regal (live)
 - Sisi: langes Regal unter dem Namen "echt nicht schön"; aus drei Varianten (kein Regal, kleines Brett, Wimpelkette) wählte sie: kein Regal.
 - Die 2 Ida-Chat-Checks in "cafe" schlagen auch auf main ohne diese Änderung fehl.
-
 
 ## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
