@@ -8,6 +8,7 @@ const SHOP=[
   {id:'bird',n:'Birdhouse',p:55,g:'Garden',max:3},
   {id:'flam',n:'Flamingo in the pond',p:70,g:'Garden',max:3},
   {id:'gnome',n:'Garden gnome',p:40,g:'Garden',max:3},
+  {id:'shov',n:'Shovel',p:150,g:'Garden'},   /* reshape the ground (10-paths.js, Sisi 25 Dec 2026) */
   {id:'tramp',n:'Trampoline',p:180,g:'Garden'},
   {id:'fire',n:'Campfire',p:240,g:'Garden'},
   {id:'gun',n:'Bubble blaster',p:600,g:'Garden'},
@@ -30,11 +31,11 @@ const SHOP=[
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
   {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
-  /* Mochi's beds (10-alpaca.js, Sisi 15 Dec 2026): bought here or in the Nap tray, picked in the Nap tray */
-  {id:'abpil',n:'Pillow bed',p:80,g:'Alpaca'},
-  {id:'abbsk',n:'Basket bed',p:150,g:'Alpaca'},
+  /* Mochi's beds (10-alpaca.js, Sisi 15 Dec 2026): he sleeps there when you tap it */
+  {id:'abpil',n:'Cosy bed',p:80,g:'Alpaca'},
+  {id:'abbsk',n:'Tent',p:150,g:'Alpaca'},
   {id:'abcld',n:'Cloud bed',p:300,g:'Alpaca'},
-  {id:'abroy',n:'Royal bed',p:600,g:'Alpaca'},
+  {id:'abroy',n:'Royal tent',p:600,g:'Alpaca'},
   // magic potions (10-potion.js): drunk right away, two minutes each; cheap on purpose, they are for playing with friends
   {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
   {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
@@ -49,9 +50,9 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),gr:cleanGr(o.gr),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
     /* this device only (never sent): coins and bait at the last sync with the server, its stamp, unsent changes */
-    sy:o.sy===1?1:0,b:n(o.b),bb:n(o.bb),ss:Number.isFinite(+o.ss)&&o.ss!==null?+o.ss:null,dt:o.dt===1?1:0};
+    sy:o.sy===1?1:0,b:n(o.b),bb:n(o.bb),ss:Number.isFinite(+o.ss)&&o.ss!==null?+o.ss:null,dt:o.dt===1?1:0,gd:n(o.gd)};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
@@ -81,6 +82,7 @@ function walMerge(w,s){
   const cs={},cm={};s.own.forEach(x=>cs[x]=(cs[x]||0)+1);w.own.forEach(x=>cm[x]=(cm[x]||0)+1);
   Object.keys(cs).forEach(x=>{for(let i=cm[x]||0;i<cs[x];i++)w.own.push(x);});   /* bought on either device */
   w.v=Math.max(w.v,s.v);
+  if(!w.gd){if(s.pa)w.pa=s.pa;if(s.gr)w.gr=s.gr;}   /* the ground from the other device, unless this one has unsent changes */
 }
 function walSync(w,k){
   if(!window.__coins||!myId)return;
@@ -89,7 +91,7 @@ function walSync(w,k){
     const sv=d&&Number.isFinite(+d.saved)?+d.saved:null;
     if(d&&!(w.sy&&w.ss===sv)){const s=cleanWallet(d);
       if(w.sy)walMerge(w,s);   /* another device saved since this one last did: keep theirs plus this device's change */
-      else if(s.v>=w.v){const keep={};['hp','hb','rm','bg','vb','pa','dug','cut'].forEach(f=>{const v=s[f];if(!v||(Array.isArray(v)?!v.length:typeof v==='object'&&!Object.keys(v).length))keep[f]=w[f];});Object.assign(w,s,keep);   /* paths and moved furniture come from the server too (Sisi, 18 Dec 2026); this device's own only where the server has none */w.dt=0;}   /* first time on this device: the server's wallet */
+      else if(s.v>=w.v){const keep={};['hp','hb','rm','bg','vb','pa','gr','dug','cut'].forEach(f=>{const v=s[f];if(!v||(Array.isArray(v)?!v.length:typeof v==='object'&&!Object.keys(v).length))keep[f]=w[f];});Object.assign(w,s,keep);   /* paths and moved furniture come from the server too (Sisi, 18 Dec 2026); this device's own only where the server has none */w.dt=0;}   /* first time on this device: the server's wallet */
       else{w.dt=1;w.b=s.n;w.bb=s.bait;}   /* first time, and this device has more (from before the stamps): it goes up */
       w.ss=sv;w.sy=1;if(!w.dt){w.b=w.n;w.bb=w.bait;}if(sv===null)w.dt=1;walStore(w,k);paintCoins();}   /* a wallet without a stamp gets one at once */
     else if(!d){w.sy=1;w.ss=null;if(!w.dt&&(w.n||w.own.length))w.dt=1;}
@@ -100,12 +102,12 @@ async function walPush(w,k){
   if(!window.__coins||!myId||!walReady[k])return;
   if(walBusy[k]){walAgain[k]=1;return;}walBusy[k]=1;
   try{for(let i=0;i<4;i++){
-    const n=w.n,bait=w.bait,stamp=Math.max(Date.now(),(w.ss||0)+1);w.dt=0;
+    const n=w.n,bait=w.bait,gd=w.gd,stamp=Math.max(Date.now(),(w.ss||0)+1);w.dt=0;
     let r=window.__coins.saveIf?await window.__coins.saveIf(w,stamp,w.ss):null;
     if(r===null){const d=await window.__coins.load(),sv=d&&Number.isFinite(+d.saved)?+d.saved:null;   /* no database check: look first, then write */
       if(d&&sv!==w.ss){walMerge(w,cleanWallet(d));w.ss=sv;w.dt=1;walStore(w,k);paintCoins();continue;}
       r={ok:await window.__coins.save(Object.assign({},w,{saved:stamp}))};}
-    if(r.ok){w.ss=stamp;w.b=n;w.bb=bait;walStore(w,k);break;}
+    if(r.ok){w.ss=stamp;w.b=n;w.bb=bait;if(w.gd===gd)w.gd=0;walStore(w,k);break;}
     w.dt=1;if(r.err||r.saved===undefined)break;
     const d=await window.__coins.load();if(!d)break;   /* someone else saved first: take theirs and add this device's change */
     walMerge(w,cleanWallet(d));w.ss=Number.isFinite(+d.saved)?+d.saved:null;walStore(w,k);paintCoins();}
@@ -179,6 +181,7 @@ DECO_SPOTS.lant=[[108,434],[132,434],[108,466],[132,466],[108,498],[132,498]];  
 const decoSpots=id=>{const n=id==='lant'?(hereOwns('lant')?6:0):hereCount(id),pl=(hereW().pl||{})[id]||[];return DECO_SPOTS[id].slice(0,n).map((p,i)=>pl[i]||p);};
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
+  if(hereOwns('shov')&&Math.abs(x-SHOV.x)<4&&y>SHOV.y-3&&y<SHOV.y+2)return true;
   if(decoSpots('bench').some(([bx,by])=>x>bx-12&&x<bx+12&&y>by-4&&y<by+2))return true;
   if(decoSpots('bird').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<4))return true;
   if(decoSpots('flam').some(([bx,by])=>Math.abs(x-bx)<4&&Math.abs(y-by)<2))return true;
@@ -300,6 +303,7 @@ function decoItems(t){
   decoSpots('gnome').forEach(([x,y],k)=>L.push({y,d:()=>drawGnome(x,y,k)}));
   if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
   if(!tracBusy())L.push({y:TRAC.y,d:()=>drawTractor(TRAC.x,TRAC.y,TRAC.dir)});   /* 10-car.js */
+  if(hereOwns('shov')&&!(pth&&pth.dig))L.push({y:SHOV.y,d:()=>drawShovel(SHOV.x,SHOV.y)});   /* in your hands while you dig */
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }
@@ -320,11 +324,11 @@ function drawHat(r,acc,side){
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
   if(RM_IT[it.id]){const c=rmSticker(it.id);c.classList.add('rmst');return c;}   /* the room's own drawings (03-room.js) */
-  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118]}[it.id]||(it.g==='Alpaca'?[48,28]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118]}[it.id]||(it.g==='Alpaca'?[54,abedH(it.id)+1]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
-    else if(it.g==='Alpaca')c.drawImage(alpBedPic(it.id),0,0);
+    else if(it.g==='Alpaca')c.drawImage(slpPic(it.id,'e'),-5,abedH(it.id)-47);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -334,6 +338,7 @@ function shopPreview(it,bare){
     else if(it.id==='gnome')drawGnome(15,25,0);
     else if(it.id==='car'){if(carFrames){const f=carFrames[CAR_PARK],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((64-(x1-x0+1))/2)-x0,Math.round((36-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
     else if(it.id==='tramp')drawTramp(16,24,0);
+    else if(it.id==='shov')drawShovel(16,23);
     else if(it.id==='fire')drawCampfire(16,22,.3,false,true);
     else if(it.id==='gun'){drawGun(4,20,1);[[21,13,4],[26,7,3],[28,15,2],[17,8,2]].forEach(([bx,by,r])=>{disc(bx,by,r,'#7fb2e8');disc(bx,by,r-1,'#eef3f2');R(bx-1,by-1,1,1,'#ffffff');});}   /* the bubbles as one cloud at the muzzle */
     else if(it.id==='line')lineSticker();
@@ -391,7 +396,7 @@ function catSticker(pv){
 }
 function catSlot(w,it,side){
   const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');
-  d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':'');
+  d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':it.g==='Alpaca'?' bed':'');
   const pv=catSticker(shopPreview(it));
   const tag=document.createElement('div');tag.className='ctag';
   const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?'Bait ('+w.bait+' left)':it.n.replace(/ (by|along|at|in|for) .*$/,'');
@@ -562,9 +567,9 @@ function ownShow(id){const it=SHOP.find(s=>s.id===id);if(!it||!owns(id))return;c
   if(scene!=='garden')goScene('garden');
   ownAt={id,t0:performance.now(),seen:0};}
 /* middle, foot, width and height of it in the garden */
-const OWN_H={tree:104,arch:36,car:22,ice:36,scope:26,ham:22,tramp:16,gun:16,fire:20,bench:14,flam:20,gnome:18,bird:28,lant:24};
-function ownBox(id){const bed=id in ALP_BEDS;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
-  const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?28:OWN_H[id]||26];}
+const OWN_H={tree:104,arch:36,car:22,ice:36,scope:26,ham:22,tramp:16,shov:21,gun:16,fire:20,bench:14,flam:20,gnome:18,bird:28,lant:24};
+function ownBox(id){const bed=id in ALP_SLP;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
+  const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?abedH(id):OWN_H[id]||26];}
 function ownTick(){const o=ownAt;if(!o)return;const now=performance.now(),b=scene==='garden'&&!visiting&&ownBox(o.id);
   if(o.seen?now-o.seen>3500||scene!=='garden':now-o.t0>6000){ownAt=null;return;}
   if(!b||o.seen)return;if(travelTouch){o.seen=now;return;}
@@ -590,11 +595,11 @@ window.__decoOwn=(id,n)=>{const w=wallet();w.own=w.own.filter(x=>x!==id).concat(
 const ARR_FIXED=[['arch',(x,y)=>Math.abs(x-DECO_AT.arch[0])<24&&y>DECO_AT.arch[1]-40&&y<DECO_AT.arch[1]+4],['tramp',(x,y)=>typeof onTramp==='function'&&onTramp(x,y)],
   ['car',(x,y)=>typeof onCar==='function'&&onCar(x,y)],['ham',(x,y)=>typeof onHam==='function'&&onHam(x,y)],['ice',(x,y)=>typeof onIceCart==='function'&&onIceCart(x,y)],
   ['scope',(x,y)=>typeof onScope==='function'&&onScope(x,y)],['tree',(x,y)=>typeof onTree==='function'&&onTree(x,y)],['gun',(x,y)=>typeof onGunCrate==='function'&&onGunCrate(x,y)],
-  ['fire',(x,y)=>typeof onFire==='function'&&onFire(x,y)]];
+  ['fire',(x,y)=>typeof onFire==='function'&&onFire(x,y)],['shov',(x,y)=>shovAt(x,y)]];
 let arr=null;   /* null, or {hold:null|{id,i,fixed}} */
 const arrBar=document.createElement('div');arrBar.id='arrBar';arrBar.hidden=true;document.body.appendChild(arrBar);
 const shopName=id=>{const s=SHOP.find(x=>x.id===id);return s?s.n:id;};
-const arrShort={line:'Washing line',bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster',bean:'Beanbag',teddy:'Teddy',tank:'Fish tank'};
+const arrShort={line:'Washing line',bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',shov:'Shovel',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster',bean:'Beanbag',teddy:'Teddy',tank:'Fish tank'};
 function arrCanStart(){return scene==='garden'&&!visiting&&SHOP.some(s=>s.g==='Garden'&&owns(s.id));}
 function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.classList.add('arranging');arrPaint();}
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
@@ -716,7 +721,7 @@ const BIG_FIX={
   ws:{a:()=>[WS.x,WS.y],s:(x,y)=>{WS.x=x;WS.y=y;},f:[-34,-4,34,3],hit:(x,y)=>onSeesaw(x,y),busy:()=>wsSeat!==null},
   pool:{a:()=>[POOL.x0,POOL.y0],s:(x,y)=>{const w=POOL.x1-POOL.x0,h=POOL.y1-POOL.y0,bx=BOARD.x0-POOL.x0,bw=BOARD.x1-BOARD.x0,by=BOARD.y-POOL.y0;
     POOL.x0=x;POOL.y0=y;POOL.x1=x+w;POOL.y1=y+h;BOARD.x0=x+bx;BOARD.x1=x+bx+bw;BOARD.y=y+by;},f:[-8,-8,74,44],
-    hit:(x,y)=>x>POOL.x0-7&&x<BOARD.x1+1&&y>POOL.y0-8&&y<POOL.y1+7,busy:()=>!!(av.swim||av.jump)||onIce(av.x,av.y)},
+    hit:(x,y)=>x>POOL.x0-7&&x<BOARD.x1+1&&y>POOL.y0-8&&y<POOL.y1+7,busy:()=>!!(av.swim||av.jump)||onIce(av.x,av.y)||dvOn()},
   slide:{a:()=>[SL.x,SL.y],s:(x,y)=>{SL.x=x;SL.y=y;},f:[-28,-6,34,3],hit:(x,y)=>onSlide(x,y),busy:()=>!!slide},
   mail:{a:()=>[MAILBOX.x,MAILBOX.y],s:(x,y)=>{MAILBOX.x=x;MAILBOX.y=y;},f:[-8,-4,11,2],hit:(x,y)=>mailboxAt(x,y)},
   comp:{a:()=>[COMP.x,COMP.y],s:(x,y)=>{COMP.x=x;COMP.y=y;},f:[-14,-6,19,2],hit:(x,y)=>x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-24&&y<COMP.y+2},
@@ -728,24 +733,24 @@ const BIG_FIX={
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
   tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-22,-6,22,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
-  abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-24,-9,24,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
+  abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-26,-9,26,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
   line:{a:()=>[CLN.x0,CLN.rows[0]],s:(x,y)=>{const dx=x-CLN.x0,dy=y-CLN.rows[0];CLN.x0+=dx;CLN.x1+=dx;CLN.bx+=dx;CLN.rows[0]+=dy;CLN.rows[1]+=dy;CLN.by+=dy;},
     on:()=>!lineOff(),hit:(x,y)=>onLine(x,y)}};
-const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
+const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree','shov',...Object.keys(BIG_FIX)];
 /* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
-const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
+const BIG_FOOT={tramp:[-17,-8,17,2],shov:[-5,-4,5,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
 Object.keys(BIG_FIX).forEach(k=>{BIG_FOOT[k]=BIG_FIX[k].f;});
 Object.defineProperty(BIG_FOOT,'line',{get:()=>[-4,lineRows()>1?-40:-27,94,2]});   /* the washing line: its second line only once it is up */
 function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;BIG_IDS.forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
 let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy,moved,land,lk} */
 function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;
-  case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];}return BIG_FIX[id]?BIG_FIX[id].a():[0,0];}
+  case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];case 'shov':return [SHOV.x,SHOV.y];}return BIG_FIX[id]?BIG_FIX[id].a():[0,0];}
 function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
   case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;{const k=gsty().camp?SV_SEAT:14;FIRE_SEATS[0][0]=x+k;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-k;}FIRE_SEATS[1][1]=y-2;break;
-  case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
+  case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;case 'shov':SHOV.x=x;SHOV.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
 const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||id==='abed'&&abedAuto||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}

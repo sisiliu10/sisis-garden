@@ -4,10 +4,34 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, spät nachts: Mochis Betten neu, er schläft nicht mehr von allein (wartet auf Sisis Live)
-- Sisi: "Lama Bett sieht ugly aus". Alle vier Betten neu gezeichnet: weiche, ovale Tierbetten schräg von oben, Mochi liegt darin statt dahinter (`tools/bed_sprites.py`).
-- Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, noch ein Tipp weckt ihn, ein Tipp auf ihn reitet los.
-- Annahmen: ein Nickerchen dauert drei Minuten; bei mehreren Betten steht das draußen, das man in "Mine" antippt.
+## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (wartet auf Sisis Live)
+- Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
+- Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, der nächste weckt ihn.
+- Sisi: "Das Z Z Z z sieht aber noch nich gut aus". Neue weiße Z, die größer werden und sich nie überlappen.
+- Annahmen: gekaufte Betten bleiben, sie sehen nur neu aus (Pillow = Cosy bed, Basket = Tent, Cloud = Cloud bed, Royal = Royal tent), Preise wie vorher; ein Nickerchen dauert drei Minuten.
+
+## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
+- Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
+- Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
+- Beim Einrichten: Möbel antippen, daneben stehen Turn, Colour und Store. Möbel stehen jetzt in vier Richtungen, Bilder, Fenster und Pinnwand gehen an alle vier Wände.
+- Technik: `03-roomview.js`, eigener kleiner Zeichner mit Tiefe pro Pixel, keine Bibliothek. Ruhig etwa 0,7 ms, beim Drehen etwa 5 ms pro Bild (Rechner). Die alten Sprites pro Drehung sind weg.
+- Annahmen: Möbel bewegen sich nur noch mit offener Farbrolle, sonst dreht der Finger. Besucher dürfen drehen. Bis man einmal selbst gedreht hat, schwingt das Zimmer beim Hereinkommen kurz ein, als Hinweis ohne Worte.
+
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
+## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
+- Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
+- Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
+- Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
+- Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
+## 25 Dec 2026, nachts: Geräte für den Traktor (live)
+- Andrés Wunsch "Equipment für den Traktor um neue Felder zu bestellen", Sisi: "Pls implement this", nach dem Bild "Yes" zu allen dreien. Auf dem Traktor ein Beet antippen: Reifes wird geerntet, Leeres gesät (Samen einmal wählen), das nächste Beet gepflügt. Eine Fahrt schafft zwei Beete nebeneinander, bis zu 12 Pflanzen in rund fünf Sekunden.
+- Annahmen: Geräte gratis wie der Traktor; ein neues Beet kostet wie bisher und wird erst am Ende der Fahrt bezahlt; reichen die Münzen nicht für alle Samen, sät er so viele wie möglich; es bleibt bei sechs Beeten.
+- Der Traktor darf jetzt über die Ränder der Beete rollen (nicht über Pflanzen), sonst kam er am Handy nicht zwischen den Beeten durch.
 
 ## 25 Dec 2026, nachts: Salto von vorne und ganz hoch springen
 - Sisi: "Animation von Salto sieht nicht gut aus, mag Seitenprofil nicht, vielleicht Vorwärts/Rückwärtssalto". Man sieht die Figur jetzt von vorne: Gesicht, Kopf von oben, Rücken, Füße, wieder Gesicht. Vorwärts und rückwärts wechseln sich ab, die Arme sind ausgestreckt.

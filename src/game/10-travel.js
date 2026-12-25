@@ -129,6 +129,7 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}   /* choosing a spot for a plant (10-flora.js) */
+  if(scene==='garden'&&dvDown(e)){travelTouch=null;return;}   /* Duck Dive: every tap throws a seed (10-dive.js) */
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (03-room.js) */
   if(scene==='house'&&hroom===4){   /* the forest: a tap acts on letting go, a quick swipe up or down looks around, a resting finger steers (wdSteerTick, 03-forest.js) */
@@ -141,7 +142,7 @@ function beginTravelTouch(e){
   if(scene!=='garden'||travelBusy()){
     gardenDown(e);return;
   }
-  if(!e.isPrimary){travelTouch=null;return;}
+  if(!e.isPrimary){if(pth)pthTwo();travelTouch=null;return;}   /* a second finger while you dig moves the view (10-paths.js) */
   if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
   // Capture a moving companion on press. The same swipe rules still scroll the garden.
   if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!alpBehindTap(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){

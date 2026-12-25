@@ -1,4 +1,4 @@
-/*3cd4703071*/
+/*9e07a5d7fc*/
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -320,15 +320,15 @@ return scene==='garden'&&!visiting&&alpIdle()&&!av.swim&&!av.jump&&!knock&&!slid
 }
 function goRide(){
 if(!alpRideReady())return false;
+if(abedIn()){sqHit('abed',.6);buzz('tap');abedWake();return true;}
 if(gun)gunPut();
 av.hop=null;av.run=false;pendPass=null;pendRide=true;
 alp.moving=false;
-if(Math.hypot(av.x-alp.x,av.y-alp.y)<alpReach())mount();
-else if(abedIn())gGo(...abedSide());else gGo(alp.x,alp.y);
+if(Math.hypot(av.x-alp.x,av.y-alp.y)<11)mount();
+else gGo(alp.x,alp.y);
 return true;
 }
-const alpReach=()=>abedIn()?32:11;
-function mount(){pendRide=abedWant=false;if(abedIn()){alp.x=av.x;alp.y=av.y;}riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
+function mount(){pendRide=abedWant=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
 alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
 const nx=av.x-(av.dir||1)*11;if(!blocked(nx,av.y+2)&&!isWater(nx,av.y+2)){av.x=nx;av.y+=2;}lastPres='';}
@@ -352,7 +352,7 @@ const L=alpLeader();
 if(!L.me&&!pendRide){const a=L.peer.ap;
 if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
 alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
-if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<alpReach()){mount();return;}else if(!av.target)pendRide=false;}
+if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<11){mount();return;}else if(!av.target)pendRide=false;}
 if(alpNapping(alpHere())&&!alpTreat&&!alpGag){if(abedKind())abedLie();alp.moving=false;return;}
 if(!abedWant)abedUp();
 const now=performance.now();

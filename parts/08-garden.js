@@ -1,4 +1,4 @@
-/*d959859c8a*/
+/*fc57213e2f*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -20,7 +20,7 @@ cat.purr=(!av.moving&&d<22&&cat.sit>2.5)?1:0;
 }
 function drawCat(t){
 const x=Math.round(cat.x),y=Math.round(cat.y),B='#9f9ca2',D='#2f7590',L='#cfd6da',P='#f4a7b9',E='#7dc46c';
-g.fillStyle='rgba(40,80,40,.25)';g.fillRect(x-5,y,10,1);g.fillRect(x-4,y+1,8,1);
+R(x-5,y,10,1,'rgba(40,80,40,.25)');R(x-4,y+1,8,1,'rgba(40,80,40,.25)');
 if(cat.moving){
 const f=cat.face,ox=x-6,oy=y-8,fr=Math.floor(t*10)%2;
 const r=(a,b,w,h,c)=>R(f>0?ox+a:ox+(12-a-w),oy+b,w,h,c);
@@ -254,7 +254,8 @@ if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}
 if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
 pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
 if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
-if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8)));return;}
+if(fldHold(lx0,ly0))return;
+if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8)));return;}
 if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
 if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
 if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -273,6 +274,7 @@ if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='re
 if(moving){av.run=false;placeAt(lx,ly);return;}
 if(passOf){hopOff();return;}
 if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;
 if(pbTap(lx,ly))return;
 if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}
 if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}
