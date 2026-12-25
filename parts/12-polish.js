@@ -1,4 +1,4 @@
-/*00adc35ea0*/
+/*7d494677c9*/
 
 const PAL={cream:'#f6ead2',cream2:'#f6ead2',lav:'#8fa0d6',lavD:'#7a90c2',pink:'#eba3bb',pinkD:'#b97a8c',wal:'#6b4430',walD:'#5a3420',ink:'#2a2430'};
 
@@ -9,7 +9,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}
+function hovList(){if(scene!=='house')return [];return hroom===0?rmHov():hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}
 function hovFrame(){
 let o=null;
 if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')&&!(typeof hfDrag!=='undefined'&&hfDrag&&hfDrag.moved)){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
@@ -40,17 +40,6 @@ for(let b=0;b<h;b++)for(let a=0;a<w;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a
 if(!hlRing)hlRing=document.createElement('canvas');hlRing.width=w;hlRing.height=h;hlRing.getContext('2d').putImageData(ring,0,0);
 g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(hlRing,x0,y0);}
 g.restore();
-}
-function drawHouseFocus(){}
-
-
-function drawHouseShadows(){g.globalAlpha=.16;const o=id=>hbDraw(id);
-[['shelf',20,67,15,3],['desk',70,77,30,3],['night',111+HDX,65,11,2],['ward',174+HDX,69,18,3],['rec',19,151+HDY,13,3],['plant',178+HDX,164+HDY,10,2]].forEach(([id,x,y,a,b])=>{const [dx,dy]=o(id);ell(x+dx,y+dy,a,b,'#3b2a22');});g.globalAlpha=1;}
-
-
-function drawHouseLight(t,nt){
-
-
 }
 
 

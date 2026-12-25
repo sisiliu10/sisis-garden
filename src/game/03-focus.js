@@ -88,7 +88,7 @@ function foChime(brk){
 }
 
 /* ---------- sitting down ---------- */
-function deskSpot(){const [dx,dy]=hbOff('desk');DESK.x=60+dx;DESK.y=92+dy;}   /* the desk can be dragged (10-coins.js) */
+function deskSpot(){[DESK.x,DESK.y]=rmSpot('desk');}   /* on the stool, wherever the desk stands (03-room.js) */
 function sitDesk(card){
   if(visiting||scene!=='house')return;deskSpot();
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
@@ -226,7 +226,7 @@ setInterval(()=>{
   if(focusM.classList.contains('show'))foCardTick();
 },250);
 
-/* ---------- drawing: the chair, you on it, and what the computer shows ---------- */
+/* ---------- drawing: what the computer shows (stool and sitter: 03-room.js) ---------- */
 // what the screen shows: your own session in your own cottage, or the host's when you visit and they sit there
 function deskScreen(){
   if(!visiting){const r=foRun();if(r)return {left:foLeft(r),d:r.d,pause:!r.end,up:!!r.up};if(foUi&&foUi.k==='brk')return {brk:true};return null;}
@@ -249,22 +249,3 @@ function drawDeskScreen(t,sc){
   if(sc.up){R(52,45,17,1,'#2f4c58');R(52+s%17,45,1,1,G);}
   else{const k=sc.d?clamp(1-sc.left/sc.d,0,1):0;R(52,45,17,1,'#2f4c58');R(52,45,Math.round(17*k),1,G);}
 }
-function drawChairLow(){ // legs and seat; drawn before whoever sits on it
-  g.globalAlpha=.16;ell(60,80,9,2,'#3a2416');g.globalAlpha=1;
-  R(53,74,2,7,'#6a3f27');R(65,74,2,7,'#6a3f27');R(53,80,2,1,'#4a2e20');R(65,80,2,1,'#4a2e20');
-  R(52,72,16,3,'#b07a4a');R(52,72,16,1,'#c99260');R(52,74,16,1,'#8a5a36');
-}
-function drawChairBack(){ // a low backrest with a pink cushion; drawn over the sitter, so head and shoulders stay visible
-  R(53,67,2,6,'#8a5a36');R(65,67,2,6,'#8a5a36');
-  R(52,66,16,2,'#8a5a36');R(52,66,16,1,'#a8714a');
-  R(55,68,10,4,'#e8a3b5');R(55,68,10,1,'#f6c9d4');R(55,71,10,1,'#c97f93');R(55,68,1,4,'#d48ea2');
-}
-// sitting with your back to the room: only the part above the seat shows, the backrest covers the rest
-function drawDeskSitter(look,t,busy){
-  const bob=busy&&Math.sin(t*2.2)>.55?1:0;
-  g.save();g.beginPath();g.rect(48,0,24,72);g.clip();   /* drawn inside the desk's own place (it can be dragged) */
-  drawAvatar(g,60,76+bob,look,{back:true,frame:0,shadow:false,blink:false,t});
-  g.restore();
-}
-function drawMug(t){R(41,47,4,5,'#f4ead2');R(45,48,1,2,'#f4ead2');R(41,47,4,1,'#ffffff');R(42,48,2,1,'#8a5a36');
-  const s=Math.floor(t*2.5)%3;g.globalAlpha=.55;R(42+(s===1?1:0),43-s%2,1,2,'#ffffff');R(43-(s===2?1:0),41+s%2,1,2,'#ffffff');g.globalAlpha=1;}

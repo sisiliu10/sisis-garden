@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
+- Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
+- Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.
+- Drei neue Sachen im Laden: Beanbag 70, Teddy 90, Fish tank 150.
+- Annahmen: Wände, Böden und Farben sind gratis; die Preise der drei neuen Sachen; jedes Möbel steht am Anfang an einem neuen Platz (alles Gekaufte bleibt).
+
 ## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (live)
 - Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
 - Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."

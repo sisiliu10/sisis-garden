@@ -3,6 +3,10 @@
 The full `CLAUDE.md` as it stood on 13 Dec 2026, before it was cut down to the rules that hold today (Sisi: sessions were slow).
 How places looked step by step, and why, lives here. `CLAUDE.md` wins where the two differ.
 
+## The cottage room until 25 Dec 2026 (replaced by `03-room.js`)
+- Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
+- Furniture was draggable in a room seen from the front: bought pieces saved in `hp`, the cottage's own (`CB`) as offsets in `hb`.
+
 ## The HUD until 25 Dec 2026 (replaced by the two bars)
 - HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
   tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
