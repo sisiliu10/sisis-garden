@@ -5,7 +5,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: die Karte hat wieder Luft (wartet auf Sisis "live")
+## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
 - Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
 - Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
 
