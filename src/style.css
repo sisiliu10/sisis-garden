@@ -2098,6 +2098,18 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
+/* the shovel: the grounds stand where the four places are, Undo and Done in the top corners */
+body.digging :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox){display:none!important}
+body.digging #pthBar{top:calc(10px + env(safe-area-inset-top))}
+body.digging #pthBar .pthT{width:min(100% - 16px,430px);justify-content:space-between}
+#pthPal{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(100% - 12px,430px);margin:0 auto;display:flex;justify-content:space-between}
+#pthPal[hidden]{display:none}
+#pthPal .acell{flex:1 1 0;min-width:0;gap:2px}
+#pthPal .acell img{width:54px;height:54px}
+#pthPal .acell b{color:#fffdf7;text-shadow:var(--out);font-size:14px}
+#pthPal .acell.on img{transform:translateY(-6px)}
+#pthPal .acell.on b{color:#ffd23f}
+@media (max-width:359px){#pthPal .acell img{width:36px;height:36px}#pthPal .acell b{font-size:12px}}
 /* the style card (10-style.js): your garden as a picture, a sticker per style under it */
 #gsM{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(42,36,48,.45)}
 #gsM[hidden]{display:none}
