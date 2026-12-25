@@ -1,4 +1,4 @@
-/*fa288326ef*/
+/*80e70d6ee1*/
 
 
 
@@ -254,13 +254,13 @@ const dt=pl.endsWith(':date');invNow={from,pl};invCard.querySelector('.invt').te
 invCard.querySelector('.invgo').textContent=dt?'Yes!':'Go';
 invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 
-function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+function invWhere(pl,from){if(pl==='arc:bee')return 'fly together in Bee Flight';if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
 const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
 if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
 function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
 function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
 try{gardensM.classList.remove('show');}catch(e){}
-if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){if(!ISLE_OFF)goScene('island');return;}
+if(pl==='arc'){goScene('arcade');return;}if(pl==='arc:bee'){goScene('arcade');setTimeout(()=>{if(scene==='house'&&hroom===2&&arcK!=='bee')openArcade('bee');},900);return;}if(pl==='isle'){if(!ISLE_OFF)goScene('island');return;}
 const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
 if(g===myId){goHome();then();return;}
 const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
