@@ -14,6 +14,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Offen: drei ganz neue Richtungen (Himmel, Spielhalle, Sticker) liegen als Bilder bereit.
 - Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
 
+## 25 Dec 2026, abends: die Orte auf der Karte sehen aus wie im Spiel (live)
+- Sisi: "think about how to improve each place in this map visually". Der Garten ist jetzt das eigene Haus mit Brunnen und Mochi, gezeichnet mit der Kunst aus dem Spiel, also auch im eigenen Stil (Pilzhaus, Pavillon, Safari ...).
+- Wald: die echte alte Eiche, Tannen, Zelt und Feuer. Café: Creme, Mint und Rosa, große Tasse mit Dampf, Sonnenschirm. Arcade: Regenbogenbogen, Automaten in den Fenstern, Ballons.
+- Sisi: "nicht 2x arcade oder 2x cafe puck": keine Schrift mehr an den Häusern, nur die Schilder darunter; an der Arcade ein großes Herz.
+- Sisi: "garten aber mehr zusammenhängend": Haus, Brunnen und Tier stehen auf einem Rasen in einer Hecke mit Tor, der Weg führt außen vorbei statt mitten durch.
+- Annahme: beim Besuch zeigt die Karte den Garten, in dem man gerade ist.
+
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
 - Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
 - Offen: Ideen für das ganze Zimmer (persönlicher, in Richtung des Spiels "Rooms"), erst als Bilder.
@@ -137,7 +144,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, vormittags: Briefkasten beim Freund nur noch Letter und Picture
 - Sisi (Bild vom Menü an Andrés Briefkasten): "Here only Letter or Picture please". Geschenke aus der Kiste und Gutscheine kann man nicht mehr schicken.
 - Annahme: schon verschickte Geschenke und Gutscheine kommen weiter an und lassen sich öffnen, nichts Gespeichertes ist gelöscht.
-
 
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
