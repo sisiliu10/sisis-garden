@@ -47,7 +47,7 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  scrollFlingTick();comeAlongTick();
+  scrollFlingTick();ownTick();comeAlongTick();
   if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){

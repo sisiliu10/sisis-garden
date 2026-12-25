@@ -40,6 +40,7 @@ function sendPresence(now){
   {const l=vgLvMine().l;st.lv=l>1?l:null;st.gs=lvGest?lvGest.k:null;}   /* level rewards: pets, gestures (12-levels.js) */
   if(scene==='house'&&hroom===5){st.cu=cfHeldIdx()||null;st.gf=cfGiftOut();}   // the café: what you hold, and a treat you just gave someone (03-cafe.js)   // a magic potion: one letter, friends draw it (10-potion.js)
   st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
+  st.rb=pbSend();   /* the robin beside me, so the friend it is about sees it too (10-postbird.js) */
   const k=JSON.stringify(st); if(k===lastPres&&now-lastPresT<2500) return;
   lastPres=k; lastPresT=now; try{const pr=room.presence(st);if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
 }

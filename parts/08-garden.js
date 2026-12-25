@@ -1,4 +1,4 @@
-/*010fce8a81*/
+/*ba45c6427c*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -201,6 +201,7 @@ if(decoBlocked(x,y)) return true;
 if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
 if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;
 if(scene==='garden'&&farmSignBlocked(x,y)) return true;
+if(scene==='garden'&&abedBlocked(x,y)) return true;
 if(scene==='garden'&&catStandBlocked(x,y)) return true;
 if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y))) return true;
 if(scene==='garden'&&whimBlocked(x,y)) return true;
@@ -290,6 +291,7 @@ if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};
 if(grillAt(lx,ly)){goGrill();return;}
 if(onPondTap(lx,ly)){goFish();return;}
 if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
+if(!moving&&abedTap(lx,ly))return;
 if(!moving&&catStandAt(lx,ly)){av.run=false;av.target={x:CAT_STAND.x+14,y:CAT_STAND.y+2,onArrive:()=>{av.dir=-1;openShop();}};try{Sfx.click();}catch(e){}return;}
 if(!moving&&mailboxAt(lx,ly)&&(!visiting||giftFriend())){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}
 if(porchTap(lx,ly))return;

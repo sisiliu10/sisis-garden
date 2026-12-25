@@ -1,4 +1,4 @@
-/*108b10c500*/
+/*58f17303d6*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -54,7 +54,7 @@ flBtnTick();rmTick();
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
 frameT=t;
 
-bigApply();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }
@@ -244,6 +244,7 @@ if(!lineOff()){for(let r0=0;r0<lineRows();r0++)list.push({y:CLN.rows[r0],d:()=>d
 list.push({y:CLN.by,d:()=>drawBasket()});}
 list.push({y:COMP.y,d:()=>drawCompost(t)});
 if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
+abedItems().concat(ownMark(t)).forEach(o=>list.push(o));
 alpFeedItems(t).forEach(o=>list.push(o));
 list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));
 const myLook=me().look, blink=(t%4)<.12;

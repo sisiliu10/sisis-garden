@@ -360,13 +360,15 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    in the cottage; two tabs above the book switch between them */
 const CAT_BOOKS={garden:{t:'Garden Catalogue',tab:'Garden',g:['Garden','Pond','Alpaca'],cov:['bench','gnome'],bg:'#b8e0a8',ln:'#6f9f4a',sh:'#82b05a',rb:'#f4a7b9',rd:'#e8506c',re:'#eba3bb'},
   home:{t:'Home Catalogue',tab:'Home',g:['Cottage'],cov:['sofa','lamp'],bg:'#e9b9a9',ln:'#b97a8c',sh:'#c96f6f',rb:'#b8e0a8',rd:'#6f9f4a',re:'#8fd17c',floor:1},
-  outfit:{t:'Outfit Catalogue',tab:'Outfit',g:['Outfit'],cov:['straw','crown'],bg:'#c9a6e8',ln:'#8fa0d6',sh:'#8fa0d6',rb:'#fffdf7',rd:'#c9a6e8',re:'#eef3f2',floor:1}};   /* Sisi 15 Dec 2026: "Outfit bitte separater Katalog" */
+  outfit:{t:'Outfit Catalogue',tab:'Outfit',g:['Outfit'],cov:['straw','crown'],bg:'#c9a6e8',ln:'#8fa0d6',sh:'#8fa0d6',rb:'#fffdf7',rd:'#c9a6e8',re:'#eef3f2',floor:1},
+  mine:{t:'Mine',tab:'Mine',g:[],bg:'#f2d16b'}};   /* all you own (ownPages) */   /* Sisi 15 Dec 2026: "Outfit bitte separater Katalog" */
 let catKind='garden';
 const catGrps=()=>CAT_BOOKS[catKind].g;
 const CAT_GRPS=[].concat(CAT_BOOKS.garden.g,CAT_BOOKS.home.g);
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){
+  if(catKind==='mine')return ownPages();
   const P=[{cover:1}];
   catGrps().forEach(grp=>{let k=0;const L=SHOP.filter(s=>s.g===grp),add=items=>P.push({grp,items,k:k++,first:!P.some(p=>p.grp===grp)});
     let pair=[];L.forEach(it=>{if(CAT_SOLO.includes(it.id)){add([it]);return;}pair.push(it);if(pair.length===2){add(pair);pair=[];}});if(pair.length)add(pair);});
@@ -375,7 +377,7 @@ function catBuild(){
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
 /* q: CSS px per art pixel of the stickers (the same on one page) */
 function catSmall(){return innerWidth<356;}
-function catQ(pg){const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')||pg.items&&pg.items.some(x=>RM_IT[x.id])?2:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
+function catQ(pg){if(pg.own)return 2;const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')||pg.items&&pg.items.some(x=>RM_IT[x.id])?2:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
 /* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
 function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
@@ -394,13 +396,13 @@ function catSlot(w,it,side){
   const tag=document.createElement('div');tag.className='ctag';
   const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?'Bait ('+w.bait+' left)':it.n.replace(/ (by|along|at|in|for) .*$/,'');
   const b=document.createElement('button');b.type='button';b.className='shb';
-  if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
+  if(have){b.textContent='Show';b.setAttribute('aria-label','Show '+it.n);b.onclick=()=>ownShow(it.id);}
   else{shopPrice(b,it);const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
     b.onclick=()=>{if(wallet().n<it.p){try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
       catAsk(it);try{Sfx.click();}catch(e){}};}
   tag.append(nm);
   if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+' of '+mx;tag.append(tg);}
-  tag.append(b);d.append(pv,tag);if(!have)pv.onclick=()=>b.click();return d;
+  tag.append(b);d.append(pv,tag);pv.onclick=()=>b.click();return d;
 }
 function catCurl(dir){
   const b=document.createElement('button');b.type='button';b.className='curl '+dir;b.setAttribute('aria-label',dir==='next'?'Next page':'Previous page');
@@ -410,7 +412,7 @@ function catCurl(dir){
    corners, a cream label for the title, a pink ribbon for the season, a cream card for the chapters and a flowery
    meadow at the foot; inner pages are paper with a stitched edge and a sprig in each top corner. Drawn on the
    3 CSS px grid of the stickers, once per size. */
-const catArtCache={},CAT_COL={Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Alpaca:'#a8e0da',Outfit:'#f2d16b',Pond:'#9fc4ef'};
+const catArtCache={},CAT_COL={Mine:'#f2d16b',Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Alpaca:'#a8e0da',Outfit:'#f2d16b',Pond:'#9fc4ef'};
 function catPageArt(cover,grp){
   const sm=catSmall(),pw=(sm?198:300)+20,ph=(sm?240:360)+66,k=(cover?'c'+catKind:'p'+grp)+pw,U=3,cc=CAT_COL[grp]||'#e9b9a9';
   if(catArtCache[k])return catArtCache[k];
@@ -460,7 +462,8 @@ function renderShop(){
     const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.cover)p.style.backgroundColor=CAT_BOOKS[catKind].bg;if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
     const head=document.createElement('div');head.className='chead';
     const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
-    if(pg.cover){
+    if(pg.own)ownPage(pan,pg,head);
+    else if(pg.cover){
       const t=document.createElement('div');t.className='ctitle';t.id='shopT';t.textContent=CAT_BOOKS[catKind].t;
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
       const toc=document.createElement('div');toc.className='ctoc';
@@ -524,9 +527,56 @@ function buy(it){
   w.n-=it.p;if(it.pot){}else if(it.use)w.bait+=5;else w.own.push(it.id);
   saveWallet();
   if(it.pot){closeShop();drinkPotion(it.pot);return;}   // straight to your lips
+  if(it.g==='Alpaca'){alpMine().b=it.id;alpSave();}   /* the new bed is the one that stands out */
   try{Sfx.yay(.45);}catch(e){}
-  renderShop();
+  if(it.use){renderShop();return;}
+  if(!visiting&&(scene==='garden'||scene==='house'&&hroom===0)){ownShow(it.id);return;}   /* straight to where it stands */
+  catKind='mine';catAt=0;renderShop();   /* on a visit, in the café...: you stay where you are, it lies on top of your things */
 }
+/* ---------- finding what you bought (Sisi, 25 Dec 2026: "Mach es so dass man es intuitiver findet") ----------
+   The catalogue has a tab "Mine" with everything you own, the newest first. A tap leads you there: the garden view glides
+   to the thing and a yellow frame breathes round it for a moment, furniture opens the cottage, hats the wardrobe; a thing
+   from the Store box comes out again. The same happens right after buying, and with "Show" in the other books. */
+const OWN_PER=6;
+function ownList(){const seen=new Set();return wallet().own.slice().reverse().filter(id=>!seen.has(id)&&seen.add(id)).map(id=>SHOP.find(s=>s.id===id)).filter(it=>it&&CAT_ANY.has(it.g));}
+const CAT_ANY=new Set(['Garden','Alpaca','Cottage','Outfit']);
+function ownPages(){const L=ownList(),P=[];for(let i=0;i<L.length||!i;i+=OWN_PER)P.push({own:1,grp:'Mine',items:L.slice(i,i+OWN_PER)});return P;}
+function ownPage(pan,pg,head){
+  const g=document.createElement('span');g.className='shg';g.textContent='Mine';head.append(g);
+  const box=document.createElement('div');box.className='ownG';pan.append(box);const w=wallet(),cw=catSmall()?94:140,ch=catSmall()?56:88;
+  if(!pg.items.length){const p=document.createElement('p');p.className='ownE';p.textContent='Nothing yet';box.append(p);return;}
+  pg.items.forEach(it=>{const b=document.createElement('button'),n=w.own.filter(x=>x===it.id).length,off=(w.off||{})[it.id]||0;b.type='button';b.className='ownT';b.setAttribute('aria-label','Show '+it.n);
+    const pv=catSticker(shopPreview(it)),sw=+pv.style.getPropertyValue('--sw'),sh=+pv.style.getPropertyValue('--sh');
+    b.style.setProperty('--q',Math.max(1,Math.min(2,Math.floor(cw/sw),Math.floor(ch/sh)))+'px');
+    const pic=document.createElement('span');pic.className='ownP';pic.append(pv);
+    const t=document.createElement('b');t.textContent=(arrShort[it.id]||it.n)+(n>1?' x'+n:'');b.append(pic,t);
+    if(off>=n){const s=document.createElement('i');s.textContent='Stored';b.append(s);}
+    b.onclick=()=>ownShow(it.id);box.append(b);});}
+let ownAt=null;   /* {id, t0, seen: when the view got there} */
+function ownShow(id){const it=SHOP.find(s=>s.id===id);if(!it||!owns(id))return;closeShop();try{Sfx.pop();}catch(e){}
+  if(it.acc){openCreator(true);wTab='acc';buildCreator();return;}
+  const w=wallet();if(w.off&&w.off[id]>=ownCount(id)){w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();}
+  if(visiting)goHome();
+  if(it.g==='Cottage'){if(scene==='house'&&hroom!==0)goScene('garden');goScene('house');return;}
+  if(it.g==='Alpaca'&&alpMine().b!==id){alpMine().b=id;alpSave();}
+  if(scene!=='garden')goScene('garden');
+  ownAt={id,t0:performance.now(),seen:0};}
+/* middle, foot, width and height of it in the garden */
+const OWN_H={tree:104,arch:36,car:22,ice:36,scope:26,ham:22,tramp:16,gun:16,fire:20,bench:14,flam:20,gnome:18,bird:28,lant:24};
+function ownBox(id){const bed=id in ALP_BEDS;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
+  const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?28:OWN_H[id]||26];}
+function ownTick(){const o=ownAt;if(!o)return;const now=performance.now(),b=scene==='garden'&&!visiting&&ownBox(o.id);
+  if(o.seen?now-o.seen>3500||scene!=='garden':now-o.t0>6000){ownAt=null;return;}
+  if(!b||o.seen)return;if(travelTouch){o.seen=now;return;}
+  const goal=clamp(b[1]-b[3]/2+OY-H*.46,0,Math.max(0,TH-H)),d=goal-camY;scrollFling=null;
+  scrollSetY(Math.abs(d)<1?goal:camY+d*.14);
+  if(Math.abs(d)<1){o.seen=now;buzz('tap');for(let i=0;i<8;i++)spawn({kind:'spark',x:b[0]+(Math.random()-.5)*b[2],y:b[1]-Math.random()*b[3],vy:-10,life:.6});}}
+function ownMark(t){const o=ownAt;if(!o||!o.seen||visiting)return [];const b=ownBox(o.id);if(!b)return [];
+  const m=Math.sin(t*6)>0?3:2,x0=Math.round(b[0]-b[2]/2)-m,x1=Math.round(b[0]+b[2]/2)+m,y0=Math.round(b[1]-b[3])-m,y1=Math.round(b[1])+m;
+  return [{y:9999,d:()=>[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,c])=>{
+    R(a>0?x-1:x-6,c>0?y-1:y-2,8,4,'#2a2430');R(a>0?x-1:x-2,c>0?y-1:y-6,4,8,'#2a2430');
+    R(a>0?x:x-5,c>0?y:y-1,6,2,'#ffd23f');R(a>0?x:x-1,c>0?y:y-5,2,6,'#ffd23f');})}];}
+window.__ownBox=id=>{const b=ownBox(id);return b&&window.__garden(b[0],b[1]-b[3]/2);};window.__ownAt=()=>ownAt&&{id:ownAt.id,seen:!!ownAt.seen};   /* tests */
 // tests that count coins exactly: no coin appears on the lawn to be picked up on the way (a walk to the patch found one, 7 Dec)
 window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
 // tests and screenshots: own n copies of a decoration
@@ -678,6 +728,7 @@ const BIG_FIX={
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
   tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-22,-6,22,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
+  abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-24,-9,24,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -695,7 +746,7 @@ function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':r
 function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
   case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;{const k=gsty().camp?SV_SEAT:14;FIRE_SEATS[0][0]=x+k;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-k;}FIRE_SEATS[1][1]=y-2;break;
   case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
-const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
+const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||id==='abed'&&abedAuto||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
 const bigStorable=id=>!BIG_FIX[id]||id==='line';   /* of the garden's own things only the washing line goes into the store box */
@@ -715,7 +766,7 @@ function bigNear(id,dx,dy){if(bigFree(id,dx,dy))return [dx,dy];
 function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>!(id==='fire'&&gsty().camp)&&BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));if(f)return f[0];
   return Object.keys(BIG_FIX).find(id=>{const F=BIG_FIX[id];return (!F.on||F.on())&&F.hit(x,y);})||null;}
 function bigDragDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
-  const id=bigAt(x,y);if(!id||bigBusy(id))return false;const o=(wallet().bg||{})[id]||[0,0];
+  const id=bigAt(x,y);if(!id||bigBusy(id))return false;const o=bigOff(id);
   if(BIG_FIX[id]){   /* the garden's own things: hold, then drag; before that a swipe scrolls and a tap is a tap */
     const d=bigDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,id,o0:o.slice(),dx:o[0],dy:o[1],moved:false,on:false,land:null,lk:''};
     d.tm=setTimeout(()=>{if(bigDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||scene!=='garden'||bigBusy(id))return;
