@@ -3896,11 +3896,12 @@ def cottage_drag(pw, chk, device):
         def swipe(dx, dy, frm=None):
             x, y = frm or ev("window.__hf.floor(66,66)"); pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx / 2, y + dy / 2, steps=3); pg.mouse.move(x + dx, y + dy, steps=4); pg.wait_for_timeout(150); pg.mouse.up(); pg.wait_for_timeout(200)
         chk("you come in with the usual view", view() == [45, 30, False], str(view()))
-        s0 = at("sofa"); p0 = pg.evaluate("()=>window.__avPos()"); swipe(120, 0, ev("window.__hf.screen('sofa')")); v1 = view()
-        chk("a swipe turns the room", abs(v1[0] - 45) > 20 and abs(v1[1] - 30) < 3, str(v1))
+        s0 = at("sofa"); p0 = pg.evaluate("()=>window.__avPos()"); swipe(-120, 0, ev("window.__hf.screen('sofa')")); pg.wait_for_timeout(900)
+        chk("a swipe turns the room to the next corner, no further", view() == [135, 30, False], str(view()))
         chk("and moves neither the sofa nor you", at("sofa") == s0 and pg.evaluate("()=>window.__avPos()")[:2] == p0[:2])
-        swipe(0, 90); v2 = view(); chk("a swipe down looks from further above", v2[1] > v1[1] + 5, "%s %s" % (v1, v2))
-        swipe(0, 900 if not c.mobile else 400); chk("but never from straight above", view()[1] <= 62, str(view()))
+        swipe(4, 90); pg.wait_for_timeout(500); chk("a swipe up or down changes nothing", view() == [135, 30, False], str(view()))
+        for _ in range(3): swipe(-120, 0); pg.wait_for_timeout(900)
+        chk("four corners and you are back at the usual view", view() == [45, 30, False], str(view()))
         ok = []
         for yaw in (0, 100, 190, 290):   # from every side: a tap on the floor walks there, a tap on a piece finds it
             ev("window.__hf.view(a[0],35)", yaw); u, v = 30, 46; x, y = ev("window.__hf.floor(a[0],a[1])", u, v)
@@ -3980,6 +3981,7 @@ def cottage_drag(pw, chk, device):
         r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [54, 76, 0], str((r, at("sofa"))))
         chk("no paint roller on a visit", not seen(c.btn("Decorate")))
         drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [54, 76, 0], str(at("sofa")))
+        swipe(120, 0); pg.wait_for_timeout(900)
         chk("but a friend can turn the room too", ev("window.__hf.view()")[:2] != [45, 30], str(ev("window.__hf.view()")))
         if SHOT: pg.screenshot(path=SHOT)
     finally:

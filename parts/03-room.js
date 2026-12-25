@@ -1,4 +1,4 @@
-/*0945a18882*/
+/*6eec781dc5*/
 
 
 
@@ -308,13 +308,14 @@ c=rmCv(rmPics[k].width,rmPics[k].height);c.getContext('2d').drawImage(rmPics[k],
 
 
 
-let rmSpinV=null,rmSwing=0,rmSpinT=0;
-const RM_TILTS=[16*Math.PI/180,62*Math.PI/180],RM_SWIPE=.0096;
-function rmTurnView(dx,dy){rmView.cam(rmView.yaw-dx*RM_SWIPE,clamp(rmView.tilt+dy*RM_SWIPE*.55,...RM_TILTS));}
-function rmFront(){rmSpinV=null;rmView.cam(RV_YAW,RV_TILT);let known=true;try{known=!!localStorage.getItem('garden-room-turn');}catch(e){}rmSwing=known||matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now();}
+
+let rmGoal=RV_YAW,rmSwing=0,rmSpinT=0;
+const RM_SWIPE=.0096;
+function rmFront(){rmGoal=RV_YAW;rmView.cam(RV_YAW,RV_TILT);let known=true;try{known=!!localStorage.getItem('garden-room-turn');}catch(e){}rmSwing=known||matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now();}
 function rmSpin(){const now=performance.now(),dt=Math.min(.05,(now-rmSpinT)/1000);rmSpinT=now;
 if(rmSwing){const k=(now-rmSwing)/900;if(k>=1){rmSwing=0;rmView.cam(RV_YAW,RV_TILT);}else rmView.cam(RV_YAW+Math.pow(1-k,3)*.5,RV_TILT);return;}
-const q=rmSpinV;if(!q)return;rmTurnView(q[0]*dt,q[1]*dt);const f=Math.exp(-4*dt);q[0]*=f;q[1]*=f;if(Math.hypot(q[0],q[1])<6)rmSpinV=null;}
+if(hfDrag&&hfDrag.moved&&!hfDrag.id||rmView.yaw===rmGoal)return;const q=rmGoal-rmView.yaw;
+if(Math.abs(q)<.012){rmGoal=RV_YAW+((Math.round((rmGoal-RV_YAW)*2/Math.PI)%4+4)%4)*Math.PI/2;rmView.cam(rmGoal,RV_TILT);}else rmView.cam(rmView.yaw+q*(1-Math.exp(-11*dt)),RV_TILT);}
 
 function rmKeys(dx,dy){const [u,v]=rmView.dirIn(dx,dy),x=u-v,y=(u+v)/2,l=Math.hypot(x,y)||1,k=Math.hypot(dx,dy);return [x/l*k,y/l*k];}
 
@@ -322,8 +323,8 @@ function rmKeys(dx,dy){const [u,v]=rmView.dirIn(dx,dy),x=u-v,y=(u+v)/2,l=Math.hy
 
 let hfDrag=null;
 function hfDragDown(e){if(scene!=='house'||hroom!==0)return false;if(!e.isPrimary||hfDrag)return true;
-if(rmSwing){rmSwing=0;rmView.cam(RV_YAW,RV_TILT);}const was=rmSpinV;rmSpinV=null;
-const lx=e.clientX/S-RX,ly=e.clientY/S-RY,id=rmBarOn&&!visiting?rmHit(lx,ly):null,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,ts:[],id,moved:false,stop:!!was};
+if(rmSwing){rmSwing=0;rmView.cam(RV_YAW,RV_TILT);}
+const lx=e.clientX/S-RX,ly=e.clientY/S-RY,id=rmBarOn&&!visiting?rmHit(lx,ly):null,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,ts:[],id,moved:false};
 if(id){const p=d.p=rmAt(id).slice();if(RM_IT[id].wall){const w=rmView.wall(p[2],lx,ly)||[p[0],p[1]];d.go=w[0]-p[0];d.gz=w[1]-p[1];}else{const [a,b]=rmDim(id,p[2]);d.m=[p[0]+a/2,p[1]+b/2];}}
 try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 function rmDragTo(d,e){const lx=e.clientX/S-RX,ly=e.clientY/S-RY,it=RM_IT[d.id];
@@ -335,13 +336,14 @@ const [x,y]=rmView.dirIn((e.clientX-d.cx)/S,(e.clientY-d.cy)/S),u=clamp(d.m[0]+x
 if(it.w!==it.d&&d.id!=='rug'){const h=Math.min(it.w,it.d)/2,far=[v-h,u-h,RM_N-v-h,RM_N-u-h],k=far.indexOf(Math.min(...far));if(far[k]<7)r=k;}
 const [a,b]=rmDim(d.id,r);d.p=rmInside(d.id,[u-a/2,v-b/2,r]);[[0,a],[1,b]].forEach(([i,w])=>{if(d.p[i]<5)d.p[i]=1;if(d.p[i]>RM_N-5-w)d.p[i]=RM_N-1-w;});}
 cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
-if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(d.id){d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}else{try{localStorage.setItem('garden-room-turn','1');}catch(er){}}}
-if(!d.id){rmTurnView((e.clientX-d.x)/S,(e.clientY-d.y)/S);d.x=e.clientX;d.y=e.clientY;d.ts.push([performance.now(),d.x,d.y]);while(d.ts.length>2&&d.ts[d.ts.length-1][0]-d.ts[0][0]>100)d.ts.shift();return;}
+if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(d.id){d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}else{try{localStorage.setItem('garden-room-turn','1');}catch(er){}d.yaw=rmView.yaw;d.x=e.clientX;}}
+if(!d.id){rmView.cam(d.yaw-clamp((e.clientX-d.x)/S*RM_SWIPE,-Math.PI/2,Math.PI/2),RV_TILT);d.ts.push([performance.now(),e.clientX]);while(d.ts.length>2&&d.ts[d.ts.length-1][0]-d.ts[0][0]>100)d.ts.shift();return;}
 rmDragTo(d,e);if(RM_IT[d.id].s||d.id==='rug'&&hereOwns('rug'))binShow(true,e);
 if(Math.abs(d.p[0]-d.lp[0])+Math.abs(d.p[1]-d.lp[1])>=10){d.lp=d.p;try{Sfx.tick(.2);}catch(er){}}});
 cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;
-if(!d.moved){if(!d.stop)gardenDown(e);return;}
-if(!d.id){const a=d.ts[0],b=d.ts[d.ts.length-1];if(d.ts.length>1&&performance.now()-b[0]<80&&b[0]-a[0]>8){const k=1000/(b[0]-a[0])/S;rmSpinV=[(b[1]-a[1])*k,(b[2]-a[2])*k];}return;}
+if(!d.moved){gardenDown(e);return;}
+if(!d.id){const w=e.clientX-d.x,a=d.ts[0],b=d.ts[d.ts.length-1],fast=d.ts.length>1&&performance.now()-b[0]<80&&(b[1]-a[1])/Math.max(8,b[0]-a[0]);
+if(Math.abs(w)>Math.min(90,innerWidth/6)||Math.abs(w)>16&&Math.abs(fast)>.3&&fast*w>0){rmGoal-=Math.sign(w)*Math.PI/2;buzzNow('tap');try{Sfx.tick(.2);}catch(er){}}return;}
 const inBin=!binEl.hidden&&binOver(e);binShow(false);if(inBin){rmStow(d.id);return;}
 const p=RM_IT[d.id].wall?d.p:rmNear(d.id,d.p,rmLay().L);if(!p){try{Sfx.tick(.6);}catch(er){}return;}
 rmPut(d.id,p);try{Sfx.drop();}catch(er){}buzz('drop');if(rmBarOn)rmPaint();});
@@ -406,5 +408,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&rmBarOn&&!document.querySele
 
 window.__hf={at:id=>(rmAt(id)||[]).slice(),drag:()=>hfDrag?{id:hfDrag.id,moved:hfDrag.moved}:null,free:(id,u,v,r)=>rmFits(id,[u,v,r||0],rmLay().L),rm:()=>JSON.parse(JSON.stringify(hereW().rm||{})),
 near:id=>{const [x,y]=rmEye(...rmSpot(id));return [(RX+x)*S,(RY+y)*S];},floor:(u,v)=>{const [x,y]=rmView.pic(u,v,0);return [(RX+x)*S,(RY+y)*S];},reach:()=>RM_IDS.filter(id=>rmAt(id)).map(id=>[id,!rmSolid(...rmUV(...rmSpot(id)))]),
-view:(yaw,tilt)=>{if(yaw!==undefined){rmSpinV=null;rmSwing=0;rmView.cam(yaw*Math.PI/180,tilt*Math.PI/180);}return [Math.round(rmView.yaw*180/Math.PI),Math.round(rmView.tilt*180/Math.PI),!!(rmSpinV||rmSwing)];},
+view:(yaw,tilt)=>{if(yaw!==undefined){rmSwing=0;rmGoal=yaw*Math.PI/180;rmView.cam(rmGoal,tilt*Math.PI/180);}return [Math.round(rmView.yaw*180/Math.PI),Math.round(rmView.tilt*180/Math.PI),!!(rmView.yaw!==rmGoal||rmSwing)];},
 screen:id=>{const b=rmBoxOf(id),[ax,ay]=rmEye(av.x,av.y),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;let best=[mx,my],bd=1e9;for(let y=Math.ceil(b[1]);y<b[3];y+=2)for(let x=Math.ceil(b[0]);x<b[2];x+=2){const d=Math.hypot(x-mx,y-my);if(d<bd&&rmHit(x,y)===id&&Math.hypot(x-ax,(y-ay+10)*.8)>12){bd=d;best=[x,y];}}return [(best[0]+RX)*S,(best[1]+RY)*S];}};

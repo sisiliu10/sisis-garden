@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26.12.2026: Zimmer dreht in vier festen Ansichten (Sisi: "Finde das drehen des Zimmers confusing")
+- Ein Wisch zur Seite folgt dem Finger und rastet an der nächsten Ecke ein (`rmGoal`), kein Kippen, kein Nachgleiten. Kurzer Wisch federt zurück.
+- Entwurf, wartet auf Sisis Wahl (vier Ansichten, nur beim Einrichten, gar nicht drehen).
+
 ## 26.12.2026: Zimmer luftiger (Sisi: "nicht so cramped")
 - Boden 132 statt 108 Einheiten (halb so viel Fläche dazu), auf dem Handy eine ganze Stufe weiter weg, damit rundherum Luft bleibt (`sceneBox`, nur `hroom` 0; Garten unverändert).
 - Möbel stehen ab Werk an den Wänden, Mitte frei; Rahmen dünner und heller. Selbst gestellte Möbel wandern mit (`rmGrow`, Marke `z` im Feld `rm`).
