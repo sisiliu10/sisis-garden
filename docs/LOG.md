@@ -10,6 +10,20 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Wave Funktion bitte Raus nehmen": Wave ist aus der Freundeskarte, der Rest rückt zusammen.
 - Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
 
+## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)
+- Sisi: "Wenn ich player suchen will geht anzeige so nach oben und seh nix richtig". Das iPhone schiebt für die Tastatur die ganze Seite hoch, das Fenster rutschte oben aus dem Bild. Jetzt steht jedes Fenster mit Textfeld im freien Teil über der Tastatur (Suche, Wunsch, Brief, Pinnwand, Insel ...).
+- "Ni" fand niemanden, weil Teile eines Namens erst ab drei Buchstaben zählten. Jetzt reichen zwei.
+- Geprüft mit nachgestellter Tastatur, nicht auf einem echten iPhone. Das Login-Fenster ist unverändert.
+
+## 25 Dec 2026, nachts: um einen Brief bitten (live)
+- Sisi: "Bitte André nudge me mir Briefe zu schreiben". Auf der Seite eines Freundes steht "Ask for a letter". Das Rotkehlchen landet dann in seinem Garten, mit deinem Gesicht in einer Blase, auch wenn du nicht da bist. Ein Tipp zeigt "Letter" und "Picture".
+- Annahmen: einmal am Tag pro Freund; es kommt alle drei Stunden wieder, bis er geschrieben hat, höchstens drei Tage; nur im Spiel, keine Mail.
+
+## 25 Dec 2026, abends: ein weicher Weg auf der Karte (live)
+- Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür durch das Gartentor bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
+- Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
+- Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
+
 ## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
 - Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
 - Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.

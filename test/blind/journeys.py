@@ -511,6 +511,43 @@ def chat_typing(pw, chk, device):
     finally: c.close()
 
 
+def window_typing(pw, chk, device):
+    """a field in a window on a phone: the keyboard is up (pretended, like in chat typing), window and field stay in the free part"""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        pg.evaluate("""()=>{const v=visualViewport,H=innerHeight;window.__kb=0;
+          Object.defineProperty(v,'height',{get:()=>H-window.__kb});Object.defineProperty(v,'offsetTop',{get:()=>Math.max(0,window.__kb-60)});}""")
+        def up(name, field, win):
+            c.press(field); pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.42);}"); pg.wait_for_timeout(400)
+            r = pg.evaluate("""s=>{const v=visualViewport,f=document.activeElement.getBoundingClientRect(),w=document.querySelector(s).getBoundingClientRect();
+              return {top:v.offsetTop,bot:v.offsetTop+v.height,ft:f.top,fb:f.bottom,wt:w.top,wb:w.bottom};}""", win)
+            chk(name + ": the field is in sight above the keys", r["ft"] >= r["top"] and r["fb"] <= r["bot"], str(r))
+            chk(name + ": the window starts inside the free part", r["wt"] >= r["top"], str(r))
+            return r
+        def down():
+            pg.evaluate("()=>{window.__kb=0;document.activeElement.blur();}"); pg.wait_for_timeout(300)
+        c.press(c.btn("Friends")); pg.wait_for_timeout(700)
+        a = up("search", pg.locator("#gFind"), "#gardens .panel")
+        pg.keyboard.type("andre"); pg.wait_for_timeout(600)
+        r = pg.locator("#fbPrev .fprow").first.bounding_box()
+        chk("search: what it found is in sight too", r and r["y"] > a["fb"] and r["y"] + r["height"] < a["bot"], str([r, a]))
+        chk("search: the field doesn't move while you type", abs(pg.evaluate("()=>document.activeElement.getBoundingClientRect().top") - a["ft"]) < 1)
+        down()
+        w = pg.locator("#gardens .panel").bounding_box()
+        chk("keyboard gone: the window is back in the middle", abs(w["y"] + w["height"] / 2 - pg.evaluate("innerHeight/2")) < 12 and pg.locator(".kbWin").count() == 0, str(w))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        c.press(c.btn("Help")); pg.wait_for_timeout(700)
+        up("wish", pg.locator("#ideaIn"), "#help .panel"); down()
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        c.open_map_via_chip(); pg.wait_for_timeout(300)
+        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
+        up("my island", pg.locator("#islCard input"), "#islCard"); down()
+        chk("my island: back where it was", pg.evaluate("()=>document.getElementById('islCard').style.translate") == "")
+    finally: c.close()
+
+
 def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -2194,6 +2231,8 @@ def find_player(pw, chk, device):
         c.press(field); pg.keyboard.type("nico")
         chk("a name finds everyone who has it, the exact one first", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
         chk("the friends step aside meanwhile", not seen(pg.locator("#glist")))
+        field.fill("ni")
+        chk("two letters are enough", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
         field.fill("@focus")
         chk("a username works too, with or without @", wait_text_fn(pg, lambda: names() == ["Focus"], 4000), str(names()))
         c.press(pg.locator("#fbPrev .fpgo")); pg.wait_for_timeout(700)
@@ -2311,6 +2350,63 @@ def post_robin(pw, chk, device):
         c.close()
 
 
+# --- "Ask for a letter" (Sisi, 25 Dec 2026: "nudge André to write me letters"): the robin goes to a friend who isn't there ---
+def ask_letter(pw, chk, device):
+    import json
+    B = lambda pg, o=None: pg.evaluate("(o)=>window.__postBird(o)", o)
+    now = int(time.time() * 1000)
+    def start(keys):
+        c = Ctx(pw, device); pg = c.pg
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1200)
+        return c, pg
+    # asking: one button on the friend's page, once a day, only in her own row
+    c, pg = start({})
+    try:
+        def page():
+            c.press(c.btn("Friends")); pg.wait_for_timeout(900)
+            c.press(pg.locator("#glist .apol", has_text="André")); pg.wait_for_timeout(700)
+        page()
+        b = pg.locator("#fbPageBox .fbtn", has_text="Ask for a letter")
+        chk("André's page: Ask for a letter", b.count() == 1)
+        c.press(b); pg.wait_for_timeout(800)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/nud-uid-andre']||{}).data)||null", SISI)
+        chk("it is kept in her own row", row is not None and row["n"] == "Sisi" and row["at"] >= now, str(row))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400); page()
+        d = pg.locator("#fbPageBox .fbtn", has_text="Robin sent")
+        chk("once a day: the button rests", d.count() == 1 and d.is_disabled())
+    finally:
+        c.close()
+    # being asked: the robin comes although nobody is there, and stops once she wrote
+    nud, ltr = "gardens/uid-andre/x/nud-" + SISI, "gardens/%s/x/ltr-uid-andre" % SISI
+    c, pg = start({nud: {"n": "André", "at": now - 3600000}, ltr: {"n": "Sisi", "l": [{"t": "Earlier today", "at": now - 7200000}]}})
+    try:
+        chk("André asked: it is about him, though he isn't here", wait_text_fn(pg, lambda: B(pg)["who"] == "uid-andre", 5000) and B(pg)["here"] == 1, str(B(pg)))
+        B(pg, "now")
+        chk("the robin lands with his face", wait_text_fn(pg, lambda: B(pg)["st"] == "sit", 6000) and B(pg)["ask"], str(B(pg)))
+        c.point(*B(pg)["at"]); pg.wait_for_timeout(500)
+        chk("the card says for whom", pg.locator("#giftCard.show .gto").inner_text() == "To André" and pg.locator("#giftCard .amc").count() == 2)
+        c.press(pg.locator("#giftCard .amc[aria-label=Letter]")); pg.wait_for_timeout(600)
+        pg.fill("#ltrTxt", "Here is your letter!")
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1000)
+        pg.keyboard.press("Escape")
+        wait_text_fn(pg, lambda: B(pg)["st"] == "", 5000)
+        B(pg, "forget"); B(pg, "now"); pg.wait_for_timeout(1500)
+        chk("written: the asking is over", B(pg)["st"] == "" and B(pg)["who"] == "", str(B(pg)))
+    finally:
+        c.close()
+    # an old one, and one from a stranger, bring nothing
+    c, pg = start({nud: {"n": "André", "at": now - 4 * 86400000}, "gardens/uid-stranger/x/nud-" + SISI: {"n": "X", "at": now}})
+    try:
+        pg.wait_for_timeout(1500); B(pg, "now"); pg.wait_for_timeout(1500)
+        chk("too old or from a stranger: no robin", B(pg)["who"] == "" and B(pg)["st"] == "", str(B(pg)))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -2326,12 +2422,15 @@ JOURNEYS = [
     ("P friend letter", friend_letter, PHONE),
     ("D find player", find_player, DESKTOP),
     ("P find player", find_player, PHONE),
+    ("P window typing", window_typing, PHONE),
     ("D friend online", friend_online, DESKTOP),
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
     ("D hug and kiss", hug_kiss, DESKTOP),
     ("P hug and kiss", hug_kiss, PHONE),
+    ("D ask letter", ask_letter, DESKTOP),
+    ("P ask letter", ask_letter, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
     ("P friend hearts", friend_hearts, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),

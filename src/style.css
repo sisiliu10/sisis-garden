@@ -1221,7 +1221,10 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .ffind .inp{flex:1;min-width:0;margin:0;padding:9px 0;border:0;background:none;box-shadow:none;outline:none;font-size:16px;color:#5a3a2e}
 #gFindX{width:32px;height:32px;padding:0;border:0;background:none;font:inherit;font-size:20px;line-height:1;color:#8a6a58;cursor:pointer}#gFindX[hidden]{display:none}
 #gardens.finding #fbSide,#gardens.finding #glist,#gardens.finding #fbFoot,#gardens.finding #gListedRow{display:none}
-@media (max-width:760px){#gardens.finding{align-items:flex-start}}
+/* typing in a window on a phone (12-chatview.js): the window lives above the keyboard */
+html .modal.kbWin{padding-bottom:8px;box-shadow:0 0 0 100vmax rgba(42,36,48,.45)}
+html .modal.kbWin>.panel{max-height:100%!important}
+#gardens.kbWin{align-items:flex-start}
 .fptx{display:flex;flex-direction:column;min-width:0;flex:1}
 .fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fptx span{font-size:12px;line-height:16px;color:#8a6a58}
@@ -1917,6 +1920,7 @@ button.bnup .bnlvw{margin-right:6px}
 
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
 #giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
+#giftCard .gto{flex-basis:100%;text-align:center;font-size:14px;line-height:16px;padding:0 0 4px}
 #giftCard{align-items:flex-end}
 /* friendship hearts (10-hearts.js) */
 #actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
