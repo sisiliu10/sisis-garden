@@ -54,8 +54,11 @@ function tickPendAct(){
   const P=pendAct;if(!P)return;const q=peerById(P.id),now=performance.now();
   if(!q||scene!=='garden'||av.swim||av.jump||knock){pendAct=null;return;}
   const d=Math.hypot(av.x-q.x,av.y-q.y);
-  if((P.k==='swing'&&q.sg?(()=>{const [gx,gy]=seatGround(q.sg.s);return Math.hypot(av.x-(gx+11),av.y-(gy-5))<6;})():d<15)||now-P.t0>3500){pendAct=null;av.target=null;av.run=false;fireAct(P.k,P.id);return;}
-  if(now-P.aim>250){P.aim=now;av.run=d>50;if(P.k==='swing'&&q.sg){const [gx,gy]=seatGround(q.sg.s);av.target={x:gx+11,y:gy-5};}else{const side=av.x<=q.x?-1:1;av.target={x:q.x+side*9,y:q.y};}}
+  if((P.k==='swing'&&q.sg?(()=>{const [gx,gy]=seatGround(q.sg.s);return Math.hypot(av.x-(gx+11),av.y-(gy-5))<6;})():d<15)||now-P.t0>9000||P.tries>2){pendAct=null;av.target=null;av.run=false;fireAct(P.k,P.id);return;}
+  if(now-P.aim>250){P.aim=now;av.run=d>50;let gx,gy;
+    if(P.k==='swing'&&q.sg){[gx,gy]=seatGround(q.sg.s);gx+=11;gy-=5;}else{const side=av.x<=q.x?-1:1;gx=q.x+side*9;gy=q.y;if(blocked(gx,gy)&&!blocked(q.x-side*9,gy))gx=q.x-side*9;}
+    /* round the hammock and the fountain, not into them (it got stuck there); a new way only when they moved on */
+    if(!av.target||Math.hypot(gx-P.gx,gy-P.gy)>6||P.gx===undefined){if(!av.target&&P.gx!==undefined)P.tries=(P.tries||0)+1;P.gx=gx;P.gy=gy;gGo(gx,gy);}}
 }
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){

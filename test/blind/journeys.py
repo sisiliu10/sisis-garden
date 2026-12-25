@@ -2289,9 +2289,10 @@ def hug_kiss(pw, chk, device):
         B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
         B.get_by_placeholder("Your name").fill("Andre"); a.press(B.get_by_role("button", name="Boy", exact=True)); a.press(B.get_by_role("button", name="Into the garden"))
         for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
+        A.wait_for_timeout(1500)
         for k in ("hug", "kiss"):
             chk(f"{k}: André is there", wait_text_fn(A, lambda: A.evaluate("(k)=>window.__loveDo(k)", k), 8000))
-            both = lambda: all((L(q) or {}).get("k") == k and L(q)["on"] for q in (A, B))
+            both = lambda: all((l or {}).get("k") == k and l["on"] for l in (L(A), L(B)))
             chk(f"{k}: the two of them really do it, on both screens", wait_text_fn(A, both, 6000), str([L(A), L(B)]))
             chk(f"{k}: then they stand as before", wait_text_fn(A, lambda: not L(A) and not L(B), 6000), str([L(A), L(B)]))
     finally:

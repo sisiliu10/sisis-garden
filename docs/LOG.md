@@ -8,6 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Zwischen hug und kiss gibt es grade keinen unterschied". Stimmt: Beide zeigten nur dieselben kleinen Herzen, die Figuren standen still.
 - Hug: Beide drehen sich zueinander, legen die Arme umeinander und wiegen sich, darüber schlägt ein großes Herz. Kiss: ein Küsschen auf die Wange, der andere wird rot und hüpft, viele kleine Herzen. Auf beiden Bildschirmen, mit allen Kleidern und Frisuren.
 - Sisi: "Wave Funktion bitte Raus nehmen": Wave ist aus der Freundeskarte, der Rest rückt zusammen.
+- Beim Testen gefunden: Wer einen Garten betrat, stand für den anderen bis zum ersten Schritt am falschen Platz (`bridge.js` schickt jetzt auch einen Sprung). Auf dem Weg zum Freund bleibt man nicht mehr an Hängematte oder Brunnen hängen.
 - Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
 
 ## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)

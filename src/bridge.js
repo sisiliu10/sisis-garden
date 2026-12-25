@@ -264,7 +264,7 @@
   // and about once a second on a straight path to correct small drift. Discrete things (swimming, typing…) at once.
   const STEP = new Set(['m', 'r', 'b', 'sw', 'w', 'sl', 'al', 'ty']), SLOWISH = new Set(['ap', 'fi', 'sg']);
   const MOVE_MS = 100, KEEP_MS = 1000, SLOWISH_MS = 300, TRACK_MS = 1000, LOBBY_MS = 2000;
-  let sentV = [0, 0], lastMoveCast = 0;
+  let sentV = [0, 0], sentP = [0, 0], lastMoveCast = 0;
   let mine = {}, snap = [], connFns = [], connected = false;
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
@@ -366,7 +366,7 @@
     let p;
     if (full) p = JSON.parse(JSON.stringify(mine));
     else { p = { g: mine.g, s: mine.s }; FAST.forEach(k => { if (k in mine) p[k] = mine[k]; }); }
-    sentV = [mine.vx || 0, mine.vy || 0]; lastMoveCast = performance.now();
+    sentV = [mine.vx || 0, mine.vy || 0]; sentP = [mine.x || 0, mine.y || 0]; lastMoveCast = performance.now();
     try { rm.send({ type: 'broadcast', event: 'p', payload: { k: peerKey, u: uid, at: Date.now(), f: full ? 1 : 0, p } }); } catch (e) {}
   }
   function castSoon(full, gap) {
@@ -462,6 +462,8 @@
         const moving = Math.hypot(mine.vx || 0, mine.vy || 0) >= 2;
         if (step || velChanged()) castSoon(false, MOVE_MS);
         else if (moving && performance.now() - lastMoveCast > KEEP_MS) castSoon(false, MOVE_MS);
+        // put somewhere else without walking (arriving at a friend's cottage): others would see you at the old spot
+        else if (!moving && Math.hypot((mine.x || 0) - sentP[0], (mine.y || 0) - sentP[1]) > 4) castSoon(false, MOVE_MS);
         else if (slowish) castSoon(false, SLOWISH_MS);
         if ('arc' in patch) lobbySoon();
       }
