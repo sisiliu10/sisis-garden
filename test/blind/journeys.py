@@ -136,7 +136,7 @@ def map_and_island(pw, chk, device):
     try:
         c.enter(); c.home()
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
-        chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and " ".join(lv.inner_text().split()) == ("1" if c.mobile else "1 online") and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
+        chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and lv.inner_text().strip() == "1" and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
         chk("tapping the chip opens the Map", c.open_map_via_chip())
         # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
         chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
@@ -227,10 +227,10 @@ def menu_and_cottage(pw, chk, device):
         c.enter()
         c.menu()
         chk("map lists Garden, no Idea Island", seen(c.btn("Garden", exact=False)) and not seen(c.btn("Idea Island", exact=False)) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")))
-        # the map is the sheet itself (Sisi, 25 Dec 2026: no beige card round it): it fits the screen, marks where you are, and the drawing takes taps
+        # the map is the whole screen (Sisi, 25 Dec 2026): it marks where you are, and the drawing takes taps
         pg.wait_for_timeout(500); B = pg.locator("#wmCv").bounding_box(); V = pg.viewport_size; N = pg.locator(".wml[data-k=garden]").bounding_box()
-        chk("the map sheet fits the screen, no card round it", B["x"] >= 0 and B["y"] >= 0 and B["x"] + B["width"] <= V["width"] and B["y"] + B["height"] <= V["height"] and pg.locator("#wmM .panel").count() == 0, str((B, V)))
-        chk("every name lies on the sheet", pg.evaluate("()=>{const b=document.querySelector('#wmCv').getBoundingClientRect();return [...document.querySelectorAll('.wml')].every(e=>{const r=e.getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=b.top&&r.bottom<=b.bottom})}"))
+        chk("the map fills the whole screen, no card round it", abs(B["x"]) < 1 and abs(B["y"]) < 1 and V["width"] <= B["x"] + B["width"] < V["width"] + 8 and V["height"] <= B["y"] + B["height"] < V["height"] + 8 and pg.locator("#wmM .panel").count() == 0, str((B, V)))
+        chk("every name lies on the screen", pg.evaluate("()=>{const b={left:0,top:0,right:innerWidth,bottom:innerHeight};return [...document.querySelectorAll('.wml')].every(e=>{const r=e.getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=b.top&&r.bottom<=b.bottom})}"))
         chk("the map marks the garden as the place you are in", pg.locator(".wml[aria-current]").count() == 1 and pg.locator(".wml[data-k=garden][aria-current]").count() == 1)
         c.point(N["x"] + N["width"] / 2, N["y"] - 12); pg.wait_for_timeout(1500)
         chk("a tap on the drawn garden closes the map and goes there", pg.locator("#wmM.show").count() == 0 and pg.evaluate("()=>window.__sceneNow()") == 'garden')
@@ -1502,12 +1502,17 @@ def forest(pw, chk, device):
         if not inside: return
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]
-        bag = pg.locator("#wdBag")
-        chk("in the forest a chip shows what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
+        bag = pg.locator("#bBag")
+        chk("in the forest a basket holds what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
         chk("the forest is higher than the screen; on a wide one thick wood fills the sides (no box)", view["rx"] <= 380 and view["ry"] <= 0, str(view))
         near = lambda k: (pg.evaluate(f"()=>window.__forestNear('{k}')"), pg.wait_for_timeout(700))
         near("bush0"); c.point(*spot("bush0"))
         chk(("tap" if c.mobile else "click") + " a berry bush: you walk over and pick 6 berries", wait_text_fn(pg, lambda: F()["berries"] >= 6, 12000), str(F()))
+        cells = lambda: pg.evaluate("()=>[...document.querySelectorAll('#wdBag .wbc')].filter(e=>e.offsetParent).length")
+        chk("picking shows only the berries over the basket for a moment", wait_text_fn(pg, lambda: cells() == 1, 1500), str(cells()))
+        chk("then the bubble goes away", wait_text_fn(pg, lambda: cells() == 0, 5000), str(cells()))
+        c.press(bag); chk("a tap on the basket shows everything in it", wait_text_fn(pg, lambda: cells() == 4, 2000), str(cells()))
+        c.press(bag); chk("another tap closes it", wait_text_fn(pg, lambda: cells() == 0, 2000), str(cells()))
         if not c.mobile:
             pg.mouse.move(*spot("bush0")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
@@ -1527,7 +1532,7 @@ def forest(pw, chk, device):
         near("exit")
         c.point(*spot("exit"))
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
-        chk("back in the garden the forest chip is gone", wait_text_fn(pg, lambda: not seen(pg.locator("#wdBag")), 2000))
+        chk("back in the garden the basket is gone", wait_text_fn(pg, lambda: not seen(bag), 2000))
         if a and F()["boar"] + F()["rabbit"] >= 1:
             # only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"): the meat stays in the bag
             pg.wait_for_timeout(1200)
@@ -3119,8 +3124,8 @@ def seesaw_two(pw, chk, device):
     try:
         a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(4500)
-        seen = wait_text_fn(a, lambda: a.evaluate("()=>document.querySelector('#live').innerText").find("2 here") >= 0, 8000)
-        chk("André is in Sisi's garden with her", seen, a.evaluate("()=>document.querySelector('#live').innerText"))
+        seen = wait_text_fn(a, lambda: a.evaluate("()=>document.querySelector('#live').title").find("2 here") >= 0, 8000)
+        chk("André is in Sisi's garden with her", seen, a.evaluate("()=>document.querySelector('#live').title"))
         b.evaluate("()=>window.__flingMe(160)")
         fly = wait_text_fn(a, lambda: a.evaluate("()=>window.__ghFl()") is not None, 3000)
         chk("on Sisi's screen André flies off right away", fly, str(a.evaluate("()=>window.__ghFl()")))
@@ -4032,16 +4037,16 @@ def map_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
-        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: the night tint darkens the snow
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")
         try:
             c.enter(); pg.wait_for_timeout(600); c.menu()
             ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
-            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),[ol,ot]=document.getElementById('wmCv').dataset.at.split(' ').map(Number);
-              const p=(a,b)=>Array.from(x.getImageData(ol+a,ot+b,1,1).data).slice(0,3);
+            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),A=JSON.parse(document.getElementById('wmCv').dataset.at);
+              const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(ol+28,ot+46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
+              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.cafe[0]+14,A.cafe[1]-1)),fir:(()=>{const d=x.getImageData(Math.max(0,A.forest[0]-20),A.forest[1]-40,40,42).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(A.cafe[0]+9,A.cafe[1]+14)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]

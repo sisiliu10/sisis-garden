@@ -49,6 +49,9 @@ class Ctx:
     # ---- input ----
     def press(self, loc):
         """Tap on phone, click on desktop, at the element's centre (like a player)."""
+        # Music and Help are behind the menu button (25 Dec 2026)
+        if self.pg.locator("#barM[hidden]").count() and any(k in str(loc) for k in ("Help", "bHelp", "bMusic")):
+            self.press(self.pg.locator("#bMenu")); self.pg.wait_for_timeout(200)
         loc = first_seen(loc)
         if not loc.evaluate(JS_SEEN):  # a player would scroll the panel to reach it
             try: loc.scroll_into_view_if_needed(timeout=2000); self.pg.wait_for_timeout(300)

@@ -45,9 +45,9 @@ login: Supabase. Email: Resend.
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
 - Koi pond, only in the Chinese Courtyard style (`zhKoiWater`, `drawZhKoi` in `10-style.js`, Sisi 25 Dec 2026, her pick of five): turquoise water, thin sandy bank, no grey stones, three lotuses, five koi from above (the first one comes to the float when you fish); the other gardens keep their pond. Journey "garden style".
-- World map (`07-worldmap.js`): the window IS an unfolded paper map (Sisi, 25 Dec 2026: "a real map and not a beige rectangle"), no card round it: folds (`wmFold`),
-  calm paper margin with one fine line and stepped corners (Sisi: "rand besser", no dashes) and ribbon (`wmSheet`), compass rose, ship, whale, names as lettering without boxes, a red pin where you are (`pin`). The land is 200 x 166 (24 Dec 2026): garden in the middle, forest west,
-  café east, arcade south, mountains north; the sheet (`WP`) adds as much sea as the screen has room for. Names always under their place; move a place in `WM_OFF` (its lights come along) plus its name in `WM_PLACES`.
+- World map (`07-worldmap.js`): the whole screen is the map (Sisi, 25 Dec 2026, "Spaziergang", her pick of five; the folded paper map before it is in git): sky, mountains, three hills behind each other, one sandy path from
+  your garden up past café (right) and forest (left) to the arcade under the mountains. Bright and pastel, the same by day and night (only lit windows), nothing blinks, names on small paper strips (`wmTags`), a red one and the red pin where you are.
+  Nothing has a fixed spot: `wmPlan()` lays out hills, places (`WM_AT`, `WM_PLACES`) for the screen; trees grow by themselves beside places, names and path (`plant`, `kept`, `way`). Clouds and sky lie behind the mountains (`wmSky`).
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
 - Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
@@ -155,7 +155,7 @@ login: Supabase. Email: Resend.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
-  Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
+  Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026; with its bar since 25 Dec): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
   number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
 - Farm (below the garden): ONE house in the garden, the cottage; no barn for now (see below), no
@@ -284,16 +284,15 @@ login: Supabase. Email: Resend.
   places only get fixes. What hardly anyone uses moves behind the map or out, decided by Sisi from the place counts.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
-- HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
-  tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
-  speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
-  (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
-  row of buttons, the online chip a round dot and the number, the map button Sisi's own picture (24 Dec 2026: a board with a pin, 36 x 32, her colours kept, 2 px per pixel on a computer, 48 px wide on an iPhone; don't redraw it). In the forest the bag sits
-  after the coins; Add and the ripe chip are hidden there.
+- The two bars (`12-bars.js`, block "the two bars" in `style.css`, Sisi 25 Dec 2026, chosen from before/after pictures): on top what you have, at the bottom what you do, same on phone and computer.
+  `#barT` left: level star with its bar and the coins, each on a small paper sign with stepped corners. Right (`.hud.r`): Friends with a small green sign = how many online (`#live`, tap = islands map), Add (Like on a visit), menu `#bMenu` (three bars; a gear read as a flower) with Music and Help (`#barM`).
+  `#barB`: four places of the same size (`--barz`, `hstSize()`): chat, shop, the place's own thing (`#barS`: tulip in your garden, basket in the forest, Home on a visit, else empty), map. No boxes behind the buttons. New things for a place go into `#barS`, not into a longer row.
+  Forest basket (`#bBag`, `03-forest.js`): a tap shows all in a bubble (`#wdBag`); picking up, hunting or throwing shows only what changed for 2 s.
+  Buttons are drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`; tests find them by aria-label). Up to 1100 px the chat line opens only from the bubble and then takes the bottom row. The map button is Sisi's own picture (24 Dec 2026: a board with a pin, 36 x 32, her colours kept; don't redraw it). Add is hidden in the forest.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
-- Help (a plain blue ? with a round dot in the top row, no star, no wand, Sisi) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it; only the wand is our own small one with the dot mouth, Sisi's pick 25 Dec 2026, no bow, no smile); the whole card is that night (25 Dec 2026, "nicht so seelenlos"): drawn title in the sky (`WISH_ABC`), the path leads to a sheet of paper you write on, gold button, small print on the meadow; a sent wish makes the wand do one gentle flick (`WISH_MOVE`, `wishSwing`; never a hard swing, Sisi) and floats off its tip, your own wishes golden stars; no how-to pictures, no
+- Help (a plain blue ? with a round dot in the menu, no star, no wand, Sisi) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it; only the wand is our own small one with the dot mouth, Sisi's pick 25 Dec 2026, no bow, no smile); the whole card is that night (25 Dec 2026, "nicht so seelenlos"): drawn title in the sky (`WISH_ABC`), the path leads to a sheet of paper you write on, gold button, small print on the meadow; a sent wish makes the wand do one gentle flick (`WISH_MOVE`, `wishSwing`; never a hard swing, Sisi) and floats off its tip, your own wishes golden stars; no how-to pictures, no
   letter sticker, no import, no links or hints. A wish goes privately to Sisi (`__wish`, agents kind 'report', why 'keeper'); only she reads them, on `admin.html` (button "Wishes", owner only). No shared list, no vote in the game. Keep for Apple: Blocked list, Sign out, Delete account.
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
