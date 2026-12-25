@@ -33,7 +33,7 @@ var GSTYLES=[
     sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
     band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
     lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
-    fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
+    fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,nopool:1,deck:'stone',bed:'lattice',
     path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
     play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
   {id:'gswinter',n:'Winter Wonderland',p:1500,
