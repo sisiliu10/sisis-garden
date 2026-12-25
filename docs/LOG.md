@@ -29,6 +29,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "garten aber mehr zusammenhängend": Haus, Brunnen und Tier stehen auf einem Rasen in einer Hecke mit Tor, der Weg führt außen vorbei statt mitten durch.
 - Annahme: beim Besuch zeigt die Karte den Garten, in dem man gerade ist.
 
+## 25 Dec 2026, abends: man sieht, wenn die Musik aus ist (live)
+- Sisi: "im Wald gibts grad keine musik". Die Waldmusik läuft (nachgemessen, etwa 2 dB leiser als der Garten); auf ihrem Screenshot von 19:43 war die Musik ausgeschaltet, das gilt überall. Der Schalter liegt seit heute im Menü, von außen war "aus" nicht zu sehen.
+- Mit ihrem "jo": solange die Musik aus ist, hängt eine kleine graue Note an der Ecke des Menüknopfs. Nicht auf einem echten iPhone geprüft.
+
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
 - Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
 - Offen: Ideen für das ganze Zimmer (persönlicher, in Richtung des Spiels "Rooms"), erst als Bilder.

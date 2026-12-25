@@ -1862,7 +1862,10 @@ def music(pw, chk, device):
         chk("no kitchen: a tap on the right edge keeps you in the living room", pg.evaluate("()=>window.__kitchen().room") == 0, str(M()))
         b = pg.locator("#bMusic"); c.press(b); pg.wait_for_timeout(800)
         chk("♪ turns the music off", not M()["on"] and not M()["wanted"], str(M()))
-        c.press(b)
+        icon = lambda: pg.evaluate("()=>getComputedStyle(document.getElementById('bMenu'),'::before').backgroundImage")
+        off = icon(); chk("the menu button shows it from outside", off.startswith("url("))
+        c.press(b); pg.wait_for_timeout(300)
+        chk("music on: the plain menu button again", icon() == "none")
         chk("and on again", wait_text_fn(pg, lambda: M()["on"] and M()["wanted"], 4000), str(M()))
     finally:
         c.close()
