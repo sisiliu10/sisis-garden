@@ -9,6 +9,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Pro Ausritt ein Fund: Mochi wittert eine Waldpflanze (Glockenblumen, Farn, Mondpilze, die nachts leuchten), die du auf deiner Wiese pflanzen kannst; ein Fuchs rennt mit einem Münzbeutel davon; ein Entchen reitet mit nach Hause und schwimmt einen Tag auf deinem Teich.
 - Annahmen: höchstens drei Funde am Tag; Fuchsbeutel 8 Münzen plus bis zu 10 verlorene, Entchen 5; außerhalb des Waldes ist Mochi immer wieder zu Hause; die Liane geht nur zu Fuß.
 
+## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
+- Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
+- Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
+- Beim Einrichten: Möbel antippen, daneben stehen Turn, Colour und Store. Möbel stehen jetzt in vier Richtungen, Bilder, Fenster und Pinnwand gehen an alle vier Wände.
+- Technik: `03-roomview.js`, eigener kleiner Zeichner mit Tiefe pro Pixel, keine Bibliothek. Ruhig etwa 0,7 ms, beim Drehen etwa 5 ms pro Bild (Rechner). Die alten Sprites pro Drehung sind weg.
+- Annahmen: Möbel bewegen sich nur noch mit offener Farbrolle, sonst dreht der Finger. Besucher dürfen drehen. Bis man einmal selbst gedreht hat, schwingt das Zimmer beim Hereinkommen kurz ein, als Hinweis ohne Worte.
+
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
 ## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
 - Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
 - Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.

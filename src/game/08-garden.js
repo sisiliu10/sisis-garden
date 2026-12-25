@@ -20,7 +20,7 @@ function updateCat(dt){
 }
 function drawCat(t){
   const x=Math.round(cat.x),y=Math.round(cat.y),B='#8d929c',D='#5f646e',L='#c3c8d0',P='#f2a0b0',E='#7ddc6a';
-  g.fillStyle='rgba(40,80,40,.25)';g.fillRect(x-5,y,10,1);g.fillRect(x-4,y+1,8,1);
+  R(x-5,y,10,1,'rgba(40,80,40,.25)');R(x-4,y+1,8,1,'rgba(40,80,40,.25)');
   if(cat.moving){
     const f=cat.face,ox=x-6,oy=y-8,fr=Math.floor(t*10)%2;
     const r=(a,b,w,h,c)=>R(f>0?ox+a:ox+(12-a-w),oy+b,w,h,c);
@@ -274,6 +274,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;   /* the pool's duck: Duck Dive (10-dive.js) */
   if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
