@@ -9,6 +9,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
 - "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
 - "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
+- "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
 - Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
 
 ## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
