@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: die Karte ist eine echte Landkarte
+- Sisi: "i want the map that opens to be a real map and not a beige rectangle". Der beige Kasten ist weg: ein aufgefaltetes Kartenblatt mit Knicken, gedrucktem Rand, rotem Titelband, Kompassrose mit Linien übers Meer, Schiff und (wo Platz ist) Wal. Es klappt beim Öffnen auf.
+- Eine rote Nadel zeigt, wo du bist (statt "you"), die Namen stehen ohne Kasten direkt auf der Karte. Am Computer füllt sie fast den ganzen Bildschirm. Insel und Orte sind unverändert.
+- Annahme: "real map" heißt Kartenblatt im Pixel-Stil, keine echte Weltkarte.
+
 ## 25 Dec 2026, Session 13:13: flüssiger auf älteren Handys, kein Himmelsstreifen mehr im Café
 - Gemessen statt geraten (neues Werkzeug `test/perf.py`, Handy 4x gebremst): das Café lief mit etwa 30 Bildern pro Sekunde, Garten, Farm und Wald mit 60.
 - Ursache 1: Das Café malte jedes Bild einen ganzen Himmel mit Wolken, Hügeln, Dorf und Windmühle, den seine eigene Wand komplett verdeckt. Jetzt wird er nur gemalt, wenn man ihn sehen könnte (nie).
