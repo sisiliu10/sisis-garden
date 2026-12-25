@@ -334,7 +334,7 @@ login: Supabase. Email: Resend.
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
-  on the device). Old v/w letters stay stored, hidden.
+  on the device). Unread post: a small envelope floats over the mailbox until it is read (`mailboxNews`, Sisi 25 Dec 2026: "subtly"). Old v/w letters stay stored, hidden.
   Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture";
   Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
@@ -351,7 +351,7 @@ login: Supabase. Email: Resend.
   "Letter" and "Picture" for that friend, the one way to write from your own garden. At most once in 3 hours per friend (on the
   device), never when you wrote to them today. Tests: `__postBird`. Journey "post robin".
   "Ask for a letter" on a friend's page (Sisi, 25 Dec 2026: "nudge André to write me letters") sends that robin into their own garden, with your face in a bubble, also when you are away:
-  once a day per friend (only `gardens/<you>/x/nud-<friend>`), it comes back every 3 hours until they wrote, at most 3 days. No email, no push. Journey "ask letter".
+  once a day per friend (only `gardens/<you>/x/nud-<friend>`), it comes back every 3 hours until they wrote, at most 3 days. No email, no push. Visiting them you see their robin when it is about you (presence `rb`, `pbGuest`), only the owner can tap it. Journey "ask letter".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite

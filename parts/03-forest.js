@@ -1,4 +1,4 @@
-/*4dd3bb52ca*/
+/*710e26721e*/
 
 
 
@@ -336,7 +336,7 @@ wdSwingUpdate(dt);elfTick();
 houseNear=null;
 if(wdSw)setPrompt(null);
 else{let bd=1e9;for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
-if(houseNear&&!wdHush()&&!(houseNear.bush!==undefined&&wdBag().bu[houseNear.bush]))setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);}
+if(houseNear&&!wdHush()&&!(houseNear.smith&&matchMedia('(pointer:coarse)').matches)&&!(houseNear.bush!==undefined&&wdBag().bu[houseNear.bush]))setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);}
 wdAnimals.forEach(a=>animalUpdate(a,dt));wdAnimals=wdAnimals.filter(a=>!a.gone);
 if(wdAnimals.length<3){wdSpawnT-=dt;if(wdSpawnT<=0){wdSpawn(wdAnimals.some(a=>a.k==='boar')?'rabbit':Math.random()<.5?'boar':'rabbit');wdSpawnT=5+Math.random()*5;}}
 spearUpdate(dt);wdBirdsUpdate(dt);smithTick(dt);
@@ -708,7 +708,7 @@ const cf=cell(nf),ck=cell(ns2),cg=cell(ng);wdChip.append(cs,cell(berry,nb),cell(
 
 const cells=[...wdChip.children],bag=document.createElement('button');bag.type='button';bag.id='bBag';bag.title='Basket';bag.hidden=true;
 document.getElementById('barS').append(bag,wdChip);let last=null,open=false,till=0;
-const show=which=>{cells.forEach((c,i)=>{c.hidden=!!which&&!which[i]||i>3&&!(last&&last[i]);});if(cells.every(c=>c.hidden))return;wdChip.hidden=false;wdChip.style.marginLeft=-Math.round(wdChip.offsetWidth/2)+'px';};
+const show=which=>{cells.forEach((c,i)=>{c.hidden=!!which&&!which[i]||i>3&&!(last&&last[i]);});if(cells.every(c=>c.hidden)){wdChip.hidden=true;return;}wdChip.hidden=false;wdChip.style.marginLeft=-Math.round(wdChip.offsetWidth/2)+'px';};
 const shut=()=>{open=false;till=0;wdChip.hidden=true;bag.setAttribute('aria-expanded','false');};
 bag.onclick=()=>{if(open){shut();return;}open=true;till=0;bag.setAttribute('aria-expanded','true');show();};
 document.addEventListener('pointerdown',e=>{if(open&&!wdChip.contains(e.target)&&e.target!==bag)shut();});
