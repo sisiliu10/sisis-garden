@@ -4822,7 +4822,7 @@ JOURNEYS += [("D quiz show", quiz_show, DESKTOP), ("P quiz show", quiz_show, PHO
 
 def own_things(pw, chk, device):
     """Sisi, 25 Dec 2026: "Wo ist das alpaca Bett was André gekauft hat", "Mach es so dass man es intuitiver findet": a bought
-    thing is shown to you, the tab "Mine" has them all, Mochi's bed stands in the garden and he sleeps in it at night."""
+    thing is shown to you, the tab "Mine" has them all, Mochi's bed stands in the garden. "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen": only a tap on it sends him to sleep."""
     import json
     c = Ctx(pw, device); pg = c.pg
     me = uid("own")
@@ -4860,9 +4860,16 @@ def own_things(pw, chk, device):
         k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
         b0 = bed(); x, y = b0["at"]; pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x - 14 * k, y - 24 * k, steps=8); pg.mouse.up(); pg.wait_for_timeout(400)
         b1 = bed(); chk("held, it lands where you let go", abs(b1["x"] - b0["x"] + 14) <= 8 and abs(b1["y"] - b0["y"] + 24) <= 8, str((b0, b1)))
-        # night: he sleeps in it, a tap still rides
-        pg.wait_for_timeout(1500); pg.evaluate("()=>{sessionStorage.hour='23'}"); pg.reload(); pg.wait_for_timeout(3500); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(1000)
-        b = bed(); chk("at night Mochi sleeps in it, where you put it", b["in"] and b["x"] == b1["x"] and b["y"] == b1["y"], str(b))
+        # he never sleeps by himself, not even at night beside his bed; your tap on the bed sends him there
+        pg.wait_for_timeout(1500); pg.evaluate("()=>{sessionStorage.hour='23'}"); pg.reload(); pg.wait_for_timeout(3500); pg.evaluate("()=>window.__area('meadow')")
+        pg.evaluate("()=>{const b=window.__abed();window.__alpAt(b.x-34,b.y+4);window.__avAt(b.x+44,b.y+14)}"); pg.wait_for_timeout(5000)
+        b = bed(); chk("at night Mochi stays awake by himself", not b["in"] and not b["nap"] and b["x"] == b1["x"] and b["y"] == b1["y"], str(b))
+        c.point(*bed()["at"]); chk("a tap on the bed: he walks there and sleeps", wait_text_fn(pg, lambda: bed()["in"], 9000), str(bed()))
+        c.point(*pg.evaluate("()=>window.__garden(window.__abed().x+20,window.__abed().y+2)")); pg.wait_for_timeout(500)
+        chk("another tap on the bed wakes him", not bed()["nap"] and not pg.evaluate("()=>window.__alpRiding()"), str(bed()))
+        pg.wait_for_timeout(300); c.point(*bed()["at"]); chk("and one more sends him back", wait_text_fn(pg, lambda: bed()["in"], 9000), str(bed()))
+        pg.wait_for_timeout(1500); pg.reload(); pg.wait_for_timeout(3500); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(1000)
+        chk("the nap goes on after coming back", bed()["in"], str(bed()))
         c.point(*pg.evaluate("()=>window.__garden(window.__abed().x,window.__abed().y-8)"))
         chk("a tap on him: you ride", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__alpRiding()"), 9000), str(bed()))
         p0 = pg.evaluate("()=>window.__alpPt(0,0)"); pg.keyboard.down("ArrowLeft"); pg.wait_for_timeout(600); pg.keyboard.up("ArrowLeft")
@@ -4881,7 +4888,7 @@ def own_things(pw, chk, device):
         chk("a friend's bed is seen on a visit", ok, str(b))
         chk("it steps aside for the plant on its spot", abs(b["x"] - 194) + abs(b["y"] - 300) > 8 and pg.evaluate("()=>window.__big.free('abed',...window.__big.at('abed'))"), str(b))
         c.point(*b["at"]); pg.wait_for_timeout(600)
-        chk("visiting changes nothing of theirs", bed()["k"] == "abroy" and pg.evaluate("()=>window.__store['gardens/uid-andre/x/coins'].data.own.length") == 2)
+        chk("visiting changes nothing of theirs", bed()["k"] == "abroy" and not bed()["nap"] and pg.evaluate("()=>window.__store['gardens/uid-andre/x/coins'].data.own.length") == 2)
     finally:
         c.close()
 

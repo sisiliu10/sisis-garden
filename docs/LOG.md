@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, spät nachts: Mochis Betten neu, er schläft nicht mehr von allein (wartet auf Sisis Live)
+- Sisi: "Lama Bett sieht ugly aus". Alle vier Betten neu gezeichnet: weiche, ovale Tierbetten schräg von oben, Mochi liegt darin statt dahinter (`tools/bed_sprites.py`).
+- Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, noch ein Tipp weckt ihn, ein Tipp auf ihn reitet los.
+- Annahmen: ein Nickerchen dauert drei Minuten; bei mehreren Betten steht das draußen, das man in "Mine" antippt.
+
 ## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
 - Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
 - Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
