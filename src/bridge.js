@@ -724,7 +724,8 @@
   const forestDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))); const m = o.m && typeof o.m === 'object' ? o.m : {};
     return { m: { boar: n(m.boar, 9999), rabbit: n(m.rabbit, 9999) }, b: n(o.b, 99999), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '',
-      sp: n(o.sp, 3), bu: [0, 1, 2].map(i => Array.isArray(o.bu) && o.bu[i] ? 1 : 0), v: n(o.v, 1e9) };
+      sp: n(o.sp, 3), bu: [0, 1, 2].map(i => Array.isArray(o.bu) && o.bu[i] ? 1 : 0), v: n(o.v, 1e9),
+      st: n(o.st, 999), sn: n(o.sn, 999), ss: n(o.ss, 6), sg: n(o.sg, 6), fs: n(o.fs, 99), fd: n(o.fd, 3) };   /* the smithy: sticks and stones carried and built in, forged spears, forged today */
   };
   window.__forest = {
     async load(id) {

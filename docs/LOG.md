@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: eine Schmiede im Waldcamp
+- Andrés Wunsch ("Schmiede etc. bauen können um z.B. Speere zu machen"), Sisi: "In den Wald einbauen" und "Ja, mit Selberbauen". Im Wald liegen Stöcke und Steine, man läuft drüber und hat sie im Korb. 6 und 6 bauen die Schmiede neben dem Lagerfeuer, Stück für Stück.
+- Danach: ein Stock und ein Stein, dreimal auf den Amboss tippen, fertig ist ein Speer. Höchstens drei am Tag, zusätzlich zu den drei täglichen. Er trifft immer und steht bis dahin im Ständer.
+- Annahmen: geschmiedete Speere fliegen zuerst; jeder sieht seine eigene Schmiede, Besucher also nicht deine; das kleine Zelt steht jetzt hinter dem Feuer, der Werkzeugklotz weicht dem Speerständer. Mehr Münzen am Tag: höchstens 36 (drei Schinken).
+
 ## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
 - Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
 - Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
