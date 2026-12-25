@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: um einen Brief bitten (live)
+- Sisi: "Bitte André nudge me mir Briefe zu schreiben". Auf der Seite eines Freundes steht "Ask for a letter". Das Rotkehlchen landet dann in seinem Garten, mit deinem Gesicht in einer Blase, auch wenn du nicht da bist. Ein Tipp zeigt "Letter" und "Picture".
+- Annahmen: einmal am Tag pro Freund; es kommt alle drei Stunden wieder, bis er geschrieben hat, höchstens drei Tage; nur im Spiel, keine Mail.
+
 ## 25 Dec 2026, abends: ein weicher Weg auf der Karte (live)
 - Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür durch das Gartentor bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
 - Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
