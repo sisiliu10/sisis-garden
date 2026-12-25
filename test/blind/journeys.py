@@ -2475,6 +2475,13 @@ def veg_swipe(pw, chk, device):
         chk("no picture of the beds in the seed card (Sisi, 24 Dec 2026)", pg.locator("#vegL .vgmap").count() == 0)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("closing the card lets go of the plot", sel() == [], str(sel()))
+        # the finger rests on the first plot, then swipes: plots, never the bed (Sisi, 25 Dec 2026)
+        for i, j in ((3, 5), (0, 2)):
+            (x0, y0), (x2, y2) = spot(i), spot(j)
+            pg.mouse.move(x0, y0); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x2, y2, steps=8)
+            got = sel(); pg.mouse.up(); pg.wait_for_timeout(500)
+            chk("resting on plot %d before the swipe marks plots, the bed stays" % i, got == [i, i + 1, j] and pg.evaluate("()=>window.__vb.at(0)") == [0, 0], str(got))
+            c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         (x0, y0), (x2, y2) = spot(3), spot(5)
         b0 = pg.evaluate("()=>window.__buzzN()")
         pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x2) / 2, y0, steps=6)
@@ -3586,7 +3593,9 @@ def bed_drag(pw, chk, device):
         pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
         r0 = pg.evaluate("()=>window.__vb.rect(0)")
         x, y = pg.evaluate("()=>window.__vb.screen(0)")
-        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(1200); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("only held, the bed stays where it was", pg.evaluate("()=>window.__vb.at(0)") == [0, 0])
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(1200)
         pg.mouse.move(x + 30 * k, y + 110 * k, steps=10); pg.mouse.up(); pg.wait_for_timeout(400)
         at = pg.evaluate("()=>window.__vb.at(0)")
         chk("held, the bed lands where you let go", abs(at[0] - 30) <= 8 and abs(at[1] - 110) <= 8, str(at))
@@ -4063,15 +4072,15 @@ def map_winter(pw, chk, device):
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.cafe[0]+14,A.cafe[1]-1)),fir:(()=>{const d=x.getImageData(Math.max(0,A.forest[0]-20),A.forest[1]-40,40,42).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(A.cafe[0]+9,A.cafe[1]+14)};}""")
+              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.roof[0]-20,A.roof[1]-1)),fir:(()=>{const d=x.getImageData(A.forest[0]-42,A.forest[1]-76,84,40).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(...A.box)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
-    purple = lambda q: q[2] > q[0] + 30 and q[2] > q[1] + 60
-    chk("the rest of the year: grey rock below the peaks, no snow on the café, purple flowers in its window box",
-        not s["mtn"] and not s["roof"] and purple(s["box"]) and s["fir"] < 5, str(s))
+    purple = lambda q: q[0] > 220 and q[1] < 200   # a pink or yellow flower, not a leaf
+    chk("the rest of the year: grey rock below the peaks, no snow on the café, flowers in its window box",
+        not s["mtn"] and not s["roof"] and purple(s["box"]), str(s))
     chk("in December: snow further down the mountains and on the café's roof", w["mtn"] and w["roof"], str(w))
-    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > 40 and not purple(w["box"]), str(w))
+    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > s["fir"] + 20 and not purple(w["box"]), str(w))
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
