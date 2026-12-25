@@ -1221,7 +1221,10 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .ffind .inp{flex:1;min-width:0;margin:0;padding:9px 0;border:0;background:none;box-shadow:none;outline:none;font-size:16px;color:#5a3a2e}
 #gFindX{width:32px;height:32px;padding:0;border:0;background:none;font:inherit;font-size:20px;line-height:1;color:#8a6a58;cursor:pointer}#gFindX[hidden]{display:none}
 #gardens.finding #fbSide,#gardens.finding #glist,#gardens.finding #fbFoot,#gardens.finding #gListedRow{display:none}
-@media (max-width:760px){#gardens.finding{align-items:flex-start}}
+/* typing in a window on a phone (12-chatview.js): the window lives above the keyboard */
+html .modal.kbWin{padding-bottom:8px;box-shadow:0 0 0 100vmax rgba(42,36,48,.45)}
+html .modal.kbWin>.panel{max-height:100%!important}
+#gardens.kbWin{align-items:flex-start}
 .fptx{display:flex;flex-direction:column;min-width:0;flex:1}
 .fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fptx span{font-size:12px;line-height:16px;color:#8a6a58}
@@ -2266,7 +2269,7 @@ body:has(#drawM.show) .coinpop{display:none}   /* the card already says how many
 #arcM.full[data-st=idle] .arccard{bottom:calc(var(--sab,0px) + 2px)}
 #arcM.full[data-st=over] .arccard{top:24vh;max-height:66vh;overflow:auto}
 #arcM.full[data-st=play] .arccard{display:none}
-#arcM.full[data-st=idle].alone .arccard{background:none;border-image:none;clip-path:none}
+#arcM.full[data-st=idle].alone:not(.duowait) .arccard{background:none;border-image:none;clip-path:none}
 #arcM.full .arcsub,#arcM.full .arclive,#arcM.full .arcboard .hint,#arcM.full.alone .arcboard{display:none}
 #arcM.full .arcmsg{margin:0 0 12px;word-spacing:4px;min-height:0;color:#2a2430;font-size:20px;line-height:24px;display:flex;flex-direction:column;align-items:center}#arcM.full .arcmsg:empty{display:none}
 #arcM.full[data-st=idle].alone .arcmsg{color:#fffdf7;font-weight:700;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
@@ -2276,6 +2279,13 @@ body:has(#drawM.show) .coinpop{display:none}   /* the card already says how many
 #arcM.full .arcgo{margin:0;font-size:24px;font-weight:700;background:#ffd23f!important;color:#2a2430!important}
 #arcM.full[data-st=idle] .arcgo{width:180px;margin:0 auto}
 #arcM.full .arcboard{margin:14px 0 0}
+/* Bee Flight for two: the second button, and who can come along */
+#arcM:not([data-g=bee]) .arcduo,#arcM.duowait #arcGo,#arcM.duowait .arcmsg,#arcM.duowait .arcboard{display:none!important}
+#arcM.full .arcduo:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+#arcM.full .arcduo .arcgo{width:180px;margin:0;font-size:20px;background:#fffdf7!important}
+#arcM.full[data-g=bee] .arcnum[data-live]::after{color:#fffdf7;word-spacing:5px}
+#arcM.full .arcduo .bdt{margin:0;font-size:20px;line-height:24px;color:#2a2430;text-align:center}
+#arcM.full[data-st=idle].alone:not(.duowait) .arcduo .bdt{color:#fffdf7;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430}
 #arcM.full .arcboard li{background:#f6ead2;color:#2a2430;font-size:16px}#arcM.full .arcboard li b{color:#2a2430}
 #arcM.full .arcboard li.me{outline:0;background:#f2d16b}#arcM.full .arcboard li.live{background:#b8e0a8}#arcM.full .arcboard li.live b{color:#2a2430}
 body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how many coins */

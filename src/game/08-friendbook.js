@@ -85,10 +85,9 @@ const fbFindIn=document.getElementById('gFind'),fbNorm=x=>String(x||'').toLowerC
 let fbFindT=0,fbFound='';   // fbFound: the last word the database has answered
 function fbFindQ(){return fbNorm(fbFindIn.value).replace(/^@/,'');}
 function fbFindClear(){fbFindIn.value='';fbFound='';fbFindRender();}
-function fbFindList(q){const vis=new Set(fbVisible().map(g=>g.id)),on=onlineIds();
+function fbFindList(q){const on=onlineIds();
   const rank=g=>{const h=g.data.handle||'',n=fbNorm(g.data.name);
     if(h===q||n===q)return isFriend(g)?0:1;
-    if(q.length<3&&!vis.has(g.id))return 9;   /* two letters: only an exact name, or someone you know already */
     return h.startsWith(q)||n.startsWith(q)?2:q.length>2&&n.includes(q)?3:9;};
   return gardensList.filter(g=>g.id!==myId&&g.data&&!isBlocked(g.id)).map(g=>[rank(g),g]).filter(x=>x[0]<9)
     .sort((a,b)=>a[0]-b[0]||on.has(b[1].id)-on.has(a[1].id)||lastAround(b[1].data)-lastAround(a[1].data)).slice(0,12).map(x=>x[1]);}
@@ -255,13 +254,13 @@ function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
   invCard.querySelector('.invgo').textContent=dt?'Yes!':'Go';
   invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 // the place, as the invited friend reads it
-function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+function invWhere(pl,from){if(pl==='arc:bee')return 'fly together in Bee Flight';if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
   const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
   if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
 function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
 function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
   try{gardensM.classList.remove('show');}catch(e){}
-  if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){if(!ISLE_OFF)goScene('island');return;}
+  if(pl==='arc'){goScene('arcade');return;}if(pl==='arc:bee'){goScene('arcade');setTimeout(()=>{if(scene==='house'&&hroom===2&&arcK!=='bee')openArcade('bee');},900);return;}if(pl==='isle'){if(!ISLE_OFF)goScene('island');return;}
   const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
   if(g===myId){goHome();then();return;}
   const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
