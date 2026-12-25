@@ -10,6 +10,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Schreibt jemand, den man gerade nicht sieht, steht seine Zeile auf einem kleinen Zettel über dem Feld. Tastatur zu = der ganze Verlauf ist wieder da; ein Tipp ins Bild schließt den Chat, der angefangene Text bleibt.
 - Zwei Sprechblasen nebeneinander stehen jetzt übereinander statt sich zu verdecken.
 - Annahme: am Computer bleibt der Chat, wie er ist. Geprüft mit nachgestellter Tastatur, noch nicht auf einem echten iPhone.
+## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
+- Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
+- Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
+
+## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
+- Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
+- "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
+- "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
+- "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
+- Den Sand unter den Automaten mochte sie nicht: jetzt stehen sie direkt im Gras, mit Blumen am Fuß (ihre Wahl aus dreien, "erstmal das live bringen").
+- Offen: drei ganz neue Richtungen (Himmel, Spielhalle, Sticker) liegen als Bilder bereit.
+- Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
 
 ## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
 - Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
@@ -21,6 +33,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "nicht 2x arcade oder 2x cafe puck": keine Schrift mehr an den Häusern, nur die Schilder darunter; an der Arcade ein großes Herz.
 - Sisi: "garten aber mehr zusammenhängend": Haus, Brunnen und Tier stehen auf einem Rasen in einer Hecke mit Tor, der Weg führt außen vorbei statt mitten durch.
 - Annahme: beim Besuch zeigt die Karte den Garten, in dem man gerade ist.
+
+## 25 Dec 2026, abends: man sieht, wenn die Musik aus ist (live)
+- Sisi: "im Wald gibts grad keine musik". Die Waldmusik läuft (nachgemessen, etwa 2 dB leiser als der Garten); auf ihrem Screenshot von 19:43 war die Musik ausgeschaltet, das gilt überall. Der Schalter liegt seit heute im Menü, von außen war "aus" nicht zu sehen.
+- Mit ihrem "jo": solange die Musik aus ist, hängt eine kleine graue Note an der Ecke des Menüknopfs. Nicht auf einem echten iPhone geprüft.
 
 ## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
 - Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
