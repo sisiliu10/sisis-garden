@@ -109,7 +109,11 @@ function openArcade(k){
 }
 // full-screen games: which part of the page shows (idle, play or over)
 let arcOverT=0;
-function arcStage(){arcM.dataset.st=arcState;}
+function arcStage(){arcM.dataset.st=arcState;if(arcState!=='over')arcNum.textContent=arcScore;}
+function arcPoints(n){arcScore+=n;arcNum.textContent=arcScore;arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');}   // the big number on top, with a little hop
+/* the end card: points big, the record, coins */
+function arcResult(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
+  add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest(arcK));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');}
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
 function arcStart(){if(arcG.full&&arcState==='over'&&performance.now()-arcOverT<550)return;   // the last wild taps of a round don't start the next one
   if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
@@ -121,7 +125,7 @@ function arcOver(){
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
   arcMsg.textContent=(rec?'New record: '+arcScore+'!':'Score: '+arcScore)+(c?'  +'+c+' coins':'');
-  if(arcG.result)arcG.result(rec,c);
+  if(arcG.full)arcResult(rec,c);
   arcGo.textContent='Again';arcGo.hidden=false;arcStage();arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
 }
 function arcBoardPaint(){
