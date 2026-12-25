@@ -3,7 +3,7 @@
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
 // Coins per round, at most ARC_DAY_MAX a day from the arcade.
 const ARC_DAY_MAX=30;
-const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'}};
+const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'},hang:{n:'Hangman'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
 // the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
@@ -101,7 +101,7 @@ let arcK=null,arcG=null,arcState='idle',arcScore=0,arcLast=0,arcPresT=0;
 function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now-arcPresT<400)return;arcPresT=now;
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
-  arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
+  arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';arcM.dataset.g=k;   // which game, for its own styles
   arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFull();arcStage();arcFit();arcG.reset();
   arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';arcBoard.className='arcboard';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
   arcDraw();arcBoardPaint();
@@ -145,7 +145,7 @@ setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
 /* ---------- input ---------- */
 // arcHold: pressed right now (mouse, finger or space), for games where you hold instead of tap
 let arcPtr=null,arcHold=false;
-function arcXY(e){const r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft||0,k=(r.width-2*cl)/ARC_W||1;return [(e.clientX-r.left-cl)/k,(e.clientY-r.top-cl)/k];}
+function arcXY(e){const r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft||0,k=(r.width-2*cl)/(arcG&&arcG.full?arcCv.width:ARC_W)||1;return [(e.clientX-r.left-cl)/k,(e.clientY-r.top-cl)/k];}
 // a tap starts a round, except in games that cost coins: those start with their button only
 arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const [x,y]=arcXY(e);arcPtr=x;
   if(arcState!=='play'){if((arcState==='idle'||arcState==='over')&&!arcG.pay)arcStart();return;}arcG.tap&&arcG.tap(x,y);});
@@ -168,31 +168,7 @@ const AR=(x,y,w,h,c)=>{arcX.fillStyle=c;arcX.fillRect(Math.round(x),Math.round(y
 function arcText(s,x,y,c,big){arcX.fillStyle=c;arcX.font=(big?'16px':'8px')+' Silkscreen, monospace';arcX.textAlign='center';arcX.fillText(s,x,y);}
 let arcSeed=1;const arcRnd=()=>{arcSeed=arcSeed*16807%2147483647;return arcSeed/2147483647;};
 
-/* ---------- Regenfang: move the barrel, catch the drops, golden ones count three ---------- */
-const RAIN={
-  reset(){this.x=80;this.tx=80;this.drops=[];this.t=0;this.next=0.6;this.lives=3;this.splash=[];arcSeed=(Date.now()%9999)+1;},
-  aim(x){this.tx=clamp(x,10,ARC_W-10);},tap(x){if(x!==undefined)this.aim(x);},
-  step(dt){
-    this.t+=dt;if(arcKeys.ArrowLeft||arcKeys.a)this.tx=clamp(this.x-120*dt*1.5,10,ARC_W-10);if(arcKeys.ArrowRight||arcKeys.d)this.tx=clamp(this.x+120*dt*1.5,10,ARC_W-10);
-    this.x+=(this.tx-this.x)*Math.min(1,dt*14);
-    this.next-=dt;if(this.next<=0){const gold=arcRnd()<0.1;this.drops.push({x:8+arcRnd()*(ARC_W-16),y:-4,v:34+Math.min(70,this.t*2.2)+arcRnd()*14,gold});this.next=Math.max(0.28,0.85-this.t*0.012)*(0.7+arcRnd()*0.6);}
-    for(const d of this.drops){d.y+=d.v*dt;
-      if(!d.hit&&d.y>ARC_H-26&&d.y<ARC_H-16&&Math.abs(d.x-this.x)<11){d.hit=1;arcScore+=d.gold?3:1;try{Sfx.coin(d.gold);}catch(e){}}
-      if(!d.hit&&d.y>ARC_H-8){d.hit=2;this.lives--;this.splash.push({x:d.x,t:0.4});try{Sfx.click();}catch(e){}}}
-    this.drops=this.drops.filter(d=>!d.hit);this.splash.forEach(s=>s.t-=dt);this.splash=this.splash.filter(s=>s.t>0);
-    return this.lives>0;
-  },
-  draw(){
-    const sky=arcX.createLinearGradient(0,0,0,ARC_H);sky.addColorStop(0,'#5b6b8c');sky.addColorStop(1,'#9fb1c9');arcX.fillStyle=sky;arcX.fillRect(0,0,ARC_W,ARC_H);
-    for(let i=0;i<5;i++){const x=i*38-((this.t*6)%38);AR(x,4,30,8,'#e9edf4');AR(x+6,1,18,4,'#e9edf4');AR(x,11,30,2,'#c9d1de');}
-    AR(0,ARC_H-8,ARC_W,8,'#5aa84a');AR(0,ARC_H-8,ARC_W,2,'#7cc85e');
-    this.drops.forEach(d=>{const c=d.gold?'#f2c94c':'#4fb3e8';AR(d.x,d.y,2,4,c);AR(d.x-1,d.y+2,4,2,c);AR(d.x,d.y,1,1,'#fff');});
-    this.splash.forEach(s=>{AR(s.x-3,ARC_H-10,2,2,'#4fb3e8');AR(s.x+3,ARC_H-11,2,2,'#4fb3e8');});
-    const x=Math.round(this.x);AR(x-10,ARC_H-22,20,14,'#8a5a36');AR(x-10,ARC_H-22,20,2,'#b07a4a');AR(x-10,ARC_H-17,20,1,'#5a3a22');AR(x-10,ARC_H-12,20,1,'#5a3a22');AR(x-8,ARC_H-21,16,2,'#2f6fa8');
-    for(let i=0;i<3;i++)AR(ARC_W-10-i*9,4+14,6,5,i<this.lives?'#e8506c':'rgba(255,255,255,.35)');
-  },
-};
-const ARC_GAMES={rain:RAIN};   // the others add themselves (10-bee.js, 10-hive.js, ...)
+const ARC_GAMES={};   // the games add themselves (10-bee.js, 10-rain.js, 10-hive.js, ...)
 
 function arcDraw(){
   arcG.draw();
