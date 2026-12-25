@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Hangman füllt den ganzen Bildschirm (Entwurf, wartet auf Sisi)
+- Sisi: "same for hangman" (wie Bee Flight: ganzer Bildschirm, mehr Spaß). Große Blume mit Gesicht auf einer Wiese, mit jedem Fehler fällt ein Blütenblatt und die Sonne sinkt, am Ende schläft sie. Wörter am Stück mit Rekord bei den Freunden, Biene als Helferin nach vier richtigen Buchstaben, 204 statt 80 Wörter, leichte zuerst.
+- Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
+- Alter Fehler behoben: Freunde sahen nur den ersten geratenen Buchstaben des anderen, die Live-Verbindung bekam immer dasselbe Objekt.
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
