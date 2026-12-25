@@ -11,6 +11,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "should be more fun to play". Honigtropfen zeigen den Weg und füllen ein Glas; nach zehn startet der Honigrausch (5 s unaufhaltsam, Blumen platzen, zählen doppelt). Ab Blume 6 schwingen manche, ab 12 stehen Wespen dazwischen. Die ersten Lücken sind breiter.
 - Annahmen: alte Rekorde bleiben. Oben am Blätterdach stößt man sich nur, man verliert nicht mehr. Die anderen Automaten behalten ihr Fenster.
 
+## 25 Dec 2026, mittags: ein Rotkehlchen lädt zum Schreiben oder Malen ein
+- Sisi: "when Andre is in my garden or I am in his there should be a nudge in the game to write letter or draw pic, not too aggressive". Aus fünf Bildern (`freunde/anstupser` in den Projektdateien) nahm sie das Rotkehlchen mit dem Umschlag.
+- Es landet nach etwa 10 Sekunden neben dir, wartet und fliegt wieder weg. Ein Tipp zeigt "Letter" und "Picture", auch im eigenen Garten.
+- Annahmen: höchstens einmal in drei Stunden pro Freund, gar nicht, wenn man der Person heute schon geschrieben hat; beim Freund auch, wenn er schläft; nur im Garten, nicht im Café oder Wald.
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.

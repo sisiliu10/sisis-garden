@@ -221,6 +221,7 @@ function render(t){
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
   whimItems(t,skyState().night>.3).forEach(o=>list.push(o));
+  pbItems(t).forEach(o=>list.push(o));   /* the robin with an envelope (10-postbird.js) */
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
