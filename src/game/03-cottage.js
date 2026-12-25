@@ -22,11 +22,11 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
   RX=Math.floor((W-RW)/2);
   if(scene==='house'&&hroom===0&&rmBarOn){   /* the bar is open: the room moves up, on a wide screen the bar stands beside it */
-    if(rmWide()){const l=Math.max(14,Math.floor((W-RW-400/S)/2)),x=Math.round((l+RW+20)*S)+'px';RX=l;RY=Math.max(top,Math.floor((H-RH)/2));if(rmBar.style.left!==x){rmBar.style.left=x;rmBar.style.right='auto';}}
-    else{RY=Math.max(top-2,Math.floor(top+(H-top-Math.ceil((rmBar.offsetHeight+14+SAB)/S)-RH)/2));if(rmBar.style.left)rmBar.style.left=rmBar.style.right='';}
+    if(rmWide()){const l=Math.max(8,Math.floor((W-276-400/S)/2)),x=Math.round((l+284)*S)+'px';RX=l+32;RY=Math.max(top,Math.floor((H-RH)/2)-14);if(rmBar.style.left!==x){rmBar.style.left=x;rmBar.style.right='auto';}}
+    else{RY=Math.max(top-2,Math.floor(top+(H-top-Math.ceil((rmBar.offsetHeight+14+SAB)/S)-RH)/2)-14);if(rmBar.style.left)rmBar.style.left=rmBar.style.right='';}
     return;}
   if(scene==='house'&&hroom===2){arOrigin();return;}   // the arcade: taller than the screen, the view follows you or your swipe
-  RY=Math.max(top,Math.floor(top+(avail-RH)/2));}
+  RY=Math.max(top,Math.floor(top+(avail-RH)/2)-(hroom===0?14:0));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
