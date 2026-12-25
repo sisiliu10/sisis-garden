@@ -3470,6 +3470,7 @@ def move_things(pw, chk, device):
         c.close()
 
 
+SHOT = os.environ.get('ROOM_SHOT')
 def cottage_drag(pw, chk, device):
     """Sisi, 25 Dec 2026: the room as a little world (her pick "Kleine Welt"): drag and turn everything, walls, floor, colours, things."""
     c = Ctx(pw, device); pg = c.pg
@@ -3537,6 +3538,21 @@ def cottage_drag(pw, chk, device):
         chk("walking to the moved bed offers to get up again after the nap", wait_seen(pg, c.btn("Get up", exact=False), 8000))
     finally:
         c.close()
+    # a friend sees the room the way its owner made it, and can only look
+    import json
+    rmd = {"w": "forest", "f": "chess", "c": {"sofa": "sun"}, "p": {"sofa": [40, 60, 0]}}
+    c = Ctx(pw, device); pg = c.pg; k = "gardens/uid-andre/x/coins"
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['%s']={path:'%s',data:%s};Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (k, k, json.dumps({"n": 5, "own": ["sofa"], "rm": rmd})))
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__scene('house');}"); pg.wait_for_timeout(1500)
+        r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [40, 60, 0], str(r))
+        chk("no paint roller on a visit", not seen(c.btn("Decorate")))
+        drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [40, 60, 0], str(at("sofa")))
+        if SHOT: pg.screenshot(path=SHOT)
+    finally:
+        c.close()
+
 
 def big_drag(pw, chk, device):
     """Sisi, 15 Dec 2026: "alles soll ziehbar sein": the trampoline, campfire... are dragged in the garden too."""

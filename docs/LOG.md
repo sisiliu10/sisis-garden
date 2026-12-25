@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: das Zimmer als kleine Welt (Entwurf, wartet auf Sisis "live")
+- Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
+- Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.
+- Drei neue Sachen im Laden: Beanbag 70, Teddy 90, Fish tank 150.
+- Annahmen: Wände, Böden und Farben sind gratis; die Preise der drei neuen Sachen; jedes Möbel steht am Anfang an einem neuen Platz (alles Gekaufte bleibt).
+
 ## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
 - Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
 - Annahme: Verschieben bleibt an derselben Stelle (Beet halten), nur länger. Andere Sachen im Garten heben sich wie bisher.

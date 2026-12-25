@@ -1,4 +1,4 @@
-/*63a553702d*/
+/*ce849611f3*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -43,7 +43,7 @@ el.style.left=lx+'px';el.style.top=ty+'px';});
 function frame(now){
 if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;
 if(started&&scaledFor!==scaleKey())resize();
-flBtnTick();
+flBtnTick();rmTick();
 {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
 {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
@@ -118,6 +118,7 @@ if(rig&&mx&&my)drive.stk=Math.max(0,(drive.stk||0)-dt*.2);
 if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;const aside=rig?(drive.stk=(drive.stk||0)+dt)<1.2&&[[sx,sy],[av.x-uy*sp,av.y+ux*sp]].find(p=>!blocked1(...p)):!blocked(sx,sy)&&[sx,sy];
 if(aside){[av.x,av.y]=aside;}
 else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}
+if(!mx&&!my&&!av.target&&len>0&&scene==='house'&&hroom===0)mx=rmSlide(ux,uy,spd*dt);
 if(drive&&drive.tr&&scene==='garden'&&!alpGagHold())alpSolid(ox,oy,26,av.vx,av.vy);
 av.moving=(mx||my)&&spd>4&&!(ice&&len===0);
 if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
