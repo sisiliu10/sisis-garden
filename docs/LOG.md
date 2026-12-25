@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
+- Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
+- Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
+- Annahme: das eigene Rotkehlchen wartet so lange, bis seins weg ist.
+
 ## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
 - Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
 - Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
