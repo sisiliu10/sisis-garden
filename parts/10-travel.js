@@ -1,4 +1,4 @@
-/*f37ec73b0c*/
+/*e371be4c06*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -141,7 +141,7 @@ try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
 if(scene!=='garden'||travelBusy()){
 gardenDown(e);return;
 }
-if(!e.isPrimary){travelTouch=null;return;}
+if(!e.isPrimary){if(pth)pthTwo();travelTouch=null;return;}
 if(pth){pthDown(e);travelTouch=null;return;}
 
 if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!alpBehindTap(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){

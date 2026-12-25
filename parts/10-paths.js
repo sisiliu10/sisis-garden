@@ -1,4 +1,4 @@
-/*0b9be425b6*/
+/*93a1af652d*/
 
 
 
@@ -161,8 +161,13 @@ const pthAt=(cx,cy)=>[cx/S-VX,cy/S+camR-OY];
 function pthDown(e){if(!pth||!e.isPrimary)return false;
 if(pth.tool==='m'){pthDrag={pid:e.pointerId,ly:e.clientY,view:scrollGetY()};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 pthNew=true;const [x,y]=pthAt(e.clientX,e.clientY);
-pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
+pthDrag={pid:e.pointerId,t0:performance.now(),cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
 try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+
+function pthTwo(){const d=pthDrag;if(!d||!pth.dig||d.view!==undefined)return;clearInterval(d.auto);
+if(d.ch&&performance.now()-d.t0<400&&!pthNew&&pthUndo.length){const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];pthPaint();}
+else if(d.ch)pthSave();
+d.ch=false;d.view=scrollGetY();}
 function pthStroke(d,px,py){const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));
 for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(pthBrush(x,y,d.lay)){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
 function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const m=70,v=d.ly<m?-1:d.ly>innerHeight-(pth&&pth.dig?110:m)?1:0;if(!v)return;

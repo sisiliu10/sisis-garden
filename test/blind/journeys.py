@@ -3720,6 +3720,13 @@ def shovel(pw, chk, device):
         n = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Move]")); y0 = at(120, 240)[1]
         pg.mouse.move(*at(150, 260)); pg.mouse.down(); x, y = at(150, 260); pg.mouse.move(x, y - 160, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
         chk("Move moves the view and draws nothing", at(120, 240)[1] < y0 - 60 and P("gr()") == n, str((y0, at(120, 240)[1])))
+        if c.mobile:
+            c.press(pg.locator("#pthPal [aria-label=Water]")); cdp = pg.context.new_cdp_session(pg); y0 = at(120, 300)[1]
+            two = lambda t, d, n=2: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [{"x": 150 + 70 * i, "y": 500 + d, "id": i} for i in range(n)]})
+            two("touchStart", 0, 1); two("touchMove", 9, 1); two("touchStart", 9)
+            for d in range(20, 130, 15): two("touchMove", d)
+            two("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("two fingers move the view and draw nothing", at(120, 300)[1] > y0 + 50 and P("gr()") == n, str((y0, at(120, 300)[1], n, P("gr()"))))
         c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(300)
         chk("Done brings the usual bars back", not P("on()") and not seen(pg.locator("#pthPal")) and seen(pg.locator("#barB")))
         pg.wait_for_timeout(800); pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)
