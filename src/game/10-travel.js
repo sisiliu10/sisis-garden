@@ -153,7 +153,7 @@ function beginTravelTouch(e){
   }
   if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
-  vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
+  vbDown(e);if(!vbDrag)pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
   {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}

@@ -14,6 +14,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Offen: drei ganz neue Richtungen (Himmel, Spielhalle, Sticker) liegen als Bilder bereit.
 - Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
 
+## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
+- Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
+- Annahme: Verschieben bleibt an derselben Stelle (Beet halten), nur länger. Andere Sachen im Garten heben sich wie bisher.
+
 ## 25 Dec 2026, abends: die Orte auf der Karte sehen aus wie im Spiel (live)
 - Sisi: "think about how to improve each place in this map visually". Der Garten ist jetzt das eigene Haus mit Brunnen und Mochi, gezeichnet mit der Kunst aus dem Spiel, also auch im eigenen Stil (Pilzhaus, Pavillon, Safari ...).
 - Wald: die echte alte Eiche, Tannen, Zelt und Feuer. Café: Creme, Mint und Rosa, große Tasse mit Dampf, Sonnenschirm. Arcade: Regenbogenbogen, Automaten in den Fenstern, Ballons.

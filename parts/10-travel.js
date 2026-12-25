@@ -1,4 +1,4 @@
-/*4c10294e6b*/
+/*17f2b1ae0c*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -153,7 +153,7 @@ return;
 }
 if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTouch=null;return;}
 if(bigDragDown(e)){travelTouch=null;return;}
-vbDown(e);pthHoldDown(e);
+vbDown(e);if(!vbDrag)pthHoldDown(e);
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
 {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}
