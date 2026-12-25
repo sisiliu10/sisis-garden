@@ -1,4 +1,4 @@
-/*17f2b1ae0c*/
+/*f37ec73b0c*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -47,7 +47,7 @@ if(scene==='garden')focusArea(key);
 }
 
 function travelTick(){
-scrollFlingTick();comeAlongTick();
+scrollFlingTick();ownTick();comeAlongTick();
 if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
 const area=outdoorArea(av.y);
 if(!visiting&&area!==lastOutdoor){

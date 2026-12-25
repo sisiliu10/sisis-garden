@@ -66,14 +66,48 @@ const ALP_BUB={f:['..g.g..','...g...','.oooo..','..ooo..','..oo...','..o....'],j
 const ALP_BCOL={k:'#2a2430',g:'#4f9e43',o:'#f2a03a',r:'#e8506c',R:'#f4a7b9',y:'#ffd23f',b:'#c99b5c',s:'#487b96',B:'#a06c48',w:'#cfd6da'};
 function alpLow(st){let lo=null,v=3;ALP_NEEDS.forEach(([k])=>{const s=alpSegs(st,k);if(s<v){v=s;lo=k;}});return lo;}
 const alpRestArt=new Map();
-function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st)&&!alpGagOn();
+function alpBedLayers(id){if(!alpRestArt.has(id))alpRestArt.set(id,[alpBedPic(id,'b'),alpBedPic(id,'f')]);return alpRestArt.get(id);}
+/* ---------- the bed you bought stands in the garden (Sisi, 25 Dec 2026: "Wo ist das alpaca Bett was André gekauft hat") ----------
+   Beds were only drawn while Mochi napped, and the Nap button is gone since he is only ridden. Now the bed stands in the
+   meadow for everyone to see and Mochi sleeps in it at night by himself. Several beds: a tap on it puts out the next one
+   (`b` in the alpaca row). Hold and drag moves it like the other garden things (BIG_FIX.abed, 10-coins.js); until you do,
+   it looks for a free spot itself (abedAuto), so it never lands on a plant. Nothing about it needs saving to be there. */
+const ABED={x:194,y:300};
+let abedAuto=null,abedFor='',abedLook=0,abedSeen=0,abedCame=0;
+function abedOwn(){return (visiting?(visOwn[String(visiting.id||'')]||[]):wallet().own).filter(id=>id!=='hay'&&Object.prototype.hasOwnProperty.call(ALP_BEDS,id));}
+function abedKind(){if(visiting)hereW();const L=abedOwn();if(!L.length)return '';const b=alpHere().b;return L.includes(b)?b:L[L.length-1];}
+const abedHit=(x,y)=>scene==='garden'&&Math.abs(x-ABED.x)<24&&y>ABED.y-20&&y<ABED.y+7;
+const abedBlocked=(x,y)=>Math.abs(x-ABED.x)<22&&y>ABED.y-9&&y<ABED.y+5&&!!abedKind();
+const abedNight=()=>skyState().night>.5;
+function abedIn(){return scene==='garden'&&alpIdle()&&!alpGag&&Math.hypot(alp.x-ABED.x,alp.y-ABED.y)<2&&abedNight()&&!!abedKind();}
+/* every second: is its spot still free? (plants and moved things arrive from the server after the first picture) */
+function abedTick(){{const n=performance.now();if(scene==='garden'){const who=visiting?String(visiting.id||''):'';if(n-abedSeen>1000||who!==abedFor)abedCame=n;abedSeen=n;if(who!==abedFor){abedFor=who;abedAuto=null;abedLook=0;}}}   /* you just came into this garden */
+  if(scene!=='garden'||bigDrag||decoDrag||vbDrag||performance.now()<abedLook)return;abedLook=performance.now()+1000;if(!abedKind())return;
+  if((hereW().bg||{}).abed)return;
+  const c=abedAuto||[0,0];if(!bigFree('abed',c[0],c[1]))abedAuto=bigNear('abed',0,0)||c;}
+/* at night Mochi goes to bed: when you come into the garden he already lies there, otherwise he walks, through the gate if he is on the farm */
+function abedGo(now){const came=now-abedCame<4000;if(!abedNight()||now<alp.next&&!came||alpTreat||alpGag||!abedKind())return false;
+  if(came){alp.x=ABED.x;alp.y=ABED.y;}
+  if(Math.hypot(ABED.x-alp.x,ABED.y-alp.y)<2){alp.x=alp.tx=alp.hx=ABED.x;alp.y=alp.ty=alp.hy=ABED.y;return true;}
+  const seen=y=>{const sy=y+OY-camY;return sy>-30&&sy<H+40;};
+  if(!seen(alp.y)&&!seen(ABED.y)){alp.x=ABED.x;alp.y=ABED.y;return true;}
+  const other=(alp.y<ALP_GATE.y)!==(ABED.y<ALP_GATE.y);
+  if(other&&Math.abs(alp.x-ALP_GATE.x)>3){alp.tx=ALP_GATE.x;alp.ty=alp.y<ALP_GATE.y?ALP_GATE.y-12:ALP_GATE.y+12;}else{alp.tx=ABED.x;alp.ty=ABED.y;}
+  return true;}
+function abedTap(x,y){if(!abedKind()||!abedHit(x,y))return false;sqHit('abed',.6);buzz('tap');try{Sfx.sit(.4);}catch(e){}
+  const L=visiting?[]:abedOwn();if(L.length>1){alpMine().b=L[(L.indexOf(abedKind())+1)%L.length];alpSave();}return true;}
+/* beside the bed, where you get on */
+function abedSide(){return [[0,11],[-30,0],[30,0],[0,-14]].map(([a,b])=>[ABED.x+a,ABED.y+b]).find(([x,y])=>!blocked(x,y)&&!isWater(x,y))||[ABED.x,ABED.y+11];}
+function abedItems(){const id=scene==='garden'&&!abedIn()?abedKind():'';if(!id)return [];
+  return [{y:ABED.y,d:()=>sqDraw('abed',ABED.x,ABED.y+5,48,28,()=>alpBedLayers(id).forEach(c=>X.drawImage(c,ABED.x-24,ABED.y-22)))}];}
+window.__abed=()=>({k:abedKind(),x:ABED.x,y:ABED.y,in:abedIn(),at:window.__garden(ABED.x,ABED.y-4)});   /* tests */
+function alpDrawHere(t){const st=alpHere(),inBed=abedIn(),bed=inBed?abedKind():st.b,nap=(inBed||alpNapping(st))&&!alpGagOn();
   const x=Math.round(alp.x),y=Math.round(alp.y);
   if(nap){
-    if(!alpRestArt.has(st.b))alpRestArt.set(st.b,[alpBedPic(st.b,'b'),alpBedPic(st.b,'f')]);
-    X.drawImage(alpRestArt.get(st.b)[0],x-24,y-22);
+    X.drawImage(alpBedLayers(bed)[0],x-24,y-22);
   }
   drawAlpaca(alp.x,alp.y-alpHopY(),alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap,performance.now()<alpHappyUntil);
-  if(nap)X.drawImage(alpRestArt.get(st.b)[1],x-24,y-22);
+  if(nap)X.drawImage(alpBedLayers(bed)[1],x-24,y-22);
   alpCareFX(x,y);
   if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
   /* no need bubble (carrot etc.) over Mochi or any other companion (Sisi, 24 Dec 2026: "keine Möhre Sprechblase mehr") */}

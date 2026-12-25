@@ -8,6 +8,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Will dass man besser die Hecke überqueren kann und den Teich, kommt manchmal im Spielfluss blöd", dazu Andrés Wunsch, auf den Steg zu springen. Ein Tipp auf die andere Seite bringt dich jetzt einfach hin, zu Fuß und auf Mochi: ein Sprung über die Hecke, da wo du bist, und über den Teich ans Ufer, auf den Steg, ans andere Ufer. Am Computer weiterlaufen oder Leertaste.
 - Tippst du mitten in die Hecke, meint das die andere Seite, auch im Traktor. Freunde sehen den Sprung. Vor einem Hindernis bleibt die Figur stehen, statt endlos hin und her zu trippeln.
 - Annahmen: Traktor und Auto springen nicht, sie fahren durchs Tor und um den Teich. Die Mauer im chinesischen Garten wird nicht übersprungen, dort geht es durchs Tor. Am Garten selbst ist nichts verschoben.
+## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
+- Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
+- Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
+- Annahme: das eigene Rotkehlchen wartet so lange, bis seins weg ist.
+
+## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
+- Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
+- Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
+- Annahmen: mehrere Betten = ein Tipp aufs Bett stellt das nächste hin; auf Besuch bleibt man nach dem Kauf, wo man ist, und sieht "Mine".
 
 ## 25 Dec 2026, nachts: Salto auf dem Trampolin
 - Sisi: "Man sollte auch auf dem Trampolin ein salto machen können". Beim Hüpfen noch einmal auf das Trampolin oder die eigene Figur tippen (Computer: Leertaste): Knie anziehen, einmal rundherum, Arme hoch bei der Landung. Mehrmals tippen = ein Salto nach dem anderen.
