@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Sun & Rain auf dem ganzen Bildschirm
+- Sisi: "same for sun and rain" (ganzer Bildschirm, mehr Spaß). Das Spiel geht bis an alle Kanten, spielt jetzt draußen im Garten statt im Keller, vier Tageszeiten, am Handy läuft das Bild mit; runde Knöpfe in der Erde, man kann mit dem Daumen von einem zum anderen rutschen.
+- Mehr Spaß: wer hineinfällt, ist nach einer Sekunde zurück (vorher fing das ganze Level neu an), jeder Edelstein lässt einen Regenbogen wachsen, wo beide laufen, blüht das Gras, auf den Kopf des anderen springen schleudert hoch, Pilze auch, in jedem Level ein Regenbogenstern. Vier neue Level (zwölf insgesamt), ein leichtes zum Anfang.
+- Geprüft: alle zwölf Level mit der Physik des Spiels durchgerechnet (alle Türen, Hebel und Edelsteine erreichbar), zu zweit online mit zwei Tabs.
+- Annahmen: der Stern für Tempo ist weg (dafür der Regenbogenstern), alte Sterne bleiben; der Schlamm ist jetzt Marmelade; Münzen wie vorher.
+
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".

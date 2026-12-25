@@ -1425,42 +1425,6 @@ body.foOn .toast,body.foOn .btn.qjoin{top:calc(var(--foB,110px) + 10px)}
 body.foOn #title{opacity:0} /* the timer takes the garden name's place at the top while it runs */
 @media (min-width:720px){#foHud{top:8px}}
 
-/* ---- Sun & Rain: the co-op platformer ---- */
-#coM .cop{width:min(1000px,100%);max-height:100%;overflow:auto;background:#241650;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:12px 14px 14px;color:#fff6e0;position:relative}
-.costage{display:flex;justify-content:center}
-.cowrap{position:relative;line-height:0;box-shadow:0 0 0 3px #1d1238,0 0 0 6px #fff6e0}
-#coCv{display:block;image-rendering:pixelated;touch-action:none;-webkit-user-select:none;user-select:none}
-.coov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:rgba(20,16,26,.8);line-height:1.35;text-align:center;overflow:auto}
-.coov[hidden]{display:none}
-.coov .coh{font-family:Silkscreen,monospace;font-size:var(--sk24,24px);line-height:28px;color:#ffd034;text-shadow:2px 2px 0 #7a1414}
-.coov .cop2{font-size:14px;line-height:19px;max-width:460px;color:#fff6e0}
-.coov .corow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.coov .btn{font-size:14px;padding:6px 12px}
-.coov .btn.dark{background:#e8506c;border-color:#fff6e0;color:#fff}
-.coov .colv{gap:10px;align-items:center;margin-top:2px}   /* one level at a time, arrows step through */
-.coov .lvs{background:none;border:0;box-shadow:none;color:#ffd034;font-size:18px;padding:2px 8px}
-.coov .lvs:hover{color:#fff6e0}
-.coov .lvn{font-size:14px;color:#fff6e0}.coov .lvst{font-size:12px;color:#ffd034;min-width:0}.coov .lvst:empty{display:none}
-#coM.comenu .cop{width:min(460px,100%)}#coM.comenu .arct{visibility:hidden}
-.coov .lvb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;background:#3b2a6e;color:#fff6e0;border-color:#fff6e0;min-width:150px;text-align:left}
-.coov .lvb b{font-size:13px;line-height:16px}.coov .lvb span{font-size:12px;line-height:15px;color:#ffd034}
-.coov .lvb.on{background:#fff6e0;color:#241650}.coov .lvb.on span{color:#b3407a}
-.coctl{display:flex;justify-content:space-between;gap:12px;margin-top:12px;touch-action:none;-webkit-user-select:none;user-select:none}
-.coctl[hidden]{display:none}
-.coset{display:flex;gap:8px}
-.coset:not(.sun):not(.rain){width:100%}
-.coset:not(.sun):not(.rain) .cob-r+.cob-j,.coset .cob-sw{margin-left:auto}
-.cob{width:68px;height:58px;font-size:24px;line-height:1;background:#fff6e0;color:#241650;border:3px solid #1d1238;box-shadow:inset 0 -4px 0 #d9cdb5,3px 3px 0 rgba(0,0,0,.4);border-radius:0;cursor:pointer;-webkit-touch-callout:none;touch-action:none}
-.cob.on{transform:translate(2px,2px);box-shadow:inset 0 3px 0 #d9cdb5,1px 1px 0 rgba(0,0,0,.4)}
-.coset.sun .cob{background:#ffe08a}.coset.rain .cob{background:#bfe6ff}
-.coset.sun .cob,.coset.rain .cob{width:52px;height:52px;font-size:20px}
-.cob-sw{background:#f4a7b9!important}
-.cohint{font-size:12px;line-height:16px;color:#cbbfe0;text-align:center;margin-top:8px;min-height:16px}
-@media (max-width:480px){#coM .cop{padding:10px 8px 12px}.coov .coh{font-size:18px;line-height:22px}.coov .cop2{font-size:13px;line-height:17px}}
-#coM.comenu #coCv{display:none}
-#coM.comenu .cowrap{box-shadow:none;width:100%}
-#coM.comenu .coov{position:static;background:none;padding:10px 4px 4px}
-.coov .copair{width:78px;height:39px;image-rendering:pixelated}
 /* ---- compost: tap a name to see what the project was about ---- */
 .cpname{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px 0;font:inherit;color:inherit;cursor:pointer}
 .cpname:hover b{text-decoration:underline dotted 1px;text-underline-offset:3px}
@@ -2295,3 +2259,49 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 #arcM.full .arcboard li{background:#f6ead2;color:#2a2430;font-size:16px}#arcM.full .arcboard li b{color:#2a2430}
 #arcM.full .arcboard li.me{outline:0;background:#f2d16b}#arcM.full .arcboard li.live{background:#b8e0a8}#arcM.full .arcboard li.live b{color:#2a2430}
 body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how many coins */
+
+/* ---- Sun & Rain on the whole screen (10-coop.js, Sisi, 25 Dec 2026), the same look as Bee Flight above ---- */
+#coM{padding:0!important;background:#6b4430;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--co-ink:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
+#coM .cop{position:relative;width:100%;height:100%;overflow:hidden;color:#2a2430;touch-action:none}
+#coCv{position:absolute;left:0;top:0;max-width:none;image-rendering:pixelated;touch-action:none}
+#coM .copic{display:block;image-rendering:pixelated;flex:none}
+#coM .arctop{position:absolute;inset:calc(var(--sat,0px) + 10px) 12px auto;margin:0;z-index:3;display:flex;align-items:center;gap:10px;pointer-events:none}
+#coM .arctop button{pointer-events:auto;width:44px!important;height:44px;padding:0!important;font-size:34px;line-height:1;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);text-decoration:none;background:#f6ead2!important;color:#2a2430!important;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#coM:not([data-k=play]) .coag{display:none!important}
+#coM .arctop #coAgain{margin-left:auto}#coM[data-k=play] .arctop #coClose{margin-left:0!important}#coM:not([data-k=play]) .arctop #coClose{margin-left:auto!important}
+.cohud{display:flex;align-items:center;gap:10px}.cohud[hidden]{display:none}
+.coh1{display:flex;align-items:center;gap:4px;font-size:22px;line-height:24px;font-weight:700;color:#fffdf7;text-shadow:var(--co-ink)}
+.coh1.pop{animation:arcpop .18s steps(3)}
+#coM .arct{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + clamp(40px,11vh,120px));text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:clamp(46px,14vw,84px);line-height:1;letter-spacing:1px;color:#ffd23f;pointer-events:none;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 7px #2a2430}
+#coM:not([data-k=menu]) .arct{display:none}
+.cohint{position:absolute;left:16px;right:16px;top:calc(var(--sat,0px) + 70px);z-index:2;text-align:center;pointer-events:none;font-size:20px;line-height:26px;font-weight:700;color:#fffdf7;text-shadow:var(--co-ink);white-space:pre-wrap}
+#coM[data-k=menu] .cohint{top:calc(var(--sat,0px) + clamp(40px,11vh,120px) + clamp(46px,14vw,84px) + 16px)}
+.coctl{position:absolute;left:14px;right:14px;bottom:calc(var(--sab,0px) + 14px);z-index:2;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.coctl[hidden]{display:none}
+.coset{display:flex;align-items:flex-end;gap:8px}
+.cob{background:none;border:0;padding:0;margin:0;touch-action:none;pointer-events:auto;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.coov{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--sab,0px) + 16px);margin:0 auto;width:min(380px,calc(100% - 28px));display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.coov[hidden]{display:none}
+.coov .corow{display:flex;justify-content:center;gap:10px}
+.coov .colv{align-items:center;gap:6px;width:100%}
+.coov .lvm{flex:1;min-width:0}
+.coov .lvn{white-space:pre;font-size:24px;line-height:28px;font-weight:700;color:#fffdf7;text-shadow:var(--co-ink)}
+.coov .lvst{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.coov .lvs{width:48px;height:44px;padding:0;font-size:30px;line-height:1;background:#f6ead2;color:#2a2430}
+.coov .comodes{width:100%}
+.coov .cotile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 12px;font-size:17px;line-height:20px;background:#fffdf7;color:#2a2430}
+.coov .cotile div{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coov .cogo{background:#ffd23f!important;color:#2a2430!important}
+.coov .coh{font-size:22px;line-height:28px;font-weight:700}
+.coov .cop2{font-size:16px;line-height:22px}
+.coov[data-k=wait],.coov[data-k=join],.coov[data-k=win]{box-sizing:border-box;width:min(320px,calc(100% - 40px));padding:16px 14px 20px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+.coov[data-k=win]{bottom:auto;top:calc(var(--sat,0px) + 24vh)}
+@media (max-height:520px){.coov[data-k=win]{top:14vh}#coM .arct{top:12px;font-size:44px}#coM .cohint,#coM[data-k=menu] .cohint{top:20px}}
+.costars{display:flex;gap:8px;align-items:center}
+.costars .copic{animation:costar .3s steps(4) backwards}@keyframes costar{0%{transform:translateY(16px);opacity:0}60%{transform:translateY(-8px);opacity:1}100%{transform:none}}
+.cosum{display:flex;align-items:center;gap:6px;font-size:22px;line-height:26px;font-weight:700}.cosum .cotime{margin-left:16px;color:#8a5a36}
+.conew{color:#e8506c;font-weight:700;font-size:18px;line-height:22px}.cocoin{color:#8a5a36;font-size:17px;line-height:20px}
+.coov[data-k=win] .btn,.coov[data-k=wait] .btn{font-size:20px;line-height:24px;padding:8px 14px 10px;font-weight:700}
+body:has(#coM.show) .coinpop{display:none}
+@media (prefers-reduced-motion:reduce){.coh1.pop,.costars .copic{animation:none}}

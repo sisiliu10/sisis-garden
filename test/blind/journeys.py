@@ -250,14 +250,13 @@ def menu_and_cottage(pw, chk, device):
         if got:
             pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
             c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
-            opened = wait_seen(pg, c.btn("Play online"), 15000)   # the hall is taller since 12 Dec: a longer walk
+            opened = wait_seen(pg, c.btn("Online"), 15000)   # the hall is taller since 12 Dec: a longer walk
         chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
         if opened:
-            chk("Sun & Rain offers online, together and alone", seen(c.btn("Play online")) and seen(c.btn("Alone")))
+            chk("Sun & Rain offers online, together and alone", seen(c.btn("Online")) and seen(c.btn("Two here")) and seen(c.btn("Alone")))
             c.press(c.btn("Alone")); pg.wait_for_timeout(800)
-            chk("Alone starts a level (the menu goes away)", not seen(c.btn("Play online")) and seen(c.btn("Back")))
-            c.press(c.btn("Back")); pg.wait_for_timeout(800)
-            if seen(c.btn("Play online")): pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+            chk("Alone starts a level (the menu goes away)", not seen(c.btn("Online")) and seen(pg.locator("#coClose")))
+            c.press(pg.locator("#coClose")); pg.wait_for_timeout(800)
             if not pg.evaluate("()=>window.__arcRoom()"): goto_arcade(c)
             c.point(*pg.evaluate("()=>window.__arcSpot('c4')"))
             wait_seen(pg, c.btn("Against the computer", exact=False), 9000)
@@ -3954,3 +3953,86 @@ def forest_steer(pw, chk, device):
 
 
 JOURNEYS += [("D forest steer", forest_steer, DESKTOP), ("P forest steer", forest_steer, PHONE)]
+
+
+# --- Sun & Rain: the whole screen, head jumps, a fall costs a second, a rainbow (Sisi, 25 Dec 2026) ----------
+def sun_rain(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    G = lambda: pg.evaluate("()=>window.__coop()")
+    put = lambda k, a, b: pg.evaluate("([k,a,b])=>window.__coopPut(k,a,b)", [k, a, b])
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)
+        c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
+        chk("the machine opens Sun & Rain with its name", wait_seen(pg, c.btn("Alone"), 15000) and seen(pg.locator("#coT")))
+        bb = pg.locator("#coCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        c.press(c.btn("Alone"))
+        chk("Alone starts the first level", wait_text_fn(pg, lambda: G()["ph"] == "play" and G()["n"] == 8, 3000), str(G()))
+        x0 = G()["sun"]["x"]
+        if c.mobile:
+            r = pg.locator(".cob-r").bounding_box(); pg.evaluate("""([x,y])=>{const t=document.elementFromPoint(x,y);t.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:5,clientX:x,clientY:y}));
+              setTimeout(()=>window.dispatchEvent(new PointerEvent('pointerup',{pointerId:5})),350);}""", [r["x"] + r["width"] / 2, r["y"] + r["height"] / 2])
+        else: pg.keyboard.down("d"); pg.wait_for_timeout(350); pg.keyboard.up("d")
+        pg.wait_for_timeout(600)
+        chk("holding right walks Sunny to the right, letting go stops", G()["sun"]["x"] > x0 + 8, f"{x0} {G()}")
+        x1 = G()["sun"]["x"]; pg.wait_for_timeout(300); chk("standing still", abs(G()["sun"]["x"] - x1) < 1.5)
+        if c.mobile: c.press(pg.locator(".cob-sw"))
+        else: pg.keyboard.press("Tab")
+        chk("the switch hands over to Drip", wait_text_fn(pg, lambda: G()["act"] == "rain", 1000))
+        put("rain", 18, 12); pg.wait_for_timeout(100); put("rain", 7, 16); pg.wait_for_timeout(300)
+        chk("Drip picks up a drop, the rainbow begins", G()["got"] >= 1 and G()["bow"] > 0, str(G()))
+        n = G()["got"]; put("rain", 10, 17); put("sun", 7, 16)
+        chk("Sunny falls into the water", wait_text_fn(pg, lambda: G()["sun"]["dead"], 2000))
+        chk("a moment later Sunny is back, nothing is lost", wait_text_fn(pg, lambda: not G()["sun"]["dead"] and G()["ph"] == "play", 2500) and G()["got"] >= n and G()["sun"]["y"] > 100, str(G()))
+        put("rain", 4, 17); pg.wait_for_timeout(200); put("sun", 4, 13)
+        chk("landing on Drip's head throws Sunny up to the rainbow star", wait_text_fn(pg, lambda: G()["star"], 2500), str(G()))
+        pg.wait_for_timeout(900); put("sun", 24, 12); put("rain", 27, 12)
+        chk("both at their doors: the rainbow closes, then the card", wait_text_fn(pg, lambda: G()["ph"] == "win", 3000) and wait_seen(pg, c.btn("Next"), 4000))
+        chk("three stars on the card", pg.locator(".costars canvas").count() == 3)
+        pg.wait_for_timeout(500); c.press(c.btn("Next"))
+        chk("Next opens the second level", wait_text_fn(pg, lambda: G()["ph"] == "play" and G()["n"] == 3, 3000), str(G()))
+        c.press(pg.locator("#coClose")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not G()["open"] and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
+def sun_rain_two(pw, chk, device):
+    # two tabs of one browser: one waits, the other joins from the same hall
+    c = Ctx(pw, device); a = c.pg
+    G = lambda p: p.evaluate("()=>window.__coop()")
+    def go(p):
+        p.bring_to_front()
+        p.evaluate("()=>window.__scene('arcade')"); p.wait_for_timeout(1500)
+        p.evaluate("()=>window.__arcAt(106,178)"); p.wait_for_timeout(900)
+        p.mouse.click(*p.evaluate("()=>window.__arcSpot('coop')")); return wait_seen(p, p.get_by_role("button", name="Alone"), 15000)
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        if seen(b.locator("#nm")): b.locator("#nm").fill("Andre"); b.locator('#wBody button[aria-label="Boy"]').click(); b.locator("#done").click(); b.wait_for_timeout(1200)
+        chk("both open the machine", go(a) and go(b))
+        a.get_by_role("button", name="Online", exact=True).click()
+        join = b.get_by_role("button", name=re.compile("^Join "))
+        chk("the other one sees Join", wait_seen(b, join, 8000))
+        join.first.click()
+        chk("both play, one is Sunny, one Drip", wait_text_fn(a, lambda: G(a)["ph"] == "play" and G(b)["ph"] == "play", 9000) and G(a)["role"] == "sun" and G(b)["role"] == "rain", str(G(a)) + str(G(b)))
+        b.evaluate("()=>window.__coopPut('rain',7,16)")
+        chk("a drop picked up over there counts here", wait_text_fn(a, lambda: G(a)["got"] == 1 and abs(G(a)["rain"]["x"] - 56) < 6, 4000), str(G(a)))
+        b.evaluate("()=>window.__coopPut('rain',12,16)")
+        chk("Drip falls into the embers and comes back, on both screens", wait_text_fn(a, lambda: G(a)["rain"]["dead"], 2500) and wait_text_fn(a, lambda: not G(a)["rain"]["dead"] and not G(b)["rain"]["dead"], 4000) and G(a)["got"] == 1, str(G(a)) + str(G(b)))
+        a.evaluate("()=>window.__coopPut('sun',24,12)"); b.evaluate("()=>window.__coopPut('rain',27,12)")
+        chk("both at their doors: both see the end", wait_text_fn(a, lambda: G(a)["ph"] == "win" and G(b)["ph"] == "win", 6000), str(G(a)) + str(G(b)))
+        nx = a.get_by_role("button", name="Next", exact=True); wait_seen(a, nx, 5000); a.wait_for_timeout(500); nx.click()
+        chk("Next takes both on", wait_text_fn(a, lambda: G(a)["n"] == 3 and G(b)["n"] == 3 and G(b)["ph"] == "play", 5000), str(G(b)))
+        a.locator("#coClose").click()
+        chk("one leaves: the other is back at the start", wait_text_fn(b, lambda: G(b)["ph"] is None and G(b)["open"], 4000), str(G(b)))
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D sun and rain", sun_rain, DESKTOP),
+    ("P sun and rain", sun_rain, PHONE),
+    ("D sun and rain two", sun_rain_two, DESKTOP),
+]
