@@ -1,4 +1,4 @@
-/*0d20fb8b9c*/
+/*15f940bdce*/
 
 
 
@@ -128,7 +128,7 @@ const carBody=(c,s)=>[8*Math.ceil((Math.abs(c)*19+Math.abs(s)*7)/8),Math.round(M
 function carSim(dt){
 alpGagTick(dt);
 carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
-if(drive&&drive.tr){tracTick(dt);return false;}
+if(drive&&drive.tr)return tracTick(dt);
 if(pendDrive&&!drive){const [x,y]=DECO_AT.car;if(!hereOwns('car')||scene!=='garden'||carBusy)pendDrive=false;else if(Math.hypot(av.x-(x+2),av.y-(y+9))<7||Math.abs(av.x-x)<25&&av.y>y-12&&av.y<y+14)carEnter();else if(!av.target)pendDrive=false;}
 if(!drive)return false;
 if(scene!=='garden'||!hereOwns('car')){carExit();return false;}
@@ -279,7 +279,9 @@ const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y
 
 
 
-const rigSolid=(x,y)=>solidAt(x,y)||inPond(x,y,3);
+
+
+function rigSolid(x,y){vgRim=drive&&drive.tr?15:0;const s=solidAt(x,y)||inPond(x,y,3);vgRim=0;return s;}
 const rigSkip=(x,y)=>y>398&&y<417||y<144||x<-OX+6||x>CW+OX-6;
 const rigOut=id=>id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id));
 function rigHits(x,y,w=22,u=4,d=1){
@@ -310,18 +312,20 @@ const p=tracBeside()||[TRAC.x,TRAC.y+7];av.run=false;gGo(p[0],p[1],tracEnter);re
 function tracEnter(){if(scene!=='garden'||tracBusy()||drive)return;av.target=null;av.run=false;av.x=TRAC.x;av.y=TRAC.y;av.dir=TRAC.dir;drive={tr:1,x:TRAC.x,y:TRAC.y,pf:0};lastPres='';
 try{Sfx.putt();}catch(e){}buzz('double');}
 function tracPuff(){const K=TRACS[TRAC_KIND];spawn({kind:'puff',x:av.x+(av.dir||1)*(K.pipe[0]-K.ax)-1,y:av.y-K.ay+K.pipe[1],vy:-9,life:.7});}
-function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
+function tracExit(){const D=drive;if(fldOn()){D.x=av.x=D.job.ox;D.y=av.y=D.job.oy;}
+drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
 if(scene!=='garden')return;
 if(!visiting&&myId&&bigBase){const b=bigBase.tractor,p=bigNear('tractor',Math.round(D.x-b[0]),Math.round(D.y-b[1]));
 if(p){const w=wallet();w.bg=w.bg||{};w.bg.tractor=p;saveWallet();bigApply();}}
 if(Math.hypot(TRAC.x-D.x,TRAC.y-D.y)<70){const p=tracBeside();if(p){av.x=p[0];av.y=p[1];}}
 for(const x of [D.x,TRAC.x])for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*30-15),y:(x===D.x?D.y:TRAC.y)-1,vy:-4,life:.4});
 try{Sfx.hop(.3);}catch(e){}}
-function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
+function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return false;}
 if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}
 D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
-if(alpGagHold()){alpGagKeep();return;}
-if(av.moving)buzzRide('trac');}
+if(alpGagHold()){alpGagKeep();return fldOn()>0;}
+const tool=fldTick(dt);
+if(av.moving)buzzRide('trac');return tool;}
 
 
 
