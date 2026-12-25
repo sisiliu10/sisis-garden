@@ -250,6 +250,7 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
+  if(scene==='house'&&hroom===0){if(rmBarOn)rmShut();else rmOpen();return;}   /* in your room: walls, floor, things, colours (03-room.js) */
   document.getElementById('aArr').hidden=true;   /* no Move button (Sisi, 24 Dec 2026): things are dragged or tapped straight in the garden */
   storedMenu();
   addM.classList.add('show');

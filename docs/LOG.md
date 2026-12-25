@@ -4,9 +4,23 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, nachts: um einen Brief bitten (Entwurf, wartet auf Sisi)
+## 25 Dec 2026, nachts: um einen Brief bitten (live)
 - Sisi: "Bitte André nudge me mir Briefe zu schreiben". Auf der Seite eines Freundes steht "Ask for a letter". Das Rotkehlchen landet dann in seinem Garten, mit deinem Gesicht in einer Blase, auch wenn du nicht da bist. Ein Tipp zeigt "Letter" und "Picture".
 - Annahmen: einmal am Tag pro Freund; es kommt alle drei Stunden wieder, bis er geschrieben hat, höchstens drei Tage; nur im Spiel, keine Mail.
+
+## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
+- Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
+- Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.
+- Drei neue Sachen im Laden: Beanbag 70, Teddy 90, Fish tank 150.
+- Annahmen: Wände, Böden und Farben sind gratis; die Preise der drei neuen Sachen; jedes Möbel steht am Anfang an einem neuen Platz (alles Gekaufte bleibt).
+
+## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (live)
+- Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
+- Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."
+- Sisi: "Continue with apple besser alignen": Feld und Knöpfe sind gleich hoch, alle Knöpfe haben dieselben Pixelecken, "or" hat oben und unten gleich viel Luft (in der App klebte es am Feld, und der weiße Knopf hatte offene Ecken).
+- Ging keine Mail raus, sagt das Fenster es: "No mail yet", "No email went out.". Der blaue Balken schneidet "waiting." nicht mehr ab.
+- "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
+- Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
 
 ## 25 Dec 2026, abends: Honey Maze steuert sich flüssiger (live)
 - Sisi: "navigation beo honey maze noch holprig". Gemessen: Wer nur 30 ms nach einer Ecke wischte, flog immer vorbei. Jetzt zählt das Abbiegen bis gut eine Zehntelsekunde danach, zu frühes Wischen wird gemerkt.
