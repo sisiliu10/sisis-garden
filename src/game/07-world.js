@@ -37,7 +37,7 @@ function drawRainbow(t,night){
 }
 function drawAtmosphere(t){
   if(scene==='garden'&&gsty().city){NL=[];return;}
-  if(scene==='garden'&&['fairy','gothic'].includes(gsty().back)){NL=[];g.save();g.translate(VX,OY-camR);if(gsty().back==='gothic')daAir(t);else fairyAir(t);g.restore();wxParticles(t,{...weather(t),snow:0},OY+142-camR);return;}
+  if(scene==='garden'&&['fairy','gothic','savanna'].includes(gsty().back)){NL=[];g.save();g.translate(VX,OY-camR);if(gsty().back==='gothic')daAir(t);else if(gsty().back==='fairy')fairyAir(t);g.restore();wxParticles(t,{...weather(t),snow:0},OY+142-camR);return;}
   const {night,warm}=skyState(), wx=weather(t);
   wxTint(t,wx);
   /* rain darkens no more than a cloudy day (wxTint's grey): Sisi, 13 Dec 2026, "not so dark" */

@@ -120,6 +120,7 @@ function hereW(){if(!visiting)return wallet();const vid=String(visiting.id||'');
   return visWal[vid]||cleanWallet(null);}
 // what the garden you are standing in has out (yours at home, the host's when visiting): bought, minus what is put away
 function hereCount(id){const w=hereW();let n=(visiting?(visOwn[String(visiting.id||'')]||[]):w.own).filter(x=>x===id).length;if(id==='fire'&&!n&&typeof gsty==='function'&&gsty().firepit)n=1;   /* the Fairy Cottage comes with a fire pit to gather round (Sisi, 17 Dec 2026) */
+  if(id==='fire'&&gsty().camp)return 1;   /* the safari's camp fire stands in the fountain's place, always out (10-safari.js) */
   return Math.max(0,n-((w.off||{})[id]||0));}
 function hereOwns(id){return hereCount(id)>0;}
 
@@ -183,7 +184,7 @@ function decoBlocked(x,y){
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<22&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
   if(hereOwns('gun')&&Math.abs(x-GUN_AT[0])<8&&y>GUN_AT[1]-4&&y<GUN_AT[1]+1)return true;
-  if(hereOwns('fire')){if(Math.hypot((x-FIRE.x)/10,(y-FIRE.y+1)/4)<1)return true;if(FIRE_SEATS.some(([sx,sy])=>Math.abs(x-sx)<8&&y>sy-5&&y<sy))return true;}
+  if(hereOwns('fire')){if(Math.hypot((x-FIRE.x)/(gsty().camp?15:10),(y-FIRE.y+1)/(gsty().camp?7:4))<1)return true;if(FIRE_SEATS.some(([sx,sy])=>Math.abs(x-sx)<8&&y>sy-5&&y<sy))return true;}
   if(decoSpots('lant').some(([lx,ly])=>Math.abs(x-lx)<3&&Math.abs(y-ly)<3))return true;
   return false;
 }
@@ -806,9 +807,9 @@ let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy
 function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;
   case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];}return BIG_FIX[id]?BIG_FIX[id].a():[0,0];}
 function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
-  case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;FIRE_SEATS[0][0]=x+14;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-14;FIRE_SEATS[1][1]=y-2;break;
+  case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;{const k=gsty().camp?SV_SEAT:14;FIRE_SEATS[0][0]=x+k;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-k;}FIRE_SEATS[1][1]=y-2;break;
   case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
-const bigOff=id=>bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
+const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
 const bigStorable=id=>!BIG_FIX[id]||id==='line';   /* of the garden's own things only the washing line goes into the store box */
@@ -825,7 +826,7 @@ function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1
   bigOver=null;bigApply();return ok;}
 function bigNear(id,dx,dy){if(bigFree(id,dx,dy))return [dx,dy];
   for(let r=4;r<=60;r+=4)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r*.7)];if(bigFree(id,p[0],p[1]))return p;}return null;}
-function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));if(f)return f[0];
+function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>!(id==='fire'&&gsty().camp)&&BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));if(f)return f[0];
   return Object.keys(BIG_FIX).find(id=>{const F=BIG_FIX[id];return (!F.on||F.on())&&F.hit(x,y);})||null;}
 function bigDragDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
   const id=bigAt(x,y);if(!id||bigBusy(id))return false;const o=(wallet().bg||{})[id]||[0,0];

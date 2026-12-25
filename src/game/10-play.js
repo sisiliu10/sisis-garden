@@ -263,6 +263,7 @@ function drawAlpaca(x,y,dir,frame,t,tuck,happy,mounted){
   if(gsty().id==='gszh')return zhCrane(Math.round(x),Math.round(y),dir,frame,t,tuck,happy,mounted);
   if(gsty().city)return sfDog(Math.round(x),Math.round(y),dir,frame,t,tuck);
   if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck,mounted);
+  if(gsty().id==='gssafari')return svElephant(x,y,dir,frame,tuck);
   if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
@@ -291,7 +292,7 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:9;
+  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:gsty().id==='gssafari'?10:9;
   drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
   if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
@@ -467,9 +468,9 @@ function drawSeesaw(t){if(daPlay())return daBench(t);
   const Q=gsty().play,x=WS.x,y=WS.y,py=y-WS.h,M=Q?Q.postL:'#8f9aa3',Ml=Q?Q.plankL:'#c3ccd3',Md=Q?Q.post:'#66717a',Y=Q?Q.plank:'#f2c94c',Yd=Q?Q.plankD:'#c9962a',Yl=Q?Q.plankL:'#fff0a8',Rd=Q?Q.seat:'#e8506c',Rk=Q?Q.seatD:'#b93a55';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
   if(Q?.song){ell(x,y,13,3,'#6b4430');ell(x,y-1,12,2,'#dfa868');}
-  // the stand: a little metal A-frame on a wooden foot
-  R(x-8,y-1,17,2,'#7a4a2c');R(x-8,y-1,17,1,'#a8714a');
-  for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,Q?Q.chuteD:'#7d8890');}
+  // the stand: a little metal A-frame on a wooden foot; a rock on the safari
+  if(Q?.rock)svWsRock(x,y);else{R(x-8,y-1,17,2,'#7a4a2c');R(x-8,y-1,17,1,'#a8714a');
+  for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,Q?Q.chuteD:'#7d8890');}}
   const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
   // the plank, 3 pixels thick with a dark underside, red seats at the ends
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}

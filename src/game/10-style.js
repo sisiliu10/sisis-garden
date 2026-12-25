@@ -49,6 +49,12 @@ var GSTYLES=[
     fence:'bamboo',house:'beachhut',waterFeature:'waterfall',pond:1,deck:'wood',bed:'bamboo',
     path:['#f6ead2','#d9c4a3','#fffdf7'],mail:['#52a3b4','#f2d16b','#4796a8','#6b4430'],
     play:{post:'#a06c48',postL:'#dfa868',chute:'#52a3b4',chuteL:'#a8e0da',chuteD:'#2f7590',plank:'#dfa868',plankL:'#f6ead2',plankD:'#8a5a36',seat:'#f2d16b',seatD:'#f2a03a'},music:'tropical'},
+  /* Safari (Sisi, 24/25 Dec 2026, "Serengeti Golden Hour"): art in 10-safari.js; camp: the camp fire stands where the fountain is */
+  {id:'gssafari',n:'Safari',p:1500,
+    sky:['#8fa0d6','#f7d3b5'],haze:['#f7d3b5','#f7d3b5'],back:'savanna',cloud:'none',
+    lawn:['#e4b26a','#c99b5c','#f2d16b'],ground:'savanna',fence:'thorn',house:'lodge',camp:1,firepit:1,waterFeature:'camp',deck:'savanna',bed:'thorn',
+    path:['#cf9670','#a06c48','#eab892'],mail:['#cf7652','#eab892','#a06c48','#6b4430'],
+    play:{rock:1,post:'#8a5a36',postL:'#c69f72',chute:'#cf7652',chuteL:'#eab892',chuteD:'#8a5a36',plank:'#a06c48',plankL:'#cf9670',plankD:'#6b4430',seat:'#d9483b',seatD:'#a83a3a'},music:'safari'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
@@ -89,7 +95,7 @@ function gsNeonFlamingo(x,y,t){const on=Math.floor(t*4+x)%37!==0,c=on?'#48e7ff':
   P(3,-23,1,8);P(3,-25,3,1);P(6,-24,1,1);P(2,-24,1,1);P(7,-23,2,1);   /* neck, head, beak */
   P(0,-9,1,9);P(-2,-9,1,5);P(-3,-5,1,1);   /* the legs, one tucked */
   R(x-4,y-15,2,1,hi);R(x+3,y-21,1,2,hi);R(x+4,y-24,1,1,'#fffdf7');}
-function gsTick(){gsAdminOwn();if(scene!=='garden')return;const id=gsty().sig;if(id===gsSig&&id===window.__gsBg)return;gsSig=id;const title=document.getElementById('title');title.classList.toggle('sf84',!!gsty().city);title.classList.toggle('academy',gsty().id==='gsgoth');title.classList.toggle('enchanted',gsty().id==='gscot');if(bg.width&&window.__gsBg!==undefined&&window.__gsBg!==id)drawBG();}   /* redraw whenever the backdrop was drawn with another style (Sisi, 18 Dec 2026: it showed a mix after loading) */
+function gsTick(){gsAdminOwn();if(scene!=='garden')return;const id=gsty().sig;if(id===gsSig&&id===window.__gsBg)return;gsSig=id;const title=document.getElementById('title');{const t2=title.querySelector('.t2'),w=gsty().ground==='savanna'?'Safari':'Garden';if(t2&&t2.textContent!==w)t2.textContent=w;}title.classList.toggle('sf84',!!gsty().city);title.classList.toggle('academy',gsty().id==='gsgoth');title.classList.toggle('enchanted',gsty().id==='gscot');if(bg.width&&window.__gsBg!==undefined&&window.__gsBg!==id)drawBG();}   /* redraw whenever the backdrop was drawn with another style (Sisi, 18 Dec 2026: it showed a mix after loading) */
 
 /* ---- woven willow (wattle): the fence, the bed edges, the farm fence. Rods run sideways over and under the stakes ---- */
 const WTL={lit:'#dfa868',a:'#c69f72',b:'#a06c48',dk:'#6b4430',post:'#8a5a36'};
@@ -301,7 +307,7 @@ function gsFrog(x,y,croak){x=Math.round(x);y=Math.round(y);
 /* fireflies over the Fairy Garden: single warm pixels drifting and blinking (pixels, no glow) */
 function gsLife(t){if(scene!=='garden')return;
   if(gsty().ground==='courtyard')zhAir(t);
-  if(gsty().back==='neon')gsSkyTrain(t);
+  if(gsty().back==='neon')gsSkyTrain(t);if(gsty().back==='savanna')svAir(t);
   if(gsty().ground==='neongrass')gsHoloGarden(t);
   if(!gsty().frogs||winterOn()||scene!=='garden')return;
   for(let i=0;i<14;i++){const bx=(i*53)%220+10,by=170+(i*37)%240,x=bx+Math.sin(t*.4+i)*12,y=by+Math.sin(t*.3+i*1.7)*8;if((Math.floor(t*2+i*.7))%4===0)continue;R(Math.round(x),Math.round(y),1,1,i%3?'#ffd23f':'#fffdf7');}}
@@ -544,14 +550,14 @@ function gsStoneEdge(P,win){const x0=P.x0,x1=P.x1,y0=P.y0,y1=P.y1,cx=(x0+x1)/2,c
 function gsCanvas(st){const c=document.createElement('canvas');c.width=64;c.height=56;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{const sky=st.sky||['#6fa6e3','#9cc8f1'],lawn=(st.lawn||['#7dc46c'])[0];
     for(let y=0;y<30;y++){const a=hex(sky[0]),b=hex(sky[1]),k=y/29;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';ctx.fillRect(0,y,64,1);}
-    R(0,26,64,6,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');R(0,30,64,26,lawn);
-    if(st.back==='neon')gsNightCity(32,64,false);else if(gsIsTheme(st.back))gsThemeBack(st.back,24,64);
-    R(0,30,64,26,lawn);if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,1,60,54);}else{ctx.translate(-(HC-32),-(HB-50));drawStyleHouse(st.house,0);}}
+    if(st.house!=='lodge')R(0,26,64,6,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');R(0,30,64,26,lawn);
+    if(st.back==='neon')gsNightCity(32,64,false);else if(gsIsTheme(st.back)&&st.house!=='lodge')gsThemeBack(st.back,24,64);
+    R(0,30,64,26,lawn);if(st.house==='lodge'){svMini(31,64);R(0,31,64,25,lawn);svPut(svS('acm',()=>svAcacia(34,30,8)),50,42);svMiniLodge(23,49);}else if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,1,60,54);}else{ctx.translate(-(HC-32),-(HB-50));drawStyleHouse(st.house,0);}}
   finally{X=keep;}c.style.width='128px';c.style.height='112px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 /* a little picture of one part of a style, for the mixing rows */
 function gsPartCanvas(st,k){const c=document.createElement('canvas');c.width=32;c.height=24;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{const sky=st.sky||['#6fa6e3','#9cc8f1'],lawn=st.lawn||['#7dc46c','#6bb35c','#8fd17c'];
-    if(k==='h'){R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,0,28,24);}else{ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}}
+    if(k==='h'){R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);if(st.house==='lodge')X.drawImage(gsCanvas(st),7,16,32,24,0,0,32,24);else if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,0,28,24);}else{ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}}
     else if(k==='s'){for(let y=0;y<16;y++){const a=hex(sky[0]),b=hex(sky[1]),q=y/15;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*q)).join(',')+')';ctx.fillRect(0,y,32,1);}
       R(0,14,32,10,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');if(st.back==='fairy')for(let x=1;x<32;x+=4)R(x,15+(x%3),1,1,'#ffd23f');
       if(st.back==='neon')for(let x=2;x<32;x+=5)R(x,16+(x%3),1,2,x%2?'#f2d16b':'#ff5fa8');if(gsIsTheme(st.back))gsThemeBack(st.back,14,32);if(st.back==='forest')for(let x=0;x<32;x+=6)R(x,12,5,3,'#4a7a32');}
@@ -603,10 +609,10 @@ window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=w
   card:()=>openStyleCard(),buy:id=>gsBuy(id),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
 
 /* Four more garden templates. Original Garden 72 pixel art, the same door and play footprints as Classic. */
-function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical'].includes(k);}
-function gsIsThemeHouse(k){return ['conservatory','pavilion','igloo','beachhut'].includes(k);}
-function gsIsThemeFence(k){return ['iron','lattice','winterrail','bamboo'].includes(k);}
-function gsVisualWinter(win,T){return T.ground==='alpine'||(!T.city&&T.ground!=='tropical'&&T.ground!=='courtyard'&&T.ground!=='gothic'&&T.back!=='fairy'&&win);}
+function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical','savanna'].includes(k);}
+function gsIsThemeHouse(k){return ['conservatory','pavilion','igloo','beachhut','lodge'].includes(k);}
+function gsIsThemeFence(k){return ['iron','lattice','winterrail','bamboo','thorn'].includes(k);}
+function gsVisualWinter(win,T){return T.ground==='alpine'||(!T.city&&T.ground!=='savanna'&&T.ground!=='tropical'&&T.ground!=='courtyard'&&T.ground!=='gothic'&&T.back!=='fairy'&&win);}
 /* Dark Academia. World sprites use the same grid as the other gardens. */
 /* Garden-specific pixel art. Coordinates are relative to the existing movable objects. */
 function gardenLight(x,y,w,h){
@@ -960,7 +966,7 @@ function gsThemeDoor(x,y,w,frame,body,light){R(x-w/2-1,y-17,w+2,18,frame);R(x-w/
 function gsThemeWindow(x,y,w,h,frame,glass){R(x-1,y-1,w+2,h+2,frame);R(x,y,w,h,glass);R(x,y,1,h,'#eef3f2');R(x+Math.floor(w/2),y,1,h,frame);R(x,y+Math.floor(h/2),w,1,frame);R(x-2,y+h,w+4,2,frame);}
 function gsThemeLantern(x,y,pole,body){if(pole){R(x,y-14,2,14,'#4a3830');R(x,y-15,6,2,'#4a3830');x+=5;}R(x-3,y-11,6,2,'#3b2a22');R(x-4,y-9,8,7,'#6b4430');R(x-3,y-9,6,7,body);R(x-2,y-8,3,5,'#f2d16b');R(x-3,y-2,6,1,'#4a3830');R(x,y-1,1,2,'#dfa868');}
 function gsThemeHouse(k,t){const c=HC,b=HB,nn=skyState().night,ink='#2a2430',glass=mix('#9fc4ef','#f2d16b',.35+nn*.65);
-  if(k==='igloo'){drawIgloo(t,true);return;}
+  if(k==='igloo'){drawIgloo(t,true);return;}if(k==='lodge')return svLodge();
   ell(c+2,b+1,27,3,'#2f7a3a');
   if(k==='conservatory')return daLibrary(t);
   if(k==='pavilion'){
@@ -984,6 +990,7 @@ function gsTropicalFlower(x,y,n){for(let i=0;i<3;i++){const a=x+(i-1)*4,b=y-(i==
 function gsTropicalFruit(x,y,n){ell(x,y+1,6,2,'#5c9a3c');for(let j=0;j<3;j++){const a=x+(j-1)*4,b=y-(j===1?2:0);disc(a,b-2,2,'#f2a03a');R(a-1,b-3,2,2,'#ffd23f');R(a,b-5,1,2,'#2f7a3a');R(a+1,b-5,2,1,'#4f9e43');}}
 function gsThemeBack(k,hz,w){
   if(k==="courtyard")return zhRidges(hz,w);
+  if(k==='savanna'){if(w<90)svMini(hz,w);return;}   /* at full size the sky comes with the ground, over the hedge's row of bushes (svBackdrop) */
   const r=rng(311),mini=w<90;
   if(k==='gothic'&&!mini)return daSky(hz,w);
   if(k==='gothic'){disc(Math.round(w*.73),hz-(mini?17:64),mini?3:8,'#f6ead2');
@@ -993,7 +1000,7 @@ function gsThemeBack(k,hz,w){
     for(let j=0;j<2;j++){const step=mini?18:55,base=hz+(j?2:-8);for(let a=-step;a<w+step;a+=step){const h=(mini?8:30)+Math.round(r()*(mini?7:29)),mid=a+step/2;for(let x=a;x<a+step;x++){const q=Math.max(0,1-Math.abs(x-mid)/(step/2)),y=Math.round(base-h*Math.pow(q,.68));R(x,y,1,base-y+20,C[j]);if(k==='alpine')R(x,y,1,Math.max(1,Math.round((base-y)*.34)),C[2]);}}}
     for(let x=0;x<w;x+=mini?9:24){const h=mini?6:17+(x%8);if(k==='alpine')gsSnowFir(x,hz+9,h);else gsBamboo(x,hz+9,h,x);}
   }else{R(0,hz-(mini?5:16),w,30,'#52a3b4');R(0,hz-(mini?4:15),w,1,'#a8e0da');for(let i=0;i<w/3;i++){const x=Math.round(r()*w),y=hz-Math.round(r()*(mini?3:13));R(x,y,3,1,'#a8e0da');}R(0,hz+5,w,13,'#d9c4a3');for(let x=6;x<w;x+=mini?21:48)gsPalm(x,hz+12,mini?12:28+(x%13),x);}}
-function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a','#5c9a3c','#b8e0a8'];
+function gsThemeGround(k,gt,w,h,win){if(k==='savanna')return svBackdrop(w,h);const r=rng(903),L=gsty().lawn||['#82b05a','#5c9a3c','#b8e0a8'];
   if(k==='gothic')for(let j=0;j<40;j++){const a=Math.floor(r()*w),b=gt+Math.floor(r()*(h-gt));ell(a,b,3+j%9,1+j%3,j%2?'rgba(130,175,125,.05)':'rgba(9,24,44,.05)');}
   for(let i=0;i<w*(h-gt)/(k==='gothic'?3200:980);i++){const x=Math.floor(r()*w),y=gt+5+Math.floor(r()*(h-gt-5));if(k==='alpine'){R(x,y,4,1,'#ffffff');R(x+3,y+1,3,1,'#cfd6da');}else{R(x,y,1,2,L[2]);R(x+2,y+1,1,1,L[1]);}}
   if(k==="courtyard")return zhGarden(gt,w);
@@ -1005,13 +1012,13 @@ function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a',
 function gsThemeRail(k,x,y,w){const a=k==='iron'||k==='lattice'?'#2a2430':'#6b4430',b=k==='iron'?'#9f9ca2':k==='lattice'?'#d9483b':k==='bamboo'?'#c69f72':'#a06c48';
   R(x,y+3,w,2,a);R(x,y+8,w,2,a);R(x,y+3,w,1,b);R(x,y+8,w,1,b);for(let i=0;i<w;i+=k==='bamboo'?4:6){R(x+i,y,2,11,a);R(x+i,y,1,10,b);if(k==='iron'){R(x+i,y-2,2,2,a);R(x+i,y-3,1,2,'#f2d16b');}else if(k==='lattice'){R(x+i+2,y+5,2,1,'#cf7652');R(x+i+4,y+1,1,7,b);}else if(k==='winterrail'){R(x+i-1,y-1,4,2,'#ffffff');}else R(x+i,y+5,2,1,'#8a5a36');}}
 function gsThemeFence(k,fy,x0,x1,w){
-  if(k==="lattice")return zhMoonGate(fy,w);
+  if(k==="lattice")return zhMoonGate(fy,w);if(k==='thorn')return svHedgeRow(fy,x0,x1,w);
   gsThemeRail(k,-4,fy-8,x0+4);gsThemeRail(k,x1+3,fy-8,w+8-x1);for(const [x,s] of [[x0,-1],[x1,1]]){R(x,fy-16,3,20,'#4a3830');R(x,fy-15,1,19,k==='lattice'?'#d9483b':'#c69f72');if(k==='iron'){daGate(x,fy,s);disc(x+1,fy-17,2,'#f2d16b');for(let j=0;j<3;j++)daRose(x+s*(4+5*j),fy-j%2*4);}else gsThemeLantern(x+s*5,fy-4,false,k==='lattice'?'#d9483b':'#dfa868');}
   if(k==='lattice'){R(x0-4,fy-23,x1-x0+11,3,'#2d2d35');R(x0-7,fy-20,x1-x0+17,2,'#2f7590');R(x0-5,fy-18,x1-x0+13,1,'#dfa868');}}
-function gsThemeFarmTree(k,x,y,r,b,n){const base=y+Math.round(r*.8);if(b){if(k==='gothic')gsDarkRose(x,base,n);else if(k==='tropical')gsTropicalFlower(x,base,n);else if(k==='courtyard')gsBamboo(x,base,Math.max(8,r*2),n);else{ell(x,base,r,Math.max(2,Math.round(r/3)),'#cfd6da');ell(x-1,base-1,r-1,Math.max(1,Math.round(r/4)),'#ffffff');}return;}if(k==='alpine')gsSnowFir(x,base,Math.round(r*2.35));else if(k==='tropical'){gsPalm(x-4,base,Math.round(r*1.6)+8,n);if(r>20){gsPalm(x+7,base+3,Math.round(r*1.15),n+1);gsTropicalFruit(x+10,base+4,n);}}else if(k==='courtyard'){gsBamboo(x-4,base,Math.round(r*2.2),n);gsBamboo(x+5,base,Math.round(r*1.65),n+1);}else{R(x-2,y,4,r,'#4a3830');disc(x,y,r,'#10241a');disc(x-2,y-2,r-2,'#1f5a2e');disc(x-4,y-4,Math.max(2,Math.round(r*.52)),'#4a7a32');}}
+function gsThemeFarmTree(k,x,y,r,b,n){if(k==='savanna')return svFarmTree(x,y,r,b,n);const base=y+Math.round(r*.8);if(b){if(k==='gothic')gsDarkRose(x,base,n);else if(k==='tropical')gsTropicalFlower(x,base,n);else if(k==='courtyard')gsBamboo(x,base,Math.max(8,r*2),n);else{ell(x,base,r,Math.max(2,Math.round(r/3)),'#cfd6da');ell(x-1,base-1,r-1,Math.max(1,Math.round(r/4)),'#ffffff');}return;}if(k==='alpine')gsSnowFir(x,base,Math.round(r*2.35));else if(k==='tropical'){gsPalm(x-4,base,Math.round(r*1.6)+8,n);if(r>20){gsPalm(x+7,base+3,Math.round(r*1.15),n+1);gsTropicalFruit(x+10,base+4,n);}}else if(k==='courtyard'){gsBamboo(x-4,base,Math.round(r*2.2),n);gsBamboo(x+5,base,Math.round(r*1.65),n+1);}else{R(x-2,y,4,r,'#4a3830');disc(x,y,r,'#10241a');disc(x-2,y-2,r-2,'#1f5a2e');disc(x-4,y-4,Math.max(2,Math.round(r*.52)),'#4a7a32');}}
 function gsLotus(x,y){ell(x,y,6,3,'#2f7a3a');ell(x-1,y-1,5,2,'#84bc52');R(x+3,y-2,3,2,'#4796a8');R(x-3,y-4,7,2,'#b97a8c');R(x-2,y-6,5,3,'#f4a7b9');R(x-4,y-5,3,2,'#f4a7b9');R(x+2,y-5,3,2,'#f4a7b9');R(x-1,y-5,3,2,'#fffdf7');R(x,y-4,1,1,'#ffd23f');}
 function gsThemeFountain(k,t){const x=FOUNT.x,y=FOUNT.y,ph=Math.floor(t*9);
-  if(k==='gothic')return daFountain(x,y,t);
+  if(k==='gothic')return daFountain(x,y,t);if(k==='camp')return;   /* the camp fire itself: 10-toys.js */
   if(k==='bloom')return fairyBloom(x,y,t);
   if(k==='winter'){/* A snowy stone fountain with an open, shimmering blue basin: no fake ice physics. */
     if(iceOn()){drawFountainIce(t);return;}ell(x,y+1,25,9,'#cfd6da');ell(x,y-1,24,8,'#ffffff');ell(x,y-2,20,6,'#4796a8');ell(x,y-3,19,4,'#9fc4ef');R(x-4,y-22,8,18,'#9f9ca2');R(x-3,y-22,6,17,'#eef3f2');ell(x,y-22,12,4,'#cfd6da');ell(x,y-24,11,3,'#ffffff');R(x,y-28,1,4,'#ffffff');for(let i=0;i<11;i++)if((i+ph)%3)R(x+(i%2?8:-8),y-20+i,1,1,'#a8e0da');return;}

@@ -182,7 +182,7 @@ function solidAt(x,y){
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
   if(scene==='group') return grpBlocked(x,y);
-  {const fx=(x-FOUNT.x)/(riding?34:30),fy=(y-(FOUNT.y-1))/13; if(fx*fx+fy*fy<1) return true;}
+  if(scene!=='garden'||!gsty().camp){const fx=(x-FOUNT.x)/(riding?34:30),fy=(y-(FOUNT.y-1))/13; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(scene==='garden'&&y<162&&x>31&&x<101&&gsty().house==='pavilion'&&!houseKind()&&!(x>55&&x<65))return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
@@ -218,7 +218,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){
-    if(scene==='house'){if(hroom===4)forestAct();else if(hroom===7)safariAct();else if(houseNear)houseNear.act();e.preventDefault();}
+    if(scene==='house'){if(hroom===4)forestAct();else if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(scene==='group'){grpAct();e.preventDefault();}
@@ -293,7 +293,7 @@ function gardenDown(e){
   if(porchTap(lx,ly))return;   /* the porch bench and today's neighbour (10-house.js) */
   if(gsty().house==='conservatory'&&Math.abs(lx-HX)<59&&ly>HB-78&&ly<HB+2){
     if(Math.hypot(lx-HX,ly-HB+49)<17)daSecret();else goToDoor();return;}
-  if(lx>36&&lx<96&&ly>HB-54&&ly<HB+2){goToDoor();return;}
+  if(lx>(svLodgeOn()?22:36)&&lx<(svLodgeOn()?106:96)&&ly>HB-(svLodgeOn()?68:54)&&ly<HB+2){goToDoor();return;}
   let hit=null;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),top=plantTop(p);if(Math.abs(lx-px)<12*Math.min(s,1.6)+2&&ly>py-top-14&&ly<py+12){hit=p;break;}}
   if(!hit)for(const b of skills()){const [bx,by]=posOf(b);if(Math.abs(lx-bx)<BED_W/2+2&&ly>by-BED_H/2-12&&ly<by+BED_H/2+6){hit=b;break;}}
@@ -309,7 +309,7 @@ function gardenDown(e){
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
-  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){gGo(FOUNT.x,FOUNT.y+(drive?22:16));return;}
+  if(!gsty().camp&&Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){gGo(FOUNT.x,FOUNT.y+(drive?22:16));return;}
   {const [tx,ty]=treeFront(clamp(lx,-OX+6,CW+OX-6),clamp(ly,145,WORLD_H-6));
     if(gsty().fence==='lattice'){
       // A wall tap aims at the doorway. Walk through the arch even on a double tap.

@@ -602,7 +602,7 @@ function drawWinterRink(t){
 }
 function drawPool(t){
   if(gsty().id==='gszh'){zhPool(POOL,t);gsJadeJetty();return;}
-  if(gsty().id==='gsgoth')return daWater(t);
+  if(gsty().id==='gsgoth')return daWater(t);if(gsty().deck==='savanna')return svPool(t);
   if(gsty().id==='gswinter'){drawWinterRink(t);return;}
   const {x0,x1,y0,y1}=POOL;
   if(gsty().deck==='wood')gsDeck(POOL);else if(gsty().deck==='stone')gsStoneRim(POOL);else if(gsty().deck==='neon')gsNeonDeck(POOL,t);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
@@ -640,7 +640,7 @@ function drawPool(t){
 /* Sisi, 15 Dec 2026: "pool ist vereist obwohl es gerade nicht vereist draußen ist": the ice follows the real weather
    (Munich, 07-world.js): only in winter and only while it is freezing outside; weather unknown = open water. */
 function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
-function poolIce(){const id=gsty().id;return id==='gswinter'||(id!=='gsneon'&&id!=='gsgoth'&&id!=='gszh'&&iceOn());}
+function poolIce(){const id=gsty().id;return id==='gswinter'||(id!=='gsneon'&&id!=='gsgoth'&&id!=='gszh'&&id!=='gssafari'&&iceOn());}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
 window.__pool=()=>({box:[POOL.x0,POOL.y0,POOL.x1,POOL.y1],pond:[POND.x,POND.y,POND.rx,POND.ry],frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};

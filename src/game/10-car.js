@@ -327,7 +327,7 @@ function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
    moment, then Mochi trots off. The other gardens' animals don't spit: you see stars. Only on your own screen. */
 let alpGag=null;   /* {t, x,y: where you were, kx,ky: the bounce, d: side you are on, spit, ph} */
 const alpGagHold=()=>!!alpGag&&alpGag.t<1.05,alpGagOn=()=>!!alpGag&&alpGag.t<1.3;
-const alpSpits=()=>!gsty().city&&!['gszh','gsgoth','gswinter'].includes(gsty().id);
+const alpSpits=()=>!gsty().city&&!['gszh','gsgoth','gswinter','gssafari'].includes(gsty().id);
 const alpHopY=()=>alpGag&&alpGag.t<.36?Math.round(Math.sin(alpGag.t/.36*Math.PI)*9):0;
 /* Mochi is solid for the tractor and the car, always, also asleep, right after the gag or with a friend on its back
    (Sisi, 24 Dec 2026): from (ox,oy) you never get into it or deeper into it; out of it always works. True = held. */
