@@ -1,4 +1,4 @@
-/*953ec5a089*/
+/*cfeb5b8279*/
 
 
 const SHOP=[
@@ -30,6 +30,13 @@ const SHOP=[
 {id:'cap',n:'Cap',p:40,g:'Outfit',acc:1},
 {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
 {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
+
+{id:'puppy',n:'Puppy',p:400,g:'Animals'},
+{id:'kitty',n:'Cat',p:350,g:'Animals'},
+{id:'hen',n:'Hen',p:500,g:'Animals'},
+{id:'bunny',n:'Bunny',p:300,g:'Animals'},
+{id:'lamb',n:'Lamb',p:800,g:'Animals'},
+{id:'hog',n:'Hedgehog',p:250,g:'Animals'},
 {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
 
 {id:'abpil',n:'Cosy bed',p:80,g:'Alpaca'},
@@ -50,16 +57,16 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
 o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
 return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),gr:cleanGr(o.gr),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
+day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),pg:cleanPg(o.pg),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),gr:cleanGr(o.gr),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
 
 sy:o.sy===1?1:0,b:n(o.b),bb:n(o.bb),ss:Number.isFinite(+o.ss)&&o.ss!==null?+o.ss:null,dt:o.dt===1?1:0,gd:n(o.gd)};
 }
 
 
 const DECO_MOVE=['bench','bird','flam','gnome','lant'];
-function cleanPl(o,ly){const r={};if(!o||typeof o!=='object')return r;DECO_MOVE.forEach(k=>{const a=o[k];if(!Array.isArray(a))return;
+function cleanPl(o,ly){const r={};if(!o||typeof o!=='object')return r;DECO_MOVE.concat(Object.keys(PETS)).forEach(k=>{const a=o[k];if(!Array.isArray(a))return;
 r[k]=a.slice(0,6).map(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v))?[Math.round(clamp(+p[0],-140,380)),Math.round(clamp(layIn(+p[1],ly),150,WORLD_H))]:null);});return r;}
-function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden'||s.g==='Cottage').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});
+function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden'||s.g==='Cottage'||s.g==='Animals').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});
 if(Math.floor(+o.line)>0)r.line=1;return r;}
 let wallets={}, visOwn={}, visWal={};
 function walletKey(){return 'garden-coins-'+(myId||'me');}
@@ -81,6 +88,7 @@ function walMerge(w,s){
 w.n=Math.max(0,s.n+w.n-w.b);w.bait=Math.max(0,Math.min(99,s.bait+w.bait-w.bb));
 const cs={},cm={};s.own.forEach(x=>cs[x]=(cs[x]||0)+1);w.own.forEach(x=>cm[x]=(cm[x]||0)+1);
 Object.keys(cs).forEach(x=>{for(let i=cm[x]||0;i<cs[x];i++)w.own.push(x);});
+w.pg=w.pg||{};Object.keys(s.pg).forEach(k=>w.pg[k]=Math.max(w.pg[k]||0,s.pg[k]));
 w.v=Math.max(w.v,s.v);
 if(!w.gd){if(s.pa)w.pa=s.pa;if(s.gr)w.gr=s.gr;}
 }
@@ -329,6 +337,7 @@ const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118]}[
 try{
 if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}
 else if(it.pot)potBottle(8,2,it.pot);
+else if(it.g==='Animals'){petDraw(it.id,it.id==='hen'?12:16,24,1,0);if(it.id==='hen')petDraw('chick',26,24,1,0);}
 else if(it.g==='Alpaca')c.drawImage(slpPic(it.id,'e'),-5,abedH(it.id)-47);
 else if(it.id==='bench')drawBench(16,23);
 else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
@@ -364,7 +373,7 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
 
 
 
-const CAT_BOOKS={garden:{t:'Garden Catalogue',tab:'Garden',g:['Garden','Pond','Alpaca'],cov:['bench','gnome'],bg:'#b8e0a8',ln:'#6f9f4a',sh:'#82b05a',rb:'#f4a7b9',rd:'#e8506c',re:'#eba3bb'},
+const CAT_BOOKS={garden:{t:'Garden Catalogue',tab:'Garden',g:['Garden','Animals','Pond','Alpaca'],cov:['bench','gnome'],bg:'#b8e0a8',ln:'#6f9f4a',sh:'#82b05a',rb:'#f4a7b9',rd:'#e8506c',re:'#eba3bb'},
 home:{t:'Home Catalogue',tab:'Home',g:['Cottage'],cov:['sofa','lamp'],bg:'#e9b9a9',ln:'#b97a8c',sh:'#c96f6f',rb:'#b8e0a8',rd:'#6f9f4a',re:'#8fd17c',floor:1},
 outfit:{t:'Outfit Catalogue',tab:'Outfit',g:['Outfit'],cov:['straw','crown'],bg:'#c9a6e8',ln:'#8fa0d6',sh:'#8fa0d6',rb:'#fffdf7',rd:'#c9a6e8',re:'#eef3f2',floor:1},
 mine:{t:'Mine',tab:'Mine',g:[],bg:'#f2d16b'}};
@@ -418,7 +427,7 @@ b.onclick=e=>{e.stopPropagation();catGo(catAt+(dir==='next'?1:-1)*(catWide()?2:1
 
 
 
-const catArtCache={},CAT_COL={Mine:'#f2d16b',Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Alpaca:'#a8e0da',Outfit:'#f2d16b',Pond:'#9fc4ef'};
+const catArtCache={},CAT_COL={Mine:'#f2d16b',Animals:'#e9b9a9',Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Alpaca:'#a8e0da',Outfit:'#f2d16b',Pond:'#9fc4ef'};
 function catPageArt(cover,grp){
 const sm=catSmall(),pw=(sm?198:300)+20,ph=(sm?240:360)+66,k=(cover?'c'+catKind:'p'+grp)+pw,U=3,cc=CAT_COL[grp]||'#e9b9a9';
 if(catArtCache[k])return catArtCache[k];
@@ -533,6 +542,7 @@ if(!it.use&&w.own.filter(x=>x===it.id).length>=(it.max||1))return;
 w.n-=it.p;if(it.pot){}else if(it.use)w.bait+=5;else w.own.push(it.id);
 saveWallet();
 if(it.pot){closeShop();drinkPotion(it.pot);return;}
+petRoom(it.id);
 if(it.g==='Alpaca'){alpMine().b=it.id;alpSave();}
 try{Sfx.yay(.45);}catch(e){}
 if(it.use){renderShop();return;}
@@ -545,7 +555,7 @@ catKind='mine';catAt=0;renderShop();
 
 const OWN_PER=6;
 function ownList(){const seen=new Set();return wallet().own.slice().reverse().filter(id=>!seen.has(id)&&seen.add(id)).map(id=>SHOP.find(s=>s.id===id)).filter(it=>it&&CAT_ANY.has(it.g));}
-const CAT_ANY=new Set(['Garden','Alpaca','Cottage','Outfit']);
+const CAT_ANY=new Set(['Garden','Animals','Alpaca','Cottage','Outfit']);
 function ownPages(){const L=ownList(),P=[];for(let i=0;i<L.length||!i;i+=OWN_PER)P.push({own:1,grp:'Mine',items:L.slice(i,i+OWN_PER)});return P;}
 function ownPage(pan,pg,head){
 const g=document.createElement('span');g.className='shg';g.textContent='Mine';head.append(g);
@@ -561,7 +571,7 @@ b.onclick=()=>ownShow(it.id);box.append(b);});}
 let ownAt=null;
 function ownShow(id){const it=SHOP.find(s=>s.id===id);if(!it||!owns(id))return;closeShop();try{Sfx.pop();}catch(e){}
 if(it.acc){openCreator(true);wTab='acc';buildCreator();return;}
-const w=wallet();if(w.off&&w.off[id]>=ownCount(id)){w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();}
+const w=wallet();if(w.off&&w.off[id]>=ownCount(id)){w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();petRoom(id);}
 if(visiting)goHome();
 if(it.g==='Cottage'){if(scene==='house'&&hroom!==0)goScene('garden');goScene('house');return;}
 if(it.g==='Alpaca'&&alpMine().b!==id){alpMine().b=id;alpSave();}
@@ -569,7 +579,7 @@ if(scene!=='garden')goScene('garden');
 ownAt={id,t0:performance.now(),seen:0};}
 
 const OWN_H={tree:104,arch:36,car:22,ice:36,scope:26,ham:22,tramp:16,shov:21,gun:16,fire:20,bench:14,flam:20,gnome:18,bird:28,lant:24};
-function ownBox(id){const bed=id in ALP_SLP;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
+function ownBox(id){if(PETS[id]){const p=petSt[id];return p&&[p.x,p.y+1,26,24];}const bed=id in ALP_SLP;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
 const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?abedH(id):OWN_H[id]||26];}
 function ownTick(){const o=ownAt;if(!o)return;const now=performance.now(),b=scene==='garden'&&!visiting&&ownBox(o.id);
 if(o.seen?now-o.seen>3500||scene!=='garden':now-o.t0>6000){ownAt=null;return;}
@@ -600,7 +610,7 @@ const ARR_FIXED=[['arch',(x,y)=>Math.abs(x-DECO_AT.arch[0])<24&&y>DECO_AT.arch[1
 let arr=null;
 const arrBar=document.createElement('div');arrBar.id='arrBar';arrBar.hidden=true;document.body.appendChild(arrBar);
 const shopName=id=>{const s=SHOP.find(x=>x.id===id);return s?s.n:id;};
-const arrShort={line:'Washing line',bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',shov:'Shovel',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster',bean:'Beanbag',teddy:'Teddy',tank:'Fish tank'};
+const arrShort={puppy:'Puppy',kitty:'Cat',hen:'Hen',bunny:'Bunny',lamb:'Lamb',hog:'Hedgehog',line:'Washing line',bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',shov:'Shovel',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster',bean:'Beanbag',teddy:'Teddy',tank:'Fish tank'};
 function arrCanStart(){return scene==='garden'&&!visiting&&SHOP.some(s=>s.g==='Garden'&&owns(s.id));}
 function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.classList.add('arranging');arrPaint();}
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
@@ -639,12 +649,12 @@ cv.style.left=Math.round(x0)+'px';cv.style.top=Math.round(y0)+'px';requestAnimat
 
 function storedPick(id){document.getElementById('addM').classList.remove('show');
 if(DECO_MOVE.includes(id)){arrStart();if(!arr)return;arrPutBack(id);if(arr.hold)arr.quick=true;arrPaint();return;}
-const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();try{Sfx.yay(.4);}catch(e){}}
+const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();petRoom(id);try{Sfx.yay(.4);}catch(e){}}
 function storedMenu(){const m=document.getElementById('addM');if(!m)return;let box=document.getElementById('aStored');
 if(!box){box=document.createElement('div');box.id='aStored';const d=m.querySelector('.dbtns');d.parentNode.insertBefore(box,d.nextSibling);}
 box.textContent='';const ids=visiting?[]:storedIds();box.hidden=!ids.length;if(!ids.length)return;
 const h=document.createElement('p');h.className='arrs';h.textContent='Stored';box.append(h,storedTiles(storedPick));}
-function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();
+function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();petRoom(id);
 if(DECO_MOVE.includes(id)){const n=id==='lant'?0:hereCount(id)-1;arr.hold={id,i:n};}
 arrPaint();}
 function arrSpot(h,x,y){const w=wallet();w.pl=w.pl||{};const L=(w.pl[h.id]||[]).slice();

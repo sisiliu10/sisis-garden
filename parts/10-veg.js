@@ -1,4 +1,4 @@
-/*7dddbf16a1*/
+/*37bc3ab3b3*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -17,6 +17,7 @@ const VEG=[
 {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
 {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},
 {k:'berry',n:'Berries',bush:true,sell:4},
+{k:'egg',n:'Egg',bush:true,sell:10},
 {k:'wool',n:'Wool',bush:true,sell:12},
 {k:'wood',n:'Firewood',bush:true,sell:8},
 ];
@@ -35,6 +36,7 @@ carrot:[['..k.k.k..','.kgkgkgk.','.kgGgGgk.','..kGgGk..','.kgGDGgk.','..kkDkk..'
 cabbage:[['...kkkkkkk...','..kLLlgglgk..','.kLlgGGGgGGk.','kLlgGgggGgGDk','klgGgGgGgGGDk','klgGgGGGgGGDk','kLlgGgggGgGDk','.klggGGGgGDk.','..kDDDDDDDk..','...kkkkkkk...'],{k:VEG_K,L:'#f6ead2',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#4a7a32'}],
 straw:[['.k.k.k.','kgkgkgk','kgGgGgk','.kGDGk.','kkGGGkk','kRrrrrk','kryrrrk','krrryrk','.kryrk.','..krk..','...k...'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b',y:'#f2d16b'}],
 beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#e8506c',R:'#e8506c',r:'#c96f6f'}],
+egg:[['...kkk...','..kwwLk..','.kwwLLLk.','.kwLLLLk.','kwLLLLLDk','kLLLLLLDk','kLLLLLDDk','.kLLLDDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#dab78c'}],
 wool:[['..kkkkk..','.kwLwLLk.','kwLLwLLDk','kLwLLwLDk','kLLwLLwDk','kwLLLwDDk','.kDLDLDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#d9c4a3'}],
 wood:[['...kkk...','..kOoOk..','..kOyOk..','..kOoOk..','.kkkkkkk.','kOoOkOoOk','kOyOkOyOk','kOoOkOoOk','.kkk.kkk.'],{k:VEG_K,O:'#a06c48',o:'#cf9670',y:'#dfa868'}],
 berry:[['...kk....','..kgGk...','.kGgk.kk.','..kkkkrrk','.krrkrRrk','krRrkrrrk','krrrkkkk.','.krrrRrk.','..krrrrk.','...kkkk..'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b'}],
@@ -1127,8 +1129,7 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
 R(L+1,T,11,1,INK);R(L+1,T+10,11,1,INK);R(L,T+1,1,9,INK);R(L+12,T+1,1,9,INK);R(L+1,T+1,11,9,PAP);R(L+1,T+9,11,1,'#d9c4a3');
 R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);
 const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
-if(kind==='wave'){I(3,2,1,4,'#eab892');I(5,1,1,5,'#eab892');I(7,1,1,5,'#eab892');I(9,2,1,4,'#eab892');I(2,5,1,2,'#eab892');I(3,5,7,3,'#eab892');I(4,8,5,1,'#cf9670');I(8,5,2,3,'#cf9670');}
-else if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
+if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
 else if(kind==='dive'){I(4,1,5,2,'#f4a7b9');I(3,2,7,2,'#eba3bb');I(5,2,3,1,'#ffd23f');I(6,4,1,5,'#4f9e43');I(3,6,3,1,'#7dc46c');I(7,5,3,1,'#7dc46c');}
 else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c99b5c');I(4,6,5,1,'#9f9ca2');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9f9ca2');}
 else{

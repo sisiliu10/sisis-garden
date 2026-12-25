@@ -78,7 +78,7 @@ function lvPetItems(id,ox,oy,dir,lv,t,L,still){const now=performance.now();
 let lvGest=null;   // {k:1 wave, 2 dance, t0}
 const lvGestBox=(()=>{const b=document.createElement('div');b.id='lvG';b.hidden=true;document.body.appendChild(b);return b;})();
 function lvGestHide(){lvGestBox.hidden=true;}
-function lvMeTap(lx,ly){return false;   /* off (Sisi, 16 Dec 2026: "Wave" over yourself, "ganz raus"); waving stays on a friend's card */
+function lvMeTap(lx,ly){return false;   /* off (Sisi, 16 Dec 2026: "Wave" over yourself, "ganz raus") */
   if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
   lvGestBox.textContent='';[[1,'wave','Wave',3],[2,'dance','Dance',8]].forEach(([n,k,w,need])=>{if(lvMine()<need)return;
     const btn=document.createElement('button');btn.type='button';btn.className='lvgb';btn.setAttribute('aria-label',w);btn.append(vegSticker(k),pgEl('b','',w));

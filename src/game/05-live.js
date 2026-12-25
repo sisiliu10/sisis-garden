@@ -35,6 +35,7 @@ function sendPresence(now){
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
   st.tf=trSend();   /* a somersault on the trampoline (10-play.js) */
+  st.hp=hopSend();   /* a leap (10-leap.js) */
   st.dv=dvSend();st.dj=dvSendJ();   /* Duck Dive at the pool (10-dive.js) */
   st.pt=potK()||null;
   {const l=vgLvMine().l;st.lv=l>1?l:null;st.gs=lvGest?lvGest.k:null;}   /* level rewards: pets, gestures (12-levels.js) */
@@ -92,6 +93,7 @@ function livePeers(){
       if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}   // flung off the seesaw: played here, in step
     dvRead(out[out.length-1],q);
     trApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'?q.tf:0);
+    hopApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'&&!q.cr?q.hp:0);
   }
   return out;
 }

@@ -264,7 +264,7 @@
   // and about once a second on a straight path to correct small drift. Discrete things (swimming, typing…) at once.
   const STEP = new Set(['m', 'r', 'b', 'sw', 'w', 'sl', 'al', 'ty']), SLOWISH = new Set(['ap', 'fi', 'sg']);
   const MOVE_MS = 100, KEEP_MS = 1000, SLOWISH_MS = 300, TRACK_MS = 1000, LOBBY_MS = 2000;
-  let sentV = [0, 0], lastMoveCast = 0;
+  let sentV = [0, 0], sentP = [0, 0], lastMoveCast = 0;
   let mine = {}, snap = [], connFns = [], connected = false;
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
@@ -366,7 +366,7 @@
     let p;
     if (full) p = JSON.parse(JSON.stringify(mine));
     else { p = { g: mine.g, s: mine.s }; FAST.forEach(k => { if (k in mine) p[k] = mine[k]; }); }
-    sentV = [mine.vx || 0, mine.vy || 0]; lastMoveCast = performance.now();
+    sentV = [mine.vx || 0, mine.vy || 0]; sentP = [mine.x || 0, mine.y || 0]; lastMoveCast = performance.now();
     try { rm.send({ type: 'broadcast', event: 'p', payload: { k: peerKey, u: uid, at: Date.now(), f: full ? 1 : 0, p } }); } catch (e) {}
   }
   function castSoon(full, gap) {
@@ -462,6 +462,8 @@
         const moving = Math.hypot(mine.vx || 0, mine.vy || 0) >= 2;
         if (step || velChanged()) castSoon(false, MOVE_MS);
         else if (moving && performance.now() - lastMoveCast > KEEP_MS) castSoon(false, MOVE_MS);
+        // put somewhere else without walking (arriving at a friend's cottage): others would see you at the old spot
+        else if (!moving && Math.hypot((mine.x || 0) - sentP[0], (mine.y || 0) - sentP[1]) > 4) castSoon(false, MOVE_MS);
         else if (slowish) castSoon(false, SLOWISH_MS);
         if ('arc' in patch) lobbySoon();
       }
@@ -740,12 +742,12 @@
 
   /* ---------- the vegetable garden: up to six beds of six plots (n = beds built) (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'berry', 'wood', 'wool', 'jam', 'salad', 'soup', 'pie'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'berry', 'wood', 'wool', 'egg', 'jam', 'salad', 'soup', 'pie'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const nb = Math.max(1, Math.min(6, Math.floor(+o.n || 1)));
     const p = Array.from({ length: 36 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
-      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && q.c !== 'wool' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
+      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && q.c !== 'wool' && q.c !== 'egg' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
     const gs = {}; Object.keys((o.gs && typeof o.gs === 'object') ? o.gs : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) gs[k] = n(o.gs[k], 4e12); });   // friends' gifts taken up to this time
     return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', x: n(o.x, 1e7), gs };   // x: garden experience
@@ -1098,7 +1100,7 @@
         day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '', gt: /^[a-z]{2,8}$/.test(String(o.gt || '')) ? String(o.gt) : '', gp: /^([a-z]:[a-z]{0,8},?){0,8}$/.test(String(o.gp || '')) ? String(o.gp || '') : '' };
       // where moved decorations stand and how many are put away (public, so visitors see the same garden)
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
-      if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
+      if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 14).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
       if (o.off && typeof o.off === 'object') Object.keys(o.off).filter(k8).slice(0, 20).forEach(k => { const v = Math.floor(+o.off[k]); if (v > 0) doc.off[k] = Math.min(3, v); });
       // paths and moved furniture (Sisi, 18 Dec 2026: kept on the server, so every device and visitor sees them); the game cleans them again on load
       const pairs = (m, max) => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).filter(k => /^[a-z0-9]{1,8}$/.test(k)).slice(0, max).forEach(k => { const p = xy(m[k]); if (p) r[k] = p; }); return r; };
@@ -1109,6 +1111,8 @@
       if (rm.z) doc.rm.z = 1;
       ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
+      // the day each animal's last present was taken (10-pets.js)
+      doc.pg = {}; if (o.pg && typeof o.pg === 'object') Object.keys(o.pg).filter(k8).slice(0, 12).forEach(k => { const v = Math.floor(+o.pg[k]); if (v > 0 && v < 1e5) doc.pg[k] = v; });
       // the ground reshaped with the shovel (10-paths.js cleanGr): kind * 1000000 + cell; a list only once there is one
       if (Array.isArray(o.gr)) doc.gr = o.gr.map(v => Math.floor(+v)).filter(v => v >= 1e6 && v < 4e6).slice(0, 3000);
       doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);

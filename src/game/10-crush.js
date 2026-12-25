@@ -213,17 +213,17 @@ const CRUSH={
     const I=this.walk;if(!I)return;const a=Math.round(I.x),y=this.ay,fr=[1,0,2,0][Math.floor(Math.abs(I.x)/4)%4],see=this.hit>0&&(this.seen===I.k),love=this.rush>0;
     if(I.k==='cat'){const c=crArt.cat[Math.floor(Math.abs(I.x)/5)%2];beeR(x,a-10,y,20,2,'#c99b5c');if(I.d<0)x.drawImage(c,a-15,y-20);else{x.save();x.translate(a+15,y-20);x.scale(-1,1);x.drawImage(c,0,0);x.restore();}
       if(Math.abs(I.x-this.cx)<CR_ZONE)crHeart(a-3,y-31+Math.round(Math.sin(now*6)),'#ff5fa8',BEE_INK);return;}
-    drawAvatar(x,a,y,I.k==='boss'?CR_BOSS:CR_INTERN,see?{t:this.t}:{side:true,dir:I.d,frame:fr,t:this.t});
+    drawAvatar(x,a,y,I.k==='boss'?CR_BOSS:CR_INTERN,see?{t:this.t}:{side:true,hold:true,dir:I.d,frame:fr,t:this.t});
     if(I.k==='boxes')x.drawImage(crArt.boxes,a+(I.d>0?1:-19),y-29);else if(!see)x.drawImage(crArt.mug,a+(I.d>0?5:-14),y-13);
     if(see)this.bang(x,a,y-39);else if(love)crHeart(a-3,y-36,'#ff5fa8',BEE_INK);
   },
   pair(x,now){
-    const cx=this.cx,cy=this.cy-5,L=this.lean,sh=Math.round(L*8),kiss=L>=.95,hitN=this.hit>0,me_=me().look,cr=this.crush,t=this.t,typ=i=>!L&&!hitN&&arcState==='play'&&this.eyes()&&Math.floor(now*9+i)%2?1:0;
+    const cx=this.cx,cy=this.cy-5,L=this.lean,sh=Math.round(L*9),kiss=L>=.95,hitN=this.hit>0,me_=me().look,cr=this.crush,t=this.t,typ=i=>!L&&!hitN&&arcState==='play'&&this.eyes()&&Math.floor(now*9+i)%2?1:0;
     x.drawImage(crArt.chair,cx-24,cy-22);x.drawImage(crArt.chair,cx+4,cy-22);
     const a=cx-14+sh,b=cx+14-sh,bob=kiss?Math.round(Math.abs(Math.sin(now*6))):0;
     if(L<.45||hitN){drawAvatar(x,hitN?cx-14:a,cy+typ(0),me_,{shadow:false,blink:!hitN&&(now%4.1)<.12,t});
       if(this.peekT>0&&!hitN)drawAvatar(x,cx+14,cy,cr,{side:true,dir:-1,shadow:false,happy:true,t});else drawAvatar(x,hitN?cx+14:b,cy+typ(1),cr,{shadow:false,blink:!hitN&&((now+1.7)%3.7)<.12,t});}
-    else{drawAvatar(x,a,cy-bob,me_,{side:true,dir:1,shadow:false,blink:kiss,t});drawAvatar(x,b,cy-bob,cr,{side:true,dir:-1,shadow:false,blink:kiss,t});}
+    else{drawAvatar(x,a,cy-bob,me_,{side:true,dir:1,shadow:false,blink:kiss,kiss,t});drawAvatar(x,b,cy-bob,cr,{side:true,dir:-1,shadow:false,blink:kiss,kiss,t});}
     if(hitN)[-14,14].forEach(d=>{beeR(x,cx+d+(d<0?-11:9),cy-24,2,3,'#7fb2e8');beeR(x,cx+d+(d<0?-13:11),cy-19,2,3,'#7fb2e8');});   // drops of sweat
     if(this.peekT>0&&L<.45&&!hitN)crHeart(cx+4,cy-34-Math.round((.8-this.peekT)*6),'#f4a7b9',BEE_INK);
     // the shared desk; its front is the love meter
