@@ -1,4 +1,4 @@
-/*1294d594ae*/
+/*37bc3ab3b3*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -1129,8 +1129,7 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
 R(L+1,T,11,1,INK);R(L+1,T+10,11,1,INK);R(L,T+1,1,9,INK);R(L+12,T+1,1,9,INK);R(L+1,T+1,11,9,PAP);R(L+1,T+9,11,1,'#d9c4a3');
 R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);
 const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
-if(kind==='wave'){I(3,2,1,4,'#eab892');I(5,1,1,5,'#eab892');I(7,1,1,5,'#eab892');I(9,2,1,4,'#eab892');I(2,5,1,2,'#eab892');I(3,5,7,3,'#eab892');I(4,8,5,1,'#cf9670');I(8,5,2,3,'#cf9670');}
-else if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
+if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
 else if(kind==='dive'){I(4,1,5,2,'#f4a7b9');I(3,2,7,2,'#eba3bb');I(5,2,3,1,'#ffd23f');I(6,4,1,5,'#4f9e43');I(3,6,3,1,'#7dc46c');I(7,5,3,1,'#7dc46c');}
 else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c99b5c');I(4,6,5,1,'#9f9ca2');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9f9ca2');}
 else{
