@@ -1328,27 +1328,27 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .pxst.off{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' shape-rendering='crispEdges'%3E%3Crect x='5' y='0' width='2' height='1' fill='%23d9c6a3'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23f7f0e1'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23efe4cf'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23f7f0e1'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%23efe4cf'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='0' y='3' width='4' height='1' fill='%23d9c6a3'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23efe4cf'/%3E%3Crect x='5' y='3' width='3' height='1' fill='%23efe4cf'/%3E%3Crect x='8' y='3' width='4' height='1' fill='%23d9c6a3'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='1' y='4' width='2' height='1' fill='%23f7f0e1'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23efe4cf'/%3E%3Crect x='4' y='4' width='7' height='1' fill='%23efe4cf'/%3E%3Crect x='11' y='4' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23efe4cf'/%3E%3Crect x='3' y='5' width='7' height='1' fill='%23efe4cf'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='3' y='6' width='6' height='1' fill='%23efe4cf'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='3' y='7' width='5' height='1' fill='%23efe4cf'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23e6d6b8'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='2' y='8' width='2' height='1' fill='%23efe4cf'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23e6d6b8'/%3E%3Crect x='5' y='8' width='2' height='1' fill='%23d9c6a3'/%3E%3Crect x='7' y='8' width='3' height='1' fill='%23e6d6b8'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='2' y='9' width='2' height='1' fill='%23e6d6b8'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='8' y='9' width='2' height='1' fill='%23e6d6b8'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23d9c6a3'/%3E%3Crect x='1' y='10' width='3' height='1' fill='%23d9c6a3'/%3E%3Crect x='8' y='10' width='3' height='1' fill='%23d9c6a3'/%3E%3C/svg%3E")}
 
 /* world map */
-/* the map is the window itself: an unfolded paper sheet drawn in 07-worldmap.js, no card round it (Sisi, 25 Dec 2026) */
-#wmM{padding:6px}
-#wmM .wmstage{position:relative}
+/* the map is the whole screen: a landscape drawn in 07-worldmap.js (Sisi, 25 Dec 2026) */
+html #wmM.modal{padding:0;overflow:hidden}
+#wmM .wmp,#wmM .wmstage{position:absolute;inset:0;overflow:hidden}
 #wmM.show .wmstage{animation:wmopen .28s steps(5)}
-@keyframes wmopen{from{clip-path:inset(0 42%)}to{clip-path:inset(0 0)}}
-#wmM h2{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:20px;font-weight:700;color:#fffdf7;pointer-events:none}
+@keyframes wmopen{from{clip-path:inset(42% 0 0)}to{clip-path:inset(0)}}
+#wmM h2{position:absolute;margin:0;text-align:center;font-size:20px;font-weight:700;color:#fffdf7;pointer-events:none}
 #wmM #wmClose{position:absolute}
 #wmM canvas{display:block;image-rendering:pixelated;cursor:pointer}
-#wmM .wml{position:absolute;display:flex;align-items:center;gap:5px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;font-weight:600;line-height:20px;
-  padding:3px 10px 10px;background:none;color:#2a2430;border:0;cursor:pointer;white-space:nowrap}
-#wmM .wml .wn{text-shadow:1px 0 #fffdf7,-1px 0 #fffdf7,0 1px #fffdf7,0 -1px #fffdf7,1px 2px #fffdf7,-1px 2px #fffdf7,1px -2px #fffdf7,-1px -2px #fffdf7,2px 1px #fffdf7,-2px 1px #fffdf7,2px -1px #fffdf7,-2px -1px #fffdf7,2px 0 #fffdf7,-2px 0 #fffdf7,0 2px #fffdf7,0 -2px #fffdf7,2px 2px #fffdf7,-2px 2px #fffdf7,2px -2px #fffdf7,-2px -2px #fffdf7}
+#wmM .wml{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:5px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:var(--wf,16px);font-weight:600;
+  padding:0;background:none;color:#4a3830;border:0;cursor:pointer;white-space:nowrap}
+#wmM .wml::after{content:"";position:absolute;inset:-8px -12px}
+#wmM .wml.here{color:#fffdf7}
 #wmM .wml::before{content:"";position:absolute;left:calc(50% - 5px);top:-10px;width:10px;height:8px;background:#e8506c;opacity:0;
   clip-path:polygon(0 0,100% 0,100% 30%,80% 30%,80% 55%,60% 55%,60% 80%,40% 80%,40% 55%,20% 55%,20% 30%,0 30%)}
-#wmM .wml:hover,#wmM .wml:focus-visible{outline:none;color:#d9483b}
+#wmM .wml:focus-visible{outline:none}
+#wmM .wml:not(.here):hover,#wmM .wml:not(.here):focus-visible{color:#d9483b}
 #wmM .wml:hover::before,#wmM .wml:focus-visible::before{opacity:1;animation:wmbob .8s steps(2,end) infinite}
 @keyframes wmbob{0%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 #wmM .wml .wo{min-width:16px;height:16px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;background:#4caf50;color:#fff}
 #wmM .wml.nope{animation:wmno .3s steps(3)}
 @keyframes wmno{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
-@media (min-width:900px) and (min-height:700px){#wmM .wml{font-size:20px;line-height:24px}#wmM h2{font-size:30px}}
-@media (max-width:560px){#wmM .wml{font-size:15px;line-height:18px}}
 
 /* ---- focus desk: the card at the desk and the timer at the top ---- */
 .fop{width:min(420px,100%)}
