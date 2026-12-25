@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, mittags: ruhigerer Wald (live)
+- Sisi: "Do u think forest looks too messy?" und "Yo" zu fünf Punkten: am Rand nur noch Tanne und runder Baum, dunkler; halb so viele Pilze, Farne, Steine, Blätter und Moos, in Gruppen; Schnee nur auf den großen alten Kronen; ein Hauptweg (zur Liane nur Trittsteine); eine Meldung zur Zeit (`wdOneBubble`, `wdHush`).
+- An den Beeren stehst du jetzt auf der Seite der Lichtung, damit man dich sieht. Alte Eichen, Kiefern, krumme Stämme, Lager und Bach bleiben.
+- Annahme: Chat von Freunden wird nie zurückgehalten. Test "winter" prüft jetzt: große Kronen mit Schnee, kleine ohne.
+
 ## 25 Dec 2026, vormittags: Sun & Rain auf dem ganzen Bildschirm
 - Sisi: "same for sun and rain" (ganzer Bildschirm, mehr Spaß). Das Spiel geht bis an alle Kanten, spielt jetzt draußen im Garten statt im Keller, vier Tageszeiten, am Handy läuft das Bild mit; runde Knöpfe in der Erde, man kann mit dem Daumen von einem zum anderen rutschen.
 - Mehr Spaß: wer hineinfällt, ist nach einer Sekunde zurück (vorher fing das ganze Level neu an), jeder Edelstein lässt einen Regenbogen wachsen, wo beide laufen, blüht das Gras, auf den Kopf des anderen springen schleudert hoch, Pilze auch, in jedem Level ein Regenbogenstern. Vier neue Level (zwölf insgesamt), ein leichtes zum Anfang.
