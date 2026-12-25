@@ -138,24 +138,23 @@ function shirtDeco(r,sh,tc,sk,back,arms){
 }
 // Side view (profile), redrawn 25 Dec 2026 (Sisi: "Sieht gerade nicht so süß aus"): the same head, eye with its glint, blush, body
 // and hanging arm as the front view, only turned; no ink lines inside the body. dir 1 = facing right, -1 = facing left;
-// frame 1/2 = a step with swinging arms, else standing; hold = carries something in front; noArms = the hug draws them itself (10-love.js); tuck = somersault.
+// frame 1/2 = a step with swinging arms, else standing; hold = carries something in front; noArms = the hug draws them itself (10-love.js).
 function drawAvatarSide(ctx,fx,fy,look,o){
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25, fl=(o.dir||1)<0;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
   const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
   const fur=look.coat==='fur',shrug=look.coat==='shrug',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
-  const st=look.hair,f=o.frame||0,tuck=!!o.tuck,legC=legColor(look),legD=shade(legC,-.18),sh=fur?'':shirtOf(look),bare=!fur&&!shrug&&(B==='swim'||bareArms(look)),ac=shrug?SHRUG.c:bare?sk:tc,ad=shrug?SHRUG.d:bare?skd:td,ln=B==='swim'&&!fur?bd:td;   // ln: the soft line beside the arm
+  const st=look.hair,f=o.frame||0,legC=legColor(look),legD=shade(legC,-.18),sh=fur?'':shirtOf(look),bare=!fur&&!shrug&&(B==='swim'||bareArms(look)),ac=shrug?SHRUG.c:bare?sk:tc,ad=shrug?SHRUG.d:bare?skd:td,ln=B==='swim'&&!fur?bd:td;   // ln: the soft line beside the arm
   // hair that hangs behind the back
   if(st==='pony'){r(0,2,2,1,hc);r(-1,3,3,7,hc);r(-1,3,1,7,hd);r(-1,10,2,1,hd);}
   if(st==='bun'){r(2,-6,4,1,O);r(1,-5,1,1,O);r(6,-5,1,1,O);r(0,-4,1,4,O);r(7,-4,1,4,O);r(1,-4,6,4,hc);r(2,-5,4,1,hc);r(1,-3,1,3,hd);r(2,-4,2,1,hl);}
   // legs: the far one a shade darker; a step puts one ahead and one behind
   const far=(x,y,h)=>{r(x,y,2,h,legD);ft(x,y+h);},near=(x,y,h)=>{r(x,y,2,h,legC);ft(x,y+h);};
-  if(tuck){}
-  else if(f===1){far(4,20,2);near(8,20,3);}
+  if(f===1){far(4,20,2);near(8,20,3);}
   else if(f===2){near(4,20,2);far(8,20,3);}
   else{far(7,20,2);near(5,20,3);}
   // the far arm shows only while it swings
-  if(f&&!tuck&&!o.noArms&&!o.hold){const x=f===1?9:3;r(x,13,2,3,ad);r(x+(f===1?1:-1),15,2,2,skd);}
+  if(f&&!o.noArms&&!o.hold){const x=f===1?9:3;r(x,13,2,3,ad);r(x+(f===1?1:-1),15,2,2,skd);}
   // body
   r(3,12,1,5,O);r(10,12,1,5,O);r(4,12,6,6,tc);r(4,17,6,1,td);
   if(sh==='crop'){r(4,15,6,1,td);r(4,16,6,2,sk);}
@@ -168,18 +167,15 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   else{r(4,18,6,1,bc);r(3,19,8,2,bc);r(3,20,8,1,bd);}
   if(sh==='star'){r(3,18,8,2,tc);[[3,1],[4,2],[6,1],[7,2],[9,1],[10,1]].forEach(([x,h])=>r(x,20,1,h,x%3?tc:td));}
   if(fur)pxGrid(r,FUR_SIDE,2,10,furPal(sk));
-  // somersault: thigh, shin and foot drawn up to the chest
-  if(tuck){r(8,13,5,1,O);r(13,14,1,4,O);r(12,18,1,2,O);r(7,14,6,3,legC);r(7,16,3,1,legD);r(10,17,3,1,legC);r(9,18,3,2,legC);r(8,18,1,2,O);r(8,20,4,2,ft.c);r(7,20,1,2,O);r(12,20,1,2,O);r(8,22,4,1,O);}
   // the near arm: soft shaded edges, no ink
-  if(tuck){r(6,12,3,3,ac);r(5,12,1,3,ad);r(7,15,4,2,ac);r(7,17,4,1,ad);r(11,15,2,2,sk);}
-  else if(o.noArms){}
+  if(o.noArms){}
   else if(o.hold){r(5,13,1,3,ln);r(6,12,2,4,ac);r(6,16,5,1,ln);r(8,14,3,2,ac);if(fur||shrug)r(9,14,2,2,fur?FUR.cream:SHRUG.c);r(11,14,2,2,sk);}
   else if(f===1){r(6,12,2,2,ac);r(8,13,1,1,ln);r(5,14,2,2,ac);r(7,14,1,2,ln);r(4,16,2,1,fur||shrug?FUR.cream:ac);r(6,16,1,1,ln);r(3,17,2,1,sk);}
   else if(f===2){r(6,12,2,2,ac);r(5,13,1,1,ln);r(7,14,2,2,ac);r(6,14,1,2,ln);r(8,16,2,1,fur||shrug?FUR.cream:ac);r(7,16,1,1,ln);r(9,17,2,1,sk);}
   else{r(5,13,1,4,ln);r(8,13,1,4,ln);r(6,12,2,5,ac);r(6,16,2,1,fur?FUR.cream:ad);r(6,17,2,1,sk);if(shrug){r(5,15,4,2,SHRUG.c);r(4,17,6,1,SHRUG.c);r(4,18,6,1,SHRUG.d);}}
-  if(bare&&sh!=='star'&&!tuck)r(6,12,2,1,B==='swim'?bc:tc);   // the strap over the shoulder, the bare arm starts under it
-  if(shrug&&f&&!o.hold&&!tuck)r(f===1?3:7,15,4,2,SHRUG.c);
-  if(sh==='stripe'&&!tuck){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(4,13,6,1,c);r(4,15,6,1,c);}
+  if(bare&&sh!=='star')r(6,12,2,1,B==='swim'?bc:tc);   // the strap over the shoulder, the bare arm starts under it
+  if(shrug&&f&&!o.hold)r(f===1?3:7,15,4,2,SHRUG.c);
+  if(sh==='stripe'){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(4,13,6,1,c);r(4,15,6,1,c);}
   if(sh==='hoodie'){const h=shade(tc,-.22);r(2,10,3,3,h);r(4,12,4,1,h);r(9,13,1,2,lightCol(tc)?shade(tc,-.45):'#fffdf7');}
   // head: as wide as from the front, a button nose, round chin
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(11,7,1,1,sk);r(3,10,1,1,O);r(10,10,1,1,O);
