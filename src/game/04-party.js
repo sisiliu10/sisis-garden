@@ -3,11 +3,13 @@
    each player keeps their own moves in "pj", and every device runs the round on its own clock. */
 const PG={};
 function pgS(k){return PG[k]||(PG[k]={mine:null,cur:null,book:{}});}
-function pgPub(){let m=null;for(const k in PG)if(PG[k].mine){m=PG[k].mine;break;}if(room)room.presence({pg:m}).catch(()=>{});}
+// always a copy goes out: the room only sends what differs from what it holds, and a round changed in place would look the same
+function pgCopy(o){return o?JSON.parse(JSON.stringify(o)):o;}
+function pgPub(){let m=null;for(const k in PG)if(PG[k].mine){m=PG[k].mine;break;}if(room)room.presence({pg:pgCopy(m)}).catch(()=>{});}
 let pjMine=null;
-function pjPub(o){pjMine=o;if(room)room.presence({pj:o}).catch(()=>{});}
+function pjPub(o){pjMine=o;if(room)room.presence({pj:pgCopy(o)}).catch(()=>{});}
 // a throttled version for fast moves (strokes, typing)
-let pjT=0,pjTimer=null;function pjSoon(o){pjMine=o;const w=Math.max(0,160-(Date.now()-pjT));clearTimeout(pjTimer);pjTimer=setTimeout(()=>{pjT=Date.now();if(room)room.presence({pj:pjMine}).catch(()=>{});},w);}
+let pjT=0,pjTimer=null;function pjSoon(o){pjMine=o;const w=Math.max(0,160-(Date.now()-pjT));clearTimeout(pjTimer);pjTimer=setTimeout(()=>{pjT=Date.now();if(room)room.presence({pj:pgCopy(pjMine)}).catch(()=>{});},w);}
 function pgId(c){return c+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
 // every round of one game: mine and my friends', their times moved onto my clock by loc(g,offset)
 function pgRounds(k,clean,loc){

@@ -11,6 +11,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Geprüft: alle zwölf Level mit der Physik des Spiels durchgerechnet (alle Türen, Hebel und Edelsteine erreichbar), zu zweit online mit zwei Tabs.
 - Annahmen: der Stern für Tempo ist weg (dafür der Regenbogenstern), alte Sterne bleiben; der Schlamm ist jetzt Marmelade; Münzen wie vorher.
 
+## 25 Dec 2026, mittags: Doodle Guess auf dem ganzen Bildschirm und mit mehr Spiel (live)
+- Sisi (zu Bee Flight, dann "same for doodle guess"): "I want this to stretch the whole screen", "should be more fun to play".
+- Gebaut: Wiese bis an jeden Rand, großes Blatt auf einer Staffelei, die anderen schauen oben drüber. Alleine sechs Runden mit jemandem aus der Stadt: drei Mal malt die Figur (52 neue Bilder, Strich für Strich) und du legst das Wort aus Buchstabenkacheln, drei Mal malst du und sie rät laut mit. Bis zu drei Sterne pro Bild, am Ende eine kleine Ausstellung und der Rekord. Neue Werkzeuge: dick, füllen, zurück.
+- Das Raten rechnet das Gerät selbst (Umriss, Linien, Farben gegen die 52 Bilder), keine KI, nichts wird verschickt.
+- Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
+- Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
+
 ## 25 Dec 2026, vormittags: Rain Catch auf dem ganzen Bildschirm
 - Sisi: "same for rain catch" (ganzer Bildschirm, mehr Spaß). Neu gebaut mit dem Vollbild von Bee Flight: der eigene Avatar trägt einen Glaseimer, man sieht das Wasser steigen.
 - Neu: Tropfen fallen in Figuren (Schlange, Treppe, Turm), Serien zählen doppelt und dreifach, voller Eimer = Sonne, Regenbogen und sechs Sekunden bunte Tropfen, ein Teil der Wiese blüht auf, ein Herz kommt zurück. Grimmige Hagelkörner weicht man aus. Danach kommt der nächste Schauer in einer neuen Tageszeit und schneller. Am Ende landet der Eimer auf dem Kopf.
