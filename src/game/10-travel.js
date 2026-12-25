@@ -129,7 +129,6 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}   /* choosing a spot for a plant (10-flora.js) */
-  if(scene==='garden'&&dvDown(e)){travelTouch=null;return;}   /* Duck Dive: every tap throws a seed (10-dive.js) */
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (03-room.js) */
   if(scene==='house'&&hroom===4){   /* the forest: a tap acts on letting go, a quick swipe up or down looks around, a resting finger steers (wdSteerTick, 03-forest.js) */
