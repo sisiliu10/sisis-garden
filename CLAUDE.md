@@ -40,6 +40,7 @@ login: Supabase. Email: Resend.
   out of 14 Dec night is undone; she swings on this, always show before/after first).
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
+- Koi pond, only in the Chinese Courtyard style (`zhKoiWater`, `drawZhKoi` in `10-style.js`, Sisi 25 Dec 2026, her pick of five): turquoise water, thin sandy bank, no grey stones, three lotuses, five koi from above (the first one comes to the float when you fish); the other gardens keep their pond. Journey "garden style".
 - World map (`07-worldmap.js`, Sisi 24 Dec 2026): 200 x 166, garden in the middle, forest west, café east, arcade south, mountains north; signs always under their place; move a place in `WM_OFF` (its lights come along) plus its sign in `WM_PLACES`.
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
@@ -319,6 +320,7 @@ login: Supabase. Email: Resend.
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
   (place `g:<garden>:date`); both sit at the café's candle table (seats 7/8), hearts rise, after 60 s +3 points once a day (`dt`). Friends only, not on CrazyGames. Journey "date". No harvesting together (Sisi, 15 Dec 2026).
+  Last online (Sisi, 25 Dec 2026): the friend book shows under each mutual friend "online" or when they were last there (`fbStatusDe`, field `seen`, noted every 10 min and on leaving). Journey "friend online".
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its

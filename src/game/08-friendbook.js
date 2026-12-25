@@ -30,11 +30,12 @@ function handleError(h){if(!/^[a-z0-9_]{3,15}$/.test(h))return 'Use 3 to 15 lett
 function suggestHandle(){const b=(home&&home.name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_]/g,'').slice(0,12)||'gardener';
   let h=b.length<3?b+'_gr':b,i=1;while(handleTaken(h)&&i<99){h=(b+i).slice(0,15);i++;}return h;}
 
-function deAgo(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.round(m/5)*5+' min ago';
+// full: with the time of day for yesterday too (the friend's page has room for it, the list doesn't)
+function deAgo(t,full){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.min(55,Math.round(m/5)*5)+' min ago';
   if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return 'today '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
+  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday'+(full?' '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'');if(d<30)return Math.max(2,Math.round(d))+' days ago';
   return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
-function fbStatusDe(gd){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t):''};}
+function fbStatusDe(gd,full){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t,full):''};}
 
 /* ---------- handmade pixel stickers ---------- */
 const FA={k:'#5a3a2e',w:'#fffaf0',r:'#ff6f91',R:'#d94a6c',p:'#ffb3c6',y:'#ffd966',Y:'#e8a93a',b:'#9cc9ff',B:'#5b8fd9',g:'#9cc97a',G:'#5e9a4a',o:'#ff9a3c',n:'#a0673e',e:'#2a1e1e',c:'#ffe8d6'};
@@ -122,7 +123,8 @@ function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,
   if((fbPage||'')===(mine?'me':gd.id))t.classList.add('sel');
   const ph=el('span','ph');ph.style.backgroundColor=b.c;ph.appendChild(avatarCv(d.look));t.appendChild(ph);
   t.appendChild(el('b','',mine?'You':d.name));
-  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','in the garden'));}
+  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','online'));
+    else if(st.t&&isFriend(gd)){t.appendChild(el('span','pst',st.t));t.title='Last online '+st.t;}}   /* when a friend was last online (Sisi, 25 Dec 2026) */
   t.onclick=()=>openFb(mine?'me':gd.id);return t;}
 function garland(items){const w=el('div','garland');const tw=el('div','twine');w.appendChild(tw);const row=el('div','gpols');items.forEach(n=>row.appendChild(n));w.appendChild(row);return w;}
 function note(txt,cls,rot){const n=el('div','anote '+(cls||''));n.style.setProperty('--rot',(rot||0)+'deg');n.innerHTML='';txt.forEach(([t,c])=>n.appendChild(el(c||'span','',t)));return n;}
@@ -192,10 +194,10 @@ function renderFbPage(){
   if(!own){const more=FB_Q.filter(([k])=>!['flower','bday','food'].includes(k)&&fb[k]);if(more.length){const m=el('div','amore');more.forEach(([k,lab])=>{const r=el('div','');r.appendChild(el('span','small',lab+':'));r.appendChild(el('b','',fb[k]));m.appendChild(r);});pg.appendChild(m);}
     if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
-    const tk=el('div','atix');const st=fbStatusDe(gd);
+    const tk=el('div','atix');const st=fbStatusDe(gd,true);
     const tick=(a,b,c,ic)=>{const t=el('div','tix');t.appendChild(el('span','small',a));const v=el('b','',b);if(ic)v.appendChild(ic);t.appendChild(v);tk.appendChild(t);};
     if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
-    if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
+    if(st.t)tick(st.on?'right now':'last online',st.on?'in the garden':st.t,'blue');
     const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',String(fc),'yellow',fbFishIcon());
     if(lvl>1)tick('Garden level',String(lvl),'green');
     pg.appendChild(tk);

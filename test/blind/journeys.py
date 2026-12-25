@@ -1979,6 +1979,26 @@ def likes(pw, chk, device):
         c.close()
 
 
+# --- the friend book says when a friend was last online (Sisi, 25 Dec 2026) ---
+def friend_online(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    # André was here 3 days ago
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const d=v['gardens/uid-andre'].data;d.seen=d.saved=Date.now()-3*864e5;"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        c.press(c.btn("Friends")); pg.wait_for_timeout(900)
+        him = pg.locator("#glist .apol", has_text="André")
+        chk("under a friend's name: when he was last online", him.locator(".pst").inner_text() == "3 days ago", him.inner_text())
+        chk("the line isn't cut off", him.evaluate("e=>e.querySelector('.pst').getBoundingClientRect().width<=e.getBoundingClientRect().width+1"))
+        c.press(him); pg.wait_for_timeout(700)
+        t = pg.locator("#fbPageBox .tix", has_text=re.compile("last online", re.I))
+        chk("his page says it too", t.count() == 1 and "3 days ago" in t.inner_text())
+    finally:
+        c.close()
+
+
 # --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
 def friend_hearts(pw, chk, device):
     import json
@@ -2074,6 +2094,8 @@ JOURNEYS = [
     ("P friend gift", friend_gift, PHONE),
     ("D friend letter", friend_letter, DESKTOP),
     ("P friend letter", friend_letter, PHONE),
+    ("D friend online", friend_online, DESKTOP),
+    ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
@@ -3637,6 +3659,10 @@ def garden_style(pw, chk, device):
         # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
+        # the koi pond of the Chinese Courtyard (Sisi, 25 Dec 2026): five koi, always in open water, never under the jetty
+        pg.evaluate("()=>{document.querySelector('#vegM').classList.remove('show');window.__gstyle.give('gszh');window.__gstyle.use('gszh');window.__area('farm')}"); pg.wait_for_timeout(900)
+        koi = pg.evaluate("()=>window.__zhKoi()")
+        chk("Chinese Courtyard: five koi swim in open water", G() == "gszh" and koi["n"] == 5 and koi["off"] == 0, str(koi))
     finally:
         c.close()
 
