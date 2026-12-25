@@ -1,4 +1,5 @@
 """Player journeys derived from the feature description. Each journey gets `chk(name, ok, detail)`."""
+import json
 import re
 from helpers import *
 
@@ -476,6 +477,40 @@ FAKE_VOICES = """(()=>{const said=window.__said=[];const vs=[{lang:'en-GB',local
   window.SpeechSynthesisUtterance=function(t){this.text=t;};})()"""
 
 
+def chat_typing(pw, chk, device):
+    """typing on a phone: the keyboard is up (pretended: it takes the lower 41 % and pushes the page up), you stay in sight"""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); c.home()
+        pg.evaluate("""()=>{const v=visualViewport,H=innerHeight;window.__kb=0;
+          Object.defineProperty(v,'height',{get:()=>H-window.__kb});Object.defineProperty(v,'offsetTop',{get:()=>Math.max(0,window.__kb-10)});}""")
+        for area in ("garden", "farm"):
+            pg.evaluate("k=>window.__area(k)", area); pg.wait_for_timeout(500)
+            c.press(c.btn("Open the chat")); pg.wait_for_timeout(120)
+            pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.41);}")
+            pg.locator("#chatIn").fill("hello"); pg.locator("#chatIn").press("Enter"); pg.wait_for_timeout(1800)
+            r = pg.evaluate("""()=>{const v=visualViewport,b=document.querySelector('#bubbles [data-b="me"]'),q=b&&b.getBoundingClientRect(),f=document.getElementById('chatbar').getBoundingClientRect(),m=window.__chatView();
+              return {top:v.offsetTop,bot:v.offsetTop+v.height,me:m.me,bt:q&&q.top,bb:q&&q.bottom,ft:f.top,fb:f.bottom,shift:m.shift};}""")
+            chk(area + ": while you type you stand in the free part, above the field", r["top"] + 60 < r["me"] < r["ft"], str(r))
+            chk(area + ": your words stand over your head, all in sight", r["bt"] and r["bt"] >= r["top"] and r["bb"] < r["me"], str(r))
+            chk(area + ": the field sits right above the keys", r["fb"] <= r["bot"] and r["bot"] - r["fb"] < 20, str(r))
+            chk(area + ": the chat window rests meanwhile", not seen(pg.locator("#chatX")))
+            pg.evaluate("()=>window.__fakeChat('mia-x','Mia','are you there?')"); pg.wait_for_timeout(300)
+            chk(area + ": a friend out of sight: their line on a small paper", seen(pg.locator("#chatList .cm.last")) and not seen(pg.locator("#chatX")))
+            pg.evaluate("()=>{window.__kb=0;document.getElementById('chatIn').blur();}"); pg.wait_for_timeout(900)
+            chk(area + ": keyboard gone, the window with everything said is back", seen(pg.locator("#chatX")) and pg.evaluate("()=>window.__chatView().shift") == 0)
+            c.press(c.btn("Close the chat")); pg.wait_for_timeout(300)
+        # a tap on the picture: the chat goes, you walk to the spot you see
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(100); pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.41);}"); pg.wait_for_timeout(1800)
+        a = pg.evaluate("()=>window.__chatView()")
+        pg.locator("#c").dispatch_event("pointerdown", {"pointerId": 5, "isPrimary": True, "pointerType": "touch", "clientX": a["x"] + 30, "clientY": a["me"] + 20, "bubbles": True})
+        pg.locator("#c").dispatch_event("pointerup", {"pointerId": 5, "isPrimary": True, "pointerType": "touch", "clientX": a["x"] + 30, "clientY": a["me"] + 20, "bubbles": True})
+        t = pg.evaluate("()=>{window.__kb=0;return window.__chatView();}")
+        chk("a tap on the picture closes the chat", not seen(pg.locator("#chatWin")) and not seen(pg.locator("#chatIn")))
+        chk("and you walk to the spot you see", t["to"] and abs(t["to"][0] - a["at"][0] - 30 / a["S"]) < 4 and abs(t["to"][1] - a["at"][1] - 20 / a["S"]) < 4, str([a, t]))
+    finally: c.close()
+
+
 def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -518,7 +553,7 @@ def chat_and_panels(pw, chk, device):
         said = pg.evaluate("()=>window.__said")
         chk("no cloud voice set up: asked once, then the device voice only", "one more line" in sent2 and "and another one" not in sent2 and said[-1][0] == "and another one", str(sent2) + str(said[-2:]))
         if c.mobile: c.press(c.btn("Close the chat")); pg.wait_for_timeout(300)
-        c.press(c.btn("Open the chat")); pg.wait_for_timeout(700)
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(1100)   # on a phone the window waits a moment for the keyboard (12-chatview.js)
         chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
@@ -1556,15 +1591,14 @@ def safari(pw, chk, device):
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Sa")
         c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(1600)}")
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgXP(12400)}")
         chk("the classic garden says Garden", T() == "Garden", T())
         c.menu(); pg.wait_for_timeout(400)
         chk("no Safari on the map any more", pg.locator(".wml", has_text="Safari").count() == 0)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        for _ in range(2): c.press(pg.locator("#vegL button[data-k=gssafari]")); pg.wait_for_timeout(500)
-        pg.wait_for_timeout(900)
-        chk("two taps in the style card buy Safari and your garden wears it", pg.evaluate("()=>window.__gstyle.get()") == "gssafari", pg.evaluate("()=>window.__gstyle.get()"))
+        c.press(pg.locator("#gsM [data-k=gssafari]")); pg.wait_for_timeout(1400)
+        chk("at level 10 one tap in the style card opens Safari and your garden wears it", pg.evaluate("()=>window.__gstyle.get()") == "gssafari", pg.evaluate("()=>window.__gstyle.get()"))
         chk("the title says Safari", T() == "Safari", T())
         pg.keyboard.press("Escape"); pg.wait_for_timeout(1500)
         put(120, 285); c.point(*pg.evaluate("()=>window.__fireSpot()"))
@@ -2137,6 +2171,42 @@ def friend_online(pw, chk, device):
         c.close()
 
 
+# --- find any player by name or username, from the field on top of the friend book (Sisi, 25 Dec 2026) ---
+def find_player(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    who = [("uid-nico", "Nico", "nico"), ("uid-nicole", "Nicole", ""), ("uid-focus", "Focus", "focus")]
+    docs = {"gardens/" + i: {"path": "gardens/" + i, "data": {"v": 2, "name": n, "handle": h, "look": {}, "created": True, "listed": False,
+                                                              "saved": 1, "projects": [], "skills": [], "fr": []}} for i, n, h in who}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){Object.assign(v,%s);"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % json.dumps(docs))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        c.press(c.btn("Friends")); pg.wait_for_timeout(700)
+        names = lambda: pg.locator("#fbPrev .fpgo b").all_inner_texts()
+        field = pg.get_by_label("Find a player")
+        chk("a search field right in the friend book", seen(field))
+        chk("nobody unknown is listed without a search", pg.locator("#gardens").get_by_text("Focus", exact=True).count() == 0)
+        c.press(field); pg.keyboard.type("nico")
+        chk("a name finds everyone who has it, the exact one first", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
+        chk("the friends step aside meanwhile", not seen(pg.locator("#glist")))
+        field.fill("@focus")
+        chk("a username works too, with or without @", wait_text_fn(pg, lambda: names() == ["Focus"], 4000), str(names()))
+        c.press(pg.locator("#fbPrev .fpgo")); pg.wait_for_timeout(700)
+        chk("a tap opens the player's page with visit and friend request", seen(pg.get_by_role("button", name="Visit garden")) and seen(c.btn("Friend request")))
+        if c.mobile: c.press(pg.locator(".fbback")); pg.wait_for_timeout(400)
+        chk("back at the same results", names() == ["Focus"], str(names()))
+        c.press(c.btn("Add Focus"))
+        chk("Add sends a request", wait_text_fn(pg, lambda: "Request sent" in pg.locator("#fbPrev").inner_text(), 3000))
+        chk("and it is saved in her own garden row", wait_text_fn(pg, lambda: "uid-focus" in pg.evaluate("i=>window.__store['gardens/'+i].data.fr", SISI), 6000))
+        field.fill("zzzz")
+        chk("an unknown name says so", wait_text_fn(pg, lambda: "Nobody found." in pg.locator("#fbPrev").inner_text(), 4000))
+        c.press(c.btn("Clear")); pg.wait_for_timeout(300)
+        chk("clear brings the friends back", seen(pg.locator("#glist .apol", has_text="André")) and field.input_value() == "")
+    finally:
+        c.close()
+
+
 # --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
 def friend_hearts(pw, chk, device):
     import json
@@ -2232,6 +2302,8 @@ JOURNEYS = [
     ("P friend gift", friend_gift, PHONE),
     ("D friend letter", friend_letter, DESKTOP),
     ("P friend letter", friend_letter, PHONE),
+    ("D find player", find_player, DESKTOP),
+    ("P find player", find_player, PHONE),
     ("D friend online", friend_online, DESKTOP),
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
@@ -2248,6 +2320,7 @@ JOURNEYS = [
     ("D weather", weather, DESKTOP),
     ("D chat+panels", chat_and_panels, DESKTOP),
     ("P chat+panels", chat_and_panels, PHONE),
+    ("P chat typing", chat_typing, PHONE),
     ("D seesaw", seesaw, DESKTOP),
     ("P seesaw", seesaw, PHONE),
     ("D old copy", stale_copy, DESKTOP),
@@ -3345,7 +3418,8 @@ def level_rewards(pw, chk, device):
         pg.evaluate("()=>{window.__vgXP(1600);document.querySelectorAll('.frtip').forEach(m=>m.hidden=true)}"); pg.wait_for_timeout(600)
         chk("level 5: the hedgehog follows you", V()["mine"] == 5 and "mehedge" in V()["pets"] and "mebunny" not in V()["pets"], str(V()))
         c.press(pg.locator("#lvl"))
-        chk("the level card lists ten levels", wait_text_fn(pg, lambda: pg.locator(".lvlist .lvrow").count() == 10, 4000))
+        chk("the level card lists fourteen levels", wait_text_fn(pg, lambda: pg.locator(".lvlist .lvrow").count() == 14, 4000))
+        c.press(pg.locator(".lvrow.me .lvcell").first); chk("a tap on a sticker shows its name", pg.locator(".lvcell.on b").count() == 1 and pg.locator(".lvcell.on b").inner_text().strip() != "")
         chk("reached rewards in colour, later ones grey", pg.locator(".lvrow.got [data-k=hedge]").count() == 1 and pg.locator(".lvrow:not(.got) [data-k=bunny]").count() == 1)
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
         pg.evaluate("()=>window.__avAt(170,560)"); pg.wait_for_timeout(600)
@@ -3356,6 +3430,8 @@ def level_rewards(pw, chk, device):
         tag = pg.evaluate("()=>{window.__tagFor({id:'q-1',name:'Mia',x:100,y:100,lv:7});const e=document.querySelector('[data-p=\"q-1\"]');return [e.textContent,getComputedStyle(e,'::before').content];}")
         chk("no level over other players, only the name", tag[0] == "Mia" and tag[1] in ("none", "normal"), str(tag))
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
+        paid = pg.evaluate("()=>{window.__vgXP(16790);return [window.__vgGain(20),window.__vgGain(20),window.__vgGain(17500)];}")
+        chk("level 11 pays 200 coins once, level 13 pays 300", paid == [200, 0, 300], str(paid))
     finally:
         c.close()
 
@@ -3794,8 +3870,8 @@ JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
 
 
 def garden_style(pw, chk, device):
-    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). Draft: Cottagecore. + Add -> Style, two taps buy it,
-    the garden's background is redrawn in the style, Classic is one tap back."""
+    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). + Add -> Style. Every style is locked and opens at
+    its garden level (Sisi, 25 Dec 2026), one tap uses it, the garden is redrawn in it, Classic is one tap back."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("gstyle")
     G = lambda: pg.evaluate("()=>window.__gstyle.get()")
@@ -3810,21 +3886,31 @@ def garden_style(pw, chk, device):
         before = sky()
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         c.press(c.btn("Style")); pg.wait_for_timeout(400)
-        chk("+ Add -> Style opens the style card", pg.evaluate("()=>document.getElementById('vegM').classList.contains('show')&&document.getElementById('vegT').textContent") == "Garden style")
-        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(300)
-        chk("the first tap only asks", G() == "" and V()["coins"] == 2000, str(V()["coins"]))
-        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(900)
-        chk("the second tap buys Cottagecore for 1500 coins and uses it", G() == "gscot" and V()["coins"] == 500, G() + " " + str(V()["coins"]))
+        chk("+ Add -> Style opens the style card", pg.evaluate("()=>!document.getElementById('gsM').hidden&&document.querySelector('.gsnm').textContent") == "Classic")
+        chk("a new player: all seven styles locked, only Classic is yours", pg.locator("#gsM .gsb.locked").count() == 7 and pg.locator("#gsM [data-k=classic].here").count() == 1)
+        W = lambda: pg.evaluate("()=>window.__gstyle.worn()")
+        pic = lambda: pg.evaluate("()=>{const c=document.querySelector('.gspic canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,s=new Set();for(let i=0;i<d.length;i+=4)s.add(d[i]<<16|d[i+1]<<8|d[i+2]);return [c.width,s.size,c.toDataURL().length];}")
+        p0 = pic(); chk("the card shows a picture of your garden", p0[0] > 100 and p0[1] > 20, str(p0))
+        c.press(pg.locator("#gsM [data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("a tap on a locked style shows it in your garden, with its level, but it isn't yours", G() == "gscot" and sky() != before and W() == "" and pg.locator(".gslv").inner_text().strip() == "Level 2", G() + "/" + W())
+        c.press(pg.locator(".gslv")); pg.wait_for_timeout(1300)
+        chk("a tap on the level: your own garden is back and the rows show what every level opens", G() == "" and sky() == before and pg.locator(".lvlist .lvsty").count() == 7 and pg.locator(".lvrow:not(.got) [data-k=gscot]").count() == 1)
+        pg.evaluate("()=>{window.__vgXP(130);window.__gstyle.card()}"); pg.wait_for_timeout(400)
+        chk("level 2 opens the Fairy Garden, the next one stays locked", pg.locator("#gsM [data-k=gscot].locked").count() == 0 and pg.locator("#gsM .locked").count() == 6)
+        c.press(pg.locator("#gsM [data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("one tap wears it, no coins", W() == "gscot" and V()["coins"] == 2000, W() + " " + str(V()["coins"]))
         after = sky()
         chk("the garden is redrawn in the style (the backdrop changes)", after != before, str(before) + " -> " + str(after))
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
-        chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
+        c.press(pg.locator("#gsM [data-k=classic]")); pg.wait_for_timeout(900)
+        chk("one tap back to Classic, the Fairy Garden stays yours", G() == "" and V()["coins"] == 2000 and sky() == before, str(sky()))
+        pg.evaluate("()=>{window.__vgXP(0);window.__gstyle.give('gsgoth');window.__gstyle.card()}"); pg.wait_for_timeout(300)
+        chk("a style someone already has stays open, whatever the level", pg.locator("#gsM [data-k=gsgoth].locked").count() == 0 and pg.locator("#gsM [data-k=gscot].locked").count() == 0)
         # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
+        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#gsM .gsmini").count() == 0 and pg.locator("#gsM .gsmixh").count() == 0)
         # the koi pond of the Chinese Courtyard (Sisi, 25 Dec 2026): five koi, always in open water, never under the jetty
-        pg.evaluate("()=>{document.querySelector('#vegM').classList.remove('show');window.__gstyle.give('gszh');window.__gstyle.use('gszh');window.__area('farm')}"); pg.wait_for_timeout(900)
+        pg.evaluate("()=>{document.querySelector('.gsx').click();window.__gstyle.give('gszh');window.__gstyle.use('gszh');window.__area('farm')}"); pg.wait_for_timeout(900)
         koi = pg.evaluate("()=>window.__zhKoi()")
         chk("Chinese Courtyard: five koi swim in open water", G() == "gszh" and koi["n"] == 5 and koi["off"] == 0, str(koi))
     finally:

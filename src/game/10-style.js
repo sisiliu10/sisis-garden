@@ -5,44 +5,45 @@
    A style is data: the parts it sets (sky, lawn, hedge, fence, house, well, deck, bed, music). Draw code asks gsty() for a
    part and falls back to the classic look when the part is missing, so a new style only needs its own entry here (and
    art for the parts that are new), and mixing single parts later is a matter of picking parts from two entries.
-   Bought styles are SHOP items of the group 'Style' (in the coins row's `own`, like houses); the style you show is `gt`
-   in the same row, public, so visitors see it. "+ Add" -> "Style" opens the card. Tests: window.__gstyle. */
+   Styles are locked and open with your garden level (`lv`; Sisi, 25 Dec 2026: "every style is locked for players ... unlock new
+   garden styles by increasing your level"), no coins. The first time you use one it goes into the coins row's `own` (as the
+   ones bought for coins before did, those stay theirs at any level); the style you show is `gt` in the same row, public, so visitors see it. "+ Add" -> "Style" opens the card. Tests: window.__gstyle. */
 var GSTYLES=[
-  {id:'',n:'Classic',p:0},
+  {id:'',n:'Classic'},
   /* Fairy Cottage (Sisi, 17 Dec 2026: "Cottagecore / fairy sollte 1 sein"; the id stays gscot; after her photos her photos "Fairy Garden Vibes": blue hour, golden-lit trees, string lights, lanterns
      along the path, peonies, a white cottage with a sage door, a white picket fence, a stone birdbath, crocuses and a bunny) */
-  {id:'gscot',n:'Fairy Garden',p:1500,
+  {id:'gscot',n:'Fairy Garden',lv:2,
     sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:'none',
     band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
     lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
-  {id:'gsneon',n:'2084',p:1500,
+  {id:'gsneon',n:'2084',lv:14,
     sky:['#040e21','#235478'],haze:['#345973','#437899'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#1d3547','#112434','#39586a'],ground:'neongrass', /*palette:off*/
     path:['#375368','#122b3e','#859fac'], /*palette:off*/
     play:{post:'#091a2a',postL:'#748fa3',chute:'#1b5267',chuteL:'#75ffff',chuteD:'#082437',plank:'#283d52',plankL:'#87e9fc',plankD:'#081729',seat:'#e44733',seatD:'#742735'}, /*palette:off*/
     mail:['#203849','#f3422d','#102a3c','#081726'],fence:'wall',house:'tower',deck:'neon',basin:1,bed:'concrete',music:'neon'}, /*palette:off*/
-  {id:'gsgoth',n:'Dark Academia',p:1500,
+  {id:'gsgoth',n:'Dark Academia',lv:12,
     sky:['#221a42','#b97a8c'],haze:['#664669','#664669'],back:'gothic',cloud:['#7a90c2','#cfd6da'],
     band:'#10241a',bush:['#10241a','#1f5a2e','#3c8a3a'],rose:['#221a42','#2a2430'],
     lawn:['#1b493a','#194133','#487453'],ground:'gothic',wild:['#221a42','#b97a8c','#f6ead2'],
     fence:'iron',house:'conservatory',ivy:1,waterFeature:'gothic',deck:'stone',bed:'iron',
     path:['#85818c','#605e69','#aba6ac'],mail:['#4a3830','#6b4430','#3b2a22','#1d1a22'],
     play:{academy:true,post:'#2d2d35',postL:'#9f9ca2',chute:'#6a3aa0',chuteL:'#c9a6e8',chuteD:'#221a42',plank:'#8a5a36',plankL:'#c69f72',plankD:'#4a3830',seat:'#6a3aa0',seatD:'#221a42'},music:'gothic'},
-  {id:'gszh',n:'Chinese Courtyard',p:1500,
+  {id:'gszh',n:'Chinese Courtyard',lv:8,
     sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
     band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
     lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
     fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
     path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
     play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
-  {id:'gswinter',n:'Winter Wonderland',p:1500,
+  {id:'gswinter',n:'Winter Wonderland',lv:6,
     sky:['#7a90c2','#9fc4ef'],haze:['#cfd6da','#eef3f2'],back:'alpine',cloud:['#cfd6da','#ffffff'],
     band:'#2f7a3a',bush:['#10241a','#2f7a3a','#b8e0a8'],lawn:['#eef3f2','#cfd6da','#9fc4ef'],ground:'alpine',
     fence:'winterrail',house:'igloo',waterFeature:'winter',deck:'wood',bed:'winterrail',
     path:['#cfd6da','#9f9ca2','#fffdf7'],mail:['#d9483b','#f6ead2','#8a5a36','#4a3830'],
     play:{post:'#8a5a36',postL:'#c69f72',chute:'#7fb2e8',chuteL:'#eef3f2',chuteD:'#7a90c2',plank:'#a06c48',plankL:'#f6ead2',plankD:'#6b4430',seat:'#d9483b',seatD:'#6b4430'},music:'alpine'},
-  {id:'gstrop',n:'Tropical Paradise',p:1500,
+  {id:'gstrop',n:'Tropical Paradise',lv:4,
     sky:['#4b9bd6','#a8e0da'],haze:['#9fc4ef','#fffdf7'],back:'tropical',cloud:['#a8e0da','#fffdf7'],
     band:'#2f7a3a',bush:['#1f5a2e','#4f9e43','#84bc52'],rose:['#e8506c','#f2a03a'],
     lawn:['#84bc52','#5c9a3c','#b8e0a8'],ground:'tropical',wild:['#e8506c','#f2a03a','#ffd23f'],
@@ -50,13 +51,13 @@ var GSTYLES=[
     path:['#f6ead2','#d9c4a3','#fffdf7'],mail:['#52a3b4','#f2d16b','#4796a8','#6b4430'],
     play:{post:'#a06c48',postL:'#dfa868',chute:'#52a3b4',chuteL:'#a8e0da',chuteD:'#2f7590',plank:'#dfa868',plankL:'#f6ead2',plankD:'#8a5a36',seat:'#f2d16b',seatD:'#f2a03a'},music:'tropical'},
   /* Safari (Sisi, 24/25 Dec 2026, "Serengeti Golden Hour"): art in 10-safari.js; camp: the camp fire stands where the fountain is */
-  {id:'gssafari',n:'Safari',p:1500,
+  {id:'gssafari',n:'Safari',lv:10,
     sky:['#8fa0d6','#f7d3b5'],haze:['#f7d3b5','#f7d3b5'],back:'savanna',cloud:'none',
     lawn:['#e4b26a','#c99b5c','#f2d16b'],ground:'savanna',fence:'thorn',house:'lodge',camp:1,firepit:1,waterFeature:'camp',deck:'savanna',bed:'thorn',
     path:['#cf9670','#a06c48','#eab892'],mail:['#cf7652','#eab892','#a06c48','#6b4430'],
     play:{rock:1,post:'#8a5a36',postL:'#c69f72',chute:'#cf7652',chuteL:'#eab892',chuteD:'#8a5a36',plank:'#a06c48',plankL:'#cf9670',plankD:'#6b4430',seat:'#d9483b',seatD:'#a83a3a'},music:'safari'},
 ];
-GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
+GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:0,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
    every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
    parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
@@ -65,7 +66,8 @@ const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','c
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
-function gsty(){try{const w=hereW(),id=w.gt&&hereOwns(w.gt)?w.gt:'',gp=w.gp||'',sig=id+'|'+gp;if(gsMemo.sig===sig)return gsMemo.st;
+let gsTry=null;   /* a locked style you are looking at: only on your screen, until the sheet closes */
+function gsty(){try{const w=hereW(),id=gsTry!==null&&!visiting?gsTry:w.gt&&hereOwns(w.gt)?w.gt:'',gp=w.gp||'',sig=id+'|'+gp;if(gsMemo.sig===sig)return gsMemo.st;
     const st=Object.assign({},gsFind(id)),P={};   /* saved mixes (gp) stay in the row but no longer count (Sisi, 24 Dec 2026: no Mix) */
     GS_PARTS.forEach(([k,,keys])=>{if(!(k in P))return;const v=P[k];if(v&&!hereOwns(v))return;const S=gsFind(v);keys.forEach(q=>{if(q in S)st[q]=S[q];else delete st[q];});});
     if(P.v&&GSTYLES.some(q=>q.id&&hereOwns(q.id)&&(q.houses||[]).includes(P.v)))st.house=P.v;   /* a template's second house (v) */
@@ -575,38 +577,38 @@ function gsPartCanvas(st,k){const c=document.createElement('canvas');c.width=32;
       for(let i=0;i<14;i++)R(6+i,4+i,3,2,Q.chute);R(6,4,2,16,Q.post);R(22,4,2,16,Q.post);R(5,3,4,1,Q.chuteL);}
     else{R(0,0,32,24,sky[1]);const col=st.music==='neon'?'#ff5fa8':st.music==='fairy'?'#6a3aa0':st.music==='cottage'?'#4a7a32':'#2a2430';R(12,5,2,12,col);R(12,5,9,2,col);R(19,5,2,10,col);ell(10,17,3,2,col);ell(17,15,3,2,col);}}
   finally{X=keep;}c.style.width='64px';c.style.height='48px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
-let gsArm=null;
-function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelector('#vegL');
-  vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden style';
-  box.textContent='';box.className='vegl packets pantry houses styles';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
-  const live=gsty().id;
-  GSTYLES.forEach(s=>{const mine=!s.id||owns(s.id),here=live===s.id,poor=!mine&&w.n<s.p;
-    const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'');b.dataset.k=s.id||'classic';
-    const win=document.createElement('span');win.className='vgwin';win.append(gsCanvas(s));
-    const info=document.createElement('span');info.className='vginfo';
-    if(here)info.append(pgEl('span','vgmeta','Yours'));
-    else if(mine)info.append(pgEl('span','vgmeta','Use'));
-    else if(gsArm===s.id)info.append(pgEl('b','vgmeta hsok','Buy?'));
-    else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(s.p)));info.append(pr);}
-    b.append(win,pgEl('b','vgnm',s.n),info);b.disabled=here;if(poor)b.classList.add('poor');
-    b.setAttribute('aria-label',s.n+(here?', your style':mine?', use it':', '+s.p+' coins'));
-    b.onclick=()=>{
-      if(mine){w.gt=s.id;w.gp='';saveWallet();gsArm=null;hsPuff();openStyleCard();return;}
-      if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=(s.p-w.n)+' more coins';return;}
-      if(gsArm!==s.id){gsArm=s.id;try{Sfx.click();}catch(e){}openStyleCard();return;}
-      gsBuy(s.id);};
-    box.appendChild(b);});
-  /* no "Your house" tile under the styles any more (Sisi, 24 Dec 2026: "Das letzte bitte weg"); openHouseCard() stays, nothing opens it */
-  /* no Mix rows any more (Sisi, 24 Dec 2026: "mix sky ground etc should be removed"): only whole styles */
-  vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
-function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
-  w.n-=s.p;w.own.push(id);w.gt=id;w.gp='';saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
+/* ---- the style card (Sisi, 25 Dec 2026, her pick: "die kombi"): a picture on top, a sticker per style under it. The picture is
+   a live copy of your real garden round the house (gsPic), so nothing is drawn twice; a tap and the garden wears the style, a
+   locked one only on your screen, with its level on the picture. Stickers 24 x 24 from tools/gs_stickers.py ---- */
+const GS_STK={"classic":[["........................","................aa......","......aaaaaaaaaabba.....",".....accccccccccaba.....",".....acddddddddddca.....","....acccbbccbbccbbca....","....acccccccccccccca....","...acccccccccccccccca...","...accbbccbbccbbccbba...","..acccccccccccccccccca..","..acccccccccccccccccca..",".accbbccbbccbbccbbccbba.","..aaefffffffffffffffea..","....efggggggggggggghe...","....efgggggggiijiighe...","....efgkkkkggiijiighe...","....efgklleggjjjjjghe...","....efgklleggiijiighe...","....efgkllmggiijiighe...","....efgkllegggggggghe...","....efgkllegggggggghe...","....efhkeeehhhhhhhhhe...",".....eennnneeeeeeeee....","........................"],{"a":"#5a3420","b":"#c96f6f","c":"#d9483b","d":"#cf7652","e":"#6b4430","f":"#fffdf7","g":"#f6ead2","h":"#d9c4a3","i":"#4b9bd6","j":"#ffffff","k":"#c99b5c","l":"#8a5a36","m":"#ffd23f","n":"#3b2a22"}],"gscot":[["........................","........aaaaaaaa........","......aabbbbbbbbaa......","....aabbbbbbbccbbbaa....","...abbbccddddccbbbbea...","..abbbccccdbbbbbbeeeea..",".abbbdccccbbbbbeeeeeffa.",".abbbddccbbbbeeecceeffa.",".abbdbbbbbbeeeecccceefa.",".abccbbbbecceeecccceffa.",".abccbbeeecceeeeccffffa.",".abbbeeeeeeeeeeeefffffa.","..aeeeecccccccccfffffa..","...aaaghhhhhhhhhhgaaa...","......giccccccccchg.....","......giccjjjjccchg.....","......giccjkjlccchg.....","......gicckjllccchg.....",".....gciccjjjjccchg.....",".....gciccjllmccchg.....",".....gciccjllgccchg.....","......gignjgggngghg.....",".......g..nnnn...g......","........................"],{"a":"#5a3420","b":"#e8506c","c":"#f6ead2","d":"#f4a7b9","e":"#d9483b","f":"#c96f6f","g":"#6b4430","h":"#d9c4a3","i":"#fffdf7","j":"#c99b5c","k":"#dfa868","l":"#8a5a36","m":"#ffd23f","n":"#3b2a22"}],"gstrop":[["........................","...aaaa........aaaa.....","..abbbba......abbbba....","...abbcca....abccca.....","....abbcca...accbaa.....","...accccbca.abccccca....","..acbbbcccaacccbbbcca...","..acbbbbbbcacbbbbbbbca..",".abbbbbbbbbbbbbbbbbbba..",".abbaaaabddabbaaaaabba..","abba.abbbdedfebbba.abba.","aba..abbgehheebbba..aba.",".a..abba.gddegabba...a..","....aba..gddeg.abba.....",".....a....gdhhg.aba.....","..........gddeg..a......","..........gddeg.........","..........gdhhg.........","......eeeeegddegee......","....eeiiiiiiddeiiiee....","...eiijjjjiidhhkkkkfe...","..eiiiiiiikkkkkkkkkkfe..","...eiikkkkkkkkkkffffe...","....eefffkkfffffffee...."],{"a":"#10241a","b":"#4f9e43","c":"#8fd17c","d":"#c99b5c","e":"#8a5a36","f":"#dfa868","g":"#3b2a22","h":"#6b4430","i":"#f6ead2","j":"#fffdf7","k":"#f2d16b"}],"gswinter":[["........................","........................","............abbb........","...........acdddb.......","...........acddddb......","...........acdbbb.......","...........aca..........",".......eeeefcaee........","......effgffffgfe.......",".....efffgffffgffe......","....effffgffffgfffe.....","...eggggggggggggggge....","..efffgffffgffffghhhe...","..efffgffffgffffghhhe...",".effffgffhhhhhfhghhgge..",".egggggghhhihhhgggggge..",".effgffhhiiiiihhhhhgge..",".effgffhhiiiiihhhhhgge..",".effgffhiiiiiiihhhhgge..",".eggggghiiiiiiihggggge..",".efffffhijjjjjjhhhhgge..","..eeeeeekkkkkkkeeeeee...","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#8a5a36","d":"#d9483b","e":"#7a90c2","f":"#ffffff","g":"#9fc4ef","h":"#eef3f2","i":"#221a42","j":"#2f7590","k":"#1d1a22"}],"gszh":[["..........abba..........","..........abba..........","........bbabbabb........",".......bccccccccb.......",".....ddecfffffffbd......","....degeehhiieeeegd.....","...deeghhhhiieeejgjd....","..deeeghheeiieejjgggd...","..deehgheeeiijjjjgjgd...","..deehgeeeeiijjjjgjgd...","..deeegeejjiijjjjgjgd...","..deeegjjjjiijjjjgggd...","..deejgjjjjiijjgggggd...","...djjgjjjjiiggggggd....","....dggjjjjiigggggd.....",".....ddggggiigggdd......",".......bccccccccb.......",".......bcfffffffb.......","........dedeeded........","........djdjjdjd........","........dedeeded........","........djdjjdjd........",".........ddeedd.........","..........djjd.........."],{"a":"#3b2a22","b":"#8a5a36","c":"#ffd23f","d":"#5a3420","e":"#e8506c","f":"#dfa868","g":"#c96f6f","h":"#f4a7b9","i":"#f2d16b","j":"#d9483b"}],"gssafari":[["........................","........................",".......aaaaaaaaaa.......","......abbbcccbbbda......",".....abbcbbbdddddeaaa...",".....abbdddddddeeebbba..","..aaabbbbeeeeeebbddddea.",".abcccbbbbdbbbddddddeea.","abbbbbddddddeedddeeeea..",".adddddddeeefffgffhaa...","..aaaeeeeiiiiigiiiih....","....hiiiggigigiiiiih....","....hiiiigiggiiiiiih....","...hiiiiiigggiiiiiiih...","....hiiiiiigjiiiiiih....","....hkkkkkkgjkkkkkkh....","....hiiiiiigjiiiiiih....",".....hiiiiigjiiiiih.....","...hhhkkkkkgjkkkkkhhh...",".hhlllmmmmmgjllllnnnnhh.","hlllllllllngjnnnnnnnnooh",".hhnnnnnnnnnnnnoooooohh.","...hhhhhhhhhhhhhhhhhh...","........................"],{"a":"#10241a","b":"#8fd17c","c":"#b8e0a8","d":"#4f9e43","e":"#2f7a3a","f":"#ffd23f","g":"#5a3420","h":"#8a5a36","i":"#f2a03a","j":"#6b4430","k":"#cf7652","l":"#f6ead2","m":"#fffdf7","n":"#f2d16b","o":"#dfa868"}],"gsgoth":[["........abbbbbba........",".......abbbbbbbba.......","......abbbbccbbbba......",".....abbbbccccbbbba.....",".....abbbcccccdbbba.....","....abbbcccefdggbbfa....","....abbccccefggccbfa....","....abbccccefgcccbfa....","...abbbccchdhccccbffa...","...abbccchhhijccccffa...","...abbccdhiiijcccdffa...","...abbcdggiijcccdgffa...","...abbdggccefccdggffa...","...abbggcccefcdggcffa...","...abbffffffffffffffa...","...abbcccccefggcccffa...","...abbcccccefgccccffa...","...abbccccdefcccccffa...","...abbcccdgefcccccffa...","...abbccdggefccccdffa...","...abbcdggcefcccdgffa...","..abbbbbbbbbbbbbbbbbba..","..abfffffffffffffffffa..","...aaaaaaaaaaaaaaaaaa..."],{"a":"#221a42","b":"#9f9ca2","c":"#c9a6e8","d":"#ffffff","e":"#7a90c2","f":"#664669","g":"#6a3aa0","h":"#ffd23f","i":"#f2d16b","j":"#dfa868"}],"gsneon":[["...........a............","..........aba...........","........aacdcaaa........",".......aeeeeeeeea.......",".......cdaaaaaafc.......",".......cdaabbaafc.......",".......cdabbbbafc.......",".......cdaabbaafc.......","..aaaaacdaabbaafc.......",".abbbbbbdabbbbafc.......",".cdaaaaadaabbaafcaaaaa..",".cdaaaaadaaaaaabbbbbbba.",".cdaeagadaaaaaadaaaaafc.",".cdaeahadagaagadaaaaafc.",".cdaaaaadahaahadagaeafc.",".cdagaaadaaaaaadahaeafc.",".cdahaaadaeaaaadaaaaafc.",".cdaaaaadaeaaaadaeaaafc.",".cdaaaeadaaaaaadaeaaafc.",".cdaaaeadagaagadaaaaafc.",".cdaaaaadahaahadaaagafc.",".cdagaaadaaaaaadaaahafc.",".cdahaaadaaaaaadaaaaafc.","..cciccccccccccccccccc.."],{"a":"#221a42","b":"#ff5fa8","c":"#1d1a22","d":"#2f7590","e":"#a8e0da","f":"#17132e","g":"#ffd23f","h":"#f2d16b","i":"#8a5a36"}],"coins":[["..........aaaaa.........",".........aaaaaaa........","........aabbbbbaa.......",".......aabbcccbbaa......","......aabbcdcccbbaa.....",".....aabbcdcccccbbaa....",".....aabcdccbbcccbaa....",".....aabccccbbcccbaa....",".....aabccccbbcccbaa....",".....aabbcccbbccbbaa....","....aaaaaaccccaaaaaa....","...aabbbbbaccabbbbbaa...","..aabbcccbbaabbcccbbaa..",".aabbcdcccbabbcdcccbbaa.","aabbcdccccabbcdcccccbbaa","aabcdccbbcabcdccbbcccbaa","aabccccbbcabccccbbcccbaa","aabccccbbcabccccbbcccbaa","aabbcccbbcabbcccbbccbbaa",".aabbcccccbabbcccccbbaa.","..aabbcccbbaabbcccbbaa..","...aabbbbbaaaabbbbbaa...","....aaaaaaa..aaaaaaa....",".....aaaaa....aaaaa....."],{"a":"#8a5a36","b":"#f2a03a","c":"#ffd23f","d":"#ffffff"}]};
+const gsStk=s=>vegStickerOf(GS_STK[s.id||'classic'],2);
+const gsOpen=s=>!s.id||owns(s.id)||vgLvMine().l>=s.lv;
+const gsM=document.createElement('div');gsM.id='gsM';gsM.hidden=true;gsM.setAttribute('role','dialog');gsM.setAttribute('aria-label','Garden style');
+gsM.innerHTML='<div class="gssh"><button type="button" class="gsx mx" aria-label="Close">×</button><b class="gsnm"></b><div class="gspic"><canvas aria-hidden="true"></canvas><button type="button" class="gslv" hidden><i class="vglock"></i><span></span></button></div><div class="gsgr"></div></div>';
+document.body.appendChild(gsM);
+function openStyleCard(){if(visiting)return;vgClose();if(scene!=='garden')travelTo('garden');gsTry=null;const was=gsM.hidden;gsM.hidden=false;scrollFling=null;scrollSetY(0);gsPaint();if(was)gsPic();}
+function gsShut(){if(gsM.hidden)return;gsTry=null;gsM.hidden=true;}
+/* the picture: the part of the game's canvas round the house, one to one (same pixels, same size), every frame while the card is open */
+function gsPic(){if(gsM.hidden)return;requestAnimationFrame(gsPic);if(scene!=='garden')return;const box=gsM.querySelector('.gspic'),c=box.firstChild,k=cvs.width/cvs.getBoundingClientRect().width,w=Math.min(cvs.width,Math.ceil(box.clientWidth*k)),h=Math.min(cvs.height,Math.ceil(box.clientHeight*k));if(!(w>0&&h>0))return;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.width=w/k+'px';c.style.height=h/k+'px';}
+  const x=clamp(Math.round((VX+HC)*HD-w*.46),0,cvs.width-w),y=clamp((OY+HB-Math.max(0,camR)+28)*HD-h,0,cvs.height-h);c.getContext('2d').drawImage(cvs,x,y,w,h,0,0,w,h);}
+function gsPaint(){const live=gsty().id,cur=gsFind(live),lk=gsM.querySelector('.gslv'),gr=gsM.querySelector('.gsgr');
+  gsM.querySelector('.gsnm').textContent=cur.n;lk.hidden=gsOpen(cur);lk.querySelector('span').textContent='Level '+cur.lv;
+  gr.textContent='';GSTYLES.slice().sort((p,q)=>(p.lv||0)-(q.lv||0)).forEach(s=>{const b=document.createElement('button'),open=gsOpen(s);b.type='button';b.dataset.k=s.id||'classic';b.className='gsb'+(s.id===live?' here':'')+(open?'':' locked');
+    b.append(gsStk(s));if(!open){const i=document.createElement('i');i.className='vglock';b.append(i);}
+    b.setAttribute('aria-label',s.n+(open?'':', opens at level '+s.lv));b.setAttribute('aria-pressed',s.id===live?'true':'false');
+    b.onclick=()=>{if(s.id===gsty().id)return;gsTry=null;if(!gsUse(s.id)){gsTry=s.id;try{Sfx.click();}catch(e){}}hsPuff();gsPaint();};gr.append(b);});}
+gsM.querySelector('.gsx').onclick=gsShut;gsM.querySelector('.gslv').onclick=()=>{gsShut();openVegLevel();};
+gsM.addEventListener('click',e=>{if(e.target===gsM)gsShut();});
+addEventListener('keydown',e=>{if(e.key==='Escape')gsShut();});
+function gsUse(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||visiting||!gsOpen(s))return false;
+  if(s.id&&!owns(s.id))w.own.push(s.id);w.gt=s.id;w.gp='';saveWallet();return true;}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aStyle';b.type='button';b.textContent='Style';
   const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
-  b.onclick=()=>{a.classList.remove('show');gsArm=null;openStyleCard();};
+  b.onclick=()=>{a.classList.remove('show');openStyleCard();};
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
-window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
-  card:()=>openStyleCard(),buy:id=>gsBuy(id),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
+window.__gstyle={get:()=>gsty().id,worn:()=>wallet().gt||'',parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
+  card:()=>openStyleCard(),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
 
 /* Four more garden templates. Original Garden 72 pixel art, the same door and play footprints as Classic. */
 function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical','savanna'].includes(k);}

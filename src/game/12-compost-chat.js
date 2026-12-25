@@ -146,7 +146,8 @@ function renderChat(jump){
   chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
   const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
   if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Nothing said yet. Only this visit shows up here.';chatList.appendChild(e);}
-  chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
+  const lastIn=chatMem.filter(m=>!m.me).pop();
+  chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'')+(m===lastIn?' last':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
     const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);
