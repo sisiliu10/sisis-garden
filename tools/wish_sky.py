@@ -3,7 +3,7 @@ usage: python3 tools/wish_sky.py <her picture.png>     writes the two pictures (
 What moves in the game (stars, stardust, smoke, fireflies) is left out here and drawn by wishDraw()."""
 import base64, io, os, re, sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P, OX, OY, NX, NY = 9.75, -3, 3, 171, 96          # her picture's pixel size and where its grid starts
 a = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int); H, W = a.shape[:2]
@@ -26,38 +26,27 @@ while todo:
 def dot(im, x, y, w, h, c): im[y:y + h, x:x + w, :3] = hx(c)
 is_ = lambda im, c: (im[..., :3] == hx(c)).all(-1)
 
-# the wand in the garden's own style (Sisi, 24 Dec 2026: "naeher an dem Stil von unserem Garten", "I don't like it that it smiles"):
-# a crooked twig in the colours of the farm trees with their leaves, on top the star of the garden level, no face, no bow; Garden 72 colours
-K, CX, CY = 8, 98, 25
-def mask(fn):              # a shape drawn 8 times as big, then taken onto the grid
-    im = Image.new('L', (NX * K, NY * K)); fn(ImageDraw.Draw(im)); return np.asarray(im.resize((NX, NY), Image.BOX)) > 127
-def move(m, dx, dy): return np.roll(np.roll(m, dy, 0), dx, 1)
-def limb(pts, w0, w1):     # a branch: round brush along the points, thinner towards the end
-    def fn(d):
-        n = 60 * (len(pts) - 1)
-        for i in range(n + 1):
-            q = i / n * (len(pts) - 1); a = min(int(q), len(pts) - 2); q -= a; r = (w0 + (w1 - w0) * i / n) / 2 * K
-            x, y = [(pts[a][k] + (pts[a + 1][k] - pts[a][k]) * q + .5) * K for k in (0, 1)]; d.ellipse([x - r, y - r, x + r, y + r], fill=255)
-    return mask(fn)
-yy, xx = np.mgrid[:NY, :NX]; wand = np.zeros((NY, NX, 4), np.uint8)
-def put(m, c): wand[m] = hx(c) + (255,)
-def outlined(m, c, ink='2a2430'): put((move(m, 1, 0) | move(m, -1, 0) | move(m, 0, 1) | move(m, 0, -1)) & ~m, ink); put(m, c)
-twig = limb([(74, 70), (78, 63), (81, 58), (87, 50), (90, 43), (96, 34)], 4.8, 3.6) | limb([(82, 57), (77, 52), (76, 49)], 3, 2) | limb([(88, 48), (94, 47), (97, 45)], 3, 2)
-outlined(twig, '8a5a36'); put(twig & ~move(twig, 1, 1), 'a06c48'); put(twig & ~move(twig, -1, -1), '6b4430')
-for x, y in ((80, 61), (85, 53), (90, 45), (77, 66)): dot(wand, x, y, 1, 2, '6b4430')
-LEAF = {'up': ['...ll.', '.lllgg', 'lllggg', 'llggd.', '.gd...'], 'out': ['.lll..', 'llllgg', 'gggggd', '.gddd.']}
-def leaf(x, y, kind, flip=False):
-    rows = [r[::-1] if flip else r for r in LEAF[kind]]; m = np.zeros((NY, NX), bool)
-    for j, r in enumerate(rows):
-        for i, ch in enumerate(r): m[y + j, x + i] = ch != '.'
-    outlined(m, '5c9a3c', '1f5a2e')
-    for j, r in enumerate(rows):
-        for i, ch in enumerate(r):
-            if ch != '.': dot(wand, x + i, y + j, 1, 1, {'l': '84bc52', 'g': '5c9a3c', 'd': '4a7a32'}[ch])
-leaf(75, 44, 'up'); leaf(70, 48, 'out', True); leaf(97, 41, 'up'); leaf(99, 46, 'out')
-st = mask(lambda d: d.polygon([((CX + .5 + q * np.sin(t)) * K, (CY + 2 - q * np.cos(t)) * K) for t, q in ((np.pi / 5 * i, 8 if i % 2 else 15.6) for i in range(10))], fill=255))
-outlined(st, 'f2d16b'); put(st & ~move(st, -2, -1) & (xx > CX - 3) & (yy > CY - 12), 'dfa868'); put(st & ~move(st, 0, -2) & (yy > CY + 3), 'dfa868')
-dot(wand, CX - 2, CY - 8, 2, 4, 'fffdf7'); dot(wand, CX - 3, CY - 4, 1, 1, 'fffdf7'); dot(wand, CX - 10, CY - 3, 3, 1, 'fffdf7')
+# the wand: the small one with the dot for a mouth from the first card (Sisi, 25 Dec 2026, over the redrawn ones and the twig), pixel for
+# pixel, only its bow is out ("doesn't fit the vibe and is too big"); Garden 72 colours
+WAND = ['...............................#', '..............................#y#', '.............................#yly#',
+    '.............................#yly#', '........................#####yylyy#####', '.......................#yyllllyyyyyyyoo#',
+    '........................#yyyyyyyyyyyoo#', '.........................#yyykyyykyoo#', '..........................#yykyyykyo#',
+    '..........................#ypyykyypo#', '..........................#yyyyyyyyy#', '.........................#yyyyyyyyyyo#',
+    '.........................#yyyyy#oyyyo#', '.........................#yyy##.##oyy#', '........................#yy##.....##oo#',
+    '.......................#wwwv#.......##', '......................#wwwv#', '.....................#wwwv#',
+    '....................#vvvv#', '...................#vvvd#', '..................#vvvd#',
+    '.................#wwwd#', '................#wwwv#', '...............#wwwv#',
+    '..............#vvvv#', '.............#vvvd#', '............#vvvd#',
+    '...........#wwwd#', '..........#wwwv#', '.........#wwwv#',
+    '........#vvvv#', '.......#vvvd#', '......#vvvd#',
+    '.....#wwwd#', '....#wwwv#', '..##wwwv#',
+    '.#llyyv#', '.#yyyy#', '.#yyys#',
+    '.#ysss#', '..####']
+INK = {'#': '17132e', 'y': 'ffd23f', 'l': 'f2d16b', 'o': 'f2a03a', 's': 'dfa868', 'k': '2a2430', 'p': 'f4a7b9', 'w': 'fffdf7', 'v': 'c9a6e8', 'd': '6a3aa0'}
+wand = np.zeros((NY, NX, 4), np.uint8)
+for j, r in enumerate(WAND):
+    for i, ch in enumerate(r):
+        if ch != '.': wand[18 + j, 64 + i] = hx(INK[ch]) + (255,)
 
 # the night: hills, firs, cottage; the sky is one calm colour
 LAND = ['201344', '363a8c', '2a3b7e', '0f3f68', '06303c', '062a38', '04202c', '0a5048', '1d6a4c', '37864f', '27061f', 'e8583a', 'c24a36', '8c2c30', 'd8a894', 'a5757a', 'c09088', 'ffe680', 'f2a02c', '7a3c30', '4a1c2c', '995040']
