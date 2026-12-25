@@ -10,6 +10,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
 - Test "friend online".
 
+## 25 Dec 2026, 11:35: Koi-Teich im Chinese Courtyard
+- Sisi hat aus fünf Teich-Entwürfen den Koi-Teich gewählt, "bitte bei Chinese courtyard garden". Dort jetzt türkises Wasser, schmales Sandufer statt grauer Steine, drei Seerosen und fünf Koi, die langsam ihre Runden schwimmen; beim Angeln kommt einer zum Schwimmer.
+- Annahme: Der Teich im normalen Garten und in den anderen Stilen bleibt, wie er ist. Steg, Laternen, Größe und Angeln unverändert.
+
 ## 25 Dec 2026, a nicer little elephant (Safari style)
 - Sisi: "Kannst du Elefanten nicer gestalten". Redrawn round (`svBuddy`, colours `SV_EL`): big head and ear, curled trunk, toes, cloth with a gold hem, outline like the other Safari things; walking, asleep and ridden. You sit on the cloth behind the ear.
 
