@@ -1,4 +1,4 @@
-/*63a553702d*/
+/*772025465c*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -53,7 +53,7 @@ bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick(); updateAlpaca(d
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }
-function isWater(x,y){if(poolIce())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
+function isWater(x,y){if(poolIce()||poolOff())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
 function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
 av.hop={t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
 for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
