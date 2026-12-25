@@ -44,7 +44,8 @@ function smFindDraw(f,t){smShade(f.x,f.y,6,1);smThing(f.k,f.x,f.y);
 let smForge=null;   // {n: strokes so far, hit: when the last one fell}
 function smPuff(x,y,n,w){for(let i=0;i<n;i++)wdParts.push({kind:'puff',x:x+(Math.random()-.5)*w,y:y+(Math.random()-.5)*20,vx:(Math.random()-.5)*26,vy:-8-Math.random()*12,age:0,life:.5+Math.random()*.4});}
 function smClang(big){try{crTone(big?1180:940,big?1120:880,.22,.05,'triangle');crTone(2350,2200,.12,.018,'sine');crTone(180,90,.06,.05,'square');}catch(e){}}
-function smGo(){if(!smBuilt()){wdGo(...SM_STAND,smPut);return;}
+function smGo(){if(riding)rdOff();   /* building and forging happen on foot, Mochi waits */
+  if(!smBuilt()){wdGo(...SM_STAND,smPut);return;}
   if(smForge&&Math.hypot(av.x-SM_STAND[0],av.y-SM_STAND[1])<5){smStrike();return;}
   wdGo(...SM_STAND,smStart);}
 // everything in your basket that is still missing goes in at once

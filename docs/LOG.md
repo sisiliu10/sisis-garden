@@ -4,11 +4,22 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (wartet auf Sisis Live)
+## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (live)
 - Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
 - Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, der nächste weckt ihn.
 - Sisi: "Das Z Z Z z sieht aber noch nich gut aus". Neue weiße Z, die größer werden und sich nie überlappen.
 - Annahmen: gekaufte Betten bleiben, sie sehen nur neu aus (Pillow = Cosy bed, Basket = Tent, Cloud = Cloud bed, Royal = Royal tent), Preise wie vorher; ein Nickerchen dauert drei Minuten.
+
+## 25 Dec 2026, nachts: Rain Catch wohnt im Eimer (live)
+- Sisi: "wenn man auf eimer klickt öffnet sich das Spiel", "Und aus Arcade dann raus". Eimer am Steg antippen, du läufst hin, Rain Catch geht auf; das × führt zurück in den Garten. Ab und zu fällt ein Tropfen hinein, als Hinweis ohne Worte. Spielt ein Freund gerade, blinkt dort der grüne Punkt aus der Arcade.
+- In der Arcade stehen noch elf Automaten; das Ei steht auf dem Platz von Rain Catch, die letzte Reihe hat zwei (links und rechts).
+- Die Fische sind vom Eimer zum Grill umgezogen: ein Fenster statt zwei, Aquarium mit allen Arten, Antippen grillt.
+- Annahmen: Rekorde und Münzen von Rain Catch bleiben, wie sie waren; auch Besucher dürfen am Eimer spielen.
+
+## 25 Dec 2026, nachts: Mit Mochi durch den Wald reiten (live)
+- Wunsch von André ("mit meinem Alpaka ausreiten, Sachen erkunden, evtl. mit kleinen Games"), Sisi: "In den Wald einbauen", dann "Yes" zu allen drei Funden im Wechsel. Auf Mochi steht im Garten statt der Tulpe der Knopf "Ride out", der direkt in den Wald führt. Dort tippst du auf dich zum Absteigen und auf Mochi zum Aufsteigen; Freunde sehen dich reiten.
+- Pro Ausritt ein Fund: Mochi wittert eine Waldpflanze (Glockenblumen, Farn, Mondpilze, die nachts leuchten), die du auf deiner Wiese pflanzen kannst; ein Fuchs rennt mit einem Münzbeutel davon; ein Entchen reitet mit nach Hause und schwimmt einen Tag auf deinem Teich.
+- Annahmen: höchstens drei Funde am Tag; Fuchsbeutel 8 Münzen plus bis zu 10 verlorene, Entchen 5; außerhalb des Waldes ist Mochi immer wieder zu Hause; die Liane geht nur zu Fuß.
 
 ## 25 Dec 2026, nachts: eine Schmiede im Waldcamp
 - Andrés Wunsch ("Schmiede etc. bauen können um z.B. Speere zu machen"), Sisi: "In den Wald einbauen" und "Ja, mit Selberbauen". Im Wald liegen Stöcke und Steine, man läuft drüber und hat sie im Korb. 6 und 6 bauen die Schmiede neben dem Lagerfeuer, Stück für Stück.

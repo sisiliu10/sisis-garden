@@ -1,4 +1,4 @@
-/*710e26721e*/
+/*7133a84fab*/
 
 
 
@@ -45,14 +45,14 @@ const wdDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function wdClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));const m=o.m&&typeof o.m==='object'?o.m:{};
 return {m:{boar:n(m.boar,9999),rabbit:n(m.rabbit,9999)},b:n(o.b,99999),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',
 sp:n(o.sp,WD_SPEARS),bu:WD_BUSH.map((_,i)=>Array.isArray(o.bu)&&o.bu[i]?1:0),v:n(o.v,1e9),
-st:n(o.st,999),sn:n(o.sn,999),ss:n(o.ss,SM_NEED),sg:n(o.sg,SM_NEED),fs:n(o.fs,99),fd:n(o.fd,SM_DAY)};}
+st:n(o.st,999),sn:n(o.sn,999),ss:n(o.ss,SM_NEED),sg:n(o.sg,SM_NEED),fs:n(o.fs,99),fd:n(o.fd,SM_DAY),rd:n(o.rd,3)};}
 let wdMe=null;
 const wdKey=()=>'garden-forest-'+(myId||'me');
 function wdBag(){
 if(!wdMe){try{wdMe=wdClean(JSON.parse(localStorage.getItem(wdKey())));}catch(e){wdMe=wdClean(null);}
 if(window.__forest&&myId)window.__forest.load().then(d=>{if(!d)return;const s=wdClean(d);
 if(s.v>wdMe.v){wdMe=s;try{localStorage.setItem(wdKey(),JSON.stringify(s));}catch(e){}}else if(wdMe.v>s.v)window.__forest.save(wdMe);}).catch(()=>{});}
-if(wdMe.d!==wdDay()){wdMe.d=wdDay();wdMe.sp=0;wdMe.fd=0;wdMe.bu=WD_BUSH.map(()=>0);}
+if(wdMe.d!==wdDay()){wdMe.d=wdDay();wdMe.sp=0;wdMe.fd=0;wdMe.rd=0;wdMe.bu=WD_BUSH.map(()=>0);}
 return wdMe;
 }
 function wdSave(){const b=wdBag();b.v++;try{localStorage.setItem(wdKey(),JSON.stringify(b));}catch(e){}if(window.__forest&&myId)window.__forest.save(b);}
@@ -67,6 +67,7 @@ if(scene!=='house')enterHouse();
 hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;wdSw=null;av.kh=0;
 av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;wdBrowse=false;setPrompt(null);
 wdBag();wdWorld();wdBirdsInit();smithEnter();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
+rdStart();
 }
 function exitForest(){
 wdSpear=null;wdAnimals=[];wdSw=null;av.kh=0;exitHouse();
@@ -223,7 +224,8 @@ const wdVineEnd=a=>[WD_PV.x+Math.sin(a)*WD_L,WD_PV.y+Math.cos(a)*WD_L];
 const wdHang=a=>WD_VG-(WD_PV.y+Math.cos(a)*WD_L)-29;
 const wdSideOf=(x,y)=>y>wdStreamY(x)?0:1;
 function wdSwingGo(){if(wdSw)return;const sd=wdSideOf(av.x,av.y);wdGo(WD_VX[sd],WD_VG,()=>wdSwingStart(sd));}
-function wdSwingStart(sd){if(wdSw)return;for(const k in keys)keys[k]=false;
+function wdSwingStart(sd){if(wdSw)return;if(riding)rdOff();
+for(const k in keys)keys[k]=false;
 av.target=null;av.moving=false;av.back=false;av.run=false;av.x=WD_VX[sd];av.y=WD_VG;wdSw={sd,ph:'reach',t:0,a0:wdVine.a,kick:0};setPrompt(null);lastPres='';}
 function wdSwingUpdate(dt){
 const s=wdSw,A=s?(s.sd?1:-1)*WD_TH:0;
@@ -310,6 +312,9 @@ function forestPointer(lx,ly){
 if(wdSw)return;
 if(smForge&&smithIn(lx,ly)){smGo();return;}
 const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
+if(riding&&Math.abs(lx-av.x)<14&&ly>av.y-36&&ly<av.y+4){rdOff();return;}
+if(rdM&&!riding&&Math.abs(lx-rdM.x)<14&&ly>rdM.y-32&&ly<rdM.y+4){wdGo(rdM.x,rdM.y,rdUp);return;}
+if(rdTap(lx,ly))return;
 if(elfTap(lx,ly))return;
 const fd=smFindAt(lx,ly);if(fd){wdGo(fd.x,fd.y);return;}
 if(townTap('forest',lx,ly))return;
@@ -332,7 +337,7 @@ if(a)wdAim(a);
 function forestUpdate(dt,t){
 wdSteerTick(dt);
 if(av.y>WD_H+1){exitForest();return;}
-wdSwingUpdate(dt);elfTick();
+wdSwingUpdate(dt);rdTick(dt);elfTick();
 houseNear=null;
 if(wdSw)setPrompt(null);
 else{let bd=1e9;for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -838,11 +843,11 @@ function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=n
 const x=Math.round(wdMark.x),y=Math.round(wdMark.y),k=3+(Math.floor(t*4)%2);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const cx=x+a*(k+2),cy=y+b*k;R(a<0?cx:cx-1,cy,2,1,'#f6ead2');R(cx,b<0?cy:cy-1,1,2,'#f6ead2');});}
 
 let wdOutA=null,wdOutB=null,wdOutC=null,wdOutM=null;
-function wdOutline(o){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
+function wdOutline(o,ride){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
 const T=w.T.filter(q=>q.y>av.y&&q.k!=='stump'&&q.y-WD_KIND[q.k].up(q.h)-6<ay&&Math.abs(q.x-ax)<WD_KIND[q.k].hw(q.h)+16);if(!T.length&&ay<WD_H-90)return;
 if(!wdOutA)[wdOutA,wdOutB,wdOutC]=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=CW0;c.height=CH0;return c.getContext('2d');});
 const [A,B,C]=[wdOutA,wdOutB,wdOutC],clr=c=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW0,CH0);};[A,B,C].forEach(clr);
-A.setTransform(1,0,0,1,-ox,-oy);drawAvatar(A,ax,ay,me().look,Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
+A.setTransform(1,0,0,1,-ox,-oy);if(ride){const k=X;X=A;try{rdMe(o.t);}finally{X=k;}}else drawAvatar(A,ax,ay,me().look,Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
 [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>B.drawImage(A.canvas,a,b));B.globalCompositeOperation='source-in';B.fillStyle='#f6ead2';B.fillRect(0,0,CW0,CH0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,0,0);
 if(!wdOutM){wdOutM=document.createElement('canvas');wdOutM.width=CW0;wdOutM.height=CH0;const m=wdOutM.getContext('2d');for(let y=0;y<CH0;y++)for(let x=y&1;x<CW0;x+=2)m.fillRect(x,y,1,1);}
 A.globalCompositeOperation='destination-in';A.drawImage(wdOutM,0,0);B.globalCompositeOperation='source-over';B.drawImage(A.canvas,0,0);
@@ -869,6 +874,7 @@ if(nt<.6)wdBirds.forEach(b=>list.push({y:b.y,d:()=>drawWdBird(b,nt4)}));
 townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));
 smithItems(t).forEach(o=>list.push(o));
 caveItems(t,nb).forEach(o=>list.push(o));
+rdItems(t).forEach(o=>list.push(o));
 elfItems(t,nb).forEach(o=>list.push(o));
 wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
 
@@ -880,9 +886,12 @@ if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
 drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
 else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
 outO={pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn};
-list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,outO)});}
+if(riding)list.push({y:av.y,d:()=>rdMe(t)});
+else list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,outO)});}
 inF.forEach(p=>{
 if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
+if(p.rm)list.push({y:p.rm[1],d:()=>drawAlpaca(p.rm[0],p.rm[1],p.rm[2],0,t)});
+if(p.ride){list.push({y:p.y,d:()=>drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,p.look,p.moving,t,null,null,p.rdk)});return;}
 list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})});});
 list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 if(wdSpear)drawSpear(wdSpear);
@@ -891,10 +900,10 @@ if(q.kind==='smith'||q.kind==='spark')smithPart(q);
 if(q.kind==='puff')RD(x-1,y-1,3,3,'#ffffff',1-k);
 if(q.kind==='berry')R(x,y,2,2,'#d9483b');
 if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
-g.drawImage(L.fg,-WD_MX,-WD_M);
+g.drawImage(L.fg,-WD_MX,-WD_M);rdOver();
 g.restore();
 wdNight(t,nt);
-g.save();g.translate(RX,RY);if(outO)wdOutline(outO);wdMarkDraw(t);if(!wdHush())smithTop();g.restore();
+g.save();g.translate(RX,RY);if(outO)wdOutline(outO,riding);wdMarkDraw(t);if(!wdHush())smithTop();g.restore();
 if(winterOn())drawFlakes(t,2,.7,true);
 }
 
