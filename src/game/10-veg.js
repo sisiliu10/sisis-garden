@@ -537,9 +537,10 @@ function drawVegSoil(t){
         /* no dark sprouts on empty lots (Sisi: "keine komischen Striche") */
         if(i%3===0&&!wfl)R(a-1,b-1,2,2,i%2?'#fffdf7':'#f2d16b');
       }
-      if(k===nb&&!visiting)for(const a of [x+3,x+VBW-5])for(const b of [y+6,y+VBH-4]){
+      if(k===nb&&!visiting&&fldLot()!==k)for(const a of [x+3,x+VBW-5])for(const b of [y+6,y+VBH-4]){
         R(a,b-5,2,6,'#8a5a36');R(a,b-5,2,2,'#dab78c');
       }
+      if(!visiting)fldSoil(k,x,y);   /* the plough (10-field.js) */
       return;
     }
     if(gsty().city){
@@ -719,7 +720,7 @@ function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=
       L.push({y:b,d:()=>daLamp(a,b,22,t)});
     }
   }
-  if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
+  if(!visiting&&vgBeds()<VBEDS.length&&fldLot()<0){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   {const now=performance.now();vgHoles=vgHoles.filter(h=>now-h.t<1400);vgHoles.forEach(h=>L.push({y:h.y-3,d:()=>{const k=(now-h.t)/1400,rx=k<.6?5:k<.85?4:3;ell(h.x,h.y,rx,2,'#6b4430');ell(h.x,h.y+1,rx-1,1,'#5a3420');R(h.x-rx+1,h.y-2,2*rx-1,1,'#bc966c');}}));}   /* the little hole it came out of */
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>vgPull&&vgPull.i===i&&(vgPull.ph==='pull'||vgPull.ph==='snap')&&!visiting?vgPullCrop(i,q):sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});
@@ -775,6 +776,7 @@ const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vg
 const farmFenceBlocked=(x,y)=>y>948&&y<962&&(x>3&&x<109||x>131&&x<238);
 const vgLotBlocked=(x,y)=>{const nb=vgBeds();if(visiting||nb>=VBEDS.length)return false;const P=vgBedRect(nb),sy=P.y0+(VBH>>1)+12;
   return Math.abs(x-P.x0-(VBW>>1))<13&&y>sy-4&&y<sy+3||[P.x0+4,P.x0+VBW-4].some(a=>Math.abs(x-a)<3)&&[P.y0+6,P.y0+VBH-4].some(b=>Math.abs(y-b)<3);};
+let vgRim=0;   /* how much of a bed's left and right rim does not count (rigSolid, 10-car.js) */
 const vegBlocked=(x,y)=>{
   if(farmFenceBlocked(x,y)||vgLotBlocked(x,y))return true;
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
@@ -782,7 +784,7 @@ const vegBlocked=(x,y)=>{
   if(BARN_ON&&Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */
   for(let k=0;k<vgBeds();k++){
     const b=VBEDS[k];
-    if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;
+    if(x>b.x0-2+vgRim&&x<b.x1+2-vgRim&&y>b.y0-1&&y<b.y1+2)return true;
   }
   return (VBUSH_ON&&Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<14&&y>VCRATE.y-20&&y<VCRATE.y+3||
@@ -1024,16 +1026,17 @@ function openVegSeeds(sel){
       const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
       const lk=document.createElement('i');lk.className='vglock';
       b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
-    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed*cnt;b.dataset.k=v.k;
-    const cost=free?0:v.seed*cnt;
-    b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms));
+    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());const many=drive&&drive.tr&&!free?Math.min(cnt,Math.floor(coins/v.seed)):cnt;   /* the seeder sows as many as the coins are enough for (10-field.js) */
+    b.disabled=!free&&(!many||coins<v.seed*many);b.dataset.k=v.k;
+    const cost=free?0:v.seed*(many||cnt);
+    b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+(many||cnt)+' plots':''))+', grows in '+vgTime(v.ms));
     b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
     const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
     const meta=document.createElement('span');meta.className='vgmeta';const clk=document.createElement('i');clk.className='vgclock';meta.append(clk,vgTime(v.ms));
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
     b.append(win,pgEl('b','vgnm',v.n),info);
-    b.title='Sells for '+v.sell;b.onclick=()=>{let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
+    b.title='Sells for '+v.sell;b.onclick=()=>{if(drive&&drive.tr){vgClose();fldSow(plots.slice(0,many),v.k);return;}let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   box.scrollTop=0;vgM.classList.add('show');requestAnimationFrame(()=>{vgSnapPad(box);box.scrollTop=0;});}
 /* the seed list rests on whole rows only: a little room after the last row so every row can come to rest right under the
@@ -1067,9 +1070,9 @@ function openVegCrate(){
 function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent='Garden bed '+(k+1)+' of '+VBEDS.length;box.textContent='';box.className='vegl seeds';
   const b=document.createElement('button');b.type='button';b.className='vegs';b.dataset.k='build';b.disabled=wallet().n<c;
-  const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','','Build it'),pgEl('span','','Six more plots, yours for good'));
+  const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',drive&&drive.tr?'Plough it':'Build it'),pgEl('span','','Six more plots, yours for good'));
   const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(c)));pr.firstChild.className='ci';
-  b.append(vegIcon('lettuce'),tx,pr);b.onclick=()=>{if(vgBuild(k))vgClose();};box.appendChild(b);
+  b.append(vegIcon('lettuce'),tx,pr);b.onclick=()=>{if(drive&&drive.tr){vgClose();fldPlough(k);return;}if(vgBuild(k))vgClose();};box.appendChild(b);
   vgM.querySelector('#vegN').textContent=wallet().n<c?'You need '+(c-wallet().n)+' more coins. Sell from the crate to save up.':'More beds, more harvest.';
   vgM.classList.add('show');}
 function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
