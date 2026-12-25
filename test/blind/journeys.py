@@ -1166,12 +1166,60 @@ def bee_flight(pw, chk, device):
         chk("the tenth drop fills the jar: the honey rush starts", wait_text_fn(pg, lambda: B()["rush"] > 0, 1500), str(B()))
         pg.wait_for_timeout(3000)
         chk("in the rush nothing stops the bee, flowers count two", B()["ph"] == "fly" and B()["score"] > B()["n"] > 0, str(B()))
+        for _ in range(60):   # keep it in the air until the rush is over
+            if B()["rush"] == 0: break
+            if B()["y"] > B()["h"] * .55:
+                if c.mobile: pg.touchscreen.tap(vp["width"] / 2, vp["height"] * .6)
+                else: pg.keyboard.press("Space")
+            pg.wait_for_timeout(80)
+        chk("the rush ends with the bee still flying", B()["rush"] == 0 and B()["ph"] == "fly", str(B()))
+        pg.evaluate("()=>window.__beeWall()")
+        chk("without the rush, flying into a flower ends the round", wait_text_fn(pg, lambda: B()["ph"] == "fall", 1500), str(B()))
         chk("letting go: it falls, and the card says Again", wait_text_fn(pg, lambda: B()["st"] == "over", 12000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(B()))
         chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(B()["score"]))
         pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
         chk("Again starts at zero", wait_text_fn(pg, lambda: B()["st"] == "play" and B()["score"] == 0, 3000))
         c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
         chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
+# --- Office Crush: a week at the office on the whole screen (Sisi, 25 Dec 2026) ----------
+def office_crush(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    C = lambda o=None: pg.evaluate("o=>window.__crush(o)", o)
+    vp = pg.viewport_size
+    def hold(on):
+        if c.mobile: pg.locator("#arcCv").dispatch_event("pointerdown" if on else "pointerup", {"clientX": vp["width"] / 2, "clientY": vp["height"] * .8, "bubbles": True})
+        else: (pg.keyboard.down if on else pg.keyboard.up)("Space")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the view follows you, let it settle
+        c.point(*pg.evaluate("()=>window.__arcSpot('crush')"))
+        chk(("tap" if c.mobile else "click") + " the Office Crush machine: the game opens", wait_text_fn(pg, lambda: C()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box()
+        chk("the office fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        pg.wait_for_timeout(1100); c.press(pg.locator("#arcGo"))
+        chk("Kiss starts Monday with three hearts", wait_text_fn(pg, lambda: C()["st"] == "play", 3000) and C()["say"] == "Monday" and C()["lives"] == 3, str(C()))
+        C({"boss": {"st": "phone", "tt": 30}}); pg.wait_for_timeout(1700)
+        chk("the first time a word tells you what to do", C()["say"] == "Hold to kiss!", str(C()))
+        hold(True); pg.wait_for_timeout(1500)
+        chk("holding: they kiss, points come", C()["score"] > 0 and C()["love"] > 5, str(C()))
+        C({"love": 97}); chk("a full meter: Love Rush", wait_text_fn(pg, lambda: C()["rush"] > 0, 2500), str(C()))
+        C({"boss": {"st": "watch", "tt": 9}}); pg.wait_for_timeout(500)
+        chk("in the rush nobody minds", C()["lives"] == 3 and C()["lean"] == 1, str(C()))
+        C({"rush": 0, "love": 50, "boss": {"st": "watch", "tt": 9}})
+        chk("seen by the boss: one heart gone, the round goes on", wait_text_fn(pg, lambda: C()["lives"] == 2, 2000) and C()["st"] == "play", str(C()))
+        hold(False); pg.wait_for_timeout(1500); n = C()["lives"]
+        C({"boss": {"st": "watch", "tt": 5}}); pg.wait_for_timeout(500)
+        chk("letting go: back to work, nobody catches you", C()["lives"] == n and C()["lean"] == 0, str(C()))
+        C({"dt": 21.9}); chk("after five o'clock comes Tuesday", wait_text_fn(pg, lambda: C()["day"] == 1, 2500), str(C()))
+        C({"lives": 1, "grace": 0, "boss": {"st": "watch", "tt": 30}}); hold(True)
+        chk("the last heart: the card says Again", wait_text_fn(pg, lambda: C()["st"] == "over", 6000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(C()))
+        hold(False); chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(C()["score"]))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")))
     finally:
         c.close()
 
@@ -1932,6 +1980,26 @@ def likes(pw, chk, device):
         c.close()
 
 
+# --- the friend book says when a friend was last online (Sisi, 25 Dec 2026) ---
+def friend_online(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    # André was here 3 days ago
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const d=v['gardens/uid-andre'].data;d.seen=d.saved=Date.now()-3*864e5;"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        c.press(c.btn("Friends")); pg.wait_for_timeout(900)
+        him = pg.locator("#glist .apol", has_text="André")
+        chk("under a friend's name: when he was last online", him.locator(".pst").inner_text() == "3 days ago", him.inner_text())
+        chk("the line isn't cut off", him.evaluate("e=>e.querySelector('.pst').getBoundingClientRect().width<=e.getBoundingClientRect().width+1"))
+        c.press(him); pg.wait_for_timeout(700)
+        t = pg.locator("#fbPageBox .tix", has_text=re.compile("last online", re.I))
+        chk("his page says it too", t.count() == 1 and "3 days ago" in t.inner_text())
+    finally:
+        c.close()
+
+
 # --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
 def friend_hearts(pw, chk, device):
     import json
@@ -2027,6 +2095,8 @@ JOURNEYS = [
     ("P friend gift", friend_gift, PHONE),
     ("D friend letter", friend_letter, DESKTOP),
     ("P friend letter", friend_letter, PHONE),
+    ("D friend online", friend_online, DESKTOP),
+    ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
@@ -2078,6 +2148,8 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("D office crush", office_crush, DESKTOP),
+    ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
