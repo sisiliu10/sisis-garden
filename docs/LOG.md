@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: sechs eigene Tiere
+- Andrés Wunsch "Würde gerne mehr Tiere haben können", Sisi: "Pls implement this", dann "Yes" zu allen sechs Entwürfen. Im Garten-Katalog gibt es das Kapitel "Animals": Puppy 400, Cat 350, Hen 500 (mit Küken), Bunny 300, Lamb 800, Hedgehog 250.
+- Der Welpe läuft dir nach, die Katze döst und setzt sich zu dir, der Igel schläft am Tag. Antippen: Hüpfer und Herz. Halten und ziehen: dort wohnt es, oder ab in die Store-Kiste.
+- Geschenke liegen neben dem Tier: 5 Münzen, 1 Ei (neu, bringt 10) oder 2 Beeren am Tag, 3 Wolle oder ein freier Samen alle drei Tage. Freunde sehen und streicheln die Tiere, die Geschenke sind nur für dich.
+- Annahmen: höchstens zwei Tiere draußen, sonst wird es voll; kommt ein drittes, geht das älteste in die Kiste. Preise und Geschenke sind mein Vorschlag, Sisi hat sie auf dem Auswahlbild gesehen. Die alte Katze aus der 7-Tage-Serie bleibt, wie sie ist.
+
 ## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
 - Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
 - Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
