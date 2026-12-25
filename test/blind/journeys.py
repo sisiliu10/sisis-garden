@@ -256,7 +256,7 @@ def menu_and_cottage(pw, chk, device):
         chk("Arcade has Sun & Rain", "coop" in cabs)
         opened = False
         if got:
-            pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
+            pg.evaluate("()=>window.__arcAt(71,300)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you
             c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
             opened = wait_seen(pg, c.btn("Online"), 15000)   # the hall is taller since 12 Dec: a longer walk
         chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
@@ -4317,7 +4317,7 @@ def sun_rain(pw, chk, device):
     put = lambda k, a, b: pg.evaluate("([k,a,b])=>window.__coopPut(k,a,b)", [k, a, b])
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        goto_arcade(c); pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)
+        goto_arcade(c); pg.evaluate("()=>window.__arcAt(71,300)"); pg.wait_for_timeout(900)
         c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
         chk("the machine opens Sun & Rain with its name", wait_seen(pg, c.btn("Alone"), 15000) and seen(pg.locator("#coT")))
         bb = pg.locator("#coCv").bounding_box(); vp = pg.viewport_size
@@ -4360,7 +4360,7 @@ def sun_rain_two(pw, chk, device):
     def go(p):
         p.bring_to_front()
         p.evaluate("()=>window.__scene('arcade')"); p.wait_for_timeout(1500)
-        p.evaluate("()=>window.__arcAt(106,178)"); p.wait_for_timeout(900)
+        p.evaluate("()=>window.__arcAt(71,300)"); p.wait_for_timeout(900)
         p.mouse.click(*p.evaluate("()=>window.__arcSpot('coop')")); return wait_seen(p, p.get_by_role("button", name="Alone"), 15000)
     try:
         a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)

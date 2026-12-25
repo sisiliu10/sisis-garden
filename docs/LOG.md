@@ -11,6 +11,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - "sofa doesn't really fit the vibe with the plant": beide weg, dafür eine Holzbank (drei Plätze wie bisher) und ein Popcornwagen.
 - "irgendwas stört mich noch": die Streifen und Lichterketten in jeder Reihe wirkten wie ein Regal. Aus vier Variationen gewählt: "Versetzt". Helle Wiese, jeder Automat auf seinem Sandfleck, mittlere Reihe tiefer, eine Lichterkette, EXIT als Wegweiser zur Seite, Büsche unten. Schlichte Einheitsautomaten wollte sie nicht ("finde das jetzige schon am besten").
 - Annahmen: es bleibt dort immer Abend, auch im Winter; der Weg hinaus ist ein Schild EXIT.
+
 ## 25 Dec 2026, abends: schneller ernten
 - Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
 - Neu: seitlich über reife Pflanzen wischen erntet alle auf einmal, wie beim Säen. Hoch und runter scrollt weiter.
