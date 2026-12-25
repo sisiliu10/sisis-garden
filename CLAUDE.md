@@ -241,7 +241,7 @@ login: Supabase. Email: Resend.
   picture fills the screen, buttons/texts/cards move in by `--sat`/`--sab` (JS: `SAT`/`SAB`, `01-core.js`). Anything new fixed to
   the top or bottom goes into the `html.edge` list at the end of `style.css`. Never a coloured frame round the game.
 - Avatar (`08-garden.js`, Sisi 20 Dec 2026): a new avatar must pick "Girl" or "Boy" (`wBody`, `bodyLook`, `look.g`) before "Into the garden"; the pick sets hair and clothes that fit, all changeable after. The first sheet (Sisi, 24 Dec 2026: simpler onboarding, `#creator.crfirst`) shows only Girl/Boy, name and the way in; mirror, tabs and skin wait in the wardrobe. The first round's free radish is sown by the first plot tap (no seed card) and is ripe in 20 s.
-- Side view (`drawAvatarSide`, Sisi 25 Dec 2026: "nicht so süß"): same big eye with glint, blush and body width as the front, no ink lines inside the body; `frame` 1/2 = step, `hold` = carries something, `noArms` = hug. Any new hair, top or hat must be drawn there too.
+- Side view (`drawAvatarSide`, Sisi 25 Dec 2026: "nicht so süß", "noch besser"): turned halfway, so both eyes stay in sight (the far one narrow); face, neckline and arms as from the front, only shifted; round hair, no ink lines inside the body. `frame` 1/2 = step, `hold` = carries something, `kiss` = lips to the front, `noArms` = hug. Any new hair, top or hat must be drawn there too.
 - Login (`src/bridge.js`): one email field, "Email me a code" (Supabase OTP), Google/Apple when on. No passwords. The code
   step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,
   3 CSS px per pixel), "You've got mail!", "I sent a login code to". The code length is `CODE_LEN` in `bridge.js` (6) and
@@ -330,7 +330,7 @@ login: Supabase. Email: Resend.
   Friends do more (Sisi, 14 Dec 2026, "viel mit Freunden interagieren"): a signed-in friend waters each thirsty plant of the
   host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
   Tapping a friend opens a sticker card (Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js; no Wave: Sisi, 25 Dec 2026). Journey "friend water".
-  Hug and kiss are two different pictures (`10-love.js`, Sisi 25 Dec 2026): hug = arms round each other, one big beating heart; kiss = a peck on the cheek, the kissed one blushes and hops, many little hearts. Every look works (side view with `noArms`/`armDown`, `sideHugArm`); riding, swimming, on the swing or under a potion only the hearts show. Journey "hug and kiss".
+  Hug and kiss are two different pictures (`10-love.js`, Sisi 25 Dec 2026): hug = arms round each other, one big beating heart; kiss = a peck on the cheek, the kissed one blushes and hops, many little hearts. Every look works (side view with `noArms`/`kiss`, `sideHugArm`); riding, swimming, on the swing or under a potion only the hearts show. Journey "hug and kiss".
   A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more

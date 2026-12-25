@@ -1,4 +1,4 @@
-/*965acfa27a*/
+/*f1551b6a8f*/
 
 
 
@@ -38,7 +38,7 @@ function loveIn(L,e){return Math.min(loveEase(e/.3),loveEase((LOVE_D[L.k]-e)/.3)
 function loveDraw(L,e){
 const k=loveIn(L,e),d=L.d,bx=Math.round(L.bx),by=Math.round(L.by),to=(gap)=>[Math.round(L.ax+(bx-d*gap-L.ax)*k),Math.round(L.ay+(by-L.ay)*k)];
 if(L.k==='hug'){
-const rock=k<1?0:Math.round(Math.sin((e-.3)*3.2)*1.2),[ax,ay]=to(10),o={side:true,shadow:false,noArms:true,happy:k>.6};
+const rock=k<1?0:Math.round(Math.sin((e-.3)*3.2)*1.2),[ax,ay]=to(12),o={side:true,shadow:false,noArms:true,happy:k>.6};
 loveShade(ax,ay);loveShade(bx,by);
 drawAvatar(X,ax+rock,ay,L.A.look,Object.assign({dir:d},o));drawAvatar(X,bx+rock,by,L.B.look,Object.assign({dir:-d},o));
 if(k>.5){sideHugArm(X,bx+rock,by,L.B.look,-d,15);sideHugArm(X,ax+rock,ay,L.A.look,d,12);}
@@ -47,7 +47,7 @@ return;}
 const lean=Math.min(loveEase((e-.35)/.15),loveEase((1.05-e)/.15)),[ax,ay]=to(13-Math.round(lean*3)),hop=e>1.15&&e<1.85?Math.round(Math.abs(Math.sin((e-1.15)/.35*Math.PI))*3):0,red=e>.5&&k>0;
 loveShade(ax,ay);loveShade(bx,by);
 drawAvatar(X,bx,by-hop,L.B.look,{shadow:false,blush:red,joy:red,blink:!red&&e>.3});
-drawAvatar(X,ax,ay-(lean>.5?1:0),L.A.look,{side:true,dir:d,shadow:false,happy:e>1.05,blink:e>.3&&e<=1.05});
+drawAvatar(X,ax,ay-(lean>.5?1:0),L.A.look,{side:true,dir:d,shadow:false,kiss:lean>.5,happy:e>1.05,blink:e>.3&&e<=1.05});
 }
 function loveShade(x,y){R(x-4,y-1,8,1,'rgba(40,80,40,.28)');R(x-5,y,10,1,'rgba(40,80,40,.28)');R(x-4,y+1,8,1,'rgba(40,80,40,.28)');}
 
@@ -62,7 +62,7 @@ const loveTall=l=>l&&(l.hat&&l.hat!=='none'||l.hair==='bun'||l.acc&&!['none','gl
 function loveHearts(){loveNow.forEach(L=>{if(!L.off)loveHeartsOf(L,(performance.now()-L.t0)/1000);});}
 function loveHeartsOf(L,e){const D=LOVE_D[L.k],bx=Math.round(L.bx),by=Math.round(L.by);
 if(L.k==='hug'){if(e<.35)return;
-const h=e-.35,b=(h-.3)%.8,s=h<.12?0:h<.3?1:e>D-.12?0:e>D-.25?1:b<.13||b>.26&&b<.39?2:1,mx=L.on?bx-L.d*5:Math.round((L.ax+bx)/2);
+const h=e-.35,b=(h-.3)%.8,s=h<.12?0:h<.3?1:e>D-.12?0:e>D-.25?1:b<.13||b>.26&&b<.39?2:1,mx=L.on?bx-L.d*6:Math.round((L.ax+bx)/2);
 loveBig(s,mx,by-31-Math.max(loveTall(L.A&&L.A.look),loveTall(L.B&&L.B.look)));return;}
 if(!L.on&&e<.5){
 const q=e/.5;loveSmall(Math.round(L.ax+(bx-L.ax)*q)-2,Math.round(L.ay+(by-L.ay)*q-20-Math.sin(q*Math.PI)*8),'#e8506c');return;}
