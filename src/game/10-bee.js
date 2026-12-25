@@ -32,11 +32,13 @@ const beeHeads=BEE_FL.map(F=>[0,1,2,3,4].map(o=>beeArt(27,27,x=>{
   P.forEach(q=>beeDisc(x,q[0],q[1],r,F.p[2]));P.forEach(q=>beeDisc(x,q[0]*.94+13*.06,q[1]*.94+13*.06-.4,r-.9,F.p[1]));P.forEach(q=>{if(q[0]+q[1]<27)beeDisc(x,q[0]*.94+13*.06,q[1]*.94+13*.06-.6,r-1.8,F.p[0]);});
   beeDisc(x,13,13,F.hr*k+.6,F.h[1]);beeDisc(x,12.4,12.4,F.hr*k-.6,F.h[0]);})));
 const beeLeaf=beeArt(13,8,x=>{[[2,5,9],[1,4,9],[2,3,8],[4,2,6]].forEach(q=>beeR(x,q[0],q[1],q[2],1,'#6f9f4a'));beeR(x,2,5,8,1,'#3c8a3a');beeR(x,5,2,4,1,'#8fd17c');beeR(x,3,4,6,1,'#3c8a3a');});
-/* wisteria: blossoms in a cluster that gets thinner towards its tip */
-const beeWist=[['#c9a6e8','#8fa0d6','#6a3aa0'],['#f4a7b9','#eba3bb','#b97a8c'],['#ffffff','#eef3f2','#cfd6da']].map(C=>beeArt(23,38,x=>{
-  const S=[[5,9],[9,9],[13,8],[17,7],[21,6],[25,4],[29,3],[33,1]];S.forEach(([y,w],i)=>{beeR(x,11-w,y-2,w*2+1,4,C[2]);const n=Math.max(1,Math.round(w*2/5));
-    for(let k=0;k<=n;k++){const a=w<2?11:Math.round(11-w+(k+(i%2?.5:0))*(w*2/n));if(a>12+w)continue;beeDisc(x,a,y+1,2.2,C[2]);beeDisc(x,a,y,1.7,C[1]);beeR(x,a-1,y-1,2,2,C[0]);}});
-  beeR(x,6,0,11,3,'#5c9a3c');beeR(x,4,2,5,2,'#3c8a3a');beeR(x,14,2,5,2,'#3c8a3a');}));
+/* the hanging flower: one big bell with a flared, scalloped rim, ribs and golden stamens (Sisi, 25 Dec 2026: clusters looked like grapes) */
+const beeBell=[['#f7d3b5','#f4a7b9','#eba3bb','#b97a8c'],['#fffdf7','#c9a6e8','#8fa0d6','#6a3aa0'],['#ffffff','#fffdf7','#eef3f2','#cfd6da']].map(C=>beeArt(27,30,x=>{
+  beeR(x,12,22,1,5,'#f2a03a');beeR(x,14,22,1,5,'#f2a03a');beeR(x,11,26,2,2,'#ffd23f');beeR(x,14,26,2,2,'#ffd23f');                    // stamens
+  const W=[4,5,6,6,7,7,7,7,8,8,8,9,9,10,11,11];W.forEach((w,i)=>{const y=5+i;beeR(x,13-w,y,w*2+1,1,C[1]);beeR(x,13+Math.round(w*.45),y,w-Math.round(w*.45)+1,1,C[2]);beeR(x,13+w-1,y,2,1,C[3]);if(i>1&&i<13)beeR(x,13-w+2,y,2,1,C[0]);});
+  [[4,21],[10,22],[16,22],[22,21]].forEach(([a,y],k)=>{beeDisc(x,a,y,2.6,C[k<2?1:2]);beeR(x,a-1,y+2,3,1,C[3]);});                       // the rim's petals
+  beeR(x,9,10,1,10,C[2]);beeR(x,16,10,1,10,C[3]);
+  beeR(x,9,2,9,3,'#5c9a3c');beeR(x,7,4,3,3,'#5c9a3c');beeR(x,12,4,3,4,'#5c9a3c');beeR(x,17,4,3,3,'#3c8a3a');beeR(x,10,2,4,1,'#8fd17c');beeR(x,12,0,3,2,'#3c8a3a');}));
 
 /* ---------- the bee: wings up, middle, down; nose up, level, down (its columns slide, so pixels stay whole) ---------- */
 const beeSprite=[-1,0,1,2].map(tilt=>[0,1,2,3].map(wing=>beeArt(28,30,x=>{
@@ -71,8 +73,10 @@ function beeWorld(m,W,H,sat){
       for(let a=0;a<W;a++){const c=rgb[t*16>BEE_BAY[(y&3)*4+(a&3)]+.5?i+1:i],p=(y*W+a)*4;im.data[p]=c[0];im.data[p+1]=c[1];im.data[p+2]=c[2];im.data[p+3]=255;}}
     x.putImageData(im,0,0);
     if(P.night){const r=rng(11);for(let i=0;i<W*gy/900;i++){const a=Math.floor(r()*W),b=sat+22+Math.floor(r()*(gy-130-sat));if(i%4)beeR(x,a,b,1,1,'#f6ead2');else{beeR(x,a-1,b,3,1,'#f6ead2');beeR(x,a,b-1,1,3,'#f6ead2');}}}
-    const sx=Math.round(W*.72),sy=[Math.round(gy*.36),Math.round(gy*.45),gy-62,sat+56][m];
-    if(P.night){const c=beeCv(24,24),q=c.getContext('2d');beeDisc(q,11,12,10,'#f6ead2');q.globalCompositeOperation='destination-out';beeDisc(q,16,9,8,'#000000');x.drawImage(c,sx-11,sy-12);}else{beeDisc(x,sx,sy,m?13:9,m===2?'#f2d16b':'#fffdf7');beeDisc(x,sx,sy,m?11:7,m===2?'#f6ead2':'#ffd23f');}});
+    const sx=Math.round(W*.72),sy=[Math.round(gy*.36),Math.round(gy*.45),gy-56,sat+56][m];
+    if(P.night){const c=beeCv(24,24),q=c.getContext('2d');beeDisc(q,11,12,10,'#f6ead2');q.globalCompositeOperation='destination-out';beeDisc(q,16,9,8,'#000000');x.drawImage(c,sx-11,sy-12);}else if(m===2){beeDisc(x,sx,sy,15,'#f2d16b');beeDisc(x,sx-1,sy-2,12,'#f6ead2');}   // evening: big, low, behind the mountains
+    else{for(let b=-17;b<=17;b++)for(let a=-17;a<=17;a++){const r=Math.hypot(a,b),k=Math.atan2(b,a)/Math.PI*4,t=Math.abs(k-Math.round(k))*2;if(r<16.5-t*7.5)beeR(x,sx+a,sy+b,1,1,'#f2a03a');}   // eight pointed rays that grow out of the disc
+      beeDisc(x,sx,sy,9,'#ffd23f');beeDisc(x,sx,sy,6,'#f2d16b');}});
   o.clouds=[[44,15,[[10,10,5],[19,7,7],[29,8,6],[36,11,4]]],[30,11,[[7,7,4],[15,5,5],[23,7,3.4]]]].map(([w,h,D])=>beeStrip(w+2,h+2,x=>{
     D.forEach(q=>beeDisc(x,q[0],q[1],q[2],P.cl[2]));D.forEach(q=>beeDisc(x,q[0],q[1]-1,q[2]-.4,P.cl[1]));D.forEach(q=>beeDisc(x,q[0]-1,q[1]-2,q[2]-1.6,P.cl[0]));x.clearRect(0,h-2,w+2,4);beeR(x,D[0][0]-3,h-3,D[D.length-1][0]-D[0][0]+6,1,P.cl[2]);}));
   const wave=(n,...q)=>i=>q.reduce((s,[a,k,p])=>s+a*Math.sin(i/n*Math.PI*2*k+p),0);
@@ -115,7 +119,7 @@ const BEE={
     if(++this.passed%10===0){this.from=this.mood;this.mood=(this.mood+1)%BEE_SKIES.length;this.fade=0;}},
   puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(20+arcRnd()*22),vy:Math.sin(a)*(20+arcRnd()*22)-14,t:.45+arcRnd()*.3,c:C[i%C.length]});}},
   fill(){while(this.end<this.W+130)this.add();},
-  add(){   // the next pair: a flower from below, blossoms from above, never too far from the last gap, honey on the way there
+  add(){   // the next pair: a flower from below, a bell from above, never too far from the last gap, honey on the way there
     const n=this.n++,gap=Math.max(52,82-n*1.2),lid=this.sat+BEE_CROWN,gy=this.gy(),top=lid+20+gap/2,bot=gy-30-gap/2,c=(top+bot)/2,r=Math.min(20+n*5,55,(bot-top)/2);
     const m=clamp(c-r+arcRnd()*r*2,this.mid-58,this.mid+58),wasp=n>=12&&n%3===0,D=(wasp?142:96)+arcRnd()*22,x0=this.end,k0=this.mid;
     this.end+=D;this.mid=m;this.cols.push({x:this.end,m,gap,sw:n>=6&&n%2===0?Math.min(13,5+n*.4):0,ph:arcRnd()*6,g:m-gap/2,b:m+gap/2,done:false,o:0,k:Math.floor(arcRnd()*BEE_FL.length),w:Math.floor(arcRnd()*3),f:arcRnd()<.5});
@@ -161,9 +165,9 @@ const BEE={
   layer(fn){const x=arcX;if(this.fade>=1)return fn.call(this,x,this.mood);fn.call(this,x,this.from);const t=this.tmp.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,this.W,this.H);fn.call(this,t,this.mood);
     t.globalCompositeOperation='destination-in';t.fillStyle=t.createPattern(beeMask[Math.floor(this.fade*16)],'repeat');t.fillRect(0,0,this.W,this.H);x.drawImage(this.tmp,0,0);},
   column(c){const x=arcX,a=Math.round(c.x),g=Math.round(c.g),b=Math.round(c.b),gy=this.gy(),o=Math.round(c.o*4);
-    for(let y=0;y<g-34;y++){const s=Math.round(Math.sin(y*.16+c.k)*1.4);x.fillStyle=BEE_INK;x.fillRect(a-2+s,y,5,1);x.fillStyle='#5c9a3c';x.fillRect(a-1+s,y,2,1);x.fillStyle='#3c8a3a';x.fillRect(a+1+s,y,1,1);}
-    for(let y=g-52,i=0;y>this.sat;y-=19,i++)this.leaf(a,y,i%2);
-    x.drawImage(beeWist[c.w],a-11,g-36);
+    for(let y=0;y<g-26;y++){const s=Math.round(Math.sin(y*.16+c.k)*1.4);x.fillStyle=BEE_INK;x.fillRect(a-2+s,y,5,1);x.fillStyle='#5c9a3c';x.fillRect(a-1+s,y,2,1);x.fillStyle='#3c8a3a';x.fillRect(a+1+s,y,1,1);}
+    for(let y=g-44,i=0;y>this.sat;y-=19,i++)this.leaf(a,y,i%2);
+    x.drawImage(beeBell[c.w],a-13,g-28);
     beeR(x,a-2,b+16,5,gy-b-12,BEE_INK);beeR(x,a-1,b+16,2,gy-b-12,'#5c9a3c');beeR(x,a+1,b+16,1,gy-b-12,'#3c8a3a');
     for(let y=b+27,i=c.f?1:0;y<gy-8;y+=17,i++)this.leaf(a,y,i%2);
     const pop=c.o>0&&c.o<1?Math.round(Math.sin(c.o*Math.PI)*3):0;x.drawImage(beeHeads[c.k][o],a-13-pop,b-3-pop,27+pop*2,27+pop*2);},
