@@ -272,6 +272,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
