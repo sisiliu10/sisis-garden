@@ -1142,6 +1142,40 @@ def honey_maze(pw, chk, device):
         c.close()
 
 
+# --- Bee Flight: the whole screen is the game (Sisi, 25 Dec 2026) ----------
+def bee_flight(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    B = lambda: pg.evaluate("()=>window.__bee()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); c.point(*pg.evaluate("()=>window.__arcSpot('bee')"))
+        chk(("tap" if c.mobile else "click") + " the bee machine: the game opens", wait_text_fn(pg, lambda: B()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        chk("the start shows the name and one button, Fly", seen(pg.locator("#arcT")) and pg.locator("#arcGo").inner_text() == "Fly" and seen(pg.locator("#arcGo")))
+        pg.wait_for_timeout(1100)
+        c.press(pg.locator("#arcGo"))
+        chk("Fly starts a round, only the points stay", wait_text_fn(pg, lambda: B()["st"] == "play", 3000) and seen(pg.locator("#arcNum")) and not seen(pg.locator("#arcGo")))
+        pg.wait_for_timeout(250); y0 = B()["y"]
+        for _ in range(3):   # three flaps in a row lift it clearly
+            if c.mobile: pg.touchscreen.tap(vp["width"] / 2, vp["height"] * .6)
+            else: pg.keyboard.press("Space")
+            pg.wait_for_timeout(90)
+        chk("a tap lifts the bee" if c.mobile else "space lifts the bee", B()["y"] < y0, f"{y0} {B()}")
+        pg.evaluate("()=>window.__beeHoney(9)")
+        chk("the tenth drop fills the jar: the honey rush starts", wait_text_fn(pg, lambda: B()["rush"] > 0, 1500), str(B()))
+        pg.wait_for_timeout(3000)
+        chk("in the rush nothing stops the bee, flowers count two", B()["ph"] == "fly" and B()["score"] > B()["n"] > 0, str(B()))
+        chk("letting go: it falls, and the card says Again", wait_text_fn(pg, lambda: B()["st"] == "over", 12000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(B()))
+        chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(B()["score"]))
+        pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
+        chk("Again starts at zero", wait_text_fn(pg, lambda: B()["st"] == "play" and B()["score"] == 0, 3000))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
 # --- Burgermeister: numbers help on the first orders, then you read the ticket ----------
 def burgermeister(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1996,6 +2030,8 @@ JOURNEYS = [
     ("P arcade hall", arcade_hall, PHONE),
     # ("D burgermeister", burgermeister, DESKTOP),   # Burgermeister out (BURGER_OFF, Sisi 24 Dec 2026)
     # ("P burgermeister", burgermeister, PHONE),
+    ("D bee flight", bee_flight, DESKTOP),
+    ("P bee flight", bee_flight, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),

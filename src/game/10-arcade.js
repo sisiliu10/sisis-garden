@@ -9,7 +9,14 @@ const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'
 // the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
 // k x k screen pixels (k as big as the window allows), so pixels and the lettering are sharp on every screen
 let ARC_K=4;arcCv.width=ARC_W*ARC_K;arcCv.height=ARC_H*ARC_K;arcX.setTransform(ARC_K,0,0,ARC_K,0,0);arcX.imageSmoothingEnabled=false;
+// a game with full:true gets the whole screen instead: its canvas holds one pixel per game pixel, the page enlarges it k times
+function arcFull(){const on=!!(arcG&&arcG.full);arcM.classList.toggle('full',on);arcX0.textContent=on?'×':'Back';arcX0.setAttribute('aria-label',on?'Close':'Back');return on;}
 function arcFit(){
+  if(arcG&&arcG.full){
+    const dpr=devicePixelRatio||1,w=arcM.clientWidth,h=arcM.clientHeight,k=Math.max(1,Math.floor(Math.min(w*dpr/arcG.minW,h*dpr/arcG.minH)+.001)),W0=Math.ceil(w*dpr/k),H0=Math.ceil(h*dpr/k);
+    if(arcCv.width!==W0||arcCv.height!==H0){arcCv.width=W0;arcCv.height=H0;}
+    arcCv.style.cssText='width:'+W0*k/dpr+'px;height:'+H0*k/dpr+'px';arcX.setTransform(1,0,0,1,0,0);arcX.imageSmoothingEnabled=false;
+    arcG.size(W0,H0,Math.ceil(SAT*dpr/k),Math.ceil(SAB*dpr/k));return;}
   const box=arcCv.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-6;if(avail<60)return;
   const dpr=devicePixelRatio||1,k=Math.max(1,Math.floor(avail*dpr/ARC_W+.001));
   if(arcCv.width!==ARC_W*k){ARC_K=k;arcCv.width=ARC_W*k;arcCv.height=ARC_H*k;}
@@ -17,7 +24,7 @@ function arcFit(){
   arcX.setTransform(k,0,0,k,0,0);arcX.imageSmoothingEnabled=false;
 }
 addEventListener('resize',()=>{if(arcM.classList.contains('show')){arcFit();if(arcK)arcDraw();}});
-const arcSub=document.getElementById('arcSub'),arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
+const arcSub=document.getElementById('arcSub'),arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg'),arcX0=document.getElementById('arcX'),arcNum=document.getElementById('arcNum');
 arcX.imageSmoothingEnabled=false;
 
 /* ---------- my bests ---------- */
@@ -95,21 +102,27 @@ function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
   arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
-  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();
+  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFull();arcStage();arcFit();arcG.reset();
   arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';arcBoard.className='arcboard';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
   arcDraw();arcBoardPaint();
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
+// full-screen games: which part of the page shows (idle, play or over)
+let arcOverT=0;
+function arcStage(){arcM.dataset.st=arcState;}
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
-function arcStart(){if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
+function arcStart(){if(arcG.full&&arcState==='over'&&performance.now()-arcOverT<550)return;   // the last wild taps of a round don't start the next one
+  if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
   if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
-  Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
+  Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcStage();arcCv.focus();if(arcG.begin)arcG.begin();}
 function arcOver(){
+  arcOverT=performance.now();
   if(arcG.finish){arcState='over';arcPres(true);arcG.finish();arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);return;}   // a puzzle with its own result
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
   arcMsg.textContent=(rec?'New record: '+arcScore+'!':'Score: '+arcScore)+(c?'  +'+c+' coins':'');
-  arcGo.textContent='Again';arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
+  if(arcG.result)arcG.result(rec,c);
+  arcGo.textContent='Again';arcGo.hidden=false;arcStage();arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
 }
 function arcBoardPaint(){
   if(!arcK)return;if(arcG&&arcG.board){arcG.board();return;}const L=[{n:'You',s:arcBest(arcK),me:true}];
@@ -118,7 +131,9 @@ function arcBoardPaint(){
   const live=arcLivePeers(arcK);
   live.forEach(p=>{const li=pgEl('li','live');li.appendChild(pgEl('span','',p.n+(p.over?' (done)':' playing')));li.appendChild(pgEl('b','',String(p.s)));arcBoard.appendChild(li);});
   L.slice(0,8).forEach((r,i)=>{const li=pgEl('li',r.me?'me':'');li.appendChild(pgEl('span','',(i+1)+'. '+r.n));li.appendChild(pgEl('b','',r.s?String(r.s):'–'));arcBoard.appendChild(li);});
+  arcM.classList.toggle('alone',L.length===1&&!live.length);
   if(L.length===1&&!live.length&&!SOLO)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
+  arcNum.dataset.live=live.filter(p=>!p.over).slice(0,1).map(p=>p.n+' '+p.s).join('');   // full screen: a friend's points under yours
   arcLive.textContent=live.length?'Live: '+live.map(p=>p.n+' '+p.s).join(', '):'';
 }
 setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
@@ -137,11 +152,11 @@ const arcKeys={};
 addEventListener('keydown',e=>{if(!arcM.classList.contains('show'))return;
   if(e.key==='Escape'){arcClose();return;}
   if(arcState==='play'&&arcG&&arcG.key&&arcG.key(e)){e.preventDefault();return;}   // a game with its own keys (arrows, undo)
-  if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();arcHold=true;if(e.repeat&&arcG&&arcG.ownHud)return;if(arcState==='play')arcG.tap&&arcG.tap();else if(document.activeElement!==arcGo)arcStart();}
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();arcHold=true;if(e.repeat&&arcG&&arcG.ownHud)return;if(arcState==='play')arcG.tap&&arcG.tap();else if(arcG.full?!e.repeat:document.activeElement!==arcGo)arcStart();}
   arcKeys[e.key]=true;});
 addEventListener('keyup',e=>{arcKeys[e.key]=false;if(e.key===' '||e.key==='ArrowUp'||e.key==='w')arcHold=false;});
 arcGo.onclick=()=>arcStart();
-document.getElementById('arcX').onclick=()=>arcClose();
+arcX0.onclick=()=>arcClose();
 arcM.addEventListener('click',e=>{if(e.target===arcM)arcClose();});
 
 /* ---------- drawing helpers ---------- */
@@ -149,35 +164,6 @@ const AR=(x,y,w,h,c)=>{arcX.fillStyle=c;arcX.fillRect(Math.round(x),Math.round(y
 function arcText(s,x,y,c,big){arcX.fillStyle=c;arcX.font=(big?'16px':'8px')+' Silkscreen, monospace';arcX.textAlign='center';arcX.fillText(s,x,y);}
 let arcSeed=1;const arcRnd=()=>{arcSeed=arcSeed*16807%2147483647;return arcSeed/2147483647;};
 
-/* ---------- Bienenflug: tap to rise, slip between the stems ---------- */
-const BEE={
-  reset(){this.y=56;this.vy=0;this.t=0;this.cols=[];this.next=40;this.speed=42;this.wing=0;arcSeed=(Date.now()%9999)+1;},
-  tap(){this.vy=-78;this.wing=0.12;try{Sfx.click();}catch(e){}},
-  step(dt){
-    this.t+=dt;this.speed=42+Math.min(40,this.t*1.4);this.vy+=230*dt;this.y+=this.vy*dt;this.wing=Math.max(0,this.wing-dt);
-    this.next-=this.speed*dt;if(this.next<=0){const gap=Math.max(34,46-this.t*0.4);this.cols.push({x:ARC_W+6,g:22+arcRnd()*(ARC_H-36-gap-22),h:gap,done:false,c:Math.floor(arcRnd()*4)});this.next=62+arcRnd()*16;}
-    this.cols.forEach(c=>{c.x-=this.speed*dt;if(!c.done&&c.x+8<40){c.done=true;arcScore++;try{Sfx.coin(false);}catch(e){}}});
-    this.cols=this.cols.filter(c=>c.x>-14);
-    if(this.y<2||this.y>ARC_H-16)return false;
-    for(const c of this.cols){if(c.x<46&&c.x+8>36&&(this.y-3<c.g||this.y+3>c.g+c.h))return false;}
-    return true;
-  },
-  draw(){
-    const sky=arcX.createLinearGradient(0,0,0,ARC_H);sky.addColorStop(0,'#7cc7ef');sky.addColorStop(1,'#cdeefc');arcX.fillStyle=sky;arcX.fillRect(0,0,ARC_W,ARC_H);
-    const off=(this.t*10)%40;for(let i=-1;i<6;i++){AR(i*40-off,18+(i%2)*6,18,4,'#ffffff');AR(i*40-off+4,15+(i%2)*6,10,3,'#ffffff');}
-    const PET=['#e8506c','#f2c94c','#c98aff','#ff9a3c'];
-    this.cols.forEach(c=>{ // a hanging vine from the top, a flower stem from the bottom
-      AR(c.x+3,0,2,c.g,'#3f8f3a');for(let y=6;y<c.g;y+=9)AR(c.x+(y%18?5:0),y,3,2,'#5aa84a');
-      AR(c.x,c.g-4,8,4,'#2f6f2a');
-      const top=c.g+c.h;AR(c.x+3,top+6,2,ARC_H-12-top,'#3f8f3a');AR(c.x+5,top+16,4,2,'#5aa84a');AR(c.x-1,top+24,4,2,'#5aa84a');
-      AR(c.x,top,8,6,PET[c.c]);AR(c.x+2,top+2,4,2,'#7a4a1a');});
-    AR(0,ARC_H-12,ARC_W,12,'#5aa84a');AR(0,ARC_H-12,ARC_W,2,'#7cc85e');for(let x=-(this.t*this.speed)%6;x<ARC_W;x+=6)AR(x,ARC_H-10,2,2,'#4a9a3e');
-    // the bee
-    const by=Math.round(this.y),bx=37,up=this.wing>0||Math.floor(this.t*12)%2;
-    AR(bx,by-3,9,6,'#f2c94c');AR(bx+2,by-3,2,6,'#2a2430');AR(bx+5,by-3,2,6,'#2a2430');AR(bx+9,by-1,1,2,'#2a2430');AR(bx+7,by-2,1,1,'#fff');
-    AR(bx+2,by-(up?7:5),4,up?4:2,'rgba(255,255,255,.85)');
-  },
-};
 /* ---------- Regenfang: move the barrel, catch the drops, golden ones count three ---------- */
 const RAIN={
   reset(){this.x=80;this.tx=80;this.drops=[];this.t=0;this.next=0.6;this.lives=3;this.splash=[];arcSeed=(Date.now()%9999)+1;},
@@ -202,7 +188,7 @@ const RAIN={
     for(let i=0;i<3;i++)AR(ARC_W-10-i*9,4+14,6,5,i<this.lives?'#e8506c':'rgba(255,255,255,.35)');
   },
 };
-const ARC_GAMES={bee:BEE,rain:RAIN};
+const ARC_GAMES={rain:RAIN};   // the others add themselves (10-bee.js, 10-hive.js, ...)
 
 function arcDraw(){
   arcG.draw();
@@ -210,7 +196,7 @@ function arcDraw(){
   AR(0,0,ARC_W,13,'rgba(29,18,56,.55)');arcText(String(arcScore),ARC_W/2,10,'#fff');
   arcX.textAlign='left';arcX.fillStyle='#f2c94c';arcX.font='8px Silkscreen, monospace';arcX.fillText('RECORD '+arcBest(arcK),4,10);
   const live=arcLivePeers(arcK).filter(p=>!p.over);if(live.length){arcX.textAlign='right';arcX.fillStyle='#7cf08a';arcX.fillText(live[0].n.toUpperCase()+' '+live[0].s,ARC_W-4,10);}
-  if(arcState==='idle'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.7)');arcText(ARC[arcK].n.toUpperCase(),ARC_W/2,ARC_H/2-2,'#fff');arcText(arcK==='bee'?'TAP = FLY':'DRAG OR ARROWS',ARC_W/2,ARC_H/2+9,'#f2c94c');}
+  if(arcState==='idle'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.7)');arcText(ARC[arcK].n.toUpperCase(),ARC_W/2,ARC_H/2-2,'#fff');arcText('DRAG OR ARROWS',ARC_W/2,ARC_H/2+9,'#f2c94c');}
   if(arcState==='over'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.75)');arcText('GAME OVER',ARC_W/2,ARC_H/2-2,'#fff');arcText(arcScore+' POINTS',ARC_W/2,ARC_H/2+9,'#f2c94c');}
 }
 (function arcFrame(t){requestAnimationFrame(arcFrame);if(!arcK||!arcM.classList.contains('show'))return;
