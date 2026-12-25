@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
+- Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
+- Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
+
 ## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
 - Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
 - "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
