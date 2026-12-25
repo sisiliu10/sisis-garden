@@ -172,7 +172,7 @@ login: Supabase. Email: Resend.
 - Trees on the farm are things (`treeAdd`, `TREES` in `10-veg.js`, Sisi 24 Dec 2026: nothing stands on a tree's crown, "gilt auch für andere Sachen z.B. Avatar"): drawn again in depth order (`treeItems`), trunk and bush block everyone (`farmTreeBlocked`), a tap on a crown leads in front of the tree (`treeFront`), moved things slide off crowns, beds and the house (`treeOver`, `arrClear`). Paint any new tree through `treeAdd`. Saved spots stay as they are until moved.
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Bee Flight (`10-bee.js`, Sisi 25 Dec 2026: "I want this to stretch the whole screen"): the whole screen is the game. A cabinet game with `full:true` (`arcFit`, `#arcM.full`) gets the
-  screen with one canvas pixel per game pixel and `size(W,H,sat)`, words and card are DOM on top; the other cabinets keep their window. A passed flower opens (+1); ten honey drops fill the jar = honey rush (5 s, nothing stops the bee, flowers burst, +2 each; Sisi: "should be more fun to play"); flowers sway from the 6th, wasps (`wasps`) from the 12th; every ten flowers the time of day changes (`BEE_SKIES`). First gaps wide, then tighter. Journey "bee flight".
+  screen with one canvas pixel per game pixel and `size(W,H,sat)`, words and card are DOM on top; the other cabinets keep their window. A passed flower opens (+1); ten honey drops fill the jar = honey rush (5 s, a honey bubble round the bee, nothing stops it; bubble = safe, no bubble = every touch ends the round, never a hidden grace time; it ends only with free air ahead; flowers burst, +2 each; Sisi: "should be more fun to play"); flowers sway from the 6th, wasps (`wasps`) from the 12th; every ten flowers the time of day changes (`BEE_SKIES`). First gaps wide, then tighter. Journey "bee flight".
 - Arcade hall (`03-arcroom.js`, Sisi 24 Dec 2026, after her own picture): all games at a glance, a grid of three (`AR_ORD`), each machine a little sculpture (sheet in `03-arcart.js`, her colours, not Garden 72), its name small and lilac under it (`.arnames`; replaces "gar keine Beschriftungen"; must not look crowded: no stars, flowers or extras), sign "Sisi's Arcade", sofa, plant and booth below. New game: key in `AR_ORD` plus a picture in `AR_ART`; a full grid grows a row (`ARH`). A name hides while someone stands on it.
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
@@ -309,6 +309,10 @@ login: Supabase. Email: Resend.
   still show. The pencil stickers and tiles stay pixel art. And "Voucher" for real life
   (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
+  Post robin (`10-postbird.js`, Sisi 25 Dec 2026, a nudge "not too aggressive", her pick of five): 10 s after you meet a friend (in
+  their garden, or they in yours) a robin with an envelope lands beside you, waits 45 s, flies off; no words, no sound. A tap shows
+  "Letter" and "Picture" for that friend, the one way to write from your own garden. At most once in 3 hours per friend (on the
+  device), never when you wrote to them today. Tests: `__postBird`. Journey "post robin".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite

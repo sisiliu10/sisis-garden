@@ -102,6 +102,7 @@ function beeWorld(m,W,H,sat){
 }
 const beeMask=[...Array(17)].map((_,n)=>{const c=beeCv(4,4),x=c.getContext('2d');x.fillStyle='#000000';BEE_BAY.forEach((b,i)=>{if(b<n)x.fillRect(i&3,i>>2,1,1);});return c;});
 
+const beeBubble=beeStrip(39,39,x=>{for(let b=-19;b<=19;b++)for(let a=-19;a<=19;a++){const r=Math.hypot(a,b);if(r>=16.6&&r<19)beeR(x,19+a,19+b,1,1,r<17.6?'#fffdf7':r<18.2||a+b<0?'#ffd23f':'#f2a03a');}beeR(x,8,9,3,2,'#fffdf7');beeR(x,7,11,2,3,'#fffdf7');});
 const BEE_TRAIL=['#e8506c','#f2a03a','#ffd23f','#fffdf7'];
 const BEE={
   full:true,ownHud:true,quiet:true,minW:130,minH:200,W:130,H:281,sat:0,hud(){},
@@ -109,7 +110,7 @@ const BEE={
   world(m){return this.worlds[m]||(this.worlds[m]=beeWorld(m,this.W,this.H,this.sat));},
   bx(){return Math.min(110,Math.floor(this.W*.3));},gy(){return this.H-BEE_GROUND;},
   reset(){this.y=Math.round((this.H-BEE_GROUND+this.sat+BEE_CROWN)/2);this.vy=0;this.t=0;this.road=0;this.cols=[];this.speed=63;this.wing=0;this.bits=[];this.drops=[];this.wasps=[];this.trail=[];this.n=0;this.mid=this.y;
-    this.passed=0;this.honey=0;this.rush=0;this.safe=0;this.end=this.bx()+60;
+    this.passed=0;this.honey=0;this.rush=0;this.end=this.bx()+60;
     this.mood=0;this.from=0;this.fade=1;this.ph='fly';this.phT=0;this.shake=0;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;this.fill();if(arcState==='idle')this.front();},
   begin(){this.tap();},
   /* what the first card says: only your best, if you have one */
@@ -138,9 +139,11 @@ const BEE={
       this.phT+=dt;if(this.phT<.12)return true;const fl=this.gy()-3;this.vy+=420*dt;this.y+=this.vy*dt;
       if(this.y>fl){this.y=fl;this.vy=this.vy>90?-this.vy*.35:0;}return this.phT<1.1;}
     this.t+=dt;const bx=this.bx(),rush=this.rush>0,want=(63+Math.min(50,this.passed*1.5))*(rush?1.9:1);this.speed+=(want-this.speed)*Math.min(1,dt*6);
-    if(rush){this.rush=Math.max(0,this.rush-dt);this.honey=Math.ceil(this.rush*2);if(!this.rush){this.honey=0;this.safe=1.3;}}else this.safe=Math.max(0,this.safe-dt);
+    if(rush){this.rush-=dt;this.honey=Math.max(0,Math.ceil(this.rush*2));   // it ends only with free air ahead: with the bubble the bee is safe, without it never (Sisi, 25 Dec 2026: "Biene stirbt nicht?")
+      if(this.rush<=0){const near=q=>q.x>bx-16&&q.x<bx+80;if(this.cols.some(near)||this.wasps.some(q=>!q.off&&near(q)))this.rush=.001;else{this.rush=0;for(let i=0;i<14;i++){const k=i/7*Math.PI;this.bits.push({x:bx+Math.cos(k)*17,y:this.y-2+Math.sin(k)*17,vx:Math.cos(k)*46,vy:Math.sin(k)*46-12,t:.5,c:i%2?'#ffd23f':'#fffdf7'});}buzz('tap');try{Sfx.bub();}catch(e){}   // the bubble pops
+        if(this.y>this.gy()-34)this.vy=-117;}}}
     const d=this.speed*dt;this.road+=d;this.end-=d;this.vy=Math.min(260,this.vy+345*dt);this.y+=this.vy*dt;
-    const lid=this.sat+BEE_CROWN+3,strong=rush||this.safe>0;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
+    const lid=this.sat+BEE_CROWN+3,strong=rush;if(this.y<lid){this.y=lid;this.vy=Math.max(0,this.vy);}
     if(strong&&this.y>this.gy()-6){this.y=this.gy()-6;this.vy=-130;}   // in the rush it bounces off the grass
     this.trail.forEach(q=>q.x-=d);this.trail=this.trail.filter(q=>q.x>-4);if(rush)this.trail.push({x:bx-8,y:this.y});else if(this.trail.length)this.trail.splice(0,2);
     this.cols.forEach(c=>{c.x-=d;if(c.sw){const m=c.m+Math.sin(this.t*1.7+c.ph)*c.sw;c.g=m-c.gap/2;c.b=m+c.gap/2;}
@@ -151,7 +154,7 @@ const BEE={
     this.wasps=this.wasps.filter(w=>{w.x-=d;if(w.off){w.off+=dt;w.x+=170*dt;w.y-=150*dt;return w.off<1.2;}w.y=w.m+Math.sin(this.t*2+w.ph)*w.a;
       if(rush&&Math.abs(w.x-bx)<20&&Math.abs(w.y-this.y)<24){w.off=.01;this.puff(w.x,w.y,['#ffd23f','#ffffff'],8);buzz('tap');try{Sfx.hop();}catch(e){}}return w.x>-14;});
     this.fill();
-    const hit=!strong&&(this.y>this.gy()-4||this.cols.some(c=>Math.abs(c.x-bx)<10&&(this.y-4<c.g||this.y+4>c.b))||this.wasps.some(w=>!w.off&&Math.abs(w.x-bx)<12&&Math.abs(w.y-this.y)<9));
+    const hit=!strong&&(this.y>this.gy()-4||this.cols.some(c=>{const a=Math.abs(c.x-bx),y=this.y;return y-4<c.g&&a<(y+4>c.g-22?14:10)||y+4>c.b&&a<(y-4<c.b+16?12:10);})||this.wasps.some(w=>!w.off&&Math.abs(w.x-bx)<12&&Math.abs(w.y-this.y)<9));
     if(hit){this.ph='fall';this.phT=0;this.shake=.22;this.vy=-95;this.puff(bx,this.y,['#ffd23f','#fffdf7'],8);buzz('double');try{Sfx.drop();}catch(e){}}
     return true;
   },
@@ -182,7 +185,8 @@ const BEE={
     this.trail.forEach((q,i)=>{if(!i)return;const p=this.trail[i-1],a=Math.round(p.x),w=Math.max(1,Math.round(q.x)-a);BEE_TRAIL.forEach((c,k)=>beeR(x,a,q.y-6+k*3,w,3,c));});   // a ribbon of honey behind the bee
     this.bits.forEach(b=>beeR(x,b.x,b.y,b.t>.25?2:1,b.t>.25?2:1,b.c));
     const y=Math.round(this.y+(idle?Math.sin(this.clock*2.6)*5:0)),tilt=idle?0:fall?2:this.vy<-30?-1:this.vy>150?2:this.vy>70?1:0,wing=fall?3:this.wing>.08?0:[0,1,2,1][Math.floor(this.clock*22)%4];
-    if(!(this.safe>0&&!this.rush&&Math.floor(this.clock*12)%2))x.drawImage(beeSprite[tilt+1][wing],bx-13,y-15);
+    if(this.rush>0&&(this.rush>1.2||Math.floor(this.clock*10)%2))x.drawImage(beeBubble,bx-19,y-21);   // the honey bubble: safe; it flickers before it bursts
+    x.drawImage(beeSprite[tilt+1][wing],bx-13,y-15);
     if(fall&&this.phT>.2)for(let i=0;i<3;i++){const a=this.clock*6+i*2.1,sx=Math.round(bx+Math.cos(a)*10),sy=Math.round(y-13+Math.sin(a)*3);beeR(x,sx-1,sy,3,1,'#ffd23f');beeR(x,sx,sy-1,1,3,'#ffd23f');}
     if(arcState==='play'){const full=this.rush>0,up=full?Math.round(Math.abs(Math.sin(this.clock*9))*2):0;x.drawImage(beeJar[clamp(this.honey,0,10)],5,this.sat+5-up);}
     x.restore();
@@ -191,4 +195,5 @@ const BEE={
 ARC_GAMES.bee=BEE;
 /* for the tests: what is going on, and a hand on the next gap */
 window.__beeHoney=n=>{BEE.honey=clamp(n,0,9);BEE.drops.push({x:BEE.bx()+2,y:BEE.y});};
+window.__beeWall=()=>{const c=BEE.cols.find(c=>c.x>BEE.bx());c.x=BEE.bx()+30;c.sw=0;c.g=BEE.H-60;c.b=BEE.H-30;};
 window.__bee=()=>({open:arcK==='bee',st:arcState,score:arcScore,ph:BEE.ph,y:BEE.y,w:BEE.W,h:BEE.H,mood:BEE.mood,honey:BEE.honey,rush:BEE.rush,n:BEE.passed,gap:(BEE.cols||[]).filter(c=>c.x>BEE.bx()-11).map(c=>[c.g,c.b,c.x-BEE.bx()])[0]||null});

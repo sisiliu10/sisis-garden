@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Bee Flight, Honigblase
+- Sisi: "Warum kann ich manchmal gegen so Ding & Biene stirbt nicht?" Nach dem Honigrausch gab es 1,3 s versteckten Schutz, in dem die Biene nur blinkte. Jetzt fliegt sie im Rausch in einer Honigblase; Blase = sicher, ohne Blase endet jede Berührung mit Blüte oder Stiel die Runde. Der Rausch endet nur, wenn vor ihr frei ist. Blütenränder zählen genauer. Blätter zählen nicht.
+
 ## 25 Dec 2026, vormittags: Bee Flight, Glockenblumen statt Trauben
 - Sisi: "diese Trauben sehen weird aus / Sonne". Von oben hängen jetzt Glockenblumen (rosa, lila, weiß), die Sonne ist gemalt mit Strahlen statt Scheibe mit weißem Ring, abends geht sie hinter den Bergen unter.
 
@@ -13,6 +16,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
 - Sisi: "should be more fun to play". Honigtropfen zeigen den Weg und füllen ein Glas; nach zehn startet der Honigrausch (5 s unaufhaltsam, Blumen platzen, zählen doppelt). Ab Blume 6 schwingen manche, ab 12 stehen Wespen dazwischen. Die ersten Lücken sind breiter.
 - Annahmen: alte Rekorde bleiben. Oben am Blätterdach stößt man sich nur, man verliert nicht mehr. Die anderen Automaten behalten ihr Fenster.
+
+## 25 Dec 2026, mittags: ein Rotkehlchen lädt zum Schreiben oder Malen ein
+- Sisi: "when Andre is in my garden or I am in his there should be a nudge in the game to write letter or draw pic, not too aggressive". Aus fünf Bildern (`freunde/anstupser` in den Projektdateien) nahm sie das Rotkehlchen mit dem Umschlag.
+- Es landet nach etwa 10 Sekunden neben dir, wartet und fliegt wieder weg. Ein Tipp zeigt "Letter" und "Picture", auch im eigenen Garten.
+- Annahmen: höchstens einmal in drei Stunden pro Freund, gar nicht, wenn man der Person heute schon geschrieben hat; beim Freund auch, wenn er schläft; nur im Garten, nicht im Café oder Wald.
 
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
