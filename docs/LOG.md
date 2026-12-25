@@ -8,7 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
-- Beim Abschicken holt der Zauberstab aus und schwingt mit Funkenspur, der Wunsch fliegt von der Spitze an den Himmel. Bei "weniger Bewegung" bleibt er ruhig.
+- Beim Abschicken macht der Zauberstab einen kleinen, weichen Schwung wie bei einer Fee (Sisi zum ersten Versuch: "etwas brutal"), Sternenstaub bleibt in der Luft hängen, der Wunsch schwebt von der Spitze an den Himmel. Bei "weniger Bewegung" bleibt er ruhig.
 
 ## 24 Dec 2026, nachts: kein Level mehr über anderen Figuren
 - Sisi: "Diese Level Anzeige über den Avataren bei anderen weg". Über Freunden steht nur noch der Name; das eigene Level oben links bleibt, Freunde behalten ihre Haustiere aus den Leveln.

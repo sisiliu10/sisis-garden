@@ -18,7 +18,7 @@ document.getElementById('ideaF').addEventListener('submit',async e=>{e.preventDe
 const WISH_ABC={M:'##.......##/###.....###/####...####/##.##.##.##/##..###..##/##...#...##/##.......##/##.......##/##.......##/##.......##',a:'.#####./##...##/.....##/.######/##...##/##..###/.###.##',
   k:'##...../##...../##...../##..###/##.###./#####../####.../##.##../##..##./##...##',e:'.#####./##...##/##...##/#######/##...../##...##/.#####.',w:'##..##..##/##..##..##/##..##..##/##..##..##/##..##..##/.########./..##..##..',
   i:'##/##/##/##/##/##/##',s:'.#####/##..../###.../.####./...###/....##/#####.',h:'##...../##...../##...../##.###./###..##/##...##/##...##/##...##/##...##/##...##'};
-const WISH_TW=84;   /* the title's width */
+const WISH_TW=90;   /* the title's width */
 /* ---------- the wishing sky (Sisi, 24 Dec 2026: "more like this", her own picture) ----------
    Her picture on our pixel grid, 171 x 96, her colours kept: the night and the wand as two pictures, made by tools/wish_sky.py. Drawn
    here because it moves: stars, stardust, smoke, fireflies. A new wish flies out of the wand and stays as a golden star. */
@@ -46,32 +46,35 @@ function wishDraw(t){
   WISH_SKY.fly.forEach(([a,b],i)=>{if((f+i*11)%26<17)P(a+Math.sin(t*.7+i*2),b+Math.cos(t*.5+i),1,1,C.fly);});
   WISH_SKY.smoke.forEach(([a,w],i)=>P(a+Math.sin(t*1.3+i*.45)*(9-i)*.14,55+i,w,1,C.smoke));P(152+Math.sin(t*1.3-1),52-Math.floor(t)%3,1,1,C.smoke);
   WISH_SKY.dust.forEach(([a,b,k,w],i)=>{if((Math.floor(t*5)-i+99)%16>2)P(a,b,w,w,k);});   /* a gap runs along the trail: the dust seems to drift outwards */
-  /* at rest the wand bobs a pixel; a sent wish swings it: back, a quick arc with a trail of sparks, and the wish flies off its tip */
+  /* at rest the wand bobs a pixel; a sent wish makes it do a gentle flick, stardust hangs in the air and the wish floats off its tip */
   const cast=wishT0?t-wishT0:9,list=wishStars(),spot=i=>{const q=rng(i%2147483647|0),l=q()<.5;return [l?Math.round(12+q()*36):Math.round(124+q()*32),Math.round(9+q()*(l?48:38))];};
-  list.forEach((i,n)=>{if(n===0&&cast<WISH_FLY+1.1)return;const [a,b]=spot(i);twinkle(a,b,C.gold,(f+n*7)%19<3);});
-  if(cast<WISH_FLY+1.3){for(let i=0;i<26;i++){const at=.3+i*.0125,age=cast-at;if(age<0||age>.35+i%5*.13)continue;const [a,b]=wishTip(at),q=(i*37%11)-5;   /* sparks stay where the tip was, then fall */
-    const w=age<.25?2:1;P(a+q*(.3+age),b+(i*53%7)-3+age*age*26,w,w,C.dust[i%5]);}}
-  if(cast<1.25)wishSwing(x,ox,oy,cast);else x.drawImage(wishImg.wand,WISH_AT[0]+ox,WISH_AT[1]+Math.round(Math.sin(t*1.6))+oy);
-  if(cast>WISH_FLY&&cast<WISH_FLY+1.1){const k=(cast-WISH_FLY)/1.1,me=list.length?spot(list[0]):[150,10],s0=wishTip(WISH_FLY);
-    for(let i=6;i>=0;i--){const q=Math.max(0,k-i*.05),e=q*(2-q),a=s0[0]+(me[0]-s0[0])*e,b=s0[1]+(me[1]-s0[1])*e-Math.sin(e*Math.PI)*12;if(i)P(a,b,i<3?2:1,i<3?2:1,C.dust[i%5]);else twinkle(Math.round(a),Math.round(b),C.gold,true);}}
-  /* the title: cream to gold, a dark rim; now and then a little wave runs through it, a big one when a wish flies */
+  list.forEach((i,n)=>{if(n===0&&cast<WISH_FLY+1.7)return;const [a,b]=spot(i);twinkle(a,b,C.gold,(f+n*7)%19<3);});
+  if(cast<3.4)for(let i=0;i<34;i++){const at=.45+i*.021,age=cast-at,life=.7+i%6*.16;if(age<0||age>life)continue;const [a,b]=wishTip(at),q=(i*37%11)-5;   /* stardust: left hanging where the star went by, it sinks slowly and twinkles out */
+    if(age>life*.55&&(Math.floor(age*12)+i)%3===0)continue;const w=age<.3&&i%3===0?2:1;P(a+q*.5+Math.sin(age*3+i)*1.5,b+(i*53%9)-4+age*7,w,w,C.dust[i%5]);}
+  if(cast<WISH_LEN)wishSwing(x,ox,oy,cast);else x.drawImage(wishImg.wand,WISH_AT[0]+ox,WISH_AT[1]+Math.round(Math.sin((t-(wishT0?wishT0+WISH_LEN:0))*1.6))+oy);
+  if(cast>WISH_FLY&&cast<WISH_FLY+1.7){const k=(cast-WISH_FLY)/1.7,me=list.length?spot(list[0]):[150,10],s0=wishTip(WISH_FLY);   /* the wish lets go of the tip and floats up to its place */
+    for(let i=7;i>=0;i--){const q=Math.max(0,k-i*.035),e=q*q*(3-2*q),a=s0[0]+(me[0]-s0[0])*e+Math.sin(q*9)*3*(1-q),b=s0[1]+(me[1]-s0[1])*e-Math.sin(e*Math.PI)*9;if(i){if((f+i)%3)P(a,b,1,1,C.dust[i%5]);}else twinkle(Math.round(a),Math.round(b),C.gold,true);}}
+  /* the title: cream to gold, a dark rim; now and then a little wave runs through it, one also when a wish flies */
   const px=[],lit=(a,b,k)=>px.push([a,b,k]);let tx=Math.min(Math.round((W0-WISH_TW)/2),W0-WISH_TW-30),n=0;const ty=11;
-  for(const ch of 'Make a wish'){if(ch===' '){tx+=5;n++;continue;}const G=WISH_ABC[ch].split('/'),p=(cast<2?cast*9:t*5%60)-n*.8,up=p>0&&p<2.2?-Math.round(Math.sin(p/2.2*Math.PI)*(cast<2?3:1)):0,y0=ty+10-G.length+up;
+  for(const ch of 'Make a wish'){if(ch===' '){tx+=5;n++;continue;}const G=WISH_ABC[ch].split('/'),p=(cast<4?(cast-WISH_FLY)*6:t*5%60)-n*.8,up=p>0&&p<2.4?-Math.round(Math.sin(p/2.4*Math.PI)*(cast<4?2:1)):0,y0=ty+10-G.length+up;
     G.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')lit(tx+i,y0+j,y0+j-up<ty+5?C.star:j===G.length-1?'#f58f26':C.gold);}); /*palette:off*/
     if(ch==='i'){[[0,-5],[1,-5],[-1,-4],[0,-4],[1,-4],[2,-4],[0,-3],[1,-3]].forEach(([i,j])=>lit(tx+i,y0+j,C.star));}
     tx+=G[0].length+2;n++;}
   x.fillStyle=C.ink;px.forEach(([a,b])=>{x.fillRect(a-1,b,3,2);x.fillRect(a,b-1,1,3);});px.forEach(([a,b,k])=>{x.fillStyle=k;x.fillRect(a,b,1,1);});
 }
 /* the swing: the hand end stays, the stick turns round it, the star stays upright so every pixel stays on the grid */
-const WISH_AT=[65,16],WISH_FLY=.5,WISH_ANG0=43;
-function wishAng(q){const e=(a,b,k)=>a+(b-a)*k*k*(3-2*k);return q<.3?e(WISH_ANG0,-28,q/.3):q<.62?e(-28,88,(q-.3)/.32):q<1.25?e(88,WISH_ANG0,(q-.62)/.63):WISH_ANG0;}
-function wishTip(q){const a=wishAng(q)*Math.PI/180;return [WISH_AT[0]+3+Math.sin(a)*40,WISH_AT[1]+38-Math.cos(a)*40];}
-function wishSwing(x,ox,oy,q){const C=WISH_COL,a=wishAng(q)*Math.PI/180,sx=Math.sin(a),sy=-Math.cos(a),hx=WISH_AT[0]+3,hy=WISH_AT[1]+38,I=wishImg.wand;
+const WISH_AT=[66,16],WISH_FLY=1.15,WISH_LEN=2.1;
+/* a gentle flick, the way a fairy does it: a little breath back and up, a soft arc over, a small tap, and it settles.
+   Steps: time, angle, the hand's way sideways and up. Eased at every turn, so nothing jerks. */
+const WISH_MOVE=[[0,43,0,0],[.5,20,-3,-3],[1.15,62,3,1],[1.6,38,1,-1],[2.1,43,0,0]];
+function wishAt(q){let i=0;while(i<3&&q>WISH_MOVE[i+1][0])i++;const A=WISH_MOVE[i],B=WISH_MOVE[i+1],k=Math.max(0,Math.min(1,(q-A[0])/(B[0]-A[0]))),e=(1-Math.cos(k*Math.PI))/2;return [1,2,3].map(j=>A[j]+(B[j]-A[j])*e);}
+function wishTip(q){const [g,dx,dy]=wishAt(q),a=g*Math.PI/180;return [WISH_AT[0]+3+dx+Math.sin(a)*40,WISH_AT[1]+38+dy-Math.cos(a)*40];}
+function wishSwing(x,ox,oy,q){const C=WISH_COL,[g,dx,dy]=wishAt(q),a=g*Math.PI/180,sx=Math.sin(a),sy=-Math.cos(a),hx=WISH_AT[0]+3+Math.round(dx),hy=WISH_AT[1]+38+Math.round(dy),I=wishImg.wand;
   for(let pass=0;pass<2;pass++)for(let j=-42;j<12;j++)for(let i=-24;i<44;i++){const l=i*sx+j*sy,d=i*-sy+j*sx,w=Math.abs(d);if(l<1||l>36||w>(pass?1.7:2.7))continue;
     const lil=Math.floor(l/4.2)%2;x.fillStyle=!pass?C.ink:d>.8?(lil?'#6a3aa0':'#c9a6e8'):lil?'#c9a6e8':'#fffdf7';x.fillRect(hx+i+ox,hy+j+oy,1,1);} /*palette:off*/
   x.drawImage(I,0,35,7,6,hx-3+ox,hy-3+oy,7,6);const [tx,ty]=wishTip(q);x.drawImage(I,22,0,17,15,Math.round(tx)-8+ox,Math.round(ty)-8+oy,17,15);}
 function wishTick(now){if(!help.classList.contains('show')){wishRaf=0;return;}wishRaf=requestAnimationFrame(wishTick);
-  const f=Math.floor(now/(wishT0&&now/1000-wishT0<2?25:80));if(f===wishFrame)return;wishFrame=f;wishDraw(now/1000);}
+  const f=Math.floor(now/(wishT0&&now/1000-wishT0<4?25:80));if(f===wishFrame)return;wishFrame=f;wishDraw(now/1000);}
 function wishOpen(){wishSay('Got an idea for the game?\nMake a wish, and we might build it.');wishLoad();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){wishDraw(1);return;}if(!wishRaf)wishRaf=requestAnimationFrame(wishTick);}
 function wishCast(){document.getElementById('ideaIn').blur();document.querySelector('#help .panel').scrollTop=0;   /* the keyboard goes, the sky is in view */
