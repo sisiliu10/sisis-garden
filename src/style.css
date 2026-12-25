@@ -2329,3 +2329,11 @@ body:has(#coM.show) .coinpop{display:none}
   text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
 .crsay.bad{color:#e8506c}.crsay.love{color:#ffd23f}.crsay.in{animation:arcpop .18s steps(3)}
 #arcM:not([data-st=play]) .crsay{display:none}
+/* typing on a phone (12-chatview.js, Sisi 25 Dec 2026): only the line, right above the keys; what is said stands over the
+   heads. A friend's line whose head you can't see: one small paper above the field */
+html body.chatKb :is(#barB,.chatbar,#chatWin){translate:0 var(--kby,calc(-1*var(--sab,0px)))}
+body.chatKb:not(.chatFar) #chatWin{display:none}
+body.chatKb #chatWin{left:76px;bottom:62px;width:auto;max-width:calc(100vw - 88px);background:none;border:0;box-shadow:none;clip-path:none;pointer-events:none}
+body.chatKb #chatWin :is(.cwh,.cm:not(.last),.cm i,.crep){display:none}
+body.chatKb #chatWin .cwl{padding:0;overflow:visible}
+body.chatKb #chatWin .cm{max-width:100%;padding:3px 8px 4px}

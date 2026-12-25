@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: beim Tippen sieht man seine Figur
+- Sisi: "when I type I don't see my character". Solange die Handytastatur offen ist, ruht das Chatfenster: nur die Schreibzeile bleibt, die Worte stehen in Sprechblasen über den Köpfen, und das Bild rutscht so, dass du (und ein Freund in der Nähe) im freien Teil stehst. Überall gleich: Garten, Café, Wald.
+- Schreibt jemand, den man gerade nicht sieht, steht seine Zeile auf einem kleinen Zettel über dem Feld. Tastatur zu = der ganze Verlauf ist wieder da; ein Tipp ins Bild schließt den Chat, der angefangene Text bleibt.
+- Zwei Sprechblasen nebeneinander stehen jetzt übereinander statt sich zu verdecken.
+- Annahme: am Computer bleibt der Chat, wie er ist. Geprüft mit nachgestellter Tastatur, noch nicht auf einem echten iPhone.
+
 ## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
 - Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
 - Annahme: Verschieben bleibt an derselben Stelle (Beet halten), nur länger. Andere Sachen im Garten heben sich wie bisher.
