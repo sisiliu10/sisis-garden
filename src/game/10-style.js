@@ -1139,13 +1139,13 @@ function zhWall(a,b,y,h){
   R(a,y-h,b-a,h,'#f6ead2');R(a,y-3,b-a,3,'#9f9ca2');R(a,y-h,b-a,3,'#d9c4a3');
   R(a,y-h-4,b-a,5,'#252938');R(a,y-h-5,b-a,1,'#737d89'); /*palette:off*/
   for(let i=a;i<b-1;i+=3){R(i,y-h-4,2,3,'#454e60');R(i,y-h-4,1,3,'#778296');} /*palette:off*/
-  R(a,y-h+1,b-a,1,'#ac8a69');R(a,y-h+2,b-a,1,'#d7c3a8'); /*palette:off*/
+  R(a,y-h+1,b-a,2,'#d9483b');R(a,y-h+3,b-a,1,'#6b4430'); /* a red beam under the tiles */
   R(a,y-3,b-a,1,'#c4b8a6');R(a,y-1,b-a,1,'#7c756e'); /*palette:off*/
   for(let i=a+4;i<b;i+=12)R(i,y-3,1,3,'#867e79'); /*palette:off*/
   for(let x=a+21;x<b-12;x+=43){
     const v=y-Math.floor(h/2);
-    disc(x,v,7,'#9f9ca2');disc(x,v,6,'#4a3830');disc(x,v,5,'#a8e0da');
-    for(let d=-3;d<=3;d+=3){R(x+d,v-4,1,9,'#6b4430');R(x-4,v+d,9,1,'#6b4430');}
+    disc(x,v,7,'#6b4430');disc(x,v,6,'#d9483b');R(x-4,v-5,4,1,'#f2a03a');disc(x,v,5,'#a8e0da');   /* red lacquer window rings (Sisi, 25 Dec 2026: "add more red") */
+    for(let d=-3;d<=3;d+=3){R(x+d,v-4,1,9,'#d9483b');R(x-4,v+d,9,1,'#d9483b');}
   }
 }
 function zhGarden(gt,w){
@@ -1294,25 +1294,26 @@ function zhAir(t){
   }
   for(let i=0;i<3;i++)ell(48+i*70+Math.round(11*Math.sin(t*.12+i)),87+i*7,33,2,'rgba(255,253,247,.23)');
 }
-/* the play pool of the Chinese Courtyard (Sisi, 25 Dec 2026: "I don't want 2 ponds", "a pool should go there but another design"):
-   a clear rectangular bath, not a pond: warm sandstone deck, red lacquer rim with gold corners, blue tiles with one round
-   longevity medallion on the floor, a red float with a gold band, a short red plank to jump from. No lilies, no bridge. */
+/* the play pool of the Chinese Courtyard (Sisi, 25 Dec 2026: "I don't want 2 ponds", "another design", "rethink design"):
+   a round moon pool like the moon gate, a pale carved stone rim, jade water with a lotus mosaic on the floor and a small
+   stone spout on the far rim pouring in; a flat stone step to jump from. No bridge, no lilies, no red box. */
 function zhBath(P,t){
-  const {x0,x1,y0,y1}=P,w=x1-x0,h=y1-y0,cx=x0+(w>>1),cy=y0+(h>>1);
-  R(x0-7,y0-7,w+14,h+14,'#dab78c');   /* the deck: big slabs */
-  for(let y=y0-7;y<y1+7;y+=7){R(x0-7,y,w+14,1,'#c69f72');for(let x=x0-7+((y-y0+7)/7%2)*6;x<x1+7;x+=12)R(x,y,1,Math.min(7,y1+7-y),'#c69f72');}
-  R(x0-7,y0-7,w+14,1,'#f6ead2');R(x0-8,y0-6,1,h+13,'#bc966c');R(x1+7,y0-6,1,h+13,'#bc966c');R(x0-7,y1+7,w+14,1,'#bc966c');
-  R(x0-3,y0-3,w+6,h+6,'#d9483b');R(x0-3,y0-3,w+6,1,'#e8506c');R(x0-3,y1+2,w+6,1,'#a83a3a');   /* the red lacquer rim */
-  for(const [a,b] of [[x0-3,y0-3],[x1,y0-3],[x0-3,y1],[x1,y1]]){R(a,b,3,3,'#f2d16b');R(a+1,b+1,1,1,'#f2a03a');}
-  if(poolIce()){drawPoolIce(t);return;}
-  R(x0,y0,w,h,'#4b9bd6');R(x0,y0,w,3,'#2f7590');R(x0,y0+3,2,h-3,'#4796a8');   /* water, the far wall's shadow */
-  for(let y=y0+6;y<y1;y+=5)for(let x=x0+3+((y-y0)/5%2)*2;x<x1-1;x+=5)R(x,y,1,1,'#6fa6e3');   /* tiles */
-  ell(cx,cy+2,8,5,'#6fa6e3');ell(cx,cy+2,6,3,'#4b9bd6');R(cx-3,cy+2,7,1,'#7fb2e8');R(cx,cy,1,5,'#7fb2e8');   /* the medallion */
-  for(let i=0;i<10;i++){const xx=x0+4+((i*37+Math.floor(t*12))%(w-8)),yy=y0+6+((i*13)%(h-9));R(xx,yy,3,1,'#9fc4ef');}
-  const b=Math.sin(t*2)>0?0:1,fx=x1-15,fy=y0+13;
-  if(!winterOn()){ell(fx,fy+b,6,3,'#d9483b');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-4,fy-1+b,2,2,'#f2d16b');R(fx+3,fy-1+b,2,2,'#f2d16b');}
-  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#d9483b');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#e8506c');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#a83a3a');
-  R(BOARD.x1-2,BOARD.y-2,2,3,'#f2d16b');R(BOARD.x1-5,BOARD.y+2,3,5,'#6b4430');
+  const {x0,x1,y0,y1}=P,w=x1-x0,h=y1-y0,cx=x0+(w>>1),cy=y0+(h>>1),rx=(w>>1)+5,ry=(h>>1)+5;
+  ell(cx+1,cy+3,rx+2,ry+1,'rgba(28,66,34,.25)');
+  ell(cx,cy+1,rx,ry,'#9f9ca2');ell(cx,cy,rx,ry,'#eef3f2');ell(cx,cy+1,rx-1,ry-1,'#cfd6da');   /* the stone rim */
+  for(let a=0;a<6.28;a+=.52){const u=Math.round(cx+Math.cos(a)*(rx-2)),v=Math.round(cy+Math.sin(a)*(ry-2));R(u,v,1,2,'#9f9ca2');}   /* its joints */
+  if(poolIce()){ell(cx,cy,rx-4,ry-4,'#9fc4ef');ell(cx-3,cy-2,rx-12,ry-10,'#eef3f2');return;}
+  ell(cx,cy,rx-4,ry-4,'#2f7590');ell(cx,cy+1,rx-5,ry-5,'#4796a8');ell(cx,cy+2,rx-7,ry-7,'#52a3b4');   /* jade water, deeper at the far edge */
+  /* the lotus mosaic on the floor, seen through the water */
+  for(const [a,b] of [[0,-5],[-7,-1],[7,-1],[-4,4],[4,4]])ell(cx+a,cy+2+b,3,2,'#6fa6e3');
+  ell(cx,cy+2,3,2,'#a8e0da');R(cx-1,cy+1,2,1,'#f2d16b');
+  for(let i=0;i<9;i++){const q=i*.7+t*.25,u=Math.round(cx+Math.cos(q)*(rx-10)*((i%3)/3+.4)),v=Math.round(cy+2+Math.sin(q*1.3)*(ry-10)*.6);R(u,v,3,1,'#a8e0da');}
+  /* the spout: a little stone head on the far rim, water arcing in and rings where it lands */
+  const sx=cx+12,sy=y0-6;R(sx-3,sy-3,7,5,'#9f9ca2');R(sx-2,sy-4,5,5,'#cfd6da');R(sx-1,sy-3,3,1,'#eef3f2');R(sx-2,sy-1,1,1,'#2a2430');R(sx+2,sy-1,1,1,'#2a2430');R(sx,sy+1,1,1,'#2f7590');
+  for(let k=0;k<5;k++)R(sx,sy+2+k,1,1,k%2===(Math.floor(t*6)%2)?'#eef3f2':'#9fc4ef');
+  const rr=Math.floor(t*3)%3;ell(sx,sy+9,2+rr,1,'#a8e0da');ell(sx,sy+9,1+rr,0,'#52a3b4');
+  /* the jump step: one flat slab on the rim */
+  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,4,'#9f9ca2');R(BOARD.x0,BOARD.y-3,BOARD.x1-BOARD.x0,3,'#eef3f2');R(BOARD.x0,BOARD.y-3,BOARD.x1-BOARD.x0,1,'#ffffff');
 }
 function zhPool(P,t){
   const x=P.x0+28,y=P.y0+18;
@@ -1451,24 +1452,36 @@ function zhBank(x,y,r){
     if(j%2){R(a,v-5,1,4,'#1f5a2e');R(a-1,v-6,3,2,j===3?'#fffdf7':'#f4a7b9');R(a,v-7,1,2,'#fffdf7');}
   }
 }
-function zhGrove(x,y,h){
-  const r=rng(x*31+y);
-  for(let j=-3;j<=3;j++){
-    const a=x+j*3,l=Math.round(h*(.5+r()*.48)),s=j<0?-1:1;
-    for(let k=0;k<l;k++){
-      const u=a+s*Math.floor(k/13);
-      R(u,y-k,2,1,k%8?'#245c41':'#153f31');R(u,y-k,1,1,k%8?'#76a552':'#b0c978'); /*palette:off*/
-      if(k>l*.26&&k%7===1){
-        const d=r()<.5?1:-1;
-        for(let i=1;i<=7;i++){
-          const v=y-k-Math.floor(i*.55);
-          R(u+i*d,v,2,1,'#1f5a2e');
-          if(i%2)for(let f=0;f<4;f++)R(u+(i+f)*d,v+f,2,1,i%3?'#307249':'#519352'); /*palette:off*/
-        }
-      }
+/* a bamboo clump (Sisi, 25 Dec 2026: "improve looks of the bamboo"): five to six clean stalks, light on the left, dark rings at
+   every joint with a light lip above, slender pointed leaves in drooping sprays from the upper joints; painted once per size */
+const ZH_GROVE_CV={};
+function zhGroveCv(h){
+  if(ZH_GROVE_CV[h])return ZH_GROVE_CV[h];
+  const W=48,H=h+16,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),r=rng(h*17+3),bx=24,by=H-3;
+  const P=(u,v,w,hh,col)=>{x.fillStyle=col;x.fillRect(u,v,w,hh);};
+  const stalks=[[-9,.66,-2],[-1,1,0],[7,.84,2],[-4,.42,-1]],sprays=[];
+  for(const [dx,f,lean] of stalks){
+    const L=Math.round(h*f),seg=8;
+    for(let k=0;k<L;k++){const u=bx+dx+Math.round(lean*(k/L)*(k/L)*3),v=by-k;
+      P(u-1,v,5,1,'#1f5a2e');P(u,v,3,1,'#84bc52');P(u,v,1,1,'#b8e0a8');P(u+2,v,1,1,'#5c9a3c');
+      if(k%seg===seg-1){P(u-1,v,5,1,'#1f5a2e');P(u,v-1,3,1,'#b8e0a8');}
+      if(k>L*.5&&k%seg===seg-1)sprays.push([u+1,v,k%(2*seg)<seg?-1:1]);
     }
+    P(bx+dx+lean*3,by-L-1,3,1,'#1f5a2e');sprays.push([bx+dx+lean*3+1,by-L,lean<0?-1:1]);
   }
-  zhBank(x,y,13);
+  for(const [u,v,d] of sprays){   /* each spray: two or three long slim leaves hanging out to one side */
+    const n=2+Math.floor(r()*2);
+    for(let q=0;q<n;q++){const len=9+Math.floor(r()*3),drop=.25+q*.3;
+      for(let i=1;i<=len;i++){const a=u+d*i,b=v-1+Math.round(i*drop-(i<4?(4-i)*.3:0));
+        const w=i<3||i>len-3?1:2;P(a,b-1,1,1,'#1f5a2e');P(a,b,1,w,q?'#3c8a3a':'#4f9e43');if(w===2)P(a,b+1,1,1,'#2f7a3a');if(i%3===1&&i<len-2)P(a,b,1,1,'#7dc46c');}}
+  }
+  P(bx-15,by-4,3,4,'#1f5a2e');P(bx-14,by-4,1,3,'#84bc52');   /* a young shoot */
+  P(bx+11,by-3,8,3,'#9f9ca2');P(bx+12,by-4,6,2,'#cfd6da');P(bx+13,by-4,2,1,'#eef3f2');   /* a stone at the foot */
+  return ZH_GROVE_CV[h]=c;
+}
+function zhGrove(x,y,h){
+  h=Math.max(20,Math.round(h));ell(x+1,y+1,13,3,'rgba(28,66,34,.25)');
+  const c=zhGroveCv(h);X.drawImage(c,x-24,y-c.height+3);
 }
 function zhFarmBanks(){
   for(const [x,y,h] of [[6,488,49],[230,520,59],[8,579,39],[237,667,42],[4,748,32],[235,802,40],[6,893,46]])treeAdd(x,y,()=>zhGrove(x,y,h));
