@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Umarmung und Kuss sehen verschieden aus, Winken ist raus
+- Sisi: "Zwischen hug und kiss gibt es grade keinen unterschied". Stimmt: Beide zeigten nur dieselben kleinen Herzen, die Figuren standen still.
+- Hug: Beide drehen sich zueinander, legen die Arme umeinander und wiegen sich, darüber schlägt ein großes Herz. Kiss: ein Küsschen auf die Wange, der andere wird rot und hüpft, viele kleine Herzen. Auf beiden Bildschirmen, mit allen Kleidern und Frisuren.
+- Sisi: "Wave Funktion bitte Raus nehmen": Wave ist aus der Freundeskarte, der Rest rückt zusammen.
+- Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
+
 ## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
 - Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
 - Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.

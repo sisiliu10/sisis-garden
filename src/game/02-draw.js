@@ -151,9 +151,9 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
   if(seat){const dk=shade(legC,-.18);r(8,19,3,1,dk);r(9,20,2,2,dk);r(9,22,3,1,shade(ft.c,-.18));}   // sitting: the far leg hangs down beside the near one
-  else{r(5,20,2,3-bl,shade(legC,-.18));ft(5,23-bl);}
+  else{const b=o.stand?0:bl;r(5,20,2,3-b,shade(legC,-.18));ft(5,23-b);}   // o.stand: both feet on the ground
   // back arm reaching forward to the rail (other phase than the front arm)
-  {const hy=seat?13:up?12:10,c=shade(ac,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
+  if(!o.noArms&&!o.armDown){const hy=seat?13:up?12:10,c=shade(ac,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(!fur){if(sh==='stripe'){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(5,13,4,1,c);r(5,15,4,1,c);}if(sh==='crop'){r(5,15,4,1,td);r(5,16,4,2,sk);}if(sh==='hoodie')r(3,11,3,3,td);if(sh==='heart')r(7,14,2,2,tc==='#f4a7b9'?'#fffdf7':'#e8506c');if(sh==='star'){r(5,12,4,1,sk);r(6,12,1,1,shade(tc,-.22));}}
@@ -165,7 +165,8 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(fur){const hem=seat?18:20,x1=seat?12:10;r(3,11,8,6,O);furFill(r,4,9,12,16);r(2,17,x1-1,hem-16,O);furFill(r,3,x1-1,17,hem);furHem(r,3,x1-1,hem+1);
     r(4,11,6,3,FUR.cream);r(3,14,2,1,FUR.cream);r(5,13,1,1,FUR.light);furStreak(r,4,17);furStreak(r,7,18);r(9,15,1,1,FUR.cream);}
   // front arm
-  {const hy=seat?13:up?10:12;r(6,12,3,3,O);r(7,12,2,2,ac);r(8,15,3,1,O);r(9,14,2,1,ac);r(9,13,1,1,ac);r(10,hy+2,2,1,O);r(11,hy+1,1,1,ac);r(10,hy+1,1,1,ac);if(fur){r(10,hy,2,2,FUR.cream);}if(look.coat==='shrug'){r(10,hy-1,3,4,SHRUG.c);r(10,hy+2,3,1,SHRUG.d);}else r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
+  if(o.armDown){r(6,12,1,5,O);r(9,12,1,5,O);r(7,12,2,5,ac);r(7,16,2,1,fur?FUR.cream:shade(ac,-.16));r(7,17,2,1,sk);if(look.coat==='shrug'){r(6,15,4,2,SHRUG.c);r(6,17,4,1,SHRUG.d);}}   // hanging down (the kiss, 10-love.js)
+  else if(!o.noArms){const hy=seat?13:up?10:12;r(6,12,3,3,O);r(7,12,2,2,ac);r(8,15,3,1,O);r(9,14,2,1,ac);r(9,13,1,1,ac);r(10,hy+2,2,1,O);r(11,hy+1,1,1,ac);r(10,hy+1,1,1,ac);if(fur){r(10,hy,2,2,FUR.cream);}if(look.coat==='shrug'){r(10,hy-1,3,4,SHRUG.c);r(10,hy+2,3,1,SHRUG.d);}else r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
   // head in profile (same 10px width as the front view), nose pokes out one pixel
   r(2,3,10,8,O);r(3,11,7,1,O);r(3,3,8,8,sk);r(11,6,1,2,sk);r(12,6,1,1,O);r(12,7,1,1,O);r(11,8,1,1,O);r(3,10,1,1,O);r(10,10,1,1,O);r(4,10,6,1,skd);
   // hair cap, back of the head, little fringe; ear sits just in front of the hair
@@ -182,6 +183,13 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(look.acc==='nose')r(12,7,2,2,'#e8443a');
   if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
+}
+// an arm round the other one's back (the hug, 10-love.js); drawn after both, so it lies on top
+function sideHugArm(ctx,fx,fy,look,dir,y){
+  const ox=Math.round(fx)-7,oy=Math.round(fy)-25,r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(dir<0?14-a-w:a),oy+b,w,h);};
+  const O='#2a2430',B=look.bottom,fur=look.coat==='fur',shrug=look.coat==='shrug',c=shrug?SHRUG.c:bareArms(look)||B==='swim'&&!fur?look.skin:fur?FUR.base:B==='dress'?look.bottomColor:look.top;
+  r(7,y-1,11,1,O);r(6,y,1,2,O);r(7,y+2,11,1,O);r(18,y,1,2,O);
+  r(7,y,9,2,c);r(7,y+1,9,1,shade(c,-.16));if(fur||shrug)r(14,y,2,2,fur?FUR.cream:SHRUG.d);r(16,y,2,2,look.skin);
 }
 // the fur coat (Sisi, 4 Dec 2026): a Russian fox fur coat (shuba). Calm on purpose (the patchwork version looked weird):
 // one orange, long and a little wider than the body, a big fluffy collar in light fox with a V where the top shows,
@@ -273,7 +281,9 @@ function drawAvatar(ctx,fx,fy,look,o){
     r(3,3,8,1,hc);r(3,4,2,1,hc);r(6,4,2,1,hc);r(9,4,2,1,hc);
     if(st==='long'||st==='bob'){r(2,3,1,7,hc);r(11,3,1,7,hc);}else{r(2,3,1,3,hc);r(11,3,1,3,hc);if(st==='short'){r(2,6,1,2,sk);r(11,6,1,2,sk);}}
     if(o.blink){r(4,7,2,1,O);r(8,7,2,1,O);}else{r(4,6,2,2,O);r(8,6,2,2,O);r(4,6,1,1,'#fff');r(8,6,1,1,'#fff');}
+    if(o.joy){r(4,6,2,2,sk);r(8,6,2,2,sk);for(const e of [3,8]){r(e,7,1,1,O);r(e+1,6,1,1,O);r(e+2,7,1,1,O);}}   // eyes laughing
     r(3,8,2,1,'#f5a0ac');r(9,8,2,1,'#f5a0ac');r(6,9,2,1,'#c75b6c');
+    if(o.blush){r(3,8,2,2,'#ff8fa6');r(9,8,2,2,'#ff8fa6');}
     if(look.acc==='glasses'){const G='#9a5a26',GL='#c98a4e';r(4,5,2,1,G);r(8,5,2,1,G);r(4,8,2,1,G);r(8,8,2,1,G);r(3,6,1,2,G);r(6,6,1,2,G);r(7,6,1,2,GL);r(10,6,1,2,G);r(4,5,1,1,GL);r(8,5,1,1,GL);}
     if(look.acc==='shades'){r(3,6,3,2,'#141418');r(8,6,3,2,'#141418');r(6,6,2,1,'#141418');r(4,6,1,1,'#66779a');r(9,6,1,1,'#66779a');}
     if(look.acc==='goggles'){const GS='#2a7fa8',GL='#4fb3e8';r(2,6,1,1,GS);r(11,6,1,1,GS);r(3,5,4,4,GS);r(7,5,4,4,GS);r(4,6,2,2,GL);r(8,6,2,2,GL);r(4,6,1,1,'#d6f3ff');r(8,6,1,1,'#d6f3ff');r(6,6,2,1,GS);}
