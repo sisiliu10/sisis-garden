@@ -3590,6 +3590,7 @@ def pool_ice(pw, chk, device):
     res = {}
     for season, temp in (("none", -3), ("winter", 4.2), ("winter", -3)):
         c = Ctx(pw, device, season=season, temp=temp); pg = c.pg
+        pg.add_init_script("localStorage.setItem('garden-hour','14')")   # by day: the night tint changes the colours measured here
         P = lambda: pg.evaluate("()=>window.__pool()")
         try:
             c.enter(); pg.wait_for_timeout(800)
@@ -3605,7 +3606,7 @@ def pool_ice(pw, chk, device):
                 lily = color_share(pg, pc, [(244, 167, 196), (244, 167, 185)], tol=12) if pc["width"] > 10 and pc["height"] > 10 else -1
                 res[season] = (ring, lily)
                 pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(500)
-            c.point(*pg.evaluate("()=>window.__garden(176,374)"))
+            c.point(*pg.evaluate("()=>window.__garden(190,368)"))
             F = lambda: pg.evaluate("()=>window.__fountain()")
             if season == "winter" and temp > 0:
                 chk("the rest of the year the pool has its pink swim ring and lilies bloom on the pond", res["none"][0] > 0.002 and res["none"][1] > 0, str(res))
@@ -4456,6 +4457,7 @@ def cafe_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
+        pg.add_init_script("localStorage.setItem('garden-hour','14')")   # by day, see pool_ice
         try:
             c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
             pg.evaluate("()=>window.__cafeBox()"); pg.wait_for_timeout(900)
@@ -5014,3 +5016,76 @@ def trampoline(pw, chk, device):
 
 
 JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]
+
+
+def dive_play(pg, tap, upto=14):
+    """Duck Dive: throws when the mark is in the light part of the stalk, jumps when the ring is under the flower."""
+    t0 = time.time(); top = False
+    while time.time() - t0 < 40 and upto > 0:
+        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+12<=d.mark&&d.mark<=d.dh+22)return 'u';if(d.ph==='top'&&d.mine&&Math.abs(d.ring)<=2)return 't';return 0}", timeout=20000, polling=8).json_value()
+        if r == "x": break
+        if r == "t" and not top: top = True; pg.wait_for_timeout(350); continue   # it has to sit first
+        tap(); upto -= 1; pg.wait_for_timeout(130)
+
+
+def pool_dive(pw, chk, device):
+    # Sisi (25 Dec 2026): a mini game in the garden, at the pool: seeds become leaves, the duck climbs and dives in
+    c = Ctx(pw, device, temp=8); pg = c.pg
+    D = lambda: pg.evaluate("()=>window.__dive()")
+    coins = lambda: int(pg.evaluate("()=>document.querySelector('#coinN').textContent"))
+    try:
+        c.enter(); c.home(); pg.evaluate("()=>{window.__noGroundCoins();window.__avAt(118,330)}"); pg.wait_for_timeout(1200)
+        n0 = coins()
+        go = lambda: (c.point(*pg.evaluate("()=>window.__diveSpot()")), wait_text_fn(pg, lambda: (D() or {}).get("ph") == "up", 15000))[1]
+        chk("a tap on the pool's duck: the flower grows", go(), str(D()))
+        chk("twelve seeds are there, the buttons rest", pg.get_by_label("12 seeds left").is_visible() and pg.locator("#barB").is_hidden())
+        tap = lambda: c.point(200, 300)
+        dive_play(pg, tap)
+        won = wait_text_fn(pg, lambda: (D() or {}).get("win", -1) >= 0 and D()["ph"] == "end", 4000)
+        chk("the duck climbed the leaves and dived into the pool", won, str(D()))
+        wait_text_fn(pg, lambda: D() is None, 6000); pg.wait_for_timeout(700)
+        chk("then the flower is gone, the buttons are back", D() is None and pg.locator("#barB").is_visible())
+        chk("the dive paid coins", 4 <= coins() - n0 <= 16, f"{n0} -> {coins()}")
+        chk("another round starts the same way", go(), str(D()))
+        for _ in range(12):   # all seeds thrown right at the foot: nothing for the duck to climb on
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+40}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+        n1 = coins()
+        chk("without a leaf in reach the round just ends", wait_text_fn(pg, lambda: D() is None, 9000), str(D()))
+        chk("and pays nothing", coins() == n1)
+        go(); c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
+        chk("the × ends it at once", D() is None and pg.locator("#dvBar").is_hidden())
+    finally:
+        c.close()
+
+
+def pool_dive_two(pw, chk, device):
+    c = Ctx(pw, device, temp=8); a = c.pg
+    D = lambda p: p.evaluate("()=>window.__dive()") or {}
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(4000)
+        if b.get_by_placeholder("Your name").is_visible():
+            b.get_by_placeholder("Your name").fill("André"); b.get_by_role("button", name="Boy").click(); b.get_by_role("button", name="Into the garden").click()
+            b.wait_for_timeout(800); b.evaluate("s=>{window.__firstSet&&window.__firstSet(9)}", SISI)
+        a.bring_to_front(); a.evaluate("()=>window.__avAt(118,330)"); a.wait_for_timeout(1000)
+        a.mouse.click(*a.evaluate("()=>window.__diveSpot()")); wait_text_fn(a, lambda: D(a).get("ph") == "up", 15000)
+        chk("the friend sees the flower too", wait_text_fn(b, lambda: D(b).get("ph") == "up" and not D(b)["plays"], 5000), str(D(b)))
+        b.bring_to_front(); b.evaluate("()=>window.__avAt(100,340)"); b.wait_for_timeout(1000)
+        b.mouse.click(*b.evaluate("()=>window.__diveJoin()"))
+        chk("a tap on it and they play together", wait_text_fn(b, lambda: D(b).get("plays") and D(b).get("mate") and D(a).get("mate"), 12000), f"{D(a)} {D(b)}")
+        chk("only one of the two may throw", D(a).get("mine") != D(b).get("mine"), f"{D(a)} {D(b)}")
+        used = {"a": 0, "b": 0}
+        for _ in range(6):   # in turns: whoever's turn it is throws
+            who, pg = ("a", a) if D(a).get("mine") else ("b", b)
+            n = D(a).get("n", 0); pg.bring_to_front(); dive_play(pg, lambda: pg.mouse.click(300, 300), 1)
+            if D(a).get("ph") != "up": break
+            wait_text_fn(a, lambda: D(a).get("n", 0) < n, 3000); used[who] += D(a).get("n", 0) < n; a.wait_for_timeout(500)
+        chk("both threw seeds, one after the other", used["a"] >= 2 and used["b"] >= 2, str(used))
+        chk("both see the same leaves", wait_text_fn(b, lambda: D(a).get("st") == D(b).get("st"), 3000), f"{D(a)} {D(b)}")
+        a.bring_to_front(); a.keyboard.press("Escape")
+        chk("one leaves, the round is over for both", wait_text_fn(b, lambda: not D(b), 5000), str(D(b)))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]

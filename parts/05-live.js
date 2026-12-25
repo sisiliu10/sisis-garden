@@ -1,4 +1,4 @@
-/*0f821a592e*/
+/*563bd6d95b*/
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
 
@@ -35,6 +35,7 @@ const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.u
 st.il=scene==='island'?isleMine.length:null;
 st.fi=fishPresence()||null;
 st.tf=trSend();
+st.dv=dvSend();st.dj=dvSendJ();
 st.pt=potK()||null;
 {const l=vgLvMine().l;st.lv=l>1?l:null;st.gs=lvGest?lvGest.k:null;}
 if(scene==='house'&&hroom===5){st.cu=cfHeldIdx()||null;st.gf=cfGiftOut();}
@@ -89,6 +90,7 @@ out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4||q.hr===5||q.hr===6||q.hr==
 {const o=out[out.length-1];o.lv=Number.isInteger(q.lv)&&q.lv>=2&&q.lv<=VG_LV.length?q.lv:0;o.gs=(q.gs===1||q.gs===2)&&q.s==='g'?q.gs:0;}
 {const fg=q.s==='g'&&Array.isArray(q.fg)&&q.fg.length===6&&q.fg.every(v=>typeof v==='number'&&Number.isFinite(v))?[q.fg[0],clamp(q.fg[1],-OX,CW+OX),clamp(q.fg[2],0,WORLD_H+30),clamp(q.fg[3],-OX,CW+OX),clamp(q.fg[4],0,WORLD_H+30),q.fg[5]>0?1:-1]:null;
 if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}
+dvRead(out[out.length-1],q);
 trApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'?q.tf:0);
 }
 return out;

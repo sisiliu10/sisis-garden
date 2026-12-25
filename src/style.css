@@ -2391,3 +2391,10 @@ body.chatKb #chatWin{left:76px;bottom:62px;width:auto;max-width:calc(100vw - 88p
 body.chatKb #chatWin :is(.cwh,.cm:not(.last),.cm i,.crep){display:none}
 body.chatKb #chatWin .cwl{padding:0;overflow:visible}
 body.chatKb #chatWin .cm{max-width:100%;padding:3px 8px 4px}
+
+/* Duck Dive at the pool (10-dive.js): the bars rest, only the seeds and the × are there */
+body.dvplay :is(#barT,#barB,.chatbar,#chatWin,.hud,#title,#whEdge,.frtip){display:none!important}
+#dvBar{position:fixed;z-index:6;bottom:calc(var(--sab,0px) + 26px);image-rendering:pixelated;pointer-events:none}
+#dvX{position:fixed;z-index:6;top:calc(var(--sat,0px) + 8px);right:8px;padding:8px;background:none;border:0;box-shadow:none;cursor:pointer;line-height:0}
+#dvX canvas{image-rendering:pixelated;display:block}
+#dvBar[hidden],#dvX[hidden]{display:none}
