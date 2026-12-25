@@ -110,8 +110,6 @@ function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;const k=Math.ma
     P(7,2,1,2,'#fffdf7');P(6,4,1,1,'#fffdf7');});
   sw.style.backgroundImage='url('+lvHstUrl[k]+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
 /* a little star for name tags over players (their level comes with the presence) */
-const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};
@@ -122,4 +120,5 @@ function lvBadge(){const c=vegSticker('badge');c.classList.add('lvbadge');c.styl
 window.__lv=()=>({here:lvHere(),mine:lvMine(),night:+skyState().night.toFixed(2),items:lvItems(performance.now()/1000).length,pets:Object.keys(lvPets),gest:lvGest?lvGest.k:0,menu:!lvGestBox.hidden,hat:wOptions('acc').includes('sunhat'),chili:vgOpen(vegBy('chili'))});
 window.__lvMe=()=>window.__garden(av.x,av.y-12);
 window.__lvUp=l=>lvUpWow(l);
+window.__tagFor=p=>placeTags([p],(x,y)=>[x,y]);   /* tests: the name over another player */
 window.__lvStar=l=>lvStarPaint(document.querySelector('#lvl .lvstar'),l);   /* tests: paint the HUD star of level l */

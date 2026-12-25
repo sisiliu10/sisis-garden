@@ -5,6 +5,24 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, morgens: Wunschkarte mit Seele
+- Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
+- Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
+- Beim Abschicken macht der Zauberstab einen kleinen, weichen Schwung wie bei einer Fee (Sisi zum ersten Versuch: "etwas brutal"), Sternenstaub bleibt in der Luft hängen, der Wunsch schwebt von der Spitze an den Himmel. Bei "weniger Bewegung" bleibt er ruhig.
+
+## 24 Dec 2026, nachts: kein Level mehr über anderen Figuren
+- Sisi: "Diese Level Anzeige über den Avataren bei anderen weg". Über Freunden steht nur noch der Name; das eigene Level oben links bleibt, Freunde behalten ihre Haustiere aus den Leveln.
+
+## 24 Dec 2026, nachts: "Your house" ist aus der Style-Karte raus
+- Sisi (Bild der Style-Karte): "Das letzte bitte weg (Your house Upgrades)". Die Karte zeigt nur noch ganze Gartenstile. Gekaufte Häuser, Bank und Tee bleiben, neue kann man im Moment nirgends kaufen; der Code (`openHouseCard`) bleibt.
+
+## 24 Dec 2026, nachts: schönerer Zauberstab, Wünsche nur noch für Sisi
+- Sisi: "komische pinke 3 Punkte" (das war die Schleife), "Zauberstab more nicer looking", "All wishes soll nur ich als admin sehen".
+- Zauberstab: erst neu ohne Schleife, dann schickte Sisi ihr eigenes Bild ("more like this"): Wunschkarte ist jetzt dieses Bild auf unserem Pixelraster (171 x 96, ihre Farben, `tools/wish_sky.py`), die große pinke Schleife ist wieder raus ("doesn't fit the vibe and is too big"), der kleine Zauberstab mit dem Punkt-Mund aus der ersten Karte ist zurück (Sisi, 25.12., nach Versuchen mit Lächeln und als Zweig), das ? oben ist kleiner und schlanker, mit Hügeln, Häuschen und Blumen; Sterne, Sternenstaub, Rauch und Glühwürmchen bewegen sich.
+- Sisi zum ? oben: "sieht komisch aus". Zauberstäbe, Sternschnuppe, Wunschglas und Pusteblume gezeigt; sie will "wieder das ?, aber ohne Stern als Punkt". Jetzt ein blaues ? mit rundem Punkt.
+- Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
+- Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
+
 ## 25 Dec 2026, Safari is a garden style now
 - Sisi: "you put safari as a separate location but I wanted it to be another style, so like dark academia, put it under style catalogue."
 - Built: style "Safari" (1500 coins, keeper owns it) on your own garden: `10-safari.js`. All garden things keep working; the camp fire in the middle is the garden's campfire, two can sit and toast.

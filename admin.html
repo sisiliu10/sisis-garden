@@ -308,7 +308,11 @@
     try { const { data: idr } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/ideas/%').order('path', { ascending: false }).limit(200);
       const box = $('ideas'); box.textContent = ''; const L = (idr || []).filter(r => r.data && r.data.text);
       if (!L.length) { box.appendChild(line('dim', 'No ideas yet.')); } else $('sig').hidden = false;
-      L.forEach(r => { const d = document.createElement('div'); d.textContent = r.data.text; d.appendChild(line('sub', (r.data.p === 'cg' ? 'CrazyGames' : 'Web') + ', ' + exact(r.data.t))); box.appendChild(d); });
+      // wishes from before 24 Dec 2026 lie in each player's own row
+      const { data: old } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ideas').limit(500); const nm = Object.fromEntries(list.map(g => [g.id, g.name]));
+      (old || []).forEach(r => ((r.data && r.data.list) || []).forEach(x => { if (x && x.text) L.push({ data: { text: x.text, t: +x.t || 0, by: nm[r.path.split('/')[1]] || 'A player' } }); })); L.sort((a, b) => b.data.t - a.data.t);
+      if (L.length) { $('sig').hidden = false; box.textContent = ''; }
+      L.forEach(r => { const d = document.createElement('div'); d.textContent = r.data.text; d.appendChild(line('sub', (r.data.by || (r.data.p === 'cg' ? 'CrazyGames' : 'Web')) + ', ' + exact(r.data.t))); box.appendChild(d); });
     } catch (e) {}
   }
   loadSig();
