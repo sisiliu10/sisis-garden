@@ -171,7 +171,7 @@ function wmFrame(){
   try{
     X.imageSmoothingEnabled=false;X.setTransform(1,0,0,1,0,0);X.drawImage(wmSky,0,0);
     // clouds drift past behind the mountains
-    const sky=wmH.M-WP.t;for(let i=0;i<Math.ceil(W/75);i++)wmCloud(Math.round((t*(1.2+i%3*.35)+i*83+(i%2)*20)%(W+60))-40,WP.t+Math.round(sky*[.36,.62,.46,.3][i%4]),i%3===1?2:1);
+    const sky=wmH.M-WP.t;for(let i=0;i<Math.ceil(W/75);i++)wmCloud(Math.round((t*(1.2+i%3*.35)+i*83+(i%2)*20)%(W+60))-40,WP.t+Math.round(sky*[.36,.3,.42,.33][i%4]),i%3===1?2:1);
     X.drawImage(wmBase,0,0);
     // the fountain splashes, smoke from the cottage's chimney
     wmAt('garden',()=>{X.translate(-52,-68);const f=Math.floor(t*4)%2;R(86,81,1,1,'#fffdf7');R(85-f,82+f,1,1,'#eef3f2');R(87+f,82+f,1,1,'#eef3f2');
