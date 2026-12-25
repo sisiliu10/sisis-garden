@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, morgens: Wunschkarte mit Seele
+- Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
+- Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.
+- Beim Abschicken holt der Zauberstab aus und schwingt mit Funkenspur, der Wunsch fliegt von der Spitze an den Himmel. Bei "weniger Bewegung" bleibt er ruhig.
+
 ## 24 Dec 2026, nachts: kein Level mehr über anderen Figuren
 - Sisi: "Diese Level Anzeige über den Avataren bei anderen weg". Über Freunden steht nur noch der Name; das eigene Level oben links bleibt, Freunde behalten ihre Haustiere aus den Leveln.
 
@@ -17,6 +22,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi zum ? oben: "sieht komisch aus". Zauberstäbe, Sternschnuppe, Wunschglas und Pusteblume gezeigt; sie will "wieder das ?, aber ohne Stern als Punkt". Jetzt ein blaues ? mit rundem Punkt.
 - Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
 - Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
+## 24 Dec 2026, nachts: der Wald so schmal wie der Garten (live seit 25 Dec 2026)
+- Sisi: "Vllt ist das Problem dass es nach links und rechts weitergeht & im Garten nicht?" Der Wald ist jetzt 240 x 780: ein Weg von unten nach oben (Lichtung, Bach mit Holzbrücke und Liane, Riesenbäume, Lager), kein Blick mehr zur Seite. Schnell wischen schaut sich um wie im Garten, ein ruhender Finger lenkt.
+- Annahme: alles Vorhandene bleibt, nur an neuen Plätzen; neben dem Weg steht auf breiten Bildschirmen nur dichter Wald.
+
+## 24 Dec 2026, nachts: leichter durch den Wald laufen (live seit 25 Dec 2026)
+- Sisi: "Navigation des Charakters im Wald ... nicht so ganz user friendly". Finger halten und lenken, Tippen kommt immer so nah wie möglich an (Marker am Ziel), hinter Kronen bleibt man sichtbar, Schilder bringen einen hin, die Trefferfläche der Tiere ist kleiner.
+- Annahme: ein Tipp läuft jetzt beim Loslassen los, nicht schon beim Auflegen (sonst ließe sich Halten nicht unterscheiden).
+
 ## 24 Dec 2026, nachts: neue Welt Safari (live seit 25 Dec 2026)
 - Sisi: "add a new world (pls inspired by Tanzania)" mit ausführlicher Bildbeschreibung (Kilimandscharo, Akazien, Baobab, Wasserloch, Zelt-Camp, Jeep, Ballons, goldene Stunde). Alles selbst gezeichnet, in `03-safari.js`.
 - Machen kann man: laufen, am Feuer sitzen, Jeep fahren, Tiere fotografieren (je ein kurzer Fakt), Freunde treffen.

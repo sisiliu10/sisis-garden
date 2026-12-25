@@ -48,7 +48,7 @@ function travelTo(key){
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
   scrollFlingTick();comeAlongTick();
-  if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe())travelTouch=null;return;}
+  if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
@@ -104,15 +104,18 @@ let scrollFling=null;
 const SCR_FRICTION=3.2,SCR_MAXV=5200;   /* how fast the glide fades (per second), the fastest swipe in CSS px per second */
 function inCafeScroll(){return scene==='house'&&hroom===5;}
 function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof inBooth==='undefined'||!inBooth);}
-function scrollGetY(){return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function inForestScroll(){return scene==='house'&&hroom===4&&!wdSw;}
+function scrollWhere(){return inCafeScroll()?'cafe':inForestScroll()?'forest':scene;}
+function scrollGetY(){if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
     const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
+  if(inForestScroll()){if(!wdCam)return false;const c=clamp(y,...wdCamSpan());wdCam.y=c;wdBrowse=true;camTap=false;return c===y;}
   if(scene!=='garden')return false;
   const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
 function scrollFlingTick(){const f=scrollFling;if(!f)return;
-  if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
+  if(f.where!==scrollWhere()){scrollFling=null;return;}
   const now=performance.now(),dt=Math.min(.05,(now-f.t)/1000);f.t=now;
   const y=scrollGetY()+f.v*dt;f.v*=Math.exp(-SCR_FRICTION*dt);
   if(!scrollSetY(y)||Math.abs(f.v)*S<14)scrollFling=null;}
@@ -120,13 +123,17 @@ function scrollTrack(p,e){const now=performance.now();p.ts.push([now,e.clientY])
 function scrollRelease(p){const now=performance.now(),q=p.ts;if(q.length<2)return;const a=q[0],b=q[q.length-1];
   if(now-b[0]>80||b[0]-a[0]<8)return;   /* the finger rested before letting go: no glide */
   const v=clamp((b[1]-a[1])/((b[0]-a[0])/1000),-SCR_MAXV,SCR_MAXV);if(Math.abs(v)<120)return;
-  scrollFling={v:-v/S,t:now,where:inCafeScroll()?'cafe':scene};}
+  scrollFling={v:-v/S,t:now,where:scrollWhere()};}
 window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}   /* choosing a spot for a plant (10-flora.js) */
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
+  if(scene==='house'&&hroom===4){   /* the forest: a tap acts on letting go, a quick swipe up or down looks around, a resting finger steers (wdSteerTick, 03-forest.js) */
+    if(!e.isPrimary)return;
+    travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,t0:performance.now(),steer:true,mv:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
+    try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
   if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a tap acts on letting go too, so a swipe opens nothing */
     travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
@@ -153,6 +160,9 @@ function beginTravelTouch(e){
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   scrollTrack(p,e);
+  if(p.steer){const dx=e.clientX-p.x,dy=e.clientY-p.y;p.cx=e.clientX;p.cy=e.clientY;
+    if(!wdSteerOn&&!p.mv&&performance.now()-p.t0<260&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&inForestScroll()){p.steer=false;p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* moved before it rested: a swipe */
+    else{if(Math.hypot(dx,dy)>14)p.mv=true;return;}}
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
   /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
      passes, in any direction after that; moving up or down first still scrolls */
@@ -166,6 +176,7 @@ cvs.addEventListener('pointermove',e=>{
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
+  if(p.steer){if(p.noTap&&!wdSteerOn)return;camTap=true;if(wdSteerTap(p)||performance.now()-p.t0<350&&!wdSteerOn){wdSteerOn=false;gardenDown(e);}else wdSteerStop();return;}
   if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;

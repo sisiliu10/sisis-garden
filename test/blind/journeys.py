@@ -510,7 +510,7 @@ def chat_and_panels(pw, chk, device):
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
         c.press(c.btn("Help")); pg.wait_for_timeout(800)
-        chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("Make a wish", re.I))))
+        chk("? opens help panel", seen(pg.locator("#wSky")) and pg.get_by_role("heading", name="Make a wish").count() == 1)
         for n in ["Got it", "Close", "×"]:
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
         chk("no Avatar button at the top (the outfit lives in the cottage wardrobe)", not seen(c.btn("Avatar")))
@@ -1296,7 +1296,7 @@ def forest(pw, chk, device):
         view = F()["view"]
         bag = pg.locator("#wdBag")
         chk("in the forest a chip shows what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
-        chk("the forest is bigger than the screen and fills it (no box)", view["rx"] <= 0 and view["ry"] <= 0, str(view))
+        chk("the forest is higher than the screen; on a wide one thick wood fills the sides (no box)", view["rx"] <= 380 and view["ry"] <= 0, str(view))
         near = lambda k: (pg.evaluate(f"()=>window.__forestNear('{k}')"), pg.wait_for_timeout(700))
         near("bush0"); c.point(*spot("bush0"))
         chk(("tap" if c.mobile else "click") + " a berry bush: you walk over and pick 6 berries", wait_text_fn(pg, lambda: F()["berries"] >= 6, 12000), str(F()))
@@ -2864,13 +2864,13 @@ def cave(pw, chk, device):
         c.enter(); pg.evaluate("()=>window.__townAt(10)"); pg.evaluate("()=>window.__caveVisit()"); pg.wait_for_timeout(1500)
         fam = pg.evaluate("()=>window.__cave()")
         chk("three of them live in the forest", sorted(f["k"] for f in fam) == ["arn", "bela", "kiko"], str(fam))
-        bad = [b for b in pg.evaluate("()=>window.__caveOpen()") if b[1:] not in ([400, 166], [440, 168], [420, 178])]   # the seats on the logs (sleeping spots are checked too)
+        bad = [b for b in pg.evaluate("()=>window.__caveOpen()") if b[1:] not in ([100, 166], [140, 168], [120, 178])]   # the seats on the logs (sleeping spots are checked too)
         chk("their stops are on open ground, not in trees or the stream", bad == [], str(bad))
         k = fam[2]["k"]
         c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
         chk("tap one: they say something", wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 3000))
         # the hunt's catch goes to their fire (21 Dec 2026): tap one with meat in the bag, walk over, they take it and pay
-        pg.evaluate("()=>window.__caveMeat(1,1)"); pg.evaluate("()=>window.__caveVisit(392,215)"); pg.wait_for_timeout(500)
+        pg.evaluate("()=>window.__caveMeat(1,1)"); pg.evaluate("()=>window.__caveVisit(92,212)"); pg.wait_for_timeout(500)
         coins = pg.evaluate("()=>window.__veg_state().coins")
         c.point(*pg.evaluate("()=>window.__caveSpot('arn')"))
         chk("with a boar ham in the bag a tap on Arn: you walk over, he takes it and gives you 12 coins",
@@ -2881,7 +2881,7 @@ def cave(pw, chk, device):
         chk("the rabbit leg stays in the bag for next time", pg.evaluate("()=>window.__forest_t().rabbit") == 1)
         pg.evaluate("()=>window.__townAt(23)"); pg.wait_for_timeout(300)
         chk("at night all three sleep by the fire", all(f["act"] == "sleep" for f in pg.evaluate("()=>window.__cave()")))
-        pg.evaluate("()=>window.__caveVisit(392,215)"); pg.wait_for_timeout(300)
+        pg.evaluate("()=>window.__caveVisit(92,212)"); pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__caveSpot('bela')")); pg.wait_for_timeout(1500)
         chk("asleep they take nothing: the rabbit leg stays", pg.evaluate("()=>window.__forest_t().rabbit") == 1 and "asleep" in (pg.evaluate("()=>window.__caveSaid('bela')") or ""))
     finally:
@@ -3887,3 +3887,53 @@ def book_text(pw, chk, device):
 
 JOURNEYS += [("D book text", book_text, DESKTOP), ("P book text", book_text, PHONE)]
 JOURNEYS += [("D book cover", book_cover, DESKTOP), ("P book cover", book_cover, PHONE)]
+
+
+def forest_steer(pw, chk, device):
+    """Walking in the forest (Sisi, 24 Dec 2026: "nicht so ganz user friendly"): rest the finger and you follow it, let go and
+    you stop; a tap on a trunk or the water ends as near as you can get; a sign takes you there; no spear by accident."""
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    at = lambda x, y: tuple(pg.evaluate(f"()=>window.__forestAt({x},{y})"))
+    put = lambda x, y: (pg.evaluate(f"()=>window.__forestPut({x},{y})"), pg.wait_for_timeout(500))
+    try:
+        c.enter(); c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
+        if not wait_text_fn(pg, lambda: F()["room"], 20000):
+            chk("in the forest", False); return
+        pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(1500)
+        cdp = pg.context.new_cdp_session(pg) if c.mobile else None
+        def down(x, y):
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            else: pg.mouse.move(x, y); pg.mouse.down()
+        def move(x, y):
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y}]})
+            else: pg.mouse.move(x, y)
+        def up():
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            else: pg.mouse.up()
+        put(110, 660); a = F(); x, y = at(112, 590); down(x, y); pg.wait_for_timeout(900); b = F()
+        chk("rest the finger: you follow it", b["steer"] and b["y"] < a["y"] - 25, f"{a['y']} -> {b['y']}, {b['steer']}")
+        x, y = at(b["x"] - 40, b["y"] + 4); move(x, y); pg.wait_for_timeout(700); d = F()
+        chk("move it: you turn and go that way", d["x"] < b["x"] - 15, f"{b['x']} -> {d['x']}")
+        up(); pg.wait_for_timeout(300); e = F(); pg.wait_for_timeout(500); f = F()
+        chk("let go: you stop", not f["steer"] and abs(e["x"] - f["x"]) + abs(e["y"] - f["y"]) < 1, f"{e['x']},{e['y']} -> {f['x']},{f['y']}")
+        put(176, 440); wx = pg.evaluate("()=>{for(let x=170;x>100;x--)if(!window.__forestFree(x,470))return x-8;}")
+        c.point(*at(wx, 470)); pg.wait_for_timeout(200); m = F()["mark"]
+        chk("tap the water: a small mark shows where you will stand, on the bank", m and pg.evaluate(f"()=>window.__forestFree({m['x']},{m['y']})"), str(m))
+        near = wait_text_fn(pg, lambda: F()["mark"] is None and abs(F()["x"] - wx) < 30, 5000)
+        chk("and you arrive there", near, str((F()["x"], F()["y"], wx)))
+        put(150, 610); v0 = F()["view"]["ry"]; x, y = at(120, 640); down(x, y)   # a quick swipe down looks further up, you stay
+        for k in range(1, 7): move(x, y + k * 25); pg.wait_for_timeout(16)
+        up(); pg.wait_for_timeout(900); g = F()
+        chk("a quick swipe looks around, like in the garden: you stay where you are", g["view"]["ry"] > v0 + 40 and abs(g["x"] - 150) + abs(g["y"] - 610) < 2, f"{v0} -> {g['view']['ry']}, {g['x']},{g['y']}")
+        chk("the forest is as narrow as the garden: no view to the sides", abs(g["view"]["rx"] * 2 - (g["view"]["w"] - 240)) < 2, str(g["view"]))
+        put(190, 590); c.point(*at(214, 552))
+        chk("tap the sign with the fire: you go to the camp", wait_text_fn(pg, lambda: F()["y"] < 225, 9000), str((F()["x"], F()["y"])))
+        put(118, 640); an = [q for q in F()["animals"]][0]; put(an["x"] - 60, an["y"]); sp = F()["spears"]; an = min(F()["animals"], key=lambda q: abs(q["x"] - an["x"]) + abs(q["y"] - an["y"]))
+        c.point(*at(an["x"], an["y"] - 19)); pg.wait_for_timeout(900)
+        chk("a tap just beside an animal throws no spear", F()["spears"] == sp and not F()["spear"], str(F()["spears"]))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D forest steer", forest_steer, DESKTOP), ("P forest steer", forest_steer, PHONE)]

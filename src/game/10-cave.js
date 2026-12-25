@@ -1,19 +1,19 @@
 /* ---------- the Neanderthals in the forest (Sisi, 11 Dec 2026: "Im Wald sollen so Neandertaler rumlaufen").
-   A small family camps on the meadow's east side: a fire ringed with stones, a lean-to of poles and hides, logs to sit on.
+   A small family camps on the meadow at the top: a fire ringed with stones, a lean-to of poles and hides, logs to sit on.
    Arn (the big one, a club), Bela (a basket, she gathers) and little Kiko. Like the town's residents everything comes from
    the clock, so everyone online sees them in the same place doing the same thing; at night they sleep by the fire.
    Tap one: a gesture and a few words (never mocking: they are clever people with a different life). Nothing is stored. ---------- */
-const CV_FIRE={x:420,y:160},CV_HUT={x:462,y:138},CV_HUT2={x:360,y:126},CV_RACK={x:514,y:146},CV_TOOLS={x:386,y:146},CV_BONES={x:474,y:200},CV_SP=13;   // in the open upper meadow, clear of the trees
-const CV_LOGS=[[394,170],[446,172],[420,186]];
+const CV_FIRE={x:120,y:160},CV_HUT={x:166,y:138},CV_HUT2={x:58,y:128},CV_RACK={x:206,y:160},CV_TOOLS={x:88,y:142},CV_BONES={x:180,y:206},CV_SP=13;   // in the open upper meadow, clear of the trees
+const CV_LOGS=[[94,170],[146,172],[120,186]];
 const CV_FAM=[
-  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#eeb46a','#6b4430'],sleep:[374,188],
-   way:[[394,178,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
+  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#eeb46a','#6b4430'],sleep:[74,190],
+   way:[[94,178,40,'sit'],[52,162,24,'look'],[50,204,22,'look'],[80,184,12,'stand']],
    lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
-  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[462,182],
-   way:[[446,180,34,'sit'],[250,122,26,'pick'],[270,180,26,'pick'],[360,192,10,'stand']],
+  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[164,184],
+   way:[[146,180,34,'sit'],[176,190,26,'pick'],[150,222,26,'pick'],[106,206,10,'stand']],
    lines:['Bela holds up a berry. "Red one. Good."','Bela hums something very old.','"You. Garden. Grow things?" Bela looks impressed.','Bela shows you a flint, sharp as glass.','Bela smells the air. "Snow soon."']},
-  {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[420,202],
-   way:[[420,194,26,'sit','back'],[492,168,14,'play'],[380,196,14,'play'],[452,190,10,'stand']],
+  {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[120,204],
+   way:[[120,194,26,'sit','back'],[186,180,14,'play'],[78,200,14,'play'],[152,192,10,'stand']],
    lines:['Kiko giggles and hides behind Bela.','Kiko draws a boar in the dirt with a stick.','"Again! Again!" Kiko spins round the fire.','Kiko gives you a smooth pebble, then wants it back.','Kiko copies the way you walk, very seriously.']}];
 // asleep by the fire at night (town hours 21 to 5)
 function caveNight(){const h=((townNow()%TOWN_DAY)/TOWN_H);return h>=21||h<5;}
@@ -196,15 +196,15 @@ window.__caveMeat=(boar,rabbit)=>{const b=wdBag();b.m.boar=boar|0;b.m.rabbit=rab
 window.__caveRoast=()=>!!(caveRoast&&caveRoast.until>performance.now())&&caveRoast.k;
 window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
 window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
-window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||392;av.y=y||200;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
-window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r='';for(let x=20;x<WD_W-20;x+=st){let c=forestBlocked(x,y)?'#':'.';const tr=w.T.some(t=>Math.abs(t.x-x)<st/2+6&&t.y-y>-4&&t.y-y<30);if(c==='.'&&tr)c='t';r+=c;}out.push(r);}return out.join('\n');};
+window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||92;av.y=y||204;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
+window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r='';for(let x=8;x<WD_W-8;x+=st){let c=forestBlocked(x,y)?'#':'.';const tr=w.T.some(t=>Math.abs(t.x-x)<st/2+6&&t.y-y>-4&&t.y-y<30);if(c==='.'&&tr)c='t';r+=c;}out.push(r);}return out.join('\n');};
 
 /* ---------- forest elves (Sisi, 11 Dec 2026: "Da sollen auch so Waldelfen sein manchmal").
    Sometimes, not always: in about one town hour in three, and every evening at dusk, two or three little elves in leaf hoods
    drift between the trees round the clearing and the meadow, a faint glow about them. Shy: come close and they vanish in a puff
    of sparkles, to turn up a little way off. Tap one from a distance: it waves; once a day one leaves you a few coins.
    When and where comes from the clock, so friends in the forest see them together. Nothing is sent anywhere. ---------- */
-const ELF_SPOTS=[[262,318],[318,392],[372,330],[430,388],[470,318],[266,172],[300,140],[520,140],[120,330],[80,250]];
+const ELF_SPOTS=[[64,634],[170,630],[116,592],[70,556],[190,470],[160,410],[130,330],[126,262],[60,190],[182,190]];
 const ELF_MAP=['....k....','...kgk...','..kgGgk..','.kgggggk.','kgkssskgk','sksesesks','.ksssssk.','..kkkkk..','.ktttttk.','kstttttsk','.ktttttk.','..kbkbk..','..kk.kk..'];
 const ELF_LINES=['The elf giggles and waves.','A tiny bow, then a wink.','It whispers something to a leaf.','It holds a finger to its lips: shh.','It points at the tallest tree and smiles.'];
 const elfGone={};   // on this device: an elf that fled stays away a few seconds
