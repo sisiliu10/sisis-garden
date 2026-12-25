@@ -1,4 +1,4 @@
-/*a7c07b0b32*/
+/*c96da8ad18*/
 
 
 const SHOP=[
@@ -32,10 +32,10 @@ const SHOP=[
 {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
 {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
 
-{id:'abpil',n:'Pillow bed',p:80,g:'Alpaca'},
-{id:'abbsk',n:'Basket bed',p:150,g:'Alpaca'},
+{id:'abpil',n:'Cosy bed',p:80,g:'Alpaca'},
+{id:'abbsk',n:'Tent',p:150,g:'Alpaca'},
 {id:'abcld',n:'Cloud bed',p:300,g:'Alpaca'},
-{id:'abroy',n:'Royal bed',p:600,g:'Alpaca'},
+{id:'abroy',n:'Royal tent',p:600,g:'Alpaca'},
 
 {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
 {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
@@ -324,11 +324,11 @@ if(acc==='crown'){r(3,-2,8,2,'#ffd23f');r(3,-4,1,2,'#ffd23f');r(6,-4,2,2,'#ffd23
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
 if(RM_IT[it.id]){const c=rmSticker(it.id);c.classList.add('rmst');return c;}
-const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118]}[it.id]||(it.g==='Alpaca'?[48,28]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
+const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118]}[it.id]||(it.g==='Alpaca'?[54,abedH(it.id)+1]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
 try{
 if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}
 else if(it.pot)potBottle(8,2,it.pot);
-else if(it.g==='Alpaca')c.drawImage(alpBedPic(it.id),0,0);
+else if(it.g==='Alpaca')c.drawImage(slpPic(it.id,'e'),-5,abedH(it.id)-47);
 else if(it.id==='bench')drawBench(16,23);
 else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
 else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#eba3bb');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -396,7 +396,7 @@ const o=pxCanvas(c);o.className='cart-pic';o.style.setProperty('--sw',c.width);o
 }
 function catSlot(w,it,side){
 const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');
-d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':'');
+d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':it.g==='Alpaca'?' bed':'');
 const pv=catSticker(shopPreview(it));
 const tag=document.createElement('div');tag.className='ctag';
 const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?'Bait ('+w.bait+' left)':it.n.replace(/ (by|along|at|in|for) .*$/,'');
@@ -568,8 +568,8 @@ if(scene!=='garden')goScene('garden');
 ownAt={id,t0:performance.now(),seen:0};}
 
 const OWN_H={tree:104,arch:36,car:22,ice:36,scope:26,ham:22,tramp:16,shov:21,gun:16,fire:20,bench:14,flam:20,gnome:18,bird:28,lant:24};
-function ownBox(id){const bed=id in ALP_BEDS;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
-const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?28:OWN_H[id]||26];}
+function ownBox(id){const bed=id in ALP_SLP;if(DECO_MOVE.includes(id)){const L=decoSpots(id),p=L[id==='lant'?0:L.length-1];return p&&[p[0],p[1],24,OWN_H[id]];}
+const k=bed?'abed':id,f=BIG_FOOT[k],a=bigAnchor(k);return f&&[a[0]+(f[0]+f[2])/2,a[1]+(bed?6:2),f[2]-f[0]+4,bed?abedH(id):OWN_H[id]||26];}
 function ownTick(){const o=ownAt;if(!o)return;const now=performance.now(),b=scene==='garden'&&!visiting&&ownBox(o.id);
 if(o.seen?now-o.seen>3500||scene!=='garden':now-o.t0>6000){ownAt=null;return;}
 if(!b||o.seen)return;if(travelTouch){o.seen=now;return;}
@@ -733,7 +733,7 @@ bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],on
 stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
 grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
 tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-22,-6,22,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
-abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-24,-9,24,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
+abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-26,-9,26,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
 bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
 
 
