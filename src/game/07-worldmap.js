@@ -78,6 +78,13 @@ function wmCafe(win){
   disc(-29,-10,4,'#4f9e43');disc(-30,-11,2,'#7dc46c');R(-29,-6,1,2,K);R(-31,-4,5,4,'#cf7652');R(-31,-4,5,1,'#f2a03a');if(win){R(-31,-14,4,1,'#fffdf7');}}
 // the arcade in soft colours (Sisi, 25 Dec 2026: "a little less intense"): a lilac hall under a rainbow arch (the stripes from Sisi's own picture), machines in the windows, balloons
 function wmArcade(win){
+  // the fairground inside looks out behind it: a Ferris wheel
+  {const cx=36,cy=-24,n=17,c='#9a82d8',at=a=>[cx+Math.round(Math.cos(a)*n),cy+Math.round(Math.sin(a)*n)];ell(cx,1,12,2,'#7dc46c');
+    for(let i=0;i<=22;i++){const d=Math.round(i*.42);R(cx-d,cy+i,2,1,'#8fa0d6');R(cx+d,cy+i,2,1,'#8fa0d6');}
+    for(let a=0;a<8;a++)for(let i=3;i<n;i++)R(cx+Math.round(Math.cos(a*Math.PI/4)*i),cy+Math.round(Math.sin(a*Math.PI/4)*i),1,1,'#c9a6e8');
+    for(let a=0;a<160;a++){const [x,y]=at(a*Math.PI/80);R(x,y,1,1,c);}
+    disc(cx,cy,2,c);R(cx,cy,1,1,'#fffdf7');
+    for(let a=0;a<8;a++){const [x,y]=at(a*Math.PI/4);R(x-2,y,5,2,['#f4a7b9','#f2d16b','#a8e0da','#fffdf7'][a%4]);R(x-1,y+2,3,2,['#e091a0','#cbb05a','#9fc4ef','#cfd6da'][a%4]);}}
   R(-29,-1,58,3,'#d9c4a3');R(-29,-1,58,1,'#f6ead2');
   for(let y=0;y<24;y++)for(let x=-26;x<=26;x++){const d=Math.hypot(x/26,(y-23)/23)*26;if(d<=26)R(x,-50+y,1,1,d>24.6?'#9a82d8':d>22.4?'#f4a7b9':d>20.4?'#f2d16b':d>18.4?'#a8e0da':d>17.2?'#9a82d8':'#4a3a7a');}
   R(-26,-27,52,27,'#9a82d8');R(-25,-27,50,26,'#c9a6e8');R(20,-27,5,26,'#8fa0d6');R(-25,-3,50,2,'#8fa0d6');
@@ -122,7 +129,7 @@ function wmBuild(){
     const way=[],path=(pts,w)=>{const o=w>>1,L=[];wmCurve(pts,(x,y)=>L.push([x,y]));L.forEach(([x,y])=>R(x-o,y-o+1,w,w,'#d9c4a3'));L.forEach(([x,y],i)=>{R(x-o,y-o,w,w,'#f6ead2');if(i%4===0)way.push([x,y]);});};
     // no tree on a place, its name or the path either; a tree needs room above its foot
     const kept=[];WM_PLACES.forEach(p=>kept.push([p.x-31,p.y-3,p.x+31,p.y+13]));const [ga,aa,ca,fa]=['garden','arcade','cafe','forest'].map(k=>WM_AT[k]);
-    kept.push([ga[0]-70,ga[1]-48,ga[0]+73,ga[1]+20],[aa[0]-32,aa[1]-46,aa[0]+32,aa[1]+4],[ca[0]-36,ca[1]-40,ca[0]+42,ca[1]+3],[fa[0]-44,fa[1]-60,fa[0]+46,fa[1]+4]);
+    kept.push([ga[0]-70,ga[1]-48,ga[0]+73,ga[1]+20],[aa[0]-38,aa[1]-46,aa[0]+57,aa[1]+4],[ca[0]-36,ca[1]-40,ca[0]+42,ca[1]+3],[fa[0]-44,fa[1]-60,fa[0]+46,fa[1]+4]);
     const free=(x,y,hw,h)=>!kept.some(k=>x+hw>k[0]&&x-hw<k[2]&&y>k[1]&&y-h<k[3])&&!way.some(p=>Math.abs(p[0]-x)<hw+4&&p[1]>y-h&&p[1]<y+5);
     // trees between two hill lines, in loose groups: a big one, a small one, a bush
     const plant=(a,z,n,big)=>{const L=[];for(let i=0;i<n;i++){const x=Math.round((i+.5+(r()-.5)*.7)*W/n),lo=a(x)+8,hi=Math.min(H-3,z(x)-2),y=Math.round(lo+(hi-lo)*r()),k=r();
