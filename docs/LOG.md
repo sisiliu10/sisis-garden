@@ -9,6 +9,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Tippst du mitten in die Hecke, meint das die andere Seite, auch im Traktor. Freunde sehen den Sprung. Vor einem Hindernis bleibt die Figur stehen, statt endlos hin und her zu trippeln.
 - Annahmen: Traktor und Auto springen nicht, sie fahren durchs Tor und um den Teich. Die Mauer im chinesischen Garten wird nicht übersprungen, dort geht es durchs Tor. Am Garten selbst ist nichts verschoben.
 
+## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (live)
+- Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
+- Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, der nächste weckt ihn.
+- Sisi: "Das Z Z Z z sieht aber noch nich gut aus". Neue weiße Z, die größer werden und sich nie überlappen.
+- Annahmen: gekaufte Betten bleiben, sie sehen nur neu aus (Pillow = Cosy bed, Basket = Tent, Cloud = Cloud bed, Royal = Royal tent), Preise wie vorher; ein Nickerchen dauert drei Minuten.
+
 ## 26.12.2026: Zimmer luftiger (Sisi: "nicht so cramped")
 - Boden 132 statt 108 Einheiten (halb so viel Fläche dazu), auf dem Handy eine ganze Stufe weiter weg, damit rundherum Luft bleibt (`sceneBox`, nur `hroom` 0; Garten unverändert).
 - Möbel stehen ab Werk an den Wänden, Mitte frei; Rahmen dünner und heller. Selbst gestellte Möbel wandern mit (`rmGrow`, Marke `z` im Feld `rm`).
