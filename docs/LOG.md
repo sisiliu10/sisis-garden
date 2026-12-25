@@ -4,7 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (wartet auf Sisis Ja)
+## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (live)
 - Sisi: "Improve quiz show game so it covers the whole screen". Jetzt eine Bühne: roter Vorhang, Strahlen in der Farbe des Themas, die Ente auf ihrem Podest, jeder Spieler hinter einem Pult mit Punkten und Lampe, vorne das Publikum, das mitjubelt.
 - Zwölf Lampen statt Balken für die Zeit, die Antworten bleiben immer an derselben Stelle, Tasten 1 2 3 oder A B C. Am Ende eine Karte mit Punkten, richtigen Antworten, Rekord und Münzen; "Topics" führt zurück zur Auswahl.
 - Annahmen: Punkte, Fragen, Zeiten und Münzen sind unverändert; "Waiting for ..." ist weg, das zeigen die Lampen auf den Pulten. "Cancel" beim Fragenschreiben ist weg, das × bricht ab.
