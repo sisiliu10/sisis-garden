@@ -10,6 +10,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten"; aus drei Entwürfen gewählt: "die kombi". Style: ein Bild vom eigenen Garten, darunter acht Sticker; ein Tipp und der Garten trägt den Stil (gesperrte nur zur Ansicht). Level: eine ruhige Reihe pro Level nur mit Stickern, ein Tipp zeigt den Namen. Der Balken mit den Punkten steht nur noch oben in der Leiste.
 - Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte bis Level 10 sind unverändert, Level 11 bis 14 liegen bei 16800, 21800, 27400 und 33800.
 
+## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
+- Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
+- Sisi: "Arcade colors a little bit less intense": Rosa, Lila, Gelb und die Ballons sind jetzt Pastell. Dahinter schaut ein Riesenrad hervor, weil drinnen jetzt der Jahrmarkt ist.
+
 ## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
 - Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
 - "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.
