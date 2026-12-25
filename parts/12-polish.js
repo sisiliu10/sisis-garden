@@ -1,4 +1,4 @@
-/*7d494677c9*/
+/*74c31b9f66*/
 
 const PAL={cream:'#f6ead2',cream2:'#f6ead2',lav:'#8fa0d6',lavD:'#7a90c2',pink:'#eba3bb',pinkD:'#b97a8c',wal:'#6b4430',walD:'#5a3420',ink:'#2a2430'};
 
@@ -9,7 +9,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?rmHov():hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}
+function hovList(){if(scene!=='house')return [];return hroom===0?rmHov():hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ.filter(o=>!o.smith):hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}
 function hovFrame(){
 let o=null;
 if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')&&!(typeof hfDrag!=='undefined'&&hfDrag&&hfDrag.moved)){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}

@@ -34,7 +34,7 @@ const wdStreamY=x=>{const P=wdStr();let a=0,b=P.length-1;while(a<b){const m=a+b>
 const WD_BR={x:192,y:524,hw:11,l:21},WD_VG=470,WD_L=56,WD_TH=.84,WD_HV=WD_L+35;
 const WD_PV={x:133,y:WD_VG-WD_HV};
 const WD_VX=[Math.round(WD_PV.x-Math.sin(WD_TH)*WD_L),Math.round(WD_PV.x+Math.sin(WD_TH)*WD_L)];   // where you grab it: the lower bank, the upper bank
-const WD_BUSH=[{x:52,y:600},{x:146,y:580},{x:186,y:650}], WD_LOG={x:62,y:658}, WD_ROCK={x:200,y:284}, WD_SPEARS=3, WD_BERRIES=6;
+const WD_BUSH=[{x:52,y:600},{x:146,y:580},{x:186,y:650}], WD_LOG={x:62,y:658}, WD_ROCK={x:200,y:284}, WD_SPEARS=3, WD_BERRIES=6, SM_NEED=6, SM_DAY=3;   // SM_*: the smithy (10-smith.js)
 const WD_CLEAR={x:118,y:622,rx:92,ry:62}, WD_MEAD={x:120,y:176,rx:100,ry:62};
 const WD_GTR=[[112,640],[84,606],[66,572],[66,546],[78,514],[WD_VX[0]-2,WD_VG+8]];   // from the clearing to the liana
 const WD_MEAT={boar:{n:'Boar ham',coin:12},rabbit:{n:'Rabbit leg',coin:8}};
@@ -44,14 +44,15 @@ let wdAnimals=[],wdSpear=null,wdParts=[],wdSpawnT=0,wdCalm=false,wdSw=null,wdVin
 const wdDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function wdClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));const m=o.m&&typeof o.m==='object'?o.m:{};
   return {m:{boar:n(m.boar,9999),rabbit:n(m.rabbit,9999)},b:n(o.b,99999),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',
-    sp:n(o.sp,WD_SPEARS),bu:WD_BUSH.map((_,i)=>Array.isArray(o.bu)&&o.bu[i]?1:0),v:n(o.v,1e9)};}
+    sp:n(o.sp,WD_SPEARS),bu:WD_BUSH.map((_,i)=>Array.isArray(o.bu)&&o.bu[i]?1:0),v:n(o.v,1e9),
+    st:n(o.st,999),sn:n(o.sn,999),ss:n(o.ss,SM_NEED),sg:n(o.sg,SM_NEED),fs:n(o.fs,99),fd:n(o.fd,SM_DAY)};}
 let wdMe=null;
 const wdKey=()=>'garden-forest-'+(myId||'me');
 function wdBag(){
   if(!wdMe){try{wdMe=wdClean(JSON.parse(localStorage.getItem(wdKey())));}catch(e){wdMe=wdClean(null);}
     if(window.__forest&&myId)window.__forest.load().then(d=>{if(!d)return;const s=wdClean(d);
       if(s.v>wdMe.v){wdMe=s;try{localStorage.setItem(wdKey(),JSON.stringify(s));}catch(e){}}else if(wdMe.v>s.v)window.__forest.save(wdMe);}).catch(()=>{});}
-  if(wdMe.d!==wdDay()){wdMe.d=wdDay();wdMe.sp=0;wdMe.bu=WD_BUSH.map(()=>0);}   // a new day: spears back, berries grown again
+  if(wdMe.d!==wdDay()){wdMe.d=wdDay();wdMe.sp=0;wdMe.fd=0;wdMe.bu=WD_BUSH.map(()=>0);}   // a new day: spears back, berries grown again
   return wdMe;
 }
 function wdSave(){const b=wdBag();b.v++;try{localStorage.setItem(wdKey(),JSON.stringify(b));}catch(e){}if(window.__forest&&myId)window.__forest.save(b);}
@@ -65,7 +66,7 @@ function enterForest(){
   if(scene!=='house')enterHouse();
   hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;wdSw=null;av.kh=0;
   av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;wdBrowse=false;setPrompt(null);
-  wdBag();wdWorld();wdBirdsInit();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
+  wdBag();wdWorld();wdBirdsInit();smithEnter();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
 }
 function exitForest(){
   wdSpear=null;wdAnimals=[];wdSw=null;av.kh=0;exitHouse();
@@ -116,6 +117,7 @@ function wdWorld(){if(WDW)return WDW;
     add(k,x,y,h,p);T[T.length-1].far=x<44||x>WD_W-44?2:1;}   // a step darker: the frame, not the picture
   // no tree right behind or in front of the fallen log (a birch grew through it, Sisi 12 Dec 2026); taken out afterwards, so the rest stays put
   for(let i=T.length-1;i>=0;i--){const t=T[i];if(t.k!=='giant'&&Math.abs(t.x-WD_LOG.x)<34&&t.y>WD_LOG.y-24&&t.y<WD_LOG.y+t.h*.75)T.splice(i,1);}
+  for(let i=T.length-1;i>=0;i--)if(T[i].x<60&&T[i].y>140&&T[i].y<242)T.splice(i,1);   // open grass round the smithy (10-smith.js)
   // fly agarics: a few clusters by the old roots and the fallen log, a fairy ring in the grove
   const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length%5+3});};
   mush(64,452,3);mush(74,343,2);mush(204,456,3);mush(52,650,2);
@@ -147,7 +149,7 @@ function forestBlocked(x,y){
   if(x<14||x>WD_W-14||y<108)return true;
   if(y>WD_H-24&&Math.abs(x-wdPathX(y))>13)return true;   // the trees along the bottom edge
   if(wdWater(x,y))return true;
-  if(caveBlocked(x,y))return true;
+  if(caveBlocked(x,y)||smithBlocked(x,y))return true;
   const w=wdWorld();return !!w.G[(y>>1)*w.GW+(x>>1)];
 }
 const WD_OBJ=[
@@ -249,7 +251,7 @@ function wdSpawn(k,inside){for(let n=0;n<30;n++){let x,y;
     if(!wdAnimalFree(x,y))continue;
     wdAnimals.push({k,x,y,vx:0,vy:0,face:x>WD_W/2?-1:1,hop:0,flee:0,wait:Math.random()*2,zig:0,r:k==='boar'?8:5,react:0,dodge:0});return;}}
 function animalUpdate(a,dt){
-  if(wdCalm){a.vx=0;a.vy=0;a.hop=0;a.react=0;return;}
+  if(wdCalm||a.held){a.vx=0;a.vy=0;a.hop=0;a.react=0;return;}
   const boar=a.k==='boar',d=Math.hypot(a.x-av.x,a.y-av.y),run=boar?54:72,walk=boar?14:18,near=(boar?46:58)*(av.run?1.6:1);
   if(a.react>0){a.react-=dt;if(a.react<=0){a.vx=a.dx;a.vy=a.dy;a.dodge=.38;a.flee=1.5;}}   // the jump aside, a moment after the throw
   if(a.dodge>0)a.dodge-=dt;
@@ -271,21 +273,23 @@ function animalUpdate(a,dt){
 }
 
 /* ---------- the spear ---------- */
-function wdThrow(tx,ty){
+function wdThrow(tx,ty,a0){
   if(wdSpear)return;
-  if(wdSpearsLeft()<=0){wdSayAt('No spears left today');try{Sfx.err();}catch(e){}return;}
-  const b=wdBag();b.sp++;wdSave();
+  const b=wdBag(),forged=b.fs>0;
+  if(!forged&&wdSpearsLeft()<=0){wdSayAt(smBuilt()&&b.fd<SM_DAY?'No spears left.\nForge one!':'No spears left today');try{Sfx.err();}catch(e){}return;}
+  if(forged)b.fs--;else b.sp++;wdSave();   // a forged one goes first and never misses
   const sx=av.x,sy=av.y-10,d=Math.hypot(tx-sx,ty-sy)||1,ux=(tx-sx)/d,uy=(ty-sy)/d;
-  wdSpear={x:sx,y:sy,ux,uy,left:Math.min(110,d+10),stuck:0};av.target=null;av.moving=false;av.back=ty<av.y;
+  wdSpear={x:sx,y:sy,ux,uy,left:Math.min(110,d+10),stuck:0,forged,to:forged&&a0||null};if(wdSpear.to){a0.held=true;wdSpear.left=400;}av.target=null;av.moving=false;av.back=ty<av.y;
   try{Sfx.cast?Sfx.cast(.4):Sfx.hop(.4);}catch(e){}
   // they hear it: the one you aim at may jump aside (rabbits often, boar less), the others nearby bolt
-  if(!wdCalm)wdAnimals.forEach(a=>{if(a.gone)return;const dTo=Math.hypot(a.x-tx,a.y-4-ty),dMe=Math.hypot(a.x-av.x,a.y-av.y),run=a.k==='boar'?54:72;
+  if(!wdCalm)wdAnimals.forEach(a=>{if(a.gone||a.held)return;const dTo=Math.hypot(a.x-tx,a.y-4-ty),dMe=Math.hypot(a.x-av.x,a.y-av.y),run=a.k==='boar'?54:72;
     if(dTo<16){if(Math.random()<(a.k==='rabbit'?.55:.32)){const s=Math.random()<.5?-1:1,sp=a.k==='rabbit'?125:85;a.react=.05+Math.random()*.12;a.dx=-uy*s*sp;a.dy=ux*s*sp*.8;a.dodged=1;}}
     else if(dMe<110){a.flee=1.4;a.vx=(a.x-av.x)/(dMe||1)*run;a.vy=(a.y-av.y)/(dMe||1)*run*.7;}});
 }
 function spearUpdate(dt){
   const s=wdSpear;if(!s)return;
   if(s.stuck>0){s.stuck-=dt;if(s.stuck<=0)wdSpear=null;return;}
+  if(s.to){const q=s.to,d=Math.hypot(q.x-s.x,q.y-4-s.y)||1;s.ux=(q.x-s.x)/d;s.uy=(q.y-4-s.y)/d;}
   const step=175*dt;s.x+=s.ux*step;s.y+=s.uy*step;s.left-=step;
   const hit=wdAnimals.find(a=>!a.gone&&Math.hypot(s.x-a.x,(s.y-(a.y-4))*1.2)<a.r);
   if(hit){hit.gone=true;wdSpear=null;const b=wdBag();b.m[hit.k]++;wdSave();wdAnimals.forEach(a=>{a.dodged=0;});
@@ -299,17 +303,20 @@ function spearUpdate(dt){
 
 /* ---------- input and update ---------- */
 // too far for a throw: walk (never run) up to about 84 px first, then throw where it is now
-function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){wdThrow(a.x,a.y-4);return;}
-  const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4);},true);}
+function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){wdThrow(a.x,a.y-4,a);return;}
+  const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4,a);},true);}
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+3);}   // straight on the animal: a tap beside it is a walk, not a spear
 function forestPointer(lx,ly){
   if(wdSw)return;
+  if(smForge&&smithIn(lx,ly)){smGo();return;}   // the next stroke of the hammer
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   if(elfTap(lx,ly))return;   // an elf, if one is out: it is small and in front, so it goes before the bush or liana behind it
+  const fd=smFindAt(lx,ly);if(fd){wdGo(fd.x,fd.y);return;}   // a stick or a stone: you pick it up by walking over it
   if(townTap('forest',lx,ly))return;   /* a resident: small and in front of the bush they pick or the stream they fish, so before those (22 Dec 2026: a tap on Pia picked the bush behind her) */
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
+    if(o.smith){if(caveTap(lx,ly))return;smGo();return;}
     wdGo(o.x,o.y,o.act);return;}}
   if(caveTap(lx,ly))return;   // a Neanderthal
   const sg=WD_SIGNS.find(o=>Math.abs(lx-o.x)<14&&ly>o.y-25&&ly<o.y+6);if(sg){av.run=true;wdGo(...wdNear(...sg.to));return;}   // a sign takes you where it points
@@ -332,8 +339,8 @@ function forestUpdate(dt,t){
     if(houseNear&&!wdHush()&&!(houseNear.bush!==undefined&&wdBag().bu[houseNear.bush]))setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);}
   wdAnimals.forEach(a=>animalUpdate(a,dt));wdAnimals=wdAnimals.filter(a=>!a.gone);
   if(wdAnimals.length<3){wdSpawnT-=dt;if(wdSpawnT<=0){wdSpawn(wdAnimals.some(a=>a.k==='boar')?'rabbit':Math.random()<.5?'boar':'rabbit');wdSpawnT=5+Math.random()*5;}}
-  spearUpdate(dt);wdBirdsUpdate(dt);
-  wdParts.forEach(q=>{q.age+=dt;if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
+  spearUpdate(dt);wdBirdsUpdate(dt);smithTick(dt);
+  wdParts.forEach(q=>{q.age+=dt;smithPartMove(q,dt);if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
   wdParts=wdParts.filter(q=>q.age<q.life);
   // the view follows you, a little behind
   const tx=av.x,ty=av.y-(av.kh||0)-wdLead(),dy=av.y-wdAvY;wdAvY=av.y;
@@ -669,7 +676,7 @@ function drawBoar(x,y,f,hop,nb){const fr=Math.floor(hop)%2,cv=wdAni('boar',fr,f,
 function drawRabbit(x,y,f,hop,nb){const u=hop%1,air=hop>0&&u<.6,au=u/.6,up=air?Math.round(16*au*(1-au)):0,fr=air&&au>.12&&au<.88?1:0,cv=wdAni('rabbit',fr,f,nb||0);
   X.globalAlpha=.25;ell(x,y+1,up>2?4:5,1,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-11,y-cv.height+1-up);}
 function drawSpear(s){const x=Math.round(s.x),y=Math.round(s.y),a=Math.atan2(s.uy,s.ux);X.save();X.translate(x,y);X.rotate(Math.round(a/(Math.PI/4))*(Math.PI/4));
-  R(-10,0,10,1,'#8a5a36');R(-10,1,10,1,'#5e3f26');R(0,-1,3,3,'#b9b4be');R(3,0,1,1,'#e8e8ee');X.restore();}
+  R(-10,0,10,1,'#8a5a36');R(-10,1,10,1,'#5e3f26');if(s.forged)R(-2,-1,2,3,'#d9483b');R(0,-1,3,3,'#b9b4be');R(3,0,1,1,'#e8e8ee');X.restore();}
 function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='boar';cv.width=big?10:8;cv.height=big?7:6;const c=cv.getContext('2d'),r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h);};
   const m=cooked?'#a8582a':'#e89a8a',md=cooked?'#7a3a18':'#c9726a',ml=cooked?'#d08a4a':'#f6c0b0';
   if(big){r(0,1,7,5,'#2a2430');r(1,2,5,3,m);r(1,2,3,1,ml);r(1,4,5,1,md);r(6,3,3,1,'#fff6e0');r(8,2,2,1,'#fff6e0');r(8,4,2,1,'#fff6e0');}
@@ -693,21 +700,24 @@ const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='w
   const ham=ic(c=>{cR(c,1,1,6,6,'#7a3a18');cR(c,0,2,8,4,'#7a3a18');cR(c,2,0,4,8,'#7a3a18');cR(c,1,2,6,4,'#c96f6f');cR(c,2,1,4,6,'#c96f6f');cR(c,2,2,3,2,'#e9b9a9');cR(c,5,5,2,1,'#a8582a');
     cR(c,8,3,2,2,'#fff6e0');cR(c,9,2,1,1,'#fff6e0');cR(c,9,5,1,1,'#fff6e0');},10,8,'me');
   const leg=ic(c=>{cR(c,0,1,4,3,'#e9b9a9');cR(c,1,0,2,1,'#e9b9a9');cR(c,1,1,2,1,'#fde4d0');cR(c,4,2,3,1,'#fff6e0');cR(c,6,1,1,1,'#fff6e0');cR(c,6,3,1,1,'#fff6e0');},7,4,'me');
-  wdChip.append(cs,cell(berry,nb),cell(ham,nm),cell(leg,nr));
+  /* the smithy's things show only once you have some (10-smith.js) */
+  const pic=(rows,P)=>ic(c=>rows.forEach((r,y)=>[...r].forEach((q,x)=>{if(q!=='k'&&P[q])cR(c,x,y,1,1,P[q]);})),rows[0].length,rows.length,'sm'),nf=num(),ns2=num(),ng=num();
+  setTimeout(()=>{[[SM_SPEAR,SM_PALP],[SM_STICK,SM_PAL],[SM_STONE,SM_PALS]].forEach(([a,P],i)=>[cf,ck,cg][i].prepend(pic(a,P)));});
+  const cf=cell(nf),ck=cell(ns2),cg=cell(ng);wdChip.append(cs,cell(berry,nb),cell(ham,nm),cell(leg,nr),cf,ck,cg);
   /* a basket in the bottom row; what is in it shows in a bubble over it: all of it after a tap, only what just changed for a
      moment when you pick up, hunt or throw (Sisi, 25 Dec 2026) */
   const cells=[...wdChip.children],bag=document.createElement('button');bag.type='button';bag.id='bBag';bag.title='Basket';bag.hidden=true;
   document.getElementById('barS').append(bag,wdChip);let last=null,open=false,till=0;
-  const show=which=>{cells.forEach((c,i)=>{c.hidden=!!which&&!which[i];});wdChip.hidden=false;wdChip.style.marginLeft=-Math.round(wdChip.offsetWidth/2)+'px';};
+  const show=which=>{cells.forEach((c,i)=>{c.hidden=!!which&&!which[i]||i>3&&!(last&&last[i]);});if(cells.every(c=>c.hidden))return;wdChip.hidden=false;wdChip.style.marginLeft=-Math.round(wdChip.offsetWidth/2)+'px';};
   const shut=()=>{open=false;till=0;wdChip.hidden=true;bag.setAttribute('aria-expanded','false');};
   bag.onclick=()=>{if(open){shut();return;}open=true;till=0;bag.setAttribute('aria-expanded','true');show();};
   document.addEventListener('pointerdown',e=>{if(open&&!wdChip.contains(e.target)&&e.target!==bag)shut();});
   addEventListener('keydown',e=>{if(open&&e.key==='Escape')shut();});
   setInterval(()=>{const on=started&&scene==='house'&&hroom===4;if(bag.hidden===on){bag.hidden=!on;shut();last=null;}if(!on)return;
-    const b=wdBag(),now=[wdSpearsLeft(),b.b,b.m.boar,b.m.rabbit];if(till&&performance.now()>till)shut();
+    const b=wdBag(),now=[wdSpearsLeft(),b.b,b.m.boar,b.m.rabbit,b.fs,b.st,b.sn];if(till&&performance.now()>till)shut();
     if(last&&now.every((v,i)=>v===last[i]))return;const was=last;last=now;
-    [ns,nb,nm,nr].forEach((n,i)=>{n.textContent=now[i];});cs.classList.toggle('out',now[0]<=0);
-    bag.setAttribute('aria-label','Basket: '+now[0]+' spears left today, '+now[1]+' berries, '+now[2]+' boar ham, '+now[3]+' rabbit legs');
+    [ns,nb,nm,nr,nf,ns2,ng].forEach((n,i)=>{n.textContent=now[i];});cs.classList.toggle('out',now[0]<=0);
+    bag.setAttribute('aria-label','Basket: '+now[0]+' spears left today, '+now[1]+' berries, '+now[2]+' boar ham, '+now[3]+' rabbit legs'+['forged spears','sticks','stones'].map((w,i)=>now[4+i]?', '+now[4+i]+' '+w:'').join(''));
     if(was&&!open){show(now.map((v,i)=>v!==was[i]));till=performance.now()+2200;}},250);})();
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
@@ -817,6 +827,7 @@ function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   elfAll().forEach(e=>wdPool(cm,e.x,e.y-8,12,12,L.M0,to('#a8c0c8'),4));   /*palette:off*/
   if(q>.4)WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on)wdPool(ca,p.x,p.y,6,6,L.A0,ad('#4a3c08'),3);});   /*palette:off*/
   ca.globalCompositeOperation='lighter';const fl=Math.floor(t*9)%5;wdPool(ca,CV_FIRE.x,CV_FIRE.y-6,30+fl%3*2,22+fl%2*2,'#000000',ad('#2c1602'),4);   /*palette:off*/   // it flickers
+  smithGlow(ca,ad);
   g.save();g.globalCompositeOperation='multiply';g.drawImage(wdNm,0,0);g.globalCompositeOperation='lighter';g.drawImage(wdNa,0,0);g.restore();
   g.save();g.translate(RX,RY);
   if(q>.4){WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on){R(p.x-1,p.y,3,1,'#c99b5c');R(p.x,p.y-1,1,3,'#c99b5c');R(p.x,p.y,1,1,'#ffd23f');}});
@@ -856,6 +867,7 @@ function renderForest(t){
   WD_SIGNS.forEach(o=>list.push({y:o.y,d:()=>drawWdSign(o,nt4)}));
   if(nt<.6)wdBirds.forEach(b=>list.push({y:b.y,d:()=>drawWdBird(b,nt4)}));   // robins sleep at night
   townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
+  smithItems(t).forEach(o=>list.push(o));   // the smithy, sticks and stones (10-smith.js)
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
@@ -875,13 +887,14 @@ function renderForest(t){
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(wdSpear)drawSpear(wdSpear);
   wdParts.forEach(q=>{const k=1-q.age/q.life,x=Math.round(q.x),y=Math.round(q.y);
+    if(q.kind==='smith'||q.kind==='spark')smithPart(q);
     if(q.kind==='puff')RD(x-1,y-1,3,3,'#ffffff',1-k);
     if(q.kind==='berry')R(x,y,2,2,'#e8443a');
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
   g.drawImage(L.fg,-WD_MX,-WD_M);
   g.restore();
   wdNight(t,nt);
-  g.save();g.translate(RX,RY);if(outO)wdOutline(outO);wdMarkDraw(t);g.restore();
+  g.save();g.translate(RX,RY);if(outO)wdOutline(outO);wdMarkDraw(t);if(!wdHush())smithTop();g.restore();
   if(winterOn())drawFlakes(t,2,.7,true);   // December: the same light snowfall as in the garden
 }
 

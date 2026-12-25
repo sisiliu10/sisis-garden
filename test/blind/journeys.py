@@ -4903,3 +4903,48 @@ def trampoline(pw, chk, device):
 
 
 JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]
+
+
+def smithy(pw, chk, device):
+    """The smithy in the forest camp (25 Dec 2026): gather sticks and stones, build it, forge a spear that never misses."""
+    c = Ctx(pw, device); pg = c.pg
+    S = lambda: pg.evaluate("()=>window.__smith()")
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    put = lambda x, y: (pg.evaluate(f"()=>window.__forestPut({x},{y})"), pg.wait_for_timeout(700))
+    tap = lambda: c.point(*pg.evaluate("()=>window.__smithSpot()"))
+    row = lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/x\\/forest$/.test(k));return k?window.__store[k].data:{}}")
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(13)"); c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
+        if not wait_text_fn(pg, lambda: F()["room"], 20000):
+            chk("in the forest", False); return
+        pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(1500)
+        chk("three sticks and three stones lie about", wait_text_fn(pg, lambda: sorted(f["k"] for f in S()["finds"]) == ["sn"] * 3 + ["st"] * 3, 5000), str(S()))
+        f = S()["finds"][0]; put(f["x"] + (-22 if f["x"] > 120 else 22), f["y"])
+        c.point(*pg.evaluate(f"()=>window.__forestAt({f['x']},{f['y'] - 3})"))
+        chk("tap one: you walk over and it is in your basket", wait_text_fn(pg, lambda: S()[f["k"]] >= 1, 6000), str(S()))
+        put(92, 214); pg.evaluate("()=>window.__smithSet({st:0,sn:0})"); tap(); pg.wait_for_timeout(2500)
+        chk("with nothing in the basket nothing is built", S()["ss"] + S()["sg"] == 0, str(S()))
+        pg.evaluate("()=>window.__smithSet({st:4,sn:7})"); tap()
+        chk("what you carry goes into the building, no more than it needs", wait_text_fn(pg, lambda: [S()[k] for k in ("ss", "sg", "st", "sn")] == [4, 6, 0, 1], 6000) and not S()["built"], str(S()))
+        pg.evaluate("()=>window.__smithSet({st:3})"); tap()
+        chk("six sticks and six stones: the smithy stands", wait_text_fn(pg, lambda: S()["built"], 6000), str(S()))
+        for i in range(3):
+            pg.wait_for_timeout(700); tap()
+            if i == 1: chk("two strokes are not a spear yet, nothing is used up", wait_text_fn(pg, lambda: S()["forge"] == 2, 3000) and S()["fs"] == 0 and S()["st"] == 1, str(S()))
+        chk("three strokes: a stick and a stone are a spear", wait_text_fn(pg, lambda: S()["fs"] == 1, 4000) and S()["st"] == 0 and S()["sn"] == 0, str(S()))
+        chk("it is saved", wait_text_fn(pg, lambda: row().get("fs") == 1 and row().get("ss") == 6, 5000), str(row()))
+        # the forged one goes first, and the animal can't jump aside
+        pg.evaluate("()=>window.__forestCalm(false)"); before = F()["spears"]; hit = False
+        for _ in range(6):
+            pg.evaluate("()=>window.__forestNear('animal')"); pg.wait_for_timeout(250); a = pg.evaluate("()=>window.__forestSpot('animal')")
+            if a: c.point(*a)
+            hit = wait_text_fn(pg, lambda: S()["fs"] == 0, 1500)
+            if hit: break
+        chk("the forged spear flies first and hits", hit and wait_text_fn(pg, lambda: F()["boar"] + F()["rabbit"] == 1, 4000) and F()["spears"] == before, str(F()))
+        put(92, 214); pg.evaluate("()=>window.__smithSet({st:5,sn:5,fd:3})"); tap(); pg.wait_for_timeout(2500)
+        chk("three a day: then the forge rests", S()["forge"] is None and S()["st"] == 5, str(S()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D smithy", smithy, DESKTOP), ("P smithy", smithy, PHONE)]
