@@ -1,4 +1,4 @@
-/*5c2b494dd9*/
+/*fee9aae964*/
 
 
 
@@ -66,7 +66,8 @@ const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','c
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
-function gsty(){try{const w=hereW(),id=w.gt&&hereOwns(w.gt)?w.gt:'',gp=w.gp||'',sig=id+'|'+gp;if(gsMemo.sig===sig)return gsMemo.st;
+let gsTry=null;
+function gsty(){try{const w=hereW(),id=gsTry!==null&&!visiting?gsTry:w.gt&&hereOwns(w.gt)?w.gt:'',gp=w.gp||'',sig=id+'|'+gp;if(gsMemo.sig===sig)return gsMemo.st;
 const st=Object.assign({},gsFind(id)),P={};
 GS_PARTS.forEach(([k,,keys])=>{if(!(k in P))return;const v=P[k];if(v&&!hereOwns(v))return;const S=gsFind(v);keys.forEach(q=>{if(q in S)st[q]=S[q];else delete st[q];});});
 if(P.v&&GSTYLES.some(q=>q.id&&hereOwns(q.id)&&(q.houses||[]).includes(P.v)))st.house=P.v;
@@ -576,32 +577,36 @@ else if(k==='t'){R(0,0,32,24,lawn[0]);const Q=st.play||{chute:'#e8506c',chuteL:'
 for(let i=0;i<14;i++)R(6+i,4+i,3,2,Q.chute);R(6,4,2,16,Q.post);R(22,4,2,16,Q.post);R(5,3,4,1,Q.chuteL);}
 else{R(0,0,32,24,sky[1]);const col=st.music==='neon'?'#ff5fa8':st.music==='fairy'?'#6a3aa0':st.music==='cottage'?'#4a7a32':'#2a2430';R(12,5,2,12,col);R(12,5,9,2,col);R(19,5,2,10,col);ell(10,17,3,2,col);ell(17,15,3,2,col);}}
 finally{X=keep;}c.style.width='64px';c.style.height='48px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+
+
+
+
+const GS_STK={"classic":[["........................","................aa......","......aaaaaaaaaabba.....",".....accccccccccaba.....",".....acddddddddddca.....","....acccbbccbbccbbca....","....acccccccccccccca....","...acccccccccccccccca...","...accbbccbbccbbccbba...","..acccccccccccccccccca..","..acccccccccccccccccca..",".accbbccbbccbbccbbccbba.","..aaefffffffffffffffea..","....efggggggggggggghe...","....efgggggggiijiighe...","....efgkkkkggiijiighe...","....efgklleggjjjjjghe...","....efgklleggiijiighe...","....efgkllmggiijiighe...","....efgkllegggggggghe...","....efgkllegggggggghe...","....efhkeeehhhhhhhhhe...",".....eennnneeeeeeeee....","........................"],{"a":"#5a3420","b":"#c96f6f","c":"#d9483b","d":"#cf7652","e":"#6b4430","f":"#fffdf7","g":"#f6ead2","h":"#d9c4a3","i":"#4b9bd6","j":"#ffffff","k":"#c99b5c","l":"#8a5a36","m":"#ffd23f","n":"#3b2a22"}],"gscot":[["........................","........aaaaaaaa........","......aabbbbbbbbaa......","....aabbbbbbbccbbbaa....","...abbbccddddccbbbbea...","..abbbccccdbbbbbbeeeea..",".abbbdccccbbbbbeeeeeffa.",".abbbddccbbbbeeecceeffa.",".abbdbbbbbbeeeecccceefa.",".abccbbbbecceeecccceffa.",".abccbbeeecceeeeccffffa.",".abbbeeeeeeeeeeeefffffa.","..aeeeecccccccccfffffa..","...aaaghhhhhhhhhhgaaa...","......giccccccccchg.....","......giccjjjjccchg.....","......giccjkjlccchg.....","......gicckjllccchg.....",".....gciccjjjjccchg.....",".....gciccjllmccchg.....",".....gciccjllgccchg.....","......gignjgggngghg.....",".......g..nnnn...g......","........................"],{"a":"#5a3420","b":"#e8506c","c":"#f6ead2","d":"#f4a7b9","e":"#d9483b","f":"#c96f6f","g":"#6b4430","h":"#d9c4a3","i":"#fffdf7","j":"#c99b5c","k":"#dfa868","l":"#8a5a36","m":"#ffd23f","n":"#3b2a22"}],"gstrop":[["........................","...aaaa........aaaa.....","..abbbba......abbbba....","...abbcca....abccca.....","....abbcca...accbaa.....","...accccbca.abccccca....","..acbbbcccaacccbbbcca...","..acbbbbbbcacbbbbbbbca..",".abbbbbbbbbbbbbbbbbbba..",".abbaaaabddabbaaaaabba..","abba.abbbdedfebbba.abba.","aba..abbgehheebbba..aba.",".a..abba.gddegabba...a..","....aba..gddeg.abba.....",".....a....gdhhg.aba.....","..........gddeg..a......","..........gddeg.........","..........gdhhg.........","......eeeeegddegee......","....eeiiiiiiddeiiiee....","...eiijjjjiidhhkkkkfe...","..eiiiiiiikkkkkkkkkkfe..","...eiikkkkkkkkkkffffe...","....eefffkkfffffffee...."],{"a":"#10241a","b":"#4f9e43","c":"#8fd17c","d":"#c99b5c","e":"#8a5a36","f":"#dfa868","g":"#3b2a22","h":"#6b4430","i":"#f6ead2","j":"#fffdf7","k":"#f2d16b"}],"gswinter":[["........................","........................","............abbb........","...........acdddb.......","...........acddddb......","...........acdbbb.......","...........aca..........",".......eeeefcaee........","......effgffffgfe.......",".....efffgffffgffe......","....effffgffffgfffe.....","...eggggggggggggggge....","..efffgffffgffffghhhe...","..efffgffffgffffghhhe...",".effffgffhhhhhfhghhgge..",".egggggghhhihhhgggggge..",".effgffhhiiiiihhhhhgge..",".effgffhhiiiiihhhhhgge..",".effgffhiiiiiiihhhhgge..",".eggggghiiiiiiihggggge..",".efffffhijjjjjjhhhhgge..","..eeeeeekkkkkkkeeeeee...","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#8a5a36","d":"#d9483b","e":"#7a90c2","f":"#ffffff","g":"#9fc4ef","h":"#eef3f2","i":"#221a42","j":"#2f7590","k":"#1d1a22"}],"gszh":[["..........abba..........","..........abba..........","........bbabbabb........",".......bccccccccb.......",".....ddecfffffffbd......","....degeehhiieeeegd.....","...deeghhhhiieeejgjd....","..deeeghheeiieejjgggd...","..deehgheeeiijjjjgjgd...","..deehgeeeeiijjjjgjgd...","..deeegeejjiijjjjgjgd...","..deeegjjjjiijjjjgggd...","..deejgjjjjiijjgggggd...","...djjgjjjjiiggggggd....","....dggjjjjiigggggd.....",".....ddggggiigggdd......",".......bccccccccb.......",".......bcfffffffb.......","........dedeeded........","........djdjjdjd........","........dedeeded........","........djdjjdjd........",".........ddeedd.........","..........djjd.........."],{"a":"#3b2a22","b":"#8a5a36","c":"#ffd23f","d":"#5a3420","e":"#e8506c","f":"#dfa868","g":"#c96f6f","h":"#f4a7b9","i":"#f2d16b","j":"#d9483b"}],"gssafari":[["........................","........................",".......aaaaaaaaaa.......","......abbbcccbbbda......",".....abbcbbbdddddeaaa...",".....abbdddddddeeebbba..","..aaabbbbeeeeeebbddddea.",".abcccbbbbdbbbddddddeea.","abbbbbddddddeedddeeeea..",".adddddddeeefffgffhaa...","..aaaeeeeiiiiigiiiih....","....hiiiggigigiiiiih....","....hiiiigiggiiiiiih....","...hiiiiiigggiiiiiiih...","....hiiiiiigjiiiiiih....","....hkkkkkkgjkkkkkkh....","....hiiiiiigjiiiiiih....",".....hiiiiigjiiiiih.....","...hhhkkkkkgjkkkkkhhh...",".hhlllmmmmmgjllllnnnnhh.","hlllllllllngjnnnnnnnnooh",".hhnnnnnnnnnnnnoooooohh.","...hhhhhhhhhhhhhhhhhh...","........................"],{"a":"#10241a","b":"#8fd17c","c":"#b8e0a8","d":"#4f9e43","e":"#2f7a3a","f":"#ffd23f","g":"#5a3420","h":"#8a5a36","i":"#f2a03a","j":"#6b4430","k":"#cf7652","l":"#f6ead2","m":"#fffdf7","n":"#f2d16b","o":"#dfa868"}],"gsgoth":[["........abbbbbba........",".......abbbbbbbba.......","......abbbbccbbbba......",".....abbbbccccbbbba.....",".....abbbcccccdbbba.....","....abbbcccefdggbbfa....","....abbccccefggccbfa....","....abbccccefgcccbfa....","...abbbccchdhccccbffa...","...abbccchhhijccccffa...","...abbccdhiiijcccdffa...","...abbcdggiijcccdgffa...","...abbdggccefccdggffa...","...abbggcccefcdggcffa...","...abbffffffffffffffa...","...abbcccccefggcccffa...","...abbcccccefgccccffa...","...abbccccdefcccccffa...","...abbcccdgefcccccffa...","...abbccdggefccccdffa...","...abbcdggcefcccdgffa...","..abbbbbbbbbbbbbbbbbba..","..abfffffffffffffffffa..","...aaaaaaaaaaaaaaaaaa..."],{"a":"#221a42","b":"#9f9ca2","c":"#c9a6e8","d":"#ffffff","e":"#7a90c2","f":"#221a42","g":"#6a3aa0","h":"#ffd23f","i":"#f2d16b","j":"#dfa868"}],"gsneon":[["...........a............","..........aba...........","........aacdcaaa........",".......aeeeeeeeea.......",".......cdaaaaaafc.......",".......cdaabbaafc.......",".......cdabbbbafc.......",".......cdaabbaafc.......","..aaaaacdaabbaafc.......",".abbbbbbdabbbbafc.......",".cdaaaaadaabbaafcaaaaa..",".cdaaaaadaaaaaabbbbbbba.",".cdaeagadaaaaaadaaaaafc.",".cdaeahadagaagadaaaaafc.",".cdaaaaadahaahadagaeafc.",".cdagaaadaaaaaadahaeafc.",".cdahaaadaeaaaadaaaaafc.",".cdaaaaadaeaaaadaeaaafc.",".cdaaaeadaaaaaadaeaaafc.",".cdaaaeadagaagadaaaaafc.",".cdaaaaadahaahadaaagafc.",".cdagaaadaaaaaadaaahafc.",".cdahaaadaaaaaadaaaaafc.","..cciccccccccccccccccc.."],{"a":"#221a42","b":"#ff5fa8","c":"#1d1a22","d":"#2f7590","e":"#a8e0da","f":"#17132e","g":"#ffd23f","h":"#f2d16b","i":"#8a5a36"}]};
+const gsStk=s=>vegStickerOf(GS_STK[s.id||'classic'],2);
 const gsOpen=s=>!s.id||owns(s.id)||vgLvMine().l>=s.lv;
-function openStyleCard(){if(visiting)return;const box=vgM.querySelector('#vegL');
-vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden style';
-box.textContent='';box.className='vegl packets pantry houses styles';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
-const live=gsty().id;
-
-GSTYLES.slice().sort((p,q)=>(p.lv||0)-(q.lv||0)).forEach(s=>{const mine=gsOpen(s),here=live===s.id;
-const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'')+(mine?'':' locked');b.dataset.k=s.id||'classic';
-const win=document.createElement('span');win.className='vgwin';win.append(gsCanvas(s));
-const info=document.createElement('span');info.className='vginfo';
-if(!mine){const lk=document.createElement('i');lk.className='vglock';info.append(lk);}
-info.append(pgEl('span','vgmeta',here?'Yours':mine?'Use':'Level '+s.lv));
-b.append(win,pgEl('b','vgnm',s.n),info);b.disabled=here;
-b.setAttribute('aria-label',s.n+(here?', your style':mine?', use it':', opens at level '+s.lv));
-b.onclick=()=>{if(gsUse(s.id)){hsPuff();openStyleCard();return;}try{Sfx.click();}catch(e){}openVegLevel();};
-box.appendChild(b);});
-
-
-vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
+const gsM=document.createElement('div');gsM.id='gsM';gsM.hidden=true;gsM.setAttribute('role','dialog');gsM.setAttribute('aria-label','Garden style');
+gsM.innerHTML='<div class="gssh"><button type="button" class="gsx mx" aria-label="Close">×</button><b class="gsnm"></b><button type="button" class="gslv" hidden><i class="vglock"></i><span></span></button><div class="gsgr"></div></div>';
+document.body.appendChild(gsM);
+function openStyleCard(){if(visiting)return;vgClose();if(scene!=='garden')travelTo('garden');gsTry=null;gsM.hidden=false;document.body.classList.add('styling');scrollFling=null;scrollSetY(0);gsPaint();}
+function gsShut(){if(gsM.hidden)return;gsTry=null;gsM.hidden=true;document.body.classList.remove('styling');}
+function gsPaint(){const live=gsty().id,cur=gsFind(live),lk=gsM.querySelector('.gslv'),gr=gsM.querySelector('.gsgr');
+gsM.querySelector('.gsnm').textContent=cur.n;lk.hidden=gsOpen(cur);lk.querySelector('span').textContent='Level '+cur.lv;
+gr.textContent='';GSTYLES.slice().sort((p,q)=>(p.lv||0)-(q.lv||0)).forEach(s=>{const b=document.createElement('button'),open=gsOpen(s);b.type='button';b.dataset.k=s.id||'classic';b.className='gsb'+(s.id===live?' here':'')+(open?'':' locked');
+b.append(gsStk(s));if(!open){const i=document.createElement('i');i.className='vglock';b.append(i);}
+b.setAttribute('aria-label',s.n+(open?'':', opens at level '+s.lv));b.setAttribute('aria-pressed',s.id===live?'true':'false');
+b.onclick=()=>{if(s.id===gsty().id)return;gsTry=null;if(!gsUse(s.id)){gsTry=s.id;try{Sfx.click();}catch(e){}}hsPuff();gsPaint();};gr.append(b);});}
+gsM.querySelector('.gsx').onclick=gsShut;gsM.querySelector('.gslv').onclick=()=>{gsShut();openVegLevel();};
+{let d=null;gsM.addEventListener('pointerdown',e=>{d=e.target===gsM?{y:e.clientY,c:camY,mv:false}:null;});
+gsM.addEventListener('pointermove',e=>{if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>8)d.mv=true;if(d.mv)scrollSetY(d.c-dy/S);});
+gsM.addEventListener('pointerup',()=>{if(d&&!d.mv)gsShut();d=null;});gsM.addEventListener('wheel',e=>{if(e.target===gsM)scrollSetY(camY+e.deltaY/S);},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')gsShut();});}
 function gsUse(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||visiting||!gsOpen(s))return false;
 if(s.id&&!owns(s.id))w.own.push(s.id);w.gt=s.id;w.gp='';saveWallet();return true;}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aStyle';b.type='button';b.textContent='Style';
 const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
 b.onclick=()=>{a.classList.remove('show');openStyleCard();};
 new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
-window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
+window.__gstyle={get:()=>gsty().id,worn:()=>wallet().gt||'',parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
 card:()=>openStyleCard(),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
 
 

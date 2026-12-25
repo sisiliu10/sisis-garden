@@ -7,7 +7,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (Entwurf, wartet auf Sisi)
 - Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
-- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Die Level-Karte zeigt pro Level das Bild des Stils neben Samen und Deko, beim Aufstieg erscheint der neue Stil groß.
+- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Beim Aufstieg erscheint der neue Stil groß.
+- Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten". Keine Bilderkacheln mehr: unten acht Sticker, oben der eigene Garten, der den Stil sofort trägt (gesperrte nur zur Ansicht). Das Level ist ein Weg über die Wiese, man steht auf seinem Level.
 - Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte pro Level sind unverändert.
 
 ## 25 Dec 2026, abends: die Karte ist ein Spaziergang (live)

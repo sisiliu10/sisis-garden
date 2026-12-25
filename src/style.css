@@ -1925,21 +1925,21 @@ button.bnup .bnlvw{margin-right:6px}
 
 #srvM{position:fixed;inset:0;z-index:100;background:#f6ead2;display:flex;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
 #srvC{display:block;image-rendering:pixelated}
-/* level rewards list (12-levels.js) */
-.lvlist{display:flex;flex-direction:column;gap:4px;padding-top:6px!important;max-height:min(60vh,560px);overflow-y:auto;padding:0 4px}
-.lvrow{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;padding:6px 0}
-.lvnum{font-size:30px;line-height:32px;color:#f2a03a;text-align:center;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),3px 3px 0 var(--ink)}
-.lvstk{display:flex;flex-wrap:wrap;gap:4px 10px}
-.lvhas.sty{display:flex;align-items:center;gap:10px}
-.lvhas.sty .lvstk{flex-direction:column;gap:8px}
-.lvcell.lvsty{width:128px}
-.lvcell{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.lvcell b{font-size:14px;line-height:16px;color:var(--ink);text-align:center}
-.lvcell canvas{image-rendering:pixelated;object-fit:contain}
-.lvrow:not(.got) .lvcell canvas,.lvrow:not(.got) .lvcell .lvimg{filter:grayscale(1);opacity:.55}
-.lvrow:not(.got) .lvnum{color:#d9c4a3}
-.lvrow:not(.got) .lvcell b{color:#8b8490}
-.lvrow.nxt .lvnum{color:#ffd23f}
+/* the level path (12-levels.js) */
+.lvlist{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px}
+.lvpath{position:relative;width:292px;margin:0 auto}
+.lvart{display:block;width:292px;height:auto;image-rendering:pixelated}
+.lvrow{position:absolute;left:0;width:292px;height:104px;display:flex;align-items:flex-start}
+.lvrow.alt{flex-direction:row-reverse}
+.lvst{flex:0 0 76px;display:flex;justify-content:center;align-items:center;height:80px}
+.lvst .lvsw{position:relative;width:36px;height:36px;background-size:100% 100%;image-rendering:pixelated;display:flex;align-items:center;justify-content:center}
+.lvst .lvstar{display:none}
+.lvst .lvsn{position:static;font:700 14px/36px PxNum,"Pixelify Sans",sans-serif;color:var(--ink)}
+.lvme{width:56px;height:88px;margin-top:-10px;image-rendering:pixelated}
+.lvstk{flex:1;padding-top:4px;display:flex;justify-content:center;align-items:flex-start;gap:0}
+.lvcell{width:72px;display:flex;flex-direction:column;align-items:center;gap:0}
+.lvcell b{font-size:12px;line-height:14px;color:var(--ink);text-align:center}
+.lvcell canvas{image-rendering:pixelated}
 /* gestures over your head (12-levels.js): two die-cut stickers, one word each */
 #lvG{position:fixed;z-index:30;display:flex;gap:6px}
 #lvG[hidden]{display:none}
@@ -2096,8 +2096,21 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
-/* a locked style: the lock beside its level, not on the picture */
-.vegl.packets.styles .vegs.locked .vglock{position:static;margin:0 -4px 0 0}
+/* the style sheet (10-style.js): your garden is the picture, the stickers lie at the bottom */
+#gsM{position:fixed;inset:0;z-index:12;touch-action:none}
+#gsM[hidden]{display:none}
+.gssh{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 10px);margin:0 auto;width:min(300px,calc(100% - 20px));box-sizing:border-box;padding:12px 12px 12px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);text-align:center;touch-action:manipulation}
+.gssh .mx{position:absolute;top:10px;right:10px;margin:0;float:none}
+.gsnm{display:block;font-size:20px;line-height:24px;color:var(--ink)}
+.gslv{display:inline-flex;align-items:center;height:20px;padding:0;border:0;background:none;font:600 14px/20px PxNum,"Pixelify Sans",sans-serif;color:#5a5560;cursor:pointer}
+.gssh{--hd:46px}.gsnm{height:var(--hd)}.gsnm:has(+.gslv:not([hidden])){height:26px}
+.gsgr{display:grid;grid-template-columns:repeat(4,64px);justify-content:center;gap:4px;margin-top:4px}
+.gsb{position:relative;width:64px;height:64px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gsb.here{background:#b8e0a8;clip-path:var(--sf-small-clip)}
+.gsb .vglock{position:absolute;right:4px;bottom:4px;margin:0}
+.gsb:active canvas{transform:translateY(2px)}
+body.styling :is(#barB,#chatBar,.frtip,.hud.r,#barT){display:none!important}
+@media (min-width:600px){.gssh{width:568px}.gsgr{grid-template-columns:repeat(8,64px)}}
 /* garden style card: mixing rows (part word, then one small picture per style you own) */
 .vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
 .vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}

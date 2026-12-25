@@ -17,21 +17,35 @@ const LV_GIFTS=[
   {lv:10,k:'badge',n:'Badge'},
 ];
 const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();
-/* one row per level: the number, the garden style it opens as a picture (GSTYLES lv, Sisi 25 Dec 2026: "it should state what you
-   unlock with each level"), then the stickers (seeds first) */
-function lvRewardRows(box,l){const list=document.createElement('div');list.className='lvlist';
-  for(let n=1;n<=VG_LV.length;n++){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l+1?' nxt':'');
-    r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div'),row=document.createElement('div');st.className='lvstk';row.className='lvhas';
-    const cell=(k,word)=>{const c=document.createElement('div');c.className='lvcell';c.dataset.k=k;c.append(vegSticker(k),pgEl('b','',word));st.appendChild(c);};
-    VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(v.k,v.n));
-    LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(g.k,g.n));
-    GSTYLES.filter(s=>s.lv===n).forEach(s=>{const c=document.createElement('div');c.className='lvcell lvsty';c.dataset.k=s.id;c.append(gsCanvas(s),pgEl('b','',s.n));row.appendChild(c);row.classList.add('sty');});
-    if(st.childNodes.length)row.appendChild(st);r.appendChild(row);list.appendChild(r);}
-  box.appendChild(list);
-  requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
+/* the level card is a path through a meadow (Sisi, 25 Dec 2026: "it should state what you unlock with each level", then "better
+   layouts"): from level 1 at the bottom up to 10, you stand at your level, sand where you walked, stepping stones ahead; beside
+   every star its rewards, all stickers the same size: the garden style first (GSTYLES lv), then seed and gifts. */
+const LVP={w:146,rh:52,sx:n=>n%2?19:127,y:n=>(VG_LV.length-n)*52+20};
+function lvPathArt(l){const c=document.createElement('canvas'),N=VG_LV.length;c.width=LVP.w;c.height=N*LVP.rh;const x=c.getContext('2d');
+  x.fillStyle='#b8e0a8';x.fillRect(0,0,c.width,c.height);
+  const at=(n,k)=>{const x0=LVP.sx(n),y0=LVP.y(n)+8,x1=LVP.sx(n+1),y1=LVP.y(n+1)+8,m=LVP.y(n)-LVP.rh/2+3,q=Math.sign(x1-x0)*12,   /* it crosses between two rows, never behind a sticker or a word */
+      P=[[x0,y0],[x0,m+12],[x0,m],[x0+q,m],[x1-q,m],[x1,m],[x1,m-12],[x1,y1]],seg=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],bend=(a,b,c,t)=>seg(seg(a,b,t),seg(b,c,t),t);
+    return k<.2?seg(P[0],P[1],k/.2):k<.35?bend(P[1],P[2],P[3],(k-.2)/.15):k<.65?seg(P[3],P[4],(k-.35)/.3):k<.8?bend(P[4],P[5],P[6],(k-.65)/.15):seg(P[6],P[7],(k-.8)/.2);};
+  const dot=(px,py,w,h,col)=>{x.fillStyle=col;px=Math.round(px);py=Math.round(py);for(let j=-h;j<=h;j++){const q=Math.round(w*Math.sqrt(Math.max(0,1-(j/(h+.5))**2)));x.fillRect(px-q,py+j,q*2+1,1);}};
+  for(const [w,h,col] of [[5,3,'#dfa868'],[4,2,'#f6ead2']])for(let n=1;n<l;n++)for(let k=0;k<=1;k+=.005){const [a,b]=at(n,k);dot(a,b+(w>4?1:0),w,h,col);}
+  for(let n=Math.max(1,l);n<N;n++){let lx=-99,ly=-99;for(let k=0;k<=1;k+=.005){const [a,b]=at(n,k);if(Math.hypot(a-lx,(b-ly)*1.4)<13)continue;lx=a;ly=b;dot(a,b+1,3,2,'#82b05a');dot(a,b,3,2,'#f6ead2');}}
+  return pxCanvas(c);}
+function lvRewardRows(box,l){const wrap=document.createElement('div');wrap.className='lvlist';const p=document.createElement('div');p.className='lvpath';const art=lvPathArt(l);art.className='lvart';p.appendChild(art);let mine=null;
+  for(let n=VG_LV.length;n>=1;n--){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l?' me':'')+(n%2?'':' alt');r.style.top=((VG_LV.length-n)*LVP.rh*2)+'px';
+    const st=document.createElement('div');st.className='lvst';
+    if(n===l){const a=avatarCanvas({look:me().look});a.className='lvme';st.appendChild(a);mine=r;}
+    else{const sw=document.createElement('span');sw.className='lvsw';const c=document.createElement('canvas');c.className='lvstar';c.width=c.height=1;sw.append(c,pgEl('span','lvsn',''));st.appendChild(sw);lvStarPaint(c,n<l?n:4);sw.lastChild.textContent=String(n);}   /* ahead: cream, coloured once you were there */
+    r.setAttribute('aria-label','Level '+n);const rw=document.createElement('div');rw.className='lvstk';
+    const cell=(k,word,pic,cls)=>{const c=document.createElement('div');c.className='lvcell'+(cls||'');c.dataset.k=k;c.append(pic,pgEl('b','',word));rw.appendChild(c);};
+    GSTYLES.filter(s=>s.lv===n).forEach(s=>cell(s.id,s.n,gsStk(s),' lvsty'));
+    VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(v.k,v.n,vegSticker(v.k)));
+    LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(g.k,g.n,vegSticker(g.k)));
+    r.append(st,rw);p.appendChild(r);}
+  wrap.appendChild(p);box.appendChild(wrap);
+  requestAnimationFrame(()=>{if(mine)wrap.scrollTop=Math.max(0,Math.round((mine.offsetTop-wrap.clientHeight*.6)/LVP.rh/2)*LVP.rh*2);});}
 /* the level-up moment: the house's big band (upWow, 10-house.js) with the new reward */
 function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l),s=GSTYLES.find(x=>x.lv===l);if(typeof upWow!=='function')return;
-  if(s){upWow('LEVEL UP!',gsCanvas(s),'Level '+l+'! New style: '+s.n);return;}   /* a new garden style is the big one */
+  if(s){upWow('LEVEL UP!',gsStk(s),'Level '+l+'! New style: '+s.n);return;}   /* a new garden style is the big one */
   upWow('LEVEL UP!',vegSticker(g?g.k:nv?nv.k:'radish'),'Level '+l+'! '+(g?g.w:nv?nv.n+'!':''));}
 
 /* ---------- in the garden: scarecrow, beehive with bees, gold gnome, fireflies at night ---------- */
