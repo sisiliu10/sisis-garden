@@ -1507,7 +1507,7 @@ window.__zhKoi=()=>{let off=0;for(const [x,y,ax,ay] of ZH_KOI_SWIM)for(let q=0;q
 function zhShore(cx,cy){
   for(const [u,v] of ZH_KOI_LOTUS)gsLotus(cx+u,cy+v,'#6fbcc6'); /*palette:off*/
   for(const d of [-1,1]){
-    const x=cx+19*d,y=cy-24;
+    const x=cx+42*d,y=cy-21;   /* out beside the grill and the bucket, not on top of them (Sisi, 25 Dec 2026: "lamps overlap with other objects") */
     R(x-1,y-21,3,23,'#4a3830');R(x-4,y-22,9,2,'#6b4430');zhLantern(x+3*d,y-19);
   }
 }
