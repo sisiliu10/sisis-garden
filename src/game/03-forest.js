@@ -677,7 +677,6 @@ function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='bo
   return cv;}
 const wdMeatCache={};function wdMeat(k,cooked){const key=k+(cooked?'+':'');return wdMeatCache[key]||(wdMeatCache[key]=meatImg(k,cooked));}
 // what you carry (Sisi, 12 Dec 2026: "resources in one place", the box and the three thin spears read like sliders): outlined
-// text without a box like the coins, in the same row right after them (bottom left on phones, top left on computers).
 // One spear with how many are left today, berries, boar ham, rabbit legs. Only in the forest.
 const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
 (()=>{const ic=(fn,w,h,cls)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);cv.className='wbi '+cls;cv.style.width=w*2+'px';cv.style.height=h*2+'px';return cv;};
@@ -695,13 +694,21 @@ const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='w
     cR(c,8,3,2,2,'#fff6e0');cR(c,9,2,1,1,'#fff6e0');cR(c,9,5,1,1,'#fff6e0');},10,8,'me');
   const leg=ic(c=>{cR(c,0,1,4,3,'#e9b9a9');cR(c,1,0,2,1,'#e9b9a9');cR(c,1,1,2,1,'#fde4d0');cR(c,4,2,3,1,'#fff6e0');cR(c,6,1,1,1,'#fff6e0');cR(c,6,3,1,1,'#fff6e0');},7,4,'me');
   wdChip.append(cs,cell(berry,nb),cell(ham,nm),cell(leg,nr));
-  const put=()=>{const row=document.querySelector('.hud.l'),at=document.getElementById('ripe');if(!row||wdChip.parentNode===row)return;
-    if(at&&at.parentNode===row)at.after(wdChip);else row.appendChild(wdChip);};
-  put();if(!wdChip.parentNode)document.body.appendChild(wdChip);let last='';
-  setInterval(()=>{put();const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
-    const b=wdBag(),left=wdSpearsLeft(),key=[left,b.b,b.m.boar,b.m.rabbit].join(',');if(key===last)return;last=key;
-    ns.textContent=left;cs.classList.toggle('out',left<=0);nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
-    wdChip.setAttribute('aria-label',left+' spears left today, '+b.b+' berries, '+b.m.boar+' boar ham, '+b.m.rabbit+' rabbit legs');},250);})();
+  /* a basket in the bottom row; what is in it shows in a bubble over it: all of it after a tap, only what just changed for a
+     moment when you pick up, hunt or throw (Sisi, 25 Dec 2026) */
+  const cells=[...wdChip.children],bag=document.createElement('button');bag.type='button';bag.id='bBag';bag.title='Basket';bag.hidden=true;
+  document.getElementById('barS').append(bag,wdChip);let last=null,open=false,till=0;
+  const show=which=>{cells.forEach((c,i)=>{c.hidden=!!which&&!which[i];});wdChip.hidden=false;wdChip.style.marginLeft=-Math.round(wdChip.offsetWidth/2)+'px';};
+  const shut=()=>{open=false;till=0;wdChip.hidden=true;bag.setAttribute('aria-expanded','false');};
+  bag.onclick=()=>{if(open){shut();return;}open=true;till=0;bag.setAttribute('aria-expanded','true');show();};
+  document.addEventListener('pointerdown',e=>{if(open&&!wdChip.contains(e.target)&&e.target!==bag)shut();});
+  addEventListener('keydown',e=>{if(open&&e.key==='Escape')shut();});
+  setInterval(()=>{const on=started&&scene==='house'&&hroom===4;if(bag.hidden===on){bag.hidden=!on;shut();last=null;}if(!on)return;
+    const b=wdBag(),now=[wdSpearsLeft(),b.b,b.m.boar,b.m.rabbit];if(till&&performance.now()>till)shut();
+    if(last&&now.every((v,i)=>v===last[i]))return;const was=last;last=now;
+    [ns,nb,nm,nr].forEach((n,i)=>{n.textContent=now[i];});cs.classList.toggle('out',now[0]<=0);
+    bag.setAttribute('aria-label','Basket: '+now[0]+' spears left today, '+now[1]+' berries, '+now[2]+' boar ham, '+now[3]+' rabbit legs');
+    if(was&&!open){show(now.map((v,i)=>v!==was[i]));till=performance.now()+2200;}},250);})();
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
 function wdBake(){

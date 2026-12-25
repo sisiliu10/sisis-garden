@@ -3,6 +3,14 @@
 The full `CLAUDE.md` as it stood on 13 Dec 2026, before it was cut down to the rules that hold today (Sisi: sessions were slow).
 How places looked step by step, and why, lives here. `CLAUDE.md` wins where the two differ.
 
+## The HUD until 25 Dec 2026 (replaced by the two bars)
+- HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
+  tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
+  speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
+  (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
+  row of buttons, the online chip a round dot and the number, the map button Sisi's own picture (24 Dec 2026: a board with a pin, 36 x 32, her colours kept, 2 px per pixel on a computer, 48 px wide on an iPhone; don't redraw it). In the forest the bag sits
+  after the coins; Add and the ripe chip are hidden there.
+
 # Sisi's Garden: project memory for Claude
 
 Read this, `docs/SCOPE.md`, `docs/TEAM.md` and the latest entries of `docs/LOG.md` at the start of every session.

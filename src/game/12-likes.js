@@ -91,7 +91,7 @@ const LK_ART=(on)=>P=>{const a=on?'#e8506c':'#fffdf7',hi=on?'#ff8fa6':'#ffffff',
   P(2,2,5,2,a);P(10,2,5,2,a);P(1,4,15,5,a);P(2,9,13,2,a);P(4,11,9,2,a);P(6,13,5,1,a);P(7,14,3,1,a);P(8,15,1,1,a);
   P(3,3,2,2,hi);P(2,5,1,2,hi);P(11,11,2,1,sh);P(13,9,2,1,sh);P(15,6,1,3,sh);P(9,13,2,1,sh);};
 const lkBtn=document.createElement('button');lkBtn.id='bLike';lkBtn.type='button';lkBtn.className='btn ico hst';lkBtn.hidden=true;lkBtn.setAttribute('aria-label','Like');lkBtn.title='Like';
-{const music=document.getElementById('bMusic');if(music&&music.parentNode)music.parentNode.insertBefore(lkBtn,music);}
+{const menu=document.getElementById('bMenu');if(menu)menu.before(lkBtn);}
 const LK_IMG=[hudSticker(LK_ART(false)),hudSticker(LK_ART(true))];
 let lkHost='',lkMe=null,lkCount=null,lkViewed={},lkBusy=false;
 function lkSpace(){if(!visiting)return '';if(scene==='garden')return 'g';if(scene==='house'&&hroom===0)return 'h';return '';}

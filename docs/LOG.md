@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: ruhigere Leisten oben und unten (live)
+- Sisi: "how would you improve lower nav bar and upper nav bar", nach Vorher-nachher-Bildern "yes". Oben, was du hast: Level mit Balken und Münzen auf kleinen Schildern, Freunde mit der Zahl, wie viele online sind, Dekorieren, Menü (Musik, Hilfe). Unten, was du tust: vier gleich große Knöpfe, Chat, Laden, Pflanzen, Karte.
+- Im Wald liegt alles in einem Korb: antippen zeigt den Inhalt, beim Sammeln, Jagen und Werfen erscheint kurz nur das Neue. Auf Besuch steht dort das Häuschen nach Hause.
+- Annahmen: die grüne Zahl führt wie vorher der Punkt zur Inselkarte; solange der Chat am Handy offen ist, gehört ihm die untere Reihe.
+
 ## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
 - Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).
 - Gilt für iOS-Icon, Startbild der App, Homescreen-Icons der Webseite und den Browser-Tab. Version 1.0 liegt noch mit der alten Blume bei Apple, das neue Icon kommt mit dem nächsten Build.
