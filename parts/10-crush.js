@@ -1,4 +1,4 @@
-/*be60a3bdc2*/
+/*fd06e5a6e8*/
 
 
 
@@ -213,7 +213,7 @@ walkDraw(x,now){
 const I=this.walk;if(!I)return;const a=Math.round(I.x),y=this.ay,fr=[1,0,2,0][Math.floor(Math.abs(I.x)/4)%4],see=this.hit>0&&(this.seen===I.k),love=this.rush>0;
 if(I.k==='cat'){const c=crArt.cat[Math.floor(Math.abs(I.x)/5)%2];beeR(x,a-10,y,20,2,'#c99b5c');if(I.d<0)x.drawImage(c,a-15,y-20);else{x.save();x.translate(a+15,y-20);x.scale(-1,1);x.drawImage(c,0,0);x.restore();}
 if(Math.abs(I.x-this.cx)<CR_ZONE)crHeart(a-3,y-31+Math.round(Math.sin(now*6)),'#ff5fa8',BEE_INK);return;}
-drawAvatar(x,a,y,I.k==='boss'?CR_BOSS:CR_INTERN,see?{t:this.t}:{side:true,dir:I.d,frame:fr,t:this.t});
+drawAvatar(x,a,y,I.k==='boss'?CR_BOSS:CR_INTERN,see?{t:this.t}:{side:true,hold:true,dir:I.d,frame:fr,t:this.t});
 if(I.k==='boxes')x.drawImage(crArt.boxes,a+(I.d>0?1:-19),y-29);else if(!see)x.drawImage(crArt.mug,a+(I.d>0?5:-14),y-13);
 if(see)this.bang(x,a,y-39);else if(love)crHeart(a-3,y-36,'#ff5fa8',BEE_INK);
 },

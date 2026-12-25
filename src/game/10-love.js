@@ -38,7 +38,7 @@ function loveIn(L,e){return Math.min(loveEase(e/.3),loveEase((LOVE_D[L.k]-e)/.3)
 function loveDraw(L,e){
   const k=loveIn(L,e),d=L.d,bx=Math.round(L.bx),by=Math.round(L.by),to=(gap)=>[Math.round(L.ax+(bx-d*gap-L.ax)*k),Math.round(L.ay+(by-L.ay)*k)];
   if(L.k==='hug'){
-    const rock=k<1?0:Math.round(Math.sin((e-.3)*3.2)*1.2),[ax,ay]=to(10),o={side:true,shadow:false,noArms:true,stand:true,happy:k>.6};
+    const rock=k<1?0:Math.round(Math.sin((e-.3)*3.2)*1.2),[ax,ay]=to(10),o={side:true,shadow:false,noArms:true,happy:k>.6};
     loveShade(ax,ay);loveShade(bx,by);
     drawAvatar(X,ax+rock,ay,L.A.look,Object.assign({dir:d},o));drawAvatar(X,bx+rock,by,L.B.look,Object.assign({dir:-d},o));
     if(k>.5){sideHugArm(X,bx+rock,by,L.B.look,-d,15);sideHugArm(X,ax+rock,ay,L.A.look,d,12);}
@@ -47,7 +47,7 @@ function loveDraw(L,e){
   const lean=Math.min(loveEase((e-.35)/.15),loveEase((1.05-e)/.15)),[ax,ay]=to(13-Math.round(lean*3)),hop=e>1.15&&e<1.85?Math.round(Math.abs(Math.sin((e-1.15)/.35*Math.PI))*3):0,red=e>.5&&k>0;
   loveShade(ax,ay);loveShade(bx,by);
   drawAvatar(X,bx,by-hop,L.B.look,{shadow:false,blush:red,joy:red,blink:!red&&e>.3});
-  drawAvatar(X,ax,ay-(lean>.5?1:0),L.A.look,{side:true,dir:d,shadow:false,armDown:true,stand:lean<.5,happy:e>1.05,blink:e>.3&&e<=1.05});
+  drawAvatar(X,ax,ay-(lean>.5?1:0),L.A.look,{side:true,dir:d,shadow:false,happy:e>1.05,blink:e>.3&&e<=1.05});
 }
 function loveShade(x,y){R(x-4,y-1,8,1,'rgba(40,80,40,.28)');R(x-5,y,10,1,'rgba(40,80,40,.28)');R(x-4,y+1,8,1,'rgba(40,80,40,.28)');}
 /* ---------- the hearts, over everything ---------- */

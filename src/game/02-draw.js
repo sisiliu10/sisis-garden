@@ -136,63 +136,77 @@ function shirtDeco(r,sh,tc,sk,back,arms){
     if(!back){r(6,13,2,1,d);r(5,13,1,1,shade(tc,-.12));r(8,13,1,1,shade(tc,-.12));r(7,16,1,1,d);r(6,17,3,1,d);}}
   if(sh==='heart'&&!back){const c=tc==='#f4a7b9'?'#fffdf7':'#e8506c';r(4,13,2,1,c);r(8,13,2,1,c);r(4,14,6,1,c);r(5,15,4,1,c);r(6,16,2,1,c);r(4,13,1,1,shade(c,.3));}
 }
-// side view (profile), used while climbing the slide ladder and sitting on the seesaw (o.seat); dir 1 = facing right, -1 = facing left
+// Side view (profile), redrawn 25 Dec 2026 (Sisi: "Sieht gerade nicht so süß aus"): the same head, eye with its glint, blush, body
+// and hanging arm as the front view, only turned; no ink lines inside the body. dir 1 = facing right, -1 = facing left;
+// frame 1/2 = a step with swinging arms, else standing; hold = carries something in front; noArms = the hug draws them itself (10-love.js); tuck = somersault.
 function drawAvatarSide(ctx,fx,fy,look,o){
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25, fl=(o.dir||1)<0;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
   const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
-  const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
-  const st=look.hair,f=o.frame||0,up=f===1,legC=legColor(look),tuck=!!o.tuck,seat=!!o.seat||tuck,sh=shirtOf(look),ac=look.coat==='shrug'?SHRUG.c:bareArms(look)?sk:tc;
-  // hair that hangs behind the head
-  if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
-  if(st==='bob'){r(1,4,5,8,hc);r(1,4,1,8,hd);r(0,4,1,8,O);r(1,12,5,1,O);}
-  if(st==='pony'){r(1,3,2,2,hc);r(0,5,2,7,hc);r(0,5,1,7,hd);r(2,3,1,1,'#e85a7a');}
-  if(st==='bun'){r(2,-4,2,1,O);r(1,-3,1,1,O);r(4,-3,1,1,O);r(0,-2,1,3,O);r(5,-2,1,3,O);r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
-  // back leg, then back arm (reaching up the ladder)
-  const bl=up?0:2;
-  if(tuck){}   // a somersault (10-play.js): both knees at the chest, only the near leg shows
-  else if(seat){const dk=shade(legC,-.18);r(8,19,3,1,dk);r(9,20,2,2,dk);r(9,22,3,1,shade(ft.c,-.18));}   // sitting: the far leg hangs down beside the near one
-  else{const b=o.stand?0:bl;r(5,20,2,3-b,shade(legC,-.18));ft(5,23-b);}   // o.stand: both feet on the ground
-  // back arm reaching forward to the rail (other phase than the front arm)
-  if(!tuck&&!o.noArms&&!o.armDown){const hy=seat?13:up?12:10,c=shade(ac,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
+  const fur=look.coat==='fur',shrug=look.coat==='shrug',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
+  const st=look.hair,f=o.frame||0,tuck=!!o.tuck,legC=legColor(look),legD=shade(legC,-.18),sh=fur?'':shirtOf(look),bare=!fur&&!shrug&&(B==='swim'||bareArms(look)),ac=shrug?SHRUG.c:bare?sk:tc,ad=shrug?SHRUG.d:bare?skd:td,ln=B==='swim'&&!fur?bd:td;   // ln: the soft line beside the arm
+  // hair that hangs behind the back
+  if(st==='pony'){r(0,2,2,1,hc);r(-1,3,3,7,hc);r(-1,3,1,7,hd);r(-1,10,2,1,hd);}
+  if(st==='bun'){r(2,-6,4,1,O);r(1,-5,1,1,O);r(6,-5,1,1,O);r(0,-4,1,4,O);r(7,-4,1,4,O);r(1,-4,6,4,hc);r(2,-5,4,1,hc);r(1,-3,1,3,hd);r(2,-4,2,1,hl);}
+  // legs: the far one a shade darker; a step puts one ahead and one behind
+  const far=(x,y,h)=>{r(x,y,2,h,legD);ft(x,y+h);},near=(x,y,h)=>{r(x,y,2,h,legC);ft(x,y+h);};
+  if(tuck){}
+  else if(f===1){far(4,20,2);near(8,20,3);}
+  else if(f===2){near(4,20,2);far(8,20,3);}
+  else{far(7,20,2);near(5,20,3);}
+  // the far arm shows only while it swings
+  if(f&&!tuck&&!o.noArms&&!o.hold){const x=f===1?9:3;r(x,13,2,3,ad);r(x+(f===1?1:-1),15,2,2,skd);}
   // body
-  r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
-  if(!fur){if(sh==='stripe'){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(5,13,4,1,c);r(5,15,4,1,c);}if(sh==='crop'){r(5,15,4,1,td);r(5,16,4,2,sk);}if(sh==='hoodie')r(3,11,3,3,td);if(sh==='heart')r(7,14,2,2,tc==='#f4a7b9'?'#fffdf7':'#e8506c');if(sh==='star'){r(5,12,4,1,sk);r(6,12,1,1,shade(tc,-.22));}}
-  if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
-  // front leg: knee lifted onto the next rung on alternate steps
-  if(tuck){r(8,13,5,1,O);r(13,14,1,4,O);r(12,18,1,2,O);r(7,14,6,3,legC);r(7,16,3,1,shade(legC,-.18));r(10,17,3,1,legC);r(9,18,3,2,legC);r(8,18,1,2,O);r(8,20,4,2,ft.c);r(7,20,1,2,O);r(12,20,1,2,O);r(8,22,4,1,O);}
-  else if(seat){r(9,18,3,2,legC);r(11,20,2,2,legC);r(11,22,3,1,ft.c);}   // sitting: thigh forward, shin and foot hanging
-  else if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
-  // the fur coat in profile, over the front leg: big collar, long body, on the seesaw it lies over the lap
-  if(fur){const hem=seat?18:20,x1=seat?12:10;r(3,11,8,6,O);furFill(r,4,9,12,16);r(2,17,x1-1,hem-16,O);furFill(r,3,x1-1,17,hem);furHem(r,3,x1-1,hem+1);
-    r(4,11,6,3,FUR.cream);r(3,14,2,1,FUR.cream);r(5,13,1,1,FUR.light);furStreak(r,4,17);furStreak(r,7,18);r(9,15,1,1,FUR.cream);}
-  // front arm
-  if(tuck){r(6,12,1,4,O);r(7,12,2,3,ac);r(8,15,3,2,ac);r(7,15,1,2,O);r(8,17,3,1,O);r(11,15,2,2,sk);r(11,14,2,1,O);}   // the arm holds the knees
-  else if(o.armDown){r(6,12,1,5,O);r(9,12,1,5,O);r(7,12,2,5,ac);r(7,16,2,1,fur?FUR.cream:shade(ac,-.16));r(7,17,2,1,sk);if(look.coat==='shrug'){r(6,15,4,2,SHRUG.c);r(6,17,4,1,SHRUG.d);}}   // hanging down (the kiss, 10-love.js)
-  else if(!o.noArms){const hy=seat?13:up?10:12;r(6,12,3,3,O);r(7,12,2,2,ac);r(8,15,3,1,O);r(9,14,2,1,ac);r(9,13,1,1,ac);r(10,hy+2,2,1,O);r(11,hy+1,1,1,ac);r(10,hy+1,1,1,ac);if(fur){r(10,hy,2,2,FUR.cream);}if(look.coat==='shrug'){r(10,hy-1,3,4,SHRUG.c);r(10,hy+2,3,1,SHRUG.d);}else r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
-  // head in profile (same 10px width as the front view), nose pokes out one pixel
-  r(2,3,10,8,O);r(3,11,7,1,O);r(3,3,8,8,sk);r(11,6,1,2,sk);r(12,6,1,1,O);r(12,7,1,1,O);r(11,8,1,1,O);r(3,10,1,1,O);r(10,10,1,1,O);r(4,10,6,1,skd);
-  // hair cap, back of the head, little fringe; ear sits just in front of the hair
-  r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,4,O);r(12,1,1,2,O);r(2,0,9,3,hc);r(11,1,1,2,hc);r(4,0,4,1,hl);r(9,1,2,1,hl);
-  r(2,3,5,(st==='short'?5:7),hc);r(2,3,1,(st==='short'?5:7),hd);r(7,3,4,1,hc);r(10,4,1,1,hc);if(st==='short'){r(3,8,3,1,hd);}
-  if(st!=='long')r(7,6,1,2,skd);
-  if(o.happy){r(9,6,1,1,O);r(8,7,1,1,O);r(10,7,1,1,O);}else if(o.blink)r(9,7,2,1,O);else{r(9,6,1,2,O);}
-  r(8,8,2,1,'#f5a0ac');if(o.happy){r(10,9,1,1,O);r(9,9,1,1,'#c75b6c');}else r(10,9,1,1,'#c75b6c');
-  if(look.acc==='glasses'){const G='#9a5a26',GL='#c98a4e';r(8,5,3,1,G);r(8,8,3,1,G);r(8,6,1,2,G);r(10,6,1,2,GL);r(5,6,3,1,G);}
-  if(look.acc==='shades'){r(8,6,3,2,'#141418');r(5,6,3,1,'#141418');r(10,6,1,1,'#66779a');}
-  if(look.acc==='headband'){for(let i=0;i<8;i++)r(3+i,2,1,1,i%2?'#ffffff':'#e3dcef');}
-  if(look.acc==='clip'){r(4,1,2,1,'#f49ab0');r(6,1,1,1,'#ffd1dc');}
-  if(look.acc==='goggles'){r(8,5,3,3,'#2a7fa8');r(9,6,1,1,'#4fb3e8');r(3,6,5,1,'#2a7fa8');}
-  if(look.acc==='nose')r(12,7,2,2,'#e8443a');
-  if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
+  r(3,12,1,5,O);r(10,12,1,5,O);r(4,12,6,6,tc);r(4,17,6,1,td);
+  if(sh==='crop'){r(4,15,6,1,td);r(4,16,6,2,sk);}
+  if(sh==='star'){r(4,12,6,1,sk);r(7,12,1,1,td);r(4,15,6,1,td);}
+  if(sh==='heart'){const c=tc==='#f4a7b9'?'#fffdf7':'#e8506c';r(9,13,1,3,c);r(8,14,1,1,c);}
+  if(B==='swim'&&!fur){r(4,13,6,5,bc);r(8,12,1,1,bc);r(4,17,6,1,bd);}
+  if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}
+  else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}
+  else if(B==='dress'){r(4,18,6,1,bc);r(3,19,8,3,bc);r(3,21,8,1,bd);r(5,19,1,2,bd);r(3,22,8,1,shade(bc,.3));}
+  else{r(4,18,6,1,bc);r(3,19,8,2,bc);r(3,20,8,1,bd);}
+  if(sh==='star'){r(3,18,8,2,tc);[[3,1],[4,2],[6,1],[7,2],[9,1],[10,1]].forEach(([x,h])=>r(x,20,1,h,x%3?tc:td));}
+  if(fur)pxGrid(r,FUR_SIDE,2,10,furPal(sk));
+  // somersault: thigh, shin and foot drawn up to the chest
+  if(tuck){r(8,13,5,1,O);r(13,14,1,4,O);r(12,18,1,2,O);r(7,14,6,3,legC);r(7,16,3,1,legD);r(10,17,3,1,legC);r(9,18,3,2,legC);r(8,18,1,2,O);r(8,20,4,2,ft.c);r(7,20,1,2,O);r(12,20,1,2,O);r(8,22,4,1,O);}
+  // the near arm: soft shaded edges, no ink
+  if(tuck){r(6,12,3,3,ac);r(5,12,1,3,ad);r(7,15,4,2,ac);r(7,17,4,1,ad);r(11,15,2,2,sk);}
+  else if(o.noArms){}
+  else if(o.hold){r(5,13,1,3,ln);r(6,12,2,4,ac);r(6,16,5,1,ln);r(8,14,3,2,ac);if(fur||shrug)r(9,14,2,2,fur?FUR.cream:SHRUG.c);r(11,14,2,2,sk);}
+  else if(f===1){r(6,12,2,2,ac);r(8,13,1,1,ln);r(5,14,2,2,ac);r(7,14,1,2,ln);r(4,16,2,1,fur||shrug?FUR.cream:ac);r(6,16,1,1,ln);r(3,17,2,1,sk);}
+  else if(f===2){r(6,12,2,2,ac);r(5,13,1,1,ln);r(7,14,2,2,ac);r(6,14,1,2,ln);r(8,16,2,1,fur||shrug?FUR.cream:ac);r(7,16,1,1,ln);r(9,17,2,1,sk);}
+  else{r(5,13,1,4,ln);r(8,13,1,4,ln);r(6,12,2,5,ac);r(6,16,2,1,fur?FUR.cream:ad);r(6,17,2,1,sk);if(shrug){r(5,15,4,2,SHRUG.c);r(4,17,6,1,SHRUG.c);r(4,18,6,1,SHRUG.d);}}
+  if(bare&&sh!=='star'&&!tuck)r(6,12,2,1,B==='swim'?bc:tc);   // the strap over the shoulder, the bare arm starts under it
+  if(shrug&&f&&!o.hold&&!tuck)r(f===1?3:7,15,4,2,SHRUG.c);
+  if(sh==='stripe'&&!tuck){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(4,13,6,1,c);r(4,15,6,1,c);}
+  if(sh==='hoodie'){const h=shade(tc,-.22);r(2,10,3,3,h);r(4,12,4,1,h);r(9,13,1,2,lightCol(tc)?shade(tc,-.45):'#fffdf7');}
+  // head: as wide as from the front, a button nose, round chin
+  r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(11,7,1,1,sk);r(3,10,1,1,O);r(10,10,1,1,O);
+  if(sh==='turtle'){r(4,11,6,1,shade(tc,-.2));r(5,11,4,1,tc);r(4,12,6,1,shade(tc,-.2));}
+  // hair: cap, fringe, back of the head
+  r(3,-1,7,1,O);r(2,0,1,1,O);r(10,0,1,1,O);r(1,1,1,2,O);r(11,1,1,2,O);r(3,0,7,1,hc);r(2,1,9,2,hc);r(5,0,3,1,hl);
+  r(2,3,9,1,hc);r(2,4,4,1,hc);r(7,4,2,1,hc);r(10,4,1,1,hc);
+  if(st==='long'){r(1,3,4,13,hc);r(1,3,1,13,hd);r(5,4,1,4,hc);r(2,16,3,1,hd);r(4,10,1,6,hd);}
+  else if(st==='bob'){r(1,3,4,8,hc);r(1,3,1,8,hd);r(5,4,1,6,hc);r(2,11,3,1,hd);}
+  else{r(1,3,1,4,O);r(2,4,3,4,hc);r(2,4,1,4,hd);r(3,8,1,1,hd);r(5,6,1,2,sk);r(4,6,1,2,sk);r(4,7,1,1,skd);if(st==='pony')r(1,3,1,2,'#e85a7a');}
+  // face
+  if(o.happy){r(7,7,1,1,O);r(8,6,1,1,O);r(9,7,1,1,O);}else if(o.blink)r(8,7,2,1,O);else{r(8,6,2,2,O);r(8,6,1,1,'#fff');}
+  r(6,8,2,1,'#f5a0ac');r(o.happy?9:10,9,o.happy?2:1,1,'#c75b6c');
+  if(look.acc==='glasses'){const G='#9a5a26',GL='#c98a4e';r(8,5,2,1,G);r(8,8,2,1,GL);r(7,6,1,2,G);r(10,6,1,2,GL);r(5,6,2,1,G);}
+  if(look.acc==='shades'){r(8,6,3,2,'#141418');r(5,6,3,1,'#141418');r(9,6,1,1,'#66779a');}
+  if(look.acc==='goggles'){const GS='#2a7fa8',GL='#4fb3e8';r(2,6,5,1,GS);r(7,5,4,4,GS);r(8,6,2,2,GL);r(8,6,1,1,'#d6f3ff');}
+  if(look.acc==='nose'){r(11,6,2,2,'#e8443a');r(11,6,1,1,'#ff9a8a');}
+  if(look.acc==='stache'){const M='#3b2a22';r(8,9,4,1,M);r(8,10,1,1,M);}
+  if(look.acc==='headband'){for(let i=0;i<9;i++)r(2+i,2,1,1,i%2?'#ffffff':'#e3dcef');}
+  if(look.acc==='clip'){r(6,2,2,1,'#f49ab0');r(8,2,1,1,'#ffd1dc');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
 }
 // an arm round the other one's back (the hug, 10-love.js); drawn after both, so it lies on top
 function sideHugArm(ctx,fx,fy,look,dir,y){
   const ox=Math.round(fx)-7,oy=Math.round(fy)-25,r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(dir<0?14-a-w:a),oy+b,w,h);};
-  const O='#2a2430',B=look.bottom,fur=look.coat==='fur',shrug=look.coat==='shrug',c=shrug?SHRUG.c:bareArms(look)||B==='swim'&&!fur?look.skin:fur?FUR.base:B==='dress'?look.bottomColor:look.top;
-  r(7,y-1,11,1,O);r(6,y,1,2,O);r(7,y+2,11,1,O);r(18,y,1,2,O);
-  r(7,y,9,2,c);r(7,y+1,9,1,shade(c,-.16));if(fur||shrug)r(14,y,2,2,fur?FUR.cream:SHRUG.d);r(16,y,2,2,look.skin);
+  const B=look.bottom,fur=look.coat==='fur',shrug=look.coat==='shrug',sk=look.skin,c=shrug?SHRUG.c:bareArms(look)||B==='swim'&&!fur?sk:fur?FUR.base:B==='dress'?look.bottomColor:look.top;
+  r(6,y,10,2,c);r(6,y+2,10,1,shade(c,-.22));if(fur||shrug)r(14,y,2,2,fur?FUR.cream:SHRUG.d);r(16,y,2,2,sk);r(16,y+2,2,1,shade(sk,-.18));   // soft edges like the arms in the side view
 }
 // the fur coat (Sisi, 4 Dec 2026): a Russian fox fur coat (shuba). Calm on purpose (the patchwork version looked weird):
 // one orange, long and a little wider than the body, a big fluffy collar in light fox with a V where the top shows,
@@ -202,6 +216,7 @@ function sideHugArm(ctx,fx,fy,look,dir,y){
 const FUR={base:'#c86e2c',mid:'#93491c',light:'#eeb46a',cream:'#f7e1b6',dark:'#5e2c14'};
 const FUR_FRONT=['.ol..........lo.','olcll......llclo','ollclllttlllcllo','oblblllmmlllblbo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllbbmbbbllclo','obssbbbmbbbbssmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllclmlcllcllo','.ololololololol.'];
 const FUR_BACK=['.o............o.','ollllllllllllllo','ollcllllllllcllo','olbblbbbbbblbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllbbbbbbllclo','obssbbbbbbbbssmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllcllcllcllco','.ololololololol.'];
+const FUR_SIDE=['..ollllo..','.olcccllo.','.obllcclo.','.obbbblco.','.obbbbblo.','.obbbbblo.','.obbbbblo.','olbbbbbllo','olbmbmbbmo','obbmbbmbbo','obbmbbmbbo','olclcllclo','.olololol.'];
 function pxGrid(r,rows,x0,y0,pal,keep){rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;const x=x0+i,y=y0+j;if(keep&&!keep(x,y))continue;r(x,y,1,1,pal[ch]);}});}
 function furPal(sk,top){return {o:'#2a2430',b:FUR.base,l:FUR.light,m:FUR.mid,c:FUR.cream,d:FUR.dark,s:sk,t:top||FUR.cream};}
 function furFill(r,x0,x1,y0,y1){r(x0,y0,x1-x0+1,y1-y0+1,FUR.base);}

@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Seitenprofile neu gezeichnet (wartet auf Sisis Ja)
+- Sisi: "Bitte überarbeite generell seitenprofile", "Sieht gerade nicht so süß aus". `drawAvatarSide` ist neu: großes Auge mit Glanzpunkt wie von vorne, freie runde Wange, Stupsnase, breiterer Körper, Arme hängen oder schwingen beim Gehen, alle Frisuren, Kleider, Hüte und Brillen passen dazu.
+- Auch die Arme bei der Umarmung haben keine schwarzen Balken mehr. Im Office Crush tragen Boss und Praktikantin Tasse und Kartons mit `hold`.
+- Entfernt: Leiter- und Sitzhaltung von der Seite (benutzte niemand mehr). Baut auf der Umarmung (PR 98) auf.
+
 ## 25 Dec 2026, nachts: Umarmung und Kuss sehen verschieden aus, Winken ist raus
 - Sisi: "Zwischen hug und kiss gibt es grade keinen unterschied". Stimmt: Beide zeigten nur dieselben kleinen Herzen, die Figuren standen still.
 - Hug: Beide drehen sich zueinander, legen die Arme umeinander und wiegen sich, darüber schlägt ein großes Herz. Kiss: ein Küsschen auf die Wange, der andere wird rot und hüpft, viele kleine Herzen. Auf beiden Bildschirmen, mit allen Kleidern und Frisuren.

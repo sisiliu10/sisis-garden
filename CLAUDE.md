@@ -240,6 +240,7 @@ login: Supabase. Email: Resend.
   picture fills the screen, buttons/texts/cards move in by `--sat`/`--sab` (JS: `SAT`/`SAB`, `01-core.js`). Anything new fixed to
   the top or bottom goes into the `html.edge` list at the end of `style.css`. Never a coloured frame round the game.
 - Avatar (`08-garden.js`, Sisi 20 Dec 2026): a new avatar must pick "Girl" or "Boy" (`wBody`, `bodyLook`, `look.g`) before "Into the garden"; the pick sets hair and clothes that fit, all changeable after. The first sheet (Sisi, 24 Dec 2026: simpler onboarding, `#creator.crfirst`) shows only Girl/Boy, name and the way in; mirror, tabs and skin wait in the wardrobe. The first round's free radish is sown by the first plot tap (no seed card) and is ripe in 20 s.
+- Side view (`drawAvatarSide`, Sisi 25 Dec 2026: "nicht so süß"): same big eye with glint, blush and body width as the front, no ink lines inside the body; `frame` 1/2 = step, `hold` = carries something, `noArms` = hug. Any new hair, top or hat must be drawn there too.
 - Login (`src/bridge.js`): one email field, "Email me a code" (Supabase OTP), Google/Apple when on. No passwords. The code
   step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,
   3 CSS px per pixel), "You've got mail!", "I sent a login code to". The code length is `CODE_LEN` in `bridge.js` (6) and
