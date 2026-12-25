@@ -10,6 +10,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Jedes Mal ein neues Labyrinth, passend zum Bildschirm, fünf Gartenfarben. Wo die Biene Pollen holt, blüht die Hecke auf. In jedem Garten ist eine kleine Biene verloren: Sie fliegt hinterher und fängt einen Stich ab. Dazu ein Honigglas auf halber Strecke, vier verschiedene Wespen, um Kurven fliegt die Biene von selbst.
 - Annahmen: alte Rekorde bleiben (Punkte zählen ungefähr wie vorher); im ersten Garten sind die Wespen langsam, danach schneller und mehr.
 
+## 25 Dec 2026, vormittags: wann Freunde zuletzt online waren
+- Sisi: "so I can see when my friends where online last time". Im Freundebuch steht unter jedem Freund "online" oder wann er zuletzt da war (just now, 25 min ago, today 09:41, yesterday, 3 days ago, 12 Dec); auf seiner Seite heißt es jetzt "last online", bei gestern mit Uhrzeit.
+- Nutzt die Zeit, die das Spiel schon immer speichert (`seen`), nichts Neues gespeichert, nichts in Supabase nötig. In der Liste nur bei Freunden in beide Richtungen, nicht bei offenen Anfragen.
+- Test "friend online".
+
+## 25 Dec 2026, 11:35: Koi-Teich im Chinese Courtyard
+- Sisi hat aus fünf Teich-Entwürfen den Koi-Teich gewählt, "bitte bei Chinese courtyard garden". Dort jetzt türkises Wasser, schmales Sandufer statt grauer Steine, drei Seerosen und fünf Koi, die langsam ihre Runden schwimmen; beim Angeln kommt einer zum Schwimmer.
+- Annahme: Der Teich im normalen Garten und in den anderen Stilen bleibt, wie er ist. Steg, Laternen, Größe und Angeln unverändert.
+
+## 25 Dec 2026, a nicer little elephant (Safari style)
+- Sisi: "Kannst du Elefanten nicer gestalten". Redrawn round (`svBuddy`, colours `SV_EL`): big head and ear, curled trunk, toes, cloth with a gold hem, outline like the other Safari things; walking, asleep and ridden. You sit on the cloth behind the ear.
+
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
