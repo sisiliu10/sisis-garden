@@ -1,4 +1,4 @@
-/*bcc2026870*/
+/*a6c8276a1a*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -55,7 +55,7 @@ flBtnTick();rmTick();
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
 frameT=t;
 
-bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }

@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, shovel: softer shapes, calmer digging (branch, waiting for Sisi)
+- Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
+- Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
+- Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
+- Assumptions: nine scoops a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 30 px apart.
+
 ## 25 Dec 2026, spät nachts: Mochi schläft in Bett oder Zelt, und nie mehr von allein (live)
 - Sisi: "Lama Bett sieht ugly aus", nach dem ersten Neuentwurf "Alles stört mich, complete redesign wie Lama schläft". Aus vier Richtungen gefielen ihr zwei: ein Holzbett mit Flickendecke und ein gestreiftes Zelt. Beide gibt es in zwei Farben, Mochi hat beim Schlafen wieder seinen langen Hals.
 - Sisi: "Wenn man Lama nicht reitet sollte er nicht automatisch schlafen". Ein Tipp aufs Bett schickt ihn hin, der nächste weckt ihn.

@@ -1,4 +1,4 @@
-/*c96da8ad18*/
+/*953ec5a089*/
 
 
 const SHOP=[
@@ -304,6 +304,7 @@ decoSpots('gnome').forEach(([x,y],k)=>L.push({y,d:()=>drawGnome(x,y,k)}));
 if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
 if(!tracBusy())L.push({y:TRAC.y,d:()=>drawTractor(TRAC.x,TRAC.y,TRAC.dir)});
 if(hereOwns('shov')&&!(pth&&pth.dig))L.push({y:SHOV.y,d:()=>drawShovel(SHOV.x,SHOV.y)});
+L.push(...dgItems(t));
 if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
 return L;
 }

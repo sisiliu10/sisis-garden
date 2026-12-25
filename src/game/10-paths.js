@@ -17,27 +17,35 @@ function cleanGr(a){if(!Array.isArray(a))return null;const m=new Map();for(const
 let grMemo={a:null,m:new Map()};
 function grMap(){const a=hereW().gr||null;if(grMemo.a!==a)grMemo={a,m:new Map((a||[]).map(n=>[n%1e6,Math.floor(n/1e6)]))};return grMemo.m;}
 const grAt=(x,y)=>grMap().get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))||0;
-function grDraw(paths){const M=grMap();if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',
+/* the soft shape of water and flowers (Sisi, 26 Dec 2026: "die Form ist weird"): the cells are blurred into each other and cut where they
+   are half full, so a line of the finger becomes a bank without stairs. Paths and boards keep their straight steps ("Will keine runden Kurven").
+   Returns the shape as cells with 36 pixels each; other ground and paths touching it count as full, so it ends flush. */
+function grSoft(M,paths,t){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has(k)||paths.has(k)),v=k=>own(k)||oth(k)&&(own(k+1)||own(k-1)||own(k+1000)||own(k-1000))?1:0,memo=new Map(),B=k=>{let s=memo.get(k);if(s===undefined){s=(4*v(k)+2*(v(k+1)+v(k-1)+v(k+1000)+v(k-1000))+v(k+1001)+v(k+999)+v(k-1001)+v(k-999))/16;memo.set(k,s);}return s;};
+  const C=new Set();M.forEach((q,k)=>{if(q===t)for(const o of [0,1,-1,1000,-1000])if(!oth(k+o))C.add(k+o);});
+  const S=new Map();C.forEach(k=>{if([0,1,-1,1000,-1000,1001,999,-1001,-999].every(o=>B(k+o)>.44)){S.set(k,1);return;}
+    const m=new Uint8Array(36);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const sx=i<3?-1:1,sy=j<3?-1:1,a=Math.abs(i-2.5)/6,b=Math.abs(j-2.5)/6;
+      m[j*6+i]=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b>=.44?1:0;}S.set(k,m);});
+  return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
+function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',
     W=dark?['#2f7590','#221a42','#4796a8','#4796a8']:['#7fb2e8','#4b9bd6','#9fc4ef','#eef3f2'];
   const cell=(k,t)=>{const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,is=(a,b)=>M.get(pthKey(a,b))===t,any=(a,b)=>M.has(pthKey(a,b))||paths.has(pthKey(a,b)),
       u=is(c,r-1),d=is(c,r+1),l=is(c-1,r),rt=is(c+1,r),h=((c*73856093)^(r*19349663))>>>0;
-    if(t===1){R(x,y,6,6,L[1]);   /* a dense patch with a soft, uneven edge; the colours change in drifts */
-      if(!u)R(x+1+h%3,y-1,2,1,L[1]);if(!d)R(x+h%4,y+6,2,1,L[1]);if(!l)R(x-1,y+1+h%3,1,2,L[1]);if(!rt)R(x+6,y+h%4,1,2,L[1]);
+    if(t===1){   /* a dense patch; the colours change in drifts */
       R(x+(h>>>5)%5,y+(h>>>7)%5,1,2,'#2f7a3a');
       const v=Math.sin(c*.42+r*.5)+Math.sin(r*.7-c*.2),q=(h>>>8)%7===0?'#fffdf7':v>.45?'#f4a7b9':v>-.6?'#fffdf7':'#c9a6e8';
       if((c+r)%2===0||h%3===0){const bx=x+1+(h>>>3)%3,by=y+(h>>>6)%2;R(bx+1,by,1,3,q);R(bx,by+1,3,1,q);R(bx+1,by+1,1,1,'#ffd23f');R(bx+1,by+3,1,2,'#2f7a3a');}
       return;}
-    if(t===2){R(x,y,6,6,W[0]);   /* shallow water between low banks */
-      if(!u){R(x,y,6,1,pc[1]);R(x,y+1,6,1,W[1]);}
-      if(!l){R(x,y,1,6,pc[1]);R(x+1,u?y:y+1,1,u?6:5,W[1]);}
-      if(!rt)R(x+5,y,1,6,pc[1]);if(!d){R(x,y+5,6,1,pc[0]);R(x,y+4,6,1,W[2]);}
-      if(u&&d&&l&&rt&&h%4===0)R(x+(h>>>9)%2,y+2+(h>>>4)%3,4,1,h%8?W[2]:W[3]);}
-    else{for(const o of [0,3]){R(x,y+o,6,2,'#c99b5c');R(x,y+o,6,1,'#dfa868');R(x,y+o+2,6,1,'#8a5a36');}   /* boards across */
+    if(t===2){if(u&&d&&l&&rt&&h%4===0)R(x+(h>>>9)%2,y+2+(h>>>4)%3,4,1,h%8?W[2]:W[3]);return;}   /* ripples */
+    {for(const o of [0,3]){R(x,y+o,6,2,'#c99b5c');R(x,y+o,6,1,'#dfa868');R(x,y+o+2,6,1,'#8a5a36');}   /* boards across */
       if(!l){R(x,y,1,6,'#6b4430');R(x+2,y+1,1,1,'#6b4430');R(x+2,y+4,1,1,'#6b4430');}if(!rt){R(x+5,y,1,6,'#6b4430');R(x+3,y+1,1,1,'#6b4430');R(x+3,y+4,1,1,'#6b4430');}
-      if(!d)R(x,y+5,6,1,'#5a3420');return;}
+      if(!d)R(x,y+5,6,1,'#5a3420');}
     const U=any(c,r-1),D=any(c,r+1),A=any(c-1,r),B=any(c+1,r),g0=L[0];   /* stepped corners where it meets grass */
     if(!U&&!A){R(x,y,2,1,g0);R(x,y+1,1,1,g0);}if(!U&&!B){R(x+4,y,2,1,g0);R(x+5,y+1,1,1,g0);}if(!D&&!A){R(x,y+5,2,1,g0);R(x,y+4,1,1,g0);}if(!D&&!B){R(x+4,y+5,2,1,g0);R(x+5,y+4,1,1,g0);}};
-  for(const [k,t] of M)if(t===1)cell(k,t);for(const [k,t] of M)if(t!==1)cell(k,t);}   /* flowers first: their edge never hangs over a bank */
+  const soft=(t,col)=>{const F=grSoft(M,paths,t);F.S.forEach((m,k)=>{const x=(Math.floor(k/1000)-100)*6,y=k%1000*6;if(m===1){R(x,y,6,6,col(null));return;}
+    for(let j=0;j<6;j++)for(let i=0,p=null,i0=0;i<=6;i++){const c=i<6&&m[j*6+i]?col(F.at,x+i,y+j):null;if(c!==p){if(p)R(x+i0,y+j,i-i0,1,p);p=c;i0=i;}}});};
+  soft(1,(at,x,y)=>L[1]);
+  soft(2,(at,x,y)=>!at?W[0]:!at(x,y-1)||!at(x-1,y)||!at(x+1,y)?pc[1]:!at(x,y+1)?pc[0]:!at(x,y-2)||!at(x-2,y)?W[1]:!at(x,y+2)?W[2]:W[0]);   /* shallow water between low banks */
+  for(const [k,t] of M)cell(k,t);}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
 // The default academy walk is background art. Custom paths always take priority.
@@ -70,8 +78,8 @@ function daCourtWalk(){
   daCobbles(112,411,16,DOCK.y0-409);
   daCobbles(40,686,80,12);daCobbles(111,600,18,93);
 }
-function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3',M=grMap(),free=(c,r)=>!M.has(pthKey(c,r));
-  grDraw(S0);
+function pthDraw(){const [L,M]=dgShown(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3',free=(c,r)=>!M.has(pthKey(c,r));
+  grDraw(S0,M);
   if(L===PTH_DEFAULT&&gsty().ground==='courtyard'){
     zhPave(112,413,16,DOCK.y0-413);
     zhPave(111,601,18,98);zhPave(40,686,71,13);return;
@@ -98,8 +106,8 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
         for(let i=0;i<5;i++){const ry=oy+(sy<0?i:-i),w=5-i;R(sx<0?ox:ox-w+1,ry,w,1,sand);}}}}}
 /* redraw the background when the paths you look at change (yours, or the host's when the visit's row arrives) */
 let pthSeen=null;
-function pthTick(){if(pth&&(scene!=='garden'||visiting))pthStop();if(scene!=='garden')return;const L=pthHere(),G=hereW().gr||null;if(pthSeen&&pthSeen[0]===L&&pthSeen[1]===G)return;
-  const first=!pthSeen;pthSeen=[L,G];if((!first||G)&&typeof drawBG==='function'&&bg.width)drawBG();}
+function pthTick(){if(pth&&(scene!=='garden'||visiting))pthStop();if(scene!=='garden')return;const L=pthHere(),G=hereW().gr||null;if(pthSeen&&pthSeen[0]===L&&pthSeen[1]===G&&pthSeen[2]===dgVer)return;
+  const first=!pthSeen;pthSeen=[L,G,dgVer];if((!first||G)&&typeof drawBG==='function'&&bg.width)drawBG();}
 /* ---------- laying paths ---------- */
 let pth=null;   /* null, or {tool:'lay'|'erase'}; with the shovel {dig:true, tool:'p' path, 'f' flowers, 'w' water, 'b' wood, 'g' grass, 'm' move the view} */
 let pthUndo=[],pthNew=false;   /* the paths before each of your last strokes (null = the garden's own); pthNew: the next change starts a stroke */
@@ -125,7 +133,7 @@ function drawShovel(x,y){R(x-4,y,9,1,'#6b4430');R(x-3,y+1,7,1,'#5a3420');
   R(x-1,y-15,3,8,'#5a3420');R(x,y-15,1,8,'#c69f72');R(x-3,y-8,7,8,'#2a2430');R(x-2,y-7,5,7,'#9f9ca2');R(x-2,y-7,2,7,'#eef3f2');R(x,y-8,1,3,'#8a5a36');}
 function pthStart(dig){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();dig=!!dig||owns('shov');pth=dig?{dig:true,tool:'p'}:{tool:'lay'};if(dig){browseY=camY;pthUndo=[];}
   document.body.classList.add('pathing');document.body.classList.toggle('digging',dig);pthPaint();}
-function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing','digging');pthPal.hidden=true;}
+function pthStop(){pth=null;dgFlush();pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing','digging');pthPal.hidden=true;}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pth&&!document.querySelector('.modal.show'))pthStop();});
 function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthBar.textContent='';const row=document.createElement('div');row.className='pthT';
   const pick=(k,to)=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);b.setAttribute('aria-pressed',pth.tool===k);
@@ -140,19 +148,20 @@ function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthB
 /* Undo: back to how the paths were before your last stroke */
 const pthSnap=()=>{const w=wallet();return {pa:w.pa||null,gr:w.gr||null};};
 function pthSave(){const w=wallet();w.gd=(w.gd||0)+1;saveWallet();}   /* gd: the ground changed on this device and is not on the server yet (walMerge) */
-function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];pthSave();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
+function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];dgFlush();pthSave();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
 /* a brush of 2 x 2 cells round the finger; nothing in the pond. kind: 'p' path, 'f', 'w', 'b', or 'g' back to grass */
-function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1,t=GR_KIND[kind]||0;let P=null,G=null;   /* copies, made only when a cell changes */
+function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1,t=GR_KIND[kind]||0;let P=null,G=null;const ch=[];   /* copies, made only when a cell changes */
   const pa=()=>P||Array.isArray(w.pa)&&w.pa||PTH_DEFAULT,had=pthSnap();
   for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3,on=pa().includes(k),g0=(G||grMap()).get(k)||0;
     if(kind!=='g'&&(inPond(cx,cy,3)||cy<150||cy>WORLD_H-2||cx<-OX||cx>CW+OX))continue;
     if(kind==='p'?on:t?g0===t:!on&&!g0)continue;
     if(kind==='p'&&pa().length>=PTH_MAX||t&&!g0&&(G||grMap()).size>=GR_MAX)continue;
-    if(kind==='p')P=pa().concat(k);else if(on)P=pa().filter(v=>v!==k);
+    ch.push([k,on,g0]);if(kind==='p')P=pa().concat(k);else if(on)P=pa().filter(v=>v!==k);
     if(g0!==t){G=G||new Map(grMap());if(t)G.set(k,t);else G.delete(k);}}
   if(!P&&!G)return false;
   if(pthNew){pthNew=false;pthUndo.push(had);if(pthUndo.length>30)pthUndo.shift();if(pth)pthPaint();}
-  if(P)w.pa=P.length?P:[0];if(G)w.gr=[...G].map(([k,v])=>v*1e6+k);return true;}
+  if(P)w.pa=P.length?P:[0];if(G)w.gr=[...G].map(([k,v])=>v*1e6+k);
+  dgAdd(ch,kind);if(pthDrag&&pthDrag.cells)ch.forEach(c=>pthDrag.cells.add(c[0]));return true;}
 /* one gesture, no switching (Sisi, 16 Dec 2026: "so easy to understand wie möglich"): a finger that starts on grass lays
    path, a finger that starts on path takes it away; a tap does one piece, a drag a whole stretch. Near the top or bottom
    edge the view scrolls on its own while you draw. */
@@ -161,22 +170,23 @@ const pthAt=(cx,cy)=>[cx/S-VX,cy/S+camR-OY];
 function pthDown(e){if(!pth||!e.isPrimary)return false;
   if(pth.tool==='m'){pthDrag={pid:e.pointerId,ly:e.clientY,view:scrollGetY()};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
   pthNew=true;const [x,y]=pthAt(e.clientX,e.clientY);
-  pthDrag={pid:e.pointerId,t0:performance.now(),cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
+  pthDrag={pid:e.pointerId,t0:performance.now(),cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null,cells:new Set(),a:null,b:null,len:0};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
   try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 /* two fingers move the view instead of painting; the little the first finger has just painted goes away again */
 function pthTwo(){const d=pthDrag;if(!d||!pth.dig||d.view!==undefined)return;clearInterval(d.auto);
-  if(d.ch&&performance.now()-d.t0<400&&!pthNew&&pthUndo.length){const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];pthPaint();}
+  if(d.ch&&performance.now()-d.t0<400&&!pthNew&&pthUndo.length){const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];dgFlush();pthPaint();}
   else if(d.ch)pthSave();
   d.ch=false;d.view=scrollGetY();}
 function pthStroke(d,px,py){const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
-  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(pthBrush(x,y,d.lay)){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
-function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const m=70,v=d.ly<m?-1:d.ly>innerHeight-(pth&&pth.dig?110:m)?1:0;if(!v)return;
-  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*3);const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
+  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(d.b)d.len+=Math.hypot(x-d.b[0],y-d.b[1]);else d.a=[x,y];d.b=[x,y];if(pthBrush(x,y,d.lay)){if(!d.ch&&!pth.dig||i===n&&!pth.dig)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
+function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const dig=pth&&pth.dig,m=dig?44:70,v=d.ly<m?-1:d.ly>(dig?pthPal.getBoundingClientRect().top-14:innerHeight-m)?1:0;if(!v)return;
+  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*(dig?1:3));const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
 cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;if(d.view!==undefined){scrollSetY(d.view-(e.clientY-d.ly)/S);return;}
   const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
   if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)<5)return;d.on=true;pthStroke(d,d.cx,d.cy);}
   pthStroke(d,px,py);pthAutoScroll(d);});
-function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearInterval(d.auto);pthDrag=null;if(d.view!==undefined)return;
+function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearInterval(d.auto);if(d.view!==undefined){pthDrag=null;return;}
+  if(d.on&&pth&&pth.dig&&d.ch)dgRing(d);pthDrag=null;
   if(!d.on&&pth){const [x,y]=pthAt(d.cx,d.cy);if(pthBrush(x,y,d.lay)){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}   /* a tap: one piece */
   if(d.ch)pthSave();}
 cvs.addEventListener('pointerup',pthUp);cvs.addEventListener('pointercancel',pthUp);
