@@ -12,6 +12,7 @@
   "03-cafe-yard.js",
   "03-focus.js",
   "04-quiz.js",
+  "04-quiz-art.js",
   "04-games.js",
   "04-party.js",
   "04-hang.js",
@@ -82,7 +83,7 @@
   "12-levels.js",
   "12-juice.js",
   "12-portal.js",
-  "12-bars.js",
+  "12-where.js",  "12-bars.js",
   "12-first.js",
   "13-loop.js"
 ]

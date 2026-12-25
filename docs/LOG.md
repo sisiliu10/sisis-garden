@@ -4,10 +4,19 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: ein weicher Weg auf der Karte (wartet auf Sisis "live")
+## 25 Dec 2026, abends: ein weicher Weg auf der Karte (live)
 - Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür durch das Gartentor bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
 - Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
+
+## 25 Dec 2026, nachts: du siehst immer, wo deine Freunde sind
+- Sisi: "Ich will immer sehen wo der andere ist", "Also wo André ist". Ein Zeichen überall: der Kopf des Freundes auf einem kleinen Papier-Sticker. Am selben Ort, aber nicht im Bild: am Rand mit Pfeil, ein Tipp und das Bild gleitet hin. Woanders: oben unter Friends mit einem Wort (Café, Forest, Arcade, Cottage, At home), ein Tipp bringt dich hin. Auf der Karte steht er am Ort.
+- Annahmen: nur bestätigte Freunde, die gerade online sind, höchstens drei; nur Orte im Spiel, nichts wird gespeichert. Ist ein Freund im Café oder Wald, führt der Ort auf der Karte zu ihm (jeder Garten hat sein eigenes Café, sonst träfe man sich nicht). Wer noch die alte Version offen hat, steht im Café als "At home".
+
+## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (live)
+- Sisi: "Improve quiz show game so it covers the whole screen". Jetzt eine Bühne: roter Vorhang, Strahlen in der Farbe des Themas, die Ente auf ihrem Podest, jeder Spieler hinter einem Pult mit Punkten und Lampe, vorne das Publikum, das mitjubelt.
+- Zwölf Lampen statt Balken für die Zeit, die Antworten bleiben immer an derselben Stelle, Tasten 1 2 3 oder A B C. Am Ende eine Karte mit Punkten, richtigen Antworten, Rekord und Münzen; "Topics" führt zurück zur Auswahl.
+- Annahmen: Punkte, Fragen, Zeiten und Münzen sind unverändert; "Waiting for ..." ist weg, das zeigen die Lampen auf den Pulten. "Cancel" beim Fragenschreiben ist weg, das × bricht ab.
 
 ## 25 Dec 2026, abends: beim Tippen sieht man seine Figur (live)
 - Sisi: "when I type I don't see my character". Solange die Handytastatur offen ist, ruht das Chatfenster: nur die Schreibzeile bleibt, die Worte stehen in Sprechblasen über den Köpfen, und das Bild rutscht so, dass du (und ein Freund in der Nähe) im freien Teil stehst. Überall gleich: Garten, Café, Wald.
