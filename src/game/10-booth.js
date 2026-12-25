@@ -129,6 +129,7 @@ const BOOTH_FONT={P:['111','101','111','100','100'],H:['101','101','111','101','
 function drawBooth(t,n){const {x,y}=BOOTH;
   X.globalAlpha=.3;ell(x,y+1,22,3,'#000000');X.globalAlpha=1;
   R(x-20,y-52,40,52,'#0a0816');R(x-19,y-51,38,50,'#e8e2f0');R(x-19,y-51,38,2,'#ffffff');R(x+17,y-49,2,48,'#c8c0d8');
+  for(let i=0;i<11;i++){const c=i%2?'#fffdf7':'#e8506c';R(x-22+i*4,y-58,4,6,c);R(x-21+i*4,y-52,2,1,c);}R(x-22,y-59,44,1,'#2a2430');R(x-23,y-58,1,6,'#2a2430');R(x+22,y-58,1,6,'#2a2430');   // a striped awning, it stands at the fair
   // the sign on top
   R(x-17,y-49,34,9,'#2a2048');let sx=x-15;['P','H','O','T','O'].forEach((ch,i)=>{const on=n||Math.floor(t*2+i)%5;BOOTH_FONT[ch].forEach((row,j)=>[...row].forEach((c,k)=>{if(c==='1')R(sx+k,y-47+j,1,1,on?'#ff5fa8':'#6a2a4a');}));sx+=6;});
   // the left panel: a small screen and a photo strip as an example

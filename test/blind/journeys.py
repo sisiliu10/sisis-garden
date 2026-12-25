@@ -1402,7 +1402,7 @@ def burgermeister(pw, chk, device):
         c.close()
 
 
-# --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
+# --- the arcade hall: a big room that fills the phone, a bench to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     A = lambda: pg.evaluate("()=>window.__arcRoom()") or {}
@@ -1413,20 +1413,21 @@ def arcade_hall(pw, chk, device):
         v = pg.evaluate("()=>window.__arcView()")
         nm = pg.locator(".arnames span")
         chk("every machine has its name under it, all twelve on the screen at once", nm.count() == 13 and all(seen(nm.nth(i)) for i in range(12)), str(nm.all_inner_texts()))
-        if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
+        if c.mobile: chk("on a phone the fair fills the screen down to the buttons at the bottom", v["bottom"] >= .75 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
-            pg.evaluate("()=>window.__arcAt(106,104)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
             pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
             chk("point at the Twofold machine: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
             pg.mouse.move(*spot("floor")); pg.wait_for_timeout(400)
             chk("point at the empty floor: the card goes away", not seen(tag))
-        pg.evaluate("()=>window.__arcAt(106,330)"); pg.wait_for_timeout(900)   # down to the lounge: on a low window the view follows you
-        c.point(*spot("sofa"))
-        chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
-        c.point(*spot("sofa")); pg.wait_for_timeout(500)
-        chk("the sofa again: you get up", A().get("seat") is None)
+        # no long walk (Sisi, 25 Dec 2026): from the bottom row a tap on the bench hops you up there at once
+        pg.evaluate("()=>window.__arcAt(71,368)"); pg.wait_for_timeout(1200)
+        if not c.mobile: pg.mouse.move(640, 400); pg.mouse.wheel(0, -2000); pg.wait_for_timeout(500)   # a low window: the wheel looks back up
+        c.point(*spot("bench"))
+        chk(("tap" if c.mobile else "click") + " the bench far away: a hop and you sit, no walk", wait_text_fn(pg, lambda: A().get("seat") is not None, 1500), str(A()))
+        c.point(*spot("bench")); pg.wait_for_timeout(500)
+        chk("the bench again: you get up", A().get("seat") is None)
         # the photo booth: step in, camera on (the test browser has a pretend camera), four photos, a strip to download
         B = lambda: pg.evaluate("()=>window.__booth()")
         c.point(*spot("booth"))
