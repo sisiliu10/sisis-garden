@@ -267,6 +267,7 @@ print('const ALP_PORT='+json.dumps(res['bust'],separators=(',',':'))+';')
 bd={}
 for k,fn in BEDS.items():
   b,f=fn();bd[k]=[crop28(b),crop28(f)]
+# the garden's beds come from tools/bed_sprites.py since 25 Dec 2026, only the hay here is still in use
 print('const ALP_BEDS='+json.dumps(bd,separators=(',',':'))+';')
 p2=portrait2();face2(p2);p2.outline();r2,pl2=p2.rows();N=72
 print('const ALP_PORT2='+json.dumps([[r[:65] for r in r2[:71]],pl2],separators=(',',':'))+';')

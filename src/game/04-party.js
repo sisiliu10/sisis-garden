@@ -74,7 +74,6 @@ const GAMES=[
  {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
  {k:'hang',n:'Hangman',s:'Guess the word',open:()=>openHang(),live:()=>pgLive('hang')},
  {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
- {k:'rain',n:'Rain Catch',s:'Catch the rain',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
  {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
@@ -105,9 +104,6 @@ const GART={
  bee(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7cc7ef');r(4,4,10,3,'#fff');r(30,7,12,3,'#fff');
    r(10,0,2,9,'#3f8f3a');r(7,9,8,3,'#2f6f2a');r(34,19,2,11,'#3f8f3a');r(31,15,8,5,'#e8506c');r(33,16,4,2,'#7a4a1a');r(0,26,48,4,'#5aa84a');
    r(19,13,8,6,'#f2c94c');r(21,13,2,6,'#2a2430');r(24,13,2,6,'#2a2430');r(20,9,4,4,'rgba(255,255,255,.9)');r(26,15,1,1,'#fff');},
- rain(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7d8db0');r(2,2,18,5,'#e9edf4');r(26,1,20,6,'#e9edf4');
-   [[8,10],[20,13],[33,9],[40,15],[14,18]].forEach(([x,y],i)=>{const c=i===2?'#f2c94c':'#4fb3e8';r(x,y,2,3,c);r(x-1,y+2,4,2,c);});
-   r(0,27,48,3,'#5aa84a');r(17,19,14,8,'#8a5a36');r(17,19,14,2,'#b07a4a');r(18,20,12,1,'#2f6fa8');r(17,23,14,1,'#5a3a22');},
  c4(X){X.fillStyle='#142456';X.fillRect(0,0,48,30);X.fillStyle='#2f5fd0';X.fillRect(8,4,32,24);
    for(let r=0;r<4;r++)for(let c=0;c<6;c++){const v=(r===3&&c<4)||(r===2&&c===2)||(r===2&&c===3)||(r===1&&c===3);X.fillStyle=!v?'#142456':((r+c)%2?'#e8506c':'#f2c94c');X.fillRect(10+c*5,6+r*5,4,4);}},
 };
