@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Hangman füllt den ganzen Bildschirm (live)
+- Sisi: "same for hangman" (wie Bee Flight: ganzer Bildschirm, mehr Spaß). Große Blume mit Gesicht auf einer Wiese, mit jedem Fehler fällt ein Blütenblatt und die Sonne sinkt, am Ende schläft sie. Wörter am Stück mit Rekord bei den Freunden, Biene als Helferin nach vier richtigen Buchstaben, 204 statt 80 Wörter, leichte zuerst.
+- Annahmen: 5 Münzen pro Wort wie bisher; gelöst gibt 2 Blütenblätter zurück, fehlerfrei alle (nachgerechnet: etwa 3 bis 18 Wörter am Stück, je nach Können).
+- Alter Fehler behoben: Freunde sahen nur den ersten geratenen Buchstaben des anderen, die Live-Verbindung bekam immer dasselbe Objekt.
+
 ## 25 Dec 2026, mittags: Doodle Guess auf dem ganzen Bildschirm und mit mehr Spiel (live)
 - Sisi (zu Bee Flight, dann "same for doodle guess"): "I want this to stretch the whole screen", "should be more fun to play".
 - Gebaut: Wiese bis an jeden Rand, großes Blatt auf einer Staffelei, die anderen schauen oben drüber. Alleine sechs Runden mit jemandem aus der Stadt: drei Mal malt die Figur (52 neue Bilder, Strich für Strich) und du legst das Wort aus Buchstabenkacheln, drei Mal malst du und sie rät laut mit. Bis zu drei Sterne pro Bild, am Ende eine kleine Ausstellung und der Rekord. Neue Werkzeuge: dick, füllen, zurück.
