@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Rain Catch wohnt im Eimer (Entwurf, wartet auf Sisi)
+- Sisi: "wenn man auf eimer klickt öffnet sich das Spiel", "Und aus Arcade dann raus". Eimer am Steg antippen, du läufst hin, Rain Catch geht auf; das × führt zurück in den Garten. Ab und zu fällt ein Tropfen hinein, als Hinweis ohne Worte. Spielt ein Freund gerade, blinkt dort der grüne Punkt aus der Arcade.
+- In der Arcade stehen noch elf Automaten; das Ei steht auf dem Platz von Rain Catch, die letzte Reihe hat zwei (links und rechts).
+- Die Fische sind vom Eimer zum Grill umgezogen: ein Fenster statt zwei, Aquarium mit allen Arten, Antippen grillt.
+- Annahmen: Rekorde und Münzen von Rain Catch bleiben, wie sie waren; auch Besucher dürfen am Eimer spielen.
+
 ## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
 - Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
 - Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
