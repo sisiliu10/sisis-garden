@@ -4,11 +4,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (Entwurf, wartet auf Sisi)
+## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (live)
 - Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
 - Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 4, 6, 8, 10, 12 und 14 (Sisi: "Größere Sprünge", "sollte etwas besonderes sein"); dafür gibt es vier neue Level, 11 und 13 bringen einmal 200 und 300 Münzen. Beim Aufstieg erscheint der neue Stil groß.
 - Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten"; aus drei Entwürfen gewählt: "die kombi". Style: ein Bild vom eigenen Garten, darunter acht Sticker; ein Tipp und der Garten trägt den Stil (gesperrte nur zur Ansicht). Level: eine ruhige Reihe pro Level nur mit Stickern, ein Tipp zeigt den Namen. Der Balken mit den Punkten steht nur noch oben in der Leiste.
 - Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte bis Level 10 sind unverändert, Level 11 bis 14 liegen bei 16800, 21800, 27400 und 33800.
+
+## 25 Dec 2026, abends: Felder auswählen verschiebt das Beet nicht mehr
+- Sisi: "sometimes selecting multiple plows konkurriert mit beet verschieben". Wer den Finger kurz auf einem Feld liegen ließ und dann wischte, hob das Beet an (nach 0,38 s). Jetzt hebt es sich erst nach 0,9 s; nur gehalten und losgelassen bleibt es genau stehen.
+- Annahme: Verschieben bleibt an derselben Stelle (Beet halten), nur länger. Andere Sachen im Garten heben sich wie bisher.
 
 ## 25 Dec 2026, abends: die Orte auf der Karte sehen aus wie im Spiel (live)
 - Sisi: "think about how to improve each place in this map visually". Der Garten ist jetzt das eigene Haus mit Brunnen und Mochi, gezeichnet mit der Kunst aus dem Spiel, also auch im eigenen Stil (Pilzhaus, Pavillon, Safari ...).
