@@ -2,12 +2,21 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
-
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, abends: ein weicher Weg auf der Karte (wartet auf Sisis "live")
 - Sisi: "make the paths more harmonizing": ein durchgehender, weicher Weg von der Haustür am Brunnen vorbei bis zur Arcade, überall gleich breit, mit kurzen Abzweigen zu Café und Wald. Keine Knicke mehr an Hügeln und Tor.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
+
+## 25 Dec 2026, abends: andere Spieler suchen
+- Sisi: "somewhere in the game I also want to search for other users that have an account eg focus or nico". Die Suche gab es, aber versteckt hinter "+ Add friend", und ein Tipp schickte sofort eine Anfrage. Jetzt steht oben im Freundebuch das Feld "Find a player": Name oder Username tippen, Tipp öffnet die Seite (Garten besuchen, Anfrage), "Add" fragt direkt an.
+- Annahmen: Gefunden wird jeder mit Garten, auch wer nicht in der offenen Liste steht (war bei "+ Add friend" schon so); zu sehen sind nur Avatar, Name und Username. Einladen und Einstellungen stehen jetzt klein unten. Am Server ist nichts zu ändern.
+
+## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (live)
+- Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
+- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 4, 6, 8, 10, 12 und 14 (Sisi: "Größere Sprünge", "sollte etwas besonderes sein"); dafür gibt es vier neue Level, 11 und 13 bringen einmal 200 und 300 Münzen. Beim Aufstieg erscheint der neue Stil groß.
+- Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten"; aus drei Entwürfen gewählt: "die kombi". Style: ein Bild vom eigenen Garten, darunter acht Sticker; ein Tipp und der Garten trägt den Stil (gesperrte nur zur Ansicht). Level: eine ruhige Reihe pro Level nur mit Stickern, ein Tipp zeigt den Namen. Der Balken mit den Punkten steht nur noch oben in der Leiste.
+- Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte bis Level 10 sind unverändert, Level 11 bis 14 liegen bei 16800, 21800, 27400 und 33800.
 
 ## 25 Dec 2026, abends: die Karte hat wieder Luft (live)
 - Sisi: "Map better before, rn too close, forest cut off". Auf dem Handy ist alles rund ein Viertel kleiner, mehr Wiese dazwischen, der Wald ganz im Bild. Am Computer unverändert bis auf den etwas schmaleren Garten.
@@ -453,7 +462,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
   nichts abgeschnitten. Journey "sign in" grün.
 
-
 ## 19 Dec 2026: iOS-App bei Apple eingereicht
 - Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
   (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
@@ -602,7 +610,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 18:05: Café ohne Regal (live)
 - Sisi: langes Regal unter dem Namen "echt nicht schön"; aus drei Varianten (kein Regal, kleines Brett, Wimpelkette) wählte sie: kein Regal.
 - Die 2 Ida-Chat-Checks in "cafe" schlagen auch auf main ohne diese Änderung fehl.
-
 
 ## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
