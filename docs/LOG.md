@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: ruhigere Leisten oben und unten (live)
+- Sisi: "how would you improve lower nav bar and upper nav bar", nach Vorher-nachher-Bildern "yes". Oben, was du hast: Level mit Balken und Münzen auf kleinen Schildern, Freunde mit der Zahl, wie viele online sind, Dekorieren, Menü (Musik, Hilfe). Unten, was du tust: vier gleich große Knöpfe, Chat, Laden, Pflanzen, Karte.
+- Im Wald liegt alles in einem Korb: antippen zeigt den Inhalt, beim Sammeln, Jagen und Werfen erscheint kurz nur das Neue. Auf Besuch steht dort das Häuschen nach Hause.
+- Annahmen: die grüne Zahl führt wie vorher der Punkt zur Inselkarte; solange der Chat am Handy offen ist, gehört ihm die untere Reihe.
+
 ## 25 Dec 2026, abends: schneller ernten
 - Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
 - Neu: seitlich über reife Pflanzen wischen erntet alle auf einmal, wie beim Säen. Hoch und runter scrollt weiter.

@@ -1,4 +1,4 @@
-/*78577681aa*/
+/*09f911a235*/
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -170,8 +170,8 @@ function tickLive(now){
 if(now-liveT<500) return; liveT=now;
 const i=liveInfo(),all=i.on?Math.max(i.n,globalOnline()):0,k=i.on+':'+i.n+':'+all;
 if(k!==liveKey){liveKey=k;liveEl.classList.toggle('on',i.on);
-liveEl.innerHTML=!i.on?'Connecting':all<=1?'1<span class="olw"> online</span>':i.n>1&&all>i.n?'<span>'+i.n+' here</span><span class="all">'+all+' online</span>':i.n>1?i.n+' here':all+'<span class="olw"> online</span>';
-liveEl.title=i.on?(i.n+' here, '+all+' online'):'Connecting';}
+liveEl.textContent=i.on?String(all):'…';
+liveEl.title=i.on?(i.n+' here, '+all+' online'):'Connecting';liveEl.setAttribute('aria-label',liveEl.title);}
 if(!i.on&&roomInit&&now-roomT0>7000&&!liveHinted){liveHinted=true;try{console.info('[garden] live status'+liveDiag());}catch(e){}}
 }
 function liveDiag(){let all=0,mine=null;try{const ps=room?room.peers():[];all=ps.length;mine=ps.find(p=>p.isMe&&p.sameTab)||null;}catch(e){}
