@@ -693,7 +693,7 @@ function binStore(id){const r=binEl.getBoundingClientRect(),sx=r.left+r.width/2,
 /* ---------- cottage furniture you drag (Sisi, 15 Dec 2026, after a cozy room game: "Objekte per drag & drop bewegen",
    then "alles soll ziehbar sein") ----------
    In your own cottage, press on any furniture (the bought sofa, coffee table, plant shelf, floor lamp, the rug, and the
-   cottage's own bookshelf, desk, nightstand, bed, wardrobe, record player and plant) and drag: it lifts, follows
+   cottage's own bookshelf, desk, nightstand, bed, wardrobe, record player, armchair and plant) and drag: it lifts, follows
    your finger and lands where you let go. It never lands on other furniture or in a doorway: it slides to the nearest free
    spot, or back. Bought things: positions in the coins row hp ({id:[x,y]}, x,y = the thing's foot point); the cottage's own
    (CB in 03-cottage.js): offsets from their usual place in hb ({id:[dx,dy]}). A press without dragging stays a tap. */
@@ -703,7 +703,7 @@ const HF_AT={sofa:SOFA_AT,ctab:CTAB_AT,pshelf:PSHELF_AT,lamp:[39,170],rug:[106,1
 const HF_HIT={sofa:[-23,-24,23,1],ctab:[-11,-15,11,1],pshelf:[0,-37,24,1],lamp:[-6,-40,6,1],rug:[-36,-12,36,12]};
 const HF_FOOT={sofa:[-25,-10,25,2],ctab:[-12,-5,12,2],pshelf:[-2,-8,26,2],lamp:[-7,-6,7,3]};
 function cleanHp(o){const r={};if(!o||typeof o!=='object')return r;['sofa','ctab','pshelf','lamp','rug'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],0,212)),Math.round(clamp(+p[1],54,212))];});return r;}
-function cleanHb(o){const r={};if(!o||typeof o!=='object')return r;['shelf','desk','night','bed','ward','rec','plant'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-212,212)),Math.round(clamp(+p[1],-212,212))];});return r;}
+function cleanHb(o){const r={};if(!o||typeof o!=='object')return r;['shelf','desk','night','bed','ward','rec','chair','plant'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-212,212)),Math.round(clamp(+p[1],-212,212))];});return r;}
 let hfDrag=null;   /* {pid,cx,cy,id,ox,oy,moved,x,y,lx,ly} */
 const hfFix=id=>!!CB[id];
 const hfHere=id=>hfFix(id)||id==='rug'||hereOwns(id);

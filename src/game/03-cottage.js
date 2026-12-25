@@ -26,7 +26,7 @@ const HOBJ=[
 const CB={shelf:{r:[[4,0,38,69]],hit:[4,10,38,68],ft:14},desk:{r:[[39,0,99,77],[50,76,70,86]],hit:[40,30,100,86],ft:24},
   night:{r:[[116,0,138,65]],hit:[117,28,138,65],ft:12},bed:{r:[[136,0,174,94]],hit:[137,31,173,94],ft:40},
   ward:{r:[[172,0,208,69]],hit:[172,12,208,68],ft:14},rec:{r:[[5,158,33,192]],hit:[5,152,33,191],ft:14},
-  plant:{r:[[182,188,206,204]],hit:[184,172,204,204],ft:12}};
+  chair:{r:[[9,100,43,122]],hit:[9,96,43,122],ft:12},plant:{r:[[182,188,206,204]],hit:[184,172,204,204],ft:12}};
 const CB_IDS=Object.keys(CB);
 function hbFoot(id,[dx,dy]){const P=CB[id],u=P.r.reduce((a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);return [u[0]+dx,u[3]-P.ft+dy,u[2]+dx,u[3]+dy];}
 function hbRects(id,off){const o=off||hbOff(id);if(!o[0]&&!o[1])return CB[id].r;return [hbFoot(id,o)];}
@@ -297,6 +297,14 @@ function renderHouse(t){
       R(29,116,3,12,'#4f7fe0');R(30,117,1,10,'#f2c94c');R(31,118,2,10,'#e8506c');   // record sleeves leaning on it (tap: the crate of records)
       if(on)for(let i=0;i<2;i++){const k=(t*.5+i/2)%1;g.globalAlpha=1-k;const nx=Math.round(14+i*8+Math.sin(k*6+i)*2),ny=Math.round(116-k*16);R(nx,ny,1,3,'#2a2430');R(nx-2,ny+2,2,2,'#2a2430');R(nx,ny,2,1,'#2a2430');g.globalAlpha=1;}
     g.restore();}},
+    {pc:'chair',y:122,d:()=>{ // reading chair with a cushion
+      g.globalAlpha=.2;ell(26,122,17,3,'#3a2416');g.globalAlpha=1;
+      R(13,97,26,13,'#5f8a6a');R(14,98,24,2,'#7fae88');R(15,101,22,8,'#6f9c78');
+      R(10,104,6,16,'#4f7a5a');R(10,104,6,2,'#6f9c78');R(36,104,6,16,'#4f7a5a');R(36,104,6,2,'#6f9c78');
+      R(16,108,20,8,'#7fae88');R(16,108,20,2,'#9fcca6');R(16,116,20,4,'#4f7a5a');
+      R(22,102,8,5,'#f4a7b9');R(22,102,8,1,'#ffc8d4');
+      R(11,120,2,2,'#3a2416');R(39,120,2,2,'#3a2416');
+    }},
     ...hfList(nt),   /* the furniture you can drag: sofa, coffee table, plant shelf, floor lamp (10-coins.js) */
     {pc:'plant',y:xmasOn()?-99:163+HDY,d:()=>{if(xmasOn())return;g.save();g.translate(HDX,HDY); // plant (in the Christmas weeks the tree stands in its corner instead)
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
