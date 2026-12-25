@@ -1015,6 +1015,43 @@ def tractor(pw, chk, device):
         c.close()
 
 
+# --- the tractor's tools (25 Dec 2026, André's wish): tap a bed from the seat; harvester, seeder and plough hang on by themselves
+def tractor_tools(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg; T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
+    st = lambda: pg.evaluate("()=>window.__fieldState()"); job = lambda: pg.evaluate("()=>window.__field()")
+    plot = lambda i: c.point(*pg.evaluate("(i)=>window.__vegSpot(i)", i))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("""()=>{window.__firstSet(9);window.__fieldBeds(3,400);for(let i=0;i<36;i++)window.__vegUnsow(i,400);
+          for(let i=0;i<12;i++)window.__vegPut(i,'carrot',i===4?1000:9e8);window.__area('farm');}"""); pg.wait_for_timeout(800)
+        c.point(*T("spot"))
+        if not wait_text_fn(pg, lambda: T("on"), 12000): chk("in the tractor", False); return
+        # harvest: one tap, both beds of the row, only what is ripe
+        plot(1); chk("a tap on a ripe plot hangs the harvester on", wait_text_fn(pg, lambda: (job() or {}).get("ph") == "work", 12000), str(job()))
+        chk("one drive harvests the whole row", wait_text_fn(pg, lambda: job() is None, 15000), str(job()))
+        s = st(); chk("11 carrots are in the crate, the young one still grows", s["b"].get("carrot") == 11 and [i for i, q in enumerate(s["p"]) if q] == [4], str(s))
+        chk("then it waits on the path, not in a bed", T("on") and not pg.evaluate("()=>window.__rig(...window.__trac.me())"), str(T("me")))
+        # sow: the seed card once, then the row
+        n0 = st()["c"]; plot(6)
+        chk("a tap on an empty plot opens the seeds for the row", wait_text(pg, r"Plant 11 seeds", 4000))
+        c.press(pg.locator('#vegM .vegs[data-k="radish"]'))
+        chk("the seeder drives", wait_text_fn(pg, lambda: (job() or {}).get("k") == 2, 3000), str(job()))
+        chk("the seeder comes to an end", wait_text_fn(pg, lambda: job() is None, 18000), str(job()))
+        s = st(); chk("eleven radishes are sown and paid", s["p"][:12].count("radish") == 11 and s["c"] < n0, str(s))
+        # plough: the next lot, paid when it is done
+        n0 = s["c"]; c.point(*pg.evaluate("()=>window.__vegBuildSpot()"))
+        chk("the next lot asks before it costs anything", wait_text(pg, r"Plough it", 4000) and st()["c"] == n0)
+        c.press(pg.locator('#vegM .vegs[data-k="build"]'))
+        chk("the plough drives", wait_text_fn(pg, lambda: (job() or {}).get("k") == 3, 3000), str(job()))
+        chk("the plough makes the new bed", wait_text_fn(pg, lambda: job() is None, 18000) and st()["n"] == 4 and st()["c"] == n0 - 240, str(st()))
+        # getting out in the middle of the work never leaves the tractor in a bed
+        pg.evaluate("()=>{for(let i=12;i<24;i++)window.__vegPut(i,'carrot',9e8);}"); pg.wait_for_timeout(1500); plot(13)
+        wait_text_fn(pg, lambda: (job() or {}).get("ph") == "work", 12000); pg.keyboard.press("Space"); pg.wait_for_timeout(500)
+        chk("getting out while it works: parked beside the beds", not T("on") and not pg.evaluate("()=>window.__solid(...window.__trac.me())"), f"{T('at')} {T('me')}")
+    finally:
+        c.close()
+
+
 def tractor_mochi(pw, chk, device):
     """Driving into Mochi (Sisi, 24 Dec 2026: a gag): the tractor bounces back, Mochi spits, then trots off and you drive on."""
     c = Ctx(pw, device); pg = c.pg; T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
@@ -2531,6 +2568,8 @@ JOURNEYS = [
     ("P egg", egg, PHONE),
     ("D tractor", tractor, DESKTOP),
     ("P tractor", tractor, PHONE),
+    ("D tractor tools", tractor_tools, DESKTOP),
+    ("P tractor tools", tractor_tools, PHONE),
     ("D tractor mochi", tractor_mochi, DESKTOP),
     ("P tractor mochi", tractor_mochi, PHONE),
     ("D drive", drive, DESKTOP),
