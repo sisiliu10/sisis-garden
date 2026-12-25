@@ -14,7 +14,7 @@ TMP = '/tmp/garden-probe-page'; os.makedirs(TMP, exist_ok=True)
 MOCK = open(R + '/test/mock-supabase.js').read()
 CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
 open(TMP + '/config.js', 'w').write(CFG)
-h = open(os.environ.get('INDEX') or R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+h = open(os.environ.get('INDEX') or R + '/dist/whole.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
 open(TMP + '/index.html', 'w').write(h.replace(a, "window.__t={ev:(s)=>eval(s)};" + a))
 if not os.path.exists(TMP + '/fonts'): os.symlink(R + '/fonts', TMP + '/fonts')
 FIX = json.load(open(R + '/test/fixture.json'))

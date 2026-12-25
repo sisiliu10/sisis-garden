@@ -5,6 +5,45 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
+- Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).
+- Gilt für iOS-Icon, Startbild der App, Homescreen-Icons der Webseite und den Browser-Tab. Version 1.0 liegt noch mit der alten Blume bei Apple, das neue Icon kommt mit dem nächsten Build.
+
+## 25 Dec 2026, abends: die Karte ist eine echte Landkarte (live)
+- Sisi: "i want the map that opens to be a real map and not a beige rectangle". Der beige Kasten ist weg: ein aufgefaltetes Kartenblatt mit Knicken, gedrucktem Rand, rotem Titelband, Kompassrose mit Linien übers Meer, Schiff und (wo Platz ist) Wal. Es klappt beim Öffnen auf.
+- Eine rote Nadel zeigt, wo du bist (statt "you"), die Namen stehen ohne Kasten direkt auf der Karte. Am Computer füllt sie fast den ganzen Bildschirm. Insel und Orte sind unverändert.
+- Sisi: "rand der Karte doch besser machen". Der gestrichelte Rand ist weg: ruhiger Papierrand, eine feine Linie, abgesetzte Ecken mit Punkt; das × liegt jetzt innen und verdeckt keine Ecke.
+- Annahme: "real map" heißt Kartenblatt im Pixel-Stil, keine echte Weltkarte.
+
+## 25 Dec 2026, abends: der Greifautomat füllt den ganzen Bildschirm (live)
+- Sisi: "claw machine in arcade auch auf ganzen display stretchen". Man steht direkt vor der Scheibe des Automaten aus der Halle: gestreifte Markise, Regal mit der eigenen Sammlung, ein großer Haufen Plüschtiere, große Knöpfe auf der Theke.
+- Neu dabei: die Tiere rutschen und purzeln, wenn eins fehlt oder herunterfällt; eine gepunktete Linie zeigt, was der Greifer trifft (gold = genau darüber); Lämpchen an der Schiene zählen die Zeit. Nach einem Fehlgriff kein Fenster, gleich nochmal.
+- Annahmen: 5 Münzen und Chancen pro Griff wie bisher; der Lucky Star bleibt selten und steckt manchmal tief im Haufen. Der Oktopus hat jetzt rundum einen Rand (auch im Baumhaus).
+
+## 25 Dec 2026, nachmittags: nach einem Update nur noch das Neue laden (live)
+- Sisi: "Ja" zum Umbau. Das Spiel liegt in 84 Teilen in `parts/` (einer pro Datei in `src/game`), das Handy behält sie und lädt nur geänderte. Start nach einem Update bei langsamem Netz 4,8 s vorher, 1,1 s jetzt; der allererste Besuch dort etwa 1 s länger.
+- Geprüft: zusammengesetzt Zeichen für Zeichen dasselbe Spiel, Start mitten im Update, fehlender und vergessener Teil, CrazyGames (bleibt eine Seite).
+
+## 25 Dec 2026, Session 13:13: flüssiger auf älteren Handys, kein Himmelsstreifen mehr im Café
+- Gemessen statt geraten (neues Werkzeug `test/perf.py`, Handy 4x gebremst): das Café lief mit etwa 30 Bildern pro Sekunde, Garten, Farm und Wald mit 60.
+- Ursache 1: Das Café malte jedes Bild einen ganzen Himmel mit Wolken, Hügeln, Dorf und Windmühle, den seine eigene Wand komplett verdeckt. Jetzt wird er nur gemalt, wenn man ihn sehen könnte (nie).
+- Ursache 2, für alle Spieler nach der ersten Runde, überall: der Tipp der ersten Runde setzte sich jedes Bild neu auf "versteckt"; jedes Mal hat das Spiel alle etwa 90 kleinen Pixelbilder neu vermessen und neu gezeichnet. Jetzt nur bei echter Änderung; der Beobachter in `01-core.js` übergeht Schreibvorgänge, die nichts ändern, und schaut zusätzlich auf die Größe der Bilder (`ResizeObserver`), damit kein Bild leer bleibt, das bisher nur durch das ständige Neuzeichnen auftauchte.
+- Ergebnis (4x gebremst): Café im Mittel 31 -> 19 ms pro Bild (etwa 33 -> 53 Bilder/s). Bei 8x: Garten und Farm 33 -> 29 ms, Wald 41 -> 36 ms, Café 64 -> 43 ms.
+- Nebenbei gefunden: auf Handys, auf die das ganze Café passt (390 x 844 bei 2x), stand oben ein blauer Himmelsstreifen über der Wand, und die Browserleiste wurde himmelblau. Die Wand geht jetzt überall bis an den oberen Rand, wie schon in der iOS-App.
+- Sonst nichts sichtbar verändert (Vorher-nachher-Bilder Tag und Nacht, Handy und Computer, gleich bis auf die Testfigur). Neue Reise "quiet frames".
+- Spielerzahlen: seit 20.12. keine neuen Spieler; Orte 11.-25.12.: Garten 75, Café 37, Wald 26, Arcade 23, Häuschen 11, Besuche 9, Insel 3, Küche 2. Eine Stimme (pets). Sentry: keine Fehler in 7 Tagen.
+
+## 25 Dec 2026, mittags: der Garten lädt schneller (live)
+- Sisi: "Warum growing the garden … am Anfang so lange laden", "Manchmal kommt da auch andere font". Nach jeder neuen Version lädt das Handy die ganze Seite neu (1,04 MB gepackt, am 23. Dez. noch 0,91), erst danach kamen Supabase und zwei Nachfragen nacheinander.
+- Gebaut: Kommentare bleiben aus der fertigen Seite (jetzt 0,85 MB), Supabase und `config.js` laden parallel, die Kennung der Gärtnerin merkt sich das Gerät, die Schrift des Ladetexts steckt in der Seite.
+- Sisi: "Soll generell nicht so lange laden". Alle Orte gemessen: nur der Wald hing beim ersten Betreten (1,4 s, am Rechner gemessen), jetzt 0,6 s. Der Abstand zum Bach wird erst ausgerechnet, wo er gebraucht wird; der Wald sieht genau gleich aus.
+- Geprüft: Spielcode vorher und nachher mit esbuild verkleinert, Zeichen für Zeichen gleich.
+
+## 25 Dec 2026, mittags: ruhigerer Wald (live)
+- Sisi: "Do u think forest looks too messy?" und "Yo" zu fünf Punkten: am Rand nur noch Tanne und runder Baum, dunkler; halb so viele Pilze, Farne, Steine, Blätter und Moos, in Gruppen; Schnee nur auf den großen alten Kronen; ein Hauptweg (zur Liane nur Trittsteine); eine Meldung zur Zeit (`wdOneBubble`, `wdHush`).
+- An den Beeren stehst du jetzt auf der Seite der Lichtung, damit man dich sieht. Alte Eichen, Kiefern, krumme Stämme, Lager und Bach bleiben.
+- Annahme: Chat von Freunden wird nie zurückgehalten. Test "winter" prüft jetzt: große Kronen mit Schnee, kleine ohne.
+
 ## 25 Dec 2026, vormittags: Sun & Rain auf dem ganzen Bildschirm
 - Sisi: "same for sun and rain" (ganzer Bildschirm, mehr Spaß). Das Spiel geht bis an alle Kanten, spielt jetzt draußen im Garten statt im Keller, vier Tageszeiten, am Handy läuft das Bild mit; runde Knöpfe in der Erde, man kann mit dem Daumen von einem zum anderen rutschen.
 - Mehr Spaß: wer hineinfällt, ist nach einer Sekunde zurück (vorher fing das ganze Level neu an), jeder Edelstein lässt einen Regenbogen wachsen, wo beide laufen, blüht das Gras, auf den Kopf des anderen springen schleudert hoch, Pilze auch, in jedem Level ein Regenbogenstern. Vier neue Level (zwölf insgesamt), ein leichtes zum Anfang.

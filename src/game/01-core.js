@@ -372,6 +372,9 @@ function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),zoomMax
 // that picture copied at the screen's own resolution, every pixel exactly k x k screen pixels, centred. Scenes (edge) stretch
 // their outer rows and columns to the border, strips (tile) repeat. live: redrawn every frame while visible (animations).
 const PXW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),PXH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
+/* a picture that appears or changes size in any way (a parent's style, a card's layout) is laid out again; the watcher below only
+   sees classes and hidden (25 Dec 2026: until then a tip rewritten every frame re-laid everything every frame and hid gaps) */
+const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>pxSoon()):null;
 function pxCanvas(cv,o){
   if(!cv||cv._src)return cv;o=o||{};
   const s=document.createElement('canvas');s.width=PXW.get.call(cv);s.height=PXH.get.call(cv);
@@ -380,7 +383,7 @@ function pxCanvas(cv,o){
   Object.defineProperty(cv,'width',{configurable:true,get:()=>s.width,set:v=>{s.width=v;cv._g=null;pxSoon();}});
   Object.defineProperty(cv,'height',{configurable:true,get:()=>s.height,set:v=>{s.height=v;cv._g=null;pxSoon();}});
   cv.getContext=function(){return s.getContext.apply(s,arguments);};
-  cv.dataset.px=cv._live?'live':'1';pxSoon();return cv;
+  cv.dataset.px=cv._live?'live':'1';if(pxRO)pxRO.observe(cv);pxSoon();return cv;
 }
 // where the picture goes on the screen (read from the layout; transforms like an opening animation are ignored)
 function pxMeasure(cv){
@@ -404,14 +407,16 @@ function pxBlit(cv){
     if(G.ox>0){x.drawImage(s,0,0,1,s.height,0,G.oy,G.ox,dh);x.drawImage(s,s.width-1,0,1,s.height,G.ox+dw,G.oy,G.W-G.ox-dw,dh);}
     if(G.oy>0){x.drawImage(cv,0,G.oy,G.W,1,0,0,G.W,G.oy);x.drawImage(cv,0,G.oy+dh-1,G.W,1,0,G.oy+dh,G.W,G.H-G.oy-dh);}}
 }
-let pxPend=false;
-function pxSoon(){if(pxPend)return;pxPend=true;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
+let pxPend=false,pxRuns=0;
+window.__pxRuns=()=>pxRuns;   /* tests: how often all the pictures were laid out again (journey "quiet frames") */
+function pxSoon(){if(pxPend)return;pxPend=true;pxRuns++;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
 // the animated ones: copied again every frame while they can be seen
 (function pxLoop(){requestAnimationFrame(pxLoop);document.querySelectorAll('canvas[data-px="live"]').forEach(cv=>{if(cv._g)pxBlit(cv);});})();
 addEventListener('resize',pxSoon);
 // a menu opens or a page inside it changes: lay the pictures out again
-new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
-  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='attributes'&&m.oldValue===t.getAttribute(m.attributeName))continue;   /* a write that changed nothing (25 Dec 2026: the first round's tip, hidden again every frame, re-laid all 89 pictures every frame) */
+  if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 /* fading and light from palette colours only (Sisi, 13 Dec 2026, "how to make real pixel art with AI"): no see-through colour,

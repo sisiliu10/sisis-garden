@@ -60,7 +60,7 @@ function frShow(text,at){
     if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
   frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
   frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
-function frHide(){frTip.hidden=true;frGo=null;}
+function frHide(){if(!frTip.hidden)frTip.hidden=true;frGo=null;}   /* only when it changes: every write wakes the pixel canvases' watcher (01-core.js) */
 function frTick(){
   requestAnimationFrame(frTick);
   const s=frStep();if(!s||s>=FR_DONE||!started){frHide();return;}

@@ -51,9 +51,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   star), check every pixel of both in a crop: they stack into one shape.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
-- A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
-  different lengths with a few irregular gaps (12 Dec; 18 Dec again: evergreen bumps every 4 px with white tips read as a
-  zigzag, mounds of random width 4-7 with snow on their tops read as greenery). Draw from the box's own `rng(seed)`.
+- A pattern that repeats every n pixels (snow dots, pickets, bumps) reads as a comb or zigzag: runs of different lengths
+  with irregular gaps, from the box's own `rng(seed)` (12 and 18 Dec).
 - When a thing moves by an offset constant (the map's arcade by `WM_AX`, 7 Dec), grep every coordinate of its old
   spot, also outside its `translate` block: its two lamps stayed behind as yellow specks for 12 days (found 19 Dec in a
   3x crop of the night map). Crop each place at day and night.
@@ -87,7 +86,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
   `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone). Fetch fails: "not read" in "Heute".
   A day missing from `places` means nobody played, not a broken function. Sum `places` over days with a few lines of Python.
-- Wishes from players are private and only Sisi reads them (`admin.html`); there is no vote in the game any more (24 Dec 2026).
 
 ## Building
 - All game files are concatenated into one script: names are global. Prefix a module's names (`wd`, `WD_` in the
@@ -102,6 +100,17 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   bag, wallet and crate never depend on it there. Test fixtures (`c.enter()`) arrive as visitors too (21 Dec).
 - Big static scenes: draw the still parts once into a canvas (and tinted night copies), only moving things per frame.
 
+## Speed (25 Dec: the café ran at ~30 fps on a slowed phone, everything else at 60)
+- Once a week, and after anything that draws every frame: `python3 test/perf.py` (4x slowed phone; 8 for headroom), before and
+  after with `INDEX=`. A place far behind the garden is a real bug for older phones, even when the shots look fine.
+- To find who eats the frame: a CDP profile (`Profiler.start`) per place, sorted by inclusive time per function. Look first
+  for work nobody sees: layers painted over by something drawn later (the café's sky behind its own wall).
+- Never write a DOM property every frame "just in case" (`el.hidden=true` each frame): every write is a mutation, and the
+  pixel-canvas watcher (`01-core.js`) re-laid ~90 pictures each time. Write only on change; check with a MutationObserver
+  count over 2 s (`quiet frames` journey, `__pxRuns()`).
+- Shots at device ratio 3 can hide what ratio 2 shows: the test phone (390x844 at 2x) fits the whole café and saw a strip
+  of sky above the wall that `shots.py` at 3x never did. Probe edge cases with the journeys' `Ctx`, not only `probe.py`.
+
 ## Testing
 - Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~14 min; a subset: `run.py <name> ...`.
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
@@ -110,9 +119,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`.
 - When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
   few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
-- Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
-  Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
-  journey (default: no winter), so December doesn't change other journeys' pixel counts.
+- Tests must not depend on the hour or date they run: `garden-season`/`garden-hour` overrides, `Ctx(season=...)`.
 - After a push, check the deploy, not only the push: `gh api "repos/sisiliu10/sisis-garden/actions/runs?per_page=3"` (19 Dec: Pages
   had failed since 11:35 on a dangling symlink; `curl .../version.txt` showed the old build). Never commit symlinks.
 - Another session may push while you test (15 Dec: ~110 commits by 13:00): fetch right before pushing, `git rebase
@@ -133,13 +140,10 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
 - Shots of a moment right after entering a place: the place banner covers bubbles for 2.9 s; time the moment past it
   (`setTimeout(...,3200)` in the view's steps, settle 3.4 s; `forest-berry` in `EXTRA`).
-- Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
-  small figure in front of a bush must be tapped before the bush (`forestPointer`: elves, then residents, then bushes;
-  22 Dec a tap on Pia picked the bush behind her). A "second tap only chats" check catches what took the tap.
-- "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` in `helpers.py` on a clip from `__garden()`;
-  run both seasons in one journey and compare (17 Dec, "pool ice"). Put the view on the thing with `__poolPut(x,y)`.
-  Take the colours from a screenshot (`Counter(im.getdata())` on the clip), not the code: `build.py` moves them to Garden 72
-  (`#f2c94c` is drawn as 255,210,63). Keep other sprites out of the clip (a parasol finial is yellow too). Café: `__cafeBox()`.
+- Something that moves on its own (elves): read its spot right before each tap, retry; a small figure in front of a bush
+  wins the tap (`forestPointer`, 22 Dec).
+- "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` (`helpers.py`) on a clip from `__garden()`, both
+  seasons in one journey (17 Dec). Colours from a screenshot, not the code (`build.py` moves them to Garden 72).
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
   gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
   garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice, cottage-night; add one when a place is
@@ -148,8 +152,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
-- A small canvas drawn 1:1 (the world map's `wmCv`, 240 x 150): a journey reads its pixels with `getImageData` (one map
-  pixel = one canvas pixel), no screenshot, no scale guessing; class colours by brightness, `build.py` moves hex values.
+- A small canvas drawn 1:1 (the world map's `wmCv`): read its pixels with `getImageData`, no screenshot.
 - Canvas stickers in room pixels (Serve over the machine) slide under the DOM buttons at the camera's limits: shots only
   catch it at one spot. Read both at the camera's extremes (top, bottom) on 390x844 and 390x664 with
   `python3 test/probe.py "<setup>" "<read>"` (game scope, ~10 s a size): sticker box vs `.hud.r .btn` rects (16 Dec).

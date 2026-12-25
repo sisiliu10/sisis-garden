@@ -103,26 +103,62 @@ if GARDEN_PALETTE:
     # a line marked /*palette:off*/ keeps its colours exactly (Sisi, 13 Dec 2026: the login envelope in her own colours)
     _bridge = '\n'.join(l if '/*palette:off*/' in l else re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), l) for l in read(S + '/bridge.js').split('\n'))
     print('Garden 72:', len(_off), 'CSS colours mapped to the palette')
+# the comments stay in src/, players don't download them (25 Dec 2026, faster start; tools/strip_comments.py)
+sys.path.insert(0, R + '/tools')
+from strip_comments import strip_js, strip_css
+if not GARDEN_PALETTE: _bridge = read(S + '/bridge.js')
+game, _bridge, css = strip_js(game), strip_js(_bridge), strip_css(css)
+if shutil.which('node'):   # the stripped scripts are checked once more
+    for _s in (game, _bridge):
+        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as _t: _t.write(_s)
+        _r = subprocess.run(['node', '--check', _t.name], capture_output=True, text=True); os.unlink(_t.name)
+        if _r.returncode: sys.exit('Syntax error after taking the comments out (tools/strip_comments.py):\n' + _r.stderr[-1500:])
 _tpl = read(S + '/page.html')
 if GARDEN_PALETTE:   # the page's own style blocks and inline styles too
     _tpl = re.sub(r'([a-zA-Z0-9-]+\s*:)([^;{}<>"]*)(?=[;}"])', lambda d: d.group(1) + _hex.sub(_css, d.group(2)), _tpl)
-page = _tpl.replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', _bridge if GARDEN_PALETTE else read(S + '/bridge.js'), 1)
+page = _tpl.replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', _bridge, 1)
+# the loading text's font travels inside the page, so it never starts in another font (Sisi, 25 Dec 2026: "Manchmal kommt da auch andere font")
+import base64
+_silk = 'data:font/woff2;base64,' + base64.b64encode(open(R + '/fonts/silkscreen-latin-400-normal.woff2', 'rb').read()).decode()
+page = page.replace('__SILK__', _silk, 1)
 # Sentry (src/monitor.js, Sisi 14 Dec 2026): where each game file starts in the joined game.js and where bridge.js starts
 # in index.html, so an error report names src/game/<file> and its own line.
-page = page.replace('/*MONITOR*/', read(S + '/monitor.js'), 1)
+page = page.replace('/*MONITOR*/', strip_js(read(S + '/monitor.js')), 1)
 _gl, _g, _n = 0, [], 1
 for f in json.load(open(S + '/game/order.json')):
     _g.append([f, _n]); _n += read(f'{S}/game/{f}').count('\n')
 _open = '<script type="text/plain" id="gameSrc">'
-_gl = page[page.index(_open) + len(_open):page.index(game)].count('\n')
-_gl += game.count('\n') - ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1].count('\n')   # lines put in front of the game (the palette)
-_bl = page[:page.index(_bridge if GARDEN_PALETTE else read(S + '/bridge.js'))].count('\n') + 1
-page = page.replace('__SRCMAP__', json.dumps({'g': _g, 'gl': _gl, 'b': _bl}, separators=(',', ':')), 1)
+_front = game.count('\n') - (_n - 1) + 1   # lines put in front of the game (the palette)
+_gl = page[page.index(_open) + len(_open):page.index(game)].count('\n') + _front
 stamp = os.environ.get('BUILD_STAMP') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).strftime('%d.%m. %H:%M')
-page = page.replace('__V__', os.environ.get('BUILD_V') or str(int(time.time()))).replace('__BUILD__', stamp)
-open(R + '/index.html', 'w', encoding='utf-8').write(page)
+_v = os.environ.get('BUILD_V') or str(int(time.time()))
+def finish(p):   # each page has its own line where bridge.js starts
+    b = p[:p.index(_bridge)].count('\n') + 1
+    p = p.replace('__SRCMAP__', json.dumps({'g': _g, 'gl': _gl, 'b': b}, separators=(',', ':')), 1)
+    return p.replace('__V__', _v).replace('__BUILD__', stamp)
+# The live page: the game in parts/, one per file of src/game, so an update only costs the changed ones (25 Dec 2026).
+# Joined again they are exactly `game`; each starts with a mark made from its content (checked in page.html, #partsJs).
+import hashlib
+_lines = game.split('\n'); _cut = [0] + [n - 1 + _front for _, n in _g[1:]] + [len(_lines)]
+_parts = ['\n'.join(_lines[a:b]) + ('\n' if b < len(_lines) else '') for a, b in zip(_cut, _cut[1:])]
+assert ''.join(_parts) == game
+os.makedirs(R + '/parts', exist_ok=True)
+_list = []
+for (f, _), t in zip(_g, _parts):
+    h = hashlib.sha256(t.encode()).hexdigest()[:10]; _list.append([f, h])
+    open(f'{R}/parts/{f}', 'w', encoding='utf-8').write(f'/*{h}*/' + t)
+for f in os.listdir(R + '/parts'):
+    if f not in dict(_g): os.unlink(f'{R}/parts/{f}')
+_a = page.index(_open); _b = page.index('</script>\n', _a) + len('</script>\n')
+live = finish((page[:_a] + page[_b:]).replace('__PARTS__', json.dumps(_list, separators=(',', ':')), 1))
+open(R + '/index.html', 'w', encoding='utf-8').write(live)
 open(R + '/version.txt', 'w').write(stamp + '\n')
-print('built', len(page), 'chars, version', stamp)
+# everything in one page: the CrazyGames build below, and dist/whole.html for the tools that read or patch the game
+_a = page.index('<script id="partsJs">'); _b = page.index('</script>\n', _a) + len('</script>\n')
+page = finish(page[:_a] + page[_b:])
+os.makedirs(R + '/dist', exist_ok=True)
+open(R + '/dist/whole.html', 'w', encoding='utf-8').write(page)
+print('built', len(live), 'chars and', len(_parts), 'parts, version', stamp, '(commit index.html, version.txt and parts/ together)')
 
 # ---- CrazyGames build: dist/crazygames/ (folder) and dist/crazygames.zip (what gets uploaded to the developer portal) ----
 # Same game, but: no login (src/solo.js stands in for Supabase, the garden is saved in the player's CrazyGames account or
@@ -130,12 +166,13 @@ print('built', len(page), 'chars, version', stamp)
 # (CrazyGames switches them on only after the full launch). dist/ is not committed.
 import shutil, zipfile, re
 SUPA = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>'
-FONTS = '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}</style>'   # the last line of the self-hosted fonts in page.html
+FONTS = '@font-face{font-family:Silkscreen;src:url(' + _silk + ') format("woff2");font-weight:400;font-display:block}</style>'   # the last line of the self-hosted fonts in page.html
 assert SUPA in page and FONTS in page, 'build.py: page.html changed, update the CrazyGames build'
 ff = ''
 ff += 'body{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}'
 cg = page.replace(FONTS, FONTS + '\n<style>' + ff + '</style>\n<script>window.GARDEN_ADS=false;</script>\n<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>', 1)
 cg = re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>\n', '', cg)
+cg = re.sub(r'<link rel="(?:preload|preconnect)" href="https://[^>]*>\n', '', cg)   # nothing from Supabase there
 cg = cg.replace(SUPA, '<script>\n' + read(S + '/solo.js') + '\n</script>', 1)
 D = R + '/dist/crazygames'
 shutil.rmtree(D, ignore_errors=True); os.makedirs(D + '/fonts')
