@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: die Karte in schöner (Entwurf, wartet auf Sisis "live")
+- Sisi: "Pls improve style" mit Handyfoto der Karte bei Nacht. Die Karte bleibt jetzt Tag und Nacht hell und pastellig, nachts leuchten nur die Fenster.
+- Insel größer und hochkant, weniger leeres Meer; Berge, Wald, Fluss und Wege weicher gezeichnet; Knicke nur noch zart schattiert. Namen auf kleinen Papierschildern, das rote zeigt, wo du bist.
+- Die Arcade ist flieder mit ruhigem Schild, vorher ging immer ein Buchstabe aus ("RC"). Wird die Halle zum Jahrmarkt (PR 75), muss ihr Haus auf der Karte mitziehen.
+
 ## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
 - Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).
 - Gilt für iOS-Icon, Startbild der App, Homescreen-Icons der Webseite und den Browser-Tab. Version 1.0 liegt noch mit der alten Blume bei Apple, das neue Icon kommt mit dem nächsten Build.

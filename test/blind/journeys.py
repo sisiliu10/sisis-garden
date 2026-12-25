@@ -4020,7 +4020,7 @@ def map_winter(pw, chk, device):
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
-        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: the night tint darkens the snow
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")
         try:
             c.enter(); pg.wait_for_timeout(600); c.menu()
             ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
@@ -4029,7 +4029,7 @@ def map_winter(pw, chk, device):
               const p=(a,b)=>Array.from(x.getImageData(ol+a,ot+b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(90,27)),roof:snow(p(146,52)),fir:(()=>{const d=x.getImageData(ol+28,ot+46,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(141,67)};}""")
+              return {mtn:snow(p(86,52)),roof:snow(p(140,84)),fir:(()=>{const d=x.getImageData(ol+18,ot+80,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(135,99)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
