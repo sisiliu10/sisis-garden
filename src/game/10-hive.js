@@ -4,7 +4,10 @@
    a flowering one. The big flowers give nectar: for a few seconds the wasps are dizzy, a touch sends them home. In every garden a
    little bee is lost; found, it flies along behind you, and when a wasp gets you, one of them startles instead of a heart
    going. Each garden looks different, the wasps get more and quicker. Uses the painting helpers of 10-bee.js. */
+const HV_LATE=12,HV_EARLY=5;   // how many pixels after or before a corner a turn still counts
 const HV_T=16;   // one step; paths are 22 wide, hedges 10, so two steps are always 32
+const HV_KEY={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d'};let hvHeld=[];   // direction keys that are down, the newest first
+addEventListener('keyup',e=>{hvHeld=hvHeld.filter(k=>k!==HV_KEY[e.key]);});addEventListener('blur',()=>{hvHeld=[];});
 const HV_DIR={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},HV_WAYS=Object.values(HV_DIR);
 const HV_LOOK=[   // hedge light, top, side, rim; path, its shade, tufts; the blossoms (numbers of BEE_FL)
   {h:['#8fd17c','#5c9a3c','#2f7a3a','#1f5a2e'],p:['#b8e0a8','#8fd17c','#8fd17c'],f:[0,2,4]},
@@ -71,13 +74,18 @@ function hvPaint(M,L,W,H,ox,oy){
 const HIVE={
   full:true,ownHud:true,quiet:true,minW:176,minH:224,W:195,H:422,sat:0,sab:0,hud(){},
   /* how many rooms fit; a garden you are in the middle of stays when the screen changes, if it still fits */
-  size(W,H,sat,sab){if(W===this.W&&H===this.H&&sat===this.sat&&this.M)return;Object.assign(this,{W,H,sat,sab:sab||0});if(!this.M)return;
+  size(W,H,sat,sab){this.fine();if(W===this.W&&H===this.H&&sat===this.sat&&this.M)return;Object.assign(this,{W,H,sat,sab:sab||0});if(!this.M)return;
     const [n,m]=this.rooms();if(arcState==='play'&&this.M.n<=n&&this.M.m<=m)this.paint();else{this.fresh();if(arcState==='play')this.intro();}},
+  /* the picture keeps its big pixels, but whatever moves may stand between two of them, on whole screen pixels: the canvas holds
+     F x F fine pixels per game pixel, F divides the enlargement. In whole game pixels the bee hopped 1, 2, 1, 1, 2 a frame. */
+  fine(){const k=Math.max(1,Math.round(arcCv.getBoundingClientRect().width*(devicePixelRatio||1)/arcCv.width));let F=1;for(let f=2;f<=k;f++)if(k%f===0){F=f;break;}
+    this.F=F;if(F>1){arcCv.width*=F;arcCv.height*=F;}arcX.setTransform(F,0,0,F,0,0);arcX.imageSmoothingEnabled=false;},
+  snap(v){return Math.round(v*this.F)/this.F;},
   rooms(){let n=Math.min(11,Math.floor((this.W-6)/32));if(n%2===0)n--;return [Math.max(3,n),clamp(Math.floor((this.H-this.top()-this.sab-6)/32),4,12)];},
   top(){const px=arcCv.getBoundingClientRect().height/this.H||2;return this.sat+Math.ceil(56/px)+2;},   // the row with hearts, points and the ×
   paint(){const M=this.M,free=this.H-this.top()-this.sab-(M.m*32+10);this.ox=Math.floor((this.W-(M.C-1)*HV_T)/2);this.oy=this.top()+5+Math.max(0,Math.floor(free/2));
     this.pic=hvPaint(M,this.look,this.W,this.H,this.ox,this.oy);this.blooms.forEach(b=>{b.t=9;this.plant(b);});},
-  reset(){this.lv=1;this.lives=3;this.t=0;this.kids=0;this.steered=false;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;hvWord.textContent='';this.fresh();if(arcState==='idle')this.front();},
+  reset(){this.lv=1;this.lives=3;this.t=0;this.kids=0;this.steered=false;this.sw=null;this.clock=this.clock||0;arcSeed=(Date.now()%9999)+1;hvWord.textContent='';this.fresh();if(arcState==='idle')this.front();},
   begin(){this.intro();},
   front(){const b=arcBest('hive');arcMsg.textContent=b?'Best '+b:'';arcGo.textContent='Fly';},
   intro(){this.pause=1.1;this.say('Garden '+this.lv);},
@@ -90,7 +98,7 @@ const HIVE={
     const top=[...this.dots].filter(i=>i<M.C*(M.R*.45)&&(i%M.C)%2&&Math.floor(i/M.C)%2);this.lost=top[Math.floor(arcRnd()*top.length)];
     this.place();},
   place(){   // the bee at the bottom, the wasps in their nest, waiting their turn
-    const M=this.M;this.bee={c:M.nest[0],r:M.R-2,dx:0,dy:0,p:0,want:null,wt:0,face:1};this.path=[];
+    const M=this.M;this.bee={c:M.nest[0],r:M.R-2,dx:0,dy:0,p:0,want:null,wt:0,face:1,ox:0,oy:0};this.path=[];
     this.ws=[...Array(Math.min(4,1+this.lv))].map((_,i)=>({c:M.nest[0],r:M.nest[1],dx:0,dy:0,p:0,m:'wait',w:2.5+i*3.5,k:i,face:-1}));
     this.nectar=0;this.pause=.7;this.chain=0;this.hit=0;this.safe=0;this.stop=0;this.shake=0;this.beat=0;this.run=0;this.runT=0;},
   open(c,r,nest){const M=this.M;if(c<0||r<0||c>=M.C||r>=M.R)return false;const k=M.g[r*M.C+c];return k===1||(!!nest&&k===2);},
@@ -101,8 +109,15 @@ const HIVE={
     while(e.p>=HV_T){e.p-=HV_T;e.c+=e.dx;e.r+=e.dy;choose(e);if(!e.dx&&!e.dy){e.p=0;return;}}
   },
   px(e){return [this.ox+e.c*HV_T+e.dx*e.p,this.oy+e.r*HV_T+e.dy*e.p];},
-  steer(d){const b=this.bee;if(!b||this.done||this.hit>0)return;this.steered=true;b.want=d;b.wt=1.5;const [dx,dy]=HV_DIR[d];
-    if(b.p>0&&dx===-b.dx&&dy===-b.dy){b.c+=b.dx;b.r+=b.dy;b.dx=dx;b.dy=dy;b.p=HV_T-b.p;b.want=null;if(dx)b.face=dx;}},   // turning back works at once
+  /* a new direction. Turning back works at once; a swipe a moment too late still takes the corner just passed; one that comes
+     too early waits for the next way in that direction */
+  steer(d){const b=this.bee;if(!b||this.done||this.hit>0)return;this.steered=true;const [dx,dy]=HV_DIR[d],moving=b.dx||b.dy;
+    if(moving&&dx===b.dx&&dy===b.dy){b.want=null;return;}
+    if(b.p>0&&dx===-b.dx&&dy===-b.dy){b.c+=b.dx;b.r+=b.dy;b.dx=dx;b.dy=dy;b.p=HV_T-b.p;b.want=null;if(dx)b.face=dx;return;}
+    if(b.p>0&&b.p<=HV_LATE&&this.open(b.c+dx,b.r+dy)){this.ease(()=>{b.dx=dx;b.dy=dy;b.p=0;});b.want=null;if(dx)b.face=dx;return;}
+    b.want=d;b.wt=1.2;},
+  /* the bee may jump a few pixels on its line: the picture follows softly, so corners are round */
+  ease(fn){const b=this.bee,[x,y]=this.px(b);fn();const [u,v]=this.px(b);b.ox+=x-u;b.oy+=y-v;},
   add(n,x,y){if(n===1){arcScore++;arcNum.textContent=arcScore;}else{arcPoints(n);this.nums.push({x,y,n,t:.9});}},
   puff(x,y,C,n){BEE.puff.call(this,x,y,C,n);},
   /* the hedge beside a gathered grain opens a blossom, one per piece of hedge */
@@ -118,10 +133,12 @@ const HIVE={
       this.ws.forEach(w=>{if(w.m==='out'){w.dz=1;if(w.p>0){w.c+=w.dx;w.r+=w.dy;w.p=HV_T-w.p;w.dx=-w.dx;w.dy=-w.dy;}}});}
     if(this.lost===k){this.lost=-1;this.kids=Math.min(5,this.kids+1);this.add(5,x,y);this.puff(x,y,['#f4a7b9','#ffd23f'],10);buzzLive('double');try{Sfx.join();}catch(e){}}
     if(this.jar&&this.jar.i===k){this.jar=null;this.add(15,x,y);this.puff(x,y,['#ffd23f','#f2a03a','#fffdf7'],14);buzzLive('drop');try{Sfx.coin(true);}catch(e){}}
-    if(b.want){const [dx,dy]=HV_DIR[b.want];if(this.open(b.c+dx,b.r+dy)){b.dx=dx;b.dy=dy;b.want=null;if(dx)b.face=dx;return;}}
+    for(const d of b.want?[b.want,...hvHeld]:hvHeld){const [dx,dy]=HV_DIR[d];if(d!==b.want&&dx===-b.dx&&dy===-b.dy)continue;   // a held key counts at every corner
+      if(this.open(b.c+dx,b.r+dy)){b.dx=dx;b.dy=dy;if(d===b.want)b.want=null;if(dx)b.face=dx;return;}}
     if(!this.open(b.c+b.dx,b.r+b.dy)){   // round a bend it flies on its own, at a fork it waits for you
       const L=b.dx||b.dy?HV_WAYS.filter(([dx,dy])=>this.open(b.c+dx,b.r+dy)&&!(dx===-b.dx&&dy===-b.dy)):[];
-      if(L.length===1){[b.dx,b.dy]=L[0];if(b.dx)b.face=b.dx;}else b.dx=b.dy=0;}
+      const h=this.sw&&this.sw.d&&HV_DIR[this.sw.d],k=L.length===1?L[0]:h&&L.find(o=>o[0]===h[0]&&o[1]===h[1]);   // the finger still rests where it swiped: that way
+      if(k){[b.dx,b.dy]=k;if(b.dx)b.face=b.dx;}else b.dx=b.dy=0;}
   },
   waspTarget(w){
     const M=this.M,b=this.bee;if(w.m==='home')return M.nest;if(w.m==='leave')return M.door;
@@ -162,8 +179,10 @@ const HIVE={
     const b=this.bee,rush=this.nectar>0;this.beat+=dt;this.safe=Math.max(0,this.safe-dt);this.runT-=dt;if(b.wt>0&&(b.wt-=dt)<=0)b.want=null;
     if(rush){this.nectar-=dt;if(this.nectar<=0)this.ws.forEach(w=>w.dz=0);}
     if(this.jar&&(this.jar.t-=dt)<=0)this.jar=null;
-    const [ax,ay]=this.px(b);this.go(b,rush?104:86,dt,e=>this.beeChoose(e));const [bx,by]=this.px(b);
-    if(ax!==bx||ay!==by){this.path.unshift([bx,by,Math.abs(ax-bx)+Math.abs(ay-by)]);if(this.path.length>240)this.path.pop();
+    const [ax,ay]=this.px(b);const speed=rush?105:90;
+    {const w=b.want&&HV_DIR[b.want],q=HV_T-b.p;if(w&&q<=HV_EARLY&&b.p>0&&w[0]*b.dx+w[1]*b.dy===0&&this.open(b.c+b.dx+w[0],b.r+b.dy+w[1]))this.ease(()=>{b.p=HV_T;this.go(b,0,0,e=>this.beeChoose(e));});}   // into the corner a touch early
+    this.go(b,speed,dt,e=>this.beeChoose(e));{const f=Math.exp(-dt*16);b.ox*=f;b.oy*=f;if(Math.abs(b.ox)+Math.abs(b.oy)<.2)b.ox=b.oy=0;}const [bx,by]=this.px(b);
+    if(ax!==bx||ay!==by){this.path.unshift([bx+b.ox,by+b.oy,Math.abs(ax-bx)+Math.abs(ay-by)]);if(this.path.length>240)this.path.pop();
       if(rush&&Math.floor(this.t*20)!==Math.floor((this.t-dt)*20))this.bits.push({x:bx-b.dx*7+arcRnd()*6-3,y:by-b.dy*7+arcRnd()*6-3,vx:0,vy:-20,t:.45,c:arcRnd()<.5?'#ffd23f':'#f2a03a'});}
     const sp=Math.min(80,37+this.lv*7);
     for(const w of this.ws){
@@ -179,12 +198,16 @@ const HIVE={
     return true;
   },
   /* steering: swipe (a short drag, keep the finger down for the next turn) or tap where the bee should go; arrows and WASD */
-  tap(x,y){if(x===undefined)return;x*=this.W/ARC_W;y*=this.W/ARC_W;this.sw={x,y,moved:false};},
-  move(x,y){const s=this.sw;if(!s)return;x*=this.W/ARC_W;y*=this.W/ARC_W;const dx=x-s.x,dy=y-s.y;if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
-    const d=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');s.x=x;s.y=y;s.moved=true;this.steer(d);},
-  up(){const s=this.sw;this.sw=null;if(!s||s.moved)return;const [bx,by]=this.px(this.bee),dx=s.x-bx,dy=s.y-by;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;this.steer(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));},
-  key(e){const d={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d'}[e.key];if(!d)return false;this.steer(d);return true;},
+  tap(x,y){if(x===undefined)return;x*=this.W/ARC_W;y*=this.W/ARC_W;this.sw={x,y,d:null};},   // arcXY counts in the old 160 px
+  move(x,y){if(!arcHold)return;x*=this.W/ARC_W;y*=this.W/ARC_W;const s=this.sw;if(!s){this.sw={x,y,d:'-'};return;}   // the finger that started the round may go on swiping
+    const dx=x-s.x,dy=y-s.y,a=Math.abs(dx),b=Math.abs(dy),m=Math.max(a,b),d=a>b?(dx>0?'r':'l'):(dy>0?'d':'u');
+    if(d===s.d){if(m>3){s.x=x;s.y=y;if((s.a+=m)>14){s.a=0;this.steer(d);}}return;}   // on in the same direction: the start comes along, so a bend of the finger counts from here
+    if(m<(s.d?7:5)||m<Math.min(a,b)*1.25)return;                   // clear of the diagonal; the little hook when a finger lifts is no new swipe
+    s.x=x;s.y=y;s.d=d;s.a=0;this.steer(d);},
+  up(){const s=this.sw;this.sw=null;if(!s||s.d)return;const b=this.bee,[bx,by]=this.px(b),dx=s.x-bx,dy=s.y-by,h=dx>0?'r':'l',v=dy>0?'d':'u';if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+    const two=Math.abs(dx)>Math.abs(dy)?[h,v]:[v,h],c=b.c+(b.p>HV_LATE?b.dx:0),r=b.r+(b.p>HV_LATE?b.dy:0),free=d=>this.open(c+HV_DIR[d][0],r+HV_DIR[d][1]);   // a tap: the way that is open, if the straighter one is not
+    this.steer(!free(two[0])&&Math.min(Math.abs(dx),Math.abs(dy))>10&&free(two[1])?two[1]:two[0]);},
+  key(e){const d=HV_KEY[e.key];if(!d)return false;if(!e.repeat){hvHeld=[d,...hvHeld.filter(k=>k!==d)];this.steer(d);}return true;},
   flip(s,x,y,left,ax){const g=arcX;if(!left){g.drawImage(s,x-ax,y);return;}g.save();g.translate(x+ax+1,y);g.scale(-1,1);g.drawImage(s,0,0);g.restore();},
   /* where the little bees fly: on your own path, a bit behind each other */
   behind(i){let d=(i+1)*13;for(const p of this.path){d-=p[2];if(d<=0)return p;}return null;},
@@ -196,7 +219,7 @@ const HIVE={
   glow(T){if(!this.look.night)return;for(let i=0;i<14;i++){if(Math.sin(T*1.3+i*2.7)<-.2)continue;beeR(arcX,this.W*((i*.37+.1)%1)+Math.sin(T*.5+i)*9,this.H*((i*.61+.2)%1)+Math.cos(T*.4+i*2)*7,2,2,i%3?'#ffd23f':'#b8e0a8');}},
   draw(){
     const g=arcX,now=performance.now()/1000;this.clock+=clamp(now-(this.last||now),0,.05);this.last=now;if(!this.M)return;
-    const T=this.clock,M=this.M,at=i=>[this.ox+(i%M.C)*HV_T,this.oy+Math.floor(i/M.C)*HV_T],b=this.bee,[x0,y0]=this.px(b),bx=Math.round(x0),by=Math.round(y0),play=arcState==='play';
+    const T=this.clock,M=this.M,at=i=>[this.ox+(i%M.C)*HV_T,this.oy+Math.floor(i/M.C)*HV_T],b=this.bee,[x0,y0]=this.px(b),bx=this.snap(x0+b.ox),by=this.snap(y0+b.oy),play=arcState==='play';
     g.save();if(this.shake>0)g.translate(Math.round(Math.sin(this.shake*70)*2),0);
     g.drawImage(this.pic,0,0);
     this.blooms.forEach(q=>{if(!q.in)g.drawImage(hvBloom[q.k][Math.min(2,Math.floor(q.t))],this.ox+q.a*HV_T+q.dx-5,this.oy+q.b*HV_T+q.dy-6);});
@@ -205,8 +228,8 @@ const HIVE={
     this.flw.forEach(i=>{const [x,y]=at(i);g.drawImage(beeHeads[this.look.f[1]][3+Math.floor(T*2.5+i)%2],x-13,y-13);});
     if(this.jar&&(this.jar.t>2||Math.floor(T*8)%2)){const [x,y]=at(this.jar.i);g.drawImage(beeJar[10],x-10,y-13-Math.round(Math.abs(Math.sin(T*4))*2));}
     if(this.lost>=0){const [x,y]=at(this.lost);g.drawImage(hvBaby[Math.floor(T*14)%2],x-7,y-9+Math.round(Math.sin(T*3)*2));}
-    for(let i=this.kids-1;i>=0;i--){const p=this.behind(i),x=p?p[0]:bx,y=p?p[1]:by;if(p)this.flip(hvBaby[Math.floor(T*14+i)%2],Math.round(x),Math.round(y)-8+Math.round(Math.sin(T*6+i)),b.face<0,7);}
-    this.ws.forEach(w=>{if(w.m==='wait'&&w.w>2.2)return;const [x,y]=this.px(w),fr=Math.floor(T*18+w.k)%2,dz=w.dz&&w.m==='out',X=Math.round(x),Y=Math.round(y);
+    for(let i=this.kids-1;i>=0;i--){const p=this.behind(i),x=p?p[0]:bx,y=p?p[1]:by;if(p)this.flip(hvBaby[Math.floor(T*14+i)%2],this.snap(x),this.snap(y-8+Math.sin(T*6+i)),b.face<0,7);}
+    this.ws.forEach(w=>{if(w.m==='wait'&&w.w>2.2)return;const [x,y]=this.px(w),fr=Math.floor(T*18+w.k)%2,dz=w.dz&&w.m==='out',X=this.snap(x),Y=this.snap(y);
       if(w.m==='home'){if(Math.floor(T*14)%2)this.flip(hvWasps[4][fr],X,Y-11,w.face>0,11);return;}
       const pale=dz&&!(this.nectar<1.8&&Math.floor(T*7)%2);this.flip(hvWasps[pale?4:w.k][fr],X,Y-11+Math.round(Math.sin(T*5+w.k)),w.face>0,11);
       if(dz)for(let i=0;i<2;i++){const a=T*6+i*3.1;beeR(g,X+Math.cos(a)*8,Y-11+Math.sin(a)*2,2,2,'#ffd23f');}});

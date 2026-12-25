@@ -151,6 +151,7 @@
   }
   function msgFit() { fitLines(gMsg, 16, 12); const n = document.querySelector('#gCode .gnote'); if (n) fitLines(n, 13, 11); }
   addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
+  try { document.fonts.addEventListener('loadingdone', () => { countFit(); msgFit(); }); } catch (e) {}   // measured before the pixel font was there, the banner's end was cut off
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
     if (counted || !sbRef()) return; counted = true;
@@ -310,7 +311,7 @@
     const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: now })];
     for (const u in best) { const { k, m, full } = best[u]; let p;
       if (full) { const lv = live[k]; p = lv && lv.at > (m.at || 0) ? Object.assign({}, m.p || {}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {}); }
-      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null }; // elsewhere in the game: only where they are
+      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null }; // elsewhere in the game: only where they are
       out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: now })); }
     for (const k in live) if (!rs[k] && now - live[k].at > 10000) delete live[k];
     snap = Object.freeze(out);
@@ -318,11 +319,13 @@
   function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
 
   // ---- lobby: who is online, and where ----
-  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null }; }
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart() }; }
+  // which part of a garden I am in (café, forest, cottage), so a friend elsewhere sees where I am (12-where.js, 25 Dec 2026)
+  function lobbyPart() { return mine.s !== 'h' || !/^g-/.test(mine.g || '') ? null : mine.hr === 5 ? 'c' : mine.hr === 4 ? 'f' : 'h'; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
     lobSent = sig; lobT = performance.now(); const c = lob;
@@ -1077,6 +1080,10 @@
       // paths and moved furniture (Sisi, 18 Dec 2026: kept on the server, so every device and visitor sees them); the game cleans them again on load
       const pairs = (m, max) => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).filter(k => /^[a-z0-9]{1,8}$/.test(k)).slice(0, max).forEach(k => { const p = xy(m[k]); if (p) r[k] = p; }); return r; };
       doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
+      // the room (03-room.js cleanRm): walls, floor, a colour and a place per piece
+      const rm = o.rm && typeof o.rm === 'object' ? o.rm : {}, kv = (m, f) => { const r = {}; if (m && typeof m === 'object') Object.keys(m).filter(k8).slice(0, 30).forEach(k => { const v = f(m[k]); if (v) r[k] = v; }); return r; };
+      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(120, Math.round(+v))))) };
+      ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
       doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
@@ -1231,11 +1238,11 @@
     const inv = inviteCode() || KEEPER;
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
     if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
-      console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
+      console.warn('[garden] invite only', error); return ['No email went out.', 'Try again in a minute.']; }
     // Supabase refuses a new email that comes too soon: the last one still works, but nothing new went out, so the resend
     // must not say "New code sent!" (13 Dec 2026)
     if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return 'soon'; }
-    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
+    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['No email went out.', 'Too many this hour.'] : /invalid|validate/i.test((error.code || '') + ' ' + (error.message || '')) ? ['No email went out.', 'Check the address.'] : ['No email went out.', 'Try again in a minute.']; }
     setSent(email); return '';
   }
   /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
@@ -1272,7 +1279,8 @@
   gResend.addEventListener('click', async e => {
     e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
     gSay('Sending…'); const bad = await sendMail(codeEmail);
-    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.'])); tickResend();
+    gHead(bad && bad !== 'soon');
+    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.', gChip(codeEmail)])); tickResend();
   });
   // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
   // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
@@ -1289,11 +1297,12 @@
     c.append(email.slice(0, i), gAt(), email.slice(i + 1));
     return c;
   }
+  // no "You've got mail!" over a mail that never went out
+  const gHead = failed => { gate.querySelector('.gh').textContent = failed ? 'No mail yet' : 'You\u2019ve got mail!'; };
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
+    gHead(false);
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; $('gAlt').hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
-    const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt).' : 'Check your spam folder.';
     if (note) gSay(...note);
     else gSay('I sent a login code to', gChip(email));
     tickResend();
@@ -1426,8 +1435,8 @@
   const appleNative = () => { try { return !!(IOS_APP && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppleLogin')); } catch (e) { return false; } };
   function appleFirst() {
     const ga = $('gAlt'), gb = $('gApple'), card = gate.querySelector('.gcard'); if (!ga || !gb || !card) return;
-    $('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span> Continue with Apple';
-    ga.insertBefore(gb, ga.firstChild); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
+    $('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span><span>Continue with Apple</span>';
+    ga.insertBefore(gb, ga.firstChild); ga.classList.add('top'); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
     GATE_HI = ['Sign in with Apple', 'or with an email code.']; if (!gForm.hidden) { ga.hidden = false; gSay(...GATE_HI); }
   }
   async function appleSignIn() {

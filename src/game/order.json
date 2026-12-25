@@ -2,6 +2,7 @@
   "01-core.js",
   "02-draw.js",
   "03-cottage.js",
+  "03-room.js",
   "03-kitchen.js",
   "03-arcart.js",
   "03-arcroom.js",
@@ -84,7 +85,7 @@
   "12-levels.js",
   "12-juice.js",
   "12-portal.js",
-  "12-bars.js",
+  "12-where.js",  "12-bars.js",
   "12-first.js",
   "13-loop.js"
 ]

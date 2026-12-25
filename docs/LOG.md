@@ -10,6 +10,28 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Annahmen: jeder am eigenen Gerät, eigener Rekord für zu zweit, Münzen für die eigenen Punkte. Geht jemand raus, fliegt der andere allein weiter. Alleine ist alles wie vorher.
 - Offen: in `bridge.js` (`lobbySoon`) steht `if (sig === lobSent) return;` hinter einem Kommentar und wirkt deshalb nicht; die Lobby wird öfter gemeldet als nötig.
 
+## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
+- Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
+- Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.
+- Drei neue Sachen im Laden: Beanbag 70, Teddy 90, Fish tank 150.
+- Annahmen: Wände, Böden und Farben sind gratis; die Preise der drei neuen Sachen; jedes Möbel steht am Anfang an einem neuen Platz (alles Gekaufte bleibt).
+
+## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (live)
+- Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
+- Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."
+- Sisi: "Continue with apple besser alignen": Feld und Knöpfe sind gleich hoch, alle Knöpfe haben dieselben Pixelecken, "or" hat oben und unten gleich viel Luft (in der App klebte es am Feld, und der weiße Knopf hatte offene Ecken).
+- Ging keine Mail raus, sagt das Fenster es: "No mail yet", "No email went out.". Der blaue Balken schneidet "waiting." nicht mehr ab.
+- "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
+- Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
+
+## 25 Dec 2026, abends: Honey Maze steuert sich flüssiger (live)
+- Sisi: "navigation beo honey maze noch holprig". Gemessen: Wer nur 30 ms nach einer Ecke wischte, flog immer vorbei. Jetzt zählt das Abbiegen bis gut eine Zehntelsekunde danach, zu frühes Wischen wird gemerkt.
+- Die Biene fliegt Ecken rund, gleitet in feineren Schritten (vorher sprang sie mal 1, mal 2 Spielpixel pro Bild), man kann den Finger liegen lassen und einfach weiterwischen, gehaltene Pfeiltasten zählen an jeder Ecke.
+
+## 25 Dec 2026, nachts: du siehst immer, wo deine Freunde sind
+- Sisi: "Ich will immer sehen wo der andere ist", "Also wo André ist". Ein Zeichen überall: der Kopf des Freundes auf einem kleinen Papier-Sticker. Am selben Ort, aber nicht im Bild: am Rand mit Pfeil, ein Tipp und das Bild gleitet hin. Woanders: oben unter Friends mit einem Wort (Café, Forest, Arcade, Cottage, At home), ein Tipp bringt dich hin. Auf der Karte steht er am Ort.
+- Annahmen: nur bestätigte Freunde, die gerade online sind, höchstens drei; nur Orte im Spiel, nichts wird gespeichert. Ist ein Freund im Café oder Wald, führt der Ort auf der Karte zu ihm (jeder Garten hat sein eigenes Café, sonst träfe man sich nicht). Wer noch die alte Version offen hat, steht im Café als "At home".
+
 ## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (live)
 - Sisi: "Improve quiz show game so it covers the whole screen". Jetzt eine Bühne: roter Vorhang, Strahlen in der Farbe des Themas, die Ente auf ihrem Podest, jeder Spieler hinter einem Pult mit Punkten und Lampe, vorne das Publikum, das mitjubelt.
 - Zwölf Lampen statt Balken für die Zeit, die Antworten bleiben immer an derselben Stelle, Tasten 1 2 3 oder A B C. Am Ende eine Karte mit Punkten, richtigen Antworten, Rekord und Münzen; "Topics" führt zurück zur Auswahl.
