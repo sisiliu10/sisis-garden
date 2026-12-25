@@ -151,6 +151,7 @@
   }
   function msgFit() { fitLines(gMsg, 16, 12); const n = document.querySelector('#gCode .gnote'); if (n) fitLines(n, 13, 11); }
   addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
+  try { document.fonts.addEventListener('loadingdone', () => { countFit(); msgFit(); }); } catch (e) {}   // measured before the pixel font was there, the banner's end was cut off
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
     if (counted || !sbRef()) return; counted = true;
@@ -940,6 +941,27 @@
       try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- "Ask for a letter" (Sisi, 25 Dec 2026): when you last asked a friend, only in your own row
+     gardens/<you>/x/nud-<friend>; the robin in the friend's garden brings it (10-postbird.js) ---------- */
+  const nudDoc = o => { o = o && typeof o === 'object' ? o : {}; return { n: String(o.n || '').slice(0, 14), at: Math.max(0, Math.min(4e12, Math.floor(+o.at || 0))) }; };
+  window.__nudge = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/nud-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/nud-/.exec(r.path); return m && m[1] !== host ? Object.assign({ by: m[1] }, nudDoc(r.data)) : null; }).filter(r => r && r.at);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/nud-' + host); return d.exists ? nudDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/nud-' + host, nudDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
   /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
      A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
      visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).
@@ -1079,6 +1101,10 @@
       // paths and moved furniture (Sisi, 18 Dec 2026: kept on the server, so every device and visitor sees them); the game cleans them again on load
       const pairs = (m, max) => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).filter(k => /^[a-z0-9]{1,8}$/.test(k)).slice(0, max).forEach(k => { const p = xy(m[k]); if (p) r[k] = p; }); return r; };
       doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
+      // the room (03-room.js cleanRm): walls, floor, a colour and a place per piece
+      const rm = o.rm && typeof o.rm === 'object' ? o.rm : {}, kv = (m, f) => { const r = {}; if (m && typeof m === 'object') Object.keys(m).filter(k8).slice(0, 30).forEach(k => { const v = f(m[k]); if (v) r[k] = v; }); return r; };
+      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(120, Math.round(+v))))) };
+      ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
       doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
@@ -1233,11 +1259,11 @@
     const inv = inviteCode() || KEEPER;
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
     if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
-      console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
+      console.warn('[garden] invite only', error); return ['No email went out.', 'Try again in a minute.']; }
     // Supabase refuses a new email that comes too soon: the last one still works, but nothing new went out, so the resend
     // must not say "New code sent!" (13 Dec 2026)
     if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return 'soon'; }
-    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
+    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['No email went out.', 'Too many this hour.'] : /invalid|validate/i.test((error.code || '') + ' ' + (error.message || '')) ? ['No email went out.', 'Check the address.'] : ['No email went out.', 'Try again in a minute.']; }
     setSent(email); return '';
   }
   /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
@@ -1274,7 +1300,8 @@
   gResend.addEventListener('click', async e => {
     e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
     gSay('Sending…'); const bad = await sendMail(codeEmail);
-    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.'])); tickResend();
+    gHead(bad && bad !== 'soon');
+    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.', gChip(codeEmail)])); tickResend();
   });
   // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
   // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
@@ -1291,11 +1318,12 @@
     c.append(email.slice(0, i), gAt(), email.slice(i + 1));
     return c;
   }
+  // no "You've got mail!" over a mail that never went out
+  const gHead = failed => { gate.querySelector('.gh').textContent = failed ? 'No mail yet' : 'You\u2019ve got mail!'; };
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
+    gHead(false);
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; $('gAlt').hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
-    const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt).' : 'Check your spam folder.';
     if (note) gSay(...note);
     else gSay('I sent a login code to', gChip(email));
     tickResend();
@@ -1428,8 +1456,8 @@
   const appleNative = () => { try { return !!(IOS_APP && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppleLogin')); } catch (e) { return false; } };
   function appleFirst() {
     const ga = $('gAlt'), gb = $('gApple'), card = gate.querySelector('.gcard'); if (!ga || !gb || !card) return;
-    $('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span> Continue with Apple';
-    ga.insertBefore(gb, ga.firstChild); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
+    $('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span><span>Continue with Apple</span>';
+    ga.insertBefore(gb, ga.firstChild); ga.classList.add('top'); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
     GATE_HI = ['Sign in with Apple', 'or with an email code.']; if (!gForm.hidden) { ga.hidden = false; gSay(...GATE_HI); }
   }
   async function appleSignIn() {
