@@ -1,4 +1,4 @@
-/*2b0044eaff*/
+/*8bac7aed06*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -590,6 +590,12 @@ R(hx-1,(sy<0?y0:y0-1)-1,L+2,4,ink);R((sx<0?x0:x0-1)-1,vy-1,4,L+2,ink);
 R(hx,sy<0?y0:y0-1,L,2,hi);R(sx<0?x0:x0-1,vy,2,L,hi);}
 R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
+
+
+
+const vgRipeAt=i=>{const q=i>=0&&vgMine().p[i];return !!q&&vgProg(q)>=1;};
+function vgSwipePick(x0,y0,x1,y1){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6));
+for(let k=0;k<=n;k++){const i=vgPlotAt(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n);if(vgRipeAt(i))vgHarvest(i);}}
 function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
 
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}
@@ -803,9 +809,9 @@ return true;}
 
 
 
-const VG_PULL_D=.5,VG_YAY_D=.42;
+const VG_PULL_D=.16,VG_YAY_D=.26;
 
-function vgTug(e){const f=Math.min(1,e/VG_PULL_D)*2,n=Math.min(1,Math.floor(f)),u=f-n;return n<1?Math.sin(Math.PI*u)*.5:Math.min(1,u*1.7);}
+function vgTug(e){return Math.min(1,e/VG_PULL_D*1.4);}
 let vgFlyFrom=null;
 
 function vgClods(x,y,n,pow){for(let k=0;k<n;k++){const a=Math.random()<.5?-1:1;spawn({kind:'clod',x:x+a*(2+Math.random()*5),y:y-1,vx:a*(8+Math.random()*28*pow),vy:-(30+Math.random()*55*pow),floor:y+1+Math.round(Math.random()*4),s:Math.random()<.35?2:1,c:['#8a5a36','#a06c48','#6b4430','#bc966c'][k%4],life:.9+Math.random()*.4});}}
@@ -820,10 +826,10 @@ while(vgPullQ.length){const i=vgPullQ.shift(),q=vgMine().p[i];if(!q||vgProg(q)<1
 const [cx,cy]=VPLOTS[i],b=VBEDS[vgBedOf(i)],front=i%6>=3;
 const P=vgPull={i,ph:'go',dir:1,x:cx,y:cy+VG_ROOT-9,ex:cx,ey:front?b.y1+5:b.y0-4,t0:performance.now(),walk:false};
 if(vgInBed(av.x,av.y)||Math.hypot(P.x-av.x,P.y-av.y)<64)vgPullHop(P);
-else{P.walk=true;gGo(P.ex,P.ey,()=>{if(vgPull===P&&P.ph==='go')vgPullHop(P);});}
+else{P.walk=true;gGo(P.ex,P.ey,()=>{if(vgPull===P&&P.ph==='go')vgPullHop(P);});av.run=true;}
 return;}
 vgPull=null;}
-function vgPullHop(P){P.walk=false;av.target=null;if(Math.hypot(P.x-av.x,P.y-av.y)<4){av.x=P.x;av.y=P.y;}else startHop(P.x,P.y);}
+function vgPullHop(P){P.walk=false;av.target=null;if(Math.hypot(P.x-av.x,P.y-av.y)<4){av.x=P.x;av.y=P.y;}else{startHop(P.x,P.y);if(av.hop)av.hop.d*=.5;}}
 function vgPullPop(P){const i=P.i,q=vgMine().p[i];
 if(q&&vgProg(q)>=1){const b=vgBedOf(i);vgHarvest(i);
 if(toolOwn('sickle')){const sl=toolLv('sickle');let nh=1;VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&(sl>=2||vgBedOf(j)===b)&&r&&vgProg(r)>=1){vgHarvest(j);nh++;}});if(sl>=3)earnCoins(nh);}}
@@ -839,17 +845,17 @@ if(P.ph==='go'){if(av.hop||P.walk&&av.target)return false;
 if(Math.hypot(P.x-av.x,P.y-av.y)<3){av.x=P.x;av.y=P.y;av.back=false;av.vx=av.vy=0;P.ph='pull';P.t0=now;return true;}
 vgPullHop(P);return false;}
 if(P.ph==='pull'){
-{const n=Math.min(1,Math.floor(e/VG_PULL_D*2)),[cx,cy]=VPLOTS[P.i],ry=cy+VG_ROOT;
+{const n=1,[cx,cy]=VPLOTS[P.i],ry=cy+VG_ROOT;
 if(P.tn!==n){P.tn=n;try{Sfx.tug(n);}catch(er){}buzz('tick');vgClods(cx,ry,2,.35);}}
-if(e>=VG_PULL_D){P.ph='snap';P.t0=now;}
-return true;}
-if(P.ph==='snap'){if(e<.05)return true;
+if(e<VG_PULL_D)return true;
+P.ph='snap';P.t0=now;}
+if(P.ph==='snap'){
 const [cx,cy]=VPLOTS[P.i],ry=cy+VG_ROOT,q=vgMine().p[P.i];P.c=q&&q.c;
 vgFlyFrom={x:Math.round(av.x),y:Math.round(av.y)-30,d:VG_YAY_D*1000};vgPullPop(P);vgFlyFrom=null;
 try{Sfx.pluck();}catch(er){}buzz('double');shake(.35,.1);
 vgClods(cx,ry,6,.8);vgHoles.push({x:cx,y:ry,t:now});
 P.ph='yay';P.t0=now;return true;}
-if(P.ph==='yay'){if(e<VG_YAY_D)return true;P.ph='rest';P.t0=now;if(vgPullQ.length)vgPullNext();return false;}
+if(P.ph==='yay'){if(e<(vgPullQ.length?VG_YAY_D*.5:VG_YAY_D))return true;P.ph='rest';P.t0=now;if(vgPullQ.length)vgPullNext();return false;}
 if(P.ph==='rest'&&e>.15){vgPull=null;if(vgPullQ.length){vgPullNext();return false;}
 if(vgInBed(av.x,av.y))startHop(P.ex,P.ey);}
 return false;}
@@ -900,7 +906,7 @@ let line='+1 '+v.n;
 if(luck==='big')line='+2 '+v.n;
 if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
 if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+' x'+(vgRun+1);}
-vgLast={k:q.c,luck};if(line){if(ff)setTimeout(()=>vgSay(i,line),ff.d+250);else vgSay(i,line);}try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
+vgLast={k:q.c,luck};if(line){if(ff)setTimeout(()=>vgSay(i,line),ff.d+100); else vgSay(i,line);}try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
 buzz(luck?'win':vgRun>=2?'double':'tap');vgGain(Math.max(2,v.seed)*(luck==='big'?2:1),cx,cy);}
 let vgLast=null;
 

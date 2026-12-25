@@ -2143,6 +2143,7 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 #barM{position:fixed;right:12px;top:calc(var(--topz) + 24px);z-index:7;display:flex;gap:16px;padding:10px 16px 8px;background:#fffdf7;box-shadow:0 -2px 0 #2a2430,0 2px 0 #2a2430,2px 0 0 #2a2430,-2px 0 0 #2a2430,4px 4px 0 0 rgba(42,36,48,.25)}
 #barM[hidden]{display:none}
 #barM::before,#wdBag::after{content:"";position:absolute;width:12px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 0h6v2h-1v1h-1v1h-2v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fffdf7' d='M1 0h4v2h-1v1h-2v-1h-1z'/%3E%3C/svg%3E") 0 0/12px 8px no-repeat}
+body:has(#barM:not([hidden])) .toast{top:calc(var(--topz) + 122px)}   /* "Music off" stands under the menu, not on it */
 #barM::before{top:-8px;right:calc(var(--topz)/2 - 6px);transform:scaleY(-1)}
 #barM .bmc{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;cursor:pointer;font-family:PxNum,"Pixelify Sans",sans-serif;color:#2a2430}
 #barM .bmc b{font-size:14px;line-height:16px;font-weight:600}
