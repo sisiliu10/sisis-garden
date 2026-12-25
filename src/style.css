@@ -1129,9 +1129,7 @@
 .arcboard li b{font-variant-numeric:tabular-nums;color:#f2c94c}
 .arcboard li.me{outline:2px solid #f2c94c;outline-offset:-2px}
 .arcboard li.live{background:#1f5a3a}.arcboard li.live b{color:#7cf08a}
-.arcboard.plushes{grid-template-columns:repeat(4,1fr);gap:4px}
-.arcboard.plushes li{flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:8px 2px 6px;font-size:13px;text-align:center;line-height:1.1}
-.arcboard.plushes li.dim{color:#9a8ab8}.arcboard.plushes li b{min-height:1em;font-size:13px}.plushi{width:36px;height:34px;image-rendering:pixelated;flex:none}
+.plushi{width:36px;height:34px;image-rendering:pixelated;flex:none}
 .arcboard li.hint{background:none;padding:2px 0;opacity:.7;font-size:13px}
 .arclive{margin-top:6px;font-size:13px;color:#7cf08a}.arclive:empty{display:none}
 @media (max-width:480px){#arcM .arcp{padding:10px 10px 12px}.arct{font-size:17px}}
@@ -2351,6 +2349,18 @@ body:has(#coM.show) .coinpop{display:none}
   text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
 .hvword.pop{animation:arcpop .24s steps(4)}
 @media (prefers-reduced-motion:reduce){.hvword.pop{animation:none}}
+
+/* ---- the claw machine (10-claw.js, Sisi, 25 Dec 2026): no points, only the button on the counter; a won plush gets a card, after a miss
+   (data-st=miss) the machine stays in sight ---- */
+#arcM.full[data-g=claw]{background:#c9a6e8}
+#arcM.full[data-g=claw] .arcnum{display:none}
+#arcM.full[data-g=claw] .arct{top:36vh}
+#arcM.full[data-g=claw] .arcgo{width:236px;margin:0 auto}
+@media (max-height:520px){#arcM.full[data-g=claw][data-st=over] .arccard{top:12vh;max-height:80vh}}
+#arcM.full[data-st=miss] .arccard{bottom:calc(var(--sab,0px) + 2px);background:none;border-image:none;clip-path:none}
+#arcM.full[data-st=miss] .arcmsg{color:#fffdf7;font-weight:700;font-size:24px;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
+#arcM.full .arcmsg .plushi{width:108px;height:102px;margin-bottom:8px}
+#arcM.full .arcmsg .clawn{font-size:32px;line-height:36px;font-weight:700}
 
 /* Office Crush (10-crush.js): the words over the scene */
 .crsay{position:absolute;left:0;right:0;z-index:1;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;color:#fffdf7;

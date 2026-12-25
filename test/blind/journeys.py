@@ -1282,6 +1282,45 @@ def rain_catch(pw, chk, device):
         c.close()
 
 
+# --- the claw machine on the whole screen (Sisi, 25 Dec 2026) ----------------------------
+def claw_machine(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    C = lambda: pg.evaluate("()=>window.__claw()")
+    go = pg.locator("#arcGo"); word = "tap" if c.mobile else "click"
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.wait_for_timeout(900)
+        c.point(*pg.evaluate("()=>window.__arcSpot('claw')"))
+        chk(word + " the claw machine: it opens with a button that says the price", wait_text_fn(pg, lambda: C()["open"], 12000) and wait_seen(pg, go, 3000) and go.inner_text() == "Insert 5 coins")
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the machine fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        P = C()["pile"]
+        chk("a heap of plushies lies inside, all right of the chute, none on top of another", len(P) >= 20 and all(40 <= p[1] <= C()["w"] - 6 for p in P) and all((p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2 > 60 for i, p in enumerate(P) for q in P[:i]), str(P))
+        n0 = C()["coins"]; c.press(go)
+        chk("the coins go in, the round starts", wait_text_fn(pg, lambda: C()["st"] == "play", 3000) and C()["coins"] == n0 - 5 and not seen(go), str(C()))
+        x0 = C()["cx"]
+        if c.mobile:
+            pg.mouse.move(vp["width"] * .5, vp["height"] * .4); pg.mouse.down(); pg.mouse.move(vp["width"] * .7, vp["height"] * .4, steps=4); pg.mouse.up()
+            chk("slide a finger over the glass: the claw follows", wait_text_fn(pg, lambda: abs(C()["cx"] - C()["w"] * .7) < 3, 4000), str(C()))
+            x0 = C()["cx"]; c.point(*pg.evaluate("()=>window.__clawBtn('l')")); pg.wait_for_timeout(200)
+            chk("the arrow button nudges it", C()["cx"] < x0, str(C())); c.point(*pg.evaluate("()=>window.__clawBtn('drop')"))
+        else:
+            pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(400); pg.keyboard.up("ArrowRight")
+            chk("the arrow key moves the claw", C()["cx"] > x0 + 5, str(C())); pg.keyboard.press("Space")
+        chk("drop: the claw goes down and closes", wait_text_fn(pg, lambda: C()["ph"] in ("close", "up", "carry", "back"), 6000), str(C()))
+        wait_text_fn(pg, lambda: C()["ph"] != "close", 3000); had = C()["mine"].get("frog", 0)
+        pg.evaluate("()=>window.__clawWin('frog')")
+        chk("a plush in the claw goes into the chute and into your collection", wait_text_fn(pg, lambda: C()["st"] == "over", 15000) and C()["win"] == "frog" and C()["mine"].get("frog") == had + 1, str(C()))
+        chk("a card shows what you won", "Frog" in pg.locator("#arcMsg").inner_text() and pg.locator("#arcMsg canvas").count() == 1 and seen(go))
+        pg.wait_for_timeout(700); c.press(go); wait_text_fn(pg, lambda: C()["st"] == "play", 3000)
+        pg.keyboard.down("ArrowLeft"); wait_text_fn(pg, lambda: C()["cx"] <= 17, 6000); pg.keyboard.up("ArrowLeft"); pg.keyboard.press("Space")   # over the chute there is nothing to grab
+        chk("a miss: no card, only the button again", wait_text_fn(pg, lambda: C()["st"] == "over", 9000) and C()["win"] is False and pg.locator("#arcMsg").inner_text() == "So close!" and seen(go), str(C()))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
 # --- Office Crush: a week at the office on the whole screen (Sisi, 25 Dec 2026) ----------
 def office_crush(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1402,25 +1441,6 @@ def arcade_hall(pw, chk, device):
                 chk("the strip can be downloaded", seen(pg.locator("#boDl")) and (pg.locator("#boDl").get_attribute("download") or "").startswith("photo-strip-"))
             c.press(pg.locator("#boX")); pg.wait_for_timeout(400)
             chk("Leave: out of the booth, the camera is off", not B()["in"] and not B()["cam"] and not B()["open"], str(B()))
-        # the claw machine: a coin in, steer, drop, a plush in the chute or not; what you win goes into your collection
-        Cl = lambda: pg.evaluate("()=>window.__claw()")
-        c.point(*spot("claw"))
-        opened = wait_text_fn(pg, lambda: Cl()["open"] and seen(pg.locator("#arcM")), 12000)
-        chk(("tap" if c.mobile else "click") + " the claw machine: it opens with an Insert coin button", opened and "Insert coin" in pg.locator("#arcGo").inner_text())
-        if opened:
-            chk("beside it: your plush collection", pg.locator("#arcBoard.plushes li").count() == 8)
-            c.press(pg.locator("#arcGo")); pg.wait_for_timeout(400)
-            if Cl()["st"] == "play":
-                if c.mobile: c.point(*pg.evaluate("()=>window.__clawBtn('r')")); pg.wait_for_timeout(300)
-                else: pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(700); pg.keyboard.up("ArrowRight")
-                chk("the claw moves", Cl()["cx"] > 21, str(Cl()))
-                if c.mobile: c.point(*pg.evaluate("()=>window.__clawBtn('drop')"))
-                else: pg.keyboard.press("Space")
-                over = wait_text_fn(pg, lambda: Cl()["st"] == "over", 20000)
-                msg = pg.locator("#arcMsg").inner_text()
-                chk("drop: it grabs, and you either win a plush or it slips", over and re.search(r"You won|It slipped", msg) is not None, msg)
-            else:
-                chk("without enough coins it says so", "You need" in pg.locator("#arcMsg").inner_text())
     finally:
         c.close()
 
@@ -2250,6 +2270,8 @@ JOURNEYS = [
     ("P bee flight", bee_flight, PHONE),
     ("D rain catch", rain_catch, DESKTOP),
     ("P rain catch", rain_catch, PHONE),
+    ("D claw machine", claw_machine, DESKTOP),
+    ("P claw machine", claw_machine, PHONE),
     ("D office crush", office_crush, DESKTOP),
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
