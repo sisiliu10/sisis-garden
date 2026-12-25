@@ -1925,21 +1925,19 @@ button.bnup .bnlvw{margin-right:6px}
 
 #srvM{position:fixed;inset:0;z-index:100;background:#f6ead2;display:flex;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
 #srvC{display:block;image-rendering:pixelated}
-/* the level path (12-levels.js) */
-.lvlist{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px}
-.lvpath{position:relative;width:292px;margin:0 auto}
-.lvart{display:block;width:292px;height:auto;image-rendering:pixelated}
-.lvrow{position:absolute;left:0;width:292px;height:104px;display:flex;align-items:flex-start}
-.lvrow.alt{flex-direction:row-reverse}
-.lvst{flex:0 0 76px;display:flex;justify-content:center;align-items:center;height:80px}
-.lvst .lvsw{position:relative;width:36px;height:36px;background-size:100% 100%;image-rendering:pixelated;display:flex;align-items:center;justify-content:center}
-.lvst .lvstar{display:none}
-.lvst .lvsn{position:static;font:700 14px/36px PxNum,"Pixelify Sans",sans-serif;color:var(--ink)}
-.lvme{width:56px;height:88px;margin-top:-10px;image-rendering:pixelated}
-.lvstk{flex:1;padding-top:4px;display:flex;justify-content:center;align-items:flex-start;gap:0}
-.lvcell{width:72px;display:flex;flex-direction:column;align-items:center;gap:0}
-.lvcell b{font-size:12px;line-height:14px;color:var(--ink);text-align:center}
+/* the level rows (12-levels.js) */
+.lvlist{max-height:66vh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lvlist::-webkit-scrollbar{display:none}
+.lvrow{display:grid;grid-template-columns:58px repeat(3,64px);align-items:center;height:58px;margin-bottom:2px;scroll-snap-align:start}
+.lvrow.me{background:#b8e0a8;clip-path:var(--sf-small-clip)}
+.lvrow .lvsw{width:36px;height:36px;margin-left:8px;background-size:100% 100%;image-rendering:pixelated;display:flex;align-items:center;justify-content:center}
+.lvrow .lvstar{display:none}
+.lvrow .lvsn{position:static;font:700 14px/36px PxNum,"Pixelify Sans",sans-serif;color:var(--ink)}
+.lvcell{position:relative;width:64px;height:58px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lvcell canvas{image-rendering:pixelated}
+.lvcell b{display:none;position:absolute;left:0;right:0;bottom:0;z-index:1;background:#fffdf7;font-size:12px;line-height:13px;font-weight:600;color:var(--ink);text-align:center}
+.lvrow.me .lvcell b{background:#b8e0a8}
+.lvcell.on b{display:block}
 /* gestures over your head (12-levels.js): two die-cut stickers, one word each */
 #lvG{position:fixed;z-index:30;display:flex;gap:6px}
 #lvG[hidden]{display:none}
@@ -2096,21 +2094,22 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
-/* the style sheet (10-style.js): your garden is the picture, the stickers lie at the bottom */
-#gsM{position:fixed;inset:0;z-index:12;touch-action:none}
+/* the style card (10-style.js): your garden as a picture, a sticker per style under it */
+#gsM{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(42,36,48,.45)}
 #gsM[hidden]{display:none}
-.gssh{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 10px);margin:0 auto;width:min(300px,calc(100% - 20px));box-sizing:border-box;padding:12px 12px 12px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);text-align:center;touch-action:manipulation}
+.gssh{position:relative;width:min(300px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;padding:14px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);text-align:center}
 .gssh .mx{position:absolute;top:10px;right:10px;margin:0;float:none}
-.gsnm{display:block;font-size:20px;line-height:24px;color:var(--ink)}
-.gslv{display:inline-flex;align-items:center;height:20px;padding:0;border:0;background:none;font:600 14px/20px PxNum,"Pixelify Sans",sans-serif;color:#5a5560;cursor:pointer}
-.gssh{--hd:46px}.gsnm{height:var(--hd)}.gsnm:has(+.gslv:not([hidden])){height:26px}
-.gsgr{display:grid;grid-template-columns:repeat(4,64px);justify-content:center;gap:4px;margin-top:4px}
+.gsnm{display:block;margin:0 34px 12px 0;font-size:20px;line-height:28px;color:var(--ink);white-space:nowrap}
+.gspic{position:relative;height:min(190px,34vh);overflow:hidden;clip-path:var(--sf-small-clip);background:#8fd17c}
+.gspic canvas{display:block;image-rendering:pixelated}
+.gslv{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;height:28px;padding:0 10px 0 4px;border:0;background:#fffdf7;clip-path:var(--sf-small-clip);font:600 14px/28px PxNum,"Pixelify Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gslv[hidden]{display:none}
+.gsgr{display:grid;grid-template-columns:repeat(4,64px);justify-content:center;gap:4px;margin-top:8px}
 .gsb{position:relative;width:64px;height:64px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .gsb.here{background:#b8e0a8;clip-path:var(--sf-small-clip)}
 .gsb .vglock{position:absolute;right:4px;bottom:4px;margin:0}
 .gsb:active canvas{transform:translateY(2px)}
-body.styling :is(#barB,#chatBar,.frtip,.hud.r,#barT){display:none!important}
-@media (min-width:600px){.gssh{width:568px}.gsgr{grid-template-columns:repeat(8,64px)}}
+@media (min-width:600px){.gssh{width:574px}.gspic{height:min(300px,45vh)}.gsnm{margin-left:34px}.gsgr{grid-template-columns:repeat(8,64px)}}
 /* garden style card: mixing rows (part word, then one small picture per style you own) */
 .vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
 .vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}

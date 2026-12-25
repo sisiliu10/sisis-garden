@@ -2,14 +2,17 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
-
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, abends: Garden Styles öffnen sich mit dem Level (Entwurf, wartet auf Sisi)
 - Sisi: "make sure that every style is locked for players - and that you can unlock new garden styles by increasing your level", "if you click on your level it should state was you unlock with each level".
-- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 3, 4, 5, 6, 8 und 10. Beim Aufstieg erscheint der neue Stil groß.
-- Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten". Keine Bilderkacheln mehr: unten acht Sticker, oben der eigene Garten, der den Stil sofort trägt (gesperrte nur zur Ansicht). Das Level ist ein Weg über die Wiese, man steht auf seinem Level.
-- Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte pro Level sind unverändert.
+- Alle sieben Stile sind gesperrt (Schloss und Level auf der Karte) und öffnen sich bei Level 2, 4, 6, 8, 10, 12 und 14 (Sisi: "Größere Sprünge", "sollte etwas besonderes sein"); dafür gibt es vier neue Level, 11 und 13 bringen einmal 200 und 300 Münzen. Beim Aufstieg erscheint der neue Stil groß.
+- Sisi: "BESSERE layouts bitte bei garden style", "zb fairy garden - haus abgeschnitten"; aus drei Entwürfen gewählt: "die kombi". Style: ein Bild vom eigenen Garten, darunter acht Sticker; ein Tipp und der Garten trägt den Stil (gesperrte nur zur Ansicht). Level: eine ruhige Reihe pro Level nur mit Stickern, ein Tipp zeigt den Namen. Der Balken mit den Punkten steht nur noch oben in der Leiste.
+- Annahmen: das Level ersetzt den Preis von 1500 Münzen; wer einen Stil schon hat, behält ihn; die Punkte bis Level 10 sind unverändert, Level 11 bis 14 liegen bei 16800, 21800, 27400 und 33800.
+
+## 25 Dec 2026, abends: das kleine Sofa im Haus ist weg (live)
+- Sisi: "pls remove small sofa in the room". Der grüne Sessel links im Wohnzimmer ist raus, bei allen. Er gehörte zum Haus, niemand hat dafür bezahlt; das rosa Sofa aus dem Katalog bleibt, alle anderen Möbel stehen, wo sie standen.
+- Offen: Ideen für das ganze Zimmer (persönlicher, in Richtung des Spiels "Rooms"), erst als Bilder.
 
 ## 25 Dec 2026, abends: die Karte ist ein Spaziergang (live)
 - Sisi: "Pls improve style", dann "layout auf handy bitte besser" und fünf Entwürfe; gewählt: "Spaziergang". Die Karte füllt den ganzen Bildschirm: Himmel, Berge, drei Hügel, ein Weg vom Garten hinauf zur Arcade.

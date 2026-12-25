@@ -130,14 +130,26 @@ def gsneon():
   c.put(10,6,'neon',1);c.put(13,6,'neon',1);c.put(10,9,'neon',1);c.put(13,9,'neon',1)
   c.put(11,2,'dark',1);c.put(11,1,'neon',1)
   return c
-ALL=dict(classic=classic,gscot=gscot,gstrop=gstrop,gswinter=gswinter,gszh=gszh,gssafari=gssafari,gsgoth=gsgoth,gsneon=gsneon)
+def coins():   # the gift of levels 11 and 13: three round coins, each with its own dark edge
+  c=C()
+  for cx,cy in ((12,7),(7,16),(16,16)):
+    for y in range(N):
+      for x in range(N):
+        d=((x-cx)**2+(y-cy)**2)**.5
+        if d<=6.4: c.put(x,y,'sun',4)
+        if d<=5.4: c.put(x,y,'sun',2)
+        if d<=4.2: c.put(x,y,'sun',1)
+    for k in (-3,-2,-1): c.put(cx+k,cy-1-(k+3),'sun',0)
+    for y in range(cy-1,cy+3): c.put(cx,y,'sun',2);c.put(cx+1,y,'sun',2)
+  return c
+ALL=dict(classic=classic,gscot=gscot,gstrop=gstrop,gswinter=gswinter,gszh=gszh,gssafari=gssafari,gsgoth=gsgoth,gsneon=gsneon,coins=coins)
 out={}
 for k,f in ALL.items():
   c=f();c.outline();out[k]=list(c.rows())
 print('const GS_STK='+json.dumps(out,separators=(',',':'))+';')
 if len(sys.argv)>1:
   from PIL import Image
-  sc=8;im=Image.new('RGB',(4*(N+4)*sc,2*(N+4)*sc),'#fffdf7')
+  sc=8;im=Image.new('RGB',(4*(N+4)*sc,3*(N+4)*sc),'#fffdf7')
   for i,k in enumerate(ALL):
     rows,pal=out[k];s=Image.new('RGBA',(N,N))
     for y,r in enumerate(rows):
