@@ -898,8 +898,8 @@
       by[L.i] = Object.assign({}, L.l.length >= o.l.length ? L : o, { r: Math.max(L.r, o.r), g: Math.max(L.g, o.g), c: Math.max(L.c, o.c), t: Math.max(L.t, o.t) }); });
     return { a, t: Math.max(x.t, y.t), f: [x.f, y.f].filter(Boolean).sort()[0] || '', w: [x.w, y.w].sort().pop() || '', m: Object.values(by).sort((p, q) => q.t - p.t).slice(0, 24) };
   };
-  /* ---------- a gift in a friend's mailbox (Sisi, 15 Dec 2026): one thing from your crate a day per friend, only in your
-     own row gardens/<guest>/x/gift-<host>; the host's game takes it into its crate and remembers it (veg row gs) ---------- */
+  /* ---------- a gift in a friend's mailbox (Sisi, 15 Dec 2026): nobody sends new ones since 25 Dec 2026, old ones
+     still arrive. Row gardens/<guest>/x/gift-<host>; the host's game takes it into its crate and remembers it (veg row gs) ---------- */
   const giftDoc = o => { o = o && typeof o === 'object' ? o : {};
     return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), k: VEG_KINDS.includes(o.k) ? o.k : '', at: Math.max(0, Math.min(4e12, Math.floor(+o.at || 0))) }; };
   window.__gift = {
@@ -910,14 +910,6 @@
         if (error) return [];
         return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/gift-/.exec(r.path); const d = giftDoc(r.data); return m && m[1] !== host && d.k && d.at ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
       } catch (e) { return []; }
-    },
-    async mine(host) {
-      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
-      try { const d = await getDoc('gardens/' + uid + '/x/gift-' + host); return d.exists ? giftDoc(d.data()) : null; } catch (e) { return null; }
-    },
-    async save(host, o) {
-      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
-      try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
