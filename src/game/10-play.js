@@ -140,7 +140,7 @@ function updateFling(dt){const F=fling;
 // quarter turns only (whole pixels, no smudged in-between angles): 1, 2, 3 while flying, 4 = standing on your head
 function myFl(){if(!fling)return 0;if(fling.ph==='head')return 4;const q=Math.floor(Math.min(1,fling.t)*6.99)%4;return fling.dir>0?q:(4-q)%4;}
 window.__fling=()=>fling?fling.ph:null;   // automated checks
-function withTurn(q,x,y,fn,up=11){q=q===4?2:q|0;if(!q){fn();return;}const cx=Math.round(x),cy=Math.round(y)-up;g.save();g.translate(cx,cy);g.rotate(q*Math.PI/2);g.translate(-cx,-cy);fn();g.restore();}
+function withTurn(q,x,y,fn){q=q===4?2:q|0;if(!q){fn();return;}const cx=Math.round(x),cy=Math.round(y)-11;g.save();g.translate(cx,cy);g.rotate(q*Math.PI/2);g.translate(-cx,-cy);fn();g.restore();}
 // little stars circling the head of whoever just landed on it
 function dizzyStars(x,y,t){for(let i=0;i<3;i++){const a=t*5+i*2.09,sx=Math.round(x+Math.cos(a)*7),sy=Math.round(y-2+Math.sin(a)*2);R(sx,sy,1,1,'#ffe27a');if(Math.sin(a)>0){R(sx-1,sy,3,1,'#ffe27a');R(sx,sy-1,1,3,'#ffe27a');}}}
 
@@ -514,36 +514,80 @@ function trampSim(dt){
   if(scene!=='garden'||!hereOwns('tramp')){tramp=null;av.kh=0;return false;}
   const T=tramp,[x,y]=DECO_AT.tramp;T.t+=dt/T.d;
   if(T.t>=1){T.t=0;T.n++;if(T.fl)for(let i=0;i<4;i++)spawn({kind:'spark',x:x+[-15,-9,9,15][i],y:y-14-(i%3)*3,vy:-9,life:.5});
-    T.fl=null;T.h=T.big?34:Math.min(22,8+T.n*4);T.d=.32+T.h/55;try{Sfx.hop(.25+T.h/90);}catch(e){}if(T.big)trampSpin();T.big=0;
+    T.fl=null;T.up=0;T.h=T.big?34:Math.min(22,8+T.n*4);T.d=trDur(T.h);try{Sfx.hop(.25+T.h/90);}catch(e){}if(T.hit)trampUp();else if(T.big)trampSpin();T.big=0;
     for(let i=0;i<3;i++)spawn({kind:'puff',x:x+(Math.random()*16-8),y:y-8,vy:-3,life:.3});}
+  if(!T.up&&T.t*T.d>.13)T.lv=0;   /* missed the moment: the row starts again */
   av.x=x;av.y=y+1;av.kh=9+T.h*Math.sin(Math.PI*T.t)-(T.t<.08||T.t>.92?1:0);av.moving=false;av.target=null;
   return true;}
 function trampDip(){return tramp&&(tramp.t<.1||tramp.t>.9)?1:0;}   // the mat gives a little as you land
-/* the somersault (Sisi, 25 Dec 2026: "auch auf dem Trampolin ein Salto"): from the side, knees pulled in, once round in quarter
-   turns (whole pixels, no smudged angles), arms up for the landing. A tap early in a good bounce turns at once, any other tap
-   makes the next bounce a high one with a somersault. */
+/* the somersault (Sisi, 25 Dec 2026: "auch auf dem Trampolin ein Salto", then "Mag Seitenprofil nicht, vielleicht vorwärts/rückwärts"):
+   seen from the front, over your head towards you (dir 1) or backwards (dir -1): face, top of the head, back, feet, face again.
+   Where you tap decides (André's wish, same evening: "ganz hoch springen, wenn man klickt, wenn man unten ist"): right as the feet touch
+   the mat = a high jump, higher every time you hit it (TR_UP); in the air = a somersault, two turns when there is room for them;
+   too late in the air = the somersault comes with the next bounce. */
 let trN=0;const trGh={};
-function trampFlip(){const T=tramp;if(!T.fl&&T.t<.3&&T.h>=16)trampSpin();else T.big=1;}
-function trampSpin(){trN=trN%999+1;tramp.fl={n:trN,t0:tramp.t,dir:av.dir<0?-1:1};lastPres='';try{Sfx.whee(.35);}catch(e){}buzz('tap');}
-// where in the turn: k is the whole bounce 0..1, k0 where the turn began; q quarter turns, st 0 taking off, 1 tucked, 2 arms up
-function trPose(k,k0,dir){const s=(k-k0)/(.84-k0);if(s<.1)return {st:0,q:0,dir};if(s>=1)return {st:2,q:0,dir};const q=Math.floor((s-.1)/.9*5)%4;return {st:1,q:dir>0?q:(4-q)%4,dir};}
-function myFlip(){return tramp&&tramp.fl?trPose(tramp.t,tramp.fl.t0,tramp.fl.dir):null;}
-function trDraw(x,y,look,P,id,pot,t){const pk=pot&&pot!=='f'?{pk:id,pot}:{},up=pot==='g'?30:pot==='w'?22:pot==='h'?18:14;
-  withTurn(P.q,x,y,()=>drawAvatar(g,x,y,look,Object.assign(P.st===1?{side:true,tuck:true,dir:P.dir}:{frame:P.st?0:1,cheer:P.st===2},{shadow:false,happy:true,t},pk)),up);}
+const TR_UP=[48,68,88];
+const trDur=h=>.155*Math.sqrt(h);
+function trampFlip(){const T=tramp,left=(1-T.t)*T.d;
+  if(T.n&&T.t*T.d<.13&&!T.up){trampUp();return;}
+  if(left<.17){T.hit=1;return;}
+  if(!T.fl&&left>.5)trampSpin();else if(!T.fl||T.t>.5)T.big=1;}
+/* the high jump; never higher than the picture on your screen */
+function trampUp(){const T=tramp,y=DECO_AT.tramp[1];T.hit=0;T.up=1;T.lv=Math.min(TR_UP.length,(T.lv||0)+1);T.h=Math.max(34,Math.min(TR_UP[T.lv-1],y+OY-camR-66));
+  const s=T.t*T.d;T.d=trDur(T.h);T.t=s/T.d;lastPres='';try{Sfx.hop(.55+T.lv*.12);}catch(e){}buzz('double');
+  for(let i=0;i<8;i++)spawn({kind:'spark',x:DECO_AT.tramp[0]-16+i*4.6,y:y-11-(i%2)*3,vy:-14-(i%3)*5,life:.5});}
+function trampSpin(){trN=trN%999+1;tramp.fl={n:trN,t0:tramp.t,dir:trN%2?1:-1,m:trTurns(tramp.d,tramp.t)};lastPres='';try{Sfx.whee(.35);}catch(e){}buzz('tap');}
+const trTurns=(d,k0)=>Math.max(1,Math.floor(d*(.86-k0)/.52));
+// where in the turn: k is the whole bounce 0..1, k0 where the turn began; q the picture (of TR_N), st 0 taking off, 1 turning, 2 arms up
+const TR_N=12;
+function trPose(k,k0,dir,m){const s=(k-k0)/(.86-k0);if(s<.08)return {st:0,q:0,dir};if(s>=1)return {st:2,q:0,dir};const q=(1+Math.floor((s-.08)/.92*(TR_N*m-1)))%TR_N;return {st:1,q:dir>0?q:(TR_N-q)%TR_N,dir};}
+function myFlip(){return tramp&&tramp.fl?trPose(tramp.t,tramp.fl.t0,tramp.fl.dir,tramp.fl.m):null;}
+/* The turning figure: her own front and back, given some depth (a round head, a flat body, the legs a little in front, arms stretched), turned over
+   the sideways axis and put back on the pixel grid with the ink outline round it. So every outfit has all pictures without drawing them. */
+const TR_W=48,TR_H=60,TR_CY=33,trCache=new Map();
+function trSide(look,back,wing){const c=document.createElement('canvas');c.width=TR_W;c.height=TR_H;const x=c.getContext('2d',{willReadFrequently:true}),y0=TR_H/2+16;
+  if(wing&&!back)potWings(x,24,y0,1,false);drawAvatar(x,24,y0,back&&look.hair==='long'?Object.assign({},look,{hair:'bob'}):look,{back,cheer:true,shadow:false,happy:!back,frame:0,t:1});   /* arms out; long hair flies off the back, so the clothes show */if(wing&&back)potWings(x,24,y0,1,true);
+  const d=x.getImageData(0,0,TR_W,TR_H).data,o=new Array(TR_W*TR_H).fill(null),on=(a,b)=>a>=0&&b>=0&&a<TR_W&&b<TR_H&&d[(b*TR_W+a)*4+3]>127;
+  for(let b=0;b<TR_H;b++)for(let a=0;a<TR_W;a++){if(!on(a,b))continue;const i=(b*TR_W+a)*4,ink=d[i]===42&&d[i+1]===36&&d[i+2]===48;
+    if(ink&&b<y0-3&&(!on(a-1,b)||!on(a+1,b)||!on(a,b-1)||!on(a,b+1)))continue;   /* the old outline goes, a new one comes round the turned figure */
+    o[b*TR_W+a]=[d[i],d[i+1],d[i+2]];}
+  return o;}
+function trPics(look,wing){const key=JSON.stringify(look)+(wing?'w':'');let P=trCache.get(key);if(P)return P;
+  if(trCache.size>7)trCache.delete(trCache.keys().next().value);
+  const hc=[1,3,5].map(i=>parseInt(look.hairColor.slice(i,i+2),16)),hs=hc.map(v=>Math.round(v+(255-v)*.24)),hair=c=>c[0]===hc[0]&&c[1]===hc[1]&&c[2]===hc[2];
+  const F=trSide(look,false,wing),B=trSide(look,true,wing),y0=TR_H/2+16,V=[];
+  for(let b=0;b<TR_H;b++)for(let a=0;a<TR_W;a++){const f=F[b*TR_W+a]||B[b*TR_W+a],k=B[b*TR_W+a]||f;if(!f)continue;
+    const r=b-(y0-25),dx=Math.abs(a+.5-24),leg=r>=20,head=r<11;
+    const h=wing&&dx>8?.5:head?Math.max(1,5*Math.sqrt(Math.max(0,1-(dx/7.5)**2))*Math.sqrt(Math.max(.12,1-((r-5.5)/6.5)**2))):leg?1.5:3;
+    const y=b-TR_CY-(leg?2:0),z0=leg?2.5:0;
+    const shine=head&&(r===3||r===4)&&dx<5&&dx>1&&hair(k);   /* a band of light round the hair, so dark hair doesn't turn into a blob */
+    for(let z=-h;z<=h;z+=.5)V.push([a,y,z+z0,z>=h-.9?f:head||z<0?(shine&&z<-h+1||head&&r===1&&Math.abs(z)<1.1&&dx<4&&hair(k)?hs:k):f]);}
+  P=[];
+  for(let q=0;q<TR_N;q++){const t=q/TR_N*Math.PI*2,cs=Math.cos(t),sn=Math.sin(t),Z=new Float32Array(TR_W*TR_H).fill(-99),C=new Array(TR_W*TR_H).fill(null);
+    for(const [a,y,z,c] of V)for(const e of [0,.5]){const yy=Math.round((y+e)*cs+z*sn)+TR_H/2,zz=-(y+e)*sn+z*cs,i=yy*TR_W+a;if(yy>=0&&yy<TR_H&&zz>Z[i]){Z[i]=zz;C[i]=c;}}
+    for(let n=0;n<2;n++)C.map((c,i)=>c&&[1,-1,TR_W,-TR_W].filter(o=>C[i+o]).length<2?i:-1).forEach(i=>{if(i>=0)C[i]=null;});   /* no single pixels sticking out */
+    const cv=document.createElement('canvas');cv.width=TR_W;cv.height=TR_H;const x=cv.getContext('2d'),im=x.createImageData(TR_W,TR_H);
+    for(let b=1;b<TR_H-1;b++)for(let a=1;a<TR_W-1;a++){const i=b*TR_W+a,c=C[i]||(C[i-1]||C[i+1]||C[i-TR_W]||C[i+TR_W]?[42,36,48]:null);if(c)im.data.set([c[0],c[1],c[2],255],i*4);}
+    x.putImageData(im,0,0);P.push(cv);}
+  trCache.set(key,P);return P;}
+function trDraw(x,y,look,P,id,pot,t){
+  if(P.st===1&&pot!=='h'){const k=pot==='g'?2:1,cv=trPics(look,pot==='w')[P.q];   /* on a horse there is no turning, only the high jump */
+    g.drawImage(cv,Math.round(x)-TR_W/2*k,Math.round(y)-Math.round(13*k)-(pot==='w'?8:0)-TR_H/2*k,TR_W*k,TR_H*k);return;}
+  drawAvatar(g,x,y,look,Object.assign({frame:P.st?0:1,cheer:P.st===2,shadow:false,happy:true,t},pot&&pot!=='f'?{pk:id,pot}:{}));}
 // what friends get: which somersault, which way, how long and high the bounce is, where in it the turn began; they play it themselves
 function trSend(){const F=tramp&&tramp.fl;return F&&scene==='garden'?[F.n,F.dir,Math.round(tramp.d*1000),Math.round(tramp.h),Math.round(F.t0*100)]:0;}
 function trApply(o,id,q){const now=performance.now();
   if(Array.isArray(q)&&q.length===5&&q.every(v=>Number.isFinite(v))&&(!trGh[id]||trGh[id].n!==q[0]))
-    trGh[id]={n:q[0],dir:q[1]<0?-1:1,d:clamp(q[2],300,1200),h:clamp(q[3],0,34),k0:clamp(q[4]/100,0,.3),at:now};
+    trGh[id]={n:q[0],dir:q[1]<0?-1:1,d:clamp(q[2],300,1600),h:clamp(q[3],0,TR_UP[TR_UP.length-1]),k0:clamp(q[4]/100,0,.7),at:now};
   const F=trGh[id];if(!F)return;const k=F.k0+(now-F.at)/F.d;
   if(k>=1||!hereOwns('tramp')){if(!q)delete trGh[id];return;}
-  const [x,y]=DECO_AT.tramp;o.x=x;o.y=y+1-9-F.h*Math.sin(Math.PI*k);o.moving=false;o.tf=trPose(k,F.k0,F.dir);}
+  const [x,y]=DECO_AT.tramp;o.x=x;o.y=y+1-9-F.h*Math.sin(Math.PI*k);o.moving=false;o.tf=trPose(k,F.k0,F.dir,trTurns(F.d/1000,F.k0));}
 // friends bouncing on it are drawn in front of it
-function trSortY(p){if(!hereOwns('tramp'))return p.y;const [x,y]=DECO_AT.tramp;return Math.abs(p.x-x)<3&&p.y<y+2&&p.y>y-50?y+1:p.y;}
+function trSortY(p){if(!hereOwns('tramp'))return p.y;const [x,y]=DECO_AT.tramp;return Math.abs(p.x-x)<3&&p.y<y+2&&p.y>y-110?y+1:p.y;}
 addEventListener('keydown',e=>{if(!tramp||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
   if(k===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)trampFlip();}
   else if(['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k))trampOff();},true);
-window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);window.__tramp=()=>tramp?{n:tramp.n,kh:Math.round(av.kh),fl:tramp.fl?tramp.fl.n:0,pose:myFlip()}:null;window.__trampPeer=()=>livePeers().map(p=>p.tf||null);   // automated checks
+window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);window.__tramp=()=>tramp?{n:tramp.n,kh:Math.round(av.kh),fl:tramp.fl?tramp.fl.n:0,t:tramp.t,d:tramp.d,h:Math.round(tramp.h),lv:tramp.lv||0,pose:myFlip()}:null;window.__trampPeer=()=>livePeers().map(p=>p.tf||null);   // automated checks
 
 /* ================= clotheslines = to-do list ================= */
 const GD={"G":[{"r":["...ooooooooo...",".ooaaaxxxaaaoo.","oahaaaaxaaaaaao","oaaaaaaaaaaaaao","oabaaaaaaaaabao",".oooxxxxxxxooo.","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...obbbbbbbo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oxxkxxxkxxo","oahaaaaaaao","oahaabaaabo","oahaaoaaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","owwwo.owwwo","ooooo.ooooo"],"p":[2,8]},{"r":["oooo...oooo..","oxxo...oxxo..","owwo...owwo..","oxxo...oxxo..","oaao...oaao..","ohao...ohao..","oaaoo..oaaoo.","oaaaxo.oaaaxo","obbbxo.obbbxo",".oooo...oooo."],"p":[1,8]},{"r":["...oo...oo...","..oaao.oaao..","..oaaoooaao..","..oaaaaaaao..","..ohaaaaaao..","...oxxxxxo...","..oaaaaaaao..",".oahaaaaaaao.",".oaaaawaaaao.","oahaaaaaaaaao","oaawaaaaawaao","oaaaaaaaaaaao","obbbbbbbbbbbo","ooooooooooooo"],"p":[3,9]},{"r":[".....ooooo.....","....obbbbbo....","..ooobbbbbooo..",".oaaaowbwoaaao.","oaahaawawaaaaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoabbbbbaoaao","oaaoabaaabaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...ooooooooo..."],"p":[6,8]},{"r":["ooooooooooooo","oxxxxxwxxxxxo","oahaaawaaaaao","oaawaaaaawaao","oahaaaoaaaabo","oaawao.oawabo","oahaao.oaaabo","obbbbo.obbbbo","oooooo.oooooo"],"p":[2,10]},{"r":[".ooooooo.","oaaaaaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oaaaobbbo","oxxxowowo","oahao....","oaaao....","oxxxo....","obbbo....","owowo...."],"p":[4]},{"r":["....ooooooo....","..oooxxxxxooo..",".oaaaaaaaaaaao.","oaahaaaaaaaaaao","oaaowxwxwxwoaao","oaaoxwxwxwxoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...oxxxxxxxo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oaaaaaaaaao","oxxxxxxxxxo","oahaaaaaaao","oahaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oxxxxxxxxxo","oaaaaaaaaao","oxxxxxxxxxo","obbbbbbbbbo","owowowowowo"],"p":[2,8]},{"r":["....ooo....","...owwwo...","...owwwo...","..ooooooo..",".oaahaaaao.","oaahaaaaaao","oaaaaaaaaao","oxwxwxwxwxo","oxxxxxxxxxo","oxbxbxbxbxo",".ooooooooo."],"p":[5]}],"COL":[["#f08aa0","#fff3e0"],["#6f9fd8","#f2d16b"],["#f2cf63","#e2603c"],["#7fcf9a","#fff3e0"],["#b99ae6","#5f4a9a"],["#fff3e0","#e8506c"],["#f08a5c","#fff3e0"],["#6fc9cf","#2f6fa8"]],"BASKET":["..oooooooo..",".owwxxwwaao.","oooooooooooo","okbkbkbkbkbo","obkbkbkbkbko","okbkbkbkbkbo",".obkbkbkbko.","..oooooooo.."]};

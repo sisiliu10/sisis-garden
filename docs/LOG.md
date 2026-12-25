@@ -9,6 +9,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Pro Ausritt ein Fund: Mochi wittert eine Waldpflanze (Glockenblumen, Farn, Mondpilze, die nachts leuchten), die du auf deiner Wiese pflanzen kannst; ein Fuchs rennt mit einem Münzbeutel davon; ein Entchen reitet mit nach Hause und schwimmt einen Tag auf deinem Teich.
 - Annahmen: höchstens drei Funde am Tag; Fuchsbeutel 8 Münzen plus bis zu 10 verlorene, Entchen 5; außerhalb des Waldes ist Mochi immer wieder zu Hause; die Liane geht nur zu Fuß.
 
+## 25 Dec 2026, nachts: Salto von vorne und ganz hoch springen
+- Sisi: "Animation von Salto sieht nicht gut aus, mag Seitenprofil nicht, vielleicht Vorwärts/Rückwärtssalto". Man sieht die Figur jetzt von vorne: Gesicht, Kopf von oben, Rücken, Füße, wieder Gesicht. Vorwärts und rückwärts wechseln sich ab, die Arme sind ausgestreckt.
+- André wünschte sich: "Beim Trampolin ganz hoch springen, wenn man klickt, wenn man unten ist". Genau unten tippen = Hochsprung, dreimal hintereinander getroffen immer höher; oben ist dann Platz für einen doppelten Salto.
+- Annahmen: Wer in der Luft tippt, macht den Salto; auf einem Pferd (Zaubertrank) gibt es nur den hohen Sprung. Auf breiten, niedrigen Bildschirmen geht es nur so hoch, wie das Bild Platz hat.
+
+## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
+- Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
+- Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
+- Annahme: das eigene Rotkehlchen wartet so lange, bis seins weg ist.
+
 ## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
 - Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
 - Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
