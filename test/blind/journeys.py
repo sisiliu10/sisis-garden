@@ -5072,6 +5072,74 @@ def trampoline(pw, chk, device):
 JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]
 
 
+# ---------- riding out into the forest (André's wish, Sisi 25 Dec 2026): three finds, one per ride ----------
+def ride_out(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    R = lambda: pg.evaluate("()=>window.__ride()")
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    put = lambda x, y: (pg.evaluate(f"()=>window.__forestPut({x},{y})"), pg.wait_for_timeout(250))
+    beside = lambda f, d=60: next(([f["x"] + a, f["y"] + b] for a, b in ((-d, 0), (d, 0), (0, d), (0, -d), (-40, 30), (40, 30), (40, -30), (-40, -30)) if pg.evaluate(f"()=>window.__forestFree({f['x'] + a},{f['y'] + b})")), [f["x"], f["y"] + 20])
+    def go(x, y):   # tap only once the view stands still, it glides after a jump
+        at = lambda: pg.evaluate(f"()=>window.__forestAt({x},{y})")
+        q = at()
+        for _ in range(25):
+            pg.wait_for_timeout(120); n = at()
+            if n == q: break
+            q = n
+        c.point(*q)
+    try:
+        c.enter(); c.home(); pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__townAt&&window.__townAt(2)}")
+        pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(1500)
+        btn = pg.get_by_role("button", name="Ride out")
+        chk("on foot there is no Ride out button", not seen(btn))
+        c.point(*pg.evaluate("()=>window.__alpSpot()")); wait_text_fn(pg, lambda: R()["riding"], 6000)
+        chk("on Mochi it stands where the tulip was", wait_seen(pg, btn, 3000) and not seen(pg.locator("#bPlant")))
+        c.press(btn); chk("it takes both of you to the forest, a find waits", wait_text_fn(pg, lambda: F()["room"] and R()["riding"] and R()["f"], 9000), str(R()))
+        pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(1500)
+        sp = pg.evaluate("()=>window.__rideSpots()"); chk("many places for the finds", sp["sniff"] > 25 and sp["duck"] > 8, str(sp))
+        # Mochi smells a plant
+        f = pg.evaluate("()=>window.__rideSet('sniff')"); put(*beside(f)); go(f["x"], f["y"])
+        chk("ride to where it smells: Mochi digs", wait_text_fn(pg, lambda: R()["f"]["ph"] == "dig", 6000), str(R()))
+        chk("and finds a wild plant for the garden", wait_text_fn(pg, lambda: sum(R()["s"].values()) == 1 and R()["rd"] == 1, 5000), str(R()))
+        # the fox
+        n0 = pg.evaluate("()=>window.__veg_state().coins"); pg.evaluate("()=>window.__rideSet('fox')"); put(110, 650); pg.wait_for_timeout(300); go(142, 640)
+        chk("ride up to the fox: it runs", wait_text_fn(pg, lambda: R()["f"]["ph"] == "go", 5000), str(R()))
+        for _ in range(60):
+            r = R()
+            if r["f"]["ph"] != "go": break
+            pg.evaluate("([x,y])=>window.__forestPut(x,y)", [r["f"]["x"], r["f"]["y"]]); pg.wait_for_timeout(120)
+        chk("right beside it: it drops the purse", R()["f"]["ph"] in ("flee", "gone") and R()["rd"] == 2 and pg.evaluate("()=>window.__veg_state().coins") >= n0 + 8, str(R()))
+        # off and on again
+        put(120, 640); pg.wait_for_timeout(300); go(120, 626)
+        chk("a tap on yourself: off, Mochi waits", wait_text_fn(pg, lambda: R()["wait"] and not R()["riding"], 3000), str(R()))
+        go(120, 632); chk("a tap on Mochi: on again", wait_text_fn(pg, lambda: R()["riding"], 4000), str(R()))
+        # the duckling
+        f = pg.evaluate("()=>window.__rideSet('duck')"); put(*beside(f, 40)); go(f["x"], f["y"])
+        chk("ride to the duckling: it hops up", wait_text_fn(pg, lambda: R()["duck"], 7000), str(R()))
+        pg.evaluate("()=>window.__scene('garden')")
+        chk("home again: you still ride, the duckling behind you", wait_text_fn(pg, lambda: not F()["room"], 5000) and R()["riding"] and R()["duck"], str(R()))
+        pg.wait_for_timeout(700); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(500)
+        c.point(*pg.evaluate("()=>window.__alpSpot()")); chk("get off: it swims on your pond", wait_text_fn(pg, lambda: not R()["duck"] and R()["pond"], 5000), str(R()))
+        # sow the wild plant
+        c.press(pg.get_by_role("button", name="Plant", exact=True)); w = pg.locator("#vegL button", has_text=re.compile("Bluebells|Fern|Moon mushrooms"))
+        chk("the wild plant is in the seed card, free", wait_seen(pg, w.first, 3000) and w.count() == 1 and "x1" in w.first.inner_text(), str(w.count()))
+        c0 = pg.evaluate("()=>window.__veg_state().coins"); c.press(w.first); pg.wait_for_timeout(1200)
+        p = pg.evaluate("()=>window.__flPut()"); c.point(*pg.evaluate(f"()=>window.__garden({p['x']},{p['y']})"))
+        chk("sown on the meadow, nothing paid, none left", wait_text_fn(pg, lambda: any(q["k"] in ("bell", "fern", "glow") for q in pg.evaluate("()=>window.__flora_state().plants")), 9000) and not sum(R()["s"].values()) and pg.evaluate("()=>window.__veg_state().coins") >= c0, str(R()))
+        pg.wait_for_timeout(1500); row = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/x\\/flora$/.test(k)&&window.__store[k].data.d>0);return k&&window.__store[k].data}")
+        chk("plant and duckling are saved", row and row["p"] and row["p"][0]["k"] in ("bell", "fern", "glow"), str(row))
+        pg.evaluate("()=>window.__rideNow()"); pg.evaluate("()=>window.__scene('forest')"); wait_text_fn(pg, lambda: F()["room"], 6000)
+        chk("after three finds today just the ride", R()["riding"] and R()["f"] is None and R()["rd"] == 3, str(R()))
+        pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
+        chk("on to the café: Mochi is home", not R()["riding"], str(R()))
+        chk("no errors", not c.errs if hasattr(c, "errs") else True, str(getattr(c, "errs", "")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D ride out", ride_out, DESKTOP), ("P ride out", ride_out, PHONE)]
+
+
 def dive_play(pg, tap, upto=14):
     """Duck Dive: throws when the mark is in the light part of the stalk, jumps when the ring is under the flower."""
     t0 = time.time(); top = False
@@ -5143,3 +5211,48 @@ def pool_dive_two(pw, chk, device):
 
 
 JOURNEYS += [("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]
+
+
+def smithy(pw, chk, device):
+    """The smithy in the forest camp (25 Dec 2026): gather sticks and stones, build it, forge a spear that never misses."""
+    c = Ctx(pw, device); pg = c.pg
+    S = lambda: pg.evaluate("()=>window.__smith()")
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    put = lambda x, y: (pg.evaluate(f"()=>window.__forestPut({x},{y})"), pg.wait_for_timeout(700))
+    tap = lambda: c.point(*pg.evaluate("()=>window.__smithSpot()"))
+    row = lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/x\\/forest$/.test(k));return k?window.__store[k].data:{}}")
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(13)"); c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
+        if not wait_text_fn(pg, lambda: F()["room"], 20000):
+            chk("in the forest", False); return
+        pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(1500)
+        chk("three sticks and three stones lie about", wait_text_fn(pg, lambda: sorted(f["k"] for f in S()["finds"]) == ["sn"] * 3 + ["st"] * 3, 5000), str(S()))
+        f = S()["finds"][0]; put(f["x"] + (-22 if f["x"] > 120 else 22), f["y"])
+        c.point(*pg.evaluate(f"()=>window.__forestAt({f['x']},{f['y'] - 3})"))
+        chk("tap one: you walk over and it is in your basket", wait_text_fn(pg, lambda: S()[f["k"]] >= 1, 6000), str(S()))
+        put(92, 214); pg.evaluate("()=>window.__smithSet({st:0,sn:0})"); tap(); pg.wait_for_timeout(2500)
+        chk("with nothing in the basket nothing is built", S()["ss"] + S()["sg"] == 0, str(S()))
+        pg.evaluate("()=>window.__smithSet({st:4,sn:7})"); tap()
+        chk("what you carry goes into the building, no more than it needs", wait_text_fn(pg, lambda: [S()[k] for k in ("ss", "sg", "st", "sn")] == [4, 6, 0, 1], 6000) and not S()["built"], str(S()))
+        pg.evaluate("()=>window.__smithSet({st:3})"); tap()
+        chk("six sticks and six stones: the smithy stands", wait_text_fn(pg, lambda: S()["built"], 6000), str(S()))
+        for i in range(3):
+            pg.wait_for_timeout(700); tap()
+            if i == 1: chk("two strokes are not a spear yet, nothing is used up", wait_text_fn(pg, lambda: S()["forge"] == 2, 3000) and S()["fs"] == 0 and S()["st"] == 1, str(S()))
+        chk("three strokes: a stick and a stone are a spear", wait_text_fn(pg, lambda: S()["fs"] == 1, 4000) and S()["st"] == 0 and S()["sn"] == 0, str(S()))
+        chk("it is saved", wait_text_fn(pg, lambda: row().get("fs") == 1 and row().get("ss") == 6, 5000), str(row()))
+        # the forged one goes first, and the animal can't jump aside
+        pg.evaluate("()=>window.__forestCalm(false)"); before = F()["spears"]; hit = False
+        for _ in range(6):
+            pg.evaluate("()=>window.__forestNear('animal')"); pg.wait_for_timeout(250); a = pg.evaluate("()=>window.__forestSpot('animal')")
+            if a: c.point(*a)
+            hit = wait_text_fn(pg, lambda: S()["fs"] == 0, 1500)
+            if hit: break
+        chk("the forged spear flies first and hits", hit and wait_text_fn(pg, lambda: F()["boar"] + F()["rabbit"] == 1, 4000) and F()["spears"] == before, str(F()))
+        put(92, 214); pg.evaluate("()=>window.__smithSet({st:5,sn:5,fd:3})"); tap(); pg.wait_for_timeout(2500)
+        chk("three a day: then the forge rests", S()["forge"] is None and S()["st"] == 5, str(S()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D smithy", smithy, DESKTOP), ("P smithy", smithy, PHONE)]
