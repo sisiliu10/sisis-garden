@@ -10,6 +10,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Geschenke liegen neben dem Tier: 5 Münzen, 1 Ei (neu, bringt 10) oder 2 Beeren am Tag, 3 Wolle oder ein freier Samen alle drei Tage. Freunde sehen und streicheln die Tiere, die Geschenke sind nur für dich.
 - Annahmen: höchstens zwei Tiere draußen, sonst wird es voll; kommt ein drittes, geht das älteste in die Kiste. Preise und Geschenke sind mein Vorschlag, Sisi hat sie auf dem Auswahlbild gesehen. Die alte Katze aus der 7-Tage-Serie bleibt, wie sie ist.
 
+## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
+- Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
+- Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
+- Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
+- Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
 ## 25 Dec 2026, nachts: Geräte für den Traktor (live)
 - Andrés Wunsch "Equipment für den Traktor um neue Felder zu bestellen", Sisi: "Pls implement this", nach dem Bild "Yes" zu allen dreien. Auf dem Traktor ein Beet antippen: Reifes wird geerntet, Leeres gesät (Samen einmal wählen), das nächste Beet gepflügt. Eine Fahrt schafft zwei Beete nebeneinander, bis zu 12 Pflanzen in rund fünf Sekunden.
 - Annahmen: Geräte gratis wie der Traktor; ein neues Beet kostet wie bisher und wird erst am Ende der Fahrt bezahlt; reichen die Münzen nicht für alle Samen, sät er so viele wie möglich; es bleibt bei sechs Beeten.

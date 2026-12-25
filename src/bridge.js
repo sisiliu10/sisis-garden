@@ -1108,6 +1108,8 @@
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
       // the day each animal's last present was taken (10-pets.js)
       doc.pg = {}; if (o.pg && typeof o.pg === 'object') Object.keys(o.pg).filter(k8).slice(0, 12).forEach(k => { const v = Math.floor(+o.pg[k]); if (v > 0 && v < 1e5) doc.pg[k] = v; });
+      // the ground reshaped with the shovel (10-paths.js cleanGr): kind * 1000000 + cell; a list only once there is one
+      if (Array.isArray(o.gr)) doc.gr = o.gr.map(v => Math.floor(+v)).filter(v => v >= 1e6 && v < 4e6).slice(0, 3000);
       doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
       return doc;
