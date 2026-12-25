@@ -128,15 +128,37 @@ _gl, _g, _n = 0, [], 1
 for f in json.load(open(S + '/game/order.json')):
     _g.append([f, _n]); _n += read(f'{S}/game/{f}').count('\n')
 _open = '<script type="text/plain" id="gameSrc">'
-_gl = page[page.index(_open) + len(_open):page.index(game)].count('\n')
-_gl += game.count('\n') - ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1].count('\n')   # lines put in front of the game (the palette)
-_bl = page[:page.index(_bridge)].count('\n') + 1
-page = page.replace('__SRCMAP__', json.dumps({'g': _g, 'gl': _gl, 'b': _bl}, separators=(',', ':')), 1)
+_front = game.count('\n') - (_n - 1) + 1   # lines put in front of the game (the palette)
+_gl = page[page.index(_open) + len(_open):page.index(game)].count('\n') + _front
 stamp = os.environ.get('BUILD_STAMP') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).strftime('%d.%m. %H:%M')
-page = page.replace('__V__', os.environ.get('BUILD_V') or str(int(time.time()))).replace('__BUILD__', stamp)
-open(R + '/index.html', 'w', encoding='utf-8').write(page)
+_v = os.environ.get('BUILD_V') or str(int(time.time()))
+def finish(p):   # each page has its own line where bridge.js starts
+    b = p[:p.index(_bridge)].count('\n') + 1
+    p = p.replace('__SRCMAP__', json.dumps({'g': _g, 'gl': _gl, 'b': b}, separators=(',', ':')), 1)
+    return p.replace('__V__', _v).replace('__BUILD__', stamp)
+# The live page: the game in parts/, one per file of src/game, so an update only costs the changed ones (25 Dec 2026).
+# Joined again they are exactly `game`; each starts with a mark made from its content (checked in page.html, #partsJs).
+import hashlib
+_lines = game.split('\n'); _cut = [0] + [n - 1 + _front for _, n in _g[1:]] + [len(_lines)]
+_parts = ['\n'.join(_lines[a:b]) + ('\n' if b < len(_lines) else '') for a, b in zip(_cut, _cut[1:])]
+assert ''.join(_parts) == game
+os.makedirs(R + '/parts', exist_ok=True)
+_list = []
+for (f, _), t in zip(_g, _parts):
+    h = hashlib.sha256(t.encode()).hexdigest()[:10]; _list.append([f, h])
+    open(f'{R}/parts/{f}', 'w', encoding='utf-8').write(f'/*{h}*/' + t)
+for f in os.listdir(R + '/parts'):
+    if f not in dict(_g): os.unlink(f'{R}/parts/{f}')
+_a = page.index(_open); _b = page.index('</script>\n', _a) + len('</script>\n')
+live = finish((page[:_a] + page[_b:]).replace('__PARTS__', json.dumps(_list, separators=(',', ':')), 1))
+open(R + '/index.html', 'w', encoding='utf-8').write(live)
 open(R + '/version.txt', 'w').write(stamp + '\n')
-print('built', len(page), 'chars, version', stamp)
+# everything in one page: the CrazyGames build below, and dist/whole.html for the tools that read or patch the game
+_a = page.index('<script id="partsJs">'); _b = page.index('</script>\n', _a) + len('</script>\n')
+page = finish(page[:_a] + page[_b:])
+os.makedirs(R + '/dist', exist_ok=True)
+open(R + '/dist/whole.html', 'w', encoding='utf-8').write(page)
+print('built', len(live), 'chars and', len(_parts), 'parts, version', stamp, '(commit index.html, version.txt and parts/ together)')
 
 # ---- CrazyGames build: dist/crazygames/ (folder) and dist/crazygames.zip (what gets uploaded to the developer portal) ----
 # Same game, but: no login (src/solo.js stands in for Supabase, the garden is saved in the player's CrazyGames account or

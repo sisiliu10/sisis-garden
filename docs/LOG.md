@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachmittags: nach einem Update nur noch das Neue laden (live)
+- Sisi: "Ja" zum Umbau. Das Spiel liegt in 84 Teilen in `parts/` (einer pro Datei in `src/game`), das Handy behält sie und lädt nur geänderte. Start nach einem Update bei langsamem Netz 4,8 s vorher, 1,1 s jetzt; der allererste Besuch dort etwa 1 s länger.
+- Geprüft: zusammengesetzt Zeichen für Zeichen dasselbe Spiel, Start mitten im Update, fehlender und vergessener Teil, CrazyGames (bleibt eine Seite).
+
 ## 25 Dec 2026, Session 13:13: flüssiger auf älteren Handys, kein Himmelsstreifen mehr im Café
 - Gemessen statt geraten (neues Werkzeug `test/perf.py`, Handy 4x gebremst): das Café lief mit etwa 30 Bildern pro Sekunde, Garten, Farm und Wald mit 60.
 - Ursache 1: Das Café malte jedes Bild einen ganzen Himmel mit Wolken, Hügeln, Dorf und Windmühle, den seine eigene Wand komplett verdeckt. Jetzt wird er nur gemalt, wenn man ihn sehen könnte (nie).

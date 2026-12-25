@@ -1877,7 +1877,7 @@ def friend_water(pw, chk, device):
                               "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (SISI, SISI, json.dumps(mine), SISI, SISI, json.dumps(fw)))
     F = lambda: pg.evaluate("()=>window.__flora_state()")
     try:
-        pg.goto(BASE + "?u=" + SISI)
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_function("()=>window.__area")   # the game comes in parts, a moment after the page
         pg.evaluate("()=>window.__area('meadow')")
         told = wait_text_fn(pg, lambda: pg.locator(".ptag", has_text="André watered your plants").count() > 0, 8000)
         chk("host: 'André watered your plants'", told)
@@ -2940,7 +2940,7 @@ def palette(pw, chk, device):
     import os, json as _j, re as _re
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     d = _j.load(open(root + "/tools/garden-palette.json")); pal = [h for r in d["ramps"] for h in r[2]]
-    html = open(root + "/index.html", encoding="utf-8").read()
+    html = open(root + "/dist/whole.html", encoding="utf-8").read()
     html = "\n".join(l for l in html.split("\n") if "/*palette:off*/" not in l)   # lines Sisi took out of the palette (login envelope, 13 Dec 2026)
     lits = set(m.lower() for m in _re.findall(r"#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])", html))
     chk("the palette has 72 colours, no doubles", len(pal) == 72 and len(set(pal)) == 72, str(len(pal)))
