@@ -47,3 +47,21 @@ const ckTouch={};
   const d=ckTouch[e.pointerId];if(!d)return;const y=e.clientY-d;Object.defineProperty(e,'clientY',{value:y});
   if(k==='pointerup'||k==='pointercancel')delete ckTouch[e.pointerId];},true));
 window.__chatView=()=>{const [x,y]=scrXY(scene,av.x,av.y),t=av.path&&av.path.length?av.path[av.path.length-1]:av.target;return {x,me:y+chatShift,shift:chatShift,S,at:[av.x,av.y],to:t?[t.x!==undefined?t.x:t[0],t.y!==undefined?t.y:t[1]]:null};};   /* tests */
+
+/* ================= typing in a window on a phone (Sisi, 25 Dec 2026: the search "geht so nach oben und seh nix richtig") =================
+   The iPhone pushes the whole page up for its keyboard, and a window in the middle of the page left the screen at the top. While
+   the keys are up every window (.modal, "My island") lives in the free part of the screen, its field in sight. */
+let kwEl=null,kwKey='',kwT=0;
+function kwField(){const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=range])')?a:null;}
+function kwEnd(){if(!kwEl)return;kwEl.classList.remove('kbWin');['top','bottom','translate'].forEach(k=>{if(k!=='top'||kwEl!==islCard)kwEl.style[k]='';});kwEl=null;kwKey='';}
+function kwTick(){const f=kwField(),F=ckFree(),el=f?f.closest('.modal.show,#islCard.show'):kwEl;
+  if(!F||!el||!el.classList.contains('show')){kwEnd();if(!f){clearInterval(kwT);kwT=0;}return;}
+  if(el!==kwEl){kwEnd();kwEl=el;el.classList.add('kbWin');}
+  const key=[F.top,F.bot,f?f.id||f.name:''].join();if(key===kwKey)return;kwKey=key;
+  if(el===islCard){const h=el.offsetHeight,top=F.top+SAT+8;el.style.translate='0 '+Math.round(Math.max(top,(top+F.bot-8-h)/2)-el.offsetTop)+'px';}
+  else{el.style.top=Math.round(F.top)+'px';el.style.bottom=Math.round(F.h-F.bot)+'px';}
+  if(!f)return;
+  for(let p=f.parentElement;p&&p!==el.parentElement;p=p.parentElement){if(p.scrollHeight<=p.clientHeight+1)continue;   /* a long window scrolls inside until the field shows */
+    const a=f.getBoundingClientRect(),b=p.getBoundingClientRect();if(a.bottom>b.bottom-12)p.scrollTop+=a.bottom-b.bottom+12;else if(a.top<b.top+8)p.scrollTop-=b.top+8-a.top;}}
+document.addEventListener('focusin',()=>{if(kwField()&&matchMedia('(pointer:coarse)').matches&&!kwT)kwT=setInterval(kwTick,60);});
+if(window.visualViewport)['resize','scroll'].forEach(k=>visualViewport.addEventListener(k,()=>{if(kwT)kwTick();}));
