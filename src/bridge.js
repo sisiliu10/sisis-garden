@@ -1297,9 +1297,6 @@
     gHead(false);
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; $('gAlt').hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
-    // web.de, GMX and co. really have a folder called "Unbekannt": it stands in quotes, as the name it is (25 Dec 2026)
-    const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Look in \u201cUnbekannt\u201d and \u201cSpam\u201d.' : 'Check your spam folder.';
     if (note) gSay(...note);
     else gSay('I sent a login code to', gChip(email));
     tickResend();

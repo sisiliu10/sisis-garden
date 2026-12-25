@@ -6,7 +6,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (wartet auf Sisis "live")
 - Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
-- Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Für web.de/GMX: Look in “Unbekannt” and “Spam” (so heißen die Ordner dort).
+- Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."
 - Ging keine Mail raus, sagt das Fenster es: "No mail yet", "No email went out.". Der blaue Balken schneidet "waiting." nicht mehr ab.
 - "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
 - Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
