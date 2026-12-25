@@ -720,6 +720,7 @@
 /* one thing on the panel: picture and its tag */
 .shi{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .shi .cart-pic{cursor:pointer;width:calc(var(--q)*var(--sw,37));height:calc(var(--q)*var(--sh,31));image-rendering:pixelated}
+.shi.bed .cart-pic{--q:2px} /* Mochi's bed and tent are big, two on a page */
 .shi.hi{top:0;height:50%}.shi.lo{bottom:0;height:50%}.shi.solo{top:0;bottom:0}
 .ctag{display:flex;flex-direction:column;align-items:center;gap:2px}
 .ctag .n{font-size:16px;line-height:19px;color:var(--ink);text-align:center}
