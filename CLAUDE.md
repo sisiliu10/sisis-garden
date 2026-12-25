@@ -297,12 +297,12 @@ login: Supabase. Email: Resend.
   Friends do more (Sisi, 14 Dec 2026, "viel mit Freunden interagieren"): a signed-in friend waters each thirsty plant of the
   host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
   Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
-  A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
-  parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
+  arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
   on the device). Old v/w letters stay stored, hidden.
-  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture", "Voucher";
+  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture";
   Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
   Letters are written in royal-blue fountain-pen ink (Sisi, 16 Dec 2026, "auf Lamy zurückgreifen": font `Ink` = Homemade
@@ -310,8 +310,8 @@ login: Supabase. Email: Resend.
   Same row, same 3 a day: "Draw"/"Picture" with coloured pencils, NOT pixel art (Sisi, 16 Dec 2026, "auf Faber-Castell", "nicht
   im Pixel-Stil"; the one exception to the pixel rule): a 480 x 480 sheet, 12 pencils `SK_PAL` + rubber + Undo, grainy
   seeded strokes stored as entry `d` (`skCode`, max 12000 chars), shown smooth (`.ltrsk`); old 24 x 24 pictures (`p`)
-  still show. The pencil stickers and tiles stay pixel art. And "Voucher" for real life
-  (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
+  still show. The pencil stickers and tiles stay pixel art. Old "Voucher"s for real life
+  (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no new ones) still open;
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
   Post robin (`10-postbird.js`, Sisi 25 Dec 2026, a nudge "not too aggressive", her pick of five): 10 s after you meet a friend (in
   their garden, or they in yours) a robin with an envelope lands beside you, waits 45 s, flies off; no words, no sound. A tap shows
