@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)
+- Sisi: "Wenn ich player suchen will geht anzeige so nach oben und seh nix richtig". Das iPhone schiebt für die Tastatur die ganze Seite hoch, das Fenster rutschte oben aus dem Bild. Jetzt steht jedes Fenster mit Textfeld im freien Teil über der Tastatur (Suche, Wunsch, Brief, Pinnwand, Insel ...).
+- "Ni" fand niemanden, weil Teile eines Namens erst ab drei Buchstaben zählten. Jetzt reichen zwei.
+- Geprüft mit nachgestellter Tastatur, nicht auf einem echten iPhone. Das Login-Fenster ist unverändert.
+
 ## 25 Dec 2026, abends: das Zimmer als kleine Welt (live)
 - Sisi: "it should be able to customise / personalisieren", "similar like game Rooms"; aus drei Entwürfen gewählt: "Kleine Welt". Das Zimmer steht jetzt schräg von oben als kleiner Würfel da, alle Möbel neu gezeichnet.
 - Farbrolle oben rechts: 8 Wände, 8 Böden, Sachen, 11 Farben für die Möbel, Drehen. Ziehen wie bisher. Freunde sehen das Zimmer so, wie du es eingerichtet hast.

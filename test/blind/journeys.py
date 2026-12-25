@@ -511,6 +511,43 @@ def chat_typing(pw, chk, device):
     finally: c.close()
 
 
+def window_typing(pw, chk, device):
+    """a field in a window on a phone: the keyboard is up (pretended, like in chat typing), window and field stay in the free part"""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        pg.evaluate("""()=>{const v=visualViewport,H=innerHeight;window.__kb=0;
+          Object.defineProperty(v,'height',{get:()=>H-window.__kb});Object.defineProperty(v,'offsetTop',{get:()=>Math.max(0,window.__kb-60)});}""")
+        def up(name, field, win):
+            c.press(field); pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.42);}"); pg.wait_for_timeout(400)
+            r = pg.evaluate("""s=>{const v=visualViewport,f=document.activeElement.getBoundingClientRect(),w=document.querySelector(s).getBoundingClientRect();
+              return {top:v.offsetTop,bot:v.offsetTop+v.height,ft:f.top,fb:f.bottom,wt:w.top,wb:w.bottom};}""", win)
+            chk(name + ": the field is in sight above the keys", r["ft"] >= r["top"] and r["fb"] <= r["bot"], str(r))
+            chk(name + ": the window starts inside the free part", r["wt"] >= r["top"], str(r))
+            return r
+        def down():
+            pg.evaluate("()=>{window.__kb=0;document.activeElement.blur();}"); pg.wait_for_timeout(300)
+        c.press(c.btn("Friends")); pg.wait_for_timeout(700)
+        a = up("search", pg.locator("#gFind"), "#gardens .panel")
+        pg.keyboard.type("andre"); pg.wait_for_timeout(600)
+        r = pg.locator("#fbPrev .fprow").first.bounding_box()
+        chk("search: what it found is in sight too", r and r["y"] > a["fb"] and r["y"] + r["height"] < a["bot"], str([r, a]))
+        chk("search: the field doesn't move while you type", abs(pg.evaluate("()=>document.activeElement.getBoundingClientRect().top") - a["ft"]) < 1)
+        down()
+        w = pg.locator("#gardens .panel").bounding_box()
+        chk("keyboard gone: the window is back in the middle", abs(w["y"] + w["height"] / 2 - pg.evaluate("innerHeight/2")) < 12 and pg.locator(".kbWin").count() == 0, str(w))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        c.press(c.btn("Help")); pg.wait_for_timeout(700)
+        up("wish", pg.locator("#ideaIn"), "#help .panel"); down()
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        c.open_map_via_chip(); pg.wait_for_timeout(300)
+        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
+        up("my island", pg.locator("#islCard input"), "#islCard"); down()
+        chk("my island: back where it was", pg.evaluate("()=>document.getElementById('islCard').style.translate") == "")
+    finally: c.close()
+
+
 def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -2194,6 +2231,8 @@ def find_player(pw, chk, device):
         c.press(field); pg.keyboard.type("nico")
         chk("a name finds everyone who has it, the exact one first", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
         chk("the friends step aside meanwhile", not seen(pg.locator("#glist")))
+        field.fill("ni")
+        chk("two letters are enough", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
         field.fill("@focus")
         chk("a username works too, with or without @", wait_text_fn(pg, lambda: names() == ["Focus"], 4000), str(names()))
         c.press(pg.locator("#fbPrev .fpgo")); pg.wait_for_timeout(700)
@@ -2308,6 +2347,7 @@ JOURNEYS = [
     ("P friend letter", friend_letter, PHONE),
     ("D find player", find_player, DESKTOP),
     ("P find player", find_player, PHONE),
+    ("P window typing", window_typing, PHONE),
     ("D friend online", friend_online, DESKTOP),
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
