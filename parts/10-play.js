@@ -1,4 +1,4 @@
-/*78577681aa*/
+/*7c5d75d057*/
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -260,7 +260,7 @@ else{h(9,-26,2,3,hoof);h(10,-26,1,1,'#ffffff');}
 if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
 }
 function drawAlpaca(x,y,dir,frame,t,tuck,happy,mounted){
-if(gsty().id==='gszh')return zhCrane(Math.round(x),Math.round(y),dir,frame,t,tuck,happy,mounted);
+if(gsty().id==='gszh')return zhPanda(Math.round(x),Math.round(y),dir,frame,t,tuck,happy,mounted);
 if(gsty().city)return sfDog(Math.round(x),Math.round(y),dir,frame,t,tuck);
 if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck,mounted);
 if(gsty().id==='gssafari')return svElephant(x,y,dir,frame,tuck);
@@ -292,7 +292,7 @@ if(moving){R(Math.round(x-dir*15),wl,3,1,'#cfd6da');R(Math.round(x-dir*18),wl+1,
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
 const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-const saf=gsty().id==='gssafari',front=pass?(saf?-dir:dir*2):saf?-dir*5:-dir,back=-dir*(saf?11:6),sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:saf?16:9;
+const saf=gsty().id==='gssafari',front=pass?(saf?-dir:dir*2):saf?-dir*5:-dir,back=-dir*(saf?11:6),sy=gsty().id==='gszh'?14:gsty().id==='gsgoth'?7:saf?16:9;
 drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
 if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
 drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
