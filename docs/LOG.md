@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, abends: andere Spieler suchen
+- Sisi: "somewhere in the game I also want to search for other users that have an account eg focus or nico". Die Suche gab es, aber versteckt hinter "+ Add friend", und ein Tipp schickte sofort eine Anfrage. Jetzt steht oben im Freundebuch das Feld "Find a player": Name oder Username tippen, Tipp öffnet die Seite (Garten besuchen, Anfrage), "Add" fragt direkt an.
+- Annahmen: Gefunden wird jeder mit Garten, auch wer nicht in der offenen Liste steht (war bei "+ Add friend" schon so); zu sehen sind nur Avatar, Name und Username. Einladen und Einstellungen stehen jetzt klein unten. Am Server ist nichts zu ändern.
+
 ## 25 Dec 2026, abends: die Arcade ist ein Jahrmarkt, kein langer Weg mehr (live)
 - Sisi: "can you make arcade view nicer", "right now looks bad". Aus drei Richtungen hat sie "Jahrmarkt" gewählt: Sonnenuntergang, Riesenrad, Zelt, Wiese, Lichterketten. Ihre Automaten bleiben, mit dunklem Glas und einem klaren Rand.
 - "i don't like that avatar has to walk for so long": ein Tipp, und du hüpfst in einer Drittelsekunde hin, das Spiel geht sofort auf. Ankommen tut man jetzt oben, neue Spiele kommen unten als Reihen dazu (mit 24 Spielen ausprobiert), wischen oder Mausrad schaut weiter.

@@ -1,4 +1,5 @@
 """Player journeys derived from the feature description. Each journey gets `chk(name, ok, detail)`."""
+import json
 import re
 from helpers import *
 
@@ -2134,6 +2135,42 @@ def friend_online(pw, chk, device):
         c.close()
 
 
+# --- find any player by name or username, from the field on top of the friend book (Sisi, 25 Dec 2026) ---
+def find_player(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    who = [("uid-nico", "Nico", "nico"), ("uid-nicole", "Nicole", ""), ("uid-focus", "Focus", "focus")]
+    docs = {"gardens/" + i: {"path": "gardens/" + i, "data": {"v": 2, "name": n, "handle": h, "look": {}, "created": True, "listed": False,
+                                                              "saved": 1, "projects": [], "skills": [], "fr": []}} for i, n, h in who}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){Object.assign(v,%s);"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % json.dumps(docs))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        c.press(c.btn("Friends")); pg.wait_for_timeout(700)
+        names = lambda: pg.locator("#fbPrev .fpgo b").all_inner_texts()
+        field = pg.get_by_label("Find a player")
+        chk("a search field right in the friend book", seen(field))
+        chk("nobody unknown is listed without a search", pg.locator("#gardens").get_by_text("Focus", exact=True).count() == 0)
+        c.press(field); pg.keyboard.type("nico")
+        chk("a name finds everyone who has it, the exact one first", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
+        chk("the friends step aside meanwhile", not seen(pg.locator("#glist")))
+        field.fill("@focus")
+        chk("a username works too, with or without @", wait_text_fn(pg, lambda: names() == ["Focus"], 4000), str(names()))
+        c.press(pg.locator("#fbPrev .fpgo")); pg.wait_for_timeout(700)
+        chk("a tap opens the player's page with visit and friend request", seen(pg.get_by_role("button", name="Visit garden")) and seen(c.btn("Friend request")))
+        if c.mobile: c.press(pg.locator(".fbback")); pg.wait_for_timeout(400)
+        chk("back at the same results", names() == ["Focus"], str(names()))
+        c.press(c.btn("Add Focus"))
+        chk("Add sends a request", wait_text_fn(pg, lambda: "Request sent" in pg.locator("#fbPrev").inner_text(), 3000))
+        chk("and it is saved in her own garden row", wait_text_fn(pg, lambda: "uid-focus" in pg.evaluate("i=>window.__store['gardens/'+i].data.fr", SISI), 6000))
+        field.fill("zzzz")
+        chk("an unknown name says so", wait_text_fn(pg, lambda: "Nobody found." in pg.locator("#fbPrev").inner_text(), 4000))
+        c.press(c.btn("Clear")); pg.wait_for_timeout(300)
+        chk("clear brings the friends back", seen(pg.locator("#glist .apol", has_text="André")) and field.input_value() == "")
+    finally:
+        c.close()
+
+
 # --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
 def friend_hearts(pw, chk, device):
     import json
@@ -2229,6 +2266,8 @@ JOURNEYS = [
     ("P friend gift", friend_gift, PHONE),
     ("D friend letter", friend_letter, DESKTOP),
     ("P friend letter", friend_letter, PHONE),
+    ("D find player", find_player, DESKTOP),
+    ("P find player", find_player, PHONE),
     ("D friend online", friend_online, DESKTOP),
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
