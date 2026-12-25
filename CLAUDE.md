@@ -258,6 +258,8 @@ login: Supabase. Email: Resend.
 - Photo booth (`10-booth.js`): the camera starts only on "Turn on camera" and stops on leaving; with a second person each
   of four small JPEGs goes live over `co:booth` to that person only; nothing stored; the strip is downloaded or handed to
   the phone's share sheet. A native app needs a camera usage text.
+- Where friends are (`12-where.js`, Sisi 25 Dec 2026: "Ich will immer sehen wo der andere ist"): one sticker for a friend everywhere, their head on paper (`whHead`). Same place but out of the picture = at the edge with an arrow (`#whEdge`, a tap glides the view there);
+  another place = a sign with one word under Friends (`#whBox`, a tap goes there); on the map it stands at the place (`wmFaces`), a friend's own garden gets a name at the bottom, and café/forest lead to the one the friend is in. Mutual friends online only, never blocked, only places in the game, nothing stored (lobby field `w` in `bridge.js`). Journey "friend where".
 - Invites: "Invite to <where you are>" on an online friend's page, only over the live lobby (`garden-lobby`, 'inv',
   checked against `INV_PLACE`); a card with Go / Not now (`08-friendbook.js`); mutual friends only, never blocked people,
   nothing stored. Journey "invite".
