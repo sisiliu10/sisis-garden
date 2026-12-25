@@ -11,6 +11,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
 - Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
 
+## 25 Dec 2026, abends: die Quizshow füllt den ganzen Bildschirm (live)
+- Sisi: "Improve quiz show game so it covers the whole screen". Jetzt eine Bühne: roter Vorhang, Strahlen in der Farbe des Themas, die Ente auf ihrem Podest, jeder Spieler hinter einem Pult mit Punkten und Lampe, vorne das Publikum, das mitjubelt.
+- Zwölf Lampen statt Balken für die Zeit, die Antworten bleiben immer an derselben Stelle, Tasten 1 2 3 oder A B C. Am Ende eine Karte mit Punkten, richtigen Antworten, Rekord und Münzen; "Topics" führt zurück zur Auswahl.
+- Annahmen: Punkte, Fragen, Zeiten und Münzen sind unverändert; "Waiting for ..." ist weg, das zeigen die Lampen auf den Pulten. "Cancel" beim Fragenschreiben ist weg, das × bricht ab.
+
 ## 25 Dec 2026, abends: beim Tippen sieht man seine Figur (live)
 - Sisi: "when I type I don't see my character". Solange die Handytastatur offen ist, ruht das Chatfenster: nur die Schreibzeile bleibt, die Worte stehen in Sprechblasen über den Köpfen, und das Bild rutscht so, dass du (und ein Freund in der Nähe) im freien Teil stehst. Überall gleich: Garten, Café, Wald.
 - Schreibt jemand, den man gerade nicht sieht, steht seine Zeile auf einem kleinen Zettel über dem Feld. Tastatur zu = der ganze Verlauf ist wieder da; ein Tipp ins Bild schließt den Chat, der angefangene Text bleibt.

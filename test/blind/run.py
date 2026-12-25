@@ -16,7 +16,7 @@ CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
     "01-core": ["quiet frames"], "12-first": ["quiet frames", "first round"],
-    "04-draw": ["doodle guess", "doodle friends"], "04-doodles": ["doodle guess", "doodle friends"], "04-party": ["doodle guess", "doodle friends", "hangman"],
+    "04-quiz": ["quiz show"], "04-draw": ["doodle guess", "doodle friends"], "04-doodles": ["doodle guess", "doodle friends"], "04-party": ["doodle guess", "doodle friends", "hangman"],
     "10-coins": ["coins two devices", "coins two devices (no db check)", "move things", "cottage drag", "big drag", "bed drag", "fixed drag", "potions", "portal", "catalogue", "menu+cottage"],
     "03-cafe": ["ida day", "quiet frames", "cafe top", "cafe", "town", "serve", "swipe glide", "cafe winter"], "10-serve": ["serve", "cafe"], "03-cafe-art": ["cafe", "town", "cafe winter"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "forest steer", "town", "zoom", "winter", "veg", "elves", "berry gift"], "10-safari": ["safari"], "10-town": ["town", "berry gift", "cafe", "forest"], "10-cave": ["forest", "cave", "elves"],
     "03-cottage": ["menu+cottage", "book cover", "book text", "cottage drag", "cafe", "kitchen", "pinboard"], "03-kitchen": ["kitchen"], "03-arcroom": ["arcade hall", "swipe glide"], "03-arcart": ["arcade hall"],
