@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Salto auf dem Trampolin
+- Sisi: "Man sollte auch auf dem Trampolin ein salto machen können". Beim Hüpfen noch einmal auf das Trampolin oder die eigene Figur tippen (Computer: Leertaste): Knie anziehen, einmal rundherum, Arme hoch bei der Landung. Mehrmals tippen = ein Salto nach dem anderen.
+- Freunde im selben Garten sehen ihn ruckelfrei, weil ihr Spiel ihn selbst abspielt. Geht mit jedem Outfit und jedem Zaubertrank.
+- Annahme: Der Tipp in der Luft machte vorher nur einen höheren Sprung, jetzt ist er der Salto (auch höher). Ein Tipp auf die Figur hoch in der Luft ließ sie vorher absteigen, das ist weg.
+
 ## 25 Dec 2026, nachts: Bee Flight zu zweit (live)
 - Sisi: "bee flight sollte man auch zu zweit spielen können (oder alleine)". Neben "Fly" steht jetzt "With a friend": du wartest, kannst Freunde, die gerade da sind, mit einem Tipp fragen, und sie landen direkt im Spiel. Beide fliegen durch dieselbe Wiese, du gelb, der andere rosa.
 - Punkte zählen zusammen, ein gemeinsames Honigglas. Wer anstößt, hängt in einer Seifenblase, bis der andere fünf Blumen weiter ist oder der Honigrausch kommt. Hängen beide, ist die Runde vorbei.
