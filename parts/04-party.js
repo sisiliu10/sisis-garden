@@ -1,4 +1,4 @@
-/*4daf882d74*/
+/*fa8dc9c434*/
 
 
 const PG={};
@@ -74,7 +74,6 @@ const GAMES=[
 {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
 {k:'hang',n:'Hangman',s:'Guess the word',open:()=>openHang(),live:()=>pgLive('hang')},
 {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
-{k:'rain',n:'Rain Catch',s:'Catch the rain',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
 {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
@@ -105,9 +104,6 @@ X.fillStyle='#fffdf7';for(let i=0;i<5;i++)X.fillRect(5+i*4,27,3,1);},
 bee(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#9fc4ef');r(4,4,10,3,'#ffffff');r(30,7,12,3,'#ffffff');
 r(10,0,2,9,'#3c8a3a');r(7,9,8,3,'#2f7a3a');r(34,19,2,11,'#3c8a3a');r(31,15,8,5,'#e8506c');r(33,16,4,2,'#8a5a36');r(0,26,48,4,'#6f9f4a');
 r(19,13,8,6,'#ffd23f');r(21,13,2,6,'#2a2430');r(24,13,2,6,'#2a2430');r(20,9,4,4,'rgba(255,255,255,.9)');r(26,15,1,1,'#ffffff');},
-rain(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7a90c2');r(2,2,18,5,'#eef3f2');r(26,1,20,6,'#eef3f2');
-[[8,10],[20,13],[33,9],[40,15],[14,18]].forEach(([x,y],i)=>{const c=i===2?'#ffd23f':'#7fb2e8';r(x,y,2,3,c);r(x-1,y+2,4,2,c);});
-r(0,27,48,3,'#6f9f4a');r(17,19,14,8,'#8a5a36');r(17,19,14,2,'#a06c48');r(18,20,12,1,'#4b9bd6');r(17,23,14,1,'#5a3420');},
 c4(X){X.fillStyle='#221a42';X.fillRect(0,0,48,30);X.fillStyle='#1f3fa8';X.fillRect(8,4,32,24);
 for(let r=0;r<4;r++)for(let c=0;c<6;c++){const v=(r===3&&c<4)||(r===2&&c===2)||(r===2&&c===3)||(r===1&&c===3);X.fillStyle=!v?'#221a42':((r+c)%2?'#e8506c':'#ffd23f');X.fillRect(10+c*5,6+r*5,4,4);}},
 };

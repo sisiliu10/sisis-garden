@@ -1,4 +1,4 @@
-/*dca464c7ba*/
+/*b1f4bc0d36*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -291,7 +291,7 @@ if(rdPondTap(lx,ly))return;
 if(floraTap(lx,ly))return;
 vgPullLetGo(lx,ly);
 if(farmTap(lx,ly)||vegTap(lx,ly))return;
-if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
+if(bucketAt(lx,ly)){goBucket();return;}
 if(grillAt(lx,ly)){goGrill();return;}
 if(onPondTap(lx,ly)){goFish();return;}
 if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
@@ -629,7 +629,7 @@ const gardensM=document.getElementById('gardens');
 document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);fbFindClear();renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
-function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
+function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
 if(typeof closeModal==='function')document.querySelectorAll('.modal.show').forEach(closeModal);}
 
 

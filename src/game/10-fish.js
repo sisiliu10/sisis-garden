@@ -14,14 +14,18 @@ function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.
 function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
 function onPondTap(x,y){return inPond(x,y,4)||onDock(x,y);}
-// your catch lives in a little wooden bucket next to the dock: tap it to see all your fish
+// the wooden bucket next to the dock catches the rain: a tap opens Rain Catch (Sisi, 25 Dec 2026). Your fish are at the grill
 const BUCKET={x:146,y:536};
 function bucketAt(x,y){return Math.abs(x-BUCKET.x)<7&&y>BUCKET.y-12&&y<BUCKET.y+3;}
 function bucketBlocked(x,y){return Math.abs(x-BUCKET.x)<5&&Math.abs(y-BUCKET.y)<3;}
-function drawBucket(t){const x=BUCKET.x,y=BUCKET.y,n=FISH.filter(f=>inBucket(tankFish(),f.id)).length;
+function drawBucket(t){const x=BUCKET.x,y=BUCKET.y;
   R(x-5,y-9,10,9,'#a8744a');R(x-5,y-9,10,1,'#c99260');R(x-6,y-10,12,2,'#6a4228');R(x-4,y-11,8,1,'#7cc0cc');R(x-5,y-5,10,1,'#6a4228');R(x-4,y,8,1,'#5a3420');
   R(x-6,y-14,1,4,'#3a3440');R(x+5,y-14,1,4,'#3a3440');R(x-5,y-15,10,1,'#3a3440');
-  if(n&&Math.floor(t*1.3)%5===0){R(x-1,y-13,3,2,'#f28c28');R(x+2,y-12,1,1,'#f7a54a');}}
+  /* now and then one fat drop falls in */
+  const k=t%3.2;if(k<.5){const b=y-34+Math.round(k*k*92);R(x-1,b-3,1,1,'#9fc4ef');R(x-2,b-2,3,2,'#7fb2e8');R(x-2,b-2,1,1,'#ffffff');}
+  else if(k<.8){const u=k<.65?1:2;R(x-2-u,y-12-u,1,1,'#9fc4ef');R(x+u,y-12-u,1,1,'#9fc4ef');R(x-3,y-11,5,1,'#cfd6da');}
+  if(arcLivePeers('rain').some(p=>!p.over)&&Math.floor(t*3)%2)R(x+7,y-15,2,2,'#7cf08a');}   /* a friend is playing: the arcade's green dot */
+function goBucket(){gGo(BUCKET.x-10,BUCKET.y-4,()=>{av.back=false;av.dir=1;openArcade('rain');});}
 
 /* ---------- fish: little pixel sprites, facing right ---------- */
 const FT={
@@ -302,7 +306,7 @@ function drawReeds(x,y,i,t){
   R(x-n-1,y,n*2+2,1,'#3c8a3a');
 }
 
-/* ---------- aquarium (cottage) ---------- */
+/* ---------- your catch: the window at the grill. The fish swim, a tap on one in stock puts it on the grate ---------- */
 function drawRoomTank(t){
   const own=tankFish(),ids=FISH.filter(f=>own.c[f.id]).map(f=>f.id);
   R(160,112,32,17,'#8a5a36');R(160,112,32,1,'#b07a4a');R(162,115,13,11,'#9a6a46');R(177,115,13,11,'#9a6a46');R(173,119,2,2,'#5a3420');R(178,119,2,2,'#5a3420');R(161,128,3,2,'#5a3420');R(188,128,3,2,'#5a3420');
@@ -321,15 +325,17 @@ function closeAquarium(){fishM.classList.remove('show');cancelAnimationFrame(aqR
 document.getElementById('fishNo').onclick=closeAquarium;
 fishM.addEventListener('click',e=>{if(e.target===fishM)closeAquarium();});
 function renderAquarium(){
-  const b=tankFish(),got=FISH.filter(f=>b.c[f.id]),total=FISH.reduce((a,f)=>a+inBucket(b,f.id),0);
+  const b=tankFish(),got=FISH.filter(f=>b.c[f.id]),can=!visiting||!!myId;   // guests grill too, once signed in
   const who=visiting&&visiting.data&&visiting.data.name;
   document.getElementById('fishT').textContent=who?who+'’s catch':'Your catch';
-  document.getElementById('fishS').textContent=!got.length?(visiting?'No fish caught yet.':'Still empty. Tap the water and you cast your line from the dock.'):got.length+' of '+FISH.length+' kinds found, '+total+(total===1?' fish':' fish')+' in the bucket.';
+  document.getElementById('fishS').textContent=!got.length?(visiting?'No fish caught yet.':'Still empty. Tap the water and you cast your line from the dock.'):got.length+' of '+FISH.length+' kinds found';
   const grid=document.getElementById('aqGrid');grid.innerHTML='';
-  FISH.forEach(f=>{const n=b.c[f.id]||0,nb=inBucket(b,f.id),d=document.createElement('div');d.className='aqf'+(n?'':' no');
+  FISH.forEach(f=>{const n=b.c[f.id]||0,nb=inBucket(b,f.id),go=can&&nb>0,d=document.createElement(go?'button':'div');d.className='aqf'+(n?'':' no')+(go?' grf':'');
     const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=n?f.n:'???';const c=document.createElement('span');c.className='c';c.textContent=n?nb+'×':'';
-    d.append(cv,nm,c);grid.appendChild(d);});
+    d.append(cv,nm,c);
+    if(go){d.type='button';const gc=document.createElement('span'),ci=document.createElement('i');gc.className='gc';gc.textContent='+'+grillCoins(f);ci.className='ci';gc.appendChild(ci);d.appendChild(gc);d.onclick=()=>{closeAquarium();grillFish(f);};}
+    grid.appendChild(d);});
   aqSwim=[];got.forEach((f,i)=>{for(let k=0;k<Math.min(3,inBucket(b,f.id));k++)aqSwim.push({id:f.id,x:20+Math.random()*160,y:16+((aqSwim.length*13)%62),v:(6+Math.random()*8)*(Math.random()<.5?-1:1),ph:Math.random()*6});});
   aqSwim=aqSwim.slice(0,16);
 }
@@ -352,7 +358,7 @@ function aqLoop(now){
 
 
 /* ================= the grill next to the dock ================= */
-// pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
+// pick one of your fish, it sizzles on the grate for a moment, then you eat it: coins, and it is gone from your catch
 const GRILL={x:92,y:528};   /* left of the wider jetty */
 function grillAt(x,y){return Math.abs(x-GRILL.x)<11&&y>GRILL.y-19&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<9&&y>GRILL.y-4&&y<GRILL.y+3;}
@@ -401,34 +407,8 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
   c.drawImage(src,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(120,62,20,.55)';c.fillRect(0,0,cv.width,cv.height);
   c.fillStyle='rgba(40,20,10,.8)';for(let x=2;x<cv.width-1;x+=3)c.fillRect(x,1,1,cv.height-2);return grillCache[id]=cv;}
 function goGrill(){
-  // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
-  if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  gGo(GRILL.x+17,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
-}
-const grillM=document.getElementById('grillM');
-function openGrill(){
-  if(grilling)return;
-  const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  /* only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"); forest meat stays in the bag, grillMeat stays unused */
-  const meat=[];
-  if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
-  const grid=document.getElementById('grillGrid');grid.innerHTML='';
-  have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
-    const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
-    const nm=document.createElement('span');nm.className='n';nm.textContent=f.n;const c=document.createElement('span');c.className='c';c.textContent=inBucket(b,f.id)+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+grillCoins(f);const ci=document.createElement('i');ci.className='ci';gc.appendChild(ci);
-    bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillFish(f);};grid.appendChild(bt);});
-  meat.forEach(k=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
-    const cv=document.createElement('canvas'),im=wdMeat(k,false);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
-    const nm=document.createElement('span');nm.className='n';nm.textContent=WD_MEAT[k].n;const c=document.createElement('span');c.className='c';c.textContent=wdBag().m[k]+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+WD_MEAT[k].coin;
-    bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillMeat(k);};grid.appendChild(bt);});
-  grillM.classList.add('show');
-}
-// boar ham or a rabbit leg from the forest: on the grate, browned, eaten, coins
-function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSave();
-  grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
-  setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
-  setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-20,'grill');},3000);
+  // guests may grill the host's fish too (signed in): it leaves the host's catch, the coins are the guest's
+  gGo(GRILL.x+17,GRILL.y+1,()=>{av.back=false;av.dir=-1;if(!grilling)openAquarium();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
@@ -441,5 +421,3 @@ function grillFish(f){
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
     if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-20,'grill');},3000);
 }
-document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');
-grillM.addEventListener('click',e=>{if(e.target===grillM)grillM.classList.remove('show');});

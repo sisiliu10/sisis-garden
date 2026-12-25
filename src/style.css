@@ -589,7 +589,7 @@
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
-#fishM .aqp{width:min(440px,100%)}
+#fishM .aqp{width:min(452px,100%)}   /* room for the tank at twice its size on a computer */
 /* the egg: the canvas at a whole-number scale, a tap on it never zooms the page */
 #eggM .eggp{width:min(380px,100%)}
 .eggbox{display:flex;justify-content:center;margin-top:10px}
@@ -1067,7 +1067,7 @@
 .afill input::placeholder{color:#b9a58a}
 .pno{display:none}
 .afill input{color:var(--cocoa)!important;font-weight:600}
-.grf{cursor:pointer;font:inherit;text-align:left}
+.grf{cursor:pointer;font-family:inherit;font-weight:inherit;color:inherit}
 .grf:hover{filter:brightness(1.06)}
 .grf .gc{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#8a6a2a}
 /* ===== arcade cabinet window ===== */
@@ -2064,7 +2064,7 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 /* little picture tiles (fish, grill): no outline, a soft sand tile with a darker lower edge */
 .aqf{border:0;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
 /* the × (and a tap beside) closes a view: no extra "Close" line under it (sticker rule: no Cancel) */
-#helpOk,#grillNo,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
+#helpOk,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
 /* Help = the wishing card (Sisi, 24 and 25 Dec 2026: "nicht so seelenlos", "die Box schöner"): the whole card is the night (08-ideas.js, 2 CSS
    px per art pixel on phones, 3 on computers), its drawn title in the sky; the path leads to a sheet of paper on the meadow, there you write */
 #bWishes{text-decoration:none}
@@ -2086,7 +2086,6 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #help .pfoot .btn,#help .pfoot .btn:not(.dark):hover{background:#1f5a2e;color:#f6ead2}
 @media (min-width:560px){.wscene{height:372px}}
 @media (min-width:560px) and (max-height:860px){.wscene{height:248px}}
-#grillM .stillsub{display:none}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
 html,body{touch-action:manipulation}
 /* Play: the ball in the tray and in flight (Sisi, 16 Dec 2026) */

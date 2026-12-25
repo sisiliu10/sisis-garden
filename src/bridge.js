@@ -1105,7 +1105,8 @@
       doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
       // the room (03-room.js cleanRm): walls, floor, a colour and a place per piece
       const rm = o.rm && typeof o.rm === 'object' ? o.rm : {}, kv = (m, f) => { const r = {}; if (m && typeof m === 'object') Object.keys(m).filter(k8).slice(0, 30).forEach(k => { const v = f(m[k]); if (v) r[k] = v; }); return r; };
-      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(120, Math.round(+v))))) };
+      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(132, Math.round(+v))))) };
+      if (rm.z) doc.rm.z = 1;
       ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
       // the ground reshaped with the shovel (10-paths.js cleanGr): kind * 1000000 + cell; a list only once there is one

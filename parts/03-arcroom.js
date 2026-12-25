@@ -1,13 +1,13 @@
-/*ab0777c433*/
+/*582c648ab7*/
 
 
 
 
 
 
-const AR_ORD=['bee','crush','rain','quiz','draw','hang','claw','c4','two','hive','coop','egg'];
+const AR_ORD=['bee','crush','egg','quiz','draw','hang','claw','c4','two','hive','coop'];
 const AR_COLS=[36,106,176],AR_ROW0=122,AR_PITCH=74,AR_DOWN=22;
-const AR_M=AR_ORD.map((k,i)=>{const x=AR_COLS[i%3],y=AR_ROW0+Math.floor(i/3)*AR_PITCH+(i%3===1?AR_DOWN:0);
+const AR_M=AR_ORD.map((k,i)=>{const c=i===AR_ORD.length-1&&i%3===1?2:i%3,x=AR_COLS[c],y=AR_ROW0+Math.floor(i/3)*AR_PITCH+(c===1?AR_DOWN:0);
 return {k,x,y,spot:[x,y-20],stand:[x,y+12],box:[x-22,y-50,x+22,y+12],draw:()=>arArt(k,x,y)};});
 const ARH=AR_ROW0+Math.floor((AR_M.length-1)/3)*AR_PITCH+40,AR_HZ=20;
 const AR_BENCH={x:57,y:52},AR_SEATS=[[44,51],[57,51],[70,51]],AR_CART={x:19,y:53},BOOTH={x:189,y:56};
