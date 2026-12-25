@@ -619,7 +619,7 @@ const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};
 document.getElementById('helpOk').onclick=()=>help.classList.remove('show');
 const gardensM=document.getElementById('gardens');
-document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);renderGardens();gardensM.classList.add('show');};
+document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);fbFindClear();renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
 function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
@@ -642,27 +642,15 @@ document.getElementById('nbAdd').addEventListener('submit',e=>{e.preventDefault(
 
 document.getElementById('gSB').addEventListener('change',e=>{if(!home)return;home.sb=e.target.checked;persist();writePubBooks();});
 document.getElementById('gListed').addEventListener('change',e=>{if(!home)return;home.listed=e.target.checked;persist();toast(home.listed?'Your garden is now in the list for everyone.':'Your garden is hidden from the list. Friends with your invite link can still visit.',3200);});
-document.getElementById('gSearch').addEventListener('input',()=>renderGardens(true));
 // friendship = both sides have each other in their (public) fr list; adding someone is sending them a request
 function addFriend(id){if(!home||!id||id===myId)return;home.fr=home.fr||[];if(!home.fr.includes(id)){home.fr.push(id);home.frT=Object.assign({},home.frT,{[id]:Date.now()});home.fdecl=(home.fdecl||[]).filter(x=>x!==id);persist();
   // tell them (their friend book updates right away) once my garden with the new friend list is saved
   setTimeout(()=>{try{flushSave();}catch(e){}setTimeout(()=>{if(window.__gardens)window.__gardens.ping(id);},1200);},50);}}
-// add a friend by username: sends a friend request (they accept it in their friend book)
-document.getElementById('gEnter').addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('gEnterIn'),h=inp.value.trim().replace(/^@/,'').toLowerCase();const msg=window.__envMsg||(()=>{});if(!h){msg('Type a username.');inp.focus();return;}
-  if(!home){msg('Create your garden first.');return;}
-  if(home.handle&&h===home.handle){msg('That’s you.');return;}
-  await findGardens(h);
-  const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),byName=gardensList.filter(x=>x.id!==myId&&nn(x.data.name)===nn(h));
-  const gd=gardensList.find(x=>x.id!==myId&&x.data.handle===h)||(byName.length===1?byName[0]:null);
-  if(!gd){msg('Nobody is called @'+h+'. A typo?');inp.select();return;}
-  if((home.fr||[]).includes(gd.id)){msg((gd.data.fr||[]).includes(myId)?gd.data.name+' is already your friend.':'Request to '+gd.data.name+' is on its way.');return;}
-  const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);inp.value='';
-  renderGardens(true);try{fbPrevRender();}catch(x){}msg(back?'You’re friends now.':'Request to '+gd.data.name+' sent.',true);});
 function isListed(){return !!home&&(home.listed===undefined?!!home.owner:!!home.listed);}
 const inviteUrl=()=>location.origin+location.pathname+'?g='+encodeURIComponent(myId||'');
 document.getElementById('gInvite').addEventListener('click',async()=>{if(!myId)return;const u=inviteUrl();
   try{if(navigator.share&&innerWidth<700){await navigator.share({title:"Come visit my garden",text:'Come visit my garden 🌱',url:u});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(u);(window.__envMsg||toast)('Link copied. Whoever opens it becomes your friend right away.',true);}catch(e){window.prompt('Your invite link:',u);}});
+  try{await navigator.clipboard.writeText(u);toast('Link copied. Whoever opens it becomes your friend right away.',3200);}catch(e){window.prompt('Your invite link:',u);}});
 // invite links: ?g=<garden id> brings a friend straight into that garden and remembers it as a friend
 let inviteId='';try{inviteId=new URLSearchParams(location.search).get('g')||localStorage.getItem('garden-invite')||'';}catch(e){}
 function handleInvite(){

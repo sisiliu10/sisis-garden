@@ -60,7 +60,7 @@ login: Supabase. Email: Resend.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
   1 kitchen (`03-kitchen.js`), 2 arcade (`03-arcroom.js`, shared live key 'arc', 212 x `ARH`, the view follows; see "Arcade"),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Safari is a garden STYLE since 25 Dec 2026 (`10-safari.js`, id `gssafari` in `GSTYLES`, 1500 coins; Sisi: "I wanted it to be another style, so like dark academia"),
+- Safari is a garden STYLE since 25 Dec 2026 (`10-safari.js`, id `gssafari` in `GSTYLES`; Sisi: "I wanted it to be another style, so like dark academia"),
   no place on the map any more (the walkable one is in git, `03-safari.js`). Your own garden, same layout and functions, other clothes: lodge = cottage, wood pile = compost,
   slide under an acacia (`SV_TREE`), camp fire with two chairs = fountain (style field `camp`: the garden's own campfire stands on `FOUNT`, always out, not draggable), little elephant = Mochi,
   trunk on a rock = seesaw, pool among rocks, thorn hedge with lamps, watering hole, acacias and a baobab. Always golden hour (no night, no winter). Look: her "Serengeti Golden Hour":
@@ -144,7 +144,7 @@ login: Supabase. Email: Resend.
   view; one quick tug, it pops, about half a second per plant, Sisi 25 Dec 2026: pulling took too long; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at a
   fixed price per kind (`sell` in `VEG`; Sisi, 20 Dec 2026: "Feste Preise", no day price, no drop per sale). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
-  sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
+  sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 33800 (level 10 at 12400 after ~12 days, 14 levels since 25 Dec 2026; 11 and 13 pay coins once); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
   Harvest swipe (Sisi, 25 Dec 2026: "schneller ernten"): a sideways swipe starting on a ripe plot harvests every ripe plot it crosses, at once (`vgSwipePick`, `travelTouch.rip`); up/down first still scrolls.
@@ -174,6 +174,9 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. No level over other players' names (Sisi, 24 Dec 2026). Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
+- Garden styles are locked and open with the garden level, no coins (Sisi, 25 Dec 2026): `lv` in `GSTYLES` (`10-style.js`): one every second level ("sollte etwas besonderes sein"): 2 Fairy Garden, 4 Tropical, 6 Winter, 8 Chinese Courtyard, 10 Safari, 12 Dark Academia, 14 2084; Classic is everyone's. What someone already has in `own` stays theirs at any level; using one puts it there (`gsUse`).
+  Two cards, Sisi's pick ("die kombi", 25 Dec 2026): style card (`#gsM`) = a picture that is a live copy of your garden round the house (`gsPic`), under it a sticker per style (`GS_STK`, `tools/gs_stickers.py`);
+  a tap and the garden wears it, a locked one only on your screen (`gsTry`) with its level on the picture. Level card (`lvRewardRows`) = a calm row per level: star, then stickers, style first, own level on green, no words, a tap on a sticker shows its name. A new style needs a `lv` and a sticker. Journeys "garden style", "level rewards".
 - Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
   (the `alpShowTools` bar is unused); no feeding (Sisi, 24 Dec 2026: "Tier füttern Funktion weg, nur darauf reiten und absteigen"; the trough `ALP_BOWL` is hidden by `ALP_FEED_ON=false`, its code stays; journey "alpaca trough" off); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
@@ -339,6 +342,8 @@ login: Supabase. Email: Resend.
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
   (place `g:<garden>:date`); both sit at the café's candle table (seats 7/8), hearts rise, after 60 s +3 points once a day (`dt`). Friends only, not on CrazyGames. Journey "date". No harvesting together (Sisi, 15 Dec 2026).
   Last online (Sisi, 25 Dec 2026): the friend book shows under each mutual friend "online" or when they were last there (`fbStatusDe`, field `seen`, noted every 10 min and on leaving). Journey "friend online".
+  Find a player (Sisi, 25 Dec 2026): the field on top of the friend book (`fbFindRender`, `08-friendbook.js`) finds every account by garden name or username (part of a name from
+  three letters), shows only avatar, name, @username, never blocked people; tap = their page, "Add" = friend request. It replaced "+ Add friend". Journey "find player".
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its

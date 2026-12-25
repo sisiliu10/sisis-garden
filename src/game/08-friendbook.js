@@ -1,10 +1,10 @@
 /* ================= friend book (Freundebuch) ================= */
 // A treasured childhood friendship album: vanilla paper, strawberry/butter/powder-blue/matcha accents,
-// friends as polaroids hanging on a twine with little pegs, memory notes with scalloped edges, an envelope
-// pocket to add or invite friends, and on the right page the selected friend's own scrapbook page.
+// friends as polaroids, a search field on top that finds every player, and on the right page the selected
+// friend's own scrapbook page.
 // All friend logic (usernames, requests, invite) is unchanged; only the art direction is new.
 const FB_Q=[['bday','Birthday']];
-let fbPage=null,fbTurn=false,envOpen=false,envTouched=false;
+let fbPage=null,fbTurn=false;
 function agoTxt(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.round(m/5)*5+' min ago';if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return Math.floor(m/60)+(Math.floor(m/60)===1?' hour ago':' hours ago');
   if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
   return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
@@ -78,44 +78,39 @@ function photoBg(id){const [c,p]=FBG[hashStr(id)%FBG.length];return {c,p};}
   const p=document.createElement('canvas');p.width=p.height=16;const q=p.getContext('2d'),r=rng(7);q.fillStyle='#fff4d9';q.fillRect(0,0,16,16);
   for(let i=0;i<12;i++){q.fillStyle=r()<.5?'#f9ebc9':'#fffaf0';q.fillRect(Math.floor(r()*16),Math.floor(r()*16),1,1);}s.setProperty('--vanilla',`url(${p.toDataURL()})`);
 })();
-function drawEnvelope(open){const c=document.getElementById('fbEnvCv'),x=c.getContext('2d');x.clearRect(0,0,44,28);
-  const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
-  r(1,6,42,21,'#5a3a2e');r(2,7,40,19,'#f4e2c4');
-  for(let i=0;i<10;i++){r(2+i*2,26-i,2,1,'#d9bf92');r(40-i*2,26-i,2,1,'#d9bf92');}
-  if(open){for(let i=0;i<10;i++)r(2+i*2,7-Math.min(i,6),40-i*4>0?40-i*4:0,1,'#fbefd8');r(1,0,42,1,'#5a3a2e');}
-  else{for(let i=0;i<10;i++){r(2+i*2,7+i,2,1,'#5a3a2e');r(40-i*2,7+i,2,1,'#5a3a2e');}for(let y=0;y<9;y++)r(4+y*2,8+y,36-y*4,1,'#fbefd8');}
-  // heart seal
-  [[19,14,6,1],[18,15,8,5],[19,20,6,1]].forEach(([a,b,w,h])=>r(a,b,w,h,'#c9584f'));r(20,16,4,3,'#a8443d');r(19,15,1,1,'#e07a70');
-}
-document.getElementById('fbEnvBtn').onclick=()=>{envOpen=!envOpen;envTouched=true;envMsg('');renderEnv();if(envOpen)setTimeout(()=>document.getElementById('gEnterIn').focus(),60);};
-document.getElementById('fbEnvX').onclick=()=>{envOpen=false;envTouched=true;envMsg('');renderEnv();};
-document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('gListedRow');r2.hidden=!r2.hidden;};
-/* while typing a username: show who that is (avatar, name, @name), so you know you've got the right person.
-   Exact usernames always show; partial matches only for gardens that are listed or already connected to you. */
-let fbFindT=0,fbFound='';
-function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)return;box.textContent='';
-  const h=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(h.length<2)return;
+/* ---------- find a player (Sisi, 25 Dec 2026: "search for other users that have an account") ----------
+   One field on top of the friend book. It looks through all gardens by name or username and shows only what is public
+   anyway: avatar, garden name, username. A tap opens the player's page (visit, friend request), "Add" asks right away. */
+const fbFindIn=document.getElementById('gFind'),fbNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+let fbFindT=0,fbFound='';   // fbFound: the last word the database has answered
+function fbFindQ(){return fbNorm(fbFindIn.value).replace(/^@/,'');}
+function fbFindClear(){fbFindIn.value='';fbFound='';fbFindRender();}
+function fbFindList(q){const vis=new Set(fbVisible().map(g=>g.id)),on=onlineIds();
+  const rank=g=>{const h=g.data.handle||'',n=fbNorm(g.data.name);
+    if(h===q||n===q)return isFriend(g)?0:1;
+    if(q.length<3&&!vis.has(g.id))return 9;   /* two letters: only an exact name, or someone you know already */
+    return h.startsWith(q)||n.startsWith(q)?2:q.length>2&&n.includes(q)?3:9;};
+  return gardensList.filter(g=>g.id!==myId&&g.data&&!isBlocked(g.id)).map(g=>[rank(g),g]).filter(x=>x[0]<9)
+    .sort((a,b)=>a[0]-b[0]||on.has(b[1].id)-on.has(a[1].id)||lastAround(b[1].data)-lastAround(a[1].data)).slice(0,12).map(x=>x[1]);}
+function fbFindRender(){const box=document.getElementById('fbPrev'),q=fbFindQ(),on=q.length>1&&!!db;
+  document.getElementById('gFindX').hidden=!fbFindIn.value;box.hidden=!on;gardensM.classList.toggle('finding',on);box.textContent='';if(!on)return;
   // ask the database (all gardens, not only the ones loaded here), a moment after the last key press
-  if(fbFound!==h){clearTimeout(fbFindT);fbFindT=setTimeout(async()=>{await findGardens(h);fbFound=h;const cur=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(cur===h)fbPrevRender();},250);}
-  // also finds people by their garden name (exactly, accents don't matter), for friends who never picked a username
-  const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-  const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data);
-  const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&(vis.has(g.id)||h.length>=3)&&((g.data.handle||'').startsWith(h)||(h.length>=3?nn(g.data.name).includes(nn(h)):nn(g.data.name).startsWith(nn(h))))).slice(0,5); // from 3 letters on, everyone whose username starts or garden name contains it
-  const list=exact.concat(part);
-  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Nobody found yet.'));return;}
-  list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
-    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gardener'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'no username yet'));r.appendChild(tx);
-    const st=isFriend(gd)?'friends':isPending(gd)?'requested':(gd.data.fr||[]).includes(myId)?'wants to be your friend':'';if(st)r.appendChild(el('span','fpst',st));
-    r.onclick=()=>{const i=document.getElementById('gEnterIn');if(isFriend(gd)||isPending(gd)){fbPrevRender();return;}
-      if(gd.data.handle){i.value=gd.data.handle;document.getElementById('gEnter').requestSubmit();return;}
-      const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);i.value='';renderGardens(true);fbPrevRender();envMsg(back?'You’re friends now.':'Request to '+gd.data.name+' sent.',true);};
+  if(fbFound!==q){clearTimeout(fbFindT);fbFindT=setTimeout(async()=>{await findGardens(fbFindIn.value.trim());if(fbFindQ()===q){fbFound=q;fbFindRender();}},250);}
+  const list=fbFindList(q);
+  if(!list.length){box.appendChild(el('div','fpnone',fbFound!==q?'Looking …':'Nobody found.'));return;}
+  list.forEach(gd=>{const r=el('div','fprow'),go=el('button','fpgo');go.type='button';go.appendChild(avatarCv(gd.data.look,'fbav sm'));
+    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name));if(gd.data.handle)tx.appendChild(el('span','','@'+gd.data.handle));go.appendChild(tx);
+    go.onclick=()=>{fbFindIn.blur();openFb(gd.id);};r.appendChild(go);
+    if(isFriend(gd))r.appendChild(el('span','fpst','Friend'));else if(isPending(gd))r.appendChild(el('span','fpst','Request sent'));
+    else if(home){const a=el('button','fbtn red',(gd.data.fr||[]).includes(myId)?'Accept':'Add');a.type='button';a.setAttribute('aria-label',a.textContent+' '+gd.data.name);
+      a.onclick=()=>{addFriend(gd.id);updateReqBadge();renderGardens(true);};r.appendChild(a);}
     box.appendChild(r);});}
-document.getElementById('gEnterIn').addEventListener('input',()=>{envMsg('');fbPrevRender();});
-function envMsg(t,ok){const m=document.getElementById('fbEnvMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('ok',!!ok);}
-window.__envMsg=envMsg;
-function renderEnv(){drawEnvelope(envOpen);document.getElementById('fbEnvForm').hidden=!envOpen;document.getElementById('fbEnvBtn').setAttribute('aria-expanded',envOpen);
-  const L=document.getElementById('fbLetters');L.innerHTML='';const n=incoming().length;
-  L.appendChild(el('span','elab','+ Add friend'));document.getElementById('fbTools').hidden=envOpen;if(n)L.appendChild(el('span','ebadge',String(n)));}
+fbFindIn.addEventListener('input',fbFindRender);
+document.getElementById('gFindX').onclick=()=>{fbFindClear();fbFindIn.focus();};
+document.getElementById('gFindF').onsubmit=e=>{e.preventDefault();fbFindIn.blur();};   // Enter only puts the phone's keyboard away
+document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('gListedRow');r2.hidden=!r2.hidden;};
+{const x=document.getElementById('gFindCv').getContext('2d');x.fillStyle='#5a3a2e';   // the magnifying glass, 2 CSS px per pixel
+  [[2,0,4,1],[1,1,1,1],[6,1,1,1],[0,2,1,4],[7,2,1,4],[1,6,1,1],[6,6,1,1],[2,7,4,1],[7,7,2,2],[8,8,2,2],[9,9,2,2]].forEach(r=>x.fillRect(...r));}
 
 /* ---------- left page: polaroids on the twine, memory notes, requests ---------- */
 function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,b=photoBg(id);
@@ -131,7 +126,7 @@ function note(txt,cls,rot){const n=el('div','anote '+(cls||''));n.style.setPrope
 function renderGardens(keep){
   if(!keep)renderNeighbours();
   const box=document.getElementById('glist'),side=document.getElementById('fbSide');box.innerHTML='';side.innerHTML='';
-  renderEnv();
+  fbFindRender();
   if(!db){box.appendChild(el('div','empty','Friends appear once you’re signed in.'));renderFbPage();return;}
   if(home&&!home.handle)side.appendChild(handleBox());
   const inc=incoming();
@@ -140,15 +135,10 @@ function renderGardens(keep){
       const ok=el('button','fbtn red','Accept');ok.type='button';ok.onclick=()=>{addFriend(gd.id);toast('You’re friends now.',2600);updateReqBadge();renderGardens(true);};
       const no=el('button','blink','later');no.type='button';no.onclick=()=>{home.fdecl=(home.fdecl||[]).concat([gd.id]).slice(-200);persist();updateReqBadge();renderGardens(true);};
       const bt=el('div','fbrb');bt.appendChild(ok);bt.appendChild(no);r.appendChild(bt);side.appendChild(r);});
-  const q=(document.getElementById('gSearch').value||'').trim().toLowerCase().replace(/^@/,''),on=onlineIds();
-  const all=fbVisible().filter(gd=>!inc.includes(gd));document.getElementById('gSearch').hidden=all.length<7&&!q;
-  const match=gd=>!q||gd.data.name.toLowerCase().includes(q)||(gd.data.handle||'').includes(q);
+  const on=onlineIds(),all=fbVisible().filter(gd=>!inc.includes(gd));
   const ord=(a,b)=>(on.has(b.id)-on.has(a.id))||(lastAround(b.data)-lastAround(a.data));
-  const friends=all.filter(gd=>(isFriend(gd)||isPending(gd))&&match(gd)).sort(ord),others=all.filter(gd=>!isFriend(gd)&&!isPending(gd)&&match(gd)).sort(ord);
-  const pols=[];let i=0;if(home&&!q)pols.push(polaroid(null,i++,true));friends.forEach(gd=>pols.push(polaroid(gd,i++)));
-  if(pols.length){const g=el('div','apols');pols.forEach(n=>g.appendChild(n));box.appendChild(g);}
-  const none=!friends.length&&!q;if(none&&!envTouched&&!envOpen){envOpen=true;renderEnv();}
-  document.getElementById('fbEnvForm').classList.toggle('first',none);
+  const friends=all.filter(gd=>isFriend(gd)||isPending(gd)).sort(ord),others=all.filter(gd=>!isFriend(gd)&&!isPending(gd)).sort(ord);
+  const g=el('div','apols');if(home)g.appendChild(polaroid(null,0,true));friends.forEach((gd,i)=>g.appendChild(polaroid(gd,i+1)));if(g.firstChild)box.appendChild(g);
   if(others.length){box.appendChild(el('div','asec','other gardens'));const row=el('div','aothers');others.forEach(gd=>{const b=el('button','aoth');b.type='button';b.appendChild(avatarCv(gd.data.look,'fbav sm'));b.appendChild(el('span','',gd.data.name));b.onclick=()=>openFb(gd.id);row.appendChild(b);});box.appendChild(row);}
   renderFbPage();
 }
