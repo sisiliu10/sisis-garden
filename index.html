@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17879],["10-letter.js",17945],["10-travel.js",18140],["10-flora.js",18332],["10-lawn.js",18535],["10-alpaca.js",18683],["03-barn.js",18914],["10-folk.js",19128],["10-town.js",19169],["10-serve.js",19308],["10-burger.js",19594],["10-house.js",21091],["10-style.js",21413],["10-safari.js",22985],["10-cave.js",23271],["10-arcade.js",23513],["10-crush.js",23734],["10-twofold.js",23938],["10-claw.js",24241],["10-booth.js",24426],["10-coop.js",24573],["10-egg.js",25014],["10-hive.js",25126],["11-sfx.js",25279],["12-compost-chat.js",25574],["12-safety.js",25737],["12-pinboard.js",25827],["12-records.js",25906],["12-polish.js",25950],["12-likes.js",26127],["12-levels.js",26250],["12-juice.js",26374],["12-portal.js",26594],["12-first.js",26683],["13-loop.js",26807]],"gl":3,"b":30064};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17864],["10-letter.js",17930],["10-travel.js",18107],["10-flora.js",18299],["10-lawn.js",18502],["10-alpaca.js",18650],["03-barn.js",18881],["10-folk.js",19095],["10-town.js",19136],["10-serve.js",19275],["10-burger.js",19561],["10-house.js",21058],["10-style.js",21380],["10-safari.js",22952],["10-cave.js",23238],["10-arcade.js",23480],["10-crush.js",23701],["10-twofold.js",23905],["10-claw.js",24208],["10-booth.js",24393],["10-coop.js",24540],["10-egg.js",24981],["10-hive.js",25093],["11-sfx.js",25246],["12-compost-chat.js",25541],["12-safety.js",25704],["12-pinboard.js",25794],["12-records.js",25873],["12-polish.js",25917],["12-likes.js",26094],["12-levels.js",26217],["12-juice.js",26341],["12-portal.js",26561],["12-first.js",26650],["13-loop.js",26774]],"gl":3,"b":30027};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798190240',
+      release: 'garden@1798191987',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798190240'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798191987'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2240,16 +2240,12 @@ canvas.ltrpad.need{animation:ltrShake .3s}
 .ltrsw:hover{transform:translateY(-2px)}.ltrsw.on{transform:translateY(-8px)}
 .ltrsw.ltrrub{margin-left:6px}
 /* a voucher for real life (10-letter.js) */
-.ltrvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;margin-top:14px}
-.ltrvg .ltrstk{margin:0}.ltrvg .ltrstk img{width:48px;height:48px}
-.ltrw.ltrvw{background-image:none;display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .ltrcp{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f6ead2;border:2px dashed #f2a03a;padding:14px 10px 12px;margin-top:10px}
 .ltrw .ltrcp{margin-top:0}
 .ltrcp img{width:64px;height:64px;image-rendering:pixelated}
 .ltrcp .ltrcph{font-size:18px;line-height:22px;font-weight:700}
 .ltrcp .ltrcpf{font-size:14px;line-height:18px;color:#9f9ca2}
 .ltrcp .ltrcpn{font-size:15px;line-height:20px;margin-top:4px;text-align:center;overflow-wrap:anywhere}
-#ltrNote{font:inherit;font-size:16px;border:0;border-bottom:2px solid #d9c4a3;background:transparent;padding:4px 2px;color:var(--ink);outline:none}
 .ltryes{font-size:14px;color:#4f9e43;font-weight:700;margin-left:auto}
 /* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -20503,42 +20499,27 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c99b5c');I(4,6,5,1,'#9f9ca2');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9f9ca2');}   /* a little shovel */
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c99b5c');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#d9c4a3');I(6,6,1,1,'#d9c4a3');I(8,6,1,1,'#d9c4a3');}}
-/* ================= a gift in a friend's mailbox (Sisi, 15 Dec 2026: "viel mit Freunden interagieren") =================
-   At a friend's, the mailbox opens a sticker card: everything in your crate, one word each, and paper to write on. Tap one and it
-   goes into the mailbox: one gift a day per friend, written only in your own row (gardens/<you>/x/gift-<friend>, bridge
-   __gift). At home your game finds new gifts from friends: the flag goes up and a parcel peeks out; the mailbox gives it to
-   you on a sticker card, a tap puts it in your crate (veg row gs remembers how far you took them). Not in the portal build. */
-let giftRow=null,giftRowHost='',giftPend=[],giftAt=0,giftAll=[];
+/* ================= the mailbox: a friend's and gifts at home =================
+   At a friend's, the mailbox opens a sticker card with two things to write: Letter and Picture (Sisi, 25 Dec 2026: "only Letter or
+   Picture"; no gifts from the crate and no vouchers any more). Gifts sent before (gardens/<friend>/x/gift-<you>, bridge __gift)
+   still arrive: at home the flag goes up and a parcel peeks out, a tap puts it in your crate (veg row gs remembers how far you
+   took them). Not in the portal build. */
+let giftPend=[],giftAt=0,giftAll=[];
 const giftCard=document.createElement('div');giftCard.id='giftCard';giftCard.className='stkcard';document.body.appendChild(giftCard);
 giftCard.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(giftCard.classList.contains('show')&&!giftCard.contains(e.target))giftClose();},true);
 function giftClose(){giftCard.classList.remove('show');}
-const giftDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function giftFriend(){return !SOLO&&!!myId&&!!visiting&&!!window.__gift&&((home&&home.fr)||[]).includes(visiting.id);}
-function giftMine(){const id=visiting&&visiting.id;if(!id)return null;
-  if(giftRowHost!==id){giftRowHost=id;giftRow={d:'',n:'',k:'',at:0};window.__gift.mine(id).then(d=>{if(d&&giftRowHost===id&&d.at>giftRow.at)giftRow=d;}).catch(()=>{});}
-  return giftRow;}
-const giftSentToday=()=>{const r=giftMine();return !!r&&!!r.k&&r.d===giftDay();};
 function giftCell(word,img,on){const b=document.createElement('button');b.type='button';b.className='acell amc';b.setAttribute('aria-label',word);
   const w=document.createElement('b');w.textContent=word;b.append(img,w);b.onclick=e=>{e.stopPropagation();on();};return b;}
 function giftPlace(){const [sx,sy]=window.__garden?window.__garden(MAILBOX.x,MAILBOX.y-26):[innerWidth/2,innerHeight/2],w=giftCard.offsetWidth||220,h=giftCard.offsetHeight||100;
   giftCard.style.left=Math.round(clamp(sx-w/2,6,innerWidth-w-6))+'px';giftCard.style.top=Math.round(clamp(sy-h-8,6,innerHeight-h-6))+'px';}
-/* at a friend's: what can go in */
-function giftOpen(){
-  giftCard.textContent='';const b=vgMine().b,sent=giftSentToday();
-  if(sent){const r=giftMine();const c=vegSticker(r.k,2);giftCard.appendChild(giftCell('Sent',c,()=>giftClose()));}
-  else VEG.filter(v=>b[v.k]>0).forEach(v=>giftCard.appendChild(giftCell(v.n,vegSticker(v.k,2),()=>giftSend(v.k))));
-  if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));
-    const pi=document.createElement('img');pi.alt='';pi.src=hudSticker(LTR_PIC_STK);giftCard.appendChild(giftCell('Picture',pi,()=>{giftClose();ltrWrite(visiting.id,'p');}));
-    const vi=document.createElement('img');vi.alt='';vi.src=hudSticker(LTR_V_STK);giftCard.appendChild(giftCell('Voucher',vi,()=>{giftClose();ltrWrite(visiting.id,'v');}));}
-  if(!giftCard.firstChild)return;
+/* at a friend's: what you can write */
+function giftOpen(){const id=visiting.id;if(!ltrCan(id))return;
+  giftCard.textContent='';
+  const add=(word,art,m)=>{const i=document.createElement('img');i.alt='';i.src=hudSticker(art);giftCard.appendChild(giftCell(word,i,()=>{giftClose();ltrWrite(id,m);}));};
+  add('Letter',LTR_STK);add('Picture',LTR_PIC_STK,'p');
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
-function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
-  m.b[k]--;if(!m.b[k])delete m.b[k];vgSave();
-  const o={d:giftDay(),n:(me().name||'Friend').slice(0,14),k,at:Date.now()};giftRow=o;window.__gift.save(visiting.id,o);hrtAdd(visiting.id,'gift');
-  for(let i=0;i<6;i++)spawn({kind:'heart',x:MAILBOX.x+(Math.random()*12-6),y:MAILBOX.y-22-Math.random()*6,vx:(Math.random()-.5)*12,vy:-14-Math.random()*8,life:1+Math.random()*.5});
-  try{Sfx.pop?Sfx.pop():Sfx.bub(.5);buzz('double');}catch(e){}
-  vgSayAt(MAILBOX.x,MAILBOX.y-30,'Sent!');}
 /* at home: look for new gifts now and then (after my crate came from the server) */
 function giftLook(){
   if(SOLO||visiting||!myId||!window.__gift||scene!=='garden')return;vgMine();if(!vgMeLoaded)return;
@@ -20562,7 +20543,7 @@ function giftMailTap(){if(giftFriend()){giftOpen();return true;}if(giftWaiting()
 function giftParcel(t){if(!giftWaiting())return;const {x,y}=MAILBOX,w=Math.floor(t*2)%6===0?1:0;
   R(x-4,y-24-w,7,5,'#c99b5c');R(x-4,y-24-w,7,1,'#eab892');R(x-1,y-24-w,1,5,'#d9483b');R(x-4,y-22-w,7,1,'#d9483b');R(x-2,y-26-w,1,2,'#d9483b');R(x,y-26-w,1,2,'#d9483b');
   R(x+6,y-24,1,12,'#8a5a36');R(x+7,y-24,3,3,'#d9483b');}
-window.__giftDbg=()=>({pend:giftPend.map(r=>({by:r.by,k:r.k})),sent:visiting?giftSentToday():null,open:giftCard.classList.contains('show'),cells:[...giftCard.querySelectorAll('.amc')].map(b=>b.getAttribute('aria-label'))});   /* the tests */
+window.__giftDbg=()=>({pend:giftPend.map(r=>({by:r.by,k:r.k})),open:giftCard.classList.contains('show'),cells:[...giftCard.querySelectorAll('.amc')].map(b=>b.getAttribute('aria-label'))});   /* the tests */
 /* ================= friendship hearts (Sisi, 15 Dec 2026: "viel mit Freunden interagieren") =================
    Every kind thing you do for a friend earns points in your own row (gardens/<you>/x/hearts, bridge __hearts): watering their
    plants 1, a gift in their mailbox 3, petting their alpaca 1, a wave, hug or kiss 1; at most 6 a day per friend. Your points
@@ -20648,7 +20629,7 @@ function ltrMine(id){if(!ltrMineRow[id]){const r=ltrMineRow[id]={n:'',l:[]};
 function ltrToday(id){const d0=new Date();d0.setHours(0,0,0,0);return ltrMine(id).l.filter(e=>e.at>=+d0).length;}
 /* open the mailbox on the writing paper: id = a friend, or '' for "who to?" */
 function ltrWrite(id,m){if(id&&!ltrCan(id))return;if(!mailM.classList.contains('show'))openMail();
-  m=m==='p'||m==='v'?m:'l';if(m==='p'&&(!skStrokes||!ltrTo||ltrTo.id!==id))skStrokes=[];
+  m=m==='p'?m:'l';if(m==='p'&&(!skStrokes||!ltrTo||ltrTo.id!==id))skStrokes=[];
   ltrTo=id?{id,n:nameOf(id),m}:{id:'',m};ltrSent=null;mailOpenI=null;if(id)ltrMine(id);renderMail();
   if(id)setTimeout(()=>{const ta=document.getElementById('ltrTxt');if(ta&&!ta.disabled&&!matchMedia('(pointer:coarse)').matches)ta.focus();},50);}
 /* the envelope with a heart: the "Write" sticker and the stamp of a letter */
@@ -20729,7 +20710,7 @@ function ltrSwatches(){const row=document.createElement('div');row.className='lt
   const rb=document.createElement('button');rb.type='button';rb.className='ltrsw ltrrub'+(skCol<0?' on':'');rb.setAttribute('aria-label','Rubber');rb.appendChild(skRubber());rb.onclick=()=>pick(rb,-1);row.appendChild(rb);
   return row;}
 /* a voucher for something together in real life (Sisi, 15 Dec 2026: "ein Erlebnis schenken", "real life Erlebnis"):
-   no money, nothing booked; the friend taps "Yes!" and you get that answer as a letter (their row, entry {y,g}) */
+   no money, nothing booked. Nobody can send new ones since 25 Dec 2026 (Sisi: "only Letter or Picture"), old ones still open; the friend taps "Yes!" and you get that answer as a letter (their row, entry {y,g}) */
 const LTR_V=[
   {k:'coffee',w:'Coffee',n:'Coffee together',a:P=>{P(3,5,9,7,'#fffdf7');P(12,6,2,4,'#fffdf7');P(4,5,7,2,'#8a5a36');P(5,5,3,1,'#c99b5c');P(1,12,14,2,'#d9c4a3');P(6,8,3,2,'#f4a7b9');}},
   {k:'walk',w:'Walk',n:'A walk together',a:P=>{P(3,7,5,5,'#d9483b');P(3,10,10,3,'#d9483b');P(3,13,11,1,'#fffdf7');P(5,8,1,1,'#fffdf7');P(5,10,3,1,'#fffdf7');P(10,11,3,1,'#e8506c');}},
@@ -20745,11 +20726,6 @@ function ltrCoupon(g,line1,note){const v=ltrV(g),c=document.createElement('div')
   const i=document.createElement('img');i.alt='';i.src=hudSticker(v?v.a:LTR_V_STK);const h=document.createElement('div');h.className='ltrcph';h.textContent=v?v.n:'Voucher';
   const f=document.createElement('div');f.className='ltrcpf';f.textContent=line1;c.append(i,h,f);
   if(note){const n=document.createElement('div');n.className='ltrcpn';n.textContent=cleanText(note);c.appendChild(n);}return c;}
-/* the "Voucher" tile: a yellow ticket with a heart (38 x 32) */
-function ltrVCanvas(){const c=document.createElement('canvas');c.width=38;c.height=32;const keep=X;X=c.getContext('2d');
-  try{R(3,9,32,16,'#2a2430');R(4,10,30,14,'#ffd23f');R(4,10,30,1,'#f2d16b');R(4,23,30,1,'#f2a03a');R(2,15,3,4,'#fffdf7');R(33,15,3,4,'#fffdf7');R(2,15,1,4,'#2a2430');R(35,15,1,4,'#2a2430');
-    for(let y=11;y<23;y+=2)R(12,y,1,1,'#f2a03a');R(18,13,3,2,'#e8506c');R(23,13,3,2,'#e8506c');R(18,15,8,2,'#e8506c');R(19,17,6,1,'#e8506c');R(20,18,4,1,'#e8506c');R(21,19,2,1,'#e8506c');R(19,14,1,1,'#f4a7b9');}finally{X=keep;}
-  pxCanvas(c);c.className='env2';return c;}
 function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
   const i=document.createElement('img');i.alt='';i.src=hudSticker(art||LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
 function ltrRender(body){
@@ -20757,7 +20733,7 @@ function ltrRender(body){
     const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent='All letters';
     b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
   if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
-    document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':ltrTo.m==='v'?'Voucher for':'Write to';
+    document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':'Write to';
     const fr=ltrFriends(),list=document.createElement('div');list.className='mltl';
     if(!fr.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No friends yet.';body.append(p,back());return;}
     fr.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='mlt';b.setAttribute('aria-label','Write to '+f.n);
@@ -20766,15 +20742,7 @@ function ltrRender(body){
     body.append(list,back());return;}
   document.getElementById('mailT').textContent='To '+ltrTo.n;
   const v=document.createElement('div');v.className='mlv ltrw';
-  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):ltrSent.g?ltrCoupon(ltrSent.g,'for '+ltrTo.n,ltrSent.t):mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
-  if(ltrTo.m==='v'){const full=ltrToday(ltrTo.id)>=LTR_DAY;
-    if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
-    if(!ltrTo.g){const grid=document.createElement('div');grid.className='ltrvg';
-      LTR_V.forEach(o=>grid.appendChild(ltrStk(o.w,()=>{ltrTo.g=o.k;renderMail();},'',o.a)));body.append(grid,back());return;}
-    v.classList.add('ltrvw');v.appendChild(ltrCoupon(ltrTo.g,'for '+ltrTo.n,''));
-    const inp=document.createElement('input');inp.id='ltrNote';inp.type='text';inp.maxLength=60;inp.placeholder='When? Where?';inp.setAttribute('aria-label','A note');v.appendChild(inp);
-    const f2=document.createElement('div');f2.className='ltrfoot';const other=document.createElement('button');other.type='button';other.className='mlback ltrrep';other.textContent='Other';other.onclick=()=>{ltrTo.g='';renderMail();};
-    f2.append(other,ltrStk('Send',()=>ltrSendV(inp)));body.append(v,f2,back());return;}
+  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
   if(ltrTo.m==='p'){const full=ltrToday(ltrTo.id)>=LTR_DAY,f2=document.createElement('div');f2.className='ltrfoot';
     if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
     v.classList.add('ltrd');const pad=ltrPad();v.append(pad,ltrSwatches());
@@ -20805,11 +20773,6 @@ async function ltrSendPic(){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.
   const ok=await window.__letter.save(to.id,o);ltrBusy=0;
   if(!ok){if(pad){pad.classList.remove('need');void pad.offsetWidth;pad.classList.add('need');}return;}
   r.l=o.l;r.n=o.n;skStrokes=null;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
-  if(ltrTo===to){ltrSent=e;renderMail();}}
-async function ltrSendV(inp){const to=ltrTo;if(!to||!to.id||!to.g||!ltrCan(to.id)||Date.now()-ltrBusy<3000||ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
-  const r=ltrMine(to.id);await r.ready;const e={g:to.g,t:cleanText(inp.value.replace(/\s+/g,' ').trim().slice(0,60)),at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
-  const ok=await window.__letter.save(to.id,o);ltrBusy=0;if(!ok)return;
-  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
   if(ltrTo===to){ltrSent=e;renderMail();}}
 /* "Yes!" on a voucher: an answer in my own row to them (not counted in the three a day) */
 const ltrSaidYes=(by,at)=>ltrMine(by).l.some(e=>e.y===at);
@@ -30059,7 +30022,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798190240"></script>
+<script src="config.js?v=1798191987"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30234,7 +30197,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 10:17';
+  const BUILD = '25.12. 10:46';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30961,8 +30924,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       by[L.i] = Object.assign({}, L.l.length >= o.l.length ? L : o, { r: Math.max(L.r, o.r), g: Math.max(L.g, o.g), c: Math.max(L.c, o.c), t: Math.max(L.t, o.t) }); });
     return { a, t: Math.max(x.t, y.t), f: [x.f, y.f].filter(Boolean).sort()[0] || '', w: [x.w, y.w].sort().pop() || '', m: Object.values(by).sort((p, q) => q.t - p.t).slice(0, 24) };
   };
-  /* ---------- a gift in a friend's mailbox (Sisi, 15 Dec 2026): one thing from your crate a day per friend, only in your
-     own row gardens/<guest>/x/gift-<host>; the host's game takes it into its crate and remembers it (veg row gs) ---------- */
+  /* ---------- a gift in a friend's mailbox (Sisi, 15 Dec 2026): nobody sends new ones since 25 Dec 2026, old ones
+     still arrive. Row gardens/<guest>/x/gift-<host>; the host's game takes it into its crate and remembers it (veg row gs) ---------- */
   const giftDoc = o => { o = o && typeof o === 'object' ? o : {};
     return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), k: VEG_KINDS.includes(o.k) ? o.k : '', at: Math.max(0, Math.min(4e12, Math.floor(+o.at || 0))) }; };
   window.__gift = {
@@ -30973,14 +30936,6 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
         if (error) return [];
         return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/gift-/.exec(r.path); const d = giftDoc(r.data); return m && m[1] !== host && d.k && d.at ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
       } catch (e) { return []; }
-    },
-    async mine(host) {
-      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
-      try { const d = await getDoc('gardens/' + uid + '/x/gift-' + host); return d.exists ? giftDoc(d.data()) : null; } catch (e) { return null; }
-    },
-    async save(host, o) {
-      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
-      try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
@@ -31240,7 +31195,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 10:17';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 10:46';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

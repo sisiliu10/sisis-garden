@@ -17,7 +17,7 @@ function ltrMine(id){if(!ltrMineRow[id]){const r=ltrMineRow[id]={n:'',l:[]};
 function ltrToday(id){const d0=new Date();d0.setHours(0,0,0,0);return ltrMine(id).l.filter(e=>e.at>=+d0).length;}
 /* open the mailbox on the writing paper: id = a friend, or '' for "who to?" */
 function ltrWrite(id,m){if(id&&!ltrCan(id))return;if(!mailM.classList.contains('show'))openMail();
-  m=m==='p'||m==='v'?m:'l';if(m==='p'&&(!skStrokes||!ltrTo||ltrTo.id!==id))skStrokes=[];
+  m=m==='p'?m:'l';if(m==='p'&&(!skStrokes||!ltrTo||ltrTo.id!==id))skStrokes=[];
   ltrTo=id?{id,n:nameOf(id),m}:{id:'',m};ltrSent=null;mailOpenI=null;if(id)ltrMine(id);renderMail();
   if(id)setTimeout(()=>{const ta=document.getElementById('ltrTxt');if(ta&&!ta.disabled&&!matchMedia('(pointer:coarse)').matches)ta.focus();},50);}
 /* the envelope with a heart: the "Write" sticker and the stamp of a letter */
@@ -98,7 +98,7 @@ function ltrSwatches(){const row=document.createElement('div');row.className='lt
   const rb=document.createElement('button');rb.type='button';rb.className='ltrsw ltrrub'+(skCol<0?' on':'');rb.setAttribute('aria-label','Rubber');rb.appendChild(skRubber());rb.onclick=()=>pick(rb,-1);row.appendChild(rb);
   return row;}
 /* a voucher for something together in real life (Sisi, 15 Dec 2026: "ein Erlebnis schenken", "real life Erlebnis"):
-   no money, nothing booked; the friend taps "Yes!" and you get that answer as a letter (their row, entry {y,g}) */
+   no money, nothing booked. Nobody can send new ones since 25 Dec 2026 (Sisi: "only Letter or Picture"), old ones still open; the friend taps "Yes!" and you get that answer as a letter (their row, entry {y,g}) */
 const LTR_V=[
   {k:'coffee',w:'Coffee',n:'Coffee together',a:P=>{P(3,5,9,7,'#fffdf7');P(12,6,2,4,'#fffdf7');P(4,5,7,2,'#8a5a36');P(5,5,3,1,'#c9925e');P(1,12,14,2,'#d9c4a3');P(6,8,3,2,'#ff8fa6');}},
   {k:'walk',w:'Walk',n:'A walk together',a:P=>{P(3,7,5,5,'#e8443a');P(3,10,10,3,'#e8443a');P(3,13,11,1,'#fffdf7');P(5,8,1,1,'#fffdf7');P(5,10,3,1,'#fffdf7');P(10,11,3,1,'#c9384e');}},
@@ -114,11 +114,6 @@ function ltrCoupon(g,line1,note){const v=ltrV(g),c=document.createElement('div')
   const i=document.createElement('img');i.alt='';i.src=hudSticker(v?v.a:LTR_V_STK);const h=document.createElement('div');h.className='ltrcph';h.textContent=v?v.n:'Voucher';
   const f=document.createElement('div');f.className='ltrcpf';f.textContent=line1;c.append(i,h,f);
   if(note){const n=document.createElement('div');n.className='ltrcpn';n.textContent=cleanText(note);c.appendChild(n);}return c;}
-/* the "Voucher" tile: a yellow ticket with a heart (38 x 32) */
-function ltrVCanvas(){const c=document.createElement('canvas');c.width=38;c.height=32;const keep=X;X=c.getContext('2d');
-  try{R(3,9,32,16,'#2a2430');R(4,10,30,14,'#ffd23f');R(4,10,30,1,'#fff0a8');R(4,23,30,1,'#f2a03a');R(2,15,3,4,'#fffdf7');R(33,15,3,4,'#fffdf7');R(2,15,1,4,'#2a2430');R(35,15,1,4,'#2a2430');
-    for(let y=11;y<23;y+=2)R(12,y,1,1,'#f2a03a');R(18,13,3,2,'#e8506c');R(23,13,3,2,'#e8506c');R(18,15,8,2,'#e8506c');R(19,17,6,1,'#e8506c');R(20,18,4,1,'#e8506c');R(21,19,2,1,'#e8506c');R(19,14,1,1,'#ff8fa6');}finally{X=keep;}
-  pxCanvas(c);c.className='env2';return c;}
 function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
   const i=document.createElement('img');i.alt='';i.src=hudSticker(art||LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
 function ltrRender(body){
@@ -126,7 +121,7 @@ function ltrRender(body){
     const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent='All letters';
     b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
   if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
-    document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':ltrTo.m==='v'?'Voucher for':'Write to';
+    document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':'Write to';
     const fr=ltrFriends(),list=document.createElement('div');list.className='mltl';
     if(!fr.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No friends yet.';body.append(p,back());return;}
     fr.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='mlt';b.setAttribute('aria-label','Write to '+f.n);
@@ -135,15 +130,7 @@ function ltrRender(body){
     body.append(list,back());return;}
   document.getElementById('mailT').textContent='To '+ltrTo.n;
   const v=document.createElement('div');v.className='mlv ltrw';
-  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):ltrSent.g?ltrCoupon(ltrSent.g,'for '+ltrTo.n,ltrSent.t):mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
-  if(ltrTo.m==='v'){const full=ltrToday(ltrTo.id)>=LTR_DAY;
-    if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
-    if(!ltrTo.g){const grid=document.createElement('div');grid.className='ltrvg';
-      LTR_V.forEach(o=>grid.appendChild(ltrStk(o.w,()=>{ltrTo.g=o.k;renderMail();},'',o.a)));body.append(grid,back());return;}
-    v.classList.add('ltrvw');v.appendChild(ltrCoupon(ltrTo.g,'for '+ltrTo.n,''));
-    const inp=document.createElement('input');inp.id='ltrNote';inp.type='text';inp.maxLength=60;inp.placeholder='When? Where?';inp.setAttribute('aria-label','A note');v.appendChild(inp);
-    const f2=document.createElement('div');f2.className='ltrfoot';const other=document.createElement('button');other.type='button';other.className='mlback ltrrep';other.textContent='Other';other.onclick=()=>{ltrTo.g='';renderMail();};
-    f2.append(other,ltrStk('Send',()=>ltrSendV(inp)));body.append(v,f2,back());return;}
+  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
   if(ltrTo.m==='p'){const full=ltrToday(ltrTo.id)>=LTR_DAY,f2=document.createElement('div');f2.className='ltrfoot';
     if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
     v.classList.add('ltrd');const pad=ltrPad();v.append(pad,ltrSwatches());
@@ -174,11 +161,6 @@ async function ltrSendPic(){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.
   const ok=await window.__letter.save(to.id,o);ltrBusy=0;
   if(!ok){if(pad){pad.classList.remove('need');void pad.offsetWidth;pad.classList.add('need');}return;}
   r.l=o.l;r.n=o.n;skStrokes=null;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
-  if(ltrTo===to){ltrSent=e;renderMail();}}
-async function ltrSendV(inp){const to=ltrTo;if(!to||!to.id||!to.g||!ltrCan(to.id)||Date.now()-ltrBusy<3000||ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
-  const r=ltrMine(to.id);await r.ready;const e={g:to.g,t:cleanText(inp.value.replace(/\s+/g,' ').trim().slice(0,60)),at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
-  const ok=await window.__letter.save(to.id,o);ltrBusy=0;if(!ok)return;
-  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
   if(ltrTo===to){ltrSent=e;renderMail();}}
 /* "Yes!" on a voucher: an answer in my own row to them (not counted in the three a day) */
 const ltrSaidYes=(by,at)=>ltrMine(by).l.some(e=>e.y===at);
