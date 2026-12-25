@@ -310,6 +310,10 @@ login: Supabase. Email: Resend.
   still show. The pencil stickers and tiles stay pixel art. And "Voucher" for real life
   (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
+  Post robin (`10-postbird.js`, Sisi 25 Dec 2026, a nudge "not too aggressive", her pick of five): 10 s after you meet a friend (in
+  their garden, or they in yours) a robin with an envelope lands beside you, waits 45 s, flies off; no words, no sound. A tap shows
+  "Letter" and "Picture" for that friend, the one way to write from your own garden. At most once in 3 hours per friend (on the
+  device), never when you wrote to them today. Tests: `__postBird`. Journey "post robin".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
