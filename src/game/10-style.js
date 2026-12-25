@@ -1104,19 +1104,28 @@ function zhBranch(x,y,u,v,w,c){
   const n=Math.max(Math.abs(x-u),Math.abs(y-v),1);
   for(let i=0;i<=n;i++)R(x+Math.round((u-x)*i/n),y+Math.round((v-y)*i/n),w,w,c);
 }
+/* the blossom tree (Sisi, 25 Dec 2026: "redesign trees there", after her picture): no longer a bare plum with scattered dots,
+   a cherry with a full round pink crown, one outline round it, shade under, light top-left, a twisted trunk with roots */
+/* the blossom tree (Sisi, 25 Dec 2026: "redesign trees there", after her picture): no longer a bare plum with scattered dots,
+   a cherry with a full round crown of little blossom clusters, one outline round it, shade under, light top-left, a twisted trunk */
+/* the blossom tree (Sisi, 25 Dec 2026: "redesign trees there", after her picture): no longer a bare plum with scattered dots,
+   a cherry with a full round crown of blossom, speckled light on top and deep pink below, one outline, a twisted trunk */
 function zhPlum(x,y,s){
-  const r=rng(591);
-  for(const [j,k,l,m,w] of [[0,0,4,-21,5],[4,-21,-4,-34,4],[-4,-34,-2,-50,3],[2,-22,19,-29,3],[19,-29,28,-42,2],[13,-26,31,-22,2],[22,-33,34,-35,1],[-3,-39,14,-49,2],[14,-49,21,-59,1],[9,-46,16,-57,1],[21,-25,27,-15,1]]){
-    zhBranch(x+j*s,y+k,x+l*s,y+m,w,'#4e3029'); /*palette:off*/
-    if(w>2)zhBranch(x+j*s,y+k,x+l*s,y+m,1,'#a46b46'); /*palette:off*/
-  }
-  for(const [a,b] of [[-2,-50],[9,-47],[18,-56],[25,-41],[33,-35],[19,-30],[30,-22],[26,-16],[2,-35]]){
-    for(let i=0;i<9;i++){
-      const u=x+s*(a+Math.floor(r()*13)-6),v=y+b+Math.floor(r()*9)-4;
-      ell(u,v,2,2,'#e87085');R(u-2,v-1,4,2,'#ffbac9');R(u-1,v-2,2,2,'#fff5ee');R(u,v,1,1,'#d54e54'); /*palette:off*/
-    }
-  }
-  zhBank(x,y+3,10);
+  const r=rng(591+x),ol='#b97a8c',dk='#eba3bb',md='#f4a7b9',lt='#fde4d0',hi='#fffdf7',deep='#ff5fa8';
+  ell(x+2*s,y+1,15,3,'rgba(28,66,34,.28)');
+  for(let i=0;i<9;i++){const u=x-16+Math.floor(r()*34),v=y-1+Math.floor(r()*5);R(u,v,2,1,i%3?md:hi);}   /* fallen petals */
+  R(x-5,y-1,11,2,'#4a3830');R(x-7,y,4,1,'#4a3830');R(x+4,y,4,1,'#4a3830');
+  zhBranch(x-2,y-2,x+2*s,y-18,5,'#4a3830');zhBranch(x-1,y-2,x+2*s+1,y-18,3,'#6b4430');zhBranch(x-1,y-3,x+2*s-1,y-16,1,'#8a5a36');
+  zhBranch(x+2*s,y-17,x-9*s,y-28,3,'#4a3830');zhBranch(x+2*s,y-17,x+12*s,y-27,3,'#4a3830');zhBranch(x+2*s,y-18,x+3*s,y-32,3,'#4a3830');
+  const cx=x+2*s,cy=y-38,K=[[-17,-6,7],[17,-7,7],[-6,-14,10],[8,-13,10],[0,-6,13],[-12,1,10],[12,0,10],[0,6,10]]
+    .map(([a,b,c])=>[a+Math.round((r()-.5)*2),b,c]);
+  K.forEach(([a,b,c])=>disc(cx+a,cy+b,c+1,ol));
+  [...K].sort((p,q)=>p[1]-q[1]).forEach(([a,b,c])=>{disc(cx+a,cy+b,c,ol);disc(cx+a-1,cy+b-1,c-1,dk);disc(cx+a-2,cy+b-3,c-2,md);R(cx+a-Math.round(c*.5),cy+b-c+1,Math.round(c*.5),1,lt);});   /* clump by clump from the top: each lower one's shade shows */
+  /* blossom: light speckles up and left in every clump, deep pink ones down and right */
+  for(const [a,b,c] of K)for(let i=0;i<c*3;i++){const t=r()*Math.PI*2,d=Math.sqrt(r())*(c-1),u=cx+a+Math.round(Math.cos(t)*d),v=cy+b+Math.round(Math.sin(t)*d),
+    q=(u-cx-a)*.6+(v-cy-b);
+    if(q<-c*.3)R(u,v,i%3?1:2,1,i%4?lt:hi);else if(q>c*.3)R(u,v,1,1,i%2?deep:dk);}
+  for(const [a,b] of [[-8,10],[9,9],[1,14]])R(cx+a,cy+b,2,1,'#6b4430');   /* a branch peeks out under the blossom */
 }
 function zhRock(x,y,r){
   const h=Math.round(r*.7);
@@ -1227,28 +1236,29 @@ function zhMoonGate(y,w){
   }
 }
 
+/* the willow (Sisi, 25 Dec 2026, after her picture): a full rounded crown with one outline and clear light, and a tidy
+   curtain of hanging fronds along its lower edge instead of a tangle of single strands; a thick leaning trunk */
+/* the willow (Sisi, 25 Dec 2026, after her picture): a rounded crown built from layers of drooping fronds, each layer lit
+   from the top left with a ragged hanging edge, a light curtain below; a thick leaning trunk */
+/* the willow (Sisi, 25 Dec 2026, after her picture): a wide soft crown of rounded masses, each lit on top with short
+   dark drips running down it, loose strands hanging under the crown; a long trunk that forks into it */
 function zhWillow(x,y){
-  const r=rng(752);
-  ell(x,y+1,17,4,'rgba(28,66,34,.31)');
-  for(const [a,b,c,d,w] of [[-5,-3,1,-27,7],[1,-27,-9,-48,6],[-9,-48,-15,-66,4],[-4,-35,13,-57,5],[13,-57,20,-68,3],[2,-27,12,-40,3],[-5,-38,-19,-53,3]]){
-    zhBranch(x+a,y+b,x+c,y+d,w,'#543627');zhBranch(x+a+1,y+b,x+c+1,y+d,Math.max(1,w-3),'#98613c'); /*palette:off*/
-    zhBranch(x+a+1,y+b,x+c+1,y+d,1,'#c18a51'); /*palette:off*/
-  }
-  for(const [a,b,l] of [[-16,-65,46],[13,-68,38],[23,-59,28],[-4,-77,48],[-23,-56,46],[6,-62,36]]){
-    const u=x+a,v=y+b;
-    ell(u,v+1,11,8,'#285e36');ell(u-1,v-1,10,7,'#559835');ell(u-3,v-4,7,4,'#9cc844'); /*palette:off*/
-    for(let i=-10;i<=10;i+=2){
-      const h=l-Math.floor(r()*15),bend=i<0?-1:1;
-      for(let j=0;j<h;j++){
-        const f=j/h,dx=u+i+Math.round(bend*(4*Math.sin(f*3.6)+f*1.5)+Math.sin(f*8+i)*1.3),dy=v+j-5+Math.round(i*i*.055);
-        const light=(i+10)%6===0;
-        R(dx,dy,2,2,light?'#528631':'#2e7135'); /*palette:off*/
-        R(dx-1,dy,1,2,light?'#b6d84b':'#6aa934'); /*palette:off*/
-        if(j%4===0)R(dx-2,dy+1,2,2,light?'#c5e661':'#8fc83d'); /*palette:off*/
-      }
-    }
-  }
-  zhRock(x-9,y+2,8);zhRock(x+9,y+3,7);
+  const r=rng(752),ol='#2f7a3a',dk='#4a7a32',md='#5c9a3c',lt='#84bc52',hi='#b8e0a8';
+  ell(x+2,y+1,19,4,'rgba(28,66,34,.31)');
+  zhBranch(x-3,y-2,x,y-20,7,'#3b2a22');zhBranch(x-2,y-2,x,y-20,4,'#6b4430');zhBranch(x-1,y-3,x-1,y-18,1,'#8a5a36');
+  R(x-9,y-1,6,2,'#3b2a22');R(x+2,y-1,6,2,'#3b2a22');
+  zhBranch(x-1,y-19,x-11,y-34,5,'#3b2a22');zhBranch(x,y-19,x+11,y-35,5,'#3b2a22');zhBranch(x,y-20,x-10,y-33,2,'#6b4430');zhBranch(x+1,y-20,x+11,y-34,2,'#6b4430');
+  const cx=x,cy=y-48,K=[[-14,-12,11],[2,-15,12],[17,-10,10],[-24,-1,9],[24,-1,9],[-11,-2,11],[8,-3,11],[-2,4,9]];
+  K.forEach(([a,b,c])=>disc(cx+a,cy+b,c+1,ol));
+  for(const [a,b,c] of K){disc(cx+a,cy+b,c,dk);disc(cx+a,cy+b-1,c-1,md);disc(cx+a-1,cy+b-Math.round(c*.45),Math.round(c*.55),lt);
+    R(cx+a-Math.round(c*.4),cy+b-c+2,Math.round(c*.5),1,hi);}
+  for(const [a,b,c] of K)for(let i=-c+2;i<c-1;i+=2){   /* drips down each mass */
+    const h=Math.sqrt(c*c-i*i),v=cy+b-Math.round(h*.2)+Math.floor(r()*3),l=3+Math.floor(r()*5);
+    R(cx+a+i,v,1,Math.min(l,Math.round(h*.2+c*.6)),dk);}
+  /* loose strands under the crown, longer at the sides */
+  for(let i=-28;i<=28;i+=2){if(Math.abs(i)<6||r()<.35)continue;const e=Math.abs(i)/28,v=cy+5+Math.round((1-e)*7),l=4+Math.round(e*9)+Math.floor(r()*6);
+    R(cx+i,v,1,l,i%4?md:dk);R(cx+i,v+l,1,1,ol);}
+  zhRock(x-11,y+2,8);zhRock(x+11,y+3,7);
 }
 function zhPavilion(x,y){
   const rail='#8b281e',gold='#ffd456'; /*palette:off*/
