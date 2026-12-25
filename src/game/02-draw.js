@@ -142,7 +142,7 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
   const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
   const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
-  const st=look.hair,f=o.frame||0,up=f===1,legC=legColor(look),tuck=!!o.tuck,seat=!!o.seat||tuck,sh=shirtOf(look),ac=look.coat==='shrug'?SHRUG.c:bareArms(look)?sk:tc;
+  const st=look.hair,f=o.frame||0,up=f===1,legC=legColor(look),seat=!!o.seat,sh=shirtOf(look),ac=look.coat==='shrug'?SHRUG.c:bareArms(look)?sk:tc;
   // hair that hangs behind the head
   if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
   if(st==='bob'){r(1,4,5,8,hc);r(1,4,1,8,hd);r(0,4,1,8,O);r(1,12,5,1,O);}
@@ -150,25 +150,22 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(st==='bun'){r(2,-4,2,1,O);r(1,-3,1,1,O);r(4,-3,1,1,O);r(0,-2,1,3,O);r(5,-2,1,3,O);r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
-  if(tuck){}   // a somersault (10-play.js): both knees at the chest, only the near leg shows
-  else if(seat){const dk=shade(legC,-.18);r(8,19,3,1,dk);r(9,20,2,2,dk);r(9,22,3,1,shade(ft.c,-.18));}   // sitting: the far leg hangs down beside the near one
+  if(seat){const dk=shade(legC,-.18);r(8,19,3,1,dk);r(9,20,2,2,dk);r(9,22,3,1,shade(ft.c,-.18));}   // sitting: the far leg hangs down beside the near one
   else{r(5,20,2,3-bl,shade(legC,-.18));ft(5,23-bl);}
   // back arm reaching forward to the rail (other phase than the front arm)
-  if(!tuck){const hy=seat?13:up?12:10,c=shade(ac,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
+  {const hy=seat?13:up?12:10,c=shade(ac,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(!fur){if(sh==='stripe'){const c=lightCol(tc)?'#2b3550':'#fffdf7';r(5,13,4,1,c);r(5,15,4,1,c);}if(sh==='crop'){r(5,15,4,1,td);r(5,16,4,2,sk);}if(sh==='hoodie')r(3,11,3,3,td);if(sh==='heart')r(7,14,2,2,tc==='#f4a7b9'?'#fffdf7':'#e8506c');if(sh==='star'){r(5,12,4,1,sk);r(6,12,1,1,shade(tc,-.22));}}
   if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
   // front leg: knee lifted onto the next rung on alternate steps
-  if(tuck){r(8,13,5,1,O);r(13,14,1,4,O);r(12,18,1,2,O);r(7,14,6,3,legC);r(7,16,3,1,shade(legC,-.18));r(10,17,3,1,legC);r(9,18,3,2,legC);r(8,18,1,2,O);r(8,20,4,2,ft.c);r(7,20,1,2,O);r(12,20,1,2,O);r(8,22,4,1,O);}
-  else if(seat){r(9,18,3,2,legC);r(11,20,2,2,legC);r(11,22,3,1,ft.c);}   // sitting: thigh forward, shin and foot hanging
+  if(seat){r(9,18,3,2,legC);r(11,20,2,2,legC);r(11,22,3,1,ft.c);}   // sitting: thigh forward, shin and foot hanging
   else if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
   // the fur coat in profile, over the front leg: big collar, long body, on the seesaw it lies over the lap
   if(fur){const hem=seat?18:20,x1=seat?12:10;r(3,11,8,6,O);furFill(r,4,9,12,16);r(2,17,x1-1,hem-16,O);furFill(r,3,x1-1,17,hem);furHem(r,3,x1-1,hem+1);
     r(4,11,6,3,FUR.cream);r(3,14,2,1,FUR.cream);r(5,13,1,1,FUR.light);furStreak(r,4,17);furStreak(r,7,18);r(9,15,1,1,FUR.cream);}
   // front arm
-  if(tuck){r(6,12,1,4,O);r(7,12,2,3,ac);r(8,15,3,2,ac);r(7,15,1,2,O);r(8,17,3,1,O);r(11,15,2,2,sk);r(11,14,2,1,O);}   // the arm holds the knees
-  else{const hy=seat?13:up?10:12;r(6,12,3,3,O);r(7,12,2,2,ac);r(8,15,3,1,O);r(9,14,2,1,ac);r(9,13,1,1,ac);r(10,hy+2,2,1,O);r(11,hy+1,1,1,ac);r(10,hy+1,1,1,ac);if(fur){r(10,hy,2,2,FUR.cream);}if(look.coat==='shrug'){r(10,hy-1,3,4,SHRUG.c);r(10,hy+2,3,1,SHRUG.d);}else r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
+  {const hy=seat?13:up?10:12;r(6,12,3,3,O);r(7,12,2,2,ac);r(8,15,3,1,O);r(9,14,2,1,ac);r(9,13,1,1,ac);r(10,hy+2,2,1,O);r(11,hy+1,1,1,ac);r(10,hy+1,1,1,ac);if(fur){r(10,hy,2,2,FUR.cream);}if(look.coat==='shrug'){r(10,hy-1,3,4,SHRUG.c);r(10,hy+2,3,1,SHRUG.d);}else r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
   // head in profile (same 10px width as the front view), nose pokes out one pixel
   r(2,3,10,8,O);r(3,11,7,1,O);r(3,3,8,8,sk);r(11,6,1,2,sk);r(12,6,1,1,O);r(12,7,1,1,O);r(11,8,1,1,O);r(3,10,1,1,O);r(10,10,1,1,O);r(4,10,6,1,skd);
   // hair cap, back of the head, little fringe; ear sits just in front of the hair
@@ -627,12 +624,12 @@ function drawPool(t){
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-  if(!NE&&!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */ /*palette:off*/
+  if(!NE&&!winterOn()&&!PD&&!dvOn()){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */ /*palette:off*/
   if(NE){
     for(let i=0;i<3;i++){const a=x0+6+i*15;R(a,y0+3,6,19,'#123b54');R(a+2,y0+3,2,19,'#47bfd4');R(a-1,y0+20,8,4,'#0b2f48');R(a+1,y0+21,4,1,'#60ffff');} /*palette:off*/
     R(x0+3,y1-5,x1-x0-6,2,'#69faff'); /*palette:off*/
   }
-  else{R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
+  else if(!dvOn()){R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
   // diving board
   if(gsty().deck==='stone')gsJadeJetty();
   else if(gsty().deck==='neon'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#2d2d35');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#a8e0da');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,3,6,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,1,6,'#4a3830');}
@@ -673,10 +670,10 @@ function drawPoolIce(t){
   const me=scene==='garden'&&Math.abs(av.y-(dy2+4))<10?av.x:null;
   if(pdk.x<x0+12)pdk.dir=1;else if(pdk.x>x1-20)pdk.dir=-1;else if(me!==null&&Math.abs(me-(pdk.x+3+pdk.dir*4))<10&&(me-pdk.x)*pdk.dir>0)pdk.dir=-pdk.dir;
   pdk.x+=pdk.dir*ddt*4;const dir=pdk.dir,dx=Math.round(pdk.x),dk=dy2;
-  R(dx-1,dk+4,8,1,'#7fb2e8');
+  if(!dvOn()){R(dx-1,dk+4,8,1,'#7fb2e8');
   const q=(a,b,c,d,col)=>R(dir>0?dx+a:dx+6-a-c,dk+b,c,d,col);
   q(0,0,6,3,'#f2c94c');q(0,2,6,1,'#dfa868');q(5,-2,3,3,'#f2c94c');q(8,-1,2,1,'#f0862a');q(6,-2,1,1,'#2a2430');q(-1,0,1,1,'#f2c94c');
-  q(1,3,1,1,'#f0862a');q(4,3,1,1,'#f0862a');
+  q(1,3,1,1,'#f0862a');q(4,3,1,1,'#f0862a');}   /* it plays Duck Dive (10-dive.js) */
   // diving board under snow
   if(gsty().deck==='stone'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#dfa868');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#8a5a36');for(let k=BOARD.x0+5;k<BOARD.x1;k+=5)R(k,BOARD.y-2,1,3,'#a06c48');R(BOARD.x1-5,BOARD.y+2,2,5,'#6b4430');}   /* a little wooden jetty */
   else if(gsty().deck==='neon'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#2d2d35');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#a8e0da');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,3,6,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,1,6,'#4a3830');}
