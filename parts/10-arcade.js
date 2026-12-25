@@ -1,4 +1,4 @@
-/*d81a1dbc9c*/
+/*319698f98d*/
 
 
 
@@ -79,7 +79,7 @@ if(!myId||!window.__arcade)return;
 const fb=await arcLoadFriends(true);let seen={};try{seen=JSON.parse(localStorage.getItem('garden-arc-seen-'+myId)||'{}')||{};}catch(e){}
 const msgs=[];
 for(const id in fb)for(const k in fb[id].best){const mine=arcBest(k),theirs=fb[id].best[k],t=fb[id].at[k]||0,key=id+'|'+k;
-if(mine>0&&theirs>mine&&t>(seen[key]||0)){msgs.push(arcName(id)+' beat your record in '+(ARC[k]?ARC[k].n:k)+': '+theirs);}
+if(ARC[k]&&mine>0&&theirs>mine&&t>(seen[key]||0)){msgs.push(arcName(id)+' beat your record in '+ARC[k].n+': '+theirs);}
 if(t)seen[key]=Math.max(seen[key]||0,t);}
 try{localStorage.setItem('garden-arc-seen-'+myId,JSON.stringify(seen));}catch(e){}
 if(msgs.length)toast(msgs[0]+(msgs.length>1?' (and '+(msgs.length-1)+' more)':''),5000);
@@ -109,14 +109,16 @@ arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 
 let arcOverT=0;
-function arcStage(){arcM.dataset.st=arcState;if(arcState!=='over')arcNum.textContent=arcScore;}
-function arcPoints(n){arcScore+=n;arcNum.textContent=arcScore;arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');}
+function arcStage(){arcM.dataset.st=arcState;if(arcState!=='over')arcNum.textContent=arcSum();}
+function arcSum(){return arcG&&arcG.total?arcG.total():arcScore;}
+function arcPoints(n){arcScore+=n;arcNum.textContent=arcSum();arcNum.classList.remove('pop');void arcNum.offsetWidth;arcNum.classList.add('pop');}
 
 function arcResult(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
 add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest(arcK));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');}
-function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
+function arcClose(){if(arcG&&arcG.closed)arcG.closed();arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
 function arcStart(){if(arcG.full&&arcState==='over'&&performance.now()-arcOverT<550)return;
 if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
+if(arcG.gate&&arcG.gate())return;
 if(arcG.pay&&!arcG.pay())return;
 Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcStage();arcCv.focus();if(arcG.begin)arcG.begin();}
 function arcOver(){

@@ -1327,6 +1327,58 @@ def bee_flight(pw, chk, device):
         c.close()
 
 
+def bee_two(pw, chk, device):
+    # Bee Flight for two (Sisi, 25 Dec 2026): two tabs of one browser; one waits and asks, the other comes along and joins
+    c = Ctx(pw, device); a = c.pg
+    D = lambda p: p.evaluate("()=>window.__beeDuo()")
+    B = lambda p: p.evaluate("()=>window.__bee()")
+    FLY = """()=>{window.__pilot=setInterval(()=>{const b=__bee(),d=__beeDuo();if(d.ph!=='fly'||window.__noFly)return;const g=b.gap,to=g&&g[2]<70?g[1]-13:b.h*.5+8;
+      if(b.y>to)document.getElementById('arcCv').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:5,clientY:5}));},30);}"""
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        if seen(b.locator("#nm")): b.locator("#nm").fill("Andre"); b.locator('#wBody button[aria-label="Boy"]').click(); b.locator("#done").click(); b.wait_for_timeout(1200)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI)
+        a.bring_to_front(); a.evaluate("()=>window.__scene('arcade')"); a.wait_for_timeout(2400)
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*a.evaluate("()=>window.__arcSpot('bee')"))
+        w = a.get_by_role("button", name="With a friend", exact=True)
+        chk("the start has Fly and With a friend", wait_seen(a, w, 12000) and a.locator("#arcGo").inner_text() == "Fly")
+        w.click(); ask = a.get_by_role("button", name=re.compile("^Ask "))
+        chk("waiting: an online friend can be asked", wait_seen(a, ask, 4000))
+        ask.first.click()
+        chk("the friend sees the invite", wait_text_fn(b, lambda: "Bee Flight" in (b.evaluate("()=>window.__invite.card()") or ""), 6000))
+        b.bring_to_front(); b.locator(".invcard .invgo").click()
+        join = b.get_by_role("button", name=re.compile("^Join "))
+        chk("Go leads straight to the game, with Join", wait_seen(b, join, 12000))
+        join.first.click()
+        chk("both count down and fly, one hosts", wait_text_fn(a, lambda: D(a)["ph"] == "fly" and D(b)["ph"] == "fly", 12000) and D(a)["role"] == "host" and D(b)["role"] == "guest", str(D(a)) + str(D(b)))
+        for p in (a, b): p.evaluate(FLY)
+        a.wait_for_timeout(6000); x, y = D(a), D(b)
+        ca = {q[0] // 8: q for q in x["cols"]}; same = [q for q in y["cols"] if any(abs(q[0] - r[0]) < 3 and abs(q[1] - r[1]) < 3 and q[2] == r[2] for r in x["cols"])]
+        chk("both screens grow the same flowers", len(same) >= 2, str(x["cols"]) + str(y["cols"]))
+        chk("both are at the same spot of the meadow", abs(D(a)["road"] - D(b)["road"]) < 25, f"{D(a)['road']} {D(b)['road']}")
+        chk("the points of both add up", wait_text_fn(a, lambda: D(a)["p"] > 0 and D(a)["sum"] == B(a)["score"] + D(a)["p"], 5000), str(D(a)))
+        b.evaluate("()=>{window.__noFly=1;}")
+        chk("one hits something: a bubble catches them, the other sees it and flies on", wait_text_fn(b, lambda: D(b)["ph"] == "bub", 6000) and wait_text_fn(a, lambda: D(a)["down"] and D(a)["ph"] == "fly", 1500), str(D(a)) + str(D(b)))
+        b.evaluate("()=>{window.__noFly=0;}")
+        a.evaluate("()=>window.__beeJar(19)")
+        chk("the full jar starts the rush for both and frees the friend", wait_text_fn(a, lambda: D(a)["rush"] > 0 and D(b)["rush"] > 0 and D(b)["ph"] == "fly", 3000), str(D(a)) + str(D(b)))
+        chk("after the rush they still fly side by side", wait_text_fn(a, lambda: D(a)["rush"] == 0 and D(b)["rush"] == 0, 9000) and wait_text_fn(a, lambda: abs(D(a)["road"] - D(b)["road"]) < 25, 4000), f"{D(a)['road']} {D(b)['road']}")
+        for p in (a, b): p.evaluate("()=>{window.__noFly=1;}")
+        chk("both in a bubble: the round ends for both", wait_text_fn(a, lambda: B(a)["st"] == "over" and B(b)["st"] == "over", 12000), str(D(a)) + str(D(b)))
+        n = [p.locator("#arcMsg .bn").inner_text() for p in (a, b)]
+        chk("both cards show the same sum", n[0] == n[1] == str(D(a)["sum"]), str(n))
+        b.wait_for_timeout(700); b.locator("#arcGo").click()
+        chk("Again, tapped by either, takes both along", wait_text_fn(a, lambda: B(a)["st"] == "play" and B(b)["st"] == "play" and D(a)["on"] and D(b)["on"], 4000))
+        b.locator("#arcX").click()
+        chk("one leaves: the other flies on alone", wait_text_fn(a, lambda: not D(a)["on"] and B(a)["st"] == "play", 4000), str(D(a)))
+        chk("alone a touch ends the round", wait_text_fn(a, lambda: B(a)["st"] == "over", 12000), str(D(a)))
+        a.wait_for_timeout(700); a.locator("#arcGo").click()
+        chk("the next round is a normal one", wait_text_fn(a, lambda: B(a)["st"] == "play" and D(a)["ph"] == "fly" and D(a)["role"] == "", 3000), str(D(a)))
+    finally:
+        c.close()
+
+
 # --- Rain Catch: your avatar with a pail, the whole screen (Sisi, 25 Dec 2026) ----------
 def rain_catch(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -2482,6 +2534,7 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("P bee two", bee_two, PHONE),
     ("D rain catch", rain_catch, DESKTOP),
     ("P rain catch", rain_catch, PHONE),
     ("D claw machine", claw_machine, DESKTOP),
@@ -4020,7 +4073,9 @@ def catalogue(pw, chk, device):
         chk("Escape (or a tap beside it) closes the card without buying", card.count() == 0 and coins() == n0 and pg.locator("#shopM.show").count() == 1, f"{n0} -> {coins()}")
         c.press(on().locator(".shi", has_text="Bench").locator(".cart-pic"))
         c.press(card.get_by_role("button", name="Buy")); pg.wait_for_timeout(300)
-        chk("Buy buys it: 60 coins, 1 of 3, the same page stays open", coins() == n0 - 60 and on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "1 of 3", f"{n0} -> {coins()}")
+        chk("Buy closes the book and leads you to the bench (Sisi, 25 Dec 2026)", coins() == n0 - 60 and pg.locator("#shopM.show").count() == 0 and wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 6000), f"{n0} -> {coins()}")
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); pg.evaluate("()=>window.__catGo('bench')"); pg.wait_for_timeout(300)
+        chk("in the book it says 1 of 3", on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "1 of 3", f"{n0} -> {coins()}")
         pv = on().locator(".shi", has_text="Lanterns").locator(".shb")
         chk("too little left: the price is greyed", "poor" in (pv.get_attribute("class") or ""))
         c.press(pg.locator(".cattab[data-k=home]")); pg.wait_for_timeout(300)
@@ -4764,3 +4819,108 @@ def quiz_show(pw, chk, device):
 
 
 JOURNEYS += [("D quiz show", quiz_show, DESKTOP), ("P quiz show", quiz_show, PHONE)]
+
+
+def own_things(pw, chk, device):
+    """Sisi, 25 Dec 2026: "Wo ist das alpaca Bett was André gekauft hat", "Mach es so dass man es intuitiver findet": a bought
+    thing is shown to you, the tab "Mine" has them all, Mochi's bed stands in the garden and he sleeps in it at night."""
+    import json
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("own")
+    c.context.add_init_script("try{if(!localStorage.getItem('garden-coins-%s'))localStorage.setItem('garden-coins-%s',JSON.stringify({n:500,v:1,own:['fire','sofa','straw'],off:{fire:1}}));localStorage.setItem('garden-hour',sessionStorage.hour||'14')}catch(e){}" % (me, me))
+    bed = lambda: pg.evaluate("()=>window.__abed()")
+    led = lambda: wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 7000)
+    vh = device["viewport"]["height"]
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Al")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins()}")
+        chk("no bed before you buy one", bed()["k"] == "")
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); pg.evaluate("()=>window.__catGo('abcld')"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#shopList .cpg.on .shi", has_text="Cloud bed").locator(".shb")); c.press(pg.locator("#shopM .cconf").get_by_role("button", name="Buy"))
+        chk("buying the bed: the view glides to it", led() and 0 < pg.evaluate("()=>window.__ownBox('abcld')")[1] < vh, str(bed()))
+        chk("the bed stands in the garden", bed()["k"] == "abcld" and pg.evaluate("()=>window.__big.free('abed',...window.__big.at('abed'))"), str(bed()))
+        # everything you own in one tab
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
+        names = pg.locator("#shopList .cpg.on .ownT b").all_inner_texts()
+        chk("Mine shows all you own, the newest first", names == ["Cloud bed", "Straw hat", "Sofa", "Campfire"], str(names))
+        x = pg.locator("#shopNo").bounding_box(); chk("the x is on the screen", x["x"] + x["width"] <= device["viewport"]["width"], str(x))
+        chk("what is put away says so", "Stored" in pg.locator(".ownT", has_text="Campfire").inner_text())
+        c.press(pg.locator(".ownT", has_text="Campfire"))
+        chk("a tap on it: out of the box, and you see it", led() and not pg.evaluate("()=>window.__arr.off().fire"))
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
+        c.press(pg.locator(".ownT", has_text="Straw hat"))
+        chk("a hat: the wardrobe", wait_seen(pg, pg.get_by_text("Your wardrobe"), 4000))
+        c.press(pg.locator("#done")); pg.wait_for_timeout(500)
+        c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
+        c.press(pg.locator(".ownT", has_text="Sofa"))
+        chk("furniture: the cottage", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__sceneNow()") == "house", 5000))
+        # the bed moves like the other garden things
+        pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(1500); pg.evaluate("()=>{window.__alpAt(60,230);window.__avAt(150,320)}"); pg.wait_for_timeout(1200)
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        b0 = bed(); x, y = b0["at"]; pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x - 14 * k, y - 24 * k, steps=8); pg.mouse.up(); pg.wait_for_timeout(400)
+        b1 = bed(); chk("held, it lands where you let go", abs(b1["x"] - b0["x"] + 14) <= 8 and abs(b1["y"] - b0["y"] + 24) <= 8, str((b0, b1)))
+        # night: he sleeps in it, a tap still rides
+        pg.wait_for_timeout(1500); pg.evaluate("()=>{sessionStorage.hour='23'}"); pg.reload(); pg.wait_for_timeout(3500); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(1000)
+        b = bed(); chk("at night Mochi sleeps in it, where you put it", b["in"] and b["x"] == b1["x"] and b["y"] == b1["y"], str(b))
+        c.point(*pg.evaluate("()=>window.__garden(window.__abed().x,window.__abed().y-8)"))
+        chk("a tap on him: you ride", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__alpRiding()"), 9000), str(bed()))
+        p0 = pg.evaluate("()=>window.__alpPt(0,0)"); pg.keyboard.down("ArrowLeft"); pg.wait_for_timeout(600); pg.keyboard.up("ArrowLeft")
+        chk("and you get away from the bed", pg.evaluate("()=>window.__alpPt(0,0)")[0] < p0[0] - 10)
+    finally:
+        c.close()
+    # a friend's garden: Sisi sees André's bed, also one bought long ago with nothing else saved
+    c = Ctx(pw, device); pg = c.pg
+    row = {"n": 5, "v": 9, "own": ["bench", "abroy"]}
+    plant = {"p": [{"k": "tree", "x": 194, "y": 300, "t": int(time.time() * 1000) - 600000, "b": 0, "w": 0}], "v": 5}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/uid-andre/x/coins']={path:'gardens/uid-andre/x/coins',data:%s};v['gardens/uid-andre/x/flora']={path:'gardens/uid-andre/x/flora',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (json.dumps(row), json.dumps(plant)))
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        ok = wait_text_fn(pg, lambda: bed()["k"] == "abroy", 8000); pg.wait_for_timeout(2500); b = bed()
+        chk("a friend's bed is seen on a visit", ok, str(b))
+        chk("it steps aside for the plant on its spot", abs(b["x"] - 194) + abs(b["y"] - 300) > 8 and pg.evaluate("()=>window.__big.free('abed',...window.__big.at('abed'))"), str(b))
+        c.point(*b["at"]); pg.wait_for_timeout(600)
+        chk("visiting changes nothing of theirs", bed()["k"] == "abroy" and pg.evaluate("()=>window.__store['gardens/uid-andre/x/coins'].data.own.length") == 2)
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D own things", own_things, DESKTOP), ("P own things", own_things, PHONE)]
+
+
+# ---------- a somersault on the trampoline (Sisi, 25 Dec 2026: "auf dem Trampolin ein Salto") ----------
+def trampoline(pw, chk, device):
+    c = Ctx(pw, device); a = c.pg
+    row = "gardens/%s/x/coins" % SISI   # both pages know that she owns the trampoline
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const k='%s',o=v[k]||(v[k]={path:k,data:{n:20,own:[]}});o.data.own=(o.data.own||[]).concat('tramp');"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % row)
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(2500)
+        a.evaluate("()=>{window.__firstSet&&window.__firstSet(9);const p=window.__big.anchor('tramp');window.__avAt(p[0]+30,p[1]+14)}"); a.wait_for_timeout(1500)
+        T = lambda: a.evaluate("()=>window.__tramp()")
+        c.point(*a.evaluate("()=>window.__trampSpot()"))
+        chk("a tap and you bounce", wait_text_fn(a, lambda: T() and T()["n"] >= 2, 8000), str(T()))
+        chk("just bouncing is no somersault", T()["fl"] == 0)
+        # every pose of the next somersault, as drawn
+        rec = "()=>{window.__po=[];clearInterval(window.__pi);window.__pi=setInterval(()=>{const t=%s;if(t)window.__po.push(t.st===1?t.q:t.st?'up':'off')},15)}"
+        got = lambda pg: pg.evaluate("()=>window.__po.filter((v,i,l)=>v!==l[i-1])")
+        a.evaluate(rec % "(window.__tramp()||{}).pose")
+        if c.mobile: c.point(*a.evaluate("()=>window.__trampSpot()"))
+        else: a.keyboard.press(" ")
+        chk("a tap in the air: once all the way round, arms up at the end", wait_text_fn(a, lambda: "up" in got(a), 5000) and [q for q in got(a) if isinstance(q, int)] in ([0, 1, 2, 3, 0], [0, 3, 2, 1, 0]), str(got(a)))
+        a.wait_for_timeout(1500); chk("then the bouncing goes on", T() is not None and T()["fl"] == 0, str(T()))
+        # a friend in the same garden sees it too
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
+        b.evaluate(rec % "window.__trampPeer()[0]"); a.bring_to_front()
+        c.point(*a.evaluate("()=>window.__trampSpot()"))
+        chk("a friend sees the somersault", wait_text_fn(b, lambda: "up" in got(b) and len({q for q in got(b) if isinstance(q, int)}) == 4, 6000), str(got(b)))
+        b.close(); a.bring_to_front()
+        x, y = a.evaluate("()=>{const p=window.__big.anchor('tramp');return window.__garden(p[0]+40,p[1]+20)}"); c.point(x, y)
+        chk("a tap beside it: you get off", wait_text_fn(a, lambda: T() is None, 3000), str(T()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D trampoline", trampoline, DESKTOP), ("P trampoline", trampoline, PHONE)]

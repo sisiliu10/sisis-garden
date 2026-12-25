@@ -11,6 +11,22 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Beim Testen gefunden: Wer einen Garten betrat, stand für den anderen bis zum ersten Schritt am falschen Platz (`bridge.js` schickt jetzt auch einen Sprung). Auf dem Weg zum Freund bleibt man nicht mehr an Hängematte oder Brunnen hängen.
 - Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
 
+## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
+- Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
+- Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
+- Annahmen: mehrere Betten = ein Tipp aufs Bett stellt das nächste hin; auf Besuch bleibt man nach dem Kauf, wo man ist, und sieht "Mine".
+
+## 25 Dec 2026, nachts: Salto auf dem Trampolin
+- Sisi: "Man sollte auch auf dem Trampolin ein salto machen können". Beim Hüpfen noch einmal auf das Trampolin oder die eigene Figur tippen (Computer: Leertaste): Knie anziehen, einmal rundherum, Arme hoch bei der Landung. Mehrmals tippen = ein Salto nach dem anderen.
+- Freunde im selben Garten sehen ihn ruckelfrei, weil ihr Spiel ihn selbst abspielt. Geht mit jedem Outfit und jedem Zaubertrank.
+- Annahme: Der Tipp in der Luft machte vorher nur einen höheren Sprung, jetzt ist er der Salto (auch höher). Ein Tipp auf die Figur hoch in der Luft ließ sie vorher absteigen, das ist weg.
+
+## 25 Dec 2026, nachts: Bee Flight zu zweit (live)
+- Sisi: "bee flight sollte man auch zu zweit spielen können (oder alleine)". Neben "Fly" steht jetzt "With a friend": du wartest, kannst Freunde, die gerade da sind, mit einem Tipp fragen, und sie landen direkt im Spiel. Beide fliegen durch dieselbe Wiese, du gelb, der andere rosa.
+- Punkte zählen zusammen, ein gemeinsames Honigglas. Wer anstößt, hängt in einer Seifenblase, bis der andere fünf Blumen weiter ist oder der Honigrausch kommt. Hängen beide, ist die Runde vorbei.
+- Annahmen: jeder am eigenen Gerät, eigener Rekord für zu zweit, Münzen für die eigenen Punkte. Geht jemand raus, fliegt der andere allein weiter. Alleine ist alles wie vorher.
+- Offen: in `bridge.js` (`lobbySoon`) steht `if (sig === lobSent) return;` hinter einem Kommentar und wirkt deshalb nicht; die Lobby wird öfter gemeldet als nötig.
+
 ## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)
 - Sisi: "Wenn ich player suchen will geht anzeige so nach oben und seh nix richtig". Das iPhone schiebt für die Tastatur die ganze Seite hoch, das Fenster rutschte oben aus dem Bild. Jetzt steht jedes Fenster mit Textfeld im freien Teil über der Tastatur (Suche, Wunsch, Brief, Pinnwand, Insel ...).
 - "Ni" fand niemanden, weil Teile eines Namens erst ab drei Buchstaben zählten. Jetzt reichen zwei.
