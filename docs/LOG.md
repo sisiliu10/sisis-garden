@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Geräte für den Traktor (live)
+- Andrés Wunsch "Equipment für den Traktor um neue Felder zu bestellen", Sisi: "Pls implement this", nach dem Bild "Yes" zu allen dreien. Auf dem Traktor ein Beet antippen: Reifes wird geerntet, Leeres gesät (Samen einmal wählen), das nächste Beet gepflügt. Eine Fahrt schafft zwei Beete nebeneinander, bis zu 12 Pflanzen in rund fünf Sekunden.
+- Annahmen: Geräte gratis wie der Traktor; ein neues Beet kostet wie bisher und wird erst am Ende der Fahrt bezahlt; reichen die Münzen nicht für alle Samen, sät er so viele wie möglich; es bleibt bei sechs Beeten.
+- Der Traktor darf jetzt über die Ränder der Beete rollen (nicht über Pflanzen), sonst kam er am Handy nicht zwischen den Beeten durch.
+
 ## 25 Dec 2026, nachts: Gekauftes findet man wieder (live)
 - Sisi: "Wo ist das alpaca Bett was André gekauft hat". Betten sah man nur beim Nickerchen, und den Knopf dafür gibt es seit dem 23. Dez nicht mehr. Jetzt steht das gekaufte Bett auf der Wiese (auch bei Freunden), nachts schläft Mochi darin.
 - Sisi: "Mach es so dass man es intuitiver findet". Nach dem Kauf fährt die Ansicht zur neuen Sache, ein gelber Rahmen zeigt sie. Im Katalog zeigt der Reiter "Mine" alles, was dir gehört; ein Tipp führt hin, Weggeräumtes kommt dabei wieder heraus.
