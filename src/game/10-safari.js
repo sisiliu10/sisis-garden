@@ -79,21 +79,30 @@ function svBaobab(w,h,seed){const r=rng(seed),B=h-2,P=SVC.bao,cx=Math.round(w*.4
 });}
 
 /* ---------- the animals ---------- */
-/* the little elephant: Mochi's size, blocks, saddle cloth and feet (drawAlpaca), so it belongs to the same family. ph: 0 standing,
-   1-2 walking; lie: asleep, legs folded, head low, eye shut */
-function svBuddy(ph,lie){const c=document.createElement('canvas');c.width=48;c.height=34;const q=c.getContext('2d'),f=lie?0:ph,C=mix('#9f9ca2','#cfd6da',.4),L='#cfd6da',D='#9f9ca2',O='#2a2430',k='#f4a7b9',dy=lie?5:0,hy=lie?9:0;
-  const r=(u,v,w,h,col)=>{q.fillStyle=col;q.fillRect(23+u,33+v,w,h);},p=(u,v,w,h,col)=>r(u,v+dy,w,h,col),n=(u,v,w,h,col)=>r(u,v+hy,w,h,col);
-  if(lie){r(-9,-2,7,2,D);r(2,-2,7,2,D);r(-3,-1,1,1,'#f6ead2');r(8,-1,1,1,'#f6ead2');}
-  else [-8,-3,2,6].forEach((a,i)=>{const l=f&&i%2===f-1?1:0;r(a,-7,4,7-l,i%2?C:D);r(a,-1-l,4,1,'#f6ead2');});
-  p(-12,-14,2,5,D);p(-13,-10,2,2,'#6b5a5a');
-  p(-10,-16,20,10,C);p(-9,-17,17,1,L);p(-11,-14,1,6,C);p(-9,-6,18,1,D);
-  p(-6,-17,8,4,'#e8506c');p(-6,-14,8,1,'#f2c94c');p(-6,-13,1,2,'#f2c94c');p(1,-13,1,2,'#f2c94c');p(-3,-13,1,1,'#f2c94c');
-  n(6,-27,10,12,C);n(7,-28,8,1,L);n(16,-25,1,8,C);n(9,-29,3,1,D);
-  n(2,-26,7,10,D);n(1,-24,1,6,D);n(3,-27,5,1,D);n(3,-25,5,8,mix(k,L,.45));n(4,-24,3,6,k);
-  if(lie){n(15,-20,4,3,C);n(16,-17,4,6,C);n(18,-11,4,2,C);n(16,-15,4,1,D);}
-  else{n(15,-20,4,3,C);n(16,-17,4,5,C);n(17,-12,3,3,C);n(19,-10,3,2,C);n(21,-12,1,2,D);n(16,-15,4,1,D);n(17,-12,3,1,D);}
-  if(lie)n(12,-22,3,1,O);else n(13,-24,1,2,O);n(12,-20,2,1,k);n(13,-17,2,2,'#fffdf7');
-  return c;}
+/* the little elephant (Sisi, 25 Dec 2026: "nicer"): a round calf in Mochi's size: big head, big soft ear, curled trunk, saddle cloth with
+   a gold hem. ph: 0 standing, 1-2 walking; lie: asleep, legs folded, head low, eye shut */
+const SV_EL=[mix('#9f9ca2','#6a3aa0',.42),mix('#9f9ca2','#8fa0d6',.4),mix('#cfd6da','#8fa0d6',.42),mix('#cfd6da','#c9a6e8',.22),mix('#cfd6da','#fffdf7',.6)];
+function svBuddy(ph,lie){return svPix(48,36,mix('#4a3830','#6a3aa0',.3),A=>{const E=SV_EL,F=E.slice(0,3),O='#2a2430',f=lie?0:ph,dy=lie?5:0,hy=lie?9:0;
+  const leg=(x,y,P,up)=>{A.limb(x,y,2.5,x,31.5-up,2.4,P);A.rect(x-2,34-up,5,1,P[0]);A.set(x-1,33-up,E[4]);A.set(x+1,33-up,E[4]);for(let k=-3;k<4;k++){A.set(x+k,35-up,null);}};
+  if(!lie){const F=[E[0],E[0],E[1]];leg(13,26,F,f===2?1:0);leg(27,26,F,f===1?1:0);}
+  A.limb(8,18+dy,.6,5,23+dy,.6,F);A.rect(4,24+dy,2,2,'#6b4430');
+  A.ell(18,20.5+dy,11.5,lie?8:8.6,E,{b:.12});
+  if(lie){A.limb(11,32,2.2,16,32.4,2,E,{ol:E[0]});A.limb(25,32,2.2,30,32.4,2,E,{ol:E[0]});}
+  else{leg(10,27,E,f===1?1:0);leg(23,27,E,f===2?1:0);}
+  /* cloth: follows the round back */
+  for(let x=12;x<=21;x++){const top=Math.round(20.5+dy-(lie?8:8.6)*Math.sqrt(1-Math.pow((x-18)/11.5,2)))-1;A.rect(x,top,1,8,x<14?'#c9405f':'#e8506c');A.set(x,top+8,'#f2c94c');if(x%2)A.set(x,top+9,'#f2c94c');A.set(x,top,'#f4a7b9');}
+  /* trunk, then the big round head over it */
+  if(lie)A.curve([[36,19+hy,2.8],[39,22+hy,2.3],[42,24+hy,1.7],[45,23+hy,1.2]],E,{b:.1});
+  else A.curve([[37,17,2.9],[39.5,21,2.4],[40,25,2],[42,27.4,1.6],[44.6,25.6,1.2]],E,{b:.1});
+  A.ell(32,13.5+hy,8,7.6,E,{b:.2});
+  A.set(31,5+hy,E[1]);A.set(33,5+hy,E[1]);
+  /* ear */
+  A.ell(25.5,14.5+hy,5.6,7,E,{ol:E[0],b:.1});A.ell(25.3,15+hy,3.4,4.8,['#eba3bb','#f4a7b9','#f4a7b9','#f4a7b9',mix('#f4a7b9','#fde4d0',.5)]);
+  /* face */
+  if(lie){A.set(34,14+hy,O);A.rect(35,15+hy,2,1,O);A.set(37,14+hy,O);}
+  else{A.rect(35,12,2,3,O);A.set(35,12,'#fffdf7');}
+  A.rect(33,17+hy,2,1,'#f4a7b9');
+  A.rect(36,20+hy,2,2,'#fffdf7');A.set(38,22+hy,'#fffdf7');});}
 function svFlamingo(m){const P=['#c96f6f','#eba3bb','#f4a7b9','#fde4d0'],D=m?[
 "......................","......................","......................","......................","......................",
 "...............22.....","..............2112....","..............2..2....","....2222.....22..2....","..222233222.22...2....",".2222333322222...2....","122222222222.....2....","11122222221......2....","..111111111......2....","...11111........22....","...0...0.......222....","...0...0.......22k....","...0...0........kk....","...0...0..............","...0...0..............","...0...0..............","...0...0.............."]:[
