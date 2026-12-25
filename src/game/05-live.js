@@ -96,7 +96,7 @@ function placeTags(list,toScreen){
     if(!el){el=document.createElement('div');el.className=String(p.id).startsWith('res-')?'ptag rtag':'ptag';el.dataset.p=p.id;tagBox.appendChild(el);}
     if(el.textContent!==p.name){el.textContent=p.name;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+4;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
-    const [sx,sy]=toScreen(p.x,p.y-29-potLift(p.pt)); el.style.left=Math.round(clamp(sx,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px'; el.style.top=Math.round(sy-el._oh)+'px';});
+    const [sx,sy]=toScreen(p.x,p.y-29-potLift(p.pt)); el.style.left=Math.round(clamp(sx,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px'; el.style.top=Math.round(sy-el._oh+chatShift)+'px';});
   [...tagBox.children].forEach(el=>{if(!keep.has(el.dataset.p))el.remove();});
 }
 function hostLive(){ if(!visiting||!room) return false; return roomPeers().some(isHostPeer); }

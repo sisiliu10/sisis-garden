@@ -1,4 +1,4 @@
-/*ce849611f3*/
+/*284ca8997f*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -11,10 +11,12 @@ chatIn.addEventListener('input',()=>{typingAt=performance.now();});chatIn.addEve
 document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=cleanText(chatIn.value.trim().slice(0,80));if(!t)return;
 sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';
 logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
+
+function scrXY(sc,x,y){return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
 function drawBubbles(){
 const now=performance.now(), items=[];
 const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
-const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];
+const toS=(x,y)=>scrXY(sc,x,y);
 const myY=deskSit&&sc==='house'?av.y-34:av.y;
 const myLift=deskSit?0:potLift(myPot());
 if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t,lift:myLift});
@@ -25,18 +27,21 @@ if(sc==='garden')porchBubbles(items);
 if(sc==='house'&&hroom===5)cafeBubbles(items);
 if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');
 if(sc==='house'&&hroom===4){caveBubbles(items);elfBubbles(items);}
-const keep=new Set();
+const keep=new Set(),laid=[];
 (sc==='house'&&hroom===4?wdOneBubble(items):items).forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
 if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
 if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
 if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
 
-const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh);
+const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh+chatShift);
 
 el.style.setProperty('--tx',Math.round(clamp(x-lx,12,el._ow-12))+'px');
 
-if(promptEl.classList.contains('pin')&&!promptEl.hidden){const pl=parseFloat(promptEl.style.left)||0,pt=parseFloat(promptEl.style.top)||0,pw=promptEl.offsetWidth,gap=Math.round(4*S);
+if(promptEl.classList.contains('pin')&&!promptEl.hidden&&!chatOpen()){const pl=parseFloat(promptEl.style.left)||0,pt=parseFloat(promptEl.style.top)||0,pw=promptEl.offsetWidth,gap=Math.round(4*S);
 if(lx<pl+pw+gap&&lx+el._ow>pl-gap&&ty<pt+promptEl.offsetHeight+gap&&ty+el._oh+20>pt-gap)ty=Math.round(pt-gap-20-el._oh);}
+
+for(const q of laid)if(!it.ty&&lx<q[2]+4&&lx+el._ow>q[0]-4&&ty<q[3]+14&&ty+el._oh+14>q[1])ty=q[1]-14-el._oh;
+if(!it.ty){laid.push([lx,ty,lx+el._ow,ty+el._oh]);laid.sort((a,b)=>b[1]-a[1]);}
 el.style.left=lx+'px';el.style.top=ty+'px';});
 [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
@@ -49,7 +54,7 @@ flBtnTick();rmTick();
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
 frameT=t;
 
-bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }

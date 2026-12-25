@@ -810,7 +810,6 @@
 .falb h2{font-family:PxNum,"Pixelify Sans",sans-serif;font-weight:700;font-size:24px;line-height:1;color:var(--cocoa);margin:0;display:inline-block;max-width:calc(100% - 120px)}
 .asub{font-family:Silkscreen,monospace;font-size:var(--sk10,10px);letter-spacing:.5px;color:var(--cocoa2);margin:6px 0 0 2px}
 .fbx{position:absolute;right:8px;top:6px;z-index:4;width:28px;height:28px;padding:0;font:inherit;font-size:14px;color:#fff;background:#2f443c;border:2px solid #1f2e28;cursor:pointer}
-#gSearch{margin:10px 0 0;width:100%;background:#fffdf6;border-color:#e6cfa8}
 .fstk{image-rendering:pixelated;display:inline-block;pointer-events:none}
 .small{display:block;font-family:Silkscreen,monospace;font-size:var(--sk9,9px);letter-spacing:.5px;text-transform:uppercase;color:var(--cocoa2)}
 .fsmall{font-size:12.5px;color:var(--cocoa2);line-height:1.3}
@@ -843,17 +842,6 @@
 .asec{font-family:Silkscreen,monospace;font-size:var(--sk10,10px);letter-spacing:1px;text-transform:uppercase;color:var(--cocoa2);margin:18px 0 6px}
 .aothers{display:flex;flex-wrap:wrap;gap:8px}.aoth{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;background:#fffefa;border:2px dashed #e6cfa8;font:inherit;font-size:13px;color:var(--cocoa);cursor:pointer}
 .aoth .fbav.sm{width:20px;height:30px}
-/* the envelope pocket */
-#fbTools{position:absolute;right:6px;top:8px;z-index:2}
-.fenv{position:relative;background:none;border:0;padding:0 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.fenv canvas{width:66px;height:42px;image-rendering:pixelated;position:relative;z-index:1}
-.fenv .letters{position:relative;height:34px;width:130px;margin-bottom:-22px}
-.fenv .slip{position:absolute;left:0;top:6px;padding:4px 8px 12px;font-size:11.5px!important;background:#fffefa;border:2px solid #f2d3a0;font-size:12.5px;white-space:nowrap;color:var(--cocoa);transform:rotate(-6deg);transition:transform .2s}
-.fenv .slip.s2{left:66px;top:0;background:#d6e9ff;border-color:#b6d4f5;transform:rotate(7deg)}
-.fenv:hover .slip{transform:translateY(-6px) rotate(-8deg)}.fenv:hover .slip.s2{transform:translateY(-8px) rotate(9deg)}
-.fenv[aria-expanded="true"] .slip{transform:translateY(-12px) rotate(-3deg)}
-.fenvform{width:100%;margin-top:14px;padding:12px;background:#fffefa;border:2px dashed #d9c4a0;display:flex;flex-direction:column;gap:9px;align-items:stretch}
-.fbfind{display:flex;flex-direction:column;gap:8px}
 .fbin{display:flex;align-items:center;gap:6px;background:#fffdf6;border:2px solid #e6cfa8;padding:0 8px}.fbin .at{font-family:Silkscreen,monospace;color:var(--cocoa2)}
 .fbin .inp{border:0;background:none;margin:0;flex:1;min-width:0;padding:9px 0;box-shadow:none;outline:none}
 .fbtn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;cursor:pointer;color:#fff;border:2px solid var(--cocoa);box-shadow:2px 2px 0 rgba(90,58,46,.35)}
@@ -906,7 +894,7 @@
 .empty{color:var(--cocoa2)}
 @media (max-width:760px){
   #gardens .panel.falb{padding:22px 10px 14px}
-  .falb h2{font-size:24px;max-width:calc(100% - 100px)}.asub{max-width:calc(100% - 96px)}.fenv canvas{width:66px;height:42px}.fenv .letters{width:96px;height:44px;margin-bottom:-24px}.fenv .slip{font-size:10px!important;padding:3px 6px 10px}.fenv .slip.s1{top:18px;left:-6px}.fenv .slip.s2{left:30px;top:0}
+  .falb h2{font-size:24px;max-width:calc(100% - 100px)}.asub{max-width:calc(100% - 96px)}
   .fsheet{grid-template-columns:1fr;min-height:0}
   .aspine{height:18px;background-image:repeating-linear-gradient(90deg,transparent 0 14px,var(--cocoa) 14px 16px,#c9b8c9 16px 22px,var(--cocoa) 22px 24px,transparent 24px 46px);background-size:46px 100%;border:0;border-left:3px solid var(--cocoa);border-right:3px solid var(--cocoa)}
   .apg.l{border-right:3px solid var(--cocoa);border-bottom:0}.apg.r{border-left:3px solid var(--cocoa);border-top:0}
@@ -1016,13 +1004,6 @@
 /* friend book, quieter: no tilt, no twine, no slips */
 #gardens .panel.falb{width:min(680px,100%);max-height:min(78vh,600px);padding:10px}
 .aspine{background:linear-gradient(90deg,#e8d6b4,#f6ead2 45%,#f6ead2 55%,#e8d6b4)!important;background-size:auto!important}
-#fbTools{right:10px;top:12px}
-.fenv{flex-direction:row;gap:6px;padding:4px 6px;border:2px solid transparent}
-.fenv:hover{border-color:#e6cfa8;background:rgba(255,255,255,.4)}
-.fenv canvas{width:44px;height:28px}
-.fenv .letters{order:2;width:auto;height:auto;margin:0;display:flex;align-items:center;gap:5px}
-.fenv .elab{font-size:12.5px;color:var(--cocoa2)}
-.fenv .ebadge{min-width:18px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:#c9584f}
 .falb h2{max-width:calc(100% - 140px)}.asub{max-width:calc(100% - 140px)}
 .apols{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin:16px 0 4px}
 .apol{width:auto;transform:none!important;padding:6px 6px 7px;box-shadow:0 0 0 1px #ead8b8,1px 2px 0 rgba(90,58,46,.15)}
@@ -1047,22 +1028,16 @@
   .apg{padding:14px 12px 30px}
   .apols{grid-template-columns:repeat(4,1fr);gap:8px}
   .apol{width:auto}
-  .fenv .elab{display:none}
   .falb h2{font-size:22px}
 }
-#fbTools{position:static;margin:10px 0 0 -6px}
-.fenv{align-self:flex-start}
 .falb h2,.asub{max-width:none}
 .apols{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}   /* wide enough for "12 days ago" */
-@media (max-width:760px){.fenv .elab{display:inline}}
-.fenvform{border:1px solid #ead8b8}
 /* friend book, compact */
 #gardens .panel.falb{width:min(580px,100%);max-height:min(72vh,500px);padding:8px;font-size:13px}
 .fsheet{min-height:0;grid-template-columns:1fr 8px 1fr}
 .apg{padding:12px 12px 22px}
 .pno{bottom:6px}
 .falb h2{font-size:20px}.asub{font-size:9px;margin-top:4px}
-#fbTools{margin-top:6px}.fenv canvas{width:34px;height:22px}.fenv .elab{font-size:11.5px}
 .areq{margin-top:8px;padding:7px 9px;gap:8px}.areq b{font-size:12.5px}.areq .fbav.sm{width:20px;height:30px}.fbrb .fbtn{padding:4px 9px;font-size:12px}
 .apols{gap:7px;margin-top:10px}.apol{padding:4px 4px 5px}.apol .ph canvas{width:24px;height:36px}.apol b{font-size:11.5px;margin-top:2px}.apol .pst{font-size:11px;line-height:13px;white-space:nowrap}
 .asec{margin:12px 0 4px;font-size:9px}.aoth{font-size:12px;padding:2px 8px 2px 3px}
@@ -1074,32 +1049,15 @@
 .atix{margin-top:8px}.tix b{font-size:12.5px}
 .aacts{margin-top:12px;gap:8px}.aacts .fbtn{font-size:12.5px;padding:6px 11px}.blink{font-size:11.5px}
 .afill{margin-top:10px;gap:2px}.afill input{font-size:14px}.afill label .small{min-width:100px}.afill .fbtn{font-size:12.5px;padding:6px 11px}
-.fenvform{margin-top:8px;padding:9px;gap:7px}.fenvform .fbtn{font-size:12.5px;padding:6px 11px}
 @media (max-width:760px){#gardens .panel.falb{width:calc(100% - 24px);max-height:74vh}}
-.fbfind{flex-direction:row;gap:6px}.fbfind .fbin{flex:1;min-width:0}.fbin .inp{padding:6px 0;font-size:13px}.fbfind .fbtn{padding:5px 10px;font-size:12px;white-space:nowrap}
-.fenvform .fsmall{font-size:12px}.fenvform .fsmall .blink{font-size:12px;color:var(--cocoa);font-weight:600}
+.fbin .inp{padding:6px 0;font-size:13px}
 #gardens .panel.falb{max-height:min(82vh,560px)}
 @media (max-width:760px){.fsheet{grid-template-columns:1fr}.aspine{height:6px}#gardens .panel.falb{max-height:76vh}.apg{padding:12px 12px 26px}}
-.fmsg{font-size:12px;color:#a8443d;min-height:0}.fmsg:empty{display:none}.fmsg.ok{color:#4c7a3a}
-.fenvform.first{border-color:#d9bf92}
 .fsrow{display:flex;align-items:center;gap:10px;margin-top:6px}.fsaved{font-size:12px;color:#4c7a3a}
 .afill .fbtn:disabled{opacity:.45;cursor:default;box-shadow:none}
 .afill input::placeholder{color:#b9a58a}
 .pno{display:none}
-.fhint{display:none;font-size:12.5px;color:var(--cocoa)}.fenvform.first .fhint{display:block}
-.fbfind .fbin{flex:1 1 auto}.fbfind .fbtn{flex:0 0 auto}
 .afill input{color:var(--cocoa)!important;font-weight:600}
-/* no envelope: a plain text button */
-#fbEnvCv{display:none}
-.fenv{margin-left:0;padding:6px 10px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 rgba(42,36,48,.25);border-radius:0;font-family:PxNum,"Pixelify Sans",sans-serif}
-.fenv:hover{background:#fff}.fenv:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
-.fenv .elab{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.1;color:var(--ink)}
-#fbTools{margin-left:0}
-.fenvform{position:relative}
-.fclose{position:absolute;top:2px;right:4px;width:24px;height:24px;border:0;background:none;color:#a08a6e;font-size:18px;line-height:1;cursor:pointer;padding:0}
-.fclose:hover{color:var(--cocoa)}
-.fenvform .fhint,.fenvform .fbfind{margin-right:18px}
-#fbTools[hidden]{display:none}
 .grf{cursor:pointer;font:inherit;text-align:left}
 .grf:hover{filter:brightness(1.06)}
 .grf .gc{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#8a6a2a}
@@ -1252,15 +1210,24 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #gxHud .gx2 .tl{margin-top:14px}
 #gxHud .gx2 .tl i{position:absolute;top:-11px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid #e8443a;border-bottom:0}
 
-.fbprev{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.fbprev:empty{display:none}
-.fprow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:2px solid #5a3a2e;background:#fffaf0;color:#5a3a2e;cursor:pointer;text-align:left;font:inherit;box-shadow:2px 2px 0 rgba(90,58,46,.2)}
-.fprow:hover{background:#f6dccb}
-.fprow .fbav.sm{width:20px;height:30px;flex:0 0 auto}
+.fbprev{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.fbprev[hidden]{display:none}
+.fprow{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#fffaf0;box-shadow:0 0 0 1px #ead8b8;color:#5a3a2e}
+.fpgo{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fpgo .fbav.sm{width:20px;height:30px;flex:0 0 auto}
+.fprow .fbtn{flex:0 0 auto;padding:6px 12px;font-size:13px}
+/* the search field on top of the friend book */
+.ffind{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:0 4px 0 10px;background:#fffdf6;border:2px solid #5a3a2e;box-shadow:2px 2px 0 rgba(90,58,46,.2)}
+.ffind canvas{width:22px;height:22px;flex:0 0 auto;image-rendering:pixelated}
+.ffind .inp{flex:1;min-width:0;margin:0;padding:9px 0;border:0;background:none;box-shadow:none;outline:none;font-size:16px;color:#5a3a2e}
+#gFindX{width:32px;height:32px;padding:0;border:0;background:none;font:inherit;font-size:20px;line-height:1;color:#8a6a58;cursor:pointer}#gFindX[hidden]{display:none}
+#gardens.finding #fbSide,#gardens.finding #glist,#gardens.finding #fbFoot,#gardens.finding #gListedRow{display:none}
+@media (max-width:760px){#gardens.finding{align-items:flex-start}}
 .fptx{display:flex;flex-direction:column;min-width:0;flex:1}
 .fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fptx span{font-size:12px;line-height:16px;color:#8a6a58}
 .fpst{font-size:11px;line-height:14px;color:#5e9a4a;white-space:nowrap}
+#fbFoot{display:flex;gap:16px;margin-top:14px}
 .fpnone{font-size:13px;color:#8a6a58}
 /* friend book: just the avatar and the name, no photo frame */
 .apol,.apol:hover,.apol.sel{background:none;box-shadow:none!important}
@@ -1295,7 +1262,6 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 @media (max-width:560px){#tcard{top:40vh}#tcard b{font-size:18px;line-height:26px;padding:3px 12px}}
 
 
-.fenvform .frow{display:flex;gap:16px;align-items:center}.fenvform .frow .blink{margin:0}
 
 @media (max-width:400px){#tcard b{font-size:16px;line-height:24px;padding:3px 10px}#tcard .rb{width:12px}}
 
@@ -2375,3 +2341,11 @@ body:has(#coM.show) .coinpop{display:none}
   text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
 .crsay.bad{color:#e8506c}.crsay.love{color:#ffd23f}.crsay.in{animation:arcpop .18s steps(3)}
 #arcM:not([data-st=play]) .crsay{display:none}
+/* typing on a phone (12-chatview.js, Sisi 25 Dec 2026): only the line, right above the keys; what is said stands over the
+   heads. A friend's line whose head you can't see: one small paper above the field */
+html body.chatKb :is(#barB,.chatbar,#chatWin){translate:0 var(--kby,calc(-1*var(--sab,0px)))}
+body.chatKb:not(.chatFar) #chatWin{display:none}
+body.chatKb #chatWin{left:76px;bottom:62px;width:auto;max-width:calc(100vw - 88px);background:none;border:0;box-shadow:none;clip-path:none;pointer-events:none}
+body.chatKb #chatWin :is(.cwh,.cm:not(.last),.cm i,.crep){display:none}
+body.chatKb #chatWin .cwl{padding:0;overflow:visible}
+body.chatKb #chatWin .cm{max-width:100%;padding:3px 8px 4px}
