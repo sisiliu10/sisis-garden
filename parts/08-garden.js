@@ -1,4 +1,4 @@
-/*fc57213e2f*/
+/*8f0b9dd843*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -285,6 +285,7 @@ if(whimTap(lx,ly))return;
 if(zooTapAt(lx,ly))return;
 if(digTap(lx,ly))return;
 if(lawnTap(lx,ly))return;
+if(rdPondTap(lx,ly))return;
 if(floraTap(lx,ly))return;
 vgPullLetGo(lx,ly);
 if(farmTap(lx,ly)||vegTap(lx,ly))return;

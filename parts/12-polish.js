@@ -1,4 +1,4 @@
-/*74c31b9f66*/
+/*6fc46a8f79*/
 
 const PAL={cream:'#f6ead2',cream2:'#f6ead2',lav:'#8fa0d6',lavD:'#7a90c2',pink:'#eba3bb',pinkD:'#b97a8c',wal:'#6b4430',walD:'#5a3420',ink:'#2a2430'};
 
@@ -125,7 +125,7 @@ P(7,11,3,3,b);P(7,11,2,1,l);P(7,12,1,1,l);P(9,12,1,2,d);P(8,13,1,1,d);}};
 (function(){const css=document.createElement('style');let t='';
 for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
 t+=`#bMenu.mute::before{background-image:url(${hudSticker(HUD_ART.menuMute)})}`;
-t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
+t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}#bRide{background-image:url(${hudSticker(RD_BTN_ART)})}`;
 css.textContent=t;document.head.appendChild(css);})();
 
 
