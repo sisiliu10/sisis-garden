@@ -128,7 +128,7 @@ const carBody=(c,s)=>[8*Math.ceil((Math.abs(c)*19+Math.abs(s)*7)/8),Math.round(M
 function carSim(dt){
   alpGagTick(dt);
   carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
-  if(drive&&drive.tr){tracTick(dt);return false;}   /* the tractor moves like you do */
+  if(drive&&drive.tr)return tracTick(dt);   /* the tractor moves like you do */
   if(pendDrive&&!drive){const [x,y]=DECO_AT.car;if(!hereOwns('car')||scene!=='garden'||carBusy)pendDrive=false;else if(Math.hypot(av.x-(x+2),av.y-(y+9))<7||Math.abs(av.x-x)<25&&av.y>y-12&&av.y<y+14)carEnter();else if(!av.target)pendDrive=false;}
   if(!drive)return false;
   if(scene!=='garden'||!hereOwns('car')){carExit();return false;}
@@ -279,7 +279,9 @@ const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y
    Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
    feeling along the body. w to each side, u up, d down. The hedge and the picture's edges count for the middle only, or
    it would not fit through the gate. */
-const rigSolid=(x,y)=>solidAt(x,y)||inPond(x,y,3);
+/* the tractor may roll over the beds' rims, up to the first plants: the path between two beds is narrower than it is, and on a
+   phone there is no way round them (25 Dec 2026, with the tools of 10-field.js) */
+function rigSolid(x,y){vgRim=drive&&drive.tr?15:0;const s=solidAt(x,y)||inPond(x,y,3);vgRim=0;return s;}
 const rigSkip=(x,y)=>y>398&&y<417||y<144||x<-OX+6||x>CW+OX-6;
 const rigOut=id=>id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id));
 function rigHits(x,y,w=22,u=4,d=1){
@@ -310,18 +312,20 @@ function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
 function tracEnter(){if(scene!=='garden'||tracBusy()||drive)return;av.target=null;av.run=false;av.x=TRAC.x;av.y=TRAC.y;av.dir=TRAC.dir;drive={tr:1,x:TRAC.x,y:TRAC.y,pf:0};lastPres='';
   try{Sfx.putt();}catch(e){}buzz('double');}
 function tracPuff(){const K=TRACS[TRAC_KIND];spawn({kind:'puff',x:av.x+(av.dir||1)*(K.pipe[0]-K.ax)-1,y:av.y-K.ay+K.pipe[1],vy:-9,life:.7});}
-function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
+function tracExit(){const D=drive;if(fldOn()){D.x=av.x=D.job.ox;D.y=av.y=D.job.oy;}   /* never parked in a bed */
+  drive=null;lastPres='';av.kh=0;av.run=false;av.target=null;av.vx=av.vy=0;TRAC.dir=av.dir||1;
   if(scene!=='garden')return;
   if(!visiting&&myId&&bigBase){const b=bigBase.tractor,p=bigNear('tractor',Math.round(D.x-b[0]),Math.round(D.y-b[1]));
     if(p){const w=wallet();w.bg=w.bg||{};w.bg.tractor=p;saveWallet();bigApply();}}
   if(Math.hypot(TRAC.x-D.x,TRAC.y-D.y)<70){const p=tracBeside();if(p){av.x=p[0];av.y=p[1];}}   /* a visitor's ride ends here, the host's tractor stands where it stood */
   for(const x of [D.x,TRAC.x])for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*30-15),y:(x===D.x?D.y:TRAC.y)-1,vy:-4,life:.4});
   try{Sfx.hop(.3);}catch(e){}}
-function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
+function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return false;}
   if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
   D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
-  if(alpGagHold()){alpGagKeep();return;}
-  if(av.moving)buzzRide('trac');}
+  if(alpGagHold()){alpGagKeep();return fldOn()>0;}
+  const tool=fldTick(dt);   /* the tools (10-field.js): true = it works the field by itself */
+  if(av.moving)buzzRide('trac');return tool;}
 /* ---------- driving into Mochi (Sisi, 24 Dec 2026: "ein Gag, wenn du gegen das Lama fährst") ----------
    The tractor (or the sports car) bounces back, Mochi hops, turns to you and spits: a green blob sits on your face for a
    moment, then Mochi trots off. The other gardens' animals don't spit: you see stars. Only on your own screen. */

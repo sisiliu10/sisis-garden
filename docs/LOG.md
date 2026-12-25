@@ -8,6 +8,45 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Will dass man besser die Hecke überqueren kann und den Teich, kommt manchmal im Spielfluss blöd", dazu Andrés Wunsch, auf den Steg zu springen. Ein Tipp auf die andere Seite bringt dich jetzt einfach hin, zu Fuß und auf Mochi: ein Sprung über die Hecke, da wo du bist, und über den Teich ans Ufer, auf den Steg, ans andere Ufer. Am Computer weiterlaufen oder Leertaste.
 - Tippst du mitten in die Hecke, meint das die andere Seite, auch im Traktor. Freunde sehen den Sprung. Vor einem Hindernis bleibt die Figur stehen, statt endlos hin und her zu trippeln.
 - Annahmen: Traktor und Auto springen nicht, sie fahren durchs Tor und um den Teich. Die Mauer im chinesischen Garten wird nicht übersprungen, dort geht es durchs Tor. Am Garten selbst ist nichts verschoben.
+
+## 25 Dec 2026, nachts: Mit Mochi durch den Wald reiten (live)
+- Wunsch von André ("mit meinem Alpaka ausreiten, Sachen erkunden, evtl. mit kleinen Games"), Sisi: "In den Wald einbauen", dann "Yes" zu allen drei Funden im Wechsel. Auf Mochi steht im Garten statt der Tulpe der Knopf "Ride out", der direkt in den Wald führt. Dort tippst du auf dich zum Absteigen und auf Mochi zum Aufsteigen; Freunde sehen dich reiten.
+- Pro Ausritt ein Fund: Mochi wittert eine Waldpflanze (Glockenblumen, Farn, Mondpilze, die nachts leuchten), die du auf deiner Wiese pflanzen kannst; ein Fuchs rennt mit einem Münzbeutel davon; ein Entchen reitet mit nach Hause und schwimmt einen Tag auf deinem Teich.
+- Annahmen: höchstens drei Funde am Tag; Fuchsbeutel 8 Münzen plus bis zu 10 verlorene, Entchen 5; außerhalb des Waldes ist Mochi immer wieder zu Hause; die Liane geht nur zu Fuß.
+
+## 25 Dec 2026, nachts: eine Schmiede im Waldcamp
+- Andrés Wunsch ("Schmiede etc. bauen können um z.B. Speere zu machen"), Sisi: "In den Wald einbauen" und "Ja, mit Selberbauen". Im Wald liegen Stöcke und Steine, man läuft drüber und hat sie im Korb. 6 und 6 bauen die Schmiede neben dem Lagerfeuer, Stück für Stück.
+- Danach: ein Stock und ein Stein, dreimal auf den Amboss tippen, fertig ist ein Speer. Höchstens drei am Tag, zusätzlich zu den drei täglichen. Er trifft immer und steht bis dahin im Ständer.
+- Annahmen: geschmiedete Speere fliegen zuerst; jeder sieht seine eigene Schmiede, Besucher also nicht deine; das kleine Zelt steht jetzt hinter dem Feuer, der Werkzeugklotz weicht dem Speerständer. Mehr Münzen am Tag: höchstens 36 (drei Schinken).
+
+## 25 Dec 2026, nachts: Das Zimmer lässt sich drehen (live)
+- Sisi: "dass man den Raum so mit dem Finger hin und her drehen kann & Winkel ändern", "hast du Vorschlag wie man UX da verbessern kann", zum Ausprobieren und zur Karte "Drehen und Knöpfe am Möbel": "Ok".
+- Wischen dreht und kippt das Zimmer, es gleitet weich aus. Vier Wände, die vorderen sind weg; hinter dir eine rosa Tür. Laufen, Freunde, Nacht, Weihnachten und Schlafen gehen aus jedem Winkel. Beim Hereinkommen immer die gewohnte Ansicht.
+- Beim Einrichten: Möbel antippen, daneben stehen Turn, Colour und Store. Möbel stehen jetzt in vier Richtungen, Bilder, Fenster und Pinnwand gehen an alle vier Wände.
+- Technik: `03-roomview.js`, eigener kleiner Zeichner mit Tiefe pro Pixel, keine Bibliothek. Ruhig etwa 0,7 ms, beim Drehen etwa 5 ms pro Bild (Rechner). Die alten Sprites pro Drehung sind weg.
+- Annahmen: Möbel bewegen sich nur noch mit offener Farbrolle, sonst dreht der Finger. Besucher dürfen drehen. Bis man einmal selbst gedreht hat, schwingt das Zimmer beim Hereinkommen kurz ein, als Hinweis ohne Worte.
+
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
+## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
+- Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
+- Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
+- Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
+- Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
+## 25 Dec 2026, nachts: Geräte für den Traktor (live)
+- Andrés Wunsch "Equipment für den Traktor um neue Felder zu bestellen", Sisi: "Pls implement this", nach dem Bild "Yes" zu allen dreien. Auf dem Traktor ein Beet antippen: Reifes wird geerntet, Leeres gesät (Samen einmal wählen), das nächste Beet gepflügt. Eine Fahrt schafft zwei Beete nebeneinander, bis zu 12 Pflanzen in rund fünf Sekunden.
+- Annahmen: Geräte gratis wie der Traktor; ein neues Beet kostet wie bisher und wird erst am Ende der Fahrt bezahlt; reichen die Münzen nicht für alle Samen, sät er so viele wie möglich; es bleibt bei sechs Beeten.
+- Der Traktor darf jetzt über die Ränder der Beete rollen (nicht über Pflanzen), sonst kam er am Handy nicht zwischen den Beeten durch.
+
+## 25 Dec 2026, nachts: Salto von vorne und ganz hoch springen
+- Sisi: "Animation von Salto sieht nicht gut aus, mag Seitenprofil nicht, vielleicht Vorwärts/Rückwärtssalto". Man sieht die Figur jetzt von vorne: Gesicht, Kopf von oben, Rücken, Füße, wieder Gesicht. Vorwärts und rückwärts wechseln sich ab, die Arme sind ausgestreckt.
+- André wünschte sich: "Beim Trampolin ganz hoch springen, wenn man klickt, wenn man unten ist". Genau unten tippen = Hochsprung, dreimal hintereinander getroffen immer höher; oben ist dann Platz für einen doppelten Salto.
+- Annahmen: Wer in der Luft tippt, macht den Salto; auf einem Pferd (Zaubertrank) gibt es nur den hohen Sprung. Auf breiten, niedrigen Bildschirmen geht es nur so hoch, wie das Bild Platz hat.
+
 ## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
 - Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
 - Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.

@@ -1,4 +1,4 @@
-/*4aefe1af46*/
+/*bd8ab7fcb6*/
 
 
 
@@ -193,6 +193,7 @@ function whimTap(lx,ly){
 if(climb)return true;
 if(hamOn){if(onHam(lx,ly)){hamOff();return true;}if(!peerAt(lx,ly)){hamOff({x:lx,y:ly});return true;}return false;}
 if(ice&&Math.abs(lx-av.x)<9&&ly>av.y-30&&ly<av.y+3){iceBite();return true;}
+if(shovTap(lx,ly))return true;
 if(onHam(lx,ly)){goHam();return true;}
 if(onIceCart(lx,ly)){goIce();return true;}
 if(onScope(lx,ly)){goScope();return true;}

@@ -1,19 +1,19 @@
-/*7e94e8c368*/
+/*71bab72033*/
 
 
 
 
-const CV_FIRE={x:120,y:160},CV_HUT={x:166,y:138},CV_HUT2={x:58,y:128},CV_RACK={x:206,y:160},CV_TOOLS={x:88,y:142},CV_BONES={x:180,y:206},CV_SP=13;
+const CV_FIRE={x:120,y:160},CV_HUT={x:166,y:138},CV_HUT2={x:128,y:116},CV_RACK={x:206,y:160},CV_TOOLS={x:98,y:146},CV_BONES={x:180,y:206},CV_SP=13;
 const CV_LOGS=[[94,170],[146,172],[120,186]];
 const CV_FAM=[
-{k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#dfa868','#6b4430'],sleep:[74,190],
-way:[[94,178,40,'sit'],[52,162,24,'look'],[50,204,22,'look'],[80,184,12,'stand']],
+{k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#dfa868','#6b4430'],sleep:[92,206],
+way:[[94,178,40,'sit'],[96,208,24,'look'],[70,214,22,'look'],[100,198,12,'stand']],
 lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
 {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[164,184],
 way:[[146,180,34,'sit'],[176,190,26,'pick'],[150,222,26,'pick'],[106,206,10,'stand']],
 lines:['Bela holds up a berry. "Red one. Good."','Bela hums something very old.','"You. Garden. Grow things?" Bela looks impressed.','Bela shows you a flint, sharp as glass.','Bela smells the air. "Snow soon."']},
 {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[120,204],
-way:[[120,194,26,'sit','back'],[186,180,14,'play'],[78,200,14,'play'],[152,192,10,'stand']],
+way:[[120,194,26,'sit','back'],[186,180,14,'play'],[96,214,14,'play'],[152,192,10,'stand']],
 lines:['Kiko giggles and hides behind Bela.','Kiko draws a boar in the dirt with a stick.','"Again! Again!" Kiko spins round the fire.','Kiko gives you a smooth pebble, then wants it back.','Kiko copies the way you walk, very seriously.']}];
 
 function caveNight(){const h=((townNow()%TOWN_DAY)/TOWN_H);return h>=21||h<5;}
@@ -158,10 +158,10 @@ function caveBones(){const {x,y}=CV_BONES,K='#2a2430',B='#f6ead2',S='#d9c4a3';X.
 R(x-9,y-8,9,7,K);R(x-10,y-6,11,4,K);R(x-8,y-7,7,5,B);R(x-9,y-5,9,2,B);R(x-8,y-3,7,1,S);R(x-7,y-5,2,2,K);R(x-3,y-5,2,2,K);R(x-6,y-2,5,2,K);R(x-5,y-2,3,1,S);R(x-11,y-4,2,3,B);R(x+1,y-4,2,3,B);
 [0,4,8].forEach((d,i)=>{for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a-1,y-j-1,3,2,K);}for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a,y-j-1,1,1,j%3?B:S);}});}
 function caveLogDraw(i){const [x,y]=CV_LOGS[i];X.globalAlpha=.22;ell(x,y+1,11,2,'#10241a');X.globalAlpha=1;R(x-9,y-5,19,6,'#2a2430');R(x-8,y-4,17,4,'#8a5a36');R(x-8,y-4,17,1,'#bc966c');R(x-8,y-1,17,1,'#5a3420');R(x-4,y-3,4,1,'#6b4430');R(x+7,y-4,3,4,'#dab78c');R(x+8,y-3,1,2,'#a06c48');}
-function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t)},{y:CV_HUT.y,d:()=>caveTent(CV_HUT.x,CV_HUT.y,30)},{y:CV_HUT2.y,d:()=>caveTent(CV_HUT2.x,CV_HUT2.y,20,true)},{y:CV_RACK.y,d:caveRack},{y:CV_TOOLS.y,d:caveTools},{y:CV_BONES.y,d:caveBones}];
+function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t)},{y:CV_HUT.y,d:()=>caveTent(CV_HUT.x,CV_HUT.y,30)},{y:CV_HUT2.y,d:()=>caveTent(CV_HUT2.x,CV_HUT2.y,20,true)},{y:CV_RACK.y,d:caveRack},...(smBuilt()?[]:[{y:CV_TOOLS.y,d:caveTools}]),{y:CV_BONES.y,d:caveBones}];
 CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveLogDraw(i)}));
 caveAll().forEach(st=>L.push({y:st.y+(st.act==='sit'||st.act==='sleep'?1:0),d:()=>caveFig(st,t,nb)}));return L;}
-function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<17||[[CV_HUT,-24,28],[CV_HUT2,-18,16],[CV_RACK,-16,16],[CV_TOOLS,-7,8],[CV_BONES,-11,14]].some(([o,a,b])=>x>o.x+a&&x<o.x+b&&y>o.y-4&&y<o.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<10&&Math.abs(y-ly+1)<2);}
+function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<17||[[CV_HUT,-24,28],[CV_HUT2,-18,16],[CV_RACK,-16,16],...(smBuilt()?[]:[[CV_TOOLS,-7,8]]),[CV_BONES,-11,14]].some(([o,a,b])=>x>o.x+a&&x<o.x+b&&y>o.y-4&&y<o.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<10&&Math.abs(y-ly+1)<2);}
 
 let caveSays={};
 function caveFigAt(lx,ly){return caveAll().filter(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?18:28)&&ly<=st.y+3).sort((a,b)=>b.y-a.y)[0];}
@@ -204,7 +204,7 @@ window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r
 
 
 
-const ELF_SPOTS=[[64,634],[170,630],[116,592],[70,556],[190,470],[160,410],[130,330],[126,262],[60,190],[182,190]];
+const ELF_SPOTS=[[64,634],[170,630],[116,592],[70,556],[190,470],[160,410],[130,330],[126,262],[98,232],[182,190]];
 const ELF_MAP=['....k....','...kgk...','..kgGgk..','.kgggggk.','kgkssskgk','sksesesks','.ksssssk.','..kkkkk..','.ktttttk.','kstttttsk','.ktttttk.','..kbkbk..','..kk.kk..'];
 const ELF_LINES=['The elf giggles and waves.','A tiny bow, then a wink.','It whispers something to a leaf.','It holds a finger to its lips: shh.','It points at the tallest tree and smiles.'];
 const elfGone={};

@@ -20,7 +20,7 @@ function updateCat(dt){
 }
 function drawCat(t){
   const x=Math.round(cat.x),y=Math.round(cat.y),B='#8d929c',D='#5f646e',L='#c3c8d0',P='#f2a0b0',E='#7ddc6a';
-  g.fillStyle='rgba(40,80,40,.25)';g.fillRect(x-5,y,10,1);g.fillRect(x-4,y+1,8,1);
+  R(x-5,y,10,1,'rgba(40,80,40,.25)');R(x-4,y+1,8,1,'rgba(40,80,40,.25)');
   if(cat.moving){
     const f=cat.face,ox=x-6,oy=y-8,fr=Math.floor(t*10)%2;
     const r=(a,b,w,h,c)=>R(f>0?ox+a:ox+(12-a-w),oy+b,w,h,c);
@@ -256,7 +256,8 @@ function gardenDown(e){
     tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
-    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
+    if(fldHold(lx0,ly0))return;
+    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
   if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -275,6 +276,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;   /* the pool's duck: Duck Dive (10-dive.js) */
   if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
@@ -285,6 +287,7 @@ function gardenDown(e){
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(digTap(lx,ly))return;   /* the shovel's dig spot (03-barn.js) */
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
+  if(rdPondTap(lx,ly))return;   /* the duckling on the pond (10-ride.js) */
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
