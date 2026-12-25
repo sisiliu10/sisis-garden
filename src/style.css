@@ -2295,3 +2295,8 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 #arcM.full .arcboard li{background:#f6ead2;color:#2a2430;font-size:16px}#arcM.full .arcboard li b{color:#2a2430}
 #arcM.full .arcboard li.me{outline:0;background:#f2d16b}#arcM.full .arcboard li.live{background:#b8e0a8}#arcM.full .arcboard li.live b{color:#2a2430}
 body:has(#arcM.full.show) .coinpop{display:none}   /* the card already says how many coins */
+/* Office Crush (10-crush.js): the words over the scene */
+.crsay{position:absolute;left:0;right:0;z-index:1;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;color:#fffdf7;
+  text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 6px #2a2430}
+.crsay.bad{color:#e8506c}.crsay.love{color:#ffd23f}.crsay.in{animation:arcpop .18s steps(3)}
+#arcM:not([data-st=play]) .crsay{display:none}
