@@ -1,4 +1,4 @@
-/*49f3406911*/
+/*04ac21360a*/
 
 
 const SHOP=[
@@ -864,6 +864,7 @@ window.__big={at:id=>bigOff(id).slice(),anchor:id=>bigAnchor(id).slice(),screen:
 
 
 const VB_HOLD=380;
+const VB_BED=900;
 function cleanVb(o){const r={};if(!o||typeof o!=='object')return r;for(let k=0;k<6;k++){const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-300,300)),Math.round(clamp(+p[1],-500,500))];}return r;}
 let vbBase=null,vbDrag=null,vbOver=null;
 let vbAuto={key:'',k:-1,o:[0,0]};
@@ -902,13 +903,14 @@ function vbDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary||vgPull)re
 const k=vbAt(x,y);if(k<0)return;const o=(wallet().vb||{})[k]||[0,0];
 vbDrag={pid:e.pointerId,k,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,o0:o.slice(),dx:o[0],dy:o[1],on:false,land:null,lk:''};
 const d=vbDrag;d.tm=setTimeout(()=>{if(vbDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||scene!=='garden')return;
-d.on=true;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(er){}d.land=[d.dx,d.dy];sqHit('vb'+k,1);},VB_HOLD);}
+d.on=true;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(er){}d.land=[d.dx,d.dy];sqHit('vb'+k,1);},VB_BED);}
 cvs.addEventListener('pointermove',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;d.lx=e.clientX;d.ly=e.clientY;
 if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);vbDrag=null;}return;}
 const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);
 if(Math.abs(nx-d.dx)+Math.abs(ny-d.dy)>=10)try{Sfx.tick(.2);}catch(er){}
 d.dx=nx;d.dy=ny;const key=nx+','+ny;if(key!==d.lk){d.lk=key;d.land=vbNear(d.k,nx,ny);}});
 cvs.addEventListener('pointerup',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);vbDrag=null;if(!d.on)return;
+if(Math.hypot(d.dx-d.o0[0],d.dy-d.o0[1])<4)return;
 const p=vbNear(d.k,d.dx,d.dy),w=wallet();
 if(p){w.vb=w.vb||{};w.vb[d.k]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');const b=vbBase[d.k];
 for(let i=0;i<8;i++)spawn({kind:'puff',x:b[0]+p[0]+Math.random()*VBW,y:b[1]+p[1]+VBH,vy:-5,life:.4});
@@ -920,7 +922,7 @@ const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#e8506c',l=ok?'#7dc46c':'#e8506c',
 g.globalAlpha=.25;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
 if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
 window.__vb={at:k=>vbOff(k).slice(),rect:k=>{const b=VBEDS[k];return [b.x0,b.y0,b.x1,b.y1];},free:(k,dx,dy)=>vbFree(k,dx,dy),
-screen:k=>{const b=VBEDS[k];return window.__garden((b.x0+b.x1)/2,(b.y0+b.y1)/2);},hold:VB_HOLD};
+screen:k=>{const b=VBEDS[k];return window.__garden((b.x0+b.x1)/2,(b.y0+b.y1)/2);},hold:VB_BED};
 function arrMarks(t){if(scene==='garden'&&bigDrag&&bigDrag.on!==false)return bigMarks();if(scene==='garden'&&vbDrag&&vbDrag.on)return vbMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
 if(decoDrag&&decoDrag.moved&&arr.hold&&!binEl.classList.contains('hot')){const h=arr.hold,sp=decoSpots(h.id)[h.i];
 if(sp){const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;L.push({y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}});}}
