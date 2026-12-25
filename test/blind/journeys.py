@@ -1117,7 +1117,7 @@ def twofold(pw, chk, device):
         c.close()
 
 
-# --- Honey Maze: our own bee maze cabinet beside the photo booth (Sisi, 16 Dec 2026) ----------
+# --- Honey Maze: the whole screen is a hedge maze, new every time (Sisi, 25 Dec 2026) ----------
 def honey_maze(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     H = lambda: pg.evaluate("()=>window.__hive()")
@@ -1126,17 +1126,24 @@ def honey_maze(pw, chk, device):
         chk("the arcade has a Honey Maze cabinet", goto_arcade(c) and "hive" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
         c.point(*pg.evaluate("()=>window.__arcSpot('hive')"))
         chk(("tap" if c.mobile else "click") + " the honey cabinet: you walk over and the game opens", wait_text_fn(pg, lambda: H()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
-        bb = pg.locator("#arcCv").bounding_box(); cx, cy = bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
-        c.point(cx, cy)
-        chk("a tap on the screen starts a round", wait_text_fn(pg, lambda: H()["st"] == "play", 3000), str(H()))
-        d0 = H()["dots"]; pg.wait_for_timeout(700)
-        if c.mobile:   # a swipe to the left
-            pg.mouse.move(cx, cy); pg.mouse.down(); pg.mouse.move(cx - 30, cy, steps=4); pg.mouse.move(cx - 60, cy, steps=4); pg.mouse.up()
-        else: pg.keyboard.press("ArrowLeft")
-        chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee: it flies left and gathers pollen", wait_text_fn(pg, lambda: H()["bee"][0] < 8 and H()["dots"] < d0, 3000), str(H()))
-        chk("three hearts at most, the round keeps going", H()["lives"] <= 3 and H()["st"] == "play")
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        chk("Escape closes the cabinet", not seen(pg.locator("#arcM")))
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
+        chk("Fly starts a round with three hearts", wait_text_fn(pg, lambda: H()["st"] == "play" and H()["lives"] == 3, 3000), str(H()))
+        pg.wait_for_timeout(900); d0, b0 = H()["dots"], H()["bee"]; way = H()["ways"][0]; dx, dy = dict(l=(-1, 0), r=(1, 0), u=(0, -1), d=(0, 1))[way]
+        if c.mobile:   # a swipe toward an open path
+            x, y = vp["width"] / 2, vp["height"] / 2
+            pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx * 30, y + dy * 30, steps=4); pg.mouse.move(x + dx * 60, y + dy * 60, steps=4); pg.mouse.up()
+        else: pg.keyboard.press(dict(l="ArrowLeft", r="ArrowRight", u="ArrowUp", d="ArrowDown")[way])
+        chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee, it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
+        pg.evaluate("()=>window.__hiveDo('baby')")
+        chk("a lost little bee follows you", wait_text_fn(pg, lambda: H()["kids"] == 1, 3000), str(H()))
+        pg.evaluate("()=>window.__hiveDo('wasp')")
+        chk("a wasp takes the little bee, not a heart", wait_text_fn(pg, lambda: H()["kids"] == 0, 2000) and H()["lives"] == 3, str(H()))
+        pg.evaluate("()=>window.__hiveDo('last')")
+        chk("all pollen gathered: the next garden", wait_text_fn(pg, lambda: H()["lv"] == 2 and H()["dots"] > 20, 8000), str(H()))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")))
     finally:
         c.close()
 
@@ -1165,12 +1172,60 @@ def bee_flight(pw, chk, device):
         chk("the tenth drop fills the jar: the honey rush starts", wait_text_fn(pg, lambda: B()["rush"] > 0, 1500), str(B()))
         pg.wait_for_timeout(3000)
         chk("in the rush nothing stops the bee, flowers count two", B()["ph"] == "fly" and B()["score"] > B()["n"] > 0, str(B()))
+        for _ in range(60):   # keep it in the air until the rush is over
+            if B()["rush"] == 0: break
+            if B()["y"] > B()["h"] * .55:
+                if c.mobile: pg.touchscreen.tap(vp["width"] / 2, vp["height"] * .6)
+                else: pg.keyboard.press("Space")
+            pg.wait_for_timeout(80)
+        chk("the rush ends with the bee still flying", B()["rush"] == 0 and B()["ph"] == "fly", str(B()))
+        pg.evaluate("()=>window.__beeWall()")
+        chk("without the rush, flying into a flower ends the round", wait_text_fn(pg, lambda: B()["ph"] == "fall", 1500), str(B()))
         chk("letting go: it falls, and the card says Again", wait_text_fn(pg, lambda: B()["st"] == "over", 12000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(B()))
         chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(B()["score"]))
         pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
         chk("Again starts at zero", wait_text_fn(pg, lambda: B()["st"] == "play" and B()["score"] == 0, 3000))
         c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
         chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
+# --- Office Crush: a week at the office on the whole screen (Sisi, 25 Dec 2026) ----------
+def office_crush(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    C = lambda o=None: pg.evaluate("o=>window.__crush(o)", o)
+    vp = pg.viewport_size
+    def hold(on):
+        if c.mobile: pg.locator("#arcCv").dispatch_event("pointerdown" if on else "pointerup", {"clientX": vp["width"] / 2, "clientY": vp["height"] * .8, "bubbles": True})
+        else: (pg.keyboard.down if on else pg.keyboard.up)("Space")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the view follows you, let it settle
+        c.point(*pg.evaluate("()=>window.__arcSpot('crush')"))
+        chk(("tap" if c.mobile else "click") + " the Office Crush machine: the game opens", wait_text_fn(pg, lambda: C()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box()
+        chk("the office fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        pg.wait_for_timeout(1100); c.press(pg.locator("#arcGo"))
+        chk("Kiss starts Monday with three hearts", wait_text_fn(pg, lambda: C()["st"] == "play", 3000) and C()["say"] == "Monday" and C()["lives"] == 3, str(C()))
+        C({"boss": {"st": "phone", "tt": 30}}); pg.wait_for_timeout(1700)
+        chk("the first time a word tells you what to do", C()["say"] == "Hold to kiss!", str(C()))
+        hold(True); pg.wait_for_timeout(1500)
+        chk("holding: they kiss, points come", C()["score"] > 0 and C()["love"] > 5, str(C()))
+        C({"love": 97}); chk("a full meter: Love Rush", wait_text_fn(pg, lambda: C()["rush"] > 0, 2500), str(C()))
+        C({"boss": {"st": "watch", "tt": 9}}); pg.wait_for_timeout(500)
+        chk("in the rush nobody minds", C()["lives"] == 3 and C()["lean"] == 1, str(C()))
+        C({"rush": 0, "love": 50, "boss": {"st": "watch", "tt": 9}})
+        chk("seen by the boss: one heart gone, the round goes on", wait_text_fn(pg, lambda: C()["lives"] == 2, 2000) and C()["st"] == "play", str(C()))
+        hold(False); pg.wait_for_timeout(1500); n = C()["lives"]
+        C({"boss": {"st": "watch", "tt": 5}}); pg.wait_for_timeout(500)
+        chk("letting go: back to work, nobody catches you", C()["lives"] == n and C()["lean"] == 0, str(C()))
+        C({"dt": 21.9}); chk("after five o'clock comes Tuesday", wait_text_fn(pg, lambda: C()["day"] == 1, 2500), str(C()))
+        C({"lives": 1, "grace": 0, "boss": {"st": "watch", "tt": 30}}); hold(True)
+        chk("the last heart: the card says Again", wait_text_fn(pg, lambda: C()["st"] == "over", 6000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(C()))
+        hold(False); chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(C()["score"]))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")))
     finally:
         c.close()
 
@@ -2107,6 +2162,8 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("D office crush", office_crush, DESKTOP),
+    ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
