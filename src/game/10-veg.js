@@ -1126,6 +1126,7 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
   if(kind==='wave'){I(3,2,1,4,'#f0c8a0');I(5,1,1,5,'#f0c8a0');I(7,1,1,5,'#f0c8a0');I(9,2,1,4,'#f0c8a0');I(2,5,1,2,'#f0c8a0');I(3,5,7,3,'#f0c8a0');I(4,8,5,1,'#d9a57a');I(8,5,2,3,'#d9a57a');}
   else if(kind==='water'){I(6,2,1,1,'#5b9bd5');I(5,3,3,2,'#5b9bd5');I(4,5,5,3,'#5b9bd5');I(5,8,3,1,'#3f6fae');I(5,5,1,2,'#9fd4e8');}
+  else if(kind==='dive'){I(4,1,5,2,'#f4a7b9');I(3,2,7,2,'#eba3bb');I(5,2,3,1,'#ffd23f');I(6,4,1,5,'#4f9e43');I(3,6,3,1,'#7dc46c');I(7,5,3,1,'#7dc46c');}   /* the giant flower (10-dive.js) */
   else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c9925e');I(4,6,5,1,'#6d7a8a');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9fb0bd');}   /* a little shovel */
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c9925e');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#e6d0a8');I(6,6,1,1,'#e6d0a8');I(8,6,1,1,'#e6d0a8');}}

@@ -1,4 +1,4 @@
-/*3ddbde0b24*/
+/*010fce8a81*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -272,6 +272,7 @@ if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='re
 if(moving){av.run=false;placeAt(lx,ly);return;}
 if(passOf){hopOff();return;}
 if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;
 if(pbTap(lx,ly))return;
 if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}
 if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}

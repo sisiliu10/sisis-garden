@@ -666,7 +666,7 @@ const BIG_FIX={
   ws:{a:()=>[WS.x,WS.y],s:(x,y)=>{WS.x=x;WS.y=y;},f:[-34,-4,34,3],hit:(x,y)=>onSeesaw(x,y),busy:()=>wsSeat!==null},
   pool:{a:()=>[POOL.x0,POOL.y0],s:(x,y)=>{const w=POOL.x1-POOL.x0,h=POOL.y1-POOL.y0,bx=BOARD.x0-POOL.x0,bw=BOARD.x1-BOARD.x0,by=BOARD.y-POOL.y0;
     POOL.x0=x;POOL.y0=y;POOL.x1=x+w;POOL.y1=y+h;BOARD.x0=x+bx;BOARD.x1=x+bx+bw;BOARD.y=y+by;},f:[-8,-8,74,44],
-    hit:(x,y)=>x>POOL.x0-7&&x<BOARD.x1+1&&y>POOL.y0-8&&y<POOL.y1+7,busy:()=>!!(av.swim||av.jump)||onIce(av.x,av.y)},
+    hit:(x,y)=>x>POOL.x0-7&&x<BOARD.x1+1&&y>POOL.y0-8&&y<POOL.y1+7,busy:()=>!!(av.swim||av.jump)||onIce(av.x,av.y)||dvOn()},
   slide:{a:()=>[SL.x,SL.y],s:(x,y)=>{SL.x=x;SL.y=y;},f:[-28,-6,34,3],hit:(x,y)=>onSlide(x,y),busy:()=>!!slide},
   mail:{a:()=>[MAILBOX.x,MAILBOX.y],s:(x,y)=>{MAILBOX.x=x;MAILBOX.y=y;},f:[-8,-4,11,2],hit:(x,y)=>mailboxAt(x,y)},
   comp:{a:()=>[COMP.x,COMP.y],s:(x,y)=>{COMP.x=x;COMP.y=y;},f:[-14,-6,19,2],hit:(x,y)=>x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-24&&y<COMP.y+2},

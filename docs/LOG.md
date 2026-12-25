@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
 ## 25 Dec 2026, nachts: Salto auf dem Trampolin
 - Sisi: "Man sollte auch auf dem Trampolin ein salto machen können". Beim Hüpfen noch einmal auf das Trampolin oder die eigene Figur tippen (Computer: Leertaste): Knie anziehen, einmal rundherum, Arme hoch bei der Landung. Mehrmals tippen = ein Salto nach dem anderen.
 - Freunde im selben Garten sehen ihn ruckelfrei, weil ihr Spiel ihn selbst abspielt. Geht mit jedem Outfit und jedem Zaubertrank.
