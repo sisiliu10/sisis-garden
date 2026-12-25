@@ -104,7 +104,7 @@ function drawArCart(){const {x,y}=AR_CART;   // popcorn
   [[2,8],[6,6],[9,8],[13,7],[8,10],[15,9],[4,10],[11,5]].forEach(([a,b])=>R(x-9+a,y-26+b,2,1,b%2?'#ffd23f':'#fffdf7'));R(x-8,y-25,1,5,'#fffdf7');
   R(x-12,y-15,24,11,'#2a2430');R(x-11,y-14,22,9,'#e8506c');R(x-11,y-14,22,2,'#ffd23f');R(x-7,y-10,14,3,'#fffdf7');
   [x-7,x+6].forEach(a=>{R(a-3,y-6,7,6,'#2a2430');R(a-2,y-7,5,8,'#2a2430');R(a-1,y-5,3,4,'#dfa868');R(a,y-4,1,2,'#fffdf7');});}
-/* sky, hills, tent, meadow, sand, lights and bushes: painted once per screen size */
+/* sky, hills, tent, meadow, flowers, lights and bushes: painted once per screen size */
 let arSkyCv=null,arSkyKey='';
 function arBack(){const key=[W,H,S,ARH].join();if(key===arSkyKey)return arSkyCv;arSkyKey=key;const T=arTopRY()+2,L=-RX-1,Q=W-RX+1,B=Math.max(ARH,H)+60;
   const c=arSkyCv=document.createElement('canvas');c.width=Q-L;c.height=B+T;const keep=X;X=c.getContext('2d');X.translate(-L,T);
@@ -116,13 +116,15 @@ function arBack(){const key=[W,H,S,ARH].join();if(key===arSkyKey)return arSkyCv;
   for(let j=0;j<34;j++){const w=j<16?Math.round(2+j*j*.09):25-Math.round((j-16)*.06);for(let i=-w;i<w;i++)R(tx+i,-16+j,1,1,j===16||j===17?'#ffd23f':Math.floor((i/w+1)*3.5)%2?'#e8506c':'#f6ead2');}
   R(tx,-26,1,10,'#8a5a36');R(tx+1,-26,6,3,'#ffd23f');
   for(let x=L;x<Q;x++){const a=Math.round(9+5*Math.sin(x*.035)+3*Math.sin(x*.09+1)),b=Math.round(4+3*Math.sin(x*.06+2));R(x,AR_HZ-a,1,a,'#6f9474');R(x,AR_HZ-b,1,b,'#5f9a50');}
-  const GD='#6fae68',SA='#e2cda6',SD='#caa476',SF='#c49c6c'; /*palette:off*/   /* tufts and shade on the grass, sand, its edge, a machine's foot */
+  const GD='#6fae68'; /*palette:off*/   /* tufts and shade on the grass */
   R(L,AR_HZ,Q-L,B-AR_HZ,'#84c07a'); /*palette:off*/
   const q=rng(7),tall=Math.round((Q-L)*(B-AR_HZ)/800);
   for(let i=0;i<tall;i++){const x=Math.round(L+q()*(Q-L)),y=Math.round(AR_HZ+6+q()*(B-AR_HZ-8));R(x,y,1,2,GD);R(x+2,y+1,1,1,GD);}
   E(42,53,38,5,GD);E(189,57,24,4,GD);E(140,60,7,2,GD);
-  /* every machine on its own patch of sand */
-  AR_M.forEach(m=>{E(m.x,m.y+5,33,12,GD);E(m.x,m.y+4,33,12,SD);E(m.x,m.y+3,33,12,SA);E(m.x,m.y-1,29,7,'#f6ead2');E(m.x,m.y+4,31,9,SA);E(m.x,m.y,21,3,SF);});
+  /* every machine stands right in the grass: a soft shade and a few flowers left and right of its foot */
+  AR_M.forEach((m,i)=>{E(m.x+1,m.y,24,4,GD);E(m.x+1,m.y,20,3,'#5f9a50');const fq=rng(i*9+3),FL=[['#fffdf7','#ffd23f'],['#f4a7b9','#ffd23f'],['#ffd23f','#f2a03a'],['#c9a6e8','#fffdf7']];
+    [-27,-23,-20,20,24,28].forEach((d,k)=>{const x=m.x+d,y=m.y-3+Math.round(fq()*5)-(Math.abs(d)>25?1:0),[pe,mi]=FL[(k+i)%4];
+      R(x,y-5,1,6,'#4f9e43');R(x-1,y-1,1,2,'#4f9e43');R(x+1,y-2,1,2,'#4f9e43');R(x-1,y-7,3,3,pe);R(x,y-8,1,5,pe);R(x-2,y-6,5,1,pe);R(x,y-6,1,1,mi);});});
   for(let i=0;i<tall/3;i++){const x=Math.round(L+4+q()*(Q-L-8)),y=Math.round(74+q()*(B-90)),col=['#fffdf7','#f4a7b9','#ffd23f','#c9a6e8'][i%4];
     if(AR_M.some(m=>Math.abs(x-m.x)<36&&y>m.y-52&&y<m.y+19)||x>-160&&x<RW+160&&(x<-16||x>RW+16)&&RX>60)continue;
     R(x,y+1,1,2,GD);R(x-1,y,3,1,col);R(x,y-1,1,3,col);R(x,y,1,1,col==='#ffd23f'?'#f2a03a':'#ffd23f');}
