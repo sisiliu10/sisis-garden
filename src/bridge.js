@@ -310,7 +310,7 @@
     const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: now })];
     for (const u in best) { const { k, m, full } = best[u]; let p;
       if (full) { const lv = live[k]; p = lv && lv.at > (m.at || 0) ? Object.assign({}, m.p || {}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {}); }
-      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null }; // elsewhere in the game: only where they are
+      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null }; // elsewhere in the game: only where they are
       out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: now })); }
     for (const k in live) if (!rs[k] && now - live[k].at > 10000) delete live[k];
     snap = Object.freeze(out);
@@ -318,11 +318,13 @@
   function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
 
   // ---- lobby: who is online, and where ----
-  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null }; }
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart() }; }
+  // which part of a garden I am in (café, forest, cottage), so a friend elsewhere sees where I am (12-where.js, 25 Dec 2026)
+  function lobbyPart() { return mine.s !== 'h' || !/^g-/.test(mine.g || '') ? null : mine.hr === 5 ? 'c' : mine.hr === 4 ? 'f' : 'h'; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
     lobSent = sig; lobT = performance.now(); const c = lob;
