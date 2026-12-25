@@ -9,6 +9,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
 - Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
 - Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
 ## 25 Dec 2026, nachts: neue Post sehen, und das Rotkehlchen beim Freund
 - Sisi: "Wenn ich Post bekomme will ich über meinem Briefkasten irgendwas sehen was mich darauf hinweist subtly". Ein kleiner Umschlag mit Herz schwebt über dem Briefkasten, bis alles gelesen ist (vorher nur Fähnchen und ein Eckchen Papier).
 - Sisi: "Ich will es auch sehen während er eins bekommen in seinem garten". Wer einen Freund besucht, sieht dessen Rotkehlchen landen, warten und wegfliegen, wenn es um einen selbst geht. Antippen kann es nur der Besitzer.
