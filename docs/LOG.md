@@ -9,6 +9,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
 
+## 25 Dec 2026, nachts: Login-Fenster aufgeräumt (live)
+- Sisi: "Improve", dazu Andrés Nachricht "Bekomme keinen Login Code" (web.de) und "Das auch komisch".
+- Beim Code steht kein "Continue with Apple" mehr zwischen Text und Feldern (`askCode` blendet `#gAlt` aus; der Knopf bleibt auf der ersten Seite). Nach "Resend" steht die Adresse weiter da. Sisi: "Warum unbekannt", "Das ist weird": der deutsche Ordnername ist raus, für alle steht da "Check your spam folder."
+- Sisi: "Continue with apple besser alignen": Feld und Knöpfe sind gleich hoch, alle Knöpfe haben dieselben Pixelecken, "or" hat oben und unten gleich viel Luft (in der App klebte es am Feld, und der weiße Knopf hatte offene Ecken).
+- Ging keine Mail raus, sagt das Fenster es: "No mail yet", "No email went out.". Der blaue Balken schneidet "waiting." nicht mehr ab.
+- "New code sent!" kommt nur, wenn Supabase die Mail angenommen hat. Ob sie bei web.de ankam, zeigt nur das Resend-Log (von hier nicht erreichbar).
+- Annahme, ungeprüft: "Continue with Apple" im Browser braucht in Supabase eine Services ID mit Secret; eingetragen ist laut Notizen nur die App.
+
 ## 25 Dec 2026, abends: Honey Maze steuert sich flüssiger (live)
 - Sisi: "navigation beo honey maze noch holprig". Gemessen: Wer nur 30 ms nach einer Ecke wischte, flog immer vorbei. Jetzt zählt das Abbiegen bis gut eine Zehntelsekunde danach, zu frühes Wischen wird gemerkt.
 - Die Biene fliegt Ecken rund, gleitet in feineren Schritten (vorher sprang sie mal 1, mal 2 Spielpixel pro Bild), man kann den Finger liegen lassen und einfach weiterwischen, gehaltene Pfeiltasten zählen an jeder Ecke.
