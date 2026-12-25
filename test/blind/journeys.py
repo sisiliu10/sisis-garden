@@ -1192,6 +1192,40 @@ def bee_flight(pw, chk, device):
         c.close()
 
 
+# --- Rain Catch: your avatar with a pail, the whole screen (Sisi, 25 Dec 2026) ----------
+def rain_catch(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    N = lambda: pg.evaluate("()=>window.__rain()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        goto_arcade(c); pg.wait_for_timeout(900)   # the hall's view glides into place first
+        c.point(*pg.evaluate("()=>window.__arcSpot('rain')"))
+        chk(("tap" if c.mobile else "click") + " the rain machine: the game opens", wait_text_fn(pg, lambda: N()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        c.press(pg.locator("#arcGo"))
+        chk("Start starts a round, only the points stay", wait_text_fn(pg, lambda: N()["st"] == "play", 3000) and seen(pg.locator("#arcNum")) and not seen(pg.locator("#arcGo")))
+        w = N()["w"]
+        if c.mobile: pg.mouse.move(vp["width"] * .5, vp["height"] * .8); pg.mouse.down(); pg.mouse.move(vp["width"] * .8, vp["height"] * .8, steps=4); pg.mouse.up()
+        else: pg.mouse.move(vp["width"] * .8, vp["height"] * .5, steps=4)
+        chk("you stand exactly under the " + ("finger" if c.mobile else "mouse"), wait_text_fn(pg, lambda: abs(N()["x"] - w * .8) < 3, 1500), str(N()))
+        s0 = N()["score"]; pg.evaluate("()=>window.__rainDrop('b')")
+        chk("a drop in the pail counts", wait_text_fn(pg, lambda: N()["score"] > s0 and N()["fill"] > 0, 1500), str(N()))
+        l0 = N()["lives"]; pg.evaluate("()=>window.__rainDrop('i')")
+        chk("hail in the pail costs a heart", wait_text_fn(pg, lambda: N()["lives"] < l0, 1500), str(N()))
+        pg.evaluate("()=>{window.__rainFill();window.__rainDrop('b')}")
+        chk("the full pail brings the sun and the rainbow drops", wait_text_fn(pg, lambda: N()["rush"] > 0 and any(d[2] == "r" for d in N()["drops"]), 2500), str(N()))
+        chk("missing them costs nothing, then the next shower comes", wait_text_fn(pg, lambda: N()["pails"] == 1 and N()["rush"] == 0, 9000) and N()["ph"] == "play", str(N()))
+        chk("no more catching: hearts run out, the card says Again", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__rainDrop('i')") or True) and N()["st"] == "over", 12000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(N()))
+        chk("the card shows the points", pg.locator("#arcMsg .bn").inner_text() == str(N()["score"]))
+        pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
+        chk("Again starts at zero", wait_text_fn(pg, lambda: N()["st"] == "play" and N()["score"] == 0, 3000))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("the x leads back to the hall", not seen(pg.locator("#arcM")) and pg.evaluate("()=>window.__arcRoom()") is not None)
+    finally:
+        c.close()
+
+
 # --- Office Crush: a week at the office on the whole screen (Sisi, 25 Dec 2026) ----------
 def office_crush(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -2155,6 +2189,8 @@ JOURNEYS = [
     # ("P burgermeister", burgermeister, PHONE),
     ("D bee flight", bee_flight, DESKTOP),
     ("P bee flight", bee_flight, PHONE),
+    ("D rain catch", rain_catch, DESKTOP),
+    ("P rain catch", rain_catch, PHONE),
     ("D office crush", office_crush, DESKTOP),
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
