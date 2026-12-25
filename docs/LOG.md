@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, vormittags: Office Crush auf dem ganzen Bildschirm
+- Sisi: "same for office crush" (ganzer Bildschirm, "should be more fun to play"). Das Büro ist neu gemalt und füllt Handy und Computer; auf dem Handy sitzt der Chef oben, ihr unten.
+- Neu: eine Arbeitswoche statt eines Tages. Montag nur der Chef, Dienstag die Praktikantin, Mittwoch die Katze (verrät nichts, zählt doppelt) und der Chef tut nur so, Donnerstag Stromausfall mit Taschenlampe, Freitag Rundgang; danach schneller. Drei Herzen statt sofort vorbei, volle Herzleiste = Love Rush (5 s, das ganze Büro ist verliebt), "Phew!" für Loslassen im letzten Moment.
+- Annahmen: alte Rekorde bleiben stehen (die neue Runde bringt mehr Punkte). Münzen wie vorher.
+
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
 - Neu: Knospen gehen auf, wenn man vorbeifliegt (+1), alle zehn Blumen wechselt die Tageszeit, beim Anstoßen purzelt die Biene ins Gras, danach eine Karte mit Punkten, Rekord, Freunden und "Again".
