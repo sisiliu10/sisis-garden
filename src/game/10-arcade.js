@@ -101,7 +101,7 @@ let arcK=null,arcG=null,arcState='idle',arcScore=0,arcLast=0,arcPresT=0;
 function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now-arcPresT<400)return;arcPresT=now;
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
-  arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
+  arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';arcM.dataset.g=k;   // which game, for its own styles
   arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFull();arcStage();arcFit();arcG.reset();
   arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';arcBoard.className='arcboard';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
   arcDraw();arcBoardPaint();
