@@ -1,4 +1,4 @@
-/*709c92832b*/
+/*9403d371a0*/
 
 
 
@@ -148,7 +148,7 @@ return c;}
 
 function wmRose(){return [WP.w-WP.l-29,WP.h-WP.t-36];}
 
-function wmFold(x){const p=WP.w/WP.folds,k=(x/p)%2;return Math.floor(WM_ZIG*(k<1?k:2-k)+.25);}
+function wmFold(x){const p=WP.w/WP.folds,k=(x/p)%2;return Math.floor(WM_ZIG*(k<1?k:2-k)+.1);}
 
 function wmSheet(){
 const mk=()=>{const c=document.createElement('canvas');c.width=WP.w;c.height=WP.h;return c;},keep=X,W=WP.w,B=WP.h-WM_ZIG-4;
