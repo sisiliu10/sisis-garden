@@ -12,17 +12,18 @@ document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefaul
   sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
   logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
 /* a spot in a place, in CSS px on the page (without the slide while you type, `chatShift`) */
-function scrXY(sc,x,y){return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
+/* up = game pixels above that spot (a head, a bubble): never part of y, the living room can be turned */
+function scrXY(sc,x,y,up){if(sc==='house')[x,y]=rmEye(x,y);y-=up||0;return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
 function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
-  const toS=(x,y)=>scrXY(sc,x,y);
-  const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
-  const myLift=deskSit?0:potLift(myPot());
-  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t,lift:myLift});
+  const toS=(x,y,up)=>scrXY(sc,x,y,up);
+  /* sitting at the desk: the bubble goes above the computer, not over the chair */
+  const myLift=deskSit&&sc==='house'?34:potLift(myPot());
+  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:av.y,t:mySay.t,lift:myLift});
   else if(fishSay&&fishSay.until>now&&(sc==='garden'||sc==='house'&&hroom===4)) items.push({id:'me',x:av.x,y:av.y-(av.kh||0)-(fish&&fish.ph==='show'?22:0),t:fishSay.t});
-  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true,lift:myLift});
-  livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y,lift=p.dk?0:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
+  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:av.y,ty:true,lift:myLift});
+  livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.y,lift=p.dk?34:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
   if(sc==='garden')porchBubbles(items);   /* the neighbour on your porch bench */
   if(sc==='house'&&hroom===5)cafeBubbles(items);   // Ida, when she takes your order
   if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');   // the residents speak
@@ -33,7 +34,7 @@ function drawBubbles(){
     if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     // anchored at its bottom centre, on whole pixels (a -50% transform would leave half pixels and blur the text)
-    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh+chatShift);
+    const [x,y]=toS(it.x,it.y,(it.id==='me'?30:36)+(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh+chatShift);
     // the box is kept on screen, the tail stays above whoever speaks (Vera, 8 Dec 2026: it pointed at a plant)
     el.style.setProperty('--tx',Math.round(clamp(x-lx,12,el._ow-12))+'px');
     // never on top of the little prompt bubble: a speech bubble moves up above it (at least 4 game pixels apart)
@@ -90,6 +91,7 @@ function update(dt,t){
     updateCat(dt);return updateRest(dt,t);}
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
+  if((dx||dy)&&scene==='house'&&hroom===0)[dx,dy]=rmKeys(dx,dy);
   if(av.water>0){dx=dy=0;}
   else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}}/* at the end of the way: stand still (waypoints keep the pace) */else{dx=tx/dd;dy=ty/dd;}}
   const len=Math.hypot(dx,dy); av.moving=false;
