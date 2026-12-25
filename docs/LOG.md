@@ -5,7 +5,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: der Greifautomat füllt den ganzen Bildschirm
+## 25 Dec 2026, abends: der Greifautomat füllt den ganzen Bildschirm (live)
 - Sisi: "claw machine in arcade auch auf ganzen display stretchen". Man steht direkt vor der Scheibe des Automaten aus der Halle: gestreifte Markise, Regal mit der eigenen Sammlung, ein großer Haufen Plüschtiere, große Knöpfe auf der Theke.
 - Neu dabei: die Tiere rutschen und purzeln, wenn eins fehlt oder herunterfällt; eine gepunktete Linie zeigt, was der Greifer trifft (gold = genau darüber); Lämpchen an der Schiene zählen die Zeit. Nach einem Fehlgriff kein Fenster, gleich nochmal.
 - Annahmen: 5 Münzen und Chancen pro Griff wie bisher; der Lucky Star bleibt selten und steckt manchmal tief im Haufen. Der Oktopus hat jetzt rundum einen Rand (auch im Baumhaus).
