@@ -1,5 +1,5 @@
 """Screenshots of 17 scenes on desktop and phone with a frozen clock and seeded randomness, to compare two builds.
-usage: python3 test/snap/snap.py <built index.html> <outdir>   then   python3 test/snap/compare.py <old1> <old2> <new>"""
+usage: python3 test/snap/snap.py <built dist/whole.html> <outdir>   then   python3 test/snap/compare.py <old1> <old2> <new>"""
 import asyncio, json, sys, os, datetime
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

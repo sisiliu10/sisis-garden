@@ -1349,7 +1349,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #wmM canvas{display:block;image-rendering:pixelated;cursor:pointer}
 #wmM .wml{position:absolute;display:flex;align-items:center;gap:5px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;font-weight:600;line-height:20px;
   padding:3px 10px 10px;background:none;color:#2a2430;border:0;cursor:pointer;white-space:nowrap}
-#wmM .wml .wn{text-shadow:2px 0 #fffdf7,-2px 0 #fffdf7,0 2px #fffdf7,0 -2px #fffdf7,2px 2px #fffdf7,-2px 2px #fffdf7,2px -2px #fffdf7,-2px -2px #fffdf7}
+#wmM .wml .wn{text-shadow:1px 0 #fffdf7,-1px 0 #fffdf7,0 1px #fffdf7,0 -1px #fffdf7,1px 2px #fffdf7,-1px 2px #fffdf7,1px -2px #fffdf7,-1px -2px #fffdf7,2px 1px #fffdf7,-2px 1px #fffdf7,2px -1px #fffdf7,-2px -1px #fffdf7,2px 0 #fffdf7,-2px 0 #fffdf7,0 2px #fffdf7,0 -2px #fffdf7,2px 2px #fffdf7,-2px 2px #fffdf7,2px -2px #fffdf7,-2px -2px #fffdf7}
 #wmM .wml::before{content:"";position:absolute;left:calc(50% - 5px);top:-10px;width:10px;height:8px;background:#e8506c;opacity:0;
   clip-path:polygon(0 0,100% 0,100% 30%,80% 30%,80% 55%,60% 55%,60% 80%,40% 80%,40% 55%,20% 55%,20% 30%,0 30%)}
 #wmM .wml:hover,#wmM .wml:focus-visible{outline:none;color:#d9483b}

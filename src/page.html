@@ -60,6 +60,20 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- while a fish fights: like a plant's name tag above your head, how many taps are still needed, the bar is the time left -->
 <div id="reelLbl" class="label" hidden><div id="rlT">TAP ×0</div><div class="wb"><i id="rlBar"></i></div></div>
 <div id="loading">Growing the garden…</div>
+<script id="partsJs">
+/* the game comes in parts, one per file of src/game (build.py), each kept by the browser until its content changes: after an
+   update only the changed parts are downloaded (25 Dec 2026). A part starts with its own mark; the wrong mark means the
+   site is being updated right now: ask again. After six tries take what is there, it is better than no garden. */
+window.__game=(()=>{const L=__PARTS__;
+  const get=async([f,h])=>{let old=null;
+    for(let n=0;n<6;n++){
+      if(n)await new Promise(r=>setTimeout(r,500*n));
+      try{const r=await fetch('parts/'+f+'?h='+h,{cache:n?'reload':'force-cache'});
+        if(r.ok){const t=await r.text();if(t.startsWith('/*'+h+'*/'))return t.slice(h.length+4);if(/^\/\*\w+\*\//.test(t))old=t.slice(t.indexOf('*/')+2);}
+      }catch(e){}}
+    if(old===null)throw new Error('game part missing: '+f);return old;};
+  const p=Promise.all(L.map(get)).then(a=>'\n(()=>{\n'+a.join('')+'\n})();\n');p.catch(()=>{});return p;})();
+</script>
 
 <div id="dlg" role="dialog" aria-live="polite">
   <div id="dView">
