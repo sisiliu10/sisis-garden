@@ -5,10 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, abends: die Karte in schöner (Entwurf, wartet auf Sisis "live")
-- Sisi: "Pls improve style" mit Handyfoto der Karte bei Nacht. Die Karte bleibt jetzt Tag und Nacht hell und pastellig, nachts leuchten nur die Fenster.
-- Insel größer und hochkant, weniger leeres Meer; Berge, Wald, Fluss und Wege weicher gezeichnet; Knicke nur noch zart schattiert. Namen auf kleinen Papierschildern, das rote zeigt, wo du bist.
-- Die Arcade ist flieder mit ruhigem Schild, vorher ging immer ein Buchstabe aus ("RC"). Wird die Halle zum Jahrmarkt (PR 75), muss ihr Haus auf der Karte mitziehen.
+## 25 Dec 2026, abends: die Karte ist ein Spaziergang (wartet auf Sisis "live")
+- Sisi: "Pls improve style", dann "layout auf handy bitte besser" und fünf Entwürfe; gewählt: "Spaziergang". Die Karte füllt den ganzen Bildschirm: Himmel, Berge, drei Hügel, ein Weg vom Garten hinauf zur Arcade.
+- Passt sich jedem Bildschirm an, am Computer rücken die Orte auseinander. Tag und Nacht hell, nachts leuchten die Fenster; im Dezember Schnee.
+- Das gefaltete Kartenblatt (Knicke, Kompass, Schiff, Wal) ist raus, liegt in git. Wird die Halle zum Jahrmarkt (PR 75), muss ihr Haus auf der Karte mitziehen.
+
+## 25 Dec 2026, abends: schneller ernten
+- Sisi: "man sollte Gemüse schneller ernten können", "gerade nimmt das Ziehen zu viel Zeit in Anspruch". Ein kurzer Ruck statt zwei, schnellere Hüpfer: sechs Pflanzen antippen dauert 5,3 s statt 10,5 s (mit Hinlaufen).
+- Neu: seitlich über reife Pflanzen wischen erntet alle auf einmal, wie beim Säen. Hoch und runter scrollt weiter.
+- Annahme: Es geht um das Ernten selbst; Wachszeiten und Preise bleiben.
 
 ## 25 Dec 2026, abends: neues App-Icon, Mochi auf der Wiese (live)
 - Sisi hat nach drei Runden Entwürfen ihr eigenes Bild geschickt ("DANN DAS UNTEN RECHTS ALS ICON"). Pixel für Pixel auf ein sauberes Raster übertragen, in den Farben ihres Bildes (`tools/app_icon.py`).

@@ -45,9 +45,9 @@ login: Supabase. Email: Resend.
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
 - Koi pond, only in the Chinese Courtyard style (`zhKoiWater`, `drawZhKoi` in `10-style.js`, Sisi 25 Dec 2026, her pick of five): turquoise water, thin sandy bank, no grey stones, three lotuses, five koi from above (the first one comes to the float when you fish); the other gardens keep their pond. Journey "garden style".
-- World map (`07-worldmap.js`): the window IS an unfolded paper map (Sisi, 25 Dec 2026: "a real map and not a beige rectangle"), no card round it: folds (`wmFold`),
-  calm paper margin with one fine line and stepped corners (Sisi: "rand besser", no dashes) and ribbon (`wmSheet`), compass rose, ship, whale, a red pin where you are (`pin`). Style (Sisi, 25 Dec 2026 evening: "improve style"): bright and pastel, the same by day and night (no tint, only lit windows), folds only faintly shaded, names on small paper strips drawn on the map (`wmTags`), a red one where you are; nothing blinks. The world is upright, 181 x 204, and fills a phone's width: garden in the middle, forest west,
-  café east, arcade south, mountains north; the sheet (`WP`) adds as much sea as the screen has room for. Names always under their place; move a place in `WM_OFF` (its lights come along) plus its name in `WM_PLACES`.
+- World map (`07-worldmap.js`): the whole screen is the map (Sisi, 25 Dec 2026, "Spaziergang", her pick of five; the folded paper map before it is in git): sky, mountains, three hills behind each other, one sandy path from
+  your garden up past café (right) and forest (left) to the arcade under the mountains. Bright and pastel, the same by day and night (only lit windows), nothing blinks, names on small paper strips (`wmTags`), a red one and the red pin where you are.
+  Nothing has a fixed spot: `wmPlan()` lays out hills, places (`WM_AT`, `WM_PLACES`) for the screen; trees grow by themselves beside places, names and path (`plant`, `kept`, `way`). Clouds and sky lie behind the mountains (`wmSky`).
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
 - Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
@@ -139,12 +139,13 @@ login: Supabase. Email: Resend.
   13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
   costs 60 then 150; plot numbers as before). Crate in front of it; the berry bush is OUT (Sisi, 24 Dec 2026: `VBUSH_ON=false`), berries come from the forest and count for the oven and Serve too (`vgCrateB`, `vgTake`). The next bed's price is a light board on two legs (`vgLotSign`, Sisi's pick). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot: you walk over, hop in behind it and pull it out, seen from the front (Sisi: no side
-  view; three tugs, it pops, you land on your bottom; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
+  view; one quick tug, it pops, about half a second per plant, Sisi 25 Dec 2026: pulling took too long; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at a
   fixed price per kind (`sell` in `VEG`; Sisi, 20 Dec 2026: "Feste Preise", no day price, no drop per sale). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
   sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
+  Harvest swipe (Sisi, 25 Dec 2026: "schneller ernten"): a sideways swipe starting on a ripe plot harvests every ripe plot it crosses, at once (`vgSwipePick`, `travelTouch.rip`); up/down first still scrolls.
   Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
   empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
   marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds" and shows

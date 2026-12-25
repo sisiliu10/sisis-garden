@@ -227,10 +227,10 @@ def menu_and_cottage(pw, chk, device):
         c.enter()
         c.menu()
         chk("map lists Garden, no Idea Island", seen(c.btn("Garden", exact=False)) and not seen(c.btn("Idea Island", exact=False)) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")))
-        # the map is the sheet itself (Sisi, 25 Dec 2026: no beige card round it): it fits the screen, marks where you are, and the drawing takes taps
+        # the map is the whole screen (Sisi, 25 Dec 2026): it marks where you are, and the drawing takes taps
         pg.wait_for_timeout(500); B = pg.locator("#wmCv").bounding_box(); V = pg.viewport_size; N = pg.locator(".wml[data-k=garden]").bounding_box()
-        chk("the map sheet fits the screen, no card round it", B["x"] >= 0 and B["y"] >= 0 and B["x"] + B["width"] <= V["width"] and B["y"] + B["height"] <= V["height"] and pg.locator("#wmM .panel").count() == 0, str((B, V)))
-        chk("every name lies on the sheet", pg.evaluate("()=>{const b=document.querySelector('#wmCv').getBoundingClientRect();return [...document.querySelectorAll('.wml')].every(e=>{const r=e.getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=b.top&&r.bottom<=b.bottom})}"))
+        chk("the map fills the whole screen, no card round it", abs(B["x"]) < 1 and abs(B["y"]) < 1 and V["width"] <= B["x"] + B["width"] < V["width"] + 8 and V["height"] <= B["y"] + B["height"] < V["height"] + 8 and pg.locator("#wmM .panel").count() == 0, str((B, V)))
+        chk("every name lies on the screen", pg.evaluate("()=>{const b={left:0,top:0,right:innerWidth,bottom:innerHeight};return [...document.querySelectorAll('.wml')].every(e=>{const r=e.getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=b.top&&r.bottom<=b.bottom})}"))
         chk("the map marks the garden as the place you are in", pg.locator(".wml[aria-current]").count() == 1 and pg.locator(".wml[data-k=garden][aria-current]").count() == 1)
         c.point(N["x"] + N["width"] / 2, N["y"] - 12); pg.wait_for_timeout(1500)
         chk("a tap on the drawn garden closes the map and goes there", pg.locator("#wmM.show").count() == 0 and pg.evaluate("()=>window.__sceneNow()") == 'garden')
@@ -2491,6 +2491,17 @@ def veg_swipe(pw, chk, device):
         y = spot(0)[1]; x = spot(1)[0]
         pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 2, y - 60, steps=6); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("an up or down swipe on the bed still scrolls, nothing gets marked", sel() == [] and not V()["open"], str(sel()))
+        # ripe: one sideways swipe harvests everything it crosses (Sisi, 25 Dec 2026: "schneller ernten")
+        pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(1200)
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x0 + 1, y0 - 60, steps=4); pg.mouse.up(); pg.wait_for_timeout(900)
+        chk("an up or down swipe from a ripe plot harvests nothing", V()["crate"] == {}, str(V()["crate"]))
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1200)
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x2, y2, steps=2)
+        chk("a quick sideways swipe over ripe plots harvests all of them, finger still down", V()["crate"].get("radish") == 3 and not any(V()["plots"][3:6]), str(V()))
+        pg.mouse.up(); pg.wait_for_timeout(400)
+        chk("letting go opens nothing", not V()["open"] and sel() == [], str(sel()))
     finally:
         c.close()
 
@@ -2547,7 +2558,7 @@ def veg(pw, chk, device):
         pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(500)
         chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
         pg.wait_for_timeout(2800); c.point(*spot(0))
-        chk("you walk over, grab it and pull (Sisi, 14 Dec 2026)", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__vgPull()") or {}).get("ph") == "pull", 6000), str(pg.evaluate("()=>window.__vgPull()")))
+        chk("you walk over, grab it and pull (Sisi, 14 Dec 2026)", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__vgPull()") or {}).get("ph") in ("pull", "snap", "yay"), 6000), str(pg.evaluate("()=>window.__vgPull()")))
         chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
         chk("no text in the garden (Sisi, 15 Dec 2026): the harvest line +1 Radish is kept but never shown", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000) and not pg.locator(".vgsay").is_visible())
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
@@ -4025,11 +4036,11 @@ def map_winter(pw, chk, device):
             c.enter(); pg.wait_for_timeout(600); c.menu()
             ok = wait_seen(pg, pg.locator("#wmM.show #wmStage"), 5000); pg.wait_for_timeout(400)
             if season == "none": chk("the Map button opens the drawn world map", ok)
-            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),[ol,ot]=document.getElementById('wmCv').dataset.at.split(' ').map(Number);
-              const p=(a,b)=>Array.from(x.getImageData(ol+a,ot+b,1,1).data).slice(0,3);
+            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),A=JSON.parse(document.getElementById('wmCv').dataset.at);
+              const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
               /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(86,52)),roof:snow(p(140,84)),fir:(()=>{const d=x.getImageData(ol+18,ot+80,40,46).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(135,99)};}""")
+              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.cafe[0]+14,A.cafe[1]-1)),fir:(()=>{const d=x.getImageData(Math.max(0,A.forest[0]-20),A.forest[1]-40,40,42).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(A.cafe[0]+9,A.cafe[1]+14)};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
