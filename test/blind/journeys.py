@@ -3880,7 +3880,8 @@ def move_things(pw, chk, device):
 
 SHOT = os.environ.get('ROOM_SHOT')
 def cottage_drag(pw, chk, device):
-    """Sisi, 25 Dec 2026: the room as a little world (her pick "Kleine Welt"): drag and turn everything, walls, floor, colours, things."""
+    """Sisi, 25 Dec 2026: the room as a little world (her pick "Kleine Welt"): a swipe turns the room (03-roomview.js), the paint roller
+    opens decorating: drag and turn everything, walls, floor, colours, things."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("hf")
     ev = lambda s, *a: pg.evaluate("(a)=>" + s, list(a))
@@ -3900,6 +3901,28 @@ def cottage_drag(pw, chk, device):
         ids = ["sofa", "ctab", "lamp", "pshelf", "bean", "teddy", "tank", "bed", "desk", "ward", "shelf", "night", "rec", "plant"]
         chk("with everything bought, every piece stands free", all(ev("window.__hf.free(a[0],...window.__hf.at(a[0]))", i) for i in ids), str({i: at(i) for i in ids}))
         chk("and you can stand in front of all of them", all(r[1] for r in ev("window.__hf.reach()")), str(ev("window.__hf.reach()")))
+        # turning: a swipe anywhere, also on a piece; up and down tilts; it never moves the furniture
+        view = lambda: ev("window.__hf.view()")
+        def swipe(dx, dy, frm=None):
+            x, y = frm or ev("window.__hf.floor(54,54)"); pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx / 2, y + dy / 2, steps=3); pg.mouse.move(x + dx, y + dy, steps=4); pg.wait_for_timeout(150); pg.mouse.up(); pg.wait_for_timeout(200)
+        chk("you come in with the usual view", view() == [45, 30, False], str(view()))
+        s0 = at("sofa"); p0 = pg.evaluate("()=>window.__avPos()"); swipe(120, 0, ev("window.__hf.screen('sofa')")); v1 = view()
+        chk("a swipe turns the room", abs(v1[0] - 45) > 20 and abs(v1[1] - 30) < 3, str(v1))
+        chk("and moves neither the sofa nor you", at("sofa") == s0 and pg.evaluate("()=>window.__avPos()")[:2] == p0[:2])
+        swipe(0, 90); v2 = view(); chk("a swipe down looks from further above", v2[1] > v1[1] + 5, "%s %s" % (v1, v2))
+        swipe(0, 900 if not c.mobile else 400); chk("but never from straight above", view()[1] <= 62, str(view()))
+        ok = []
+        for yaw in (0, 100, 190, 290):   # from every side: a tap on the floor walks there, a tap on a piece finds it
+            ev("window.__hf.view(a[0],35)", yaw); u, v = 30, 46; x, y = ev("window.__hf.floor(a[0],a[1])", u, v)
+            hit = [i for i in ids if ev("(()=>{const q=window.__hf.screen(a[0]);return document.elementFromPoint(q[0],q[1])&&document.elementFromPoint(q[0],q[1]).id})()", i) == "c"]
+            ok.append(len(hit) >= 12)
+        chk("every piece can be reached from every side", all(ok), str(ok))
+        ev("window.__hf.view(150,35)"); free = next(q for q in ((60, 104), (75, 94), (30, 88), (74, 100)) if ev("window.__hf.free('lamp',a[0]-4,a[1]-4)", *q))
+        c.point(*ev("window.__hf.floor(a[0],a[1])", *free)); pg.wait_for_timeout(3500)
+        a = pg.evaluate("()=>window.__avPos()"); uv = ((a[1] - 94) * 2 + a[0] - 106) / 2, ((a[1] - 94) * 2 - a[0] + 106) / 2
+        chk("in the turned room a tap on the floor walks right there", abs(uv[0] - free[0]) < 5 and abs(uv[1] - free[1]) < 5, "%s %s" % (free, uv))
+        ev("window.__hf.view(45,30)")
+        c.press(c.btn("Decorate")); chk("the paint roller opens the bar", wait_seen(pg, pg.locator("#rmBar"), 2000))
         s0 = at("sofa"); drag("sofa", -12, 14, up=False)
         chk("pressing and dragging the sofa lifts it", (ev("window.__hf.drag()") or {}).get("moved"))
         chk("the store box comes up", wait_seen(pg, pg.locator("#binBox"), 1000))
@@ -3908,7 +3931,9 @@ def cottage_drag(pw, chk, device):
         chk("the spot is saved", (rm().get("p") or {}).get("sofa") == s1, str(rm()))
         b = at("bed")
         chk("it never lands on the bed", not ev("window.__hf.free('sofa',a[0]+4,a[1]+10)", *b))
-        chk("nor in front of the door", not ev("window.__hf.free('ctab',90,92)"))
+        chk("nor in front of the door", not ev("window.__hf.free('ctab',84,92)"))
+        c.point(14, 130); pg.wait_for_timeout(200)
+        chk("a tap beside everything lets go of the piece", not pg.locator("#rmAsk").is_visible())
         l0 = at("lamp"); lx, ly = ev("window.__hf.screen('lamp')")
         c.point(lx, ly); pg.wait_for_timeout(200)
         chk("a tap does not move the lamp", at("lamp") == l0)
@@ -3917,8 +3942,6 @@ def cottage_drag(pw, chk, device):
         pg.mouse.move(bx, by, steps=6); pg.mouse.up(); pg.wait_for_timeout(1200)
         chk("dropped in the box, the lamp is stored", pg.evaluate("()=>window.__arr.off().lamp") == 1)
         # the bar: walls, floor, things, colours
-        c.press(c.btn("Decorate"))
-        chk("the paint roller opens the bar", wait_seen(pg, pg.locator("#rmBar"), 2000))
         B = pg.locator("#rmBar").bounding_box(); V = pg.viewport_size
         chk("the bar is on the screen and does not cover the room", B["x"] >= 0 and B["x"] + B["width"] <= V["width"] and B["y"] + B["height"] <= V["height"] and (ev("window.__hf.floor(107,107)")[1] <= B["y"] or ev("window.__hf.floor(107,0)")[0] <= B["x"]), str(B))
         c.press(c.btn("Stars")); c.press(c.btn("Floor")); c.press(c.btn("Candy"))
@@ -3927,21 +3950,30 @@ def cottage_drag(pw, chk, device):
         chk("Things: a tap brings the stored lamp back", not pg.evaluate("()=>window.__arr.off().lamp"))
         for n in ("Fish tank", "Beanbag", "Plants"): c.press(c.btn(n, exact=False))   # a tap on a thing in the room puts it away: some space
         chk("a tap on a thing in the room puts it away", all(pg.evaluate("()=>window.__arr.off()").get(i) == 1 for i in ("tank", "bean", "pshelf")))
-        c.point(*ev("window.__hf.screen('sofa')")); pg.wait_for_timeout(200); c.press(c.btn("Mint"))
+        c.point(*ev("window.__hf.screen('sofa')")); pg.wait_for_timeout(250)
+        A = pg.locator("#rmAsk"); q = A.bounding_box() if A.is_visible() else None
+        chk("a tapped piece has Turn, Colour and Store beside it", q and [t.strip() for t in A.locator("button").all_inner_texts()] == ["Turn", "Colour", "Store"] and q["x"] >= 0 and q["x"] + q["width"] <= V["width"] and q["y"] >= 40, str(q))
+        c.press(A.get_by_text("Colour")); c.press(c.btn("Mint"))
         chk("tap a piece, then a colour: it is painted", (rm().get("c") or {}).get("sofa") == "mint", str(rm()))
-        r0 = at("sofa")[2]; c.press(c.btn("Turn"))
-        chk("Turn turns it, still on a free place", at("sofa")[2] == 1 - r0 and ev("window.__hf.free('sofa',...a)", *at("sofa")), str(at("sofa")))
-        c.press(c.btn("Done")); chk("the × closes the bar", not pg.locator("#rmBar").is_visible())
-        # the server keeps it (bridge.js) and the room is the same after opening the page again
-        pg.wait_for_timeout(600); srv = pg.evaluate("(u)=>{const d=window.__store['gardens/'+u+'/x/coins'];return d&&d.data.rm}", me)
-        chk("walls, floor, colour and places reach the server", srv and srv.get("w") == "stars" and srv.get("f") == "candy" and srv["c"].get("sofa") == "mint" and srv["p"].get("sofa") == at("sofa"), str(srv))
-        # the cottage's own bed: moves, no store box, and you can still nap in it
+        r0 = at("sofa")[2]; seen4 = []
+        for _ in range(4):
+            c.press(A.get_by_text("Turn")); pg.wait_for_timeout(120); seen4.append(at("sofa")[2] if ev("window.__hf.free('sofa',...a)", *at("sofa")) else -1)
+        chk("Turn turns it all the way round, always on a free place", seen4 == [(r0 + i) % 4 for i in (1, 2, 3, 4)], str(seen4))
+        # the cottage's own bed and the window move too
         drag("bed", -44, 4, up=False)
         chk("no store box for the room's own bed", not pg.locator("#binBox").is_visible())
         pg.mouse.up(); pg.wait_for_timeout(300)
         chk("the bed lands on a free place", at("bed") != b and ev("window.__hf.free('bed',...a)", *at("bed")), str(at("bed")))
         w0 = at("win"); drag("win", -12, 0)
         chk("the window moves along the wall", at("win") != w0, str(at("win")))
+        ev("window.__hf.view(135,30)"); w0 = at("pin"); x, y = ev("window.__hf.screen('pin')"); x1, y1 = ev("window.__hf.floor(40,107)")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move((x + x1) / 2, y, steps=4); pg.mouse.move(x1, y1 - (y1 - y) * .8, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("the pinboard goes over to the wall you see now", at("pin")[2] == 2, "%s -> %s" % (w0, at("pin")))
+        ev("window.__hf.view(45,30)")
+        c.press(c.btn("Done")); chk("the × closes the bar", not pg.locator("#rmBar").is_visible())
+        # the server keeps it (bridge.js) and the room is the same after opening the page again
+        pg.wait_for_timeout(600); srv = pg.evaluate("(u)=>{const d=window.__store['gardens/'+u+'/x/coins'];return d&&d.data.rm}", me)
+        chk("walls, floor, colour and places reach the server", srv and srv.get("w") == "stars" and srv.get("f") == "candy" and srv["c"].get("sofa") == "mint" and srv["p"].get("sofa") == at("sofa"), str(srv))
         c.point(*ev("window.__hf.screen('bed')"))
         chk("walking to the moved bed offers to get up again after the nap", wait_seen(pg, c.btn("Get up", exact=False), 8000))
     finally:
@@ -3957,6 +3989,7 @@ def cottage_drag(pw, chk, device):
         r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [40, 60, 0], str(r))
         chk("no paint roller on a visit", not seen(c.btn("Decorate")))
         drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [40, 60, 0], str(at("sofa")))
+        chk("but a friend can turn the room too", ev("window.__hf.view()")[:2] != [45, 30], str(ev("window.__hf.view()")))
         if SHOT: pg.screenshot(path=SHOT)
     finally:
         c.close()

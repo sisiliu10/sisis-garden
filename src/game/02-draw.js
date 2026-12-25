@@ -209,7 +209,7 @@ function sidePaint(ctx,look,o){
   if(look.acc==='shades'){r(5,6,3,2,'#141418');r(10,6,2,2,'#141418');r(8,6,2,1,'#141418');r(6,6,1,1,'#66779a');r(3,6,2,1,'#141418');}
   if(look.acc==='goggles'){const GS='#2a7fa8',GL='#4fb3e8';r(1,6,4,1,GS);r(5,5,4,4,GS);r(9,5,3,4,GS);r(6,6,2,2,GL);r(10,6,1,2,GL);r(6,6,1,1,'#d6f3ff');}
   if(look.acc==='nose'){r(8,7,2,2,'#e8443a');r(8,7,1,1,'#ff9a8a');}
-  if(look.acc==='stache'){const M='#3b2a22';r(7,8,5,1,M);r(6,9,1,1,M);r(11,9,1,1,M);}
+  if(look.acc==='stache'){const M='#3b2a22';r(7,9,5,1,M);r(6,8,1,1,M);r(8,10,2,1,'#c75b6c');}
   if(look.acc==='headband'){for(let i=0;i<10;i++)r(2+i,2,1,1,i%2?'#ffffff':'#e3dcef');}
   if(look.acc==='clip'){r(5,2,2,1,'#f49ab0');r(7,2,1,1,'#ffd1dc');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
