@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, nachts: Fenster bleiben über der Tastatur (live)
+- Sisi: "Wenn ich player suchen will geht anzeige so nach oben und seh nix richtig". Das iPhone schiebt für die Tastatur die ganze Seite hoch, das Fenster rutschte oben aus dem Bild. Jetzt steht jedes Fenster mit Textfeld im freien Teil über der Tastatur (Suche, Wunsch, Brief, Pinnwand, Insel ...).
+- "Ni" fand niemanden, weil Teile eines Namens erst ab drei Buchstaben zählten. Jetzt reichen zwei.
+- Geprüft mit nachgestellter Tastatur, nicht auf einem echten iPhone. Das Login-Fenster ist unverändert.
+
 ## 25 Dec 2026, nachts: um einen Brief bitten (live)
 - Sisi: "Bitte André nudge me mir Briefe zu schreiben". Auf der Seite eines Freundes steht "Ask for a letter". Das Rotkehlchen landet dann in seinem Garten, mit deinem Gesicht in einer Blase, auch wenn du nicht da bist. Ein Tipp zeigt "Letter" und "Picture".
 - Annahmen: einmal am Tag pro Freund; es kommt alle drei Stunden wieder, bis er geschrieben hat, höchstens drei Tage; nur im Spiel, keine Mail.

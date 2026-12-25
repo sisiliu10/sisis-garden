@@ -27,7 +27,7 @@ TOUCHES = {
     "07-worldmap": ["friend where", "map+island", "menu+cottage", "map winter"], "07-world": ["map+island", "island", "likes"], "07-thought": ["island"], "07-group": ["island"],
     "08-garden": ["sow+water", "visitors", "alpaca ride"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "10-letter": ["friend letter", "post robin"], "10-postbird": ["post robin", "ask letter"], "10-zoo": ["visitors", "friend letter"], "10-hearts": ["date", "friend hearts", "friend gift", "friend water"], "08-friendbook": ["visitors", "chat+panels", "invite", "date", "friend online", "find player", "ask letter"],
     "12-where": ["friend where", "map+island"],
-    "12-chatview": ["chat typing", "chat+panels", "swipe along"], "12-compost-chat": ["chat typing", "chat+panels"],
+    "12-chatview": ["chat typing", "window typing", "chat+panels", "swipe along"], "12-compost-chat": ["chat typing", "chat+panels"],
     "12-bars": ["chat+panels", "forest", "music", "sow+water", "visitors", "safety", "garden level", "portal"],
     "12-likes": ["likes", "map+island"],
     "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],

@@ -1,4 +1,4 @@
-/*467311d91a*/
+/*fa288326ef*/
 
 
 
@@ -85,10 +85,9 @@ const fbFindIn=document.getElementById('gFind'),fbNorm=x=>String(x||'').toLowerC
 let fbFindT=0,fbFound='';
 function fbFindQ(){return fbNorm(fbFindIn.value).replace(/^@/,'');}
 function fbFindClear(){fbFindIn.value='';fbFound='';fbFindRender();}
-function fbFindList(q){const vis=new Set(fbVisible().map(g=>g.id)),on=onlineIds();
+function fbFindList(q){const on=onlineIds();
 const rank=g=>{const h=g.data.handle||'',n=fbNorm(g.data.name);
 if(h===q||n===q)return isFriend(g)?0:1;
-if(q.length<3&&!vis.has(g.id))return 9;
 return h.startsWith(q)||n.startsWith(q)?2:q.length>2&&n.includes(q)?3:9;};
 return gardensList.filter(g=>g.id!==myId&&g.data&&!isBlocked(g.id)).map(g=>[rank(g),g]).filter(x=>x[0]<9)
 .sort((a,b)=>a[0]-b[0]||on.has(b[1].id)-on.has(a[1].id)||lastAround(b[1].data)-lastAround(a[1].data)).slice(0,12).map(x=>x[1]);}

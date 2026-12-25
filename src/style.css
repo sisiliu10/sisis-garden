@@ -1221,7 +1221,10 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .ffind .inp{flex:1;min-width:0;margin:0;padding:9px 0;border:0;background:none;box-shadow:none;outline:none;font-size:16px;color:#5a3a2e}
 #gFindX{width:32px;height:32px;padding:0;border:0;background:none;font:inherit;font-size:20px;line-height:1;color:#8a6a58;cursor:pointer}#gFindX[hidden]{display:none}
 #gardens.finding #fbSide,#gardens.finding #glist,#gardens.finding #fbFoot,#gardens.finding #gListedRow{display:none}
-@media (max-width:760px){#gardens.finding{align-items:flex-start}}
+/* typing in a window on a phone (12-chatview.js): the window lives above the keyboard */
+html .modal.kbWin{padding-bottom:8px;box-shadow:0 0 0 100vmax rgba(42,36,48,.45)}
+html .modal.kbWin>.panel{max-height:100%!important}
+#gardens.kbWin{align-items:flex-start}
 .fptx{display:flex;flex-direction:column;min-width:0;flex:1}
 .fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fptx span{font-size:12px;line-height:16px;color:#8a6a58}
