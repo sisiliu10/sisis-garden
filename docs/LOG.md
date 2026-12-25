@@ -16,6 +16,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Beim Testen gefunden: Wer einen Garten betrat, stand für den anderen bis zum ersten Schritt am falschen Platz (`bridge.js` schickt jetzt auch einen Sprung). Auf dem Weg zum Freund bleibt man nicht mehr an Hängematte oder Brunnen hängen.
 - Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
 
+## 25 Dec 2026, nachts: Duck Dive, das Spiel am Pool (live)
+- Sisi: "Du sollst ein Mini Game im Garten einbauen", "Like Bolly Hop in Panfu", "At the pool"; im Garten statt im eigenen Fenster ("Ok"). Ente im Pool antippen, eine Riesenblume wächst, Samen werfen, aus jedem wird ein Blatt, die Ente hüpft hoch und springt in den Schwimmring. Bei Frost in den Schneehaufen. Zu zweit wirft man abwechselnd.
+- Geht in allen Gartenstilen und bei Nacht. Danach ist die Blume wieder weg.
+- Annahmen: 12 Samen; 4 Münzen plus übrige Samen plus 4 für den Ring, höchstens drei bezahlte Sprünge am Tag; nach jedem Sprung gleitet der Pfeil schneller. Auch Besucher dürfen spielen (es wird nichts im fremden Garten gespeichert).
+
+## 25 Dec 2026, nachts: Schaufel, den Boden umgestalten
+- Andrés Wunsch ("minecraft light"), Sisi nach dem Entwurf: "Yes" zu allen vier Böden. Schaufel im Katalog (150 Münzen), sie steht neben dem Briefkasten. Antippen, Boden wählen, mit dem Finger malen: Weg, Blumen, Wasser, Holz, Gras. "Undo" pro Strich, "Move" oder zwei Finger verschieben das Bild (Sisi: "Is it user friendly?").
+- Es ist nur Boden: nichts Gepflanztes oder Gekauftes ändert sich, durchs Wasser watet man. Jeder Gartenstil hat eigene Farben.
+- Nebenbei behoben: Wer nie Wege verlegt hat, dessen Besucher sahen gar keine Wege (leere Liste vom Server). Umgelegte Wege auf einem Gerät werden nicht mehr vom anderen überschrieben.
+- Annahmen: Preis 150, Böden gratis, höchstens 3000 Felder.
+
 ## 25 Dec 2026, nachts: Geräte für den Traktor (live)
 - Andrés Wunsch "Equipment für den Traktor um neue Felder zu bestellen", Sisi: "Pls implement this", nach dem Bild "Yes" zu allen dreien. Auf dem Traktor ein Beet antippen: Reifes wird geerntet, Leeres gesät (Samen einmal wählen), das nächste Beet gepflügt. Eine Fahrt schafft zwei Beete nebeneinander, bis zu 12 Pflanzen in rund fünf Sekunden.
 - Annahmen: Geräte gratis wie der Traktor; ein neues Beet kostet wie bisher und wird erst am Ende der Fahrt bezahlt; reichen die Münzen nicht für alle Samen, sät er so viele wie möglich; es bleibt bei sechs Beeten.

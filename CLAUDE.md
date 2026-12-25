@@ -109,6 +109,9 @@ login: Supabase. Email: Resend.
   (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), or a cake slice from the stand (strawberry/chocolate, `srvCake`), drag the cup to the person (or tap cup, then person); they leave
   coins on the counter you tap to collect (left-overs count at the end); pastel look (Sisi: "cuter", no dark wood); 60 s, goal 40 pays 15 coins, at most 3
   paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
+- Duck Dive (`10-dive.js`, Sisi 25 Dec 2026: a mini game in the garden, "like Bolly Hop in Panfu", "at the pool", own art): played in the garden itself, no window. A tap on the pool's duck (bubble when you stand close): a giant flower grows behind the pool, a mark glides
+  along the stalk, a tap throws one of 12 seeds there = a leaf; the duck hops as far as the light part (`DV_REACH`), then jumps off the flower, best into the swim ring (frozen: a heap of snow). Everything hangs on `POOL`, all styles; styles without a pool duck get one (`dvIdleDuck`). Faster after every dive (`dvLv`).
+  4 coins + seeds left + 4 for the ring, at most 3 paid dives a day (`garden-dive-<uid>`). With a friend: they tap the flower, you throw in turns (presence `dv` = the round, `dj` = the helper's throws, checked in `dvRead`); nothing stored. Bars hidden by `body.dvplay`. Journeys "pool dive", "pool dive two" (`__dive`).
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
   same for everyone; they sit in the café (seats count as taken), fish, pick berries, play in the forest, say a line when
   tapped (in the forest before the bush behind them). Tapped in the forest with berries in your bag, they take a handful,
@@ -220,6 +223,8 @@ login: Supabase. Email: Resend.
 - Wild patches (`10-lawn.js`): OFF since 16 Dec 2026 (`LAWN_ON=false`, Sisi: no random flowers; journeys "lawn" commented out). Was: while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
   visitors see the same. Row `gardens/<uid>/x/lawn`. No mower.
+- Shovel (`10-paths.js`, Sisi 25 Dec 2026, a friend's wish "minecraft light"; she took all four grounds): bought once (150, SHOP `shov`), stands beside the mailbox (`SHOV`, draggable, storable). A tap opens the grounds along the bottom (`#pthPal`: Path, Flowers, Water, Wood, Grass = back to lawn, Move = move the view, two fingers do it any time) with Undo and Done on top; the finger paints.
+  Only ground: it blocks nothing, lies under everything, nothing planted or bought is touched; you wade through water. One thing per 6 px cell: path stays in `pa`, the others in the coins row `gr` (kind*1000000 + cell, `grAt`, `grDraw`); colours from the style. `gd` = ground not yet on the server, so another device never writes over it (`walMerge`). An empty `pa` counts as never touched. Journey "shovel".
 - Shop = the Garden Catalogue (`10-coins.js`, Sisi 14 Dec 2026, after Panfu's furniture book; own art and names): a paper
   book, cover with contents, two things per page as die-cut stickers (`catSticker`) with a short name and the price under
   them, tree and car a page each; phone one page, computer two; curled corners, swipe, arrow keys. A tap opens a card with

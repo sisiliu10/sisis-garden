@@ -54,7 +54,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -132,6 +132,7 @@ function update(dt,t){
   av.lx=av.x;av.ly=av.y;
   window.__avPos=()=>[Math.round(av.x*10)/10,Math.round(av.y*10)/10,Math.round(av.vx||0),Math.round(av.vy||0),av.target?[Math.round(av.target.x),Math.round(av.target.y)]:null,scene];   // tests: where you are and how fast
   if(av.swim&&av.moving&&Math.random()<dt*10)spawn({kind:'splash',x:av.x+(Math.random()*12-6),y:av.y-8,vx:(Math.random()-.5)*16,vy:-14,floor:av.y-7,life:.4});
+  if(scene==='garden'&&av.moving&&!av.swim&&grAt(av.x,av.y)===2&&Math.random()<dt*9)spawn({kind:'splash',x:av.x+(Math.random()*8-4),y:av.y-1,vx:(Math.random()-.5)*16,vy:-14,floor:av.y,life:.35});   /* wading through water you laid */
   updateCat(dt);
   return updateRest(dt,t);
 }
@@ -227,6 +228,7 @@ function render(t){
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
   whimItems(t,skyState().night>.3).forEach(o=>list.push(o));
+  dvIdleDuck(t);dvItems(t).forEach(o=>list.push(o));   /* Duck Dive at the pool (10-dive.js) */
   pbItems(t).forEach(o=>list.push(o));   /* the robin with an envelope (10-postbird.js) */
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
@@ -314,7 +316,7 @@ function render(t){
   g.restore();
   drawAtmosphere(t);
   if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
-  g.save();g.translate(VX,OY-camR);loveHearts();g.restore();   /* a hug, a kiss (10-love.js) */   /* action bubbles stay bright at night, like UI */
+  g.save();g.translate(VX,OY-camR);loveHearts();dvMarkDraw();g.restore();   /* a hug, a kiss (10-love.js) */   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)).map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
