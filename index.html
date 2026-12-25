@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7478],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8362],["07-thought2.js",8881],["07-voyage.js",9230],["07-group.js",9276],["08-garden.js",9451],["08-friendbook.js",10150],["08-ideas.js",10427],["09-cuelume.js",10513],["09-sound.js",12565],["10-play.js",12906],["10-fish.js",13529],["10-dogsheet.js",13975],["10-shiba.js",13977],["10-coins.js",14036],["10-paths.js",14966],["10-potion.js",15096],["10-car.js",15368],["10-toys.js",15740],["10-zoo.js",15920],["10-whimsy.js",16329],["10-veg.js",16692],["10-gift.js",17819],["10-hearts.js",17879],["10-letter.js",17945],["10-travel.js",18140],["10-flora.js",18332],["10-lawn.js",18535],["10-alpaca.js",18683],["03-barn.js",18914],["10-folk.js",19128],["10-town.js",19169],["10-serve.js",19308],["10-burger.js",19594],["10-house.js",21091],["10-style.js",21413],["10-safari.js",22985],["10-cave.js",23271],["10-arcade.js",23513],["10-crush.js",23734],["10-twofold.js",23938],["10-claw.js",24241],["10-booth.js",24426],["10-coop.js",24573],["10-egg.js",25014],["10-hive.js",25126],["11-sfx.js",25279],["12-compost-chat.js",25574],["12-safety.js",25737],["12-pinboard.js",25827],["12-records.js",25906],["12-polish.js",25950],["12-likes.js",26127],["12-levels.js",26250],["12-juice.js",26374],["12-portal.js",26594],["12-first.js",26683],["13-loop.js",26807]],"gl":3,"b":30064};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3453],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6962],["04-slf.js",7072],["04-doodles.js",7173],["04-draw.js",7283],["05-live.js",7595],["06-ui.js",7699],["07-world.js",7969],["07-worldmap.js",8349],["07-thought.js",8583],["07-thought2.js",9102],["07-voyage.js",9451],["07-group.js",9497],["08-garden.js",9672],["08-friendbook.js",10371],["08-ideas.js",10648],["09-cuelume.js",10734],["09-sound.js",12786],["10-play.js",13127],["10-fish.js",13750],["10-dogsheet.js",14196],["10-shiba.js",14198],["10-coins.js",14257],["10-paths.js",15187],["10-potion.js",15317],["10-car.js",15589],["10-toys.js",15961],["10-zoo.js",16141],["10-whimsy.js",16550],["10-veg.js",16913],["10-gift.js",18040],["10-hearts.js",18100],["10-letter.js",18166],["10-travel.js",18361],["10-flora.js",18553],["10-lawn.js",18756],["10-alpaca.js",18904],["03-barn.js",19135],["10-folk.js",19349],["10-town.js",19390],["10-serve.js",19529],["10-burger.js",19815],["10-house.js",21312],["10-style.js",21634],["10-safari.js",23206],["10-cave.js",23492],["10-arcade.js",23734],["10-crush.js",23955],["10-twofold.js",24159],["10-claw.js",24462],["10-booth.js",24647],["10-coop.js",24794],["10-egg.js",25235],["10-hive.js",25347],["11-sfx.js",25500],["12-compost-chat.js",25795],["12-safety.js",25958],["12-pinboard.js",26048],["12-records.js",26127],["12-polish.js",26171],["12-likes.js",26348],["12-levels.js",26471],["12-juice.js",26595],["12-portal.js",26815],["12-first.js",26904],["13-loop.js",27028]],"gl":3,"b":30307};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798190240',
+      release: 'garden@1798192768',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798190240'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798192768'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -441,7 +441,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   @media (max-height:500px){.c4p{padding:0 14px 10px}.c4who{margin-top:4px}.c4b{width:calc(min(100%,420px,calc((100dvh - 150px)*7/6)) - 18px);min-width:0}}
   /* party games: one frame, a colour per game */
   .gpnl{width:min(560px,100%);max-height:100%;overflow:auto;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:14px;color:#ffffff;background:linear-gradient(var(--g1),var(--g2))}
-  .gpnl.t-hang{--g1:#1f5a2e;--g2:#1f5a2e}.gpnl.t-slf{--g1:#8a5a36;--g2:#8a5a36}.gpnl.t-draw{--g1:#2f7590;--g2:#10241a}
+  .gpnl.t-hang{--g1:#1f5a2e;--g2:#1f5a2e}.gpnl.t-slf{--g1:#8a5a36;--g2:#8a5a36}
   .gbody{margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .gbody .row{display:flex;gap:8px;align-items:center}.gbody .inp{flex:1;min-width:0}
   .pstrip{margin-top:12px;border:3px solid var(--ink);background:#221a42}
@@ -478,17 +478,6 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   .sans.out{background:#fde4d0}.sans.out .sa{text-decoration:line-through 2px #e8506c;color:#b97a8c}
   .sans.veto{outline:3px solid #e8506c;outline-offset:-1px}
   /* Montagsmaler */
-  .dhead{text-align:center;min-height:26px}
-  .dword{font-family:Silkscreen,monospace;font-size:var(--sk17,17px);color:#fffdf7}
-  .dhint{font-family:Silkscreen,monospace;font-size:var(--sk20,20px);letter-spacing:2px;color:#ffd23f}.dhint.ok{color:#8fd17c;letter-spacing:0}
-  .dcanvas{display:block;width:100%;height:auto;aspect-ratio:32/24;image-rendering:pixelated;border:4px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.35);touch-action:none}
-  .dcanvas.mine{cursor:crosshair}
-  .dpal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-  .dsw{width:30px;height:30px;border:3px solid var(--ink);padding:0;cursor:pointer}
-  .dsw.on{outline:3px solid #ffd23f;outline-offset:1px}
-  .dsw.er{background:repeating-conic-gradient(#fffdf7 0 25%,#d9c4a3 0 50%) 0 0/8px 8px!important}
-  .dfeed{display:flex;flex-direction:column;gap:3px;font-size:14px;min-height:20px}
-  .dfeed div{background:rgba(0,0,0,.2);padding:3px 8px}.dfeed b{color:#f7d3b5}.dfeed .ok{color:#8fd17c}
   /* every party game its own little world */
   .gpnl .c4logo{color:#f6ead2;text-shadow:2px 2px 0 rgba(0,0,0,.35)}.gpnl .c4logo span{color:#ffd23f}
   .gpnl .qtop .btn{background:#ffffff;color:var(--ink)}
@@ -512,20 +501,9 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   .gpnl.t-slf .scat{background:rgba(255,255,255,.85);border:2px solid #221a42}.gpnl.t-slf .scat b{color:#e8506c}
   .gpnl.t-slf .qrank div{background:#ffffff;color:#221a42;border:2px solid #cfd6da}
   /* Montagsmaler: an atelier, the canvas on an easel and a wooden palette */
-  .gpnl.t-draw{background:#f6ead2 repeating-linear-gradient(90deg,#f6ead2 0 18px,#f6ead2 18px 20px);color:var(--ink)}
-  .gpnl.t-draw .c4logo{color:var(--ink);text-shadow:none}.gpnl.t-draw .c4logo span{color:#6fa6e3;text-shadow:2px 2px 0 #ffd23f}
-  .gpnl.t-draw .dcanvas{border:7px solid #8a5a36;box-shadow:0 0 0 3px var(--ink),5px 7px 0 3px rgba(90,52,24,.25)}
-  .gpnl.t-draw .dpal{background:#cf9670;border:3px solid var(--ink);border-radius:40px 40px 40px 12px;padding:8px 12px;box-shadow:inset 0 -4px 0 #a06c48}
-  .gpnl.t-draw .dsw{border-radius:50%}.gpnl.t-draw .dsw.er{border-radius:4px}
-  .gpnl.t-draw .dpal .qlink{color:#f6ead2}
-  .gpnl.t-draw .dword{color:var(--ink)}.gpnl.t-draw .dhint{color:#6fa6e3}.gpnl.t-draw .dhint.ok{color:#3c8a3a}
-  .gpnl.t-draw .qnote,.gpnl.t-draw .gres{color:var(--ink);text-shadow:none}
-  .gpnl.t-draw .dfeed div{background:#fffdf7;border:2px solid #d9c4a3}.gpnl.t-draw .dfeed b{color:#ff5fa8}.gpnl.t-draw .dfeed .ok{color:#3c8a3a}
-  .gpnl.t-draw .qrank div{background:#fffdf7;color:var(--ink)}
   .gpnl .pstrip .qnames{color:#f6ead2}
-  .gpnl.t-slf .qinfo,.gpnl.t-draw .qinfo{color:var(--ink);font-weight:600}.gpnl.t-hang .qinfo{color:#ffffff;text-shadow:1px 1px 0 #2f7a3a}
+  .gpnl.t-slf .qinfo{color:var(--ink);font-weight:600}.gpnl.t-hang .qinfo{color:#ffffff;text-shadow:1px 1px 0 #2f7a3a}
   .gpnl.t-slf .pstrip{border-color:#221a42}.gpnl.t-slf .pstrip .qnames{background:#221a42}
-  .gpnl.t-draw .pstrip .qnames{background:#8a5a36}.gpnl.t-hang .pstrip .qnames{background:#2f7a3a}
   @media (max-width:440px){.sform,.svote{grid-template-columns:1fr}.hkey{height:40px;font-size:13px}.hword{gap:3px}.hword span{height:30px;font-size:14px;border-width:2px}}
   /* quiz show: cosy. Cream paper like the other windows, bunting, the duck hosts, each topic its own soft colour, a wooden stage */
   #quizM .qpanel{width:min(500px,100%);max-height:100%;overflow:auto;background:#f6ead2;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:0 18px 0;color:var(--ink);position:relative}
@@ -2356,6 +2334,50 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 .arnames[hidden]{display:none}
 .arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#c9a6e8}
 .arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #e8506c}
+/* Doodle Guess on the whole screen (Sisi, 25 Dec 2026): a meadow to every edge, the sheet as big as fits; places come from dLay() */
+#drawM{padding:0;background:#9fc4ef;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--ol:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
+#drawM .gpnl{position:absolute;inset:0;width:100%;height:100%;max-height:none;padding:0;border:0;box-shadow:none;background:none;overflow:hidden;color:#2a2430}
+#drawM .gbody{position:absolute;inset:0;margin:0;display:block}#drawM .pstrip,#drawM .qtop .c4logo,#drawM .qtop .qinfo{display:none}#drawM canvas{display:block}#drawM [hidden]{display:none}
+#drawM .qtop{position:absolute;right:12px;top:calc(var(--sat,0px) + 10px);z-index:5}
+#drawM .qtop .btn{width:44px;height:44px;padding:0;font-size:34px;line-height:1;background:#f6ead2;color:#2a2430}
+.dgbg{position:absolute;left:0;top:0}
+.dgpips{position:absolute;left:16px;display:flex;gap:5px}.dgpips i{width:12px;height:12px;background:#eef3f2;border:2px solid #2a2430}.dgpips .done{background:#ffd23f}.dgpips .miss{background:#9f9ca2}.dgpips .now{background:#e8506c}
+.dgsec{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:44px;line-height:44px;color:#fffdf7;text-shadow:var(--ol)}.dgsec.low{color:#ffd23f}
+.dgtitle{position:absolute;text-align:center;font-weight:700;font-size:clamp(40px,13vw,72px);line-height:1;color:#ffd23f;text-shadow:var(--ol),3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 5px #2a2430;pointer-events:none}
+#drawM:not([data-st=start]) .dgtitle{display:none}
+.dgpeek{position:absolute}
+.dgbub{position:absolute;z-index:3;padding:6px 12px 8px;font-size:22px;line-height:26px;font-weight:700;white-space:nowrap;background:#fffdf7;color:#2a2430;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);animation:dgpop .22s steps(4)}
+.dgbub.up{font-size:16px;line-height:18px;padding:3px 8px 5px}
+.dgboard{position:absolute;box-sizing:border-box;padding:0 7px 7px;background:#c99b5c;box-shadow:0 0 0 3px #2a2430,inset 0 3px 0 #dfa868,inset 0 -3px 0 #a06c48}
+.dgrail{height:22px;display:flex;font-size:14px;line-height:22px;font-weight:700;color:#2a2430}.dgrail span{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dgsheet{touch-action:none;box-shadow:0 0 0 2px #6b4430}.dgsheet.mine{cursor:crosshair}
+.dgpen{position:absolute;width:42px;height:42px;pointer-events:none;z-index:2}
+.dgstars{display:flex;gap:6px}.dgstars canvas{width:65px;height:65px;animation:dgstar .35s steps(6) both}
+.dgctl{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dggo{width:180px;padding:9px 0 11px!important;font-size:24px!important;font-weight:700;background:#ffd23f!important;color:#2a2430!important}.dggo.two{background:#f6ead2!important}
+.dgctl.start{flex-direction:row;gap:12px}
+.dgword{font-weight:700;font-size:34px;line-height:38px;letter-spacing:2px;color:#fffdf7;text-shadow:var(--ol)}
+.dgctl.rev .dgword{font-size:44px;line-height:48px;color:#ffd23f;animation:dgpop .25s steps(4)}
+.dgopts{display:flex;flex-direction:column;gap:8px;width:min(260px,100%)}.dgopt{padding:8px 0 10px!important;font-size:24px!important;font-weight:700;letter-spacing:1px;background:#fffdf7!important;color:#2a2430!important}
+.dgslots{display:flex;gap:4px;justify-content:center}
+.dgslot{padding:0;border:0;font:700 24px 'Pixelify Sans',sans-serif;color:#2a2430;background:#5c9a3c;box-shadow:inset 0 0 0 3px #2a2430,inset 0 6px 0 #4a7a32;cursor:pointer}.dgslot.on{background:#fffdf7;box-shadow:inset 0 0 0 3px #2a2430,inset 0 -6px 0 #d9c4a3}.dgslot.fix{background:#ffd23f;box-shadow:inset 0 0 0 3px #2a2430,inset 0 -6px 0 #f2a03a}.dgslot.gap{visibility:hidden}
+.dgrack{display:grid;gap:6px;width:100%}.dgtile{height:48px;padding:0 0 3px!important;font-size:26px!important;font-weight:700;background:#f6ead2!important;color:#2a2430!important}.dgtile.out{visibility:hidden}
+.dgctl.bad .dgslots{animation:dgshake .4s steps(8)}.dgctl.bad .dgslot.on{background:#f4a7b9}
+.dgctl.won .dgslot.on{background:#8fd17c;box-shadow:inset 0 0 0 3px #2a2430,inset 0 -6px 0 #4f9e43}.dgctl.won .dgrack{visibility:hidden}
+.dgpal{display:flex;gap:4px;width:100%;max-width:440px}.dgcol{flex:1;height:36px;padding:0;border:3px solid #2a2430;box-shadow:inset 0 3px 0 rgba(255,255,255,.35);cursor:pointer}.dgcol.on{transform:translateY(-4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 0 0 3px #fffdf7,0 0 0 5px #2a2430;z-index:1}
+.dgtools{display:flex;gap:6px}.dgtool{width:48px;height:46px;padding:0;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);background:#f6ead2;cursor:pointer;display:flex;align-items:center;justify-content:center}.dgtool img{width:36px;height:36px;image-rendering:pixelated}.dgtool.on{background:#ffd23f}
+.dgcard{position:absolute;z-index:4;left:0;right:0;top:50%;translate:0 -50%;margin:0 auto;width:min(320px,calc(100% - 32px));max-height:calc(100% - var(--sat,0px) - var(--sab,0px) - 24px);overflow:auto;box-sizing:border-box;padding:16px 14px 20px;text-align:center;background:#fffdf7;color:#2a2430;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+.dgcard .dggo{margin-top:12px}.dggal{display:grid;grid-template-columns:repeat(3,80px);justify-content:center;gap:10px 8px;margin-bottom:8px}.dgpic{animation:dgpop .25s steps(4) both}.dgpic>canvas{width:72px;height:72px;border:4px solid #c99b5c;box-shadow:0 0 0 2px #2a2430}
+.dgst3{display:flex;justify-content:center;gap:1px;margin-top:5px}.dgst3 canvas{width:26px;height:26px}
+.dgsum{display:flex;align-items:center;justify-content:center;gap:8px;font-size:64px;line-height:62px}.dgsum canvas{width:52px;height:52px}
+.dgbest{font-size:20px;line-height:24px}.dgbest.new{color:#e8506c;font-weight:700}.dgcoin{font-size:17px;color:#8a5a36}
+.dgrank{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:18px}.dgrank div{display:flex;justify-content:space-between;padding:7px 12px;background:#f6ead2}.dgrank .me{background:#f2d16b}
+@media (max-height:539px) and (orientation:landscape){.dggal{grid-template-columns:repeat(6,80px)}.dgcard{width:min(580px,calc(100% - 32px));padding:10px}.dgsum{font-size:40px;line-height:40px}.dgsum canvas{width:39px;height:39px}.dgtitle{font-size:44px}}
+@keyframes dgpop{0%{transform:scale(.5)}70%{transform:scale(1.1)}100%{transform:none}}
+@keyframes dgstar{0%{transform:translateY(30px) scale(.2);opacity:0}60%{transform:translateY(-12px) scale(1.2);opacity:1}100%{transform:none;opacity:1}}
+@keyframes dgshake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.dgbub,.dgstars canvas,.dgpic,.dgctl.rev .dgword,.dgctl.bad .dgslots{animation:none}}
+body:has(#drawM.show) .coinpop{display:none}   /* the card already says how many coins */
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -9525,11 +9547,13 @@ document.getElementById('askNo').onclick=()=>askM.classList.remove('show');
    each player keeps their own moves in "pj", and every device runs the round on its own clock. */
 const PG={};
 function pgS(k){return PG[k]||(PG[k]={mine:null,cur:null,book:{}});}
-function pgPub(){let m=null;for(const k in PG)if(PG[k].mine){m=PG[k].mine;break;}if(room)room.presence({pg:m}).catch(()=>{});}
+// always a copy goes out: the room only sends what differs from what it holds, and a round changed in place would look the same
+function pgCopy(o){return o?JSON.parse(JSON.stringify(o)):o;}
+function pgPub(){let m=null;for(const k in PG)if(PG[k].mine){m=PG[k].mine;break;}if(room)room.presence({pg:pgCopy(m)}).catch(()=>{});}
 let pjMine=null;
-function pjPub(o){pjMine=o;if(room)room.presence({pj:o}).catch(()=>{});}
+function pjPub(o){pjMine=o;if(room)room.presence({pj:pgCopy(o)}).catch(()=>{});}
 // a throttled version for fast moves (strokes, typing)
-let pjT=0,pjTimer=null;function pjSoon(o){pjMine=o;const w=Math.max(0,160-(Date.now()-pjT));clearTimeout(pjTimer);pjTimer=setTimeout(()=>{pjT=Date.now();if(room)room.presence({pj:pjMine}).catch(()=>{});},w);}
+let pjT=0,pjTimer=null;function pjSoon(o){pjMine=o;const w=Math.max(0,160-(Date.now()-pjT));clearTimeout(pjTimer);pjTimer=setTimeout(()=>{pjT=Date.now();if(room)room.presence({pj:pgCopy(pjMine)}).catch(()=>{});},w);}
 function pgId(c){return c+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
 // every round of one game: mine and my friends', their times moved onto my clock by loc(g,offset)
 function pgRounds(k,clean,loc){
@@ -9855,16 +9879,130 @@ function sRender(force){
 }
 function sAllFilled(g,a){a=a||sMy.a;return a.every(x=>{const n=pgNorm(x);return n&&n[0]===g.L.toLowerCase();});}
 function sStopBtn(g){if(!sW.stop)return;const ok=sAllFilled(g)&&!sMy.st;sW.stop.disabled=!ok;sW.stop.textContent=sMy.st?'Stopped':'Stop!';}
+/* ================= Doodle Guess: the doodles and the guessing eye =================
+   Every doodle is a list of pencil strokes on a DD x DD sheet, so a resident can draw it line by line like a person does.
+   One stroke = colour letter + tool + numbers. Tools: L line, P closed shape, T thick line, O ellipse, A part of an ellipse
+   (cx,cy,rx,ry,from,to in degrees, clockwise from the right), F fill from a point, D single dots.
+   Colours: k black, r red, o orange, y yellow, g green, b blue, p purple, n brown, i pink, w paper. */
+const DD=36, DD_COL={w:0,k:1,r:2,o:3,y:4,g:5,b:6,p:7,n:8,i:9};
+const DOODLES={
+ SUN:'kO18,18,8,8 yF18,18 oT18,3,18,6 oT18,29,18,32 oT3,18,6,18 oT29,18,32,18 oT7,7,9,9 oT28,7,26,9 oT7,28,9,26 oT28,28,26,26 kD15,16,21,16 kA18,19,4,3,20,160',
+ HOUSE:'kP8,16,28,16,28,31,8,31 yF10,18 kP5,16,18,4,31,16 rF18,12 kP15,31,15,23,20,23,20,31 nF17,27 kP23,20,26,20,26,24,23,24 bF24,22 kP10,20,13,20,13,24,10,24 bF11,22 gT2,33,33,33',
+ TREE:'kP16,21,16,32,21,32,21,21 nF18,27 kO18,13,12,10 gF18,13 rD13,10,14,10,13,11,14,11,22,9,23,9,22,10,23,10,18,16,19,16,18,17,19,17 gT6,33,31,33',
+ CAT:'kP8,14,8,4,14,9,22,9,28,4,28,14,29,20,25,27,18,29,11,27,7,20 oF18,20 kT13,16,13,17 kT23,16,23,17 iT18,20,18,20 kA15,22,3,2,0,170 kA21,22,3,2,10,180 kL2,19,8,20 kL2,24,8,23 kL34,19,28,20 kL34,24,28,23',
+ FISH:'kO15,18,11,8 bF15,18 kP26,18,33,11,33,25 bF30,18 kT9,16,9,16 kA8,18,8,8,-40,40 kL13,10,18,5,21,11 bF17,9 kO4,8,1,1 kO2,3,1,1',
+ CAR:'kP3,17,9,17,13,9,24,9,28,17,33,19,33,26,3,26 rF6,21 kP12,16,15,11,18,11,18,16 bF15,14 kP20,11,23,11,26,16,20,16 bF22,14 kO10,26,4,4 kF10,26 kO26,26,4,4 kF26,26 wD10,26,26,26 yT32,21,32,21',
+ FLOWER:'gT18,18,18,33 kO18,5,4,4 iF18,5 kO9,11,4,4 iF9,11 kO27,11,4,4 iF27,11 kO12,20,4,4 iF12,20 kO24,20,4,4 iF24,20 kO18,13,5,5 yF18,13 gP18,30,11,25,12,29 gF13,28 gP19,30,26,25,25,29 gF24,28',
+ APPLE:'kL18,11,14,9,8,11,5,17,6,24,11,31,15,32,18,30,21,32,25,31,30,24,31,17,28,11,22,9,18,11 rF18,20 nT18,10,19,4 kP20,6,26,3,28,5,23,8 gF25,5 wT10,15,10,18',
+ HEART:'kL18,12,14,6,8,5,4,9,4,16,18,31,32,16,32,9,28,5,22,6,18,12 rF18,20 wT9,10,8,13',
+ STAR:'kP18,3,22,13,33,13,24,20,28,31,18,24,8,31,12,20,3,13,14,13 yF18,18 kD15,17,21,17 kA18,18,3,2,20,160',
+ MOON:'kP23,3,15,4,8,8,4,15,5,23,10,29,17,32,25,31,30,27,23,26,18,22,16,16,18,9 yF9,18 kD10,15 kA10,20,3,2,20,150 yD29,8,30,8,29,9,30,9 yD25,16,33,18',
+ CLOUD:'kL6,26,3,22,4,17,9,16,10,10,16,7,22,9,24,14,30,14,33,19,31,25,28,26,6,26 bF18,20',
+ SHIP:'kP4,23,32,23,27,31,9,31 nF18,27 kT18,4,18,22 kP20,5,20,20,31,20 rF23,16 kP16,8,16,20,7,20 yF14,18 bL1,33,5,32,9,33,13,32,17,33,21,32,25,33,29,32,34,33',
+ MUSHROOM:'kP14,20,13,32,23,32,22,20 wF18,26 kA18,19,14,14,180,360 kL4,19,5,21,31,21,32,19 rF18,14 kO11,14,2,2 wF11,14 kO19,10,2,2 wF19,10 kO26,16,2,2 wF26,16 gT6,33,30,33',
+ 'ICE CREAM':'kP10,18,26,18,18,34 oF18,24 kO18,12,9,7 iF18,10 iF18,18 nL13,20,20,29 nL23,20,16,29 kO18,3,2,2 rF18,3',
+ BALLOON:'kO18,13,10,11 rF18,13 kP18,24,16,27,20,27 rF18,26 kL18,28,20,30,17,32,18,35 wT13,8,12,11',
+ CANDLE:'kP14,15,22,15,22,31,14,31 iF18,20 kL18,14,18,11 kP18,3,21,8,18,11,15,8 yF18,7 kP9,31,27,31,25,34,11,34 nF18,33 kP14,16,14,22,16,22,16,17 wF15,20',
+ CUP:'kP7,14,25,14,23,30,9,30 bF16,20 kA25,20,6,5,-90,90 kA25,20,3,2,-90,90 nL12,10,14,8,12,6,14,3 nL19,10,21,8,19,6,21,3 kP4,31,28,31,26,33,6,33',
+ CHERRY:'gL11,22,14,12,21,4 gL25,23,24,13,21,4 kO10,27,6,6 rF10,27 kO26,27,6,6 rF26,27 kP21,4,29,3,32,7,26,9 gF27,6 wT7,25,7,26 wT23,25,23,26',
+ UMBRELLA:'kA18,18,15,13,180,360 kL3,18,6,16,9,18,13,16,18,18,23,16,27,18,30,16,33,18 pF18,12 kT18,19,18,30 kA15,30,3,3,0,180 kT18,3,18,4',
+ BANANA:'kL26,4,29,5,31,14,28,23,20,30,10,31,5,28,6,26,14,25,21,20,25,13,26,4 yF27,15 nT27,3,27,4 nT5,27,6,27',
+ PIZZA:'kP4,8,32,8,18,33 yF18,15 kP4,8,5,4,31,4,32,8 nF18,6 kO13,13,2,2 rF13,13 kO23,13,2,2 rF23,13 kO18,21,2,2 rF18,21 gD18,11,9,11,27,11,18,27',
+ SNOWMAN:'kO18,25,9,8 kO18,11,6,6 kD16,10,20,10 oT18,12,22,13 kD18,22,18,26,18,29 nL9,22,3,17 nL27,22,33,17 kP13,5,23,5,23,6,13,6 kP15,0,21,0,21,5,15,5 kF18,2 rT13,17,23,17',
+ GLASSES:'kO9,19,7,7 bF9,19 kO27,19,7,7 bF27,19 kA18,18,3,3,180,360 kL2,17,1,12,4,10 kL34,17,35,12,32,10',
+ HAT:'kP4,25,32,25,32,29,4,29 nF18,27 kL10,25,10,9,14,7,18,9,22,7,26,9,26,25 nF18,15 kL10,20,26,20 rF18,22',
+ CLOCK:'kO18,18,14,14 kD18,6,18,30,6,18,30,18 kT18,18,18,9 rT18,18,24,22 yF18,28 kD10,9,26,9,10,27,26,27',
+ KEY:'kO9,18,7,7 yF9,18 kO9,18,3,3 wF9,18 kP16,16,33,16,33,24,29,24,29,20,26,20,26,23,22,23,22,20,16,20 yF20,18',
+ BOOK:'kP18,9,18,30,3,27,3,6 kP18,9,18,30,33,27,33,6 kL6,11,15,13 kL6,15,15,17 kL6,19,15,21 kL30,11,21,13 kL30,15,21,17 kL30,19,21,21 bT3,29,18,32 bT18,32,32,29',
+ LAMP:'kP12,4,24,4,30,17,6,17 yF18,10 kT18,18,18,30 kP10,30,26,30,28,33,8,33 nF18,32 oL25,18,25,22',
+ CHAIR:'kP9,3,12,3,12,20,9,20 nF10,10 kP9,20,28,20,28,23,9,23 nF18,22 kP9,23,12,23,12,33,9,33 nF10,28 kP25,23,28,23,28,33,25,33 nF26,28',
+ CAKE:'kP5,17,31,17,31,31,5,31 iF18,28 kL5,22,9,25,13,22,18,25,23,22,27,25,31,22 wF18,20 kP11,10,13,10,13,17,11,17 bF12,14 kP17,10,19,10,19,17,17,17 bF18,14 kP23,10,25,10,25,17,23,17 bF24,14 oT12,6,12,8 oT18,6,18,8 oT24,6,24,8 kL2,32,34,32',
+ PRESENT:'kP5,16,31,16,31,32,5,32 bF10,24 kP3,11,33,11,33,16,3,16 bF10,13 rP16,11,20,11,20,32,16,32 rF18,20 rF18,13 kP18,10,10,3,7,9 rF11,7 kP18,10,26,3,29,9 rF25,7',
+ KITE:'kP18,2,29,12,18,26,7,12 rF18,8 kL7,12,29,12 kL18,2,18,26 yF14,15 yF22,8 kL18,26,15,29,19,31,16,35 bP13,28,13,32,16,30 bP21,29,21,33,18,31',
+ BUTTERFLY:'kO10,12,7,8 pF10,12 kO26,12,7,8 pF26,12 kO11,25,5,6 iF11,25 kO25,25,5,6 iF25,25 kP17,9,19,9,19,30,17,30 kF18,20 kL17,9,13,3 kL19,9,23,3 yT10,11,10,12 yT25,11,25,12',
+ SNAIL:'kO20,16,11,11 oF20,16 nA20,16,7,7,-60,250 nA20,16,3,3,-40,240 kL11,22,8,22,7,15,2,15,2,22,5,31,33,31,29,26,25,26 gF5,24 kL3,15,1,9 kL6,15,8,9 kD4,18',
+ DUCK:'kO23,10,7,7 yF23,10 kL18,15,13,18,4,14,4,23,9,30,23,30,29,24,26,16 yF14,24 kP30,10,35,12,30,14 oF31,12 kT24,8,24,8 kA15,23,6,4,0,180 oT13,31,13,34 oT20,31,20,34',
+ CROWN:'kP4,10,11,18,18,6,25,18,32,10,30,29,6,29 yF18,24 kO4,8,1,1 kO18,4,1,1 kO32,8,1,1 kO18,24,2,2 rF18,24 bT11,24,11,24 bT25,24,25,24',
+ CASTLE:'kP4,8,7,8,7,11,9,11,9,8,12,8,12,32,4,32 kP24,8,27,8,27,11,29,11,29,8,32,8,32,32,24,32 kP12,17,15,17,15,20,17,20,17,17,20,17,20,20,22,20,22,17,24,17,24,32,12,32 kL15,32,15,26,18,23,21,26,21,32 nF18,28 pF8,20 pF28,20 pF13,22 kT8,16,8,18 kT28,16,28,18 rP8,7,8,1,13,3 rP28,7,28,1,33,3',
+ MOUNTAIN:'kP2,31,14,6,26,31 nF14,20 kL9,16,12,18,14,15,17,18,19,16 wF14,10 kL22,23,27,14,34,31,26,31 nF28,26 gT1,33,34,33',
+ CACTUS:'kP15,31,15,6,17,3,20,3,22,6,22,31 gF18,15 kP15,22,7,22,5,20,5,12,8,12,8,18,15,18 gF7,20 kP22,18,28,18,28,9,31,9,31,20,29,22,22,22 gF29,20 kP11,31,26,31,24,35,13,35 oF18,33 iO18,1,1,1',
+ CARROT:'kP11,12,25,12,24,20,18,34,12,20 oF18,18 nL12,17,16,17 nL24,21,20,21 nL15,25,18,25 gT18,11,18,2 gT16,11,10,4 gT20,11,26,4 gT15,11,14,3 gT21,11,22,3',
+ LETTER:'kP3,8,33,8,33,29,3,29 yF18,25 kL3,8,18,20,33,8 kL3,29,13,17 kL33,29,23,17 kP16,18,20,18,20,22,16,22 rF18,20',
+ RAINBOW:'rA18,28,16,20,180,360 rA18,28,15,19,180,360 rA18,28,14,18,180,360 oA18,28,13,17,180,360 yA18,28,12,16,180,360 yA18,28,11,15,180,360 gA18,28,10,14,180,360 gA18,28,9,13,180,360 bA18,28,8,12,180,360 bA18,28,7,11,180,360 pA18,28,6,10,180,360 kO5,29,4,3 kO31,29,4,3 wF5,29 wF31,29',
+ LIGHTNING:'kP20,2,8,20,16,20,12,34,28,14,20,14,26,2 yF18,16',
+ GHOST:'kL6,31,6,14,10,6,18,3,26,6,30,14,30,31,26,27,22,31,18,27,14,31,10,27,6,31 kO13,14,2,3 kF13,14 kO23,14,2,3 kF23,14 kO18,21,2,2 iD9,18,10,18,26,18,27,18',
+ ROBOT:'kP9,7,27,7,27,20,9,20 bF18,10 kP12,10,16,10,16,14,12,14 yF14,12 kP20,10,24,10,24,14,20,14 yF22,12 kL13,17,23,17 kL18,7,18,3 rT18,2,18,2 kP7,22,29,22,29,33,7,33 bF10,25 kP14,25,22,25,22,30,14,30 rF18,27 kT4,23,4,30 kT31,23,31,30',
+ RABBIT:'kO12,8,3,8 kO24,8,3,8 iT12,5,12,12 iT24,5,24,12 kO18,23,11,10 wF18,18 wF18,15 kT14,20,14,21 kT22,20,22,21 iT18,24,18,24 kA16,26,2,2,0,170 kA20,26,2,2,10,180 kP17,28,20,28,20,31,17,31',
+ BEE:'kO15,21,12,8 yF15,21 kT14,14,14,28 kT19,14,19,27 kO12,8,5,6 bF12,8 kO21,8,4,6 bF21,8 kT7,19,7,19 kL5,14,2,9 kL27,21,33,21 kL8,14,7,8',
+ DONUT:'kO18,18,15,14 kO18,18,5,4 iF18,8 bT10,12,10,13 yT20,8,21,8 gT27,16,27,17 bT24,26,25,26 yT12,25,12,26 gT8,19,8,20 wL6,13,9,8',
+ TENT:'kP18,5,34,30,2,30 oF10,26 kP18,14,24,30,12,30 nF18,24 kL18,5,16,2 kL18,5,20,2 gT1,32,34,32',
+ ROCKET:'kP18,1,24,9,24,25,12,25,12,9 rF18,5 kL12,10,24,10 wF18,20 kO18,15,3,3 bF18,15 kP12,18,6,28,12,25 rF10,23 kP24,18,30,28,24,25 rF26,23 oP14,26,22,26,18,34 oF18,29 yT18,28,18,29',
+ SPIDER:'kO18,21,8,7 kF18,21 kO18,11,4,4 kF18,11 kL10,18,3,13,2,8 kL26,18,33,13,34,8 kL10,21,1,21 kL26,21,35,21 kL11,24,4,28,4,33 kL25,24,32,28,32,33 kL18,7,18,0 rT16,10,16,10 rT19,10,19,10',
+};
+/* ---- drawing on a sheet (px = DD*DD colour numbers) ---- */
+function ddLine(put,x0,y0,x1,y1){const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;
+  for(;;){put(x0,y0);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
+// the pixels a fill changes, nearest first, so it can be coloured in bit by bit
+function ddFill(px,x,y,c){const o=px[y*DD+x],L=[];if(o===c)return L;const seen=new Uint8Array(DD*DD),Q=[[x,y]];seen[y*DD+x]=1;
+  while(Q.length){const [a,b]=Q.shift();L.push([a,b]);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([i,j])=>{const u=a+i,v=b+j,k=v*DD+u;if(u<0||v<0||u>=DD||v>=DD||seen[k]||px[k]!==o)return;seen[k]=1;Q.push([u,v]);});}
+  return L;}
+// a doodle as the list of steps the pencil takes: [x, y, colour, pencil lifted before, time it takes]
+function ddSteps(word){
+  const px=new Array(DD*DD).fill(0),out=[];
+  String(DOODLES[word]||'').split(' ').forEach(s=>{const c=DD_COL[s[0]],op=s[1],n=s.slice(2).split(',').map(Number);let first=1;
+    const put=(x,y)=>{if(x<0||y<0||x>=DD||y>=DD)return;const k=y*DD+x;if(px[k]===c&&!first)return;px[k]=c;out.push([x,y,c,first,op==='F'?.15:1]);first=0;};
+    const line=(p,f)=>{for(let i=0;i+3<p.length;i+=2)ddLine(f,p[i],p[i+1],p[i+2],p[i+3]);};
+    if(op==='L')line(n,put);
+    else if(op==='P')line(n.concat(n.slice(0,2)),put);
+    else if(op==='T')line(n,(x,y)=>{put(x,y);put(x+1,y);put(x,y+1);put(x+1,y+1);});
+    else if(op==='D')for(let i=0;i<n.length;i+=2)put(n[i],n[i+1]);
+    else if(op==='O'||op==='A'){const a0=op==='O'?-90:n[4],a1=op==='O'?270:n[5],m=Math.max(8,Math.round((n[2]+n[3])*(a1-a0)/50));let q=null;
+      for(let i=0;i<=m;i++){const a=(a0+(a1-a0)*i/m)*Math.PI/180,x=Math.round(n[0]+n[2]*Math.cos(a)),y=Math.round(n[1]+n[3]*Math.sin(a));if(q)ddLine(put,q[0],q[1],x,y);else put(x,y);q=[x,y];}}
+    else if(op==='F')ddFill(px,n[0],n[1],c).forEach(([x,y])=>put(x,y));});
+  return out;
+}
+function ddSheet(word){const px=new Array(DD*DD).fill(0);ddSteps(word).forEach(([x,y,c])=>{px[y*DD+x]=c;});return px;}
+/* ---- the guessing eye: how alike are two sheets? ----
+   No AI and nothing sent anywhere: outline, inner lines and colours, each moved and scaled onto the same small grid. */
+const DDF=14;
+function ddFeat(px){
+  let x0=DD,y0=DD,x1=-1,y1=-1,ink=0;for(let y=0;y<DD;y++)for(let x=0;x<DD;x++)if(px[y*DD+x]){ink++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(ink<6)return null;
+  // everything the paper's edge can't reach is inside; lines one pixel fatter first, so a small gap doesn't leak
+  const N=DD+4,at=(x,y)=>x>=0&&y>=0&&x<DD&&y<DD?px[y*DD+x]:0,wall=new Uint8Array(N*N),out=new Uint8Array(N*N);
+  for(let y=0;y<DD;y++)for(let x=0;x<DD;x++)if(px[y*DD+x])for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)wall[(y+2+j)*N+x+2+i]=1;
+  const Q=[0];out[0]=1;while(Q.length){const k=Q.pop(),a=k%N,b=(k-a)/N;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([i,j])=>{const u=a+i,v=b+j,m=v*N+u;if(u<0||v<0||u>=N||v>=N||out[m]||wall[m])return;out[m]=1;Q.push(m);});}
+  const inside=(x,y)=>{if(at(x,y))return 1;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)if(out[(y+2+j)*N+x+2+i])return 0;return 1;};
+  const s=(DDF-2)/Math.max(x1-x0+1,y1-y0+1),ox=(DDF-(x1-x0+1)*s)/2,oy=(DDF-(y1-y0+1)*s)/2,S=new Float32Array(DDF*DDF),E=new Float32Array(DDF*DDF),H=new Array(10).fill(0);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=at(x,y),k=Math.min(DDF-1,Math.floor(oy+(y-y0+.5)*s))*DDF+Math.min(DDF-1,Math.floor(ox+(x-x0+.5)*s));
+    if(inside(x,y))S[k]+=s*s;if(c===1||c&&(at(x+1,y)!==c||at(x,y+1)!==c||at(x-1,y)!==c||at(x,y-1)!==c))E[k]+=s;if(c>1)H[c]++;}
+  const blur=M=>{const o=new Float32Array(DDF*DDF);for(let y=0;y<DDF;y++)for(let x=0;x<DDF;x++){let v=0,w=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const u=x+i,q=y+j;if(u<0||q<0||u>=DDF||q>=DDF)continue;const g=(i?1:2)*(j?1:2);v+=M[q*DDF+u]*g;w+=g;}o[y*DDF+x]=v/w;}
+    let m=0;o.forEach(v=>m+=v);m/=o.length;let l=0;for(let i=0;i<o.length;i++){o[i]-=m;l+=o[i]*o[i];}l=Math.sqrt(l)||1;return o.map(v=>v/l);};
+  const t=H.reduce((a,b)=>a+b,0);return {ink,S:blur(S),E:blur(blur(E)),H:H.map(v=>t?v/t:0),t};
+}
+function ddAlike(a,b){
+  const dot=(p,q,fl)=>{let v=0;for(let y=0;y<DDF;y++)for(let x=0;x<DDF;x++)v+=p[y*DDF+x]*q[y*DDF+(fl?DDF-1-x:x)];return v;};
+  let c=.45;if(a.t&&b.t){c=0;for(let i=2;i<10;i++)c+=Math.min(a.H[i],b.H[i]);const k=Math.min(1,a.t/a.ink*2.5);c=c*k+.45*(1-k);}else if(!a.t&&!b.t)c=.8;   /* a dab of colour counts little */
+  return Math.max(...[0,1].map(f=>.36*dot(a.S,b.S,f)+.36*dot(a.E,b.E,f)))+.28*c;
+}
+let ddBank=null;
+// what this sheet looks like, best first: [[word, 0..1], …]
+function ddLooks(px){const f=ddFeat(px);if(!f)return [];ddBank=ddBank||Object.keys(DOODLES).map(w=>[w,ddFeat(ddSheet(w))]);
+  return ddBank.map(([w,t])=>[w,ddAlike(f,t)]).sort((a,b)=>b[1]-a[1]);}
 /* ================= Doodle Guess =================
-   Everyone draws once on a small pixel canvas; the others guess the word. The drawer's device checks the guesses
-   (the word never leaves it until the turn is over). The starter ends a turn early once everyone has it. */
+   Fills the whole screen (Sisi, 25 Dec 2026): a big sheet on an easel in the meadow, the others peek over it.
+   Alone you play six turns with somebody from town: they draw and you guess with letter tiles, then you pick a word, draw
+   it and they guess out loud while you draw (doodles and the guessing eye: 04-doodles.js).
+   With friends everyone draws once, the others guess. The drawer's device checks the guesses (the word never leaves it
+   until the turn is over). The starter ends a turn early once everyone has it. */
 const DRAW_WORDS='SUN,HOUSE,TREE,CAT,DOG,FISH,CAR,BICYCLE,FLOWER,APPLE,BANANA,PIZZA,ICE CREAM,HEART,STAR,MOON,CLOUD,SHIP,PLANE,ROCKET,SNOWMAN,GLASSES,HAT,SHOE,CLOCK,KEY,BOOK,LAMP,CHAIR,BED,GUITAR,CAKE,CANDLE,PRESENT,BALLOON,KITE,BUTTERFLY,SPIDER,SNAIL,DUCK,PENGUIN,ELEPHANT,GIRAFFE,SNAKE,CROWN,CASTLE,LIGHTHOUSE,MOUNTAIN,VOLCANO,ISLAND,PALM TREE,CACTUS,MUSHROOM,CHERRY,STRAWBERRY,CARROT,PRETZEL,CUP,TOOTHBRUSH,UMBRELLA,LETTER,PHONE,CAMERA,TRAFFIC LIGHT,TRAIN,ANCHOR,BRIDGE,TENT,CAMPFIRE,RAINBOW,LIGHTNING,SNOWFLAKE,GHOST,ROBOT,UNICORN,CROCODILE,RABBIT,MOUSE,OWL,BEE,HEDGEHOG,WHALE,JELLYFISH,TOMATO,DONUT,HAMBURGER,LIGHT BULB,HEADPHONES,SOCK,BACKPACK,SCISSORS,SWING'.split(',');
-const DRAW_PAL=['#fffdf7','#221a42','#e8506c','#f2a03a','#ffd23f','#4f9e43','#6fa6e3','#6a3aa0','#8a5a36','#eba3bb'];
-const D_GW=32, D_GH=24, D_T=75000, D_R=4500, D_LEAD=3000;
-let dOpen=false, dMy={id:'',c:null,n:{},ok:{},w:{},gs:[]}, dWord={}, dCol=1, dPx=null, dLast=null, dDone='', dBeepK='', dFeedK='';
+const DRAW_PAL=['#fffdf7','#1d1a22','#e8506c','#f2a03a','#ffd23f','#4f9e43','#6fa6e3','#6a3aa0','#8a5a36','#f4a7b9'];
+const D_T=75000, D_R=4500, D_LEAD=3000, D_HINT=[28000,48000];
+let dOpen=false, dMy=dMyNew(''), dWord={}, dCol=1, dTool='s', dPx=null, dUndo=[], dDone='', dBeepK='', dSolo=null;
+function dMyNew(id){return {id,c:null,h:{},l:{},ok:{},w:{},gs:[]};}
 const dW=pgWindow('drawM','DOODLE','GUESS','t-draw',()=>closeDraw());
-const dClean=g=>{if(typeof g.id!=='string'||!/^d[0-9a-z]{4,16}$/.test(g.id)||!Array.isArray(g.order)||g.order.length<2)return null;
-  return {k:'draw',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',order:g.order.slice(0,6).map(x=>str(x,80)),nm:(Array.isArray(g.nm)?g.nm:[]).slice(0,6).map(x=>str(x,14)||'Friend'),t0:num(g.t0,0),
+const dClean=g=>{if(g.v!==2||typeof g.id!=='string'||!/^d[0-9a-z]{4,16}$/.test(g.id)||!Array.isArray(g.order)||g.order.length<2)return null;
+  return {k:'draw',v:2,id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',order:g.order.slice(0,6).map(x=>str(x,80)),nm:(Array.isArray(g.nm)?g.nm:[]).slice(0,6).map(x=>str(x,14)||'Friend'),t0:num(g.t0,0),
     cut:(Array.isArray(g.cut)?g.cut:[]).slice(0,6).map(v=>Number.isFinite(v)?v:0)};};
 const dLoc=(g,o)=>Object.assign(g,{at:g.at+o,t0:g.t0+o,cut:g.cut.map(v=>v?v+o:0)});
 function dTimes(g){const S=[],E=[];let t=g.t0;for(let i=0;i<g.order.length;i++){S.push(t);let e=t+D_T;if(g.cut[i]&&g.cut[i]<e)e=Math.max(t+1500,g.cut[i]);E.push(e);t=e+D_R;}return {S,E,end:t};}
@@ -9880,33 +10018,41 @@ function dScores(g,ps,upto){const sc={};ps.forEach(p=>sc[p.peer]=0);
   for(let i=0;i<=upto&&i<g.order.length;i++){const ok=dOk(g,i,ps),dr=g.order[i];
     for(const k in ok){sc[k]=(sc[k]||0)+40+Math.round(60*(1-ok[k]/D_T));sc[dr]=(sc[dr]||0)+25;}}
   return sc;}
-// the canvas travels as runs: "<colour><count in base 36>,"
+// the sheet travels as runs: "<colour><count in base 36>,"
 function dEnc(px){let s='',c=px[0],n=0;for(let i=0;i<=px.length;i++){if(i<px.length&&px[i]===c)n++;else{s+=c+n.toString(36)+',';c=px[i];n=1;}}return s;}
-function dDec(s){const px=new Array(D_GW*D_GH).fill(0);if(typeof s!=='string')return px;let i=0;s.split(',').forEach(r=>{if(!r)return;const c=+r[0],n=parseInt(r.slice(1),36);if(!(c>=0&&c<DRAW_PAL.length)||!(n>0))return;for(let k=0;k<n&&i<px.length;k++)px[i++]=c;});return px;}
+function dDec(s){const px=dBlank();if(typeof s!=='string')return px;let i=0;s.split(',').forEach(r=>{if(!r)return;const c=+r[0],n=parseInt(r.slice(1),36);if(!(c>=0&&c<DRAW_PAL.length)||!(n>0))return;for(let k=0;k<n&&i<px.length;k++)px[i++]=c;});return px;}
+function dBlank(){return new Array(DD*DD).fill(0);}
 function dNorm(t){return pgNorm(t).split(' ').filter(w=>w&&!['a','an','the'].includes(w)).join('');}
+// the letter tiles for a word: its own letters and a few that don't belong
+function dRack(w){const L=[...w.replace(/ /g,'')],n=L.length<=5?10:L.length<=8?12:14,X=[...'AEIOURSTLNMDPCGHBK'];while(L.length<n)L.push(X[Math.floor(Math.random()*X.length)]);return shuffled(L).join('');}
+function dMask(w,open){return [...w].map((c,j)=>c===' '||open.includes(j)?c:'_').join('');}
+function dHints(w,n){return [0,w.length-1].slice(0,n);}
 function dStart(){
   const g=dRound();if(g&&!dOver(g,Date.now()))return;
   const ps=dPlayers(null).filter(p=>!p.gone).slice(0,6);if(ps.length<2)return;
   const order=shuffled(ps),now=Date.now(),S=pgS('draw');
-  S.mine={k:'draw',id:pgId('d'),at:now,by:(me().name||'Friend').slice(0,14),order:order.map(p=>p.peer),nm:order.map(p=>(p.n||'Friend').slice(0,14)),t0:now+D_LEAD,cut:[]};
-  pgPub();Sfx.click();dTick();dRender(true);
+  S.mine={k:'draw',v:2,id:pgId('d'),at:now,by:(me().name||'Friend').slice(0,14),order:order.map(p=>p.peer),nm:order.map(p=>(p.n||'Friend').slice(0,14)),t0:now+D_LEAD,cut:[]};
+  pgPub();Sfx.click();dTick();
 }
-function dGuess(t){const g=dRound(),P=g&&dPhase(g,Date.now());t=String(t||'').trim().slice(0,30);if(!t||!g||P.ph!=='draw'||g.order[P.i]===myPeer()||dMy.id!==g.id)return;
-  dMy.gs=dMy.gs.concat([[P.i,t,Date.now()-P.T.S[P.i]]]).slice(-8);pjPub(dPub());Sfx.click();dTick();}
-function dPub(){return {k:'draw',id:dMy.id,c:dMy.c,n:dMy.n,ok:dMy.ok,w:dMy.w,gs:dMy.gs};}
+function dGuess(t){const g=dRound(),P=g&&dPhase(g,Date.now());if(!t||!g||P.ph!=='draw'||g.order[P.i]===myPeer()||dMy.id!==g.id)return;
+  dMy.gs=dMy.gs.concat([[P.i,t,Date.now()-P.T.S[P.i]]]).slice(-8);pjPub(dPub());dTick();}
+function dPub(){return Object.assign({k:'draw'},dMy);}
+// my word in turn i: also used by "another word", as long as nothing is drawn yet
+function dNewWord(k,i){const used=new Set(Object.values(dWord));dWord[k]=shuffled(DRAW_WORDS).find(w=>!used.has(w))||'SUN';dMy.h[i]=dMask(dWord[k],[]);dMy.l[i]=dRack(dWord[k]);dMy.c={i,px:''};dPx=dBlank();dUndo=[];}
 function dTick(){
   const S=pgS('draw'),now=Date.now();
   if(S.mine){const open=pgRounds('draw',dClean,dLoc).filter(x=>!dOver(x,now)).sort(qFirst);
     if(open.length&&!open[0].mine){S.mine=null;pgPub();}
     else if(dOver(Object.assign({},S.mine,{mine:true}),now)){S.mine=null;pgPub();}}
+  if(dSolo)return dSoloTick(now);
   const g=dRound();
-  if(dOpen&&g&&!dOver(g,now)){if(dMy.id!==g.id){dMy={id:g.id,c:null,n:{},ok:{},w:{},gs:[]};pjPub(dPub());}S.cur=g;}
+  if(dOpen&&g&&!dOver(g,now)){if(dMy.id!==g.id){dMy=dMyNew(g.id);pjPub(dPub());}S.cur=g;}
   if(g&&S.cur&&S.cur.id===g.id&&dOver(g,now)&&!S.cur.endAt)S.cur.endAt=now;
   if(g&&dMy.id===g.id){const P=dPhase(g,now),ps=dPlayers(g);let ch=false;
-    // my turn to draw: pick a word, check what the others guess
+    // my turn to draw: get a word, check what the others guess, give away a letter after a while
     g.order.forEach((pe,i)=>{if(pe!==myPeer())return;const k=g.id+'|'+i;
-      if((P.ph==='draw'&&P.i===i)&&!dWord[k]){const used=new Set(Object.values(dWord));dWord[k]=shuffled(DRAW_WORDS).find(w=>!used.has(w))||'SUN';dMy.n[i]=dWord[k].length;dMy.c={i,px:''};dPx=new Array(D_GW*D_GH).fill(0);ch=true;}
-      if(P.ph==='draw'&&P.i===i){const ok=dMy.ok[i]=dMy.ok[i]||{};
+      if(P.ph==='draw'&&P.i===i){if(!dWord[k]){dNewWord(k,i);ch=true;}
+        const ok=dMy.ok[i]=dMy.ok[i]||{},el=now-P.T.S[i],h=dMask(dWord[k],dHints(dWord[k],D_HINT.filter(x=>el>x).length));if(h!==dMy.h[i]){dMy.h[i]=h;ch=true;}
         ps.forEach(p=>{if(p.me||p.gone||ok[p.peer]!==undefined)return;const gs=Array.isArray(p.j.gs)?p.j.gs:[];
           const hit=gs.find(x=>Array.isArray(x)&&x[0]===i&&dNorm(x[1])===dNorm(dWord[k]));if(hit){ok[p.peer]=clamp(num(hit[2],D_T),0,D_T);ch=true;}});}
       if(dWord[k]&&(P.ph!=='draw'||P.i>i)&&!dMy.w[i]){dMy.w[i]=dWord[k];ch=true;}});
@@ -9914,150 +10060,247 @@ function dTick(){
     // the starter ends a turn as soon as everybody has guessed it
     if(S.mine&&S.mine.id===g.id&&P.ph==='draw'&&!S.mine.cut[P.i]){const ok=dOk(g,P.i,ps),gu=ps.filter(p=>!p.gone&&p.peer!==g.order[P.i]);
       if(gu.length&&gu.every(p=>ok[p.peer]!==undefined)){S.mine.cut[P.i]=Date.now()+1200;pgPub();}}
-    if(dOpen){const key=P.ph+(P.i??'');if(P.ph==='count'){const n=Math.ceil((P.T.S[0]-now)/1000);if(n<=3&&dBeepK!==g.id+'c'+n){dBeepK=g.id+'c'+n;try{Sfx.beep(false);}catch(e){}}}
-      else if(P.ph==='draw'&&dBeepK!==g.id+key){dBeepK=g.id+key;try{Sfx.beep(true);}catch(e){}}}
+    if(dOpen){if(P.ph==='count')dBeep(g.id+'c'+Math.ceil((P.T.S[0]-now)/1000),false);else if(P.ph==='draw')dBeep(g.id+P.i,true);}
   }
-  if(dOpen)dRender();
 }
+function dBeep(k,go,v){if(dBeepK===k)return;dBeepK=k;try{Sfx.beep(go,v);}catch(e){}}
 setInterval(dTick,150);
-function openDraw(){dOpen=true;dW.m.classList.add('show');pjPub({k:'draw',id:''});dTick();dRender(true);}
-function closeDraw(){dW.m.classList.remove('show');dOpen=false;dBot=null;pjPub(null);const S=pgS('draw');S.cur=null;
+function openDraw(){dOpen=true;dSolo=null;dW.key='';dShow=null;dW.m.classList.add('show');pjPub({k:'draw',id:''});dTick();cancelAnimationFrame(dRaf);dFrame();}
+function closeDraw(){dW.m.classList.remove('show');dOpen=false;dSolo=null;pjPub(null);const S=pgS('draw');S.cur=null;
   if(S.mine&&!dPlayers(Object.assign({},S.mine,{mine:true})).some(p=>!p.gone&&!p.me)){S.mine=null;pgPub();}}
-function dCell(cv,e){const r=cv.getBoundingClientRect();return [clamp(Math.floor((e.clientX-r.left)/r.width*D_GW),0,D_GW-1),clamp(Math.floor((e.clientY-r.top)/r.height*D_GH),0,D_GH-1)];}
-function dPaint(x0,y0,x1,y1){const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;
-  for(;;){dPx[y0*D_GW+x0]=dCol;if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
-function dSendPx(i){dMy.c={i,px:dEnc(dPx)};pjSoon(dPub());}
-function dRender(force){
-  if(!dOpen)return;
-  if(dBot){dRenderBot(force);return;}
-  const now=Date.now(),g=dRound(),B=dW.body,P=g?dPhase(g,now):{ph:'lobby'},ps=dPlayers(g),ph=P.ph,i=P.i;
-  const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
-  const drawer=g&&(ph==='draw'||ph==='rev')?g.order[i]:null,iDraw=drawer===myPeer();
-  set(dW.info,ph==='draw'?Math.max(0,Math.ceil((P.T.E[i]-now)/1000))+' S':ph==='count'?'SOON':'');
-  const key=[g?g.id:'',ph,i??'',ph==='lobby'?ps.length:'',ph==='end'?ps.map(p=>p.peer).join():''].join('|');
-  if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';dW.cv=null;dW.feed=null;dW.hint=null;
-    if(ph==='lobby'||ph==='end'){
-      if(ph==='end'){const sc=dScores(g,ps,g.order.length-1),R=ps.slice().sort((a,b)=>sc[b.peer]-sc[a.peer]),top=R.length?sc[R[0].peer]:0;
-        B.appendChild(pgEl('div','gres ok',R.length>1&&sc[R[1].peer]===top?'A draw!':R[0]&&R[0].me?'You win!':R[0]?R[0].n+' wins!':'Done'));
-        const rk=pgEl('div','qrank');R.forEach((p,k)=>{const d=pgEl('div');d.appendChild(pgEl('span','',(k+1)+'. '+(p.me?'You':p.n)));d.appendChild(pgEl('span','',sc[p.peer]+' points'));rk.appendChild(d);});B.appendChild(rk);
-        if(top>0&&dDone!==g.id&&dMy.id===g.id&&R.some(p=>p.me&&sc[p.peer]===top)){dDone=g.id;qConfetti();coinsForWin(8);}}
-      const n=ps.filter(p=>!p.gone).length,row=pgEl('div','gstart');
-      if(n>=2){row.appendChild(pgBtn('btn dark gbig',ph==='end'?'Again':'Start a round',()=>dStart()));}
-      else row.appendChild(pgBtn('btn dark gbig','Against the computer',()=>dBotStart()));
-      B.appendChild(row);
-      B.appendChild(pgEl('div','qnote',n<2?'Alone? The computer draws, you guess. As soon as someone joins, you can play each other.':`${n} people are here. Everyone draws once, the others guess.`));
-      if(n>=2)B.appendChild(pgBtn('qlink','Or alone against the computer',()=>dBotStart()));
-    } else if(ph==='count'){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((P.T.S[0]-now)/1000)))));B.appendChild(pgEl('div','qnote',`${g.order[0]===myPeer()?'You draw':g.nm[0]+' draws'} first.`));}
-    else {
-      const head=pgEl('div','dhead');
-      if(ph==='draw'&&iDraw)head.appendChild(pgEl('div','dword','You draw: '+(dWord[g.id+'|'+i]||'')));
-      else if(ph==='draw'){head.appendChild(pgEl('div','qnote',(g.nm[i]||'Someone')+' is drawing'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
-      else{const d=dDrawer(g,i,ps),w=d&&d.j&&d.j.w&&d.j.w[i]?str(d.j.w[i],20):(iDraw?dWord[g.id+'|'+i]:'')||'…';head.appendChild(pgEl('div','dword','The word was: '+w));}
-      B.appendChild(head);
-      const cv=pxCanvas(pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':'')),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
-      if(iDraw&&ph==='draw'){
-        let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const [x,y]=dCell(cv,e);dLast=[x,y];dPaint(x,y,x,y);dSendPx(i);e.preventDefault();});
-        cv.addEventListener('pointermove',e=>{if(!down)return;const [x,y]=dCell(cv,e);dPaint(dLast[0],dLast[1],x,y);dLast=[x,y];dSendPx(i);});
-        const up=()=>{down=false;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-        const pal=pgEl('div','dpal');DRAW_PAL.forEach((c,k)=>{const b=pgBtn('dsw'+(k===dCol?' on':'')+(k===0?' er':''),'',()=>{dCol=k;pal.querySelectorAll('.dsw').forEach((x,j)=>x.classList.toggle('on',j===k));});b.style.background=c;b.setAttribute('aria-label',k===0?'Eraser':'Colour '+k);pal.appendChild(b);});
-        pal.appendChild(pgBtn('qlink','Clear',()=>{dPx.fill(0);dSendPx(i);}));B.appendChild(pal);
-      } else if(ph==='draw'){
-        const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='What is it?';inp.autocomplete='off';inp.setAttribute('aria-label','Guess');
-        const go=pgBtn('btn dark','Guess',()=>{dGuess(inp.value);inp.value='';inp.focus();});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
-        row.appendChild(inp);row.appendChild(go);B.appendChild(row);dW.inp=inp;
-      }
-      const f=pgEl('div','dfeed');B.appendChild(f);dW.feed=f;dFeedK='';
-    }
-  }
-  // live parts: the picture, the hint, the guesses
-  if(dW.cv&&g){const X=dW.cv.getContext('2d'),px=iDraw&&ph==='draw'?dPx:(()=>{const d=dDrawer(g,i,ps);return dDec(d&&d.j&&d.j.c&&d.j.c.i===i?d.j.c.px:(iDraw&&dPx?dEnc(dPx):''));})();
-    for(let y=0;y<D_GH;y++)for(let x=0;x<D_GW;x++){const c=px[y*D_GW+x];X.fillStyle=c?DRAW_PAL[c]:((x+y)%2?'#fffdf7':'#fffdf7');X.fillRect(x,y,1,1);}}
-  if(dW.hint&&g){const d=dDrawer(g,i,ps),n=d&&d.j&&d.j.n?num(d.j.n[i],0):0,ok=dOk(g,i,ps)[myPeer()]!==undefined;set(dW.hint,ok?'You got it!':n?'_ '.repeat(n).trim():'');dW.hint.classList.toggle('ok',ok);
-    if(dW.inp)dW.inp.disabled=ok;}
-  if(dW.feed&&g){const ok=dOk(g,i,ps),items=[];ps.forEach(p=>{(Array.isArray(p.j.gs)?p.j.gs:[]).forEach(x=>{if(Array.isArray(x)&&x[0]===i)items.push({p,t:str(x[1],30),ms:num(x[2],0)});});});
-    items.sort((a,b)=>a.ms-b.ms);const seen=new Set(),out=[];items.forEach(x=>{if(ok[x.p.peer]!==undefined&&Math.abs(ok[x.p.peer]-x.ms)<5){if(seen.has(x.p.peer))return;seen.add(x.p.peer);out.push([x.p.me?'You':x.p.n,'got it!',1]);}else if(!(ok[x.p.peer]!==undefined&&x.ms>ok[x.p.peer]))out.push([x.p.me?'You':x.p.n,x.t,0]);});
-    const k=JSON.stringify(out.slice(-6));if(k!==dFeedK){dFeedK=k;dW.feed.innerHTML='';out.slice(-6).forEach(([n,t,o])=>{const d=pgEl('div',o?'ok':'');d.appendChild(pgEl('b','',n));d.appendChild(document.createTextNode(' '+t));dW.feed.appendChild(d);});}}
-  const sc=g?dScores(g,ps,ph==='end'?g.order.length-1:ph==='rev'?i:(i??0)-1):null,top=sc?Math.max(0,...Object.values(sc)):0;
-  pgStrip(dW,ps,sc?p=>(sc[p.peer]||0)+' P':null,g&&ph==='draw'?p=>p.peer===drawer?'#f2a03a':(dOk(g,i,ps)[p.peer]!==undefined?'#4f9e43':null):null,ph==='end'?p=>top>0&&sc[p.peer]===top:null);
-}
 
-/* ---- alone: the computer draws, you guess ----
-   Small hand-pixelled pictures (16x12, shown at double size). The computer draws them stroke by stroke. */
-const DRAW_BOT={
- SUN:['.......y','...y...y...y','....y.....y','......yyyy','.....yyyyyy','.yy.yyyyyyyy.yy','.....yyyyyy','......yyyy','....y.....y','...y...y...y','.......y'],
- HOUSE:['.......rr','......rrrr','.....rrrrrr','....rrrrrrrr','...rrrrrrrrrr','....oooooooo','....obbooooo','....obboonno','....oooonno','....oooonno','....oooonno','gggggggggggggggg'],
- TREE:['......ggg','....ggggggg','...ggggggggg','..ggggggrgggg','..ggggggggggg','...ggrgggggg','....ggggggg','......nn','......nn','......nn','.....nnnn','gggggggggggggggg'],
- CAT:['','...k.......k','...kk.....kk','...kkkkkkkkk','..kkkkkkkkkkk','..kkgkkkkkgkk','..kkkkkkkkkkk','kkkkkkkikkkkkkk','..kkkkkkkkkkk','...kkkkkkkkk'],
- FISH:['','','.....bbbbb','...bbbbbbbb...b','..bbkbbbbbbb.bb','.bbbbbbbbbbbbbb','..bbbbbbbbbb.bb','...bbbbbbbb...b','.....bbbbb'],
- CAR:['','','.....rrrrrr','....rbbrrbbr','...rrbbrrbbrr','.rrrrrrrrrrrrrr','.rrrrrrrrrrrrrr','.rrkkkrrrrkkkrr','...kkk....kkk'],
- FLOWER:['......ii','.....iiii','....ii..ii','....iiyyii','....ii..ii','.....iiii','......ii','.......g','....gg.g','.....ggg','.......g','.......g'],
- APPLE:['.......n','.......n.gg','......nggg','....rrrrrrr','...rrrrrrrrr','...rrirrrrrr','...rrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rr.rr'],
- HEART:['','...rrr...rrr','..rrrrr.rrrrr','..rrirrrrrrrr','..rrrrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rrrrr','......rrr','.......r'],
- STAR:['.......y','.......y','......yyy','.yyyyyyyyyyyyy','...yyyyyyyyy','....yyyyyyy','....yyy.yyy','...yyy...yyy','...y.......y'],
- MOON:['','.....yyyy','...yyyy','..yyy','.yyy','.yyy','.yyy','..yyy','...yyyy','.....yyyy'],
- CLOUD:['','','.....bbb','....bbbbb.bb','..bbbbbbbbbbbb','.bbbbbbbbbbbbbb','.bbbbbbbbbbbbbb','..bbbbbbbbbbbb'],
- SHIP:['.......k','.......kr','.......krr','.......krrr','.......k','..nnnnnnnnnnnn','...nnnnnnnnnn','....nnnnnnnn','bbbbbbbbbbbbbbbb','.b.b.b.b.b.b.b.b'],
- MUSHROOM:['.....rrrrrr','...rrrrrrrrrr','..rr.rrrrr.rrr','.rrrrrrrrrrrrrr','.....kkkkk','.....kooook','.....kooook','.....kkkkk','gggggggggggggggg'],
- 'ICE CREAM':['.....ii','....iiii','...iiiiii','....bbbb','...bbbbbb','....oooo','....oooo','.....oo','.....oo','......o'],
- BALLOON:['.....rrrr','....rrrrrr','...rrrirrrr','...rrrrrrrr','...rrrrrrrr','....rrrrrr','.....rrrr','.......r','.......k','......k','.......k','......k'],
- CANDLE:['.......o','......oyo','.......y','......kk','.....iiii','.....iiii','.....iiii','.....iiii','....nnnnnn'],
- CUP:['','....o.o.o','.....o.o','...bbbbbbb','...bbbbbbbbb','...bbbbbb.bb','...bbbbbbbbb','...bbbbbbb','....bbbbb','..nnnnnnnnnn'],
- CHERRY:['........g','.......gg','......g.g','.....g...g','....g.....g','...rr....rr','..rrrr..rrrr','..rirr..rirr','..rrrr..rrrr','...rr....rr'],
- UMBRELLA:['.......k','....pppppp','..pppppppppp','.pppppppppppp','pppppppppppppp','.......k','.......k','.......k','.....k.k','......k'],
-};
-const DB_COL={k:1,r:2,o:3,y:4,g:5,b:6,p:7,n:8,i:9}, DB_N=8, DB_T=40000, DB_DRAW=18000, DB_REV=3000;
-let dBot=null;
-// the picture as pixels on the 32x24 canvas, and the order the computer draws them in: colour by colour, always to the nearest next pixel
-function dBotPic(word){
-  const rows=DRAW_BOT[word],cells=[];
-  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=DB_COL[ch];if(!c)return;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)cells.push({x:x*2+dx,y:y*2+dy+1,c});}));
-  const order=[],byCol={};cells.forEach(p=>(byCol[p.c]=byCol[p.c]||[]).push(p));
-  Object.keys(byCol).sort((a,b)=>(a==1)-(b==1)||byCol[b].length-byCol[a].length).forEach(c=>{const L=byCol[c].slice();let cur=L.shift();order.push(cur);
-    while(L.length){let bi=0,bd=1e9;L.forEach((p,i)=>{const d=Math.abs(p.x-cur.x)+Math.abs(p.y-cur.y);if(d<bd){bd=d;bi=i;}});cur=L.splice(bi,1)[0];order.push(cur);}});
-  return order;
+/* ---- alone: six turns with somebody from town ---- */
+const DS_N=6, DS_GT=45000, DS_DT=50000, DS_PEN=16000, DS_REV=3200, DS_HINT=[15000,24000];
+function dSoloStart(){
+  const W=shuffled(Object.keys(DOODLES)),gs=W.splice(0,DS_N/2).sort((a,b)=>a.length-b.length);
+  dSolo={P:shuffled(TOWN)[0],i:0,T:Array.from({length:DS_N},(_,i)=>i%2?{k:'draw',opts:W.splice(0,3)}:{k:'guess',word:gs[i/2]}),say:null,end:0};
+  pjPub({k:'draw',id:'solo'});Sfx.click();dSoloTurn();
 }
-function dBotStart(){const now=Date.now();dBot={words:shuffled(Object.keys(DRAW_BOT)).slice(0,DB_N),i:0,S:now+D_LEAD,fin:0,got:{},last:''};dBot.order=dBotPic(dBot.words[0]);Sfx.click();dRender(true);}
-function dBotNext(){dBot.i++;dBot.fin=0;dBot.last='';if(dBot.i<dBot.words.length){dBot.S=Date.now()+600;dBot.order=dBotPic(dBot.words[dBot.i]);}}
-function dBotScore(){let s=0;for(const k in dBot.got)s+=40+Math.round(60*(1-dBot.got[k]/DB_T));return s;}
-function dBotGuess(t){if(!dBot||dBot.fin||Date.now()<dBot.S)return;t=String(t||'').trim();if(!t)return;dBot.last=t;
-  if(dNorm(t)===dNorm(dBot.words[dBot.i])){dBot.got[dBot.i]=Date.now()-dBot.S;dBot.fin=Date.now();try{Sfx.yay(.5);}catch(e){}}else{try{Sfx.beep(false,.5);}catch(e){}}
-  dRender(true);}
-function dBotTick(){if(!dBot||!dOpen)return;const now=Date.now();
-  if(dBot.i<dBot.words.length){if(!dBot.fin&&now-dBot.S>DB_T)dBot.fin=now;if(dBot.fin&&now-dBot.fin>DB_REV)dBotNext();}
-  if(now<dBot.S&&dBot.i===0){const n=Math.ceil((dBot.S-now)/1000);if(n<=3&&dBeepK!=='bot'+n){dBeepK='bot'+n;try{Sfx.beep(false);}catch(e){}}}
-  else if(dBeepK!=='bot'+dBot.i&&now>=dBot.S&&!dBot.fin&&dBot.i<dBot.words.length){dBeepK='bot'+dBot.i;try{Sfx.beep(true);}catch(e){}}}
-setInterval(dBotTick,150);
-function dRenderBot(force){
-  const now=Date.now(),B=dW.body,b=dBot,done=b.i>=b.words.length,count=!done&&now<b.S,word=done?'':b.words[b.i];
+function dSoloTurn(){const T=dSolo.T[dSolo.i];Object.assign(T,{S:0,fin:0,ms:0,st:0,px:dBlank(),said:[],look:0,seen:''});
+  if(T.k==='guess'){T.S=Date.now()+500;T.rack=dRack(T.word);T.steps=ddSteps(T.word);T.sum=T.steps.reduce((a,s)=>a+s[4],0);T.at=0;T.done=0;dSay('Guess!');}
+  else{dPx=T.px;dUndo=[];dTool='s';dCol=1;dSay('Your turn!');}}
+function dSay(t,ms){if(dSolo)dSolo.say={t,at:performance.now(),ms:ms||2600};}
+function dPick(w){const T=dSolo&&dSolo.T[dSolo.i];if(!T||T.word)return;T.word=w;T.S=Date.now();Sfx.beep(true,.6);dSay('Draw!');}
+const dTitle=w=>w[0]+w.slice(1).toLowerCase();
+function dSoloFin(ok){const T=dSolo.T[dSolo.i],now=Date.now();if(T.fin)return;T.fin=now;T.ms=now-T.S;const q=T.k==='guess'?[12000,24000]:[18000,32000];T.st=ok?(T.ms<q[0]?3:T.ms<q[1]?2:1):0;
+  if(T.k==='guess')T.px=ddSheet(T.word);
+  if(ok){dSay(T.k==='guess'?'Yes!':dTitle(T.word)+'!',DS_REV);try{Sfx.yay(.7);}catch(e){}buzz('win');}else{dSay(T.k==='guess'?dTitle(T.word)+'!':'Ah, '+T.word.toLowerCase()+'!',DS_REV);try{Sfx.beep(false,.5);}catch(e){}}}
+function dSoloTick(now){
+  const s=dSolo,T=s.T[s.i];if(s.end)return;
+  if(T.fin){if(now-T.fin>DS_REV)dSoloNext();return;}
+  if(!T.S||now<T.S)return;
+  const el=now-T.S,max=T.k==='guess'?DS_GT:DS_DT;if(el>max)return dSoloFin(false);
+  if(max-el<5000)dBeep('s'+s.i+Math.ceil((max-el)/1000),false,.5);
+  if(T.k==='draw'&&now-T.look>1700){const ink=T.px.reduce((a,c)=>a+(c?1:0),0);if(ink<24)return;T.look=now;
+    const L=ddLooks(T.px);if(!L.length)return;const own=L.find(x=>x[0]===T.word)[1];
+    // the longer you draw, the kinder the eye; a scribble that looks like nothing still doesn't count
+    if(el>3500&&own>=.52&&own+Math.min(.25,el/1000*.008)>=L[0][1])return dSoloFin(true);
+    const k=dEnc(T.px);if(k===T.seen)return;T.seen=k;
+    const w=L.find(x=>x[0]!==T.word&&!T.said.includes(x[0])&&x[1]>.5);if(w&&el>2500){T.said.push(w[0]);dSay(dTitle(w[0])+'?');}else dSay('Hmm…');}
+}
+function dSoloNext(){const s=dSolo;if(s.i<DS_N-1){s.i++;dSoloTurn();return;}
+  s.end=Date.now();s.sum=s.T.reduce((a,t)=>a+t.st,0);let b=0;try{b=+localStorage.getItem('garden-doodle-best')||0;}catch(e){}
+  s.rec=s.sum>b;s.best=Math.max(b,s.sum);try{localStorage.setItem('garden-doodle-best',s.best);}catch(e){}
+  s.coins=s.T.filter(t=>t.st).length>=DS_N/2?3:0;if(s.coins)coinsForWin(s.coins);if(s.rec||s.sum>=12)qConfetti();}
+// what the resident has drawn so far: fills go quicker than lines
+function dSoloPen(T,now){const goal=T.sum*clamp((now-T.S)/DS_PEN,0,1);while(T.at<T.steps.length&&T.done<goal){const [x,y,c,,w]=T.steps[T.at++];T.px[y*DD+x]=c;T.done+=w;T.pen=[x,y];}if(T.at>=T.steps.length)T.pen=null;}
+
+/* ---- the picture of the moment: one view for alone and with friends ---- */
+function dgView(){
+  const now=Date.now(),t=performance.now();
+  if(dSolo){const s=dSolo,T=s.T[s.i],V={who:[{peer:'npc',n:s.P.n,l:s.P.look}],solo:1,pips:[DS_N,s.i]};
+    if(s.say&&t-s.say.at<s.say.ms)V.bub=[0,s.say.t,s.say.at];
+    if(s.end)return Object.assign(V,{m:'end',key:'end'+s.end,px:s.T[DS_N-1].px});
+    if(T.k==='guess'&&!T.fin)dSoloPen(T,now);
+    V.px=T.px;V.key='s'+s.i;V.word=T.word;V.t0=T.S;
+    if(T.fin)return Object.assign(V,{m:'rev',key:V.key+'r',st:T.st,cheer:T.st?['npc']:[]});
+    if(T.k==='guess')return Object.assign(V,{m:'guess',pen:T.pen,draws:'npc',sec:Math.ceil((DS_GT-(now-T.S))/1000),rack:T.rack,h:dMask(T.word,dHints(T.word,DS_HINT.filter(x=>now-T.S>x).length))});
+    if(!T.S)return Object.assign(V,{m:'pick',key:V.key+'p',opts:T.opts});
+    return Object.assign(V,{m:'draw',sec:Math.ceil((DS_DT-(now-T.S))/1000),mine:1});}
+  const g=dRound(),P=g?dPhase(g,now):{ph:'lobby'},ps=dPlayers(g),i=P.i,V={who:ps.slice(0,6)};
+  if(P.ph==='lobby'){if(ps.length<2)V.who=[];return Object.assign(V,{m:'start',key:'start'+(ps.length>1),px:dDemo(t),pen:dDemoS.pen});}
+  const sc=dScores(g,ps,P.ph==='end'?g.order.length-1:P.ph==='rev'?i:(i??0)-1);V.sc=sc;V.pips=[g.order.length,i??(P.ph==='end'?9:0)];
+  if(P.ph==='end')return Object.assign(V,{m:'end',key:'e'+g.id+ps.length,g,ps});
+  if(P.ph==='count')return Object.assign(V,{m:'count',key:'c'+g.id,sec:Math.ceil((P.T.S[0]-now)/1000),px:dBlank(),draws:g.order[0]});
+  const d=dDrawer(g,i,ps),j=d&&d.j||{},mine=g.order[i]===myPeer(),ok=dOk(g,i,ps);V.draws=g.order[i];V.cheer=Object.keys(ok);
+  V.px=mine&&dPx?dPx:dDec(j.c&&j.c.i===i?j.c.px:'');
+  let last=null;ps.forEach((p,k)=>{(Array.isArray(p.j.gs)?p.j.gs:[]).forEach(x=>{if(!Array.isArray(x)||x[0]!==i)return;const ms=num(x[2],0),hit=ok[p.peer]!==undefined&&Math.abs(ok[p.peer]-ms)<5;if(!last||ms>last[2])last=[k,hit?'Got it!':dTitle(str(x[1],16)||'?')+'?',ms];});});
+  if(last&&k5(now-P.T.S[i]-last[2]))V.bub=[last[0],last[1],i+'|'+last[2]];
+  if(P.ph==='rev')return Object.assign(V,{m:'rev',key:'r'+g.id+i,word:mine?dWord[g.id+'|'+i]:j.w&&str(j.w[i],20)||''});
+  V.sec=Math.ceil((P.T.E[i]-now)/1000);V.i=i;V.t0=P.T.S[i];
+  if(mine)return Object.assign(V,{m:'draw',key:'d'+g.id+i+(dWord[g.id+'|'+i]?1:0),word:dWord[g.id+'|'+i]||'',mine:1,g});
+  const h=j.h&&str(j.h[i],16)||'',l=j.l&&str(j.l[i],16)||'',good=/^[A-Z_ ]{2,16}$/.test(h)&&/^[A-Z]{4,16}$/.test(l);
+  return Object.assign(V,{m:'guess',key:'g'+g.id+i,rack:good?l:'',h:good?h:'',got:ok[myPeer()]!==undefined});
+}
+function k5(ms){return ms<2800;}
+// the start screen: a pencil that keeps doodling
+let dDemoS={t:0,T:null,pen:null};
+function dDemo(t){const D=dDemoS;if(!D.T||t-D.t>9500){const w=shuffled(Object.keys(DOODLES))[0],st=ddSteps(w);D.t=t;D.T={px:dBlank(),steps:st,sum:st.reduce((a,s)=>a+s[4],0),at:0,done:0,S:t};}
+  const T=D.T,goal=T.sum*clamp((t-D.t)/7000,0,1);while(T.at<T.steps.length&&T.done<goal){const [x,y,c,,w]=T.steps[T.at++];T.px[y*DD+x]=c;T.done+=w;D.pen=[x,y];}if(T.at>=T.steps.length)D.pen=null;return T.px;}
+
+/* ---- the stage: meadow, easel, sheet, heads over the edge ---- */
+const DG={};
+(()=>{const mk=(k,tag,cls,to)=>{const e=DG[k]=pgEl(tag,cls);(to||dW.body).appendChild(e);return e;},cv=(k,cls,to)=>mk(k,'canvas',cls,to);
+  cv('bg','dgbg');mk('pips','div','dgpips');mk('sec','div','dgsec');mk('title','div','dgtitle').textContent='Doodle Guess';
+  cv('peek','dgpeek');mk('bub','div','dgbub');mk('board','div','dgboard');mk('rail','div','dgrail',DG.board);cv('sheet','dgsheet',DG.board);cv('pen','dgpen',DG.board);
+  mk('ctl','div','dgctl');mk('card','div','dgcard');DG.sheet.width=DG.sheet.height=DD;
+  DG.pen.width=DG.pen.height=14;const X=DG.pen.getContext('2d');   // a pencil, its point at the bottom left
+  for(let i=0;i<11;i++){X.fillStyle='#2a2430';X.fillRect(i+1,10-i,3,3);X.fillRect(i,11-i,3,3);}for(let i=1;i<10;i++){X.fillStyle=i<2?'#2a2430':i<3?'#f6ead2':i<8?'#ffd23f':'#f4a7b9';X.fillRect(i+1,11-i,2,2);if(i>2&&i<8){X.fillStyle='#f2a03a';X.fillRect(i+2,12-i,1,1);}}
+})();
+let dL={},dRaf=0,dShow=null;
+function dLay(V){
+  const w=innerWidth,h=innerHeight,st=V.m==='start',land=h<540&&w>h,k=[w,h,st,!!V.solo,SAT,SAB].join();if(dL.k===k)return;
+  const top=SAT+(st?land?8:clamp(h*.09,44,96):54),pk=land?52:h<720?62:76,low=land?16:st?96:188,cell=Math.max(4,Math.min(Math.floor((w-(land?w*.5:22))/DD),Math.floor((h-top-pk-22-low-SAB-12)/DD))),
+    s=cell*DD,tl=st&&!land?58:0,free=h-top-tl-pk-s-22-low-SAB,y=Math.round(top+tl+(land?0:Math.max(0,free)*.4)),x=land?Math.round(w*.25-s/2+10):Math.round((w-s)/2);
+  dL={k,w,h,cell,s,x,y,pk,land,st};
+  const put=(e,x,y,w,h)=>{e.style.left=x+'px';e.style.top=y+'px';if(w!==undefined)e.style.width=w+'px';if(h!==undefined)e.style.height=h+'px';};
+  put(DG.board,x-7,y+pk,s+14);DG.sheet.style.width=DG.sheet.style.height=s+'px';put(DG.peek,x,y-28,s,pk+28);DG.sec.style.top=SAT+8+'px';DG.pips.style.top=SAT+24+'px';
+  if(land){put(DG.ctl,x+s+24,SAT+60,w-x-s-40);DG.ctl.style.bottom=SAB+8+'px';put(DG.title,x+s+24,Math.round(h*.24),w-x-s-40);}
+  else{const cw=Math.min(w-16,Math.max(s+14,374),560);put(DG.ctl,Math.round((w-cw)/2),y+pk+s+22,cw);DG.ctl.style.bottom=SAB+6+'px';put(DG.title,0,Math.round(top),w);}
+  DG.ctl.style.height='';dMeadow();
+}
+// sky, hills and the meadow the easel stands in, 3 screen pixels per pixel
+function dMeadow(){
+  const K=3,W=Math.ceil(dL.w/K),H=Math.ceil(dL.h/K),c=DG.bg;c.width=W;c.height=H;c.style.width=W*K+'px';c.style.height=H*K+'px';const X=c.getContext('2d'),r=(x,y,w,h,col)=>{X.fillStyle=col;X.fillRect(Math.round(x),Math.round(y),w,h);};
+  const by=Math.round((dL.y+dL.pk+dL.s)/K),hz=Math.round(by-dL.s/K*.32),q=rng(77);
+  r(0,0,W,H,'#9fc4ef');const band=(y,n,col)=>{for(let j=0;j<n;j++)for(let x=0;x<W;x++)if([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(j%4)*4+x%4]<(j+1)/n*16)r(x,y+j,1,1,col);r(0,y+n,W,H,col);};
+  band(Math.round(hz*.5),16,'#eef3f2');
+  const cloud=(x,y,n)=>{[[0,4,n,4],[3,2,n-7,3],[6,0,Math.round(n*.4),3]].forEach(([a,b,w,h])=>r(x+a,y+b,w,h,'#ffffff'));r(x+2,y+7,n-4,1,'#cfd6da');};
+  cloud(5,Math.round((SAT+(dL.st?146:62))/K),22);cloud(W-36,Math.round((dL.y+(dL.st&&!dL.land?-8:18))/K),26);if(W>220){cloud(Math.round(W*.2),Math.round(hz*.16),30);cloud(Math.round(W*.74),Math.round(hz*.2),24);}
+  const hill=(b,a,f,p,col,lit)=>{for(let x=0;x<W;x++){const y=Math.round(b-a*(.5+.5*Math.sin(x/f+p)));r(x,y,1,H,col);if(lit)r(x,y,1,2,lit);}};
+  hill(hz-4,26,23,1,'#a8e0da');hill(hz+2,18,31,3.4,'#7fb2e8');hill(hz+12,12,40,.6,'#b8e0a8');hill(hz+24,10,34,2.2,'#8fd17c','#b8e0a8');
+  const tree=(x,y)=>{r(x-1,y-4,3,6,'#6b4430');[[-6,-13,13,8],[-4,-16,9,13],[-7,-11,15,4]].forEach(([a,b,w,h])=>r(x+a,y+b,w,h,'#4f9e43'));[[-4,-13,5,4],[-2,-15,4,2]].forEach(([a,b,w,h])=>r(x+a,y+b,w,h,'#7dc46c'));};
+  if(W>220){tree(Math.round(W*.09),hz+22);tree(Math.round(W*.15),hz+27);tree(Math.round(W*.9),hz+24);}
+  const gy=Math.min(by-4,H-60);r(0,gy,W,H,'#7dc46c');for(let x=0;x<W;x+=3){const n=2+Math.floor(q()*4);r(x,gy-n,2,n,'#7dc46c');}
+  r(0,H-10,W,10,'#6f9f4a');for(let x=0;x<W;x+=4)r(x,H-10-Math.floor(q()*3),3,3,'#6f9f4a');
+  for(let i=0;i<W*H/2600;i++){const x=q()*W,y=gy+6+q()*(H-gy-20);r(x,y,1,2,'#4f9e43');r(x+2,y-1,1,3,'#4f9e43');r(x+4,y,1,2,'#4f9e43');if(i%3===0){r(x+2,y-3,3,1,i%2?'#f4a7b9':'#fffdf7');r(x+3,y-4,1,3,i%2?'#f4a7b9':'#fffdf7');r(x+3,y-3,1,1,'#ffd23f');}}
+  // the easel: a post behind the sheet, two legs spread into the grass
+  const cx=(dL.x+dL.s/2)/K,hw=dL.s/K*.36,leg=(x0,x1,y0,y1)=>{for(let y=y0;y<y1;y++){const x=Math.round(x0+(x1-x0)*(y-y0)/(y1-y0));r(x-3,y,7,1,'#2a2430');r(x-2,y,5,1,'#a06c48');r(x-2,y,2,1,'#c99b5c');}r(x1-3,y1,7,1,'#2a2430');};
+  const ly=Math.min(H-6,by+46);leg(cx-hw,cx-hw-9,by-4,ly);leg(cx+hw,cx+hw+9,by-4,ly);
+}
+function dPeek(V){
+  const t=performance.now(),K=V.solo?4:3,c=DG.peek,w=Math.floor(dL.s/K),h=Math.floor((dL.pk+28)/K),n=V.who.length;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+  const X=c.getContext('2d');X.clearRect(0,0,w,h);
+  V.who.forEach((p,i)=>{if(p.gone)return;const cx=V.solo?Math.round(w*.2):Math.round((i+.5)*w/n),yay=V.cheer&&V.cheer.includes(p.peer),sp=V.bub&&V.bub[0]===i;
+    const up=yay?4+(Math.floor(t/140)%2?2:0):sp&&V.solo&&t-V.bub[2]<260?1:0;
+    drawAvatar(X,cx,h+9-up,p.l,{blink:(t/1000+i*1.3)%4<.13,t:0,shadow:false,cheer:yay});
+    if(V.draws===p.peer&&!V.solo)X.drawImage(DG.pen,cx+7,h-15);});
+  const B=DG.bub;if(V.bub&&n){const k=V.bub.join();if(B.dataset.k!==k){B.dataset.k=k;B.textContent=V.bub[1];B.hidden=false;B.style.animation='none';void B.offsetWidth;B.style.animation='';
+      const bw=B.offsetWidth,ax=V.solo?dL.x+dL.s*.2+38:dL.x+(V.bub[0]+.5)*dL.s/n-bw/2;B.style.left=Math.round(clamp(ax,6,dL.w-bw-6))+'px';B.style.top=dL.y+(V.solo?Math.round((dL.pk-B.offsetHeight)/2)-2:-10)+'px';B.classList.toggle('up',!V.solo);}}
+  else{B.hidden=true;B.dataset.k='';}
+}
+function dSheetDraw(V){const X=DG.sheet.getContext('2d'),px=V.px||dBlank();for(let i=0;i<px.length;i++){X.fillStyle=DRAW_PAL[px[i]];X.fillRect(i%DD,Math.floor(i/DD),1,1);}
+  DG.pen.hidden=!V.pen;if(V.pen){DG.pen.style.left=Math.round(7+(V.pen[0]+.5)*dL.cell-1)+'px';DG.pen.style.top=Math.round(22+(V.pen[1]+.5)*dL.cell-41)+'px';}}
+function dStar(on){const c=pgEl('canvas');c.width=c.height=13;const X=c.getContext('2d');
+  ['......o......','.....oyo.....','.....oyo.....','....oyyyo....','oooooyyyooooo','oyyyyyyyyyyyo','.oyyyyyyyydo.','..oyyyyyydo..','..oyyyyyydo..','.oyyyyoyyddo.','.oyyoo.ooydo.','.ooo.....ooo.'].forEach((r,y)=>[...r].forEach((q,x)=>{if(q==='.')return;X.fillStyle=q==='o'?'#2a2430':on?(q==='y'?'#ffd23f':'#f2a03a'):'#d9c4a3';X.fillRect(x,y,1,1);}));return c;}
+function dFrame(){
+  if(!dOpen)return;dRaf=requestAnimationFrame(dFrame);
+  const V=dgView();dLay(V);dShow=V;
+  if(dW.key!==V.key){dW.key=V.key;dBuild(V);}
   const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
-  set(dW.info,done||count?'':b.fin?'':Math.max(0,Math.ceil((b.S+DB_T-now)/1000))+' S');
-  const key=['bot',b.i,count?1:0,b.fin?1:0,done?1:0].join('|');
-  if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';dW.cv=null;dW.hint=null;dW.feed=null;
-    if(done){const s=dBotScore(),n=Object.keys(b.got).length;B.appendChild(pgEl('div','gres ok',n+' of '+b.words.length+' guessed'));B.appendChild(pgEl('div','qnote',s+' points'));
-      if(n>=b.words.length/2&&dDone!=='bot'+b.S){dDone='bot'+b.S;qConfetti();coinsForWin(3);}
-      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Again',()=>dBotStart()));B.appendChild(row);
-      B.appendChild(pgBtn('qlink','Back',()=>{dBot=null;dRender(true);}));}
-    else if(count){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((b.S-now)/1000)))));B.appendChild(pgEl('div','qnote','The computer draws, you guess.'));}
-    else{
-      const head=pgEl('div','dhead');
-      if(b.fin)head.appendChild(pgEl('div','dword',(b.got[b.i]!==undefined?'Right: ':'It was: ')+word));
-      else{head.appendChild(pgEl('div','qnote','Picture '+(b.i+1)+' of '+b.words.length+': the computer draws'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
-      B.appendChild(head);
-      const cv=pxCanvas(pgEl('canvas','dcanvas'),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
-      if(!b.fin){const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='What is it?';inp.autocomplete='off';inp.setAttribute('aria-label','Guess');
-        const go=pgBtn('btn dark','Guess',()=>{dBotGuess(inp.value);});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
-        row.appendChild(inp);row.appendChild(go);B.appendChild(row);setTimeout(()=>inp.focus(),0);
-        if(b.last)B.appendChild(pgEl('div','qnote','“'+b.last+'” was not it.'));}
-    }
-  }
-  // the picture grows while the computer draws; letters show up as hints after a while
-  if(dW.cv&&!done){const X=dW.cv.getContext('2d'),k=b.fin?1:clamp((now-b.S)/DB_DRAW,0,1),n=Math.round(b.order.length*k);
-    for(let y=0;y<D_GH;y++)for(let x=0;x<D_GW;x++){X.fillStyle=(x+y)%2?'#fffdf7':'#fffdf7';X.fillRect(x,y,1,1);}
-    for(let j=0;j<n;j++){const p=b.order[j];X.fillStyle=DRAW_PAL[p.c];X.fillRect(p.x,p.y,1,1);}
-    if(!b.fin&&n<b.order.length){const p=b.order[n];X.fillStyle='#221a42';X.fillRect(p.x,p.y,1,1);}}
-  if(dW.hint&&!b.fin){const el=now-b.S,show=el>22000?2:el>14000?1:0;set(dW.hint,[...word].map((c,j)=>j<show?c:'_').join(' '));}
-  pgStrip(dW,[pgMe(),{peer:'bot',n:'Computer',l:cleanLook({hair:'#9f9ca2',top:'#6fa6e3'}),j:{}}],p=>p.peer==='bot'?'':dBotScore()+' P',p=>p.peer==='bot'&&!b.fin&&!done&&!count?'#f2a03a':null,null);
+  set(DG.sec,V.sec>0&&V.m!=='pick'?String(Math.min(V.sec,99)):'');DG.sec.classList.toggle('low',V.sec<=5&&V.m!=='count');
+  dSheetDraw(V);dPeek(V);
+  if(V.m==='guess')dSlots(V);
+  if(V.sc&&V.who.length){const k=V.who.map(p=>(V.m==='rev'?(V.sc[p.peer]||0):p.me?'You':p.n)).join('|');if(DG.rail.dataset.k!==k){DG.rail.dataset.k=k;DG.rail.replaceChildren(...k.split('|').map(x=>pgEl('span','',x)));}}
+  else if(DG.rail.dataset.k){DG.rail.dataset.k='';DG.rail.replaceChildren();}
 }
+/* the part under the sheet, built once per moment */
+let dG=null;   // the letters I have laid: {at:[tile per slot], busy, sent}
+function dBuild(V){
+  const C=DG.ctl;C.innerHTML='';C.className='dgctl '+V.m;dW.m.dataset.st=V.m;DG.card.innerHTML='';DG.card.hidden=V.m!=='end';dG=null;DG.sheet.classList.toggle('mine',!!V.mine);
+  DG.pips.innerHTML='';if(V.pips&&V.m!=='end')for(let i=0;i<V.pips[0];i++)DG.pips.appendChild(pgEl('i',i<V.pips[1]?dSolo&&!dSolo.T[i].st?'miss':'done':i===V.pips[1]?'now':''));
+  if(V.m==='start'){const n=dPlayers(null).filter(p=>!p.gone).length;
+    if(n>1)C.appendChild(pgBtn('btn dggo','Friends',dStart));C.appendChild(pgBtn('btn dggo'+(n>1?' two':''),n>1?'Alone':'Play',dSoloStart));}
+  else if(V.m==='count')C.appendChild(pgEl('div','dgword',(V.draws===myPeer()?'You draw':(V.who.find(p=>p.peer===V.draws)||{n:'Friend'}).n+' draws')));
+  else if(V.m==='pick'){const r=pgEl('div','dgopts');V.opts.forEach(w=>r.appendChild(pgBtn('btn dgopt',w,()=>dPick(w))));C.appendChild(r);}
+  else if(V.m==='rev'){if(V.solo&&V.st){const q=pgEl('div','dgstars');for(let i=0;i<3;i++){const s=dStar(i<V.st);s.style.animationDelay=i*.14+'s';q.appendChild(s);}C.appendChild(q);}C.appendChild(pgEl('div','dgword',V.word||'…'));}
+  else if(V.m==='draw')dTools(V,C);
+  else if(V.m==='end')dCard(V);
+}
+function dSlots(V){
+  const C=DG.ctl,n=V.h.length;
+  if(C.dataset.r!==V.key+V.rack+n||!dG){C.dataset.r=V.key+V.rack+n;C.innerHTML='';if(!V.rack){C.appendChild(pgEl('div','dgword','…'));dG={at:[],el:[],til:[]};return;}
+    dG={at:new Array(n).fill(-1),h:'',busy:0,el:[],til:[]};
+    const W=dL.land?dL.w-dL.x-dL.s-40:Math.min(dL.w-16,Math.max(dL.s+14,374),560),u=[...V.h].reduce((a,c)=>a+(c===' '?.45:1),0),z=Math.min(44,Math.floor((W-n*4)/u)),row=pgEl('div','dgslots');
+    [...V.h].forEach((c,j)=>{const b=pgBtn('dgslot'+(c===' '?' gap':''),'',()=>dTake(j));b.style.width=(c===' '?Math.floor(z*.45):z)+'px';b.style.height=Math.min(48,z+8)+'px';b.style.fontSize=Math.min(28,Math.floor(z*.72))+'px';dG.el.push(b);row.appendChild(b);});C.appendChild(row);
+    const R=pgEl('div','dgrack'),m=V.rack.length/2;R.style.gridTemplateColumns=`repeat(${m},1fr)`;R.style.maxWidth=m*58+'px';[...V.rack].forEach((c,j)=>{const b=pgBtn('btn dgtile',c,()=>dLayTile(j));dG.til.push(b);R.appendChild(b);});C.appendChild(R);}
+  if(!dG.til.length)return;
+  if(dG.h!==V.h){dG.h=V.h;   // a letter given away: it takes its place, whatever lay there goes back
+    [...V.h].forEach((c,j)=>{if(c==='_'||c===' '||dG.at[j]===-2)return;let k=dG.at[j]>=0&&V.rack[dG.at[j]]===c?dG.at[j]:[...V.rack].findIndex((q,x)=>q===c&&!dG.at.includes(x)&&!(dG.used||[]).includes(x));
+      if(k<0){const o=dG.at.findIndex((x,i)=>x>=0&&V.rack[x]===c&&i!==j);if(o>=0){k=dG.at[o];dG.at[o]=-1;}}(dG.used=dG.used||[]).push(k);dG.at[j]=-2;if(dW.hintOn!==V.key+j){dW.hintOn=V.key+j;Sfx.click();}});dSlotsShow();}
+  if(V.got&&!dG.won){dG.won=1;try{Sfx.yay(.7);}catch(e){}buzz('win');DG.ctl.classList.add('won');}
+  if(dG.sent&&!V.got&&performance.now()-dG.sent>1300)dWrong();
+  // all letters laid, also when the last one was given away
+  if(!dG.busy&&!dG.won&&dG.at.every((x,j)=>x!==-1||V.h[j]===' '))dTry(V);
+}
+function dSlotsShow(){const V=dShow;dG.el.forEach((b,j)=>{const c=dG.at[j]>=0?V.rack[dG.at[j]]:dG.at[j]===-2?V.h[j]:'';b.textContent=c;b.classList.toggle('on',!!c);b.classList.toggle('fix',dG.at[j]===-2);});
+  dG.til.forEach((b,j)=>b.classList.toggle('out',dG.at.includes(j)||(dG.used||[]).includes(j)));}
+function dLayTile(k){const V=dShow;if(!dG||dG.busy||dG.won||V.m!=='guess'||dG.at.includes(k)||(dG.used||[]).includes(k))return;const j=dG.at.findIndex((x,i)=>x===-1&&V.h[i]!==' ');if(j<0)return;dG.at[j]=k;Sfx.click();buzz('tick');dSlotsShow();}
+function dTake(j){if(!dG||dG.busy||dG.won||!(dG.at[j]>=0))return;dG.at[j]=-1;Sfx.click();dSlotsShow();}
+function dTry(V){const t=dG.at.map((x,j)=>x>=0?V.rack[x]:V.h[j]).join('');dG.busy=1;
+  if(!V.solo){dG.sent=performance.now();dGuess(t);return;}
+  const w=V.word;if(dNorm(t)===dNorm(w))return dSoloFin(true);
+  dSay([...t].filter((c,j)=>c===w[j]).length>=w.length*.6?'So close!':shuffled(['Nope!','Hmm, no.','Not quite!'])[0]);dWrong();}
+function dWrong(){const G=dG;G.sent=0;G.busy=1;DG.ctl.classList.add('bad');buzz('double');try{Sfx.beep(false,.4);}catch(e){}
+  setTimeout(()=>{DG.ctl.classList.remove('bad');if(dG!==G)return;G.at=G.at.map(x=>x===-2?-2:-1);G.busy=0;dSlotsShow();},480);}
+addEventListener('keydown',e=>{if(!dOpen||!dShow||e.ctrlKey||e.metaKey||e.altKey)return;const V=dShow;
+  if(V.m==='guess'&&dG&&dG.til.length){if(/^[a-z]$/i.test(e.key)){const c=e.key.toUpperCase(),k=[...V.rack].findIndex((q,x)=>q===c&&!dG.at.includes(x)&&!(dG.used||[]).includes(x));if(k>=0)dLayTile(k);}
+    else if(e.key==='Backspace'){e.preventDefault();for(let j=dG.at.length-1;j>=0;j--)if(dG.at[j]>=0){dTake(j);break;}}}
+  else if(V.m==='draw'&&e.key==='z')dBack();});
+/* ---- drawing ---- */
+const D_ICON={
+ s:P=>{P(6,6,4,4,'#fffdf7');},
+ b:P=>{P(4,3,8,10,'#fffdf7');P(3,4,10,8,'#fffdf7');},
+ f:P=>{P(4,6,8,8,'#cfd6da');P(10,7,2,7,'#9f9ca2');P(3,5,10,2,'#6fa6e3');P(5,7,2,4,'#6fa6e3');P(5,2,6,1,'#9f9ca2');P(4,3,1,2,'#9f9ca2');P(11,3,1,2,'#9f9ca2');},
+ e:P=>{for(let i=0;i<5;i++)P(3+i,8-i,5,5,i<2?'#fffdf7':'#f4a7b9');},
+ u:P=>{P(5,4,6,2,'#ffd23f');P(10,5,3,3,'#ffd23f');P(11,7,2,4,'#ffd23f');P(6,11,6,2,'#ffd23f');P(4,2,2,6,'#ffd23f');P(2,4,2,2,'#ffd23f');},
+ c:P=>{P(3,4,10,2,'#e8506c');P(6,2,4,2,'#e8506c');P(4,7,8,7,'#e8506c');P(6,8,1,5,'#f4a7b9');P(9,8,1,5,'#f4a7b9');},
+ n:P=>{P(2,2,12,12,'#fffdf7');P(4,4,2,2,'#2a2430');P(10,4,2,2,'#2a2430');P(7,7,2,2,'#2a2430');P(4,10,2,2,'#2a2430');P(10,10,2,2,'#2a2430');}};
+function dTools(V,C){
+  const wd=pgEl('div','dgword');C.appendChild(wd);wd.textContent=V.word;
+  const pal=pgEl('div','dgpal'),row=pgEl('div','dgtools'),show=()=>{[...pal.children].forEach((b,k)=>b.classList.toggle('on',dTool!=='e'&&k+1===dCol));row.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===dTool));};
+  ['Black','Red','Orange','Yellow','Green','Blue','Purple','Brown','Pink'].forEach((n,k)=>{const b=pgBtn('dgcol','',()=>{dCol=k+1;if(dTool==='e')dTool='s';buzz('tick');show();});b.style.background=DRAW_PAL[k+1];b.setAttribute('aria-label',n);pal.appendChild(b);});
+  const tool=(k,n,fn)=>{const b=pgBtn('dgtool','',()=>{fn?fn():dTool=k;buzz('tick');show();}),im=pgEl('img');im.src=hudSticker(D_ICON[k]);im.alt='';b.appendChild(im);b.setAttribute('aria-label',n);if(!fn)b.dataset.t=k;row.appendChild(b);};
+  tool('s','Thin');tool('b','Thick');tool('f','Fill');tool('e','Eraser');tool('u','Undo',dBack);tool('c','Clear',()=>{dKeep();dPx.fill(0);dInked();});
+  if(V.g)tool('n','Another word',()=>{if(dPx.some(c=>c)||!dShow||dShow.m!=='draw')return;dNewWord(V.g.id+'|'+V.i,V.i);wd.textContent=dWord[V.g.id+'|'+V.i];pjPub(dPub());});
+  C.append(pal,row);show();
+}
+function dKeep(){dUndo.push(dPx.slice());if(dUndo.length>30)dUndo.shift();}
+function dBack(){const p=dUndo.pop();if(p){for(let i=0;i<p.length;i++)dPx[i]=p[i];dInked();}}
+function dInked(){if(!dSolo&&dShow&&dShow.m==='draw'){dMy.c={i:dShow.i,px:dEnc(dPx)};pjSoon(dPub());}}
+function dDab(x,y){const c=dTool==='e'?0:dCol,n=dTool==='s'?0:1;for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const u=x+i,v=y+j;if(u>=0&&v>=0&&u<DD&&v<DD)dPx[v*DD+u]=c;}}
+(()=>{const cv=DG.sheet;let last=null;
+  const at=e=>{const r=cv.getBoundingClientRect();return [clamp(Math.floor((e.clientX-r.left)/r.width*DD),0,DD-1),clamp(Math.floor((e.clientY-r.top)/r.height*DD),0,DD-1)];},can=()=>dShow&&dShow.m==='draw'&&dPx;
+  cv.addEventListener('pointerdown',e=>{if(!can())return;e.preventDefault();const [x,y]=at(e);dKeep();
+    if(dTool==='f'){ddFill(dPx,x,y,dCol).forEach(([a,b])=>{dPx[b*DD+a]=dCol;});dInked();Sfx.plop();return;}
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}last=[x,y];dDab(x,y);dInked();});
+  cv.addEventListener('pointermove',e=>{if(!last)return;if(!can()){last=null;return;}const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(q=>{const p=at(q);ddLine(dDab,last[0],last[1],p[0],p[1]);last=p;});dInked();});
+  const up=()=>{last=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  // a tap on the finished picture goes on
+  DG.board.addEventListener('click',()=>{const T=dSolo&&!dSolo.end&&dSolo.T[dSolo.i];if(T&&T.fin&&Date.now()-T.fin>700)dSoloNext();});
+})();
+/* ---- the end: your little exhibition, or who won ---- */
+function dCard(V){
+  const K=DG.card;
+  if(V.solo){const s=dSolo,G=pgEl('div','dggal');s.T.forEach((T,i)=>{const f=pgEl('div','dgpic'),c=pgEl('canvas');c.width=c.height=DD;const X=c.getContext('2d');T.px.forEach((q,k)=>{X.fillStyle=DRAW_PAL[q];X.fillRect(k%DD,Math.floor(k/DD),1,1);});f.appendChild(c);
+      const r=pgEl('div','dgst3');for(let k=0;k<3;k++)r.appendChild(dStar(k<T.st));f.appendChild(r);f.style.animationDelay=i*.09+'s';G.appendChild(f);});K.appendChild(G);
+    const n=pgEl('div','dgsum');n.appendChild(pgEl('b','',String(s.sum)));n.appendChild(dStar(1));K.appendChild(n);
+    K.appendChild(pgEl('div','dgbest'+(s.rec?' new':''),s.rec?'New record!':'Best '+s.best));if(s.coins)K.appendChild(pgEl('div','dgcoin','+'+s.coins+' coins'));
+    K.appendChild(pgBtn('btn dggo','Again',()=>{dSolo=null;pjPub({k:'draw',id:''});if(dPlayers(null).length<2)dSoloStart();}));return;}
+  const {g,ps,sc}=V,R=ps.slice().sort((a,b)=>sc[b.peer]-sc[a.peer]),top=R.length?sc[R[0].peer]:0;
+  K.appendChild(pgEl('div','dgbest new',R.length>1&&sc[R[1].peer]===top?'A draw!':R[0]&&R[0].me?'You win!':R[0]?R[0].n+' wins!':'Done'));
+  const L=pgEl('div','dgrank');R.forEach(p=>{const d=pgEl('div',p.me?'me':'');d.appendChild(pgEl('span','',p.me?'You':p.n));d.appendChild(pgEl('b','',String(sc[p.peer])));L.appendChild(d);});K.appendChild(L);
+  if(top>0&&dDone!==g.id&&dMy.id===g.id&&R.some(p=>p.me&&sc[p.peer]===top)){dDone=g.id;qConfetti();coinsForWin(8);}
+  K.appendChild(pgBtn('btn dggo',ps.filter(p=>!p.gone).length>1?'Again':'Alone',()=>ps.filter(p=>!p.gone).length>1?dAgain():dSoloStart()));
+}
+// everybody is still in the finished round: the next one takes the same people
+function dAgain(){const g=dRound();if(!g||!dOver(g,Date.now()))return dStart();const ps=dPlayers(g).filter(p=>!p.gone).slice(0,6);if(ps.length<2)return;const order=shuffled(ps),now=Date.now(),S=pgS('draw');
+  S.mine={k:'draw',v:2,id:pgId('d'),at:now,by:(me().name||'Friend').slice(0,14),order:order.map(p=>p.peer),nm:order.map(p=>(p.n||'Friend').slice(0,14)),t0:now+D_LEAD,cut:[]};pgPub();Sfx.click();dTick();}
+// for the tests
+window.__doodle=()=>({open:dOpen,m:dShow&&dShow.m,word:dShow&&dShow.word||'',rack:dShow&&dShow.rack||'',h:dShow&&dShow.h||'',st:dSolo?dSolo.T.map(t=>t.st||0):[],i:dSolo?dSolo.i:-1,say:dSolo&&dSolo.say?dSolo.say.t:'',cell:dL.cell,sum:dSolo&&dSolo.sum,ink:dShow&&dShow.px?dShow.px.filter(x=>x).length:0});
+window.__doodleOpen=()=>openDraw();
+window.__doodlePts=w=>{const L=[];ddSteps(w).forEach(([x,y,c,f,q])=>{if(q<1)return;if(f)L.push({c,p:[]});L[L.length-1].p.push([x,y]);});return L;};
+window.__doodleSkip=ms=>{const T=dSolo&&dSolo.T[dSolo.i];if(T&&T.S)T.S-=ms;};
 /* ================= live: see friends walking around ================= */
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
@@ -30059,7 +30302,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798190240"></script>
+<script src="config.js?v=1798192768"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30234,7 +30477,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '25.12. 10:17';
+  const BUILD = '25.12. 10:59';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31240,7 +31483,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 10:17';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 10:59';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

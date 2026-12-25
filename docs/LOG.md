@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, mittags: Doodle Guess auf dem ganzen Bildschirm und mit mehr Spiel (Branch, wartet auf Sisis Okay)
+- Sisi (zu Bee Flight, dann "same for doodle guess"): "I want this to stretch the whole screen", "should be more fun to play".
+- Gebaut: Wiese bis an jeden Rand, großes Blatt auf einer Staffelei, die anderen schauen oben drüber. Alleine sechs Runden mit jemandem aus der Stadt: drei Mal malt die Figur (52 neue Bilder, Strich für Strich) und du legst das Wort aus Buchstabenkacheln, drei Mal malst du und sie rät laut mit. Bis zu drei Sterne pro Bild, am Ende eine kleine Ausstellung und der Rekord. Neue Werkzeuge: dick, füllen, zurück.
+- Das Raten rechnet das Gerät selbst (Umriss, Linien, Farben gegen die 52 Bilder), keine KI, nichts wird verschickt.
+- Mit Freunden: gleiche Bühne, auch Kacheln statt Tippen, nach 28 und 48 s ein Buchstabe geschenkt. Behoben: richtig geratene Wörter kamen oft nicht beim Freund an (`pgCopy` in `04-party.js`, gilt auch für Hangman).
+- Annahmen: Blatt jetzt 36 x 36 statt 32 x 24; Münzen wie bisher (3 alleine, 8 für den Sieg); der Rekord liegt nur auf dem Gerät.
+
 ## 25 Dec 2026, morgens: Wunschkarte mit Seele
 - Sisi: "place this more central", "whenever wish submitted wird der Zauberstab geschwungen", "make a wish nicht so seelenlos", "die Box schöner".
 - Die ganze Karte ist jetzt die Nachtszene: gezeichneter Titel im Himmel (Stern als i-Punkt, ab und zu läuft eine Welle durch), der Weg vom Häuschen führt zu einem Blatt Papier, auf das man schreibt, goldener Knopf, Kleingedrucktes auf der Wiese.

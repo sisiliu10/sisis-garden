@@ -3918,3 +3918,89 @@ def forest_steer(pw, chk, device):
 
 
 JOURNEYS += [("D forest steer", forest_steer, DESKTOP), ("P forest steer", forest_steer, PHONE)]
+
+
+def dg_spell(p, word):
+    for ch in word.replace(" ", ""): c2 = p.locator(".dgtile:not(.out)", has_text=re.compile("^" + ch + "$")).first; c2.click(); p.wait_for_timeout(60)
+
+
+def dg_sketch(p, word, more=lambda: True):
+    bb = p.locator(".dgsheet").bounding_box(); z = bb["width"] / 36; names = ["Eraser", "Black", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Brown", "Pink"]
+    for s in p.evaluate("(w)=>window.__doodlePts(w)", word):
+        if not s["c"]: continue
+        if not more(): break
+        p.locator('.dgcol[aria-label="%s"]' % names[s["c"]]).click(); P = s["p"][::3] + [s["p"][-1]]
+        p.mouse.move(bb["x"] + (P[0][0] + .5) * z, bb["y"] + (P[0][1] + .5) * z); p.mouse.down()
+        for x, y in P: p.mouse.move(bb["x"] + (x + .5) * z, bb["y"] + (y + .5) * z)
+        p.mouse.up()
+
+
+def doodle_guess(pw, chk, device):
+    """Doodle Guess fills the screen (Sisi, 25 Dec 2026): guess with letter tiles, draw and somebody from town guesses; then two friends."""
+    c = Ctx(pw, device); pg = c.pg
+    D = lambda p=pg: p.evaluate("()=>window.__doodle()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000); goto_arcade(c); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__arcSpot('draw')"))
+        chk("the cabinet opens the game", wait_text_fn(pg, lambda: D()["open"], 12000) and wait_seen(pg, pg.locator(".dggo"), 3000))
+        vp = pg.viewport_size; bb = pg.locator(".dgbg").bounding_box()
+        chk("it fills the whole screen", bb["x"] <= 0 and bb["y"] <= 0 and bb["width"] >= vp["width"] and bb["height"] >= vp["height"], str(bb))
+        c.press(pg.locator(".dggo")); chk("a guessing turn", wait_text_fn(pg, lambda: D()["m"] == "guess" and D()["rack"], 4000))
+        tiles = [t.bounding_box() for t in pg.locator(".dgtile").all()]
+        chk("every letter is on the screen", all(t["x"] >= 0 and t["x"] + t["width"] <= vp["width"] and t["y"] + t["height"] <= vp["height"] for t in tiles))
+        w = D()["word"]; n = len(w.replace(" ", ""))
+        if not c.mobile: pg.keyboard.type(w.replace(" ", "").lower())
+        else: dg_spell(pg, w)
+        chk("the right letters win three stars", wait_text_fn(pg, lambda: D()["st"][0] == 3, 3000), str(D()))
+        chk("then you choose a word to draw", wait_text_fn(pg, lambda: D()["m"] == "pick", 6000) and pg.locator(".dgopt").count() == 3)
+        c.press(pg.locator(".dgopt").first); pg.wait_for_timeout(300); w = D()["word"]
+        dg_sketch(pg, w, lambda: D()["m"] == "draw")
+        ok = wait_text_fn(pg, lambda: D()["st"][1] > 0, 4000)
+        if not ok: pg.evaluate("()=>window.__doodleSkip(16000)"); ok = wait_text_fn(pg, lambda: D()["st"][1] > 0, 4000)
+        chk("your drawing is recognised", ok, str(D()))
+        wait_text_fn(pg, lambda: D()["m"] == "guess", 6000); w = D()["word"]; rk = D()["rack"]
+        bad = next(x for x in range(len(rk)) if rk[x] != w[0])   # a wrong word goes back to the tiles
+        m = len(w.replace(" ", "")); pg.locator(".dgtile").nth(bad).click()
+        for k in [x for x in range(len(rk)) if x != bad][:m - 1]: pg.locator(".dgtile").nth(k).click()
+        chk("a wrong word: the letters go back, the turn goes on", wait_text_fn(pg, lambda: pg.locator(".dgslot.on:not(.fix)").count() == 0, 3000) and D()["m"] == "guess")
+        for _ in range(40):
+            d = D()
+            if d["m"] == "end": break
+            if d["m"] == "pick": pg.locator(".dgopt").first.click()
+            elif d["m"] in ("guess", "draw"): pg.evaluate("()=>window.__doodleSkip(60000)")
+            pg.wait_for_timeout(400)
+        chk("after six turns: the exhibition with six pictures", D()["m"] == "end" and pg.locator(".dgpic").count() == 6 and seen(pg.locator(".dggo")), str(D()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes it", not D()["open"])
+    finally:
+        c.close()
+
+
+def doodle_friends(pw, chk, device):
+    """Doodle Guess with a friend: one draws, the other gets letter tiles and never the word."""
+    c = Ctx(pw, device); pg = c.pg
+    D = lambda p=pg: p.evaluate("()=>window.__doodle()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        b = pg.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        for p in (pg, b): p.evaluate("()=>window.__scene('arcade')")
+        pg.wait_for_timeout(1500)
+        for p in (pg, b): p.evaluate("()=>window.__doodleOpen()")
+        chk("a friend is here: 'Friends' starts a round", wait_text_fn(pg, lambda: pg.locator(".dggo", has_text="Friends").count() == 1, 8000))
+        pg.locator(".dggo", has_text="Friends").click()
+        got = wait_text_fn(pg, lambda: sorted([D()["m"], D(b)["m"]]) == ["draw", "guess"] and (D()["rack"] or D(b)["rack"]), 9000)
+        chk("one draws, the other gets the letters", got, str((D(), D(b))))
+        dr, gu = (pg, b) if D()["m"] == "draw" else (b, pg); dg_sketch(dr, "HOUSE"); gu.wait_for_timeout(900)
+        chk("the friend sees the drawing", gu.evaluate("()=>window.__doodle().ink") > 50, str(D(gu)))
+        chk("and never the word", not D(gu)["word"])
+        dg_spell(gu, D(dr)["word"])
+        chk("the right word ends the turn", wait_text_fn(pg, lambda: D(gu)["m"] == "rev", 6000), str(D(gu)))
+        chk("then you swap", wait_text_fn(pg, lambda: D(gu)["m"] == "draw" and D(gu)["word"] and D(dr)["rack"], 9000), str((D(dr), D(gu))))
+        dg_spell(dr, D(gu)["word"])
+        chk("after everyone drew once: the ranking on both screens", wait_text_fn(pg, lambda: all(p.locator(".dgrank div").count() == 2 and seen(p.locator(".dggo")) for p in (pg, b)), 12000), str(D()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D doodle friends", doodle_friends, DESKTOP)]
+JOURNEYS += [("D doodle guess", doodle_guess, DESKTOP), ("P doodle guess", doodle_guess, PHONE)]
