@@ -1557,15 +1557,14 @@ def safari(pw, chk, device):
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Sa")
         c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(1600)}")
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgXP(12400)}")
         chk("the classic garden says Garden", T() == "Garden", T())
         c.menu(); pg.wait_for_timeout(400)
         chk("no Safari on the map any more", pg.locator(".wml", has_text="Safari").count() == 0)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        for _ in range(2): c.press(pg.locator("#vegL button[data-k=gssafari]")); pg.wait_for_timeout(500)
-        pg.wait_for_timeout(900)
-        chk("two taps in the style card buy Safari and your garden wears it", pg.evaluate("()=>window.__gstyle.get()") == "gssafari", pg.evaluate("()=>window.__gstyle.get()"))
+        c.press(pg.locator("#gsM [data-k=gssafari]")); pg.wait_for_timeout(1400)
+        chk("at level 10 one tap in the style card opens Safari and your garden wears it", pg.evaluate("()=>window.__gstyle.get()") == "gssafari", pg.evaluate("()=>window.__gstyle.get()"))
         chk("the title says Safari", T() == "Safari", T())
         pg.keyboard.press("Escape"); pg.wait_for_timeout(1500)
         put(120, 285); c.point(*pg.evaluate("()=>window.__fireSpot()"))
@@ -3384,7 +3383,8 @@ def level_rewards(pw, chk, device):
         pg.evaluate("()=>{window.__vgXP(1600);document.querySelectorAll('.frtip').forEach(m=>m.hidden=true)}"); pg.wait_for_timeout(600)
         chk("level 5: the hedgehog follows you", V()["mine"] == 5 and "mehedge" in V()["pets"] and "mebunny" not in V()["pets"], str(V()))
         c.press(pg.locator("#lvl"))
-        chk("the level card lists ten levels", wait_text_fn(pg, lambda: pg.locator(".lvlist .lvrow").count() == 10, 4000))
+        chk("the level card lists fourteen levels", wait_text_fn(pg, lambda: pg.locator(".lvlist .lvrow").count() == 14, 4000))
+        c.press(pg.locator(".lvrow.me .lvcell").first); chk("a tap on a sticker shows its name", pg.locator(".lvcell.on b").count() == 1 and pg.locator(".lvcell.on b").inner_text().strip() != "")
         chk("reached rewards in colour, later ones grey", pg.locator(".lvrow.got [data-k=hedge]").count() == 1 and pg.locator(".lvrow:not(.got) [data-k=bunny]").count() == 1)
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
         pg.evaluate("()=>window.__avAt(170,560)"); pg.wait_for_timeout(600)
@@ -3395,6 +3395,8 @@ def level_rewards(pw, chk, device):
         tag = pg.evaluate("()=>{window.__tagFor({id:'q-1',name:'Mia',x:100,y:100,lv:7});const e=document.querySelector('[data-p=\"q-1\"]');return [e.textContent,getComputedStyle(e,'::before').content];}")
         chk("no level over other players, only the name", tag[0] == "Mia" and tag[1] in ("none", "normal"), str(tag))
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
+        paid = pg.evaluate("()=>{window.__vgXP(16790);return [window.__vgGain(20),window.__vgGain(20),window.__vgGain(17500)];}")
+        chk("level 11 pays 200 coins once, level 13 pays 300", paid == [200, 0, 300], str(paid))
     finally:
         c.close()
 
@@ -3833,8 +3835,8 @@ JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
 
 
 def garden_style(pw, chk, device):
-    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). Draft: Cottagecore. + Add -> Style, two taps buy it,
-    the garden's background is redrawn in the style, Classic is one tap back."""
+    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). + Add -> Style. Every style is locked and opens at
+    its garden level (Sisi, 25 Dec 2026), one tap uses it, the garden is redrawn in it, Classic is one tap back."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("gstyle")
     G = lambda: pg.evaluate("()=>window.__gstyle.get()")
@@ -3849,21 +3851,31 @@ def garden_style(pw, chk, device):
         before = sky()
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         c.press(c.btn("Style")); pg.wait_for_timeout(400)
-        chk("+ Add -> Style opens the style card", pg.evaluate("()=>document.getElementById('vegM').classList.contains('show')&&document.getElementById('vegT').textContent") == "Garden style")
-        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(300)
-        chk("the first tap only asks", G() == "" and V()["coins"] == 2000, str(V()["coins"]))
-        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(900)
-        chk("the second tap buys Cottagecore for 1500 coins and uses it", G() == "gscot" and V()["coins"] == 500, G() + " " + str(V()["coins"]))
+        chk("+ Add -> Style opens the style card", pg.evaluate("()=>!document.getElementById('gsM').hidden&&document.querySelector('.gsnm').textContent") == "Classic")
+        chk("a new player: all seven styles locked, only Classic is yours", pg.locator("#gsM .gsb.locked").count() == 7 and pg.locator("#gsM [data-k=classic].here").count() == 1)
+        W = lambda: pg.evaluate("()=>window.__gstyle.worn()")
+        pic = lambda: pg.evaluate("()=>{const c=document.querySelector('.gspic canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,s=new Set();for(let i=0;i<d.length;i+=4)s.add(d[i]<<16|d[i+1]<<8|d[i+2]);return [c.width,s.size,c.toDataURL().length];}")
+        p0 = pic(); chk("the card shows a picture of your garden", p0[0] > 100 and p0[1] > 20, str(p0))
+        c.press(pg.locator("#gsM [data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("a tap on a locked style shows it in your garden, with its level, but it isn't yours", G() == "gscot" and sky() != before and W() == "" and pg.locator(".gslv").inner_text().strip() == "Level 2", G() + "/" + W())
+        c.press(pg.locator(".gslv")); pg.wait_for_timeout(1300)
+        chk("a tap on the level: your own garden is back and the rows show what every level opens", G() == "" and sky() == before and pg.locator(".lvlist .lvsty").count() == 7 and pg.locator(".lvrow:not(.got) [data-k=gscot]").count() == 1)
+        pg.evaluate("()=>{window.__vgXP(130);window.__gstyle.card()}"); pg.wait_for_timeout(400)
+        chk("level 2 opens the Fairy Garden, the next one stays locked", pg.locator("#gsM [data-k=gscot].locked").count() == 0 and pg.locator("#gsM .locked").count() == 6)
+        c.press(pg.locator("#gsM [data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("one tap wears it, no coins", W() == "gscot" and V()["coins"] == 2000, W() + " " + str(V()["coins"]))
         after = sky()
         chk("the garden is redrawn in the style (the backdrop changes)", after != before, str(before) + " -> " + str(after))
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
-        chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
+        c.press(pg.locator("#gsM [data-k=classic]")); pg.wait_for_timeout(900)
+        chk("one tap back to Classic, the Fairy Garden stays yours", G() == "" and V()["coins"] == 2000 and sky() == before, str(sky()))
+        pg.evaluate("()=>{window.__vgXP(0);window.__gstyle.give('gsgoth');window.__gstyle.card()}"); pg.wait_for_timeout(300)
+        chk("a style someone already has stays open, whatever the level", pg.locator("#gsM [data-k=gsgoth].locked").count() == 0 and pg.locator("#gsM [data-k=gscot].locked").count() == 0)
         # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
+        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#gsM .gsmini").count() == 0 and pg.locator("#gsM .gsmixh").count() == 0)
         # the koi pond of the Chinese Courtyard (Sisi, 25 Dec 2026): five koi, always in open water, never under the jetty
-        pg.evaluate("()=>{document.querySelector('#vegM').classList.remove('show');window.__gstyle.give('gszh');window.__gstyle.use('gszh');window.__area('farm')}"); pg.wait_for_timeout(900)
+        pg.evaluate("()=>{document.querySelector('.gsx').click();window.__gstyle.give('gszh');window.__gstyle.use('gszh');window.__area('farm')}"); pg.wait_for_timeout(900)
         koi = pg.evaluate("()=>window.__zhKoi()")
         chk("Chinese Courtyard: five koi swim in open water", G() == "gszh" and koi["n"] == 5 and koi["off"] == 0, str(koi))
     finally:
