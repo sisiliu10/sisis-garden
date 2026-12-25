@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 25 Dec 2026, Session 13:13: flüssiger auf älteren Handys, kein Himmelsstreifen mehr im Café
+- Gemessen statt geraten (neues Werkzeug `test/perf.py`, Handy 4x gebremst): das Café lief mit etwa 30 Bildern pro Sekunde, Garten, Farm und Wald mit 60.
+- Ursache 1: Das Café malte jedes Bild einen ganzen Himmel mit Wolken, Hügeln, Dorf und Windmühle, den seine eigene Wand komplett verdeckt. Jetzt wird er nur gemalt, wenn man ihn sehen könnte (nie).
+- Ursache 2, für alle Spieler nach der ersten Runde, überall: der Tipp der ersten Runde setzte sich jedes Bild neu auf "versteckt"; jedes Mal hat das Spiel alle etwa 90 kleinen Pixelbilder neu vermessen und neu gezeichnet. Jetzt nur bei echter Änderung; der Beobachter in `01-core.js` übergeht Schreibvorgänge, die nichts ändern, und schaut zusätzlich auf die Größe der Bilder (`ResizeObserver`), damit kein Bild leer bleibt, das bisher nur durch das ständige Neuzeichnen auftauchte.
+- Ergebnis (4x gebremst): Café im Mittel 31 -> 19 ms pro Bild (etwa 33 -> 53 Bilder/s). Bei 8x: Garten und Farm 33 -> 29 ms, Wald 41 -> 36 ms, Café 64 -> 43 ms.
+- Nebenbei gefunden: auf Handys, auf die das ganze Café passt (390 x 844 bei 2x), stand oben ein blauer Himmelsstreifen über der Wand, und die Browserleiste wurde himmelblau. Die Wand geht jetzt überall bis an den oberen Rand, wie schon in der iOS-App.
+- Sonst nichts sichtbar verändert (Vorher-nachher-Bilder Tag und Nacht, Handy und Computer, gleich bis auf die Testfigur). Neue Reise "quiet frames".
+- Spielerzahlen: seit 20.12. keine neuen Spieler; Orte 11.-25.12.: Garten 75, Café 37, Wald 26, Arcade 23, Häuschen 11, Besuche 9, Insel 3, Küche 2. Eine Stimme (pets). Sentry: keine Fehler in 7 Tagen.
+
 ## 25 Dec 2026, mittags: der Garten lädt schneller (live)
 - Sisi: "Warum growing the garden … am Anfang so lange laden", "Manchmal kommt da auch andere font". Nach jeder neuen Version lädt das Handy die ganze Seite neu (1,04 MB gepackt, am 23. Dez. noch 0,91), erst danach kamen Supabase und zwei Nachfragen nacheinander.
 - Gebaut: Kommentare bleiben aus der fertigen Seite (jetzt 0,85 MB), Supabase und `config.js` laden parallel, die Kennung der Gärtnerin merkt sich das Gerät, die Schrift des Ladetexts steckt in der Seite.

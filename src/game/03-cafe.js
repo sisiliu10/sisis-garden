@@ -441,8 +441,12 @@ function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,T=cfTh(),P=T.wall,Tm=T
 }
 /* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
    a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */
-function cafeUpperWall(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,P=cfTh().wall,ink=CF_INK;
-  R(-10,top,CFW+20,top*-1+2,P);if(SAT)R(-RX-2,top,W+4,-154-top,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
+/* the walls hide everything above the room (cafeUpperWall reaches the screen's top edge, cafeSideWalls from -160): sky, hills
+   and night stars behind them are not drawn at all (25 Dec 2026: they cost about a quarter of the cafe's frame on a slow phone) */
+const cfSkyHidden=T=>cfTall()&&T>=Math.min(-160,-RY-8);
+window.__cafeSky=()=>({hidden:cfSkyHidden(-RY-1),top:-RY-1});   /* tests */
+function cafeUpperWall(t,nt){const top=Math.min(-160,-RY-8),P=cfTh().wall,ink=CF_INK;   /* up to the screen's top edge (25 Dec 2026: where the whole room fits, a strip of sky showed above the beam) */
+  R(-10,top,CFW+20,top*-1+2,P);if(top<-160)R(-RX-2,top,W+4,-154-top,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
   R(-10,-6,CFW+20,2,cfTh().trim);R(-10,-4,CFW+20,4,P);   /* the picture rail where the old roof was */
   R(-10,top,CFW+20,6,cfTh().trim);   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
@@ -464,7 +468,7 @@ function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, pi
       ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
     else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
       [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}   /* a strawberry cake on a mint plate */
-function cafeUpperWall2(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,ink=CF_INK;
+function cafeUpperWall2(t,nt){const top=Math.min(-160,-RY-8),ink=CF_INK;
   /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#1e2440');X.globalAlpha=1;}
 }
@@ -840,8 +844,8 @@ function renderCafe(t){CF_INK=cfTh().ink;
   if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
     promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
-    if(nt>.5){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
+  const ywin=winterOn(),skyHid=cfSkyHidden(T);cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);if(!skyHid)cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
+    if(nt>.5&&!skyHid){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
   cf3YardLights(nt,ywin);
   cafeTerrace(nt);cfDoorMat();   // after the night: its stones have their own, warmer night   // stars, like the garden's night
   cafeTitlePlace();   // a phone sees only the café; a wide screen sees lawn beside it, never a brown backdrop (Sisi)   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
@@ -1470,6 +1474,6 @@ const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cf
 let cfTitleW=null;function cfTitleWy(){if(cfTitleW===null){const g=parseFloat(document.getElementById('title')?.style.top)||0;   /* its resting place, not where the garden's scroll left it */if(g<=0)return 0;cfTitleW=g/S-RY;}return (RY+cfTitleW)*S;}
 function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),gt=cfTitleWy(),y=Math.round(gt>0?gt:cfTall()?(RY-66)*S-h:y0);   /* Sisi, 15 Dec 2026: the name at the same height as the garden's title */   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()||gt>0?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
-setInterval(()=>{if(!(scene==='house'&&hroom===5)){cfTitle.hidden=true;cfTitleW=null;}},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===5)){if(!cfTitle.hidden)cfTitle.hidden=true;cfTitleW=null;}},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
 window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};

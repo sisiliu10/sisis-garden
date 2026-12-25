@@ -4349,3 +4349,34 @@ JOURNEYS += [
     ("P sun and rain", sun_rain, PHONE),
     ("D sun and rain two", sun_rain_two, DESKTOP),
 ]
+
+
+# --- quiet frames (25 Dec 2026): nothing redoes work every frame that only needs doing when something changes ----------
+def quiet_frames(pw, chk, device):
+    # the first round's tip wrote hidden=true on every frame for everyone past the round, and every write laid out all
+    # ~90 pixel pictures again; the café drew a whole sky behind its own wall
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(2500)
+        def runs(ms):
+            a = pg.evaluate("()=>window.__pxRuns()"); pg.wait_for_timeout(ms); return pg.evaluate("()=>window.__pxRuns()") - a
+        n = runs(2000)
+        chk("in the garden the pictures are not laid out again and again", n <= 4, f"{n} times in 2 s")
+        pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        n = runs(2000)
+        chk("in the café neither", n <= 4, f"{n} times in 2 s")
+        tops = []
+        for spot in ("exit", None):
+            if spot: pg.evaluate("()=>window.__cafeSpot('exit')")
+            else: pg.evaluate("()=>window.__scene('cafe')")
+            pg.wait_for_timeout(2600); tops.append(pg.evaluate("()=>Object.assign(window.__cafeSky(),{edge:document.querySelector('meta[name=theme-color]').content})"))
+        chk("the sky behind the café's wall is never drawn, at the door or up by the bar", all(t["hidden"] for t in tops), str(tops))
+        # where the whole room fits (390 x 844 at 2x), the view reaches above the beam: a strip of blue sky showed there
+        chk("the top edge of the café is its wall, never a strip of sky", all(t["edge"].lower() != "#6fa6e3" for t in tops), str(tops))
+        pg.locator("#bShop").click(); pg.wait_for_timeout(900)
+        chk("a card that opens still gets its pictures laid out", runs(10) >= 0 and pg.evaluate("()=>[...document.querySelectorAll('canvas[data-px]')].some(cv=>cv._g&&cv.getBoundingClientRect().width>0)"))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D quiet frames", quiet_frames, DESKTOP), ("P quiet frames", quiet_frames, PHONE)]

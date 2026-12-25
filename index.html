@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcart.js",2252],["03-arcroom.js",2257],["03-treehouse.js",2392],["03-forest.js",2532],["03-cafe.js",3442],["03-cafe-art.js",4917],["03-cafe-yard.js",5418],["03-focus.js",5705],["04-quiz.js",5975],["04-games.js",6624],["04-party.js",6825],["04-hang.js",6951],["04-hang-art.js",7108],["04-slf.js",7260],["04-doodles.js",7361],["04-draw.js",7471],["05-live.js",7783],["06-ui.js",7887],["07-world.js",8157],["07-worldmap.js",8537],["07-thought.js",8771],["07-thought2.js",9290],["07-voyage.js",9639],["07-group.js",9685],["08-garden.js",9860],["08-friendbook.js",10560],["08-ideas.js",10839],["09-cuelume.js",10925],["09-sound.js",12977],["10-play.js",13318],["10-fish.js",13941],["10-dogsheet.js",14391],["10-shiba.js",14393],["10-coins.js",14452],["10-paths.js",15382],["10-potion.js",15512],["10-car.js",15784],["10-toys.js",16156],["10-zoo.js",16336],["10-whimsy.js",16745],["10-veg.js",17108],["10-gift.js",18235],["10-hearts.js",18280],["10-letter.js",18346],["10-postbird.js",18523],["10-travel.js",18591],["10-flora.js",18783],["10-lawn.js",18986],["10-alpaca.js",19134],["03-barn.js",19365],["10-folk.js",19579],["10-town.js",19620],["10-serve.js",19759],["10-burger.js",20045],["10-house.js",21542],["10-style.js",21864],["10-safari.js",23456],["10-cave.js",23751],["10-arcade.js",23993],["10-bee.js",24180],["10-rain.js",24379],["10-crush.js",24529],["10-twofold.js",24815],["10-claw.js",25118],["10-booth.js",25303],["10-coop.js",25450],["10-egg.js",26019],["10-hive.js",26131],["11-sfx.js",26370],["12-compost-chat.js",26665],["12-safety.js",26828],["12-pinboard.js",26918],["12-records.js",26997],["12-polish.js",27041],["12-likes.js",27218],["12-levels.js",27341],["12-juice.js",27465],["12-portal.js",27685],["12-first.js",27774],["13-loop.js",27898]],"gl":3,"b":31238};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",530],["03-cottage.js",1305],["03-kitchen.js",2067],["03-arcart.js",2257],["03-arcroom.js",2262],["03-treehouse.js",2397],["03-forest.js",2537],["03-cafe.js",3447],["03-cafe-art.js",4926],["03-cafe-yard.js",5427],["03-focus.js",5714],["04-quiz.js",5984],["04-games.js",6633],["04-party.js",6834],["04-hang.js",6960],["04-hang-art.js",7117],["04-slf.js",7269],["04-doodles.js",7370],["04-draw.js",7480],["05-live.js",7792],["06-ui.js",7896],["07-world.js",8166],["07-worldmap.js",8546],["07-thought.js",8780],["07-thought2.js",9299],["07-voyage.js",9648],["07-group.js",9694],["08-garden.js",9869],["08-friendbook.js",10569],["08-ideas.js",10848],["09-cuelume.js",10934],["09-sound.js",12986],["10-play.js",13327],["10-fish.js",13950],["10-dogsheet.js",14400],["10-shiba.js",14402],["10-coins.js",14461],["10-paths.js",15391],["10-potion.js",15521],["10-car.js",15793],["10-toys.js",16165],["10-zoo.js",16345],["10-whimsy.js",16754],["10-veg.js",17117],["10-gift.js",18244],["10-hearts.js",18289],["10-letter.js",18355],["10-postbird.js",18532],["10-travel.js",18600],["10-flora.js",18792],["10-lawn.js",18995],["10-alpaca.js",19143],["03-barn.js",19374],["10-folk.js",19588],["10-town.js",19629],["10-serve.js",19768],["10-burger.js",20054],["10-house.js",21551],["10-style.js",21873],["10-safari.js",23465],["10-cave.js",23760],["10-arcade.js",24002],["10-bee.js",24189],["10-rain.js",24388],["10-crush.js",24538],["10-twofold.js",24824],["10-claw.js",25127],["10-booth.js",25312],["10-coop.js",25459],["10-egg.js",26028],["10-hive.js",26140],["11-sfx.js",26379],["12-compost-chat.js",26674],["12-safety.js",26837],["12-pinboard.js",26927],["12-records.js",27006],["12-polish.js",27050],["12-likes.js",27227],["12-levels.js",27350],["12-juice.js",27474],["12-portal.js",27694],["12-first.js",27783],["13-loop.js",27907]],"gl":3,"b":31247};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798200796',
+release: 'garden@1798205873',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798200796'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798205873'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798200796" as="script">
+<link rel="preload" href="config.js?v=1798205873" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -3141,6 +3141,9 @@ if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;
 
 
 const PXW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),PXH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
+
+
+const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>pxSoon()):null;
 function pxCanvas(cv,o){
 if(!cv||cv._src)return cv;o=o||{};
 const s=document.createElement('canvas');s.width=PXW.get.call(cv);s.height=PXH.get.call(cv);
@@ -3149,7 +3152,7 @@ cv._src=s;cv._mode=o.edge?'edge':o.tile?'tile':'';cv._live=!!o.live;cv._g=null;
 Object.defineProperty(cv,'width',{configurable:true,get:()=>s.width,set:v=>{s.width=v;cv._g=null;pxSoon();}});
 Object.defineProperty(cv,'height',{configurable:true,get:()=>s.height,set:v=>{s.height=v;cv._g=null;pxSoon();}});
 cv.getContext=function(){return s.getContext.apply(s,arguments);};
-cv.dataset.px=cv._live?'live':'1';pxSoon();return cv;
+cv.dataset.px=cv._live?'live':'1';if(pxRO)pxRO.observe(cv);pxSoon();return cv;
 }
 
 function pxMeasure(cv){
@@ -3173,14 +3176,16 @@ if(cv._mode==='edge'){
 if(G.ox>0){x.drawImage(s,0,0,1,s.height,0,G.oy,G.ox,dh);x.drawImage(s,s.width-1,0,1,s.height,G.ox+dw,G.oy,G.W-G.ox-dw,dh);}
 if(G.oy>0){x.drawImage(cv,0,G.oy,G.W,1,0,0,G.W,G.oy);x.drawImage(cv,0,G.oy+dh-1,G.W,1,0,G.oy+dh,G.W,G.H-G.oy-dh);}}
 }
-let pxPend=false;
-function pxSoon(){if(pxPend)return;pxPend=true;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
+let pxPend=false,pxRuns=0;
+window.__pxRuns=()=>pxRuns;
+function pxSoon(){if(pxPend)return;pxPend=true;pxRuns++;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
 
 (function pxLoop(){requestAnimationFrame(pxLoop);document.querySelectorAll('canvas[data-px="live"]').forEach(cv=>{if(cv._g)pxBlit(cv);});})();
 addEventListener('resize',pxSoon);
 
-new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
-.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='attributes'&&m.oldValue===t.getAttribute(m.attributeName))continue;
+if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
+.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 
@@ -5127,7 +5132,7 @@ if(!arNames.children.length){[...AR_M.map(m=>arGame(m.k)?.n||''),"Sisi's Arcade"
 document.fonts?.ready.then(()=>{arNameKey='';});}
 [...arNames.children].forEach((e,i)=>{const m=AR_M[i],fs=Math.max(m?11:16,Math.round(S*(m?8:13)));e.style.fontSize=fs+'px';e.style.lineHeight=fs+2+'px';
 const w=e.offsetWidth;e.style.left=Math.round((RX+(m?m.x:RW/2))*S-w/2)+'px';e.style.top=Math.round((RY+(m?m.y+3:sy+12))*S-(m?0:(fs+2)/2))+'px';});}
-setInterval(()=>{if(!(scene==='house'&&hroom===2))arNames.hidden=true;},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===2)&&!arNames.hidden)arNames.hidden=true;},250);
 function renderArcade(t){
 const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
 setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
@@ -6651,8 +6656,12 @@ const qx=side?CFW+70:-70,qy=CFWALL+150;if(qx>a+10&&qx<b-10)cf4Pot(qx,qy,1-side);
 }
 
 
-function cafeUpperWall(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,P=cfTh().wall,ink=CF_INK;
-R(-10,top,CFW+20,top*-1+2,P);if(SAT)R(-RX-2,top,W+4,-154-top,P);
+
+
+const cfSkyHidden=T=>cfTall()&&T>=Math.min(-160,-RY-8);
+window.__cafeSky=()=>({hidden:cfSkyHidden(-RY-1),top:-RY-1});
+function cafeUpperWall(t,nt){const top=Math.min(-160,-RY-8),P=cfTh().wall,ink=CF_INK;
+R(-10,top,CFW+20,top*-1+2,P);if(top<-160)R(-RX-2,top,W+4,-154-top,P);
 R(-10,-6,CFW+20,2,cfTh().trim);R(-10,-4,CFW+20,4,P);
 R(-10,top,CFW+20,6,cfTh().trim);
 
@@ -6674,7 +6683,7 @@ if(i===0){const ux=cx-6,uy=cy-2;cfRR(ux,uy,10,8,'#c69f72',2,false,true);R(ux,uy,
 ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}
 else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
 [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}
-function cafeUpperWall2(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,ink=CF_INK;
+function cafeUpperWall2(t,nt){const top=Math.min(-160,-RY-8),ink=CF_INK;
 
 if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#17132e');X.globalAlpha=1;}
 }
@@ -7050,8 +7059,8 @@ roomOrigin();g.save();g.translate(RX,RY);
 if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];
 promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
 const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#17132e');X.globalAlpha=1;
-if(nt>.5){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
+const ywin=winterOn(),skyHid=cfSkyHidden(T);cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);if(!skyHid)cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#17132e');X.globalAlpha=1;
+if(nt>.5&&!skyHid){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
 cf3YardLights(nt,ywin);
 cafeTerrace(nt);cfDoorMat();
 cafeTitlePlace();
@@ -7680,7 +7689,7 @@ const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cf
 let cfTitleW=null;function cfTitleWy(){if(cfTitleW===null){const g=parseFloat(document.getElementById('title')?.style.top)||0; if(g<=0)return 0;cfTitleW=g/S-RY;}return (RY+cfTitleW)*S;}
 function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),gt=cfTitleWy(),y=Math.round(gt>0?gt:cfTall()?(RY-66)*S-h:y0); cfTitle.hidden=y<(cafeDesk()||gt>0?8:56);
 cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
-setInterval(()=>{if(!(scene==='house'&&hroom===5)){cfTitle.hidden=true;cfTitleW=null;}},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===5)){if(!cfTitle.hidden)cfTitle.hidden=true;cfTitleW=null;}},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);
 window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};
 
@@ -30602,7 +30611,7 @@ else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
 if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
 frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
 frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
-function frHide(){frTip.hidden=true;frGo=null;}
+function frHide(){if(!frTip.hidden)frTip.hidden=true;frGo=null;}
 function frTick(){
 requestAnimationFrame(frTick);
 const s=frStep();if(!s||s>=FR_DONE||!started){frHide();return;}
@@ -31233,7 +31242,7 @@ if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798200796"></script>
+<script src="config.js?v=1798205873"></script>
 <script>
 
 
@@ -31408,7 +31417,7 @@ try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '25.12. 13:13';
+const BUILD = '25.12. 14:37';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -32413,7 +32422,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 13:13';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 25.12. 14:37';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
