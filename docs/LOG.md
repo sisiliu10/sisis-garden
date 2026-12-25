@@ -9,6 +9,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
 
+## 25 Dec 2026, abends: Honey Maze steuert sich flüssiger (live)
+- Sisi: "navigation beo honey maze noch holprig". Gemessen: Wer nur 30 ms nach einer Ecke wischte, flog immer vorbei. Jetzt zählt das Abbiegen bis gut eine Zehntelsekunde danach, zu frühes Wischen wird gemerkt.
+- Die Biene fliegt Ecken rund, gleitet in feineren Schritten (vorher sprang sie mal 1, mal 2 Spielpixel pro Bild), man kann den Finger liegen lassen und einfach weiterwischen, gehaltene Pfeiltasten zählen an jeder Ecke.
+
 ## 25 Dec 2026, nachts: du siehst immer, wo deine Freunde sind
 - Sisi: "Ich will immer sehen wo der andere ist", "Also wo André ist". Ein Zeichen überall: der Kopf des Freundes auf einem kleinen Papier-Sticker. Am selben Ort, aber nicht im Bild: am Rand mit Pfeil, ein Tipp und das Bild gleitet hin. Woanders: oben unter Friends mit einem Wort (Café, Forest, Arcade, Cottage, At home), ein Tipp bringt dich hin. Auf der Karte steht er am Ort.
 - Annahmen: nur bestätigte Freunde, die gerade online sind, höchstens drei; nur Orte im Spiel, nichts wird gespeichert. Ist ein Freund im Café oder Wald, führt der Ort auf der Karte zu ihm (jeder Garten hat sein eigenes Café, sonst träfe man sich nicht). Wer noch die alte Version offen hat, steht im Café als "At home".
