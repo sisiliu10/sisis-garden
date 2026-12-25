@@ -162,10 +162,11 @@ function zooTapAt(lx,ly){
       return true;}}
   return false;
 }
-const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-26&&ly<MAILBOX.y+3;
+const mailboxNews=()=>!visiting&&!!myId&&!!zooState().t&&zooUnread()>0;
+const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-(mailboxNews()?41:26)&&ly<MAILBOX.y+3;
 // the mailbox right of the cottage: blue, a red flag that is up when there is something new
 function drawMailbox(t){
-  const {x,y}=MAILBOX,up=!visiting&&myId&&zooState().t&&zooUnread()>0,MC=gsty().mail,B=MC?MC[0]:'#4f7fc0',BL=MC?MC[1]:'#7aa6e0',BD=MC?MC[2]:'#3a5f96',BK=MC?MC[3]:'#2c4a78',RD='#8a2a22';
+  const {x,y}=MAILBOX,up=mailboxNews(),MC=gsty().mail,B=MC?MC[0]:'#4f7fc0',BL=MC?MC[1]:'#7aa6e0',BD=MC?MC[2]:'#3a5f96',BK=MC?MC[3]:'#2c4a78',RD='#8a2a22';
   X.globalAlpha=.22;ell(x,y,6,1,'#1e3a1e');X.globalAlpha=1;
   R(x-1,y-12,3,12,'#7a5434');R(x-1,y-12,1,12,'#9a6a44');R(x-2,y-1,5,1,'#6a4426');
   R(x-6,y-18,12,6,B);R(x-5,y-19,10,1,B);R(x-4,y-20,8,1,B);
@@ -174,6 +175,7 @@ function drawMailbox(t){
   if(up){const w=Math.floor(t*1.2)%4===0?1:0;R(x-5,y-21,3,2,'#fffdf7');R(x-5,y-21,3,1,'#e8dcc4');   // a letter peeks out
     R(x+6,y-24+w,1,12-w,RD);R(x+7,y-24+w,3,3,'#e8443a');R(x+7,y-24+w,3,1,'#ff7a6a');}
   else if(!giftWaiting()){R(x+6,y-15,1,3,RD);R(x+6,y-14,4,1,RD);R(x+9,y-15,2,3,'#c0453a');}
+  if(up)pbEnv(x-1,y-35-(Math.sin(t*1.6)>0?1:0));   /* unread post: a small envelope floats over it (Sisi, 25 Dec 2026: "subtly"), no words, gone once read (pbEnv: 10-postbird.js) */
   giftParcel(t);   /* a friend's gift waits (10-gift.js) */
 }
 
@@ -403,7 +405,7 @@ function renderMail(){
 }
 
 // test hooks: screen spots of the mailbox and of an animal, the counted visits, and letting time pass
-window.__mailSpot=()=>[(VX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
+window.__mailNews=()=>mailboxNews();window.__mailSpot=()=>[(VX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
 window.__zooSpot=k=>{zooRefresh();const o=zooNow.find(o=>o.a.k===k);if(!o)return null;return [(VX+(o.sx??o.x))*S,(OY+(o.sy??o.y)-4-camR)*S];};
 window.__zooState=()=>JSON.parse(JSON.stringify(zooClean(zooState())));
 window.__zooBack=h=>{const Z=zooState();if(Z.t)Z.t=Math.max(1,Z.t-Math.round(h/2));zooTally();return zooUnread();};
