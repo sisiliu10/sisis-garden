@@ -248,7 +248,7 @@ function drawPeerFishing(p,t){
 function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
   const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#82b05a';   /* 2084: a dark rim with a cyan tube, no stones or lily pads */ /*palette:off*/
-  if(theme.ground==='savanna')svPond(cx,cy,rx,ry);else{
+  if(theme.ground==='savanna')svPond(cx,cy,rx,ry);else if(theme.ground==='courtyard')zhKoiWater(cx,cy,rx,ry);else{
   ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':bank);
   ell(cx,cy-1,rx+1,ry+1,NP?'#5cf5ff':'#a06c48'); /*palette:off*/
   ell(cx,cy+2,rx,ry,'#3d8a9c');
@@ -267,7 +267,7 @@ function drawPondBG(r){
     if(theme.lotus&&(i===0||i===3||i===4)){gsLotus(x,y);}
     else if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#f4a7c4');R(x-1,y-4,2,1,'#fcd3e2');R(x-1,y-3,2,1,'#ffe27a');}});
   }
-  if(theme.ground==='courtyard')zhShore(cx,cy,rx,ry);
+  if(theme.ground==='courtyard')zhShore(cx,cy);
   // the dock: planks across, two posts in the water
   if(theme.ground==='savanna'){X.drawImage(svS('dk',svDeckCv),OX+DOCK.x0-2,OY+DOCK.y0-2);return;}
   const dx=OX+DOCK.x0,dw=DOCK.x1-DOCK.x0,dy0=OY+DOCK.y0,dy1=OY+DOCK.y1;
@@ -278,14 +278,17 @@ function drawPondBG(r){
   R(dx-1,dy0,1,dy1-dy0,'#6a4228');R(dx+dw,dy0,1,dy1-dy0,'#6a4228');
 }
 // moving parts: glints, fish shadows (one of them comes over when something bites)
+/* 0..1: how far the first fish has come to the float */
+function pondBite(){return !fish?0:fish.ph==='bite'?1:fish.ph==='wait'&&fish.t>fish.wait-1.4?clamp((fish.t-(fish.wait-1.4))/1.4,0,1):0;}
 function drawPond(t){
-  if(gsty().ground==='courtyard')zhReflections(POND,t);
+  const zh=gsty().ground==='courtyard';if(zh)zhReflections(POND,t);
   gsFrogs([[-44,7],[-14,17],[16,-6],[42,2],[54,11],[-33,14]].map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
   for(let i=0;i<9;i++){const x=POND.x-56+((i*31+Math.floor(t*5))%112),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
-    if((Math.floor(t*2)+i)%3)R(x,y,3,1,gsty().ground==='savanna'?'#f7d3b5':'#7cc0cc');}
-  for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;
+    if((Math.floor(t*2)+i)%3)R(x,y,3,1,gsty().ground==='savanna'?'#f7d3b5':zh?'#c4ecea':'#7cc0cc');}
+  if(zh)drawZhKoi(POND,t);
+  else for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;
     const dir=Math.sin(t*.25*(i+1)*.7+i*2.1)>0?-1:1;
-    if(i===0&&fish&&(fish.ph==='bite'||(fish.ph==='wait'&&fish.t>fish.wait-1.4))){const k=fish.ph==='bite'?1:clamp((fish.t-(fish.wait-1.4))/1.4,0,1);x+=(fish.bx-x)*k;y+=(fish.by+2-y)*k;}
+    const k=i===0?pondBite():0;if(k){x+=(fish.bx-x)*k;y+=(fish.by+2-y)*k;}
     if(onDock(x,y))continue;
     g.globalAlpha=.35;ell(Math.round(x),Math.round(y),4,1,'#1f5866');R(Math.round(x)-dir*6,Math.round(y)-1,2,3,'#1f5866');g.globalAlpha=1;}
   if(Math.random()<.008){const x=POND.x+(Math.random()*2-1)*POND.rx*.7,y=POND.y+4+(Math.random()*2-1)*POND.ry*.5;if(inPond(x,y,-6)&&!onDock(x,y))spawn({kind:'ring',x,y,r:5,life:1.1});}
@@ -296,6 +299,7 @@ const REEDS=[[POND.x-POND.rx+3,POND.y-1,0],   // the left ones stay clear of the
 function drawReeds(x,y,i,t){
   if(gsty().npond){const c=i%2?'#a8e0da':'#ee442f';R(x-1,y-14,2,14,'#1d1a22');R(x-1,y-15,2,2,(Math.floor(t*2)+i)%4?c:'#6a3aa0');return;}   /* 2084: little neon posts */ /*palette:off*/
   if(gsty().ground==='savanna'){svPut(svS('re'+i,()=>svReedCv(i+1)),x,y);return;}
+  if(gsty().ground==='courtyard'&&(i===1||i===2))return;   /* fewer reeds round the koi pond */
   const n=[5,3,4,3][i];
   for(let k=0;k<n;k++){const rx=x+k*2-n,h=9+((k*5+i*3)%7),sw=Math.round(Math.sin(t*1.3+k+i)*.6);
     R(rx,y-h,1,h,k%2?'#3c8a3a':'#4f9e43');R(rx+sw,y-h,1,1,'#58a84a');
