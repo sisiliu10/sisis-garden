@@ -73,6 +73,7 @@
   "10-hive.js",
   "11-sfx.js",
   "12-compost-chat.js",
+  "12-chatview.js",
   "12-safety.js",
   "12-pinboard.js",
   "12-records.js",

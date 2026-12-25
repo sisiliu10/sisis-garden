@@ -9,6 +9,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "alignen alle", "sieht linksgerückt aus": Arcade und Garten stehen auf der Mittellinie, Wald und Café links und rechts davon, gleich weit und gleich hoch.
 - Sisi: "map font should be located in a better way": jeder Name steht mittig unter seinem Ort, kein Weg läuft mehr dahinter; das Band "Map" liegt auf einer Linie mit dem ×. Annahme: das meinte sie mit der Schrift.
 
+## 25 Dec 2026, abends: beim Tippen sieht man seine Figur (live)
+- Sisi: "when I type I don't see my character". Solange die Handytastatur offen ist, ruht das Chatfenster: nur die Schreibzeile bleibt, die Worte stehen in Sprechblasen über den Köpfen, und das Bild rutscht so, dass du (und ein Freund in der Nähe) im freien Teil stehst. Überall gleich: Garten, Café, Wald.
+- Schreibt jemand, den man gerade nicht sieht, steht seine Zeile auf einem kleinen Zettel über dem Feld. Tastatur zu = der ganze Verlauf ist wieder da; ein Tipp ins Bild schließt den Chat, der angefangene Text bleibt.
+- Zwei Sprechblasen nebeneinander stehen jetzt übereinander statt sich zu verdecken.
+- Annahme: am Computer bleibt der Chat, wie er ist. Geprüft mit nachgestellter Tastatur, noch nicht auf einem echten iPhone.
+
 ## 25 Dec 2026, abends: andere Spieler suchen
 - Sisi: "somewhere in the game I also want to search for other users that have an account eg focus or nico". Die Suche gab es, aber versteckt hinter "+ Add friend", und ein Tipp schickte sofort eine Anfrage. Jetzt steht oben im Freundebuch das Feld "Find a player": Name oder Username tippen, Tipp öffnet die Seite (Garten besuchen, Anfrage), "Add" fragt direkt an.
 - Annahmen: Gefunden wird jeder mit Garten, auch wer nicht in der offenen Liste steht (war bei "+ Add friend" schon so); zu sehen sind nur Avatar, Name und Username. Einladen und Einstellungen stehen jetzt klein unten. Am Server ist nichts zu ändern.

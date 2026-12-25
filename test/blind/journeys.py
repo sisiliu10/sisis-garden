@@ -477,6 +477,40 @@ FAKE_VOICES = """(()=>{const said=window.__said=[];const vs=[{lang:'en-GB',local
   window.SpeechSynthesisUtterance=function(t){this.text=t;};})()"""
 
 
+def chat_typing(pw, chk, device):
+    """typing on a phone: the keyboard is up (pretended: it takes the lower 41 % and pushes the page up), you stay in sight"""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); c.home()
+        pg.evaluate("""()=>{const v=visualViewport,H=innerHeight;window.__kb=0;
+          Object.defineProperty(v,'height',{get:()=>H-window.__kb});Object.defineProperty(v,'offsetTop',{get:()=>Math.max(0,window.__kb-10)});}""")
+        for area in ("garden", "farm"):
+            pg.evaluate("k=>window.__area(k)", area); pg.wait_for_timeout(500)
+            c.press(c.btn("Open the chat")); pg.wait_for_timeout(120)
+            pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.41);}")
+            pg.locator("#chatIn").fill("hello"); pg.locator("#chatIn").press("Enter"); pg.wait_for_timeout(1800)
+            r = pg.evaluate("""()=>{const v=visualViewport,b=document.querySelector('#bubbles [data-b="me"]'),q=b&&b.getBoundingClientRect(),f=document.getElementById('chatbar').getBoundingClientRect(),m=window.__chatView();
+              return {top:v.offsetTop,bot:v.offsetTop+v.height,me:m.me,bt:q&&q.top,bb:q&&q.bottom,ft:f.top,fb:f.bottom,shift:m.shift};}""")
+            chk(area + ": while you type you stand in the free part, above the field", r["top"] + 60 < r["me"] < r["ft"], str(r))
+            chk(area + ": your words stand over your head, all in sight", r["bt"] and r["bt"] >= r["top"] and r["bb"] < r["me"], str(r))
+            chk(area + ": the field sits right above the keys", r["fb"] <= r["bot"] and r["bot"] - r["fb"] < 20, str(r))
+            chk(area + ": the chat window rests meanwhile", not seen(pg.locator("#chatX")))
+            pg.evaluate("()=>window.__fakeChat('mia-x','Mia','are you there?')"); pg.wait_for_timeout(300)
+            chk(area + ": a friend out of sight: their line on a small paper", seen(pg.locator("#chatList .cm.last")) and not seen(pg.locator("#chatX")))
+            pg.evaluate("()=>{window.__kb=0;document.getElementById('chatIn').blur();}"); pg.wait_for_timeout(900)
+            chk(area + ": keyboard gone, the window with everything said is back", seen(pg.locator("#chatX")) and pg.evaluate("()=>window.__chatView().shift") == 0)
+            c.press(c.btn("Close the chat")); pg.wait_for_timeout(300)
+        # a tap on the picture: the chat goes, you walk to the spot you see
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(100); pg.evaluate("()=>{window.__kb=Math.round(innerHeight*.41);}"); pg.wait_for_timeout(1800)
+        a = pg.evaluate("()=>window.__chatView()")
+        pg.locator("#c").dispatch_event("pointerdown", {"pointerId": 5, "isPrimary": True, "pointerType": "touch", "clientX": a["x"] + 30, "clientY": a["me"] + 20, "bubbles": True})
+        pg.locator("#c").dispatch_event("pointerup", {"pointerId": 5, "isPrimary": True, "pointerType": "touch", "clientX": a["x"] + 30, "clientY": a["me"] + 20, "bubbles": True})
+        t = pg.evaluate("()=>{window.__kb=0;return window.__chatView();}")
+        chk("a tap on the picture closes the chat", not seen(pg.locator("#chatWin")) and not seen(pg.locator("#chatIn")))
+        chk("and you walk to the spot you see", t["to"] and abs(t["to"][0] - a["at"][0] - 30 / a["S"]) < 4 and abs(t["to"][1] - a["at"][1] - 20 / a["S"]) < 4, str([a, t]))
+    finally: c.close()
+
+
 def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -519,7 +553,7 @@ def chat_and_panels(pw, chk, device):
         said = pg.evaluate("()=>window.__said")
         chk("no cloud voice set up: asked once, then the device voice only", "one more line" in sent2 and "and another one" not in sent2 and said[-1][0] == "and another one", str(sent2) + str(said[-2:]))
         if c.mobile: c.press(c.btn("Close the chat")); pg.wait_for_timeout(300)
-        c.press(c.btn("Open the chat")); pg.wait_for_timeout(700)
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(1100)   # on a phone the window waits a moment for the keyboard (12-chatview.js)
         chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
@@ -2286,6 +2320,7 @@ JOURNEYS = [
     ("D weather", weather, DESKTOP),
     ("D chat+panels", chat_and_panels, DESKTOP),
     ("P chat+panels", chat_and_panels, PHONE),
+    ("P chat typing", chat_typing, PHONE),
     ("D seesaw", seesaw, DESKTOP),
     ("P seesaw", seesaw, PHONE),
     ("D old copy", stale_copy, DESKTOP),
