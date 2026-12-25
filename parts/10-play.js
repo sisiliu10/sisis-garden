@@ -1,4 +1,4 @@
-/*09f911a235*/
+/*da5a5a740b*/
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -323,11 +323,12 @@ if(!alpRideReady())return false;
 if(gun)gunPut();
 av.hop=null;av.run=false;pendPass=null;pendRide=true;
 alp.moving=false;
-if(Math.hypot(av.x-alp.x,av.y-alp.y)<11)mount();
-else gGo(alp.x,alp.y);
+if(Math.hypot(av.x-alp.x,av.y-alp.y)<alpReach())mount();
+else if(abedIn())gGo(...abedSide());else gGo(alp.x,alp.y);
 return true;
 }
-function mount(){pendRide=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
+const alpReach=()=>abedIn()?32:11;
+function mount(){pendRide=false;if(abedIn()){alp.x=av.x;alp.y=av.y;}riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
 alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
 const nx=av.x-(av.dir||1)*11;if(!blocked(nx,av.y+2)&&!isWater(nx,av.y+2)){av.x=nx;av.y+=2;}lastPres='';}
@@ -351,13 +352,14 @@ const L=alpLeader();
 if(!L.me&&!pendRide){const a=L.peer.ap;
 if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
 alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
-if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<11){mount();return;}else if(!av.target)pendRide=false;}
+if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<alpReach()){mount();return;}else if(!av.target)pendRide=false;}
 if(alpNapping(alpHere())&&!alpTreat&&!alpGag){alp.moving=false;return;}
 const now=performance.now();
-if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
+const toBed=!pendRide&&abedGo(now);
+if(!toBed&&now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
 if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
 const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;alpTreatTick(dt);
-if(alp.moving){const sp=alpTreat||alpGag?30:11;const nx=alp.x+dx/d*sp*dt,ny=alp.y+dy/d*sp*dt;
+if(alp.moving){const sp=alpTreat||alpGag?30:toBed?18:11;const nx=alp.x+dx/d*sp*dt,ny=alp.y+dy/d*sp*dt;
 
 const w=drive&&drive.tr?26:20;if(drive&&alpIn({x:nx,y:ny},av.x,av.y,w)&&(!alpIn(alp,av.x,av.y,w)||Math.hypot(nx-av.x,ny-av.y)<Math.hypot(alp.x-av.x,alp.y-av.y))||tracBlocked(nx,ny)&&!tracBlocked(alp.x,alp.y)){alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;return;}
 alp.x=nx;alp.y=ny;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
