@@ -174,7 +174,9 @@ const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;
 
 /* what stands in the way of your feet; a tractor is wider than that (rigHits, 10-car.js), and its way is planned with some room to spare */
-function blocked(x,y){return solidAt(x,y)||scene==='garden'&&!!drive&&(drive.tr?(rigMemo?rigHits(x,y,24,6,2):rigHits(x,y)):drive.plan?rigHits(x,y,24,12,5)+(drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26))?1:0):0)>0;}
+function blocked(x,y){
+  if(scene==='garden'&&drive&&rigPlan)return !rigFits(x,y,25,...(drive.tr?[7,3]:[12,5]))||drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26));
+  return solidAt(x,y)||scene==='garden'&&!!drive&&!!drive.tr&&rigHits(x,y)>0;}
 function solidAt(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
@@ -216,7 +218,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){
-    if(scene==='house'){if(hroom===4)forestAct();else if(houseNear)houseNear.act();e.preventDefault();}
+    if(scene==='house'){if(hroom===4)forestAct();else if(hroom===7)safariAct();else if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(scene==='group'){grpAct();e.preventDefault();}

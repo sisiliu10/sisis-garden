@@ -242,11 +242,11 @@ function renderFbPage(){
 const invSent={};
 // where you are, as a place an invite can lead to
 function invPlaceNow(){if(scene==='house'&&hroom===2)return 'arc';if(scene==='island')return 'isle';
-  if(scene==='garden'||scene==='house'){const g=visiting?visiting.id:myId;if(!g)return '';return 'g:'+g+(scene==='house'&&hroom===5?':cafe':scene==='house'&&hroom===4?':forest':'');}
+  if(scene==='garden'||scene==='house'){const g=visiting?visiting.id:myId;if(!g)return '';return 'g:'+g+(scene==='house'&&hroom===5?':cafe':scene==='house'&&hroom===4?':forest':scene==='house'&&hroom===7?':safari':'');}
   return '';}
 function invPlaceTxt(pl,me){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
   const [,g,r]=pl.split(':'),gd=(gardensList||[]).find(x=>x.id===g);
-  if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
+  if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';if(r==='safari')return 'the safari';
   return g===me?(me===myId?'my garden':'your garden'):(gd?gd.data.name+'’s garden':'a garden');}
 // a friend's invite: a card, one at a time, gone after half a minute
 const invCard=document.createElement('div');invCard.className='invcard';invCard.hidden=true;invCard.setAttribute('role','alert');
@@ -262,7 +262,7 @@ function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
   invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 // the place, as the invited friend reads it
 function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
-  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
+  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';if(r==='safari')return 'the safari';
   if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
 function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
 function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';

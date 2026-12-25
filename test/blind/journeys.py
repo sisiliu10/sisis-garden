@@ -248,7 +248,7 @@ def menu_and_cottage(pw, chk, device):
         chk("Arcade has Sun & Rain", "coop" in cabs)
         opened = False
         if got:
-            pg.evaluate("()=>window.__arcAt(106,150)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
+            pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
             c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
             opened = wait_seen(pg, c.btn("Play online"), 15000)   # the hall is taller since 12 Dec: a longer walk
         chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
@@ -915,6 +915,8 @@ def tractor(pw, chk, device):
             pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(500)
             for _ in range(2): c.point(*pg.evaluate("(f)=>window.__garden(f[0]-12,f[2]-20)", tree)); pg.wait_for_timeout(5000)
             m = T("me"); chk("a tap on a crown: the tractor stops in front of the tree, not on it", T("on") and m[1] >= tree[2], f"{m} {tree}")
+        ms = [pg.evaluate("([x,y])=>window.__trac.planMs(x,y)", p) for p in ([60, 560], [120, 290], [60, 250])]
+        chk("planning a way does not freeze the game (it took 3 to 10 s)", max(ms) < 800, str(ms))
         hit = pg.evaluate("()=>window.__trac.tight(70,730)"); chk("no driving over a bed", hit, str(hit))
         # nothing solid is ever under any part of it (Sisi, 24 Dec 2026: "auf den Springbrunnen fahren")
         on = {k: pg.evaluate("([x,y])=>window.__rig(x,y)", p) for k, p in dict(fountain=[92, 258], pool=[140, 372], jetty=[120, 548], slide=[180, 172], fence=[60, 955]).items()}
@@ -1063,7 +1065,7 @@ def twofold(pw, chk, device):
     cell = lambda i: tuple(pg.evaluate(f"()=>window.__tfCell({i})"))
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        chk("the arcade has a Twofold screen on the wall", goto_arcade(c) and "two" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
+        chk("the arcade has a Twofold machine", goto_arcade(c) and "two" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
         c.point(*pg.evaluate("()=>window.__arcSpot('two')"))
         opened = wait_text_fn(pg, lambda: (T() or {}).get("open") and seen(pg.locator("#arcM")), 9000)
         chk(("tap" if c.mobile else "click") + " the wall screen: you walk over and Twofold opens", opened)
@@ -1183,15 +1185,18 @@ def arcade_hall(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         chk("Map -> Arcade", goto_arcade(c))
         v = pg.evaluate("()=>window.__arcView()")
+        nm = pg.locator(".arnames span")
+        chk("every machine has its name under it, all twelve on the screen at once", nm.count() == 13 and all(seen(nm.nth(i)) for i in range(12)), str(nm.all_inner_texts()))
         if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
-            pg.evaluate("()=>window.__arcAt(106,100)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
+            pg.evaluate("()=>window.__arcAt(106,104)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
             pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
-            chk("point at the wall screen: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
+            chk("point at the Twofold machine: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
             pg.mouse.move(*spot("floor")); pg.wait_for_timeout(400)
             chk("point at the empty floor: the card goes away", not seen(tag))
+        pg.evaluate("()=>window.__arcAt(106,330)"); pg.wait_for_timeout(900)   # down to the lounge: on a low window the view follows you
         c.point(*spot("sofa"))
         chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
         c.point(*spot("sofa")); pg.wait_for_timeout(500)
@@ -1322,6 +1327,60 @@ def forest(pw, chk, device):
             chk("no meat at the grill by the dock", pg.get_by_role("button", name=re.compile("Boar ham|Rabbit leg")).count() == 0)
         c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
         chk("Map -> Forest takes you straight into the forest", wait_text_fn(pg, lambda: F()["room"], 8000), str(F()))
+    finally:
+        c.close()
+
+
+# the savanna (Sisi, 24 Dec 2026: "add a new world, inspired by Tanzania") -----------------
+def safari(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__safari()")
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__safariSpot('{k}')"))
+    at = lambda x, y: (pg.evaluate(f"()=>window.__safariAt({x},{y})"), pg.wait_for_timeout(500))
+    try:
+        c.enter(); c.home()
+        c.menu(); c.press(pg.locator(".wml", has_text="Safari"))
+        inside = wait_text_fn(pg, lambda: F()["room"], 20000)
+        chk("Map -> Safari: you are on the savanna", inside, str(F()))
+        if not inside: return
+        pg.wait_for_timeout(2500)
+        chk("every stop of every animal is on free ground", pg.evaluate("()=>window.__safariOpen()") == [], str(pg.evaluate("()=>window.__safariOpen()")))
+        ttl = pg.evaluate("""()=>{const a=document.getElementById('title'),b=document.querySelector('.svtitle'),st=e=>{const c=getComputedStyle(e);return [c.color,c.textShadow,c.fontFamily]},
+          sz=e=>[...e.querySelectorAll('.t1,.t2')].map(x=>[getComputedStyle(x).fontSize,getComputedStyle(x).paddingLeft].join());
+          return {name:a.querySelector('.t1').textContent,t1:b.querySelector('.t1').textContent,t2:b.querySelector('.t2').textContent,hidden:b.hidden,same:JSON.stringify([st(a),sz(a)])===JSON.stringify([st(b),sz(b)]),d:JSON.stringify([st(a),sz(a),st(b),sz(b)])}}""")
+        chk("the title is the garden's own: your name, Safari under it, same letters and shadow", ttl["t1"] == ttl["name"] and ttl["t1"].endswith("'s") and ttl["t2"] == "Safari" and not ttl["hidden"] and ttl["same"], str(ttl))
+        chk("the mountain is on the screen when you arrive", F()["view"]["ry"] > -66, str(F()["view"]))
+        chk("a phone shows the middle: lodge, fire and path without swiping sideways", not c.mobile or -F()["view"]["rx"] <= 246 and -F()["view"]["rx"] + F()["view"]["w"] >= 470, str(F()["view"]))
+        pg.evaluate("()=>window.__safariStill(1000)")   # the animals' clock stands still, so the test can aim
+        chk("one animal on land and one flamingo, no herds", sorted(b["k"] for b in F()["beasts"]) == ["buddy", "flamingo"], str(F()["beasts"]))
+        at(376, 236); c.point(*spot("buddy"))
+        chk(("tap" if c.mobile else "click") + " the little elephant: you ride it, like Mochi", wait_text_fn(pg, lambda: F()["on"], 8000), str(F()))
+        p0 = pg.evaluate("()=>window.__avPos()"); pg.keyboard.down("ArrowDown"); pg.wait_for_timeout(700); pg.keyboard.up("ArrowDown"); pg.wait_for_timeout(300)
+        p1 = pg.evaluate("()=>window.__avPos()")
+        chk("it walks with you", p1[1] > p0[1] + 20, f"{p0} {p1}")
+        view = F()["view"]; sc = pg.evaluate("()=>window.innerWidth") / view["w"]
+        c.point((view["rx"] + p1[0]) * sc, (view["ry"] + p1[1] - 14) * sc)
+        chk("tap it again: you get off and it stays there", wait_text_fn(pg, lambda: not F()["on"], 4000) and abs([b for b in F()["beasts"] if b["k"] == "buddy"][0]["y"] - p1[1]) < 6, str(F()))
+        at(360, 540); c.point(*spot("f1"))
+        chk("tap the flamingo: a photo slides out and you learn something", wait_text_fn(pg, lambda: F()["photo"] == "flamingo", 8000) and wait_text_fn(pg, lambda: "Pink" in (pg.locator("#bubbles").inner_text() or ""), 3000), str(F()))
+        at(360, 292); c.point(*spot("chair"))
+        chk("tap a chair: you sit down by the fire", wait_text_fn(pg, lambda: F()["seat"] == 1, 8000), str(F()["seat"]))
+        at(396, 216); c.point(*spot("hammock"))
+        chk("tap the hammock: you rest in it", wait_text_fn(pg, lambda: F()["seat"] == 6, 8000), str(F()["seat"]))
+        at(384, 716); c.point(*spot("jeep"))
+        chk("tap the jeep: you drive it", wait_text_fn(pg, lambda: F()["ride"], 8000), str(F()))
+        x0 = pg.evaluate("()=>window.__avPos()[0]"); j = spot("jeep"); c.point(j[0] + (70 if c.mobile else 110), j[1] + 14)
+        chk("it rolls where you tap", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__avPos()[0]") > x0 + 20, 6000), str(x0))
+        pg.wait_for_timeout(1500); c.point(*spot("jeep"))
+        chk("tap it again: you get out, it stays there", wait_text_fn(pg, lambda: not F()["ride"], 4000) and F()["jeep"]["x"] > x0 + 20, str(F()["jeep"]))
+        y = lambda: pg.evaluate("()=>window.__avPos()[1]")
+        at(300, 432); pg.keyboard.down("ArrowUp"); pg.wait_for_timeout(1200); pg.keyboard.up("ArrowUp"); shut = y()
+        at(360, 440); pg.keyboard.down("ArrowUp")
+        chk("the hedge is where the garden's is: closed, open at the gate", shut > 412 and wait_text_fn(pg, lambda: y() < 396, 4000), f"{shut} {y()}")
+        pg.keyboard.up("ArrowUp")
+        at(357, 756); pg.wait_for_timeout(600); pg.keyboard.down("ArrowDown")
+        chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 6000), str(F()))
+        pg.keyboard.up("ArrowDown")
     finally:
         c.close()
 
@@ -1961,6 +2020,8 @@ JOURNEYS = [
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     # ("P kitchen", kitchen, PHONE),
+    ("D safari", safari, DESKTOP),
+    ("P safari", safari, PHONE),
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
@@ -1994,7 +2055,7 @@ def signals(pw, chk, device):
         pl = lambda: pg.evaluate("()=>window.__plSent||[]")
         chk("after 5 seconds in the garden the place 'garden' is counted once for today", wait_text_fn(pg, lambda: "garden" in pl(), 15000) and pl().count("garden") == 1, str(pl()))
         pg.evaluate("()=>window.__scene('cafe')")
-        chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group"}, str(pl()))
+        chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group","safari"}, str(pl()))
         sent = set(fn())
         chk("only known step names are sent, nothing else", sent <= {"open","name","move","sow","harvest","deliver","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
     finally:

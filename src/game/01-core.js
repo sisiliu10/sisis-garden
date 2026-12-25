@@ -351,7 +351,7 @@ function zoomWhere(){return '';}
 function compactFarm(){
   return scene==='garden'&&av.y>600&&innerWidth>=320&&innerWidth<360&&innerHeight>=560&&realDpr()===2;
 }
-function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
+function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===7?'safari':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -456,7 +456,7 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:ARH+4,top:40,bot:64};   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
+function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?ARH+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};   /* at least twice as big, a low window scrolls */   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
   if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 /* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */
 let SAT=0,SAB=0;const edgeProbe=document.documentElement.classList.contains('edge')?document.createElement('div'):null;

@@ -10,7 +10,7 @@ document.body.appendChild(wmM);
 const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage'),wmBox=wmM.querySelector('#wmBox');
 let wmBase=null,wmBaseWin=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // how far each drawing is moved from the spot its art is written for: move a place here and its lights, paths' ends aside, come along
-const WM_OFF={garden:[23,-14],forest:[18,-20],cafe:[132,53],arcade:[70,10],peaks:[33,-3]};
+const WM_OFF={garden:[23,-14],forest:[18,-20],cafe:[132,53],arcade:[70,10],safari:[139,97],peaks:[33,-3]};
 function wmAt(k,fn){const o=WM_OFF[k];X.save();X.translate(o[0],o[1]);fn();X.restore();}
 // x: the middle of the name sign, y: its top edge, just under the place (so a sign that is taller on a phone never covers it); at: the drawn place a tap on the map goes to
 const WM_PLACES=[
@@ -21,6 +21,7 @@ const WM_PLACES=[
   {k:'forest',n:'Forest',x:49,y:94,at:[49,71],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Puck',x:149,y:77,at:[149,63],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
   /* the two islands are out; before one comes back it needs a new spot on the narrower map */
+  {k:'safari',n:'Safari',x:160,y:131,at:[160,111],go:()=>goScene('safari')},   // the savanna in the south east (Sisi, 24 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island')&&!(BURGER_OFF&&p.k==='burger'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[104,43],[112,46],[122,44],[134,42]],[[150,40],[158,36],[170,30]]],WM_LAKE={x:142,y:41,rx:11,ry:5};
@@ -43,6 +44,15 @@ function wmIsle(x,y,f){if(ISLE_OFF)return false;const dx=x-210,dy=y-58,a=Math.at
 function wmSegD(x,y,[x0,y0],[x1,y1]){const dx=x1-x0,dy=y1-y0,k=clamp(((x-x0)*dx+(y-y0)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(x-x0-dx*k,y-y0-dy*k);}
 function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L.ry+m))**2<1)return true;
   return WM_RIVER.some(p=>p.some((q,i)=>i<p.length-1&&wmSegD(x,y,q,p[i+1])<m));}
+/* the savanna: a golden patch of land with an umbrella acacia, a cream tent, an elephant at a little pool; 42 x 28 */
+function wmSafari(r,win){const G='#dfa868',L='#f2d16b';
+  for(let y=0;y<28;y++)for(let x=0;x<42;x++){const u=(x-20.5)/21,v=(y-14)/14,d=Math.hypot(u,v)*(1+.05*Math.sin(Math.atan2(v,u)*5+1));if(d<1)R(x,y,1,1,d>.9?'#caa476':G);}
+  R(12,5,9,1,L);R(9,6,8,1,L);R(28,13,8,1,L);R(26,14,7,1,L);R(9,24,10,1,L);R(13,25,9,1,L);   /* a few light strokes of grass */
+  /* the pool */ell(31,20,6,3,'#a06c48');ell(31,20,5,2,'#8fa0d6');R(29,19,3,1,'#f7d3b5');
+  /* the acacia */R(9,16,2,7,'#6b4430');R(6,13,1,2,'#6b4430');R(7,14,1,2,'#6b4430');R(8,15,1,2,'#6b4430');R(13,13,1,2,'#6b4430');R(12,14,1,2,'#6b4430');R(11,15,1,2,'#6b4430');
+  R(3,11,14,2,'#1f5a2e');R(2,10,16,2,'#4a7a32');R(3,8,14,2,'#82b05a');R(5,7,10,1,'#82b05a');R(5,8,6,1,L);R(6,7,4,1,L);
+  /* the tent */R(20,9,13,6,'#f6ead2');R(31,9,2,6,'#d9c4a3');R(25,11,3,4,'#5a3420');R(26,11,1,1,'#ffd23f');for(let i=0;i<5;i++)R(19+i,8-i,15-2*i,1,i?'#fffdf7':'#cf7652');R(19,15,15,1,'#8a5a36');
+  /* the elephant */R(18,18,6,4,'#9f9ca2');R(23,17,3,3,'#9f9ca2');R(18,22,2,2,'#9f9ca2');R(22,22,2,2,'#9f9ca2');R(26,19,1,4,'#9f9ca2');R(19,18,4,1,'#cfd6da');R(23,18,1,2,'#cfd6da');R(25,18,1,1,'#2a2430');}
 function wmBuild(){
   const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42),win=winterOn();wmBaseWin=win;
   try{
@@ -71,7 +81,7 @@ function wmBuild(){
     [[L.x-10,L.y+3],[L.x-8,L.y-4],[L.x+9,L.y+4],[L.x+6,L.y-5]].forEach(([x,y])=>{R(x,y-2,1,3,'#2f7a3a');R(x+1,y-1,1,2,'#3f9a44');});
     // little groups of trees where no place stands
     const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');if(win){R(x-2,y-2,3,1,'#fffdf7');R(x+1,y-2,1,1,'#dfe6ee');R(x-3,y-1,1,1,'#fffdf7');}else R(x-1,y-2,2,1,'#7cd05e');};   /* December: snow on the crown's top edge */
-    [[123,22],[131,28],[52,38],[45,43],[157,106],[165,103],[161,114],[170,111],[153,119],[41,116],[49,121],[45,126],[62,129],[70,126]].forEach(([x,y])=>tree(x,y));   /* a few small groups, back to front, clear of the places, signs and paths */
+    [[123,22],[131,28],[52,38],[45,43],[41,116],[49,121],[45,126],[62,129],[70,126]].forEach(([x,y])=>tree(x,y));   /* a few small groups, back to front, clear of the places, signs and paths */
     // the forest on the west coast (Sisi, 7 Dec 2026: clear to see, calm, not messy): one fir drawn by hand, light from the
     // left, repeated in tidy staggered rows inside a soft oval, back rows first, on a plain dark floor
     const inWood=(x,y)=>x<50&&((x-31)/18)**2+((y-91)/25)**2<1;
@@ -88,7 +98,7 @@ function wmBuild(){
     [[58,122],[156,104],[44,38],[128,28]].forEach(([cx,cy],k)=>{for(let i=0;i<7;i++){const x=cx+Math.round((r()-.5)*10),y=cy+Math.round((r()-.5)*6);
       if(!win&&wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});   /* no flowers in the snow */
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
-    path([[124,71],[175,71]]);path([[89,86],[89,128],[100,128]]);path([[76,71],[68,71]]);   // the garden's east gate to the café and the jetty, its south gate to the arcade's square, its west gate to the forest
+    wmAt('safari',()=>wmSafari(r,win));path([[150,71],[150,84],[160,90],[160,101]]);path([[124,71],[175,71]]);path([[89,86],[89,128],[100,128]]);path([[76,71],[68,71]]);   // the garden's east gate to the café and the jetty, its south gate to the arcade's square, its west gate to the forest
     // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
     // fountain in the middle, flower beds, a little pond with a jetty, a tree and the alpaca
     wmAt('garden',()=>{
@@ -213,10 +223,10 @@ function wmLayout(){
   wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
     const w=el.offsetWidth;el.style.left=Math.round(p.k==='burger'?Math.min(p.x*wmScale-w/2, WM_W*wmScale-w-4):p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.y*wmScale)+'px';});}
-function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
+function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='safari')return livePeers().filter(p=>p.scene==='house'&&p.hr===7).length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
-  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='house'&&hroom===5?'cafe':scene==='garden'||scene==='house'?'garden':'';
+  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='house'&&hroom===5?'cafe':scene==='house'&&hroom===7?'safari':scene==='garden'||scene==='house'?'garden':'';
   WM_PLACES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
     const n=document.createElement('span');n.className='wn';n.textContent=p.n;b.appendChild(n);
     if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}

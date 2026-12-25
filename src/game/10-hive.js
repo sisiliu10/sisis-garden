@@ -139,31 +139,6 @@ const HIVE={
   },
 };
 
-/* ---------- the cabinet: a honey-coloured upright with a honeycomb marquee, bottom right beside the photo booth ---------- */
-const HV_CAB={x:130,y:340};
-function drawHiveCab(t,live){const x0=HV_CAB.x,yb=HV_CAB.y,y0=yb-52,col='#ffd23f',b='#dfa868',sd='#c99b5c';
-  glow(x0+12,yb,15,3);
-  R(x0+1,y0,22,1,'#0a0816');R(x0-1,y0+1,26,yb-y0-1,'#0a0816');R(x0+2,y0+1,20,1,b);R(x0,y0+2,24,yb-y0-3,b);R(x0+21,y0+2,3,yb-y0-3,sd);
-  // the marquee: honeycomb and a little bee
-  R(x0+1,y0+3,22,9,'#3b2a22');
-  for(let i=0;i<5;i++)for(let j=0;j<2;j++){const hx=x0+2+i*4+(j%2)*2,hy=y0+4+j*4;R(hx,hy,3,3,'#f2a03a');R(hx+1,hy+1,1,1,'#ffd23f');}
-  {const by=y0+5+Math.round(Math.sin(t*3)),bx=x0+9+Math.round(Math.sin(t*1.3)*3);R(bx,by,4,3,col);R(bx+1,by,1,3,'#2a2430');R(bx+3,by,1,3,'#2a2430');R(bx+1,by-1,2,1,'#fffdf7');}
-  R(x0+1,y0+12,22,1,col);
-  // the screen: a tiny maze with the bee on its way round
-  R(x0+2,y0+14,20,16,'#0a0816');
-  {const sx=x0+3,sy=y0+15,P=(a,c,w,h,cl)=>R(sx+a,sy+c,w,h,cl);P(0,0,18,14,'#8fd17c');
-    P(0,0,18,1,'#2f7a3a');P(0,13,18,1,'#2f7a3a');P(0,0,1,14,'#2f7a3a');P(17,0,1,14,'#2f7a3a');P(4,4,4,2,'#2f7a3a');P(10,4,4,2,'#2f7a3a');P(4,8,10,2,'#2f7a3a');
-    for(let i=0;i<6;i++)P(2+i*3,2,1,1,'#ffd23f');for(let i=0;i<5;i++)P(3+i*3,11,1,1,'#ffd23f');P(15,7,2,2,'#ff5fa8');
-    const L=[[1,1],[15,1],[15,11],[1,11]],k=(t*.6)%4,i=Math.floor(k),f=k-i,a=L[i],c=L[(i+1)%4],qx=Math.round(a[0]+(c[0]-a[0])*f),qy=Math.round(a[1]+(c[1]-a[1])*f);
-    P(qx,qy,2,2,'#ffd23f');P(qx+1,qy,1,1,'#2a2430');
-    const m=(k+2)%4,mi=Math.floor(m),mf=m-mi,ma=L[mi],mc=L[(mi+1)%4];P(Math.round(ma[0]+(mc[0]-ma[0])*mf),Math.round(ma[1]+(mc[1]-ma[1])*mf),2,2,'#d9483b');
-    X.globalAlpha=.12;for(let i=1;i<14;i+=2)P(0,i,18,1,'#000000');X.globalAlpha=1;}
-  // the control panel, then the coin door
-  R(x0-1,y0+31,26,6,'#8a5a36');R(x0-1,y0+31,26,1,col);R(x0+6,y0+29,1,4,'#2a2430');R(x0+5,y0+28,3,2,'#e8506c');R(x0+13,y0+33,2,1,'#ff5fa8');R(x0+17,y0+33,2,1,'#4fd8ff');
-  R(x0+7,y0+40,10,8,'#6b4430');R(x0+9,y0+42,1,3,'#ffd23f');R(x0+14,y0+42,1,3,'#ffd23f');R(x0,yb-4,24,3,'#8a5a36');
-  X.globalAlpha=.85;R(x0,y0+2,1,yb-y0-3,col);X.globalAlpha=1;liveDot(x0+19,y0+4,t,live);
-}
-
 /* ---------- into the arcade ---------- */
 ARC.hive={n:'Honey Maze',s:'Gather pollen, dodge wasps'};
 ARC_GAMES.hive=HIVE;
@@ -173,10 +148,6 @@ GART.hive=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48
   for(let i=0;i<7;i++)r(5+i*6,4,2,2,'#ffd23f');for(let i=0;i<6;i++)r(8+i*6,24,2,2,'#ffd23f');r(41,13,4,4,'#ff5fa8');r(42,14,2,2,'#ffd23f');
   r(20,12,8,5,'#ffd23f');r(22,12,2,5,'#2a2430');r(25,12,2,5,'#2a2430');r(27,14,1,2,'#2a2430');r(21,9,4,3,'#eef3f2');
   r(4,13,6,3,'#d9483b');r(6,13,1,3,'#2a2430');r(4,14,1,1,'#d9483b');r(6,11,3,2,'#eef3f2');};
-AR_M.push({k:'hive',d:HV_CAB.y,spot:[HV_CAB.x+12,HV_CAB.y-28],stand:[HV_CAB.x+12,HV_CAB.y+10],box:[HV_CAB.x-2,HV_CAB.y-54,HV_CAB.x+26,HV_CAB.y+2],draw:drawHiveCab});
-AOBJ.splice(AOBJ.length-1,0,(m=>({g:m.k,hl:t=>m.draw(t,false),x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box}))(AR_M[AR_M.length-1]));
-ACOL.push([HV_CAB.x-2,HV_CAB.y-20,HV_CAB.x+26,HV_CAB.y+1]);
-for(let i=AR_STOPS.length-1;i>=0;i--)if(arcadeBlocked(AR_STOPS[i][0],AR_STOPS[i][1]))AR_STOPS.splice(i,1);   // no stop inside the new cabinet
 
 // automated checks
 window.__hive=()=>({open:arcK==='hive',st:arcState,lv:HIVE.lv,lives:HIVE.lives,dots:HIVE.dots?HIVE.dots.size:0,bee:HIVE.bee?[HIVE.bee.c,HIVE.bee.r]:null,nectar:HIVE.nectar>0});
