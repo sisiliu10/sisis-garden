@@ -9,6 +9,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "same for rain catch" (ganzer Bildschirm, mehr Spaß). Neu gebaut mit dem Vollbild von Bee Flight: der eigene Avatar trägt einen Glaseimer, man sieht das Wasser steigen.
 - Neu: Tropfen fallen in Figuren (Schlange, Treppe, Turm), Serien zählen doppelt und dreifach, voller Eimer = Sonne, Regenbogen und sechs Sekunden bunte Tropfen, ein Teil der Wiese blüht auf, ein Herz kommt zurück. Grimmige Hagelkörner weicht man aus. Danach kommt der nächste Schauer in einer neuen Tageszeit und schneller. Am Ende landet der Eimer auf dem Kopf.
 - Annahmen: alte Rekorde bleiben stehen (die neuen Punkte fallen höher aus), Münzen wie bisher höchstens 30 am Tag aus der Arcade.
+## 25 Dec 2026, 11:35: Koi-Teich im Chinese Courtyard
+- Sisi hat aus fünf Teich-Entwürfen den Koi-Teich gewählt, "bitte bei Chinese courtyard garden". Dort jetzt türkises Wasser, schmales Sandufer statt grauer Steine, drei Seerosen und fünf Koi, die langsam ihre Runden schwimmen; beim Angeln kommt einer zum Schwimmer.
+- Annahme: Der Teich im normalen Garten und in den anderen Stilen bleibt, wie er ist. Steg, Laternen, Größe und Angeln unverändert.
+
+## 25 Dec 2026, a nicer little elephant (Safari style)
+- Sisi: "Kannst du Elefanten nicer gestalten". Redrawn round (`svBuddy`, colours `SV_EL`): big head and ear, curled trunk, toes, cloth with a gold hem, outline like the other Safari things; walking, asleep and ridden. You sit on the cloth behind the ear.
 
 ## 25 Dec 2026, vormittags: Bee Flight auf dem ganzen Bildschirm
 - Sisi: "Pls improve this game. I want this to stretch the whole screen first of all". Das Spiel füllt jetzt Handy und Computer bis an alle Kanten, kein Kasten mehr. Alles neu gemalt: Biene, fünf Blumen, hängende Blüten, Blätterdach, Hügel mit Häuschen.
