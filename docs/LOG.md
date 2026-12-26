@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Überall gleich laufen und springen
+- Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
+- Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.
+- Annahmen: Im Wald bleibt man auf Brücke und Weg, Anschleichen und Finger-ruhen-lassen bleiben Laufen; auf Mochi und dem Traktor ändert sich nichts.
+
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
 - 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.

@@ -1739,6 +1739,7 @@ def forest(pw, chk, device):
             pg.wait_for_timeout(1200)
             c.point(*spot("grill")); pg.wait_for_timeout(1500)
             chk("no meat at the grill by the dock", pg.get_by_role("button", name=re.compile("Boar ham|Rabbit leg")).count() == 0)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)   # you are at the grill at once: its window is open
         c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
         chk("Map -> Forest takes you straight into the forest", wait_text_fn(pg, lambda: F()["room"], 8000), str(F()))
     finally:
@@ -3149,6 +3150,7 @@ def cafe_seats(pw, chk, device):
                 chk("tapping your own seat opens the menu", pg.evaluate("()=>!!document.querySelector('.show#cfmM, #cfmM.show')"), "menu not open")
                 pg.keyboard.press("Escape"); pg.evaluate("()=>{const m=document.getElementById('cfmM');m&&m.classList.remove('show');}")
                 c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); pg.wait_for_timeout(700)
+                pg.evaluate("()=>{const m=document.getElementById('cfmM');m&&m.classList.remove('show');}")   # one jump and you are there: the card is open already
             chk("and get up again", pg.evaluate("()=>window.__cafe().seat") is None)
     finally:
         c.close()
@@ -5512,7 +5514,7 @@ def leap_over(pw, chk, device):
         l, n = tap(80, 600); chk("from the jetty a leap back to the bank", n == 1 and near(l, 80, 600), str((l, n)))
         put(92, 430); l, n = tap(92, 370); chk("a tap behind the hedge: over it in one leap", n == 1 and near(l, 92, 370), str((l, n)))
         put(60, 460); l, n = tap(60, 410); chk("a tap into the hedge means its other side", n == 1 and l["y"] < 400, str((l, n)))
-        put(120, 380); l, n = tap(122, 455); chk("through the gate you just walk", n == 0 and near(l, 122, 455), str((l, n)))
+        put(120, 380); l, n = tap(122, 455); chk("a tap behind the gate: you get there", near(l, 122, 455), str((l, n)))
         if not c.mobile:
             l, n = push(120, 600, "ArrowUp"); chk("keys: walking on against the water leaps onto the jetty", n == 1 and l["dock"], str((l, n)))
             l, n = push(120, 545, "ArrowDown", 1000); chk("keys: and from its end to the other bank", n == 1 and l["y"] > 580, str((l, n)))
@@ -5556,3 +5558,42 @@ def new_year(pw, chk, device):
 
 
 JOURNEYS += [("D new year", new_year, DESKTOP), ("P new year", new_year, PHONE)]
+
+
+# ---------- one way of moving everywhere (Sisi, 26 Dec 2026): near = walk, far = one jump, double tap and space jump, in every place ----------
+def jump_everywhere(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    L = lambda: pg.evaluate("()=>window.__leap()")
+    AT = {"garden": "p=>window.__garden(...p)", "house0": "p=>window.__room(...p)", "house4": "p=>window.__forestAt(...p)"}
+    def go(x, y, twice=False, ms=6000):
+        w = L()["at"]; n = L()["n"]; p = pg.evaluate(AT.get(w, "p=>window.__placeAt(...p)"), [x, y]); c.point(*p)
+        if twice: c.point(*p)
+        pg.wait_for_timeout(120); wait_text_fn(pg, lambda: not L()["go"] and not L()["on"], ms); l = L(); return l, l["n"] - n
+    near = lambda l, x, y: abs(l["x"] - x) < 5 and abs(l["y"] - y) < 5
+    def place(name, put, a, far, close):
+        """a = where you start, far and close = free spots"""
+        pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*close)
+        chk(f"{name}: a tap close by walks", n == 0 and near(l, *close), str((l, n)))
+        pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*far)
+        chk(f"{name}: a tap far away jumps", n >= 1 and near(l, *far), str((l, n)))
+        pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*close, twice=True)
+        chk(f"{name}: a double tap close by jumps", n == 1 and near(l, *close), str((l, n)))
+        if not c.mobile:
+            pg.evaluate(put, a); pg.wait_for_timeout(500); n = L()["n"]; pg.evaluate("()=>{document.activeElement&&document.activeElement.blur();window.__pk=0;const f=()=>{window.__pk=Math.max(window.__pk,window.__leap().up);window.__pkOn&&requestAnimationFrame(f)};window.__pkOn=1;f()}")
+            pg.keyboard.press("Space"); pg.wait_for_timeout(600); l = L(); pk = pg.evaluate("()=>{window.__pkOn=0;return window.__pk}")
+            chk(f"{name}: space jumps on the spot", l["n"] - n == 1 and near(l, *a) and (pk > 8 or name == "garden"), str((l, n, pk)))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins();window.__forestCalm(true)}")
+        av = "p=>window.__avAt(...p)"
+        place("garden", av, [120, 385], [190, 300], [146, 385])
+        for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [48, 296], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
+            pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
+            if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([66, 150], [66, 75], [84, 158])]
+            place(name, "p=>window.__placePut(...p)", a, far, close)
+            pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D jump everywhere", jump_everywhere, DESKTOP), ("P jump everywhere", jump_everywhere, PHONE)]

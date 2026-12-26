@@ -1,4 +1,4 @@
-/*f15588f14d*/
+/*5378618294*/
 
 
 
@@ -182,7 +182,7 @@ const ok=(x,y)=>!blk(x,y)&&!blk(x-2,y)&&!blk(x+2,y)&&!blk(x,y-2)&&!blk(x,y+2);
 const clear=(ax,ay,bx,by,f)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!f(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
 
 const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=walk==='run'||!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>150);wdMark=walk?null:{x:lx,y:ly};
-const step=k=>{const [x,y]=pts[k];av.run=rn;av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};step(0);};
+const step=k=>{const [x,y]=pts[k];av.run=rn;av.target={x,y,wk:!!walk,onArrive:k===pts.length-1?cb:()=>step(k+1)};};step(0);};
 if(clear(av.x,av.y,tx,ty,(x,y)=>!blk(x,y))){go([[tx,ty]]);return;}
 const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false,end=ti+tj*nx,best=1e9;
 for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx,far=Math.hypot(i-ti,j-tj);if(far<best){best=far;end=c;}
@@ -328,11 +328,11 @@ const sg=WD_SIGNS.find(o=>Math.abs(lx-o.x)<14&&ly>o.y-25&&ly<o.y+6);if(sg){av.ru
 wdGo(...wdNear(lx,ly));
 }
 
-function forestAct(){
+function forestAct(space){
 if(wdSw)return;
 if(houseNear&&houseNear.act){houseNear.act();return;}
 const a=wdAnimals.filter(q=>!q.gone).sort((p,q)=>Math.hypot(p.x-av.x,p.y-av.y)-Math.hypot(q.x-av.x,q.y-av.y))[0];
-if(a)wdAim(a);
+if(a&&(!space||Math.hypot(a.x-av.x,a.y-av.y)<110))wdAim(a);else if(space)jumpKey();
 }
 function forestUpdate(dt,t){
 wdSteerTick(dt);
@@ -846,7 +846,7 @@ function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=n
 const x=Math.round(wdMark.x),y=Math.round(wdMark.y),k=3+(Math.floor(t*4)%2);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const cx=x+a*(k+2),cy=y+b*k;R(a<0?cx:cx-1,cy,2,1,'#f6ead2');R(cx,b<0?cy:cy-1,1,2,'#f6ead2');});}
 
 let wdOutA=null,wdOutB=null,wdOutC=null,wdOutM=null;
-function wdOutline(o,ride){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
+function wdOutline(o,ride){if(av.kh>0||wdSw||av.hop)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
 const T=w.T.filter(q=>q.y>av.y&&q.k!=='stump'&&q.y-WD_KIND[q.k].up(q.h)-6<ay&&Math.abs(q.x-ax)<WD_KIND[q.k].hw(q.h)+16);if(!T.length&&ay<WD_H-90)return;
 if(!wdOutA)[wdOutA,wdOutB,wdOutC]=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=CW0;c.height=CH0;return c.getContext('2d');});
 const [A,B,C]=[wdOutA,wdOutB,wdOutC],clr=c=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW0,CH0);};[A,B,C].forEach(clr);

@@ -1,4 +1,4 @@
-/*f94756d260*/
+/*4202e1e77a*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -219,7 +219,7 @@ if(e.key==='Escape'&&chatOpen()){closeChat();return;}
 const k=e.key.toLowerCase();
 if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
 if(k==='e'||k===' '){
-if(scene==='house'){if(hroom===4)forestAct();else if(houseNear)houseNear.act();e.preventDefault();}
+if(scene==='house'){if(hroom===4){if(!(k===' '&&e.repeat))forestAct(k===' ');}else if(houseNear)houseNear.act();else if(k===' '&&!e.repeat)jumpKey();e.preventDefault();}
 else if(scene==='island'){isleAct();e.preventDefault();}
 else if(scene==='thought'){gxAct();e.preventDefault();}
 else if(scene==='group'){grpAct();e.preventDefault();}
@@ -228,6 +228,7 @@ else if(atSpot()){castLine();e.preventDefault();}
 else if(leapKey())e.preventDefault();
 else if(active&&!editing){logPlant=active;submitLog();e.preventDefault();}
 else if(promptEl.dataset.on){goToDoor();e.preventDefault();}
+else if(k===' '){e.preventDefault();if(!e.repeat)jumpKey();}
 }
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -238,7 +239,7 @@ let lastTap={t:0,x:0,y:0};
 
 let tapBuf=null;
 const tapBusy=()=>!!(slide||fling||av.hop&&av.hop.leap||(scene==='house'&&hroom===4&&typeof wdSw!=='undefined'&&wdSw));
-function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
+function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y+(scene==='garden'?b.cam-camR:RY-b.ry)*S,button:0,buffered:true});}
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 
@@ -253,7 +254,8 @@ if(voy||pth)return;
 if(!lvGestBox.hidden){lvGestHide();return;}
 if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}
 if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
-tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
+if(av.hop&&av.hop.go&&performance.now()-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40)return;
+tapBuf={x:e.clientX,y:e.clientY,cam:camR,ry:RY,at:performance.now(),where:placeKey()};return;}
 pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
 if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
 if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -266,7 +268,7 @@ if(fireSeat<2&&onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){f
 if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
 if(onSeesaw(lx0,ly0)){wsPush();return;}if(!pp0){wsStandUp({x:lx0,y:ly0});return;}}
 if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
-{const now=performance.now(),dbl=!e.buffered&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=dbl;}
+{const now=performance.now(),dbl=!e.buffered&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=av.dbl=dbl;}
 if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();
 if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
 if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
@@ -332,7 +334,7 @@ gGo(120,ty>=416?424:394);return;
 
 if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
 if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
-if(!blocked(tx,ty)){startHop(tx,ty);return;}}
+if(!blocked(tx,ty)){jumpTo(tx,ty);return;}}
 if((ly>600||av.y>600)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
 av.target={x:tx,y:ty};}
 }

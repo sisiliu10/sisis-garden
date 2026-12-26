@@ -1,4 +1,4 @@
-/*382004e7c4*/
+/*ab2853fd55*/
 
 
 
@@ -51,7 +51,7 @@ roomGo(treeBlocked,[[106,120],[60,120],[150,120],[106,170]],clamp(lx,9,RW-9),cla
 }
 function treeUpdate(dt,t){
 if(av.y>RH+1){exitTree();return;}
-if(tLie){if(av.moving||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
+if(tLie){if(av.moving||av.hop||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
 houseNear=null;let bd=1e9;
 for(const o of TH_OBJ){if(o.shelf)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
 thWig=Math.max(0,thWig-dt);
