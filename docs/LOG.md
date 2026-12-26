@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, late evening: a smooch for the kiss, "nänänä" for the water balloon
+- Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen", and for the balloon "haha hab dich abgeworfen, nänänä". Before, the kiss was one very quiet 70 ms beep.
+- Both made live in `10-love.js`: the smooch (mm, suck, pop on the peck, ah) and the playground tune so-mi-la-so-mi after the splash, once per volley. Thrower and target / both kissers hear it. Snowballs in the winter style tease too (assumption).
+- Checked by picture of the sound and level, not by ear; Sisi gets a clip to listen to.
+
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
 - 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.

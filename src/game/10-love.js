@@ -71,5 +71,42 @@ function loveHeartsOf(L,e){const D=LOVE_D[L.k],bx=Math.round(L.bx),by=Math.round
     const f=.5+.5*(1-Math.pow(1-Math.min(1,q/.4),3)),c=['#e8506c','#ff8fa6','#f4a7b9'][i%3];
     loveSmall(Math.round(cx+Math.cos(a)*r*f)-2,Math.round(cy+Math.sin(a)*r*f-q*5)-2,c,ty||q>life-.15);});
 }
+/* ---------- the sound of the kiss (Sisi, 26 Dec 2026: "so ein niedliches Knutschgeräusch") ----------
+   mm (lips shut, a small hum going up), a squeaky suck, the pop when the lips come off, a tiny happy "ah".
+   The pop comes KISS_POP after the start and falls on the peck, when the cheek blushes and the hearts fly. */
+const KISS_POP=.24,KISS_AT=.5;
+function kissSound(c,out,t){
+  const osc=(type,f,at,dur,vol,att,thru)=>{const o=c.createOscillator(),g2=c.createGain(),a=t+at;o.type=type;o.frequency.setValueAtTime(f[0],a);
+    for(let i=1;i<f.length;i++)o.frequency.exponentialRampToValueAtTime(f[i],a+dur*i/(f.length-1));
+    g2.gain.setValueAtTime(.0001,a);g2.gain.exponentialRampToValueAtTime(vol,a+att);g2.gain.exponentialRampToValueAtTime(.0004,a+dur);
+    o.connect(g2);if(thru){g2.connect(thru);thru.connect(out);}else g2.connect(out);o.start(a);o.stop(a+dur+.02);};
+  const filt=(type,f1,f2,q,at,dur)=>{const f=c.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f1,t+at);f.frequency.exponentialRampToValueAtTime(f2,t+at+dur);return f;};
+  const hiss=(f1,f2,q,at,dur,vol,att)=>{const n=Math.ceil(c.sampleRate*(dur+.02)),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    const s=c.createBufferSource(),g2=c.createGain(),f=filt('bandpass',f1,f2,q,at,dur),a=t+at;s.buffer=b;
+    g2.gain.setValueAtTime(.0001,a);g2.gain.exponentialRampToValueAtTime(vol,a+att);g2.gain.exponentialRampToValueAtTime(.0004,a+dur);s.connect(f);f.connect(g2);g2.connect(out);s.start(a);s.stop(a+dur+.02);};
+  const P=KISS_POP;
+  osc('triangle',[290,360],0,.17,.07,.05,filt('lowpass',500,700,1,0,.17));
+  hiss(1300,3400,5,P-.12,.125,.5,.07);osc('sine',[850,1750],P-.11,.115,.1,.06);
+  osc('sine',[480,1500],P,.06,.24,.004);hiss(2600,1500,1.2,P,.03,.22,.003);
+  osc('triangle',[760,900,620],P+.035,.2,.09,.03,filt('lowpass',2600,900,1,P+.035,.2));
+}
+function kissPlay(){const c=crCtx();if(!c)return;loveHeard++;kissSound(c,c.destination,c.currentTime+Math.max(.01,KISS_AT-KISS_POP));}   /* called when the kiss starts */
+let loveHeard=0;
+/* ---------- "nänänä-nänää", got you! (Sisi, 26 Dec 2026, when a water balloon hits) ----------
+   the tune every playground knows (so mi la so mi), sung by a small cheeky nose: each note opens from "n" to "ä" */
+const TEASE=[[784,.17],[659,.17],[880,.13],[784,.15],[659,.36]];
+function teaseSound(c,out,t){
+  let a=t;TEASE.forEach(([f,d],i)=>{const o=c.createOscillator(),v=c.createOscillator(),vd=c.createGain(),e=c.createGain(),last=i===TEASE.length-1;
+    o.type='sawtooth';o.frequency.setValueAtTime(f*.94,a);o.frequency.exponentialRampToValueAtTime(f,a+.035);if(last)o.frequency.exponentialRampToValueAtTime(f*.9,a+d);
+    v.frequency.value=last?8:6;vd.gain.value=last?16:5;v.connect(vd);vd.connect(o.frequency);
+    e.gain.setValueAtTime(.0001,a);e.gain.exponentialRampToValueAtTime(.12,a+.03);e.gain.setValueAtTime(.12,a+d*.6);e.gain.exponentialRampToValueAtTime(.0004,a+d*.97);
+    [[420,1150,3,1],[1500,2300,6,.7]].forEach(([f1,f2,q,g])=>{const b=c.createBiquadFilter(),bg=c.createGain();b.type='bandpass';b.Q.value=q;bg.gain.value=g;
+      b.frequency.setValueAtTime(f1,a);b.frequency.exponentialRampToValueAtTime(f2,a+.06);o.connect(b);b.connect(bg);bg.connect(e);});
+    e.connect(out);o.start(a);v.start(a);o.stop(a+d);v.stop(a+d);a+=d;});
+}
+let teased=0,teaseT=-9;
+function teasePlay(){const c=crCtx();if(!c||c.currentTime-teaseT<1.3)return;teaseT=c.currentTime;teased++;teaseSound(c,c.destination,c.currentTime+.22);}   /* after the splash; a volley sings it once */
+window.__teaseSound=teaseSound;window.__teases=()=>teased;   // tests
+window.__kissSound=kissSound;window.__kisses=()=>loveHeard;   // tests
 window.__loveDo=k=>{const p=livePeers()[0];if(p)goAct(k,p.id);return !!p;};
 window.__love=()=>loveNow.map(L=>({k:L.k,a:L.a,b:L.b,on:L.on,e:(performance.now()-L.t0)/1000}));   // tests

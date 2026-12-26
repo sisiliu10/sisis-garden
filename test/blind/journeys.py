@@ -2440,7 +2440,10 @@ def hug_kiss(pw, chk, device):
             chk(f"{k}: André is there", wait_text_fn(A, lambda: A.evaluate("(k)=>window.__loveDo(k)", k), 8000))
             both = lambda: all((l or {}).get("k") == k and l["on"] for l in (L(A), L(B)))
             chk(f"{k}: the two of them really do it, on both screens", wait_text_fn(A, both, 6000), str([L(A), L(B)]))
+            chk(f"{k}: " + ("a smooch on both screens" if k == "kiss" else "no smooch"), [q.evaluate("()=>window.__kisses()") for q in (A, B)] == [int(k == "kiss")] * 2, str([q.evaluate("()=>[window.__kisses(),window.__music().sound]") for q in (A, B)]))
             chk(f"{k}: then they stand as before", wait_text_fn(A, lambda: not L(A) and not L(B), 6000), str([L(A), L(B)]))
+        chk("the balloon flies", A.evaluate("()=>window.__loveDo('balloon')"))
+        chk("it hits: a teasing tune on both screens, once", wait_text_fn(A, lambda: [q.evaluate("()=>window.__teases()") for q in (A, B)] == [1, 1], 6000), str([q.evaluate("()=>window.__teases()") for q in (A, B)]))
     finally:
         a.close()
 

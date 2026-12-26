@@ -1,4 +1,4 @@
-/*816c3c73f8*/
+/*b8bb7aa68e*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -67,6 +67,7 @@ if(k==='hug'&&(fromMe||toMe))buzzBeat('heart');
 else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
 if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
 if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',snow,sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{
+if(fromMe||toMe)try{teasePlay();}catch(e){}
 if(snow){
 for(let i=0;i<24;i++){
 const a=i*Math.PI/12,v=12+Math.random()*27;
@@ -77,7 +78,7 @@ Sfx.hop(.45);return;
 splash(bx,by-14,22,.7,false);
 if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
 if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);else if(toId&&fromMe&&scene==='garden'){const P=flingPath(bx,by,ax);P.n=-1;ghFlStart(toId,P,true);}return;}
-if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))setTimeout(()=>{try{crSfx.smack(true);}catch(e){}},500);
+if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))try{kissPlay();}catch(e){}
 loveStart(k,fromMe?null:actFromId||undefined,toMe?null:toId||undefined,ax,ay,bx,by);}
 else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
 if(toMe)startKnock(ax,ay);}
