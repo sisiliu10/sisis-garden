@@ -147,7 +147,7 @@ login: Supabase. Email: Resend.
   vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
 - Plants you sow (`10-flora.js`): the tulip button at the bottom beside the map (`#bPlant`, own garden only; Sisi, 24 Dec 2026: "zu versteckt oben",
-  so no Plant in "+ Add"; the vegetable bed is only for food) opens "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins). You choose the
+  so no Plant in "+ Add"; the vegetable bed is only for food) opens the same low tray as the vegetables (`vgTrayBox`, `vgTrayBtn`, `vgTrayShow`; Sisi, 26 Dec 2026) (FLORA, 10 min to 24 h, 2-40 coins). You choose the
   spot (Sisi, same evening): the plant hovers over the meadow (`flPut`), tap or drag it to where it grows (nearest free spot in
   `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; a grown one stays when tapped, you walk over; only its shovel bubble (`flDig`, 5 s) takes it out (Sisi, 24 Dec 2026: plants vanished);
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
@@ -164,13 +164,14 @@ login: Supabase. Email: Resend.
   Harvest swipe (Sisi, 25 Dec 2026: "schneller ernten"): a sideways swipe starting on a ripe plot harvests every ripe plot it crosses, at once (`vgSwipePick`, `travelTouch.rip`); up/down first still scrolls.
   Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
   empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
-  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds" and shows
+  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed tray shows
   prices for all of them, no picture of the beds (Sisi, 24 Dec 2026: out); one tap on a seed
   sows them all. Closing the card lets go. No switch, no held seed, no whole-bed tag. Journey "veg swipe".
   Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
-  Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
-  time and price on one line under it, no boxes or windows;
-  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
+  Seed tray (Sisi, 26 Dec 2026, her pick of three, "Beet bleibt sichtbar"): a low paper card at the bottom (`.vgtray`, `openVegSeeds`), no dark veil, title, level bar, clock or sentence; all
+  seeds at once, 5 a row (8 or 15 on wide screens), by growing time, locked ones last; only sticker, time and price. One tap sows. The view glides until the chosen plots stand over it (`vgTrayCam`; under
+  the last beds the picture itself slides, `vgTrayUp`). A tap into the garden closes it, on another plot it chooses that one. Must fit without scrolling at 390 x 664 when a seed is added.
+  Stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`).
   Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026; with its bar since 25 Dec): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
   number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
@@ -321,7 +322,7 @@ login: Supabase. Email: Resend.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
 - The two bars (`12-bars.js`, block "the two bars" in `style.css`, Sisi 25 Dec 2026, chosen from before/after pictures): on top what you have, at the bottom what you do, same on phone and computer.
-  `#barT` left: level star with its bar and the coins, each on a small paper sign with stepped corners. Right (`.hud.r`): Friends with a small green sign = how many online (`#live`, tap = islands map), Add (Like on a visit, a paint roller in your own room), menu `#bMenu` (three bars; a gear read as a flower) with Music and Help (`#barM`); music off = a small grey note on the menu button (`menuMute`).
+  `#barT` left: level star with its bar and the coins, each on a small paper sign with stepped corners. Right (`.hud.r`): Friends with a small green sign = how many online (`#live`, tap = friend book), Add (Like on a visit, a paint roller in your own room), menu `#bMenu` (three bars; a gear read as a flower) with Music and Help (`#barM`); music off = a small grey note on the menu button (`menuMute`).
   `#barB`: four places of the same size (`--barz`, `hstSize()`): chat, shop, the place's own thing (`#barS`: tulip in your garden, basket in the forest, Home on a visit, else empty), map. No boxes behind the buttons. New things for a place go into `#barS`, not into a longer row.
   Typing on a phone (`12-chatview.js`, Sisi 25 Dec 2026: "when I type I don't see my character"): while the keyboard is up the chat window rests, only the line stays above the keys, words stand in the bubbles over the heads, the picture slides (`chatShift`, CSS `translate`) so you and a friend near you are in the free part; a line from someone out of sight is one small paper (`chatFar`). Anything placed over the canvas by JS adds `chatShift`. Keyboard gone = the window is back; a tap on the picture closes the chat. Journey "chat typing".
   Forest basket (`#bBag`, `03-forest.js`): a tap shows all in a bubble (`#wdBag`); picking up, hunting or throwing shows only what changed for 2 s.
@@ -378,14 +379,13 @@ login: Supabase. Email: Resend.
   Last online (Sisi, 25 Dec 2026): the friend book shows under each mutual friend "online" or when they were last there (`fbStatusDe`, field `seen`, noted every 10 min and on leaving). Journey "friend online".
   Find a player (Sisi, 25 Dec 2026): the field on top of the friend book (`fbFindRender`, `08-friendbook.js`) finds every account by garden name or username (two letters are enough; start of
   the name first, then part of it), shows only avatar, name, @username, never blocked people; tap = their page, "Add" = friend request. It replaced "+ Add friend". Journey "find player".
-  Typing in a window on a phone (Sisi, 25 Dec 2026): while the keyboard is up every `.modal` and "My island" live in the free part of the screen (`kwTick`, `12-chatview.js`, class `kbWin`); a new window with a text field must be a `.modal`. Journey "window typing".
+  Typing in a window on a phone (Sisi, 25 Dec 2026): while the keyboard is up every `.modal` lives in the free part of the screen (`kwTick`, `12-chatview.js`, class `kbWin`); a new window with a text field must be a `.modal`. Journey "window typing".
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
   public row `isl`. No coins for likes. Journey "likes".
-- Your island (`12-likes.js` + `renderMap` in `07-world.js`): the islands map (online chip) draws every garden as an island
-  from its public row `isl` (house kind, beds and crops, sown plants, flag, likes, views); "My island" sets name and flag
-  (`home.isl`). Grid of islands (phone 2 staggered columns, computer 3); most liked first.
+- The islands map (every garden as an island, "My island" with name and flag) is OUT (Sisi, 26 Dec 2026: "raus pls"), code in git. The green online sign opens the friend book like the Friends sticker;
+  visits start there or on the world map. The row `isl` stays (name, flag, likes, views), names and flags picked before are kept.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

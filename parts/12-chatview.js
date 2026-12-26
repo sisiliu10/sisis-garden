@@ -1,4 +1,4 @@
-/*2f873cd758*/
+/*badab3b9d8*/
 
 
 
@@ -36,6 +36,7 @@ const who=m?all.find(p=>p.name===m.n):null;
 const seen=who&&y(who)+ckV>top+40&&y(who)+ckV<bot+20&&x(who)>8&&x(who)<innerWidth-8;
 document.body.classList.toggle('chatFar',!!m&&Date.now()-m.t<60000&&!seen);
 }
+if(!F&&scene==='garden')ckGoal=-vgTrayUp;
 chatShift+=(ckGoal-chatShift)*Math.min(1,dt*10);if(Math.abs(ckGoal-chatShift)<.4)chatShift=ckGoal;
 ckApply(chatShift);
 }
@@ -53,13 +54,12 @@ window.__chatView=()=>{const [x,y]=scrXY(scene,av.x,av.y),t=av.path&&av.path.len
 
 let kwEl=null,kwKey='',kwT=0;
 function kwField(){const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=range])')?a:null;}
-function kwEnd(){if(!kwEl)return;kwEl.classList.remove('kbWin');['top','bottom','translate'].forEach(k=>{if(k!=='top'||kwEl!==islCard)kwEl.style[k]='';});kwEl=null;kwKey='';}
-function kwTick(){const f=kwField(),F=ckFree(),el=f?f.closest('.modal.show,#islCard.show'):kwEl;
+function kwEnd(){if(!kwEl)return;kwEl.classList.remove('kbWin');kwEl.style.top=kwEl.style.bottom='';kwEl=null;kwKey='';}
+function kwTick(){const f=kwField(),F=ckFree(),el=f?f.closest('.modal.show'):kwEl;
 if(!F||!el||!el.classList.contains('show')){kwEnd();if(!f){clearInterval(kwT);kwT=0;}return;}
 if(el!==kwEl){kwEnd();kwEl=el;el.classList.add('kbWin');}
 const key=[F.top,F.bot,f?f.id||f.name:''].join();if(key===kwKey)return;kwKey=key;
-if(el===islCard){const h=el.offsetHeight,top=F.top+SAT+8;el.style.translate='0 '+Math.round(Math.max(top,(top+F.bot-8-h)/2)-el.offsetTop)+'px';}
-else{el.style.top=Math.round(F.top)+'px';el.style.bottom=Math.round(F.h-F.bot)+'px';}
+el.style.top=Math.round(F.top)+'px';el.style.bottom=Math.round(F.h-F.bot)+'px';
 if(!f)return;
 for(let p=f.parentElement;p&&p!==el.parentElement;p=p.parentElement){if(p.scrollHeight<=p.clientHeight+1)continue;
 const a=f.getBoundingClientRect(),b=p.getBoundingClientRect();if(a.bottom>b.bottom-12)p.scrollTop+=a.bottom-b.bottom+12;else if(a.top<b.top+8)p.scrollTop-=b.top+8-a.top;}}

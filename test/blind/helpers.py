@@ -143,10 +143,6 @@ class Ctx:
         self.pg.clock.set_fixed_time(self.t0 + datetime.timedelta(days=days))
         self.pg.wait_for_timeout(1200)
 
-    def open_map_via_chip(self):
-        self.press(self.pg.locator("#live"))
-        return wait_seen(self.pg, self.pg.get_by_role("heading", name="Map"), 5000)
-
     def menu(self):
         self.press(self.pg.locator('button[aria-label="Map"]'))
         self.pg.wait_for_timeout(600)

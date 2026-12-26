@@ -168,9 +168,9 @@ function tickLive(now){
 }
 function liveDiag(){let all=0,mine=null;try{const ps=room?room.peers():[];all=ps.length;mine=ps.find(p=>p.isMe&&p.sameTab)||null;}catch(e){}
   return ' ['+(room?'room':'no room')+(roomErr?' '+roomErr:'')+', all '+all+', here '+roomPeers().length+', '+(gardenKey()||'no key')+(mine?(mine.guest?', guest':', member')+(mine.by?', id':', no id'):'')+(visiting?', visit':', home')+(myId?'':', signed out')+']';}
+/* the green sign belongs to the Friends sticker: a tap opens the same friend book (the islands map is out, Sisi, 26 Dec 2026) */
 liveEl.addEventListener('click',()=>{try{console.info('[garden] live status'+liveDiag());}catch(e){}
-  if(!liveInfo().on){toast('🌙 Connecting… this usually takes a few seconds.',3500);return;}
-  openMap();});
+  document.getElementById('bGardens').click();});
 
 /* ================= double swing (seen at an angle) ================= */
 const SW={x:194,y:170,top:138,L:21};

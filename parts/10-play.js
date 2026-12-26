@@ -1,4 +1,4 @@
-/*b3c93e0263*/
+/*0aeea4e768*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -168,9 +168,9 @@ if(!i.on&&roomInit&&now-roomT0>7000&&!liveHinted){liveHinted=true;try{console.in
 }
 function liveDiag(){let all=0,mine=null;try{const ps=room?room.peers():[];all=ps.length;mine=ps.find(p=>p.isMe&&p.sameTab)||null;}catch(e){}
 return ' ['+(room?'room':'no room')+(roomErr?' '+roomErr:'')+', all '+all+', here '+roomPeers().length+', '+(gardenKey()||'no key')+(mine?(mine.guest?', guest':', member')+(mine.by?', id':', no id'):'')+(visiting?', visit':', home')+(myId?'':', signed out')+']';}
+
 liveEl.addEventListener('click',()=>{try{console.info('[garden] live status'+liveDiag());}catch(e){}
-if(!liveInfo().on){toast('🌙 Connecting… this usually takes a few seconds.',3500);return;}
-openMap();});
+document.getElementById('bGardens').click();});
 
 
 const SW={x:194,y:170,top:138,L:21};
