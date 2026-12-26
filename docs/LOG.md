@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, the shovel itself redrawn (branch, waiting for Sisi)
+- Sisi: "Schaufel schöner machen": round red grip like the roof, wooden shaft, light steel blade, stuck in a little heap of earth; in your hands and in the catalogue the whole blade shows.
+
 ## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
 - Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
 - Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
