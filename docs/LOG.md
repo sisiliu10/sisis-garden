@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: „The Forest" steht in der Mitte (live)
+- Sisi: "das The Forest sollte mittigen erscheinen wenn man reingeht". Das Namensband stand auf 40 % der Höhe, jetzt genau in der Bildschirmmitte, am Handy und am Computer. Gilt für jedes Namensband (`showTitle`), auch in Gruppengärten.
+
 ## 25 Dec 2026, nachts: Seitenprofile neu gezeichnet (live, Sisi: "Yes besser")
 - Sisi: "Bitte überarbeite generell seitenprofile", "Sieht gerade nicht so süß aus", nach dem ersten Entwurf "Noch besser machen pls". `drawAvatarSide` zeigt die Figur jetzt halb gedreht statt ganz von der Seite: beide Augen, Mund und Ausschnitt wie von vorne, runde Haare, kräftiger Körper, Arme schwingen beim Gehen. Alle Frisuren, Kleider, Hüte und Brillen passen dazu; beim Kuss spitzt man die Lippen.
 - Dritte Runde ("Schon besser, jetzt optimier dass es wirklich professionell aussieht"): ein geschlossener Umriss um die ganze Figur im dunklen Ton der Farbe daneben (`avatarRim`), Licht von oben links, Schatten an Körper, Kinn und Rock, Glanzband und Strähnen im Haar, ruhiger Stand, beim Gehen wippt der Körper und beide Arme schwingen.
