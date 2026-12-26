@@ -97,11 +97,14 @@ function abedGo(){if(!abedWant)return false;if(visiting||alpTreat||alpGag||!abed
   const seen=y=>{const sy=y+OY-camY;return sy>-30&&sy<H+40;};
   if(!seen(alp.y)&&!seen(ABED.y)){alp.x=ABED.x;alp.y=ABED.y;return true;}
   const other=(alp.y<ALP_GATE.y)!==(ABED.y<ALP_GATE.y);
-  if(other&&Math.abs(alp.x-ALP_GATE.x)>3){alp.tx=ALP_GATE.x;alp.ty=alp.y<ALP_GATE.y?ALP_GATE.y-12:ALP_GATE.y+12;}else{alp.tx=ABED.x;alp.ty=ABED.y;}
+  if(other){const s=alp.y<ALP_GATE.y?-12:12;alp.tx=ALP_GATE.x;alp.ty=ALP_GATE.y+(Math.abs(alp.x-ALP_GATE.x)>3?s:-s);}   /* to the gate, then straight through it; only then towards the bed */
+  else{alp.tx=ABED.x;alp.ty=ABED.y;}
   return true;}
 function abedTap(x,y){if(!abedKind()||!abedHit(x,y))return false;sqHit('abed',.6);buzz('tap');try{Sfx.sit(.4);}catch(e){}
-  if(visiting||!alpIdle())return true;
-  if(abedIn())abedWake();else{alpCommit(alpMine());abedWant=!abedWant;if(!abedWant){alp.tx=alp.hx=alp.x;alp.ty=alp.hy=alp.y;}}
+  if(visiting)return true;
+  if(riding)dismount();   /* on his back: you get off and he goes */
+  if(!alpIdle())return true;
+  if(abedIn())abedWake();else{pendRide=false;alpCommit(alpMine());abedWant=true;}   /* a second, impatient tap does not call him back */
   return true;}
 function abedWake(){const st=alpMine();alpCommit(st);st.z=0;alpSave();}
 /* asleep: he lies in the bed, wherever it stands; awake again: he stands beside it, not in front, so your next tap still meets the bed */

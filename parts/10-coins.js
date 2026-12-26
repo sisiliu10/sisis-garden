@@ -1,4 +1,4 @@
-/*64266efec1*/
+/*33b3cc1775*/
 
 
 const SHOP=[
@@ -751,6 +751,7 @@ d.dx=nx;d.dy=ny;const k=nx+','+ny;if(k!==d.lk){d.lk=k;d.land=bigNear(d.id,nx,ny)
 cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;clearTimeout(d.tm);
 if(d.on===false)return;
 if(!d.moved){gardenDown(e);return;}
+if(d.id==='abed'&&Math.hypot(d.dx-d.o0[0],d.dy-d.o0[1])<3){gardenDown(e);return;}
 const inBin=bigStorable(d.id)&&binOver(e);binShow(false);const w=wallet();
 if(inBin){w.off=w.off||{};w.off[d.id]=d.id==='line'?1:(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
 const p=bigNear(d.id,d.dx,d.dy);

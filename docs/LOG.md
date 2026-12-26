@@ -11,6 +11,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - While you nap near the door the prompt says "Get up", not "Go outside".
 - Saved places stay; the ones too far down move to the nearest free spot (assumption: fine, the room went out only this morning).
 
+## 26 Dec 2026, abends: Mochis Bett funktioniert wieder überall (live)
+- André: "Das Alpaka Bett funktioniert nicht". Nachgestellt: Stand Mochi unten beim Gemüse, blieb er am Heckentor hängen und kam nie an. Saß man auf ihm, passierte beim Tipp aufs Bett nichts.
+- Jetzt geht er erst ganz durchs Tor. Wer reitet, steigt beim Tipp ab und Mochi geht schlafen. Zweimal tippen ruft ihn nicht mehr zurück, ein langsamer Tipp zählt auch, ein geparkter Traktor hält ihn nicht auf.
+
 ## 26 Dec 2026: Auf die Parkbank setzen (live)
 - André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
 - Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
