@@ -5249,7 +5249,7 @@ def dive_play(pg, tap, upto=40):
     """Duck Dive: throws when the hand is in the yellow part of the tower, jumps when the board is bent, turns somersaults while there is time."""
     t0 = time.time()
     while time.time() - t0 < 60 and upto > 0:
-        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&!d.foam&&d.dh+14<=d.mark&&d.mark<=d.dh+33)return 'u';if(d.ph==='top'&&d.mine&&d.bend>.85)return 't';if(d.ph==='fall'&&!d.spin&&d.left>.55)return 'f';return 0}", timeout=30000, polling=8).json_value()
+        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&!d.foam&&d.dh+20<=d.mark&&d.mark<=d.dh+33)return 'u';if(d.ph==='top'&&d.mine&&d.bend>.85)return 't';if(d.ph==='fall'&&!d.spin&&d.left>.55)return 'f';return 0}", timeout=30000, polling=8).json_value()
         if r == "x": break
         tap(); upto -= 1; pg.wait_for_timeout(350 if r == "t" else 130)
 
@@ -5277,8 +5277,8 @@ def pool_dive(pw, chk, device):
         chk("the dive paid coins", 4 <= coins() - n0 <= 16, f"{n0} -> {coins()}")
         c.press(higher)
         chk("the next tower comes", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1, str(D()))
-        for _ in range(12):   # all arrows thrown far above the duck: nothing to climb on
-            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+112}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+        for _ in range(12):   # all arrows thrown just out of the duck's reach: nothing to climb on
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+37}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
         n1 = coins()
         chk("without an arrow in reach the round just ends", wait_text_fn(pg, lambda: ph() == "end" and again.is_visible(), 9000), str(D()))
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())
