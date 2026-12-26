@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, abends: Mochis Bett funktioniert wieder überall
+- André: "Das Alpaka Bett funktioniert nicht". Nachgestellt: Stand Mochi unten beim Gemüse, blieb er am Heckentor hängen und kam nie an. Saß man auf ihm, passierte beim Tipp aufs Bett nichts.
+- Jetzt geht er erst ganz durchs Tor. Wer reitet, steigt beim Tipp ab und Mochi geht schlafen. Zweimal tippen ruft ihn nicht mehr zurück, ein langsamer Tipp zählt auch, ein geparkter Traktor hält ihn nicht auf.
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.
