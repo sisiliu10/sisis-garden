@@ -1,4 +1,4 @@
-/*319698f98d*/
+/*62b4ca8f1c*/
 
 
 
@@ -151,7 +151,7 @@ function arcXY(e){const r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft||0,k
 
 arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const [x,y]=arcXY(e);arcPtr=x;
 if(arcState!=='play'){if((arcState==='idle'||arcState==='over')&&!arcG.pay)arcStart();return;}arcG.tap&&arcG.tap(x,y);});
-['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;if(arcG&&arcG.up&&arcState==='play')arcG.up();}));addEventListener('blur',()=>{arcHold=false;});
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;if(arcG&&typeof arcG.up==='function'&&arcState==='play')arcG.up();}));addEventListener('blur',()=>{arcHold=false;});
 arcCv.addEventListener('contextmenu',e=>e.preventDefault());
 arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const [x,y]=arcXY(e);arcPtr=x;arcG.aim&&arcG.aim(x);arcG.move&&arcG.move(x,y);});
 const arcKeys={};

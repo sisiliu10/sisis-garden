@@ -13,11 +13,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Things on the avatar must be easy to see (outfits, the 2x mirror). Clothes should be recognisable by their cut.
 - Games shouldn't always succeed: a bit of challenge (animals dodge, rabbits zigzag).
 - Garden interactions stay subtle: no popups, no toasts, no button boxes.
-- "Make it all look professional" (4 Dec): one consistent sprite language. Every sprite gets the same dark outline;
-  no checkerboard noise on edges (branch tips are even teeth); round shapes get a shaded crescent bottom right and a lit
-  crescent top left that grows with the size, plus small bumps so nothing is a perfect circle; paths have ragged edges
-  and fade out instead of ending in a blob; HUD bits are paper chips with an ink outline and a hard shadow, like the
-  coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
+- "Make it all look professional" (4 Dec): one sprite language: the same dark outline, no checkerboard edges, round shapes
+  with a shaded crescent bottom right and a lit one top left plus small bumps, paths with ragged edges that fade out.
 - Poses: one clear gesture (arms framing the head read as bunny ears). A pixel of room round every sprite (no cut edges).
   Motion in arcs: a hop is a parabola with a pause on the ground.
 - HUD and labels in the DOM chip style (game font, ink, paper, hard shadow), never tiny canvas digits or emoji.
@@ -53,9 +50,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - A pattern that repeats every n pixels (snow dots, pickets, bumps) reads as a comb or zigzag: runs of different lengths
   with irregular gaps, from the box's own `rng(seed)` (12 and 18 Dec).
-- When a thing moves by an offset constant (the map's arcade by `WM_AX`, 7 Dec), grep every coordinate of its old
-  spot, also outside its `translate` block: its two lamps stayed behind as yellow specks for 12 days (found 19 Dec in a
-  3x crop of the night map). Crop each place at day and night.
+- When a thing moves by an offset constant, grep every coordinate of its old spot, also outside its `translate` block (19 Dec:
+  two lamps stayed behind as yellow specks for 12 days). Crop each place at day and night.
 - A seasonal variant of something above people's heads (parasol, awning) keeps its height: a furled parasol came down over
   the face of whoever stood at the table (18 Dec). Snow on top keeps the silhouette and says winter.
 
@@ -66,11 +62,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
-- Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
-  `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
-  `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. The same card in every frame means
-  a new required step in the creator broke the tool (20 Dec: Girl/Boy); fix `shots.py`/`probe.py` first. Shots are your own build
-  with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
+- Every session: `python3 test/shots.py <outdir>` (~4 min, run it in the background) shoots the places on phone and desktop;
+  read `sheet_390.png`/`sheet_1460.png` first, then single shots. The same card in every frame = the creator got a new step,
+  fix the tool first. It is your own build with the mock: a wrong label may be the script's set-up.
 - A tip aimed at one thing must not hide its neighbours: check the tip's box against the screen points of what sits next
   to it (`__vegSpot('crate')`, 'bush') in the journey. 23 Dec: the first sow tip hid the crate for two weeks, on the
   computer too, where the shot looked fine because the crate's corner peeked out.
@@ -92,6 +86,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   forest) and grep before naming (`foKey` already existed in 03-focus.js).
 - Time in the frame loop can start slightly negative on the first frame: index arrays by time safely.
 - Seasonal or optional layers on a pre-drawn background get their own `rng(seed)`, so the normal layout doesn't shift.
+- A host that calls optional hooks (`arcG.up&&arcG.up()`) breaks when a game stores a flag under a hook's name (26 Dec, Sentry:
+  Office Crush's `this.up` = upright threw on every finger lift). Name state after grepping the host's hooks
+  (`grep -oh "arcG\.[a-z]*"`), and the host checks `typeof ...==='function'`. A journey that collects `pageerror` catches it.
+- The room's soft shadows are the footprint boxes: a piece drawn as an upright picture (the Christmas tree) brings its own
+  round shadow and must skip the box, or it stands on a grey mat (26 Dec).
 - Round things: `cf3Oval` (03-cafe-art.js), never two `ell` calls offset by a pixel (lumpy, uneven outline). Small props:
   `cf3Spr` letter rows, outline every piece, own material's darker step for shade. Sisi calls flat filled rectangles "not finished".
 - `earnCoins` outside the garden shows a centred "+n" pop that lands on speech bubbles: where someone speaks as they pay
@@ -112,7 +111,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   of sky above the wall that `shots.py` at 3x never did. Probe edge cases with the journeys' `Ctx`, not only `probe.py`.
 
 ## Testing
-- Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~14 min; a subset: `run.py <name> ...`.
+- Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~14 min (start it in the background and write the docs meanwhile); a subset: `run.py <name> ...`.
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
   `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
 - In scenes that scroll, give tests a hook to stand next to the thing first (`__forestNear`, `__caveVisit`), then tap it.
@@ -135,6 +134,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   Kiko's tap went to Arn; 20 Dec: the grazing alpaca took the taps on plants and friends after Sisi moved `alpHit` to the top
   of `gardenDown`). A garden tap has TWO doors: `beginTravelTouch` (10-travel.js, press and hold) and `gardenDown`; guard
   both. To find who eats a tap: a temporary `window.__dbgTap=(x,y)=>[alpHit(x,y),floraAt(x,y),...]` line, built, then removed.
+- Full run red: run the same journeys on `origin/main` before touching anything (stash, build, `run.py <names>`; in the background,
+  a foreground call dies at 2 min and leaves the stash behind). 26 Dec: "house" checked a card that had moved, not a bug.
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
@@ -144,15 +145,14 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   wins the tap (`forestPointer`, 22 Dec).
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` (`helpers.py`) on a clip from `__garden()`, both
   seasons in one journey (17 Dec). Colours from a screenshot, not the code (`build.py` moves them to Garden 72).
-- `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
-  gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
-  garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice, cottage-night; add one when a place is
-  bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
-  `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
-  Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
+- `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build (`git show origin/main:index.html > before.html`);
+  `SEASON=winter` pins December; named views live in `EXTRA` (garden views start with `goHome()`). Steps run in the game's
+  scope, `page.evaluate` needs `window.__…` hooks. Never two `shots.py` at once (they share `/tmp/garden-shots-page`).
+- Something that moves (fireworks, a burst, a hop) is judged on a strip of frames, never one still: `python3 test/frames.py`
+  (26 Dec: one still of the fireworks read as dotted wreaths; the strip showed rays that open and fall). Effects drawn after the
+  night (to shine) sit in front of everything: keep them off tall things (the treehouse's crown reaches into the sky).
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
 - A small canvas drawn 1:1 (the world map's `wmCv`): read its pixels with `getImageData`, no screenshot.
-- Canvas stickers in room pixels (Serve over the machine) slide under the DOM buttons at the camera's limits: shots only
-  catch it at one spot. Read both at the camera's extremes (top, bottom) on 390x844 and 390x664 with
-  `python3 test/probe.py "<setup>" "<read>"` (game scope, ~10 s a size): sticker box vs `.hud.r .btn` rects (16 Dec).
+- Canvas stickers in room pixels slide under the DOM buttons at the camera's limits: read both rects at the top and bottom
+  with `python3 test/probe.py "<setup>" "<read>"` on 390x844 and 390x664 (16 Dec).

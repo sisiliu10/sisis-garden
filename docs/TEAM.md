@@ -255,6 +255,13 @@ Names in older entries below are history.
 - **Status:** shipped 13 Dec. Vera: ship (round 1).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Room at night (26 Dec): the stepped light by the bed comes from the nightstand, where no lamp stands (a yellow drawer); a
+  small lamp on it, or the light from the ceiling lamp only. Sisi's room from this morning: show before/after. Impact 1, effort 1, needs Sisi.
+- Catalogue on a computer (26 Dec): the Alpaca chapter shows one narrow page at 1460x890 (CLAUDE.md: computer two). Check
+  whether small chapters are meant to stand alone. Impact 1, effort 1, no.
+- Likes and views of your own garden have had no place since the islands map went (26 Dec). Impact 1, effort 1, needs Sisi.
+- Fireworks (26 Dec): a soft pop now and then, and the burst lighting the lawn a moment (`nightLight`). Only if Sisi likes the
+  quiet version on 31 Dec. Impact 1, effort 1, needs Sisi.
 - Café speed, step 2 (25 Dec): still parts of the room (bar, windows, chairs, wall tops, flower boxes) are drawn again every
   frame; one cached layer per theme and season, like the forest's, would bring the café to 60 fps on a 4x slowed phone. Sisi
   changes the café often: the cache key must include `cfTh()` and winter. Impact 2, effort 2, no.
@@ -409,6 +416,27 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (26. Dez, Session 13:13)
+- **Plan (2 lines):** real bugs first (Sentry: Office Crush threw on every finger lift; a grey square under the room's
+  Christmas tree), then a timely small step: fireworks in the garden's sky on New Year's Eve. Risk: noise in the sky; kept calm
+  (at most three rockets, warm colours, never behind the title or in front of the treehouse), checked as a strip of frames.
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty since). Places 13-26 Dec: garden 73, café 33,
+  forest 21, arcade 20, cottage 15, visits 9, island 2, kitchen 2, desk 1, photo booth 1. Votes: pets 1. Ideas 0.
+  Sentry 7 days: one error (Office Crush, fixed today).
+- **Shipped:** fireworks over the garden on New Year's Eve (31 Dec from dusk until 1:30, more round midnight). Office Crush
+  on a phone no longer throws an error each time you let go. The grey square under the cottage's Christmas tree is gone.
+  Two journeys red on main since this morning ("house", desktop "quiet frames") check the new style card and Ida's menu now.
+- **Found while playing (phone + desktop, December):** all places load; Sisi's morning work (room from the front, forest
+  in one hand, shovel, tractor, picture-book catalogue, flat seed tray) shows as described. At night the room's light by the
+  bed comes from the nightstand, but no lamp stands there (backlog, her design). On a computer the catalogue's Alpaca chapter
+  shows one page, not two (to check).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload before 31 Dec (all of today's morning work, the fixes, the fireworks work there too).
+- **Question for Sisi (one, still open):** two weeks of place counts: garden 73, café 33, forest 21, arcade 20, cottage 15;
+  island 2, kitchen 2, desk 1, photo booth 1; treehouse 0. (a) leave every place where it is; (b) take treehouse, kitchen,
+  photo booth and focus desk out of sight like the island (code and data stay); (c) (b) and also the thought-experiment
+  island for good.
 
 ### Heute (25. Dez, Session 13:13)
 - **Plan (2 lines):** the café ran at half the garden's frame rate on a slowed phone (measured, `test/perf.py`). Smallest:

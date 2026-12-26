@@ -65,13 +65,13 @@ const CRUSH={
   full:true,ownHud:true,quiet:true,minW:126,minH:140,W:130,H:282,sat:0,hud(){},
   /* where things stand: upright the boss sits above you, on a wide screen beside you */
   size(W,H,sat){
-    this.W=W;this.H=H;this.sat=sat;const up=this.up=H>W*1.1;
+    this.W=W;this.H=H;this.sat=sat;const up=this.tall=H>W*1.1;
     this.fl=up?Math.round(sat+(H-sat)*.38):Math.round(H*.43);this.by=this.fl+17;this.bx=Math.round(up?W*.36:W*.23);
     this.cx=Math.round(up?W*.5:W*.64);this.cy=up?Math.round(H*.8):H-24;this.ay=up?Math.round((this.by+12+this.cy-24)/2)+11:this.cy-27;
     this.room=beeStrip(W,H,x=>this.paint(x));this.dim=beeCv(W,H);
   },
   paint(x){
-    const {W,H,fl,up,bx,by,cx,cy,sat}=this;
+    const {W,H,fl,tall:up,bx,by,cx,cy,sat}=this;
     beeR(x,0,0,W,fl,'#f6ead2');beeR(x,0,fl-17,W,17,'#a8e0da');beeR(x,0,fl-18,W,1,'#ffffff');beeR(x,0,fl-3,W,2,'#ffffff');beeR(x,0,fl-1,W,1,BEE_INK);
     for(let a=(W%22)/2|0;a<W;a+=22)beeR(x,a,fl-17,1,14,'#9fc4ef');
     beeR(x,0,fl,W,H-fl,'#dfa868');for(let y=fl+9,k=0;y<H;y+=10,k++){beeR(x,0,y,W,1,'#c99b5c');for(let a=(k*37)%58;a<W;a+=58)beeR(x,a,y-9,1,9,'#c99b5c');}beeR(x,0,fl,W,2,'#c99b5c');
@@ -91,7 +91,7 @@ const CRUSH={
     if(arcState==='idle'){const b=arcBest('crush');arcMsg.textContent=b?'Best '+b:'';arcGo.textContent='Kiss';}
   },
   begin(){this.say('Monday',1.4);},
-  say(s,t,k){crSayEl.textContent=s;crSayEl.className='crsay'+(k?' '+k:'');if(s){void crSayEl.offsetWidth;crSayEl.classList.add('in');}this.sayT=t||0;const y=this.up?this.ay-41:this.fl-9,z=arcCv.getBoundingClientRect().height/this.H;crSayEl.style.top=Math.round(y*z)+'px';crSayEl.style.left=Math.round((this.cx*2-this.W)*z)+'px';},
+  say(s,t,k){crSayEl.textContent=s;crSayEl.className='crsay'+(k?' '+k:'');if(s){void crSayEl.offsetWidth;crSayEl.classList.add('in');}this.sayT=t||0;const y=this.tall?this.ay-41:this.fl-9,z=arcCv.getBoundingClientRect().height/this.H;crSayEl.style.top=Math.round(y*z)+'px';crSayEl.style.left=Math.round((this.cx*2-this.W)*z)+'px';},
   fast(){return 1+.2*this.week+.05*this.day;},
   level(){return 1+Math.min(3,Math.floor(this.love/25));},
   puff(x,y,C,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+arcRnd();this.bits.push({x,y,vx:Math.cos(a)*(22+arcRnd()*30),vy:Math.sin(a)*(20+arcRnd()*24)-20,t:.5+arcRnd()*.4,c:C[i%C.length]});}},
@@ -172,7 +172,7 @@ const CRUSH={
 
   /* ---------- drawing ---------- */
   wall(x){
-    const {W,fl,up,bx,sat}=this,p=clamp(this.dt/CR_DAY,0,1),w=up?62:60,h=up?Math.min(44,fl-sat-62):26,X=Math.round(bx-w/2),Y=fl-24-h,late=p>.8?2:p>.55?1:0;
+    const {W,fl,tall:up,bx,sat}=this,p=clamp(this.dt/CR_DAY,0,1),w=up?62:60,h=up?Math.min(44,fl-sat-62):26,X=Math.round(bx-w/2),Y=fl-24-h,late=p>.8?2:p>.55?1:0;
     // the big window behind the boss: morning, late afternoon, evening
     beeR(x,X-3,Y-3,w+6,h+6,BEE_INK);beeR(x,X-2,Y-2,w+4,h+4,'#ffffff');beeR(x,X,Y,w,h,['#9fc4ef','#f6ead2','#f4a7b9'][late]);
     const sy=Y+5+Math.round(p*h*.55);beeDisc(x,X+w-13,sy,4,late>1?'#f2a03a':'#ffd23f');
@@ -198,7 +198,7 @@ const CRUSH={
       else if(B.st==='turn'||B.st==='fake')drawAvatar(x,bx,by,CR_BOSS,{side:true,dir:1,shadow:false,t});
       else if(B.st==='away')drawAvatar(x,bx,by,CR_BOSS,{side:true,dir:-1,shadow:false,t});
       else drawAvatar(x,bx+sx,by,CR_BOSS,{shadow:false,blink:!mad&&(now%3.4)<.12,t});}
-    const w=this.up?66:72,X=bx-(w>>1)-1,Y=by-10;x.drawImage(crDesk(w),X,Y);x.drawImage(crArt.screen,X+3,Y-13);x.drawImage(crArt.mug,X+w-11,Y-5);
+    const w=this.tall?66:72,X=bx-(w>>1)-1,Y=by-10;x.drawImage(crDesk(w),X,Y);x.drawImage(crArt.screen,X+3,Y-13);x.drawImage(crArt.mug,X+w-11,Y-5);
     beeR(x,bx-10,Y+9,20,8,BEE_INK);beeR(x,bx-9,Y+10,18,6,'#ffd23f');[[0,'111101110101111'],[4,'111101101101111'],[8,'111100111001111'],[12,'111100111001111']].forEach(([a,m])=>{for(let i=0;i<15;i++)if(m[i]==='1')beeR(x,bx-7+a+i%3,Y+10+Math.floor(i/3)+(0),1,1,BEE_INK);});
     // the phone hops while it rings; while he talks, a bubble full of scribbles
     const ring=B.st==='ring',px=X+w-26+(ring?Math.round(Math.sin(now*60)):0),py=Y-4-(ring&&Math.floor(now*10)%2?2:0);
@@ -246,7 +246,7 @@ const CRUSH={
     this.hearts.forEach(h=>{const k=h.big&&h.t<.9?2:1;if(h.t<1)crHeart(Math.round(h.x+Math.sin(h.t*5+h.x)*3),Math.round(h.y),h.t>.7?'#f4a7b9':'#ff5fa8',BEE_INK,true,k);else crMini(Math.round(h.x),Math.round(h.y),'#f4a7b9');});
     this.bits.forEach(b=>beeR(x,b.x,b.y,b.t>.25?2:1,b.t>.25?2:1,b.c));
     this.pops.forEach(h=>crPlus(h.s,h.x,h.y));
-    if(arcState==='play')for(let i=0;i<3;i++)crHeart(6+i*(this.up?17:11),this.sat+(this.up?6:4),i<this.lives?'#e8506c':'#cfd6da',BEE_INK,i<this.lives,this.up?2:1);
+    if(arcState==='play')for(let i=0;i<3;i++)crHeart(6+i*(this.tall?17:11),this.sat+(this.tall?6:4),i<this.lives?'#e8506c':'#cfd6da',BEE_INK,i<this.lives,this.tall?2:1);
     x.restore();
   },
 };
