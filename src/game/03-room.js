@@ -157,7 +157,7 @@ const rmAt=id=>rmLay().L[id];
 const rmSpot=id=>rmLay().spot[id]||[RM_CX,170];
 function rmSolid(u,v,m){m=m||1;return u<4||v<4||u>RM_N-3||v>RM_M-3||rmLay().solid.some(b=>u>b[0]-m&&u<b[2]+m&&v>b[1]-m&&v<b[3]+m);}
 function rmBlocked(x,y){const [u,v]=rmUV(x,y);if(v>RM_M-36&&v<RM_M+10&&Math.abs(u-RM_DU)<6)return false;return rmSolid(u,v);}
-/* walking round the furniture: a search over the floor, then only the corners of the way */
+/* walking round the furniture: a search over the floor, then only the corners of the way; across the long room you run */
 let rmWay=null;
 function rmGo(x,y,cb){const G=3,n=Math.floor(RM_N/G),m=Math.floor(RM_M/G),free=[],c2=i=>[(i%n)*G+1.5,Math.floor(i/n)*G+1.5],[au,av0]=rmUV(av.x,av.y),[tu,tv]=rmUV(x,y);
   for(let i=0;i<n*m;i++)free[i]=!rmSolid(...c2(i));
@@ -170,7 +170,7 @@ function rmGo(x,y,cb){const G=3,n=Math.floor(RM_N/G),m=Math.floor(RM_M/G),free=[
   if(bd<=9&&!rmSolid(tu,tv))W.push([tu,tv]);
   const clear=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(d/2);for(let i=1;i<m;i++)if(rmSolid(a[0]+(b[0]-a[0])*i/m,a[1]+(b[1]-a[1])*i/m,1.5))return false;return true;};
   const S2=[];let p=[au,av0],i=0;while(i<W.length){let j=W.length-1;while(j>i&&!clear(p,W[j]))j--;S2.push(W[j]);p=W[j];i=j+1;}
-  const run=av.run,step=k=>{const [a,b]=rmXY(...S2[k]);av.run=run;av.target={x:a,y:b,onArrive:k<S2.length-1?()=>step(k+1):cb};};step(0);}
+  const run=av.run||Math.hypot(tu-au,tv-av0)>70,step=k=>{const [a,b]=rmXY(...S2[k]);av.run=run;av.target={x:a,y:b,onArrive:k<S2.length-1?()=>step(k+1):cb};};step(0);}
 /* arrow keys against a slanted wall: slide along it */
 function rmSlide(ux,uy,d){for(const [a,b] of [[.894,.447],[-.894,-.447],[.894,-.447],[-.894,.447]])if(a*ux+b*uy>.3&&!rmBlocked(av.x+a*d,av.y+b*d)){av.x+=a*d;av.y+=b*d;return true;}return false;}
 
