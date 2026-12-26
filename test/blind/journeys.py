@@ -1504,6 +1504,7 @@ def office_crush(pw, chk, device):
     def hold(on):
         if c.mobile: pg.locator("#arcCv").dispatch_event("pointerdown" if on else "pointerup", {"clientX": vp["width"] / 2, "clientY": vp["height"] * .8, "bubbles": True})
         else: (pg.keyboard.down if on else pg.keyboard.up)("Space")
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))   # 25 Dec 2026, Sentry: upright, every lift of the finger threw (arcG.up was the layout flag)
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         goto_arcade(c); pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the view follows you, let it settle
@@ -1525,6 +1526,7 @@ def office_crush(pw, chk, device):
         hold(False); pg.wait_for_timeout(1500); n = C()["lives"]
         C({"boss": {"st": "watch", "tt": 5}}); pg.wait_for_timeout(500)
         chk("letting go: back to work, nobody catches you", C()["lives"] == n and C()["lean"] == 0, str(C()))
+        chk("letting go throws no error", not errs, str(errs[:2]))
         C({"dt": 21.9}); chk("after five o'clock comes Tuesday", wait_text_fn(pg, lambda: C()["day"] == 1, 2500), str(C()))
         C({"lives": 1, "grace": 0, "boss": {"st": "watch", "tt": 30}}); hold(True)
         chk("the last heart: the card says Again", wait_text_fn(pg, lambda: C()["st"] == "over", 6000) and wait_seen(pg, pg.locator("#arcGo"), 2000) and pg.locator("#arcGo").inner_text() == "Again", str(C()))
@@ -4266,7 +4268,8 @@ def house(pw, chk, device):
         chk("you start in the cottage", H()["kind"] == "", str(H()))
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         c.press(c.btn("Style")); pg.wait_for_timeout(400)
-        chk("the style card has no house tile any more", seen(pg.locator("#vegL button[data-k=classic]")) and pg.locator("#vegL button[data-k=house]").count() == 0)
+        chk("the style card has no house tile any more", seen(pg.locator("#gsM [data-k=classic]")) and pg.locator("#gsM [data-k=house]").count() == 0)   # its own card since 25 Dec 2026
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(400)
         c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(300)
         chk("the first tap only asks", "porch" not in H()["own"], str(H()))
@@ -4945,7 +4948,9 @@ def quiet_frames(pw, chk, device):
         chk("the sky behind the café's wall is never drawn, at the door or up by the bar", all(t["hidden"] for t in tops), str(tops))
         # where the whole room fits (390 x 844 at 2x), the view reaches above the beam: a strip of blue sky showed there
         chk("the top edge of the café is its wall, never a strip of sky", all(t["edge"].lower() != "#6fa6e3" for t in tops), str(tops))
-        pg.locator("#bShop").click(); pg.wait_for_timeout(900)
+        # the picture-book catalogue (26 Dec 2026) draws its scenes without pixel pictures: Ida's menu card has 58 of them
+        pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.wait_for_timeout(300)
+        c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000); pg.wait_for_timeout(600)
         chk("a card that opens still gets its pictures laid out", runs(10) >= 0 and pg.evaluate("()=>[...document.querySelectorAll('canvas[data-px]')].some(cv=>cv._g&&cv.getBoundingClientRect().width>0)"))
     finally:
         c.close()
@@ -5419,3 +5424,29 @@ def leap_over(pw, chk, device):
 
 
 JOURNEYS += [("D leap over", leap_over, DESKTOP), ("P leap over", leap_over, PHONE)]
+
+
+# --- New Year's Eve: fireworks over the garden (26 Dec 2026; 10-nye.js) ---
+def new_year(pw, chk, device):
+    c = Ctx(pw, device, season="winter"); pg = c.pg
+    c.context.add_init_script("try{localStorage.setItem('garden-hour','22');localStorage.setItem('garden-nye','1')}catch(e){}")
+    N = lambda o=None: pg.evaluate("o=>window.__nye(o)", o)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden')}"); pg.wait_for_timeout(800)
+        chk("New Year's Eve at night: fireworks are on in the garden", N()["on"], str(N()))
+        chk("rockets go up and burst by themselves", wait_text_fn(pg, lambda: N()["n"] >= 1, 8000), str(N()))
+        xs = []
+        for _ in range(8):
+            xs += N("go")["xs"]; pg.wait_for_timeout(150)
+        o = N(); bad = [x for x in xs if o["W"] * .32 < x < o["W"] * .68 or (o["tree"] is not None and abs(x - o["tree"]) < 74)]
+        chk("never behind the garden's name or in front of the treehouse", xs and not bad, str((bad, o["tree"], o["W"])))
+        pg.evaluate("()=>localStorage.setItem('garden-hour','14')"); pg.wait_for_timeout(600)
+        chk("by day: none", not N()["on"] and wait_text_fn(pg, lambda: N()["live"] == 0, 2000), str(N()))
+        pg.evaluate("()=>{localStorage.setItem('garden-hour','22');localStorage.setItem('garden-nye','0')}"); pg.wait_for_timeout(600)
+        chk("another night of the year: none", not N()["on"], str(N()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D new year", new_year, DESKTOP), ("P new year", new_year, PHONE)]

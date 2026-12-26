@@ -1,4 +1,4 @@
-/*566df48daf*/
+/*2a3edac76c*/
 
 
 
@@ -32,13 +32,22 @@ return DV_CV[k]=c;}
 const dvO=(P,cx,cy,rx,ry,c)=>{for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y-cy)*(y-cy)/((ry+.4)*(ry+.4)))));if(w>0)P(Math.round(cx)-w,y,2*w+1,1,c);}};
 
 
-const DV_TOPH=2,DV_Y=['#f2d16b','#ffd23f','#f2a03a'],DV_R=['#f4a7b9','#e8506c','#d9483b'],DV_W=['#ffffff','#eef3f2','#cfd6da'],
+const DV_TOPH=20,DV_Y=['#f2d16b','#ffd23f','#f2a03a'],DV_R=['#f4a7b9','#e8506c','#d9483b'],DV_W=['#ffffff','#eef3f2','#cfd6da'],
 DV_COL=[[DV_Y,DV_R],[DV_W,DV_R],[['#b8e0a8','#8fd17c','#5c9a3c'],DV_W],[['#fde4d0','#f4a7b9','#eba3bb'],DV_W],[['#f2d16b','#f2a03a','#cf7652'],DV_W],[['#eef3f2','#c9a6e8','#7a90c2'],DV_Y]];
-const dvTowerCv=lv=>dvCv('tower'+lv,54,DV_H+DV_TOPH+3,P=>{const y0=DV_TOPH,b=y0+DV_H,[A,B]=DV_COL[lv%DV_COL.length];
+const dvTowerCv=lv=>dvCv('tower'+lv,58,DV_H+DV_TOPH+3,P=>{const y0=DV_TOPH,b=y0+DV_H,[A,B]=DV_COL[lv%DV_COL.length],S='#cfd6da',L='#ffffff';
+for(let y=y0+12;y<b-6;y+=7)P(37,y,7,2,S);P(43,y0+4,2,DV_H-7,L);
 const col=(y,h,C)=>{P(17,y,20,h,C[1]);P(17,y,4,h,C[0]);P(31,y,6,h,C[2]);};
 col(y0+4,DV_H-4,A);for(let y=b-18;y>y0+14;y-=34)col(y,9,B);
-P(13,b-4,28,5,'#cfd6da');P(13,b-4,28,2,'#ffffff');
-P(9,y0+1,35,4,DV_R[1]);P(10,y0,33,6,DV_R[1]);P(10,y0,33,2,DV_R[0]);});
+P(13,b-4,28,5,S);P(13,b-4,28,2,L);
+for(const a of [10,29]){P(a,y0-13,2,13,L);P(a+1,y0-15,12,2,L);P(a+12,y0-13,2,13,L);P(a+2,y0-7,10,1,S);}
+P(8,y0,40,4,L);P(8,y0+4,40,3,S);P(13,y0+7,28,2,S);
+});
+
+function dvBoard(x,tx,y,low,hot){const a0=tx+15,n=37,at=i=>y-4+(i<13?0:Math.round(low*((i-13)/(n-13))*((i-13)/(n-13))));
+beeR(x,tx+25,y-2,5,3,'#2a2430');beeR(x,tx+26,y-1,3,1,'#cfd6da');
+for(let i=-1;i<=n;i++)beeR(x,a0+i,at(clamp(i,0,n-1))-(i<0||i===n?0:1),1,i<0||i===n?3:5,'#2a2430');
+for(let i=0;i<n;i++){const q=at(i),tip=i>n-6;beeR(x,a0+i,q,1,3,hot?'#f2a03a':tip?'#d9483b':'#1f3fa8');beeR(x,a0+i,q,1,2,hot?'#ffd23f':tip?'#e8506c':'#4b9bd6');if(!tip&&i>13&&i%4<2)beeR(x,a0+i,q,1,1,'#ffffff');}
+beeR(x,a0+3,y-5,3,4,'#cfd6da');}
 
 const dvArrowCv=f=>dvCv('arr'+f,24,9,P=>{P(4,4,15,1,'#dfa868');P(1,3,5,3,'#8fd17c');if(f)P(18,2,3,5,'#e8506c');else P(19,1,3,7,'#e8506c');});
 
@@ -132,7 +141,7 @@ function dvSpin(){if(!dv.sp){dv.sp=.001;dvSnd('hop',.35);buzz('tap');}else if(dv
 const dvGrab=(b,h)=>h>=b-4&&h<=b+22;
 
 function dvNext(d){if(d.H-d.dh<=DV_REACH)return d.H;let b=0;for(const h of d.st)if(h>d.dh+2&&h<=d.dh+DV_REACH&&h>b)b=h;return b;}
-const dvPos=h=>h>=dv.H?[dvTx()+34,dvV.base-dv.H-1,1]:[dvTx()-11,dvV.base-h+(h?0:2),1];
+const dvPos=h=>h>=dv.H?[dvTx()+38,dvV.base-dv.H-4,1]:[dvTx()-11,dvV.base-h+(h?0:2),1];
 function dvPay(){const pts=4+Math.min(8,dv.n)+(dv.win===1?4:0);
 const k='garden-dive-'+(myId||'me');let o=null;try{o=JSON.parse(localStorage.getItem(k));}catch(e){}const n=o&&o.d===srvToday()?o.n|0:0;
 if(n<DV_DAY){try{localStorage.setItem(k,JSON.stringify({d:srvToday(),n:n+1}));}catch(e){}earnCoins(pts);dv.pay=pts;}}
@@ -254,7 +263,7 @@ const cy=dvShake?Math.round(Math.sin(t*70)*dvShake*9):0,b=V.base+cy;x.drawImage(
 for(let i=0;i<Math.ceil(V.W/130);i++)x.drawImage(A.cloud,Math.round((V.cx+21+i*150+t*2)%(V.W+40))-36,V.sat+16+i%2*26);
 const tx=dvTx(),yb=b-dv.H,low=dv.ph==='top'&&!dv.hop?Math.round(dvBend()*7):dv.ph==='fall'&&dv.t<.3?Math.round(-4*Math.cos(dv.t*30)*(1-dv.t/.3)):0,hot=dv.ph==='top'&&dvBend()>.8;
 x.drawImage(dvTowerCv(dv.lv),tx-17,yb-DV_TOPH);
-for(let i=0;i<20;i++){const a=tx+25+i,y=yb+Math.round(low*(i/20)*(i/20));beeR(x,a,y-1,1,5,'#2a2430');beeR(x,a,y,1,3,hot?'#ffd23f':i>14?'#7fb2e8':'#ffffff');}beeR(x,tx+45,yb+low,1,3,'#2a2430');
+dvBoard(x,tx,yb,low,hot);
 if(dv.ph==='up'&&!dv.hop&&dv.dh<dv.H-DV_REACH){const g=b-dv.dh-DV_REACH,z=DV_REACH-DV_GOLD;beeR(x,tx,g-1,9,z+2,'#2a2430');beeR(x,tx,g+z,5,DV_GOLD-3,'#2a2430');beeR(x,tx,g+z,4,DV_GOLD-4,'#ffffff');beeR(x,tx,g,8,z,'#ffd23f');}
 dvThings(t,b);dv.st.forEach(h=>x.drawImage(dvArrowCv(0),tx-22,b-h-4));
 dvJury(t,cy);if(dv.mate)dvPerson(false,t,cy);

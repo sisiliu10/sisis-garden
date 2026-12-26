@@ -71,6 +71,7 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('alp-wish', ["goHome()", "window.__area('meadow')", "__alpSet({f:1,j:5,r:5,c:5,z:0})", "openAlpCard()"], 0.8),   # it wants food: the bubble in the picture
     ('alp-sleep', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:5,j:5,r:2,c:5,z:0})", "alpAct('Nap')"], 1.5),   # lying down with little z's
     ('worldmap-night', ["localStorage.setItem('garden-hour','22')", "openWorldMap()"], 1.5),   # the map at night (lights, snow under the dark in December)
+    ('garden-nye', ["localStorage.setItem('garden-hour','22')", "localStorage.setItem('garden-nye','1')", "goHome()", "travelTo('garden')", "new Promise(r=>setTimeout(r,2500))", "window.__nye('go')"], 0.45),   # New Year's Eve: fireworks over the garden's sky
     ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
     ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
     ('farm-full', ["goHome()", "(()=>{const m=vgMine();m.n=6;const t=Date.now(),K=['radish','carrot','lettuce','tomato','cabbage','pumpkin','beet','potato','straw','corn'];m.p=m.p.map((q,i)=>i<34&&i%7!==3?{c:K[i%K.length],t:t-(i%3?36e5*20:6e4)}:null);vgSave();})()", "travelTo('farm')"], 2.0),   # all six beds sown (the farm's look)

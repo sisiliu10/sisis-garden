@@ -1,4 +1,4 @@
-/*09c67ec94b*/
+/*6377b70300*/
 
 
 
@@ -191,7 +191,8 @@ if(L.rug&&!(rmLifted('rug')&&binEl.classList.contains('hot'))){const C=RM_COL[rm
 for(let v=0;v<14;v++)for(let u=0;u<14;u++)set(RM_DU-7+u,M-17+v,rvInt(Math.min(u,v,13-u,13-v)<2?'#b97a8c':'#f4a7b9'));
 const land=hfDrag&&hfDrag.moved&&hfDrag.id&&!RM_IT[hfDrag.id].wall&&hfDrag.id!=='rug'&&!binEl.classList.contains('hot')?rmNear(hfDrag.id,hfDrag.p,L):null,g1=rvInt('#8fd17c'),g2=rvInt('#4f9e43');
 if(land)rmFeet(hfDrag.id,land).forEach(f=>{for(let v=f[1];v<f[3];v++)for(let u=f[0];u<f[2];u++){const a=u-f[0],b=v-f[1],eu=a<2||u>=f[2]-2,ev=b<2||v>=f[3]-2;if(u<N&&v<M)d[v*N+u]=ev&&a%8<5||eu&&b%8<5?g2:rvMix(d[v*N+u],g1,.4);}});
-const dark=rvInt('#2a2430'),hit=new Uint8Array(N*M);RM_STAND.forEach(k=>{if(L[k]&&!rmLifted(k))rmFeet(k,L[k]).forEach(f=>{for(let v=Math.max(0,f[1]-1);v<Math.min(M,f[3]+2);v++)for(let u=Math.max(0,f[0]-1);u<Math.min(N,f[2]+2);u++)hit[v*N+u]=1;});});
+
+const dark=rvInt('#2a2430'),hit=new Uint8Array(N*M);RM_STAND.forEach(k=>{if(L[k]&&!rmLifted(k)&&!rmXmasPlant(k))rmFeet(k,L[k]).forEach(f=>{for(let v=Math.max(0,f[1]-1);v<Math.min(M,f[3]+2);v++)for(let u=Math.max(0,f[0]-1);u<Math.min(N,f[2]+2);u++)hit[v*N+u]=1;});});
 for(let i=0;i<N*M;i++)if(hit[i])d[i]=rvMix(d[i],dark,.16);
 return {w:N,h:M,d,id};}
 

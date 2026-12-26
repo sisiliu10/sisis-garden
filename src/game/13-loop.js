@@ -323,6 +323,7 @@ function render(t){
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3a2a2a');});
   g.restore();
   drawAtmosphere(t);
+  nyeDraw(t);   /* New Year's Eve: fireworks in the sky (10-nye.js) */
   rdGlowDraw();   /* moon mushrooms shine through the night (10-ride.js) */
   if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
   g.save();g.translate(VX,OY-camR);loveHearts();g.restore();   /* a hug, a kiss (10-love.js) */   /* action bubbles stay bright at night, like UI */
