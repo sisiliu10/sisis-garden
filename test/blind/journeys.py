@@ -1671,6 +1671,9 @@ def forest(pw, chk, device):
         inside = wait_text_fn(pg, lambda: F()["room"], 20000)
         chk("Map -> Forest: you are in the forest", inside, str(F()))
         if not inside: return
+        mid = lambda: pg.evaluate("()=>{const e=document.getElementById('tcard');if(e.hidden||getComputedStyle(e).opacity!=='1')return null;const r=e.getBoundingClientRect();return [r.x+r.width/2-innerWidth/2,r.y+r.height/2-innerHeight/2]}")
+        off = wait_text_fn(pg, mid, 4000) and mid()
+        chk("the name 'The Forest' appears in the middle of the screen", off and abs(off[0]) <= 1 and abs(off[1]) <= 1, str(off))
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]
         bag = pg.locator("#bBag")
