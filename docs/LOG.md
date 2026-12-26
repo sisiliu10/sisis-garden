@@ -6,6 +6,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 26 Dec 2026: Die zwölf kleinen Pflanzen schöner
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
+- Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
 - Annahme: Maiglöckchen statt Krokus (schon gesetzte Krokusse werden Maiglöckchen).
 
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)

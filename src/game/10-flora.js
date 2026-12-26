@@ -12,7 +12,7 @@ const FLORA=[   // ms: time to grow on its own, seed: coins
   {k:'flytrap',ms:5*3600e3,seed:14},{k:'plum',ms:6*3600e3,seed:15},{k:'cloud',ms:8*3600e3,seed:20},{k:'tree',ms:24*3600e3,seed:25},
   {k:'crystal',ms:12*3600e3,seed:30},{k:'star',ms:24*3600e3,seed:40},
   // little ones (André, 26 Dec 2026; 10-flora-small.js): close together, no water bubble, you walk through them
-  {k:'daisy',ms:5*60e3,seed:1,small:1},{k:'clover',ms:5*60e3,seed:1,small:1},{k:'dandy',ms:10*60e3,seed:2,small:1},{k:'lily',ms:10*60e3,seed:2,small:1},{k:'mushy',ms:15*60e3,seed:2,small:1},{k:'poppy',ms:15*60e3,seed:3,small:1},{k:'tulips',ms:20*60e3,seed:3,small:1},{k:'daff',ms:20*60e3,seed:3,small:1},{k:'forget',ms:30*60e3,seed:3,small:1},{k:'succ',ms:45*60e3,seed:4,small:1},{k:'minirose',ms:3600e3,seed:5,small:1},{k:'cactus',ms:3600e3,seed:5,small:1},
+  {k:'daisy',ms:5*60e3,seed:1,small:1},{k:'clover',ms:5*60e3,seed:1,small:1},{k:'dandy',ms:10*60e3,seed:2,small:1},{k:'lily',ms:10*60e3,seed:2,small:1},{k:'mushy',ms:15*60e3,seed:2,small:1},{k:'poppy',ms:15*60e3,seed:3,small:1},{k:'tulips',ms:20*60e3,seed:3,small:1},{k:'daff',ms:20*60e3,seed:3,small:1},{k:'forget',ms:30*60e3,seed:3,small:1},{k:'bluelily',ms:30*60e3,seed:4,small:1},{k:'succ',ms:45*60e3,seed:4,small:1},{k:'minirose',ms:3600e3,seed:5,small:1},{k:'cactus',ms:3600e3,seed:5,small:1},
   {k:'bell',ms:3600e3,seed:0,wild:1},{k:'fern',ms:2*3600e3,seed:0,wild:1},{k:'glow',ms:4*3600e3,seed:0,wild:1},   // dug up in the forest (10-ride.js): free, as many as you found
 ];
 const floraBy=k=>FLORA.find(f=>f.k===k);

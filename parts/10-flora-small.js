@@ -1,10 +1,10 @@
-/*5969379af1*/
+/*de99819504*/
 
 
 
 
 
-const FS_NAME={daisy:'Daisy',clover:'Lucky clover',dandy:'Dandelion',lily:'Lily of the valley',mushy:'Little mushrooms',poppy:'Poppy',tulips:'Tulip',daff:'Daffodil',forget:'Forget-me-nots',succ:'Succulent',minirose:'Little rose',cactus:'Little cactus'};
+const FS_NAME={daisy:'Daisy',clover:'Lucky clover',dandy:'Dandelion',lily:'Lily of the valley',mushy:'Little mushrooms',poppy:'Poppy',tulips:'Tulip',daff:'Daffodil',forget:'Forget-me-nots',succ:'Succulent',minirose:'Little rose',cactus:'Little cactus',bluelily:'Blue lily'};
 
 const FS_G={k:'#1f5a2e',g:'#2f7a3a',G:'#4f9e43',l:'#8fd17c',h:'#b8e0a8'};
 const FS_C={
@@ -15,6 +15,7 @@ mushy:{o:'#8a5a36',d:'#c99b5c',m:'#dfa868',L:'#f2d16b',W:'#fffdf7',c:'#d9c4a3',C
 poppy:{o:'#6b4430',d:'#d9483b',m:'#e8506c',L:'#f4a7b9',e:'#2a2430',y:'#6f9f4a'},
 tulips:{o:'#c96f6f',d:'#eba3bb',m:'#f4a7b9',L:'#fde4d0',W:'#fffdf7'},
 daff:{o:'#c69f72',d:'#f2a03a',m:'#ffd23f',L:'#f6ead2',r:'#cf7652',e:'#f2a03a',y:'#ffd23f'},
+bluelily:{o:'#7a90c2',d:'#7fb2e8',m:'#9fc4ef',L:'#eef3f2',b:'#4b9bd6',c:'#1f3fa8',y:'#ffd23f'},
 forget:{o:'#7a90c2',d:'#6fa6e3',m:'#9fc4ef',L:'#eef3f2',y:'#ffd23f'},
 succ:{o:'#2f7590',d:'#52a3b4',m:'#a8e0da',L:'#eef3f2',P:'#f4a7b9'},
 minirose:{o:'#6b4430',d:'#d9483b',m:'#e8506c',L:'#f4a7b9'},
@@ -28,6 +29,7 @@ daisy:['....ooo....','.oo.oLo.oo.','oLLooLooLmo','omLLomoLmdo','.oooyyyooo.','oL
 poppy:['...ooo.oo..','.oomLmommo.','oLLmmmmmmmo','oLmmeeemmdo','ommeeyeemdo','ommmeeemmdo','.omdmmmddo.','.oddmmdddo.','..ooooooo..'],
 daff:['....ooo....','.oo.oLo.oo.','oLmooLooLmo','oLmmrrrmmdo','.omryyyrmo.','.omryeerdo.','oLmmrrrmmdo','oLmoomoomdo','.oo.omo.oo.','....ooo....'],
 forget:['.oo.oo.','oLmoLmo','ommyddo','.oyLyo.','omdydmo','ommoddo','.oo.oo.'],
+bluelily:['.....ooo.....','....oLLmo....','.ooooLLmoooo.','oLLmoLbmoLLmo','odLLmobomLmdo','.oommbcbmmoo.','..ooycccyoo..','.oLmbbcbbmmo.','oLLmoybyomLmo','oLmoomLmoomdo','omo.oLmdo.odo','.o..omddo..o.','.....ooo.....'],
 dandy:['..o.o.o..','.oLoLoLo.','oLLLdLLLo','.oLdLdLo.','oLdLcLdLo','.oLdLdLo.','oLLLdLLmo','.omomomo.','..o.o.o..'],dandyS:['.o.o.','oyoyo','yyyyy','oyeyo','.ree.'],
 bell:['.ooo.','oLmdo','oLmdo','ommdo','o.o.o'],
 minirose:['...oooo....','..oLmmdoo..','.oLmoomodo.','.omoLmoodo.','ooomoommoo.','oLmommmomdo','oLmmooommdo','ommmmommmdo','.odmmommdo.','..oddoddo..','...oo.oo...'],
@@ -50,6 +52,7 @@ poppy:fsFlower('poppy',5,2,10,'toothA','leafB'),
 daff:fsFlower('daff',5,2,11,'strapA','strapB'),
 dandy:(a,s,q)=>{if(q!==1){s(16,14);a('dandyS',14,10);}s(10,q===1?12:10);a('toothA',4,15);a('toothB',11,15);a(q===1?'bud':'dandy',q===1?8:6,q===1?8:2);},
 minirose:fsFlower('minirose',5,1,11,'leafA','leafB',21,19),
+bluelily:fsFlower('bluelily',4,0,12,'strapA','leafB',21,20),
 forget:(a,s,q)=>{s(10,8);a('leafA',5,15);a('leafB',11,14);if(q===1){a('bud',8,7);return;}a('forget',2,7);a('forget',12,6);a('forget',7,1);},
 lily:(a,s,q)=>{const t=q===1?6:0;for(const [x,y,w,h,c] of [[8,4+t,1,17-t,'G'],[9,5+t,1,16-t,'k'],[9,3+t,1,2,'g'],[10,2+t,4,1,'g'],[14,3+t,1,1,'g'],[4,6+t,4,1,'g'],[3,7+t,1,1,'g']])s.r(x,y,w,h,c);a('leafA',3,15);a('strapB',10,13);
 if(q===1)return;a('bell',12,4);a('bell',1,8);s.r(10,9,2,1,'g');a('bell',10,10);},
