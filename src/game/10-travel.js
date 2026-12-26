@@ -76,7 +76,7 @@ function gardenCam(dt){
    comes to rest without you in it, you run in from the edge nearest to you. A tap before that puts you at that edge, so
    you never walk the whole garden first. */
 let comeAt=0;
-function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null);}
+function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()&&!(av.hop&&av.hop.go)||tramp||mySeat!==null||wsSeat!==null);}
 function comeBusy(){return !!(travelBusy()||av.hop||av.water>0||knock||climb||hamOn||passOf||fireSeat!==null||pth||vgPull||bigDrag||decoDrag||vbDrag||document.querySelector('.modal.show'));}
 function outOfView(){const sy=av.y+OY-camY;return sy<H*.1||sy>H*.94;}
 /* a free straight way in: [x, y at the edge, y in the view], the column nearest to you; null where water or a fence is in the way */

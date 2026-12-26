@@ -254,7 +254,6 @@ function gardenDown(e){
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
   if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
   if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* already on the way to the jetty */
-    if(av.hop&&av.hop.go&&performance.now()-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40)return;   /* the second tap of a double tap, you are already in the air */
     tapBuf={x:e.clientX,y:e.clientY,cam:camR,ry:RY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* the pool's duck: Duck Dive, also from a seat or the tractor (10-dive.js) */

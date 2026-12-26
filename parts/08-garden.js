@@ -1,4 +1,4 @@
-/*4202e1e77a*/
+/*f3e3ba60f5*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -254,7 +254,6 @@ if(voy||pth)return;
 if(!lvGestBox.hidden){lvGestHide();return;}
 if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}
 if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
-if(av.hop&&av.hop.go&&performance.now()-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40)return;
 tapBuf={x:e.clientX,y:e.clientY,cam:camR,ry:RY,at:performance.now(),where:placeKey()};return;}
 pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
 if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
