@@ -173,19 +173,23 @@ function fwFold(){
   }).catch(()=>{});}
 
 /* ---- the seed card ---- */
-function flIcon(k){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
-  drawPlantTile({id:'ic',slot:0,kind:k,progress:80,w:100,t:Date.now()},0);x.drawImage(pcv,12,12,40,40,0,0,40,40);
-  c.style.width='40px';c.style.height='40px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+/* a grown plant for the tray, as big as the vegetables there (2 screen px per pixel), cut to its own size */
+function flIcon(k){const w=64,h=56,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+  drawPlantTile({id:'ic',slot:0,kind:k,progress:80,w:100,t:Date.now()},0);x.drawImage(pcv,0,0,w,h,0,0,w,h);
+  const d0=x.getImageData(0,0,w,h).data,at=(a,b)=>a<0||b<0||a>=w||b>=h?0:(b*w+a)*4;
+  x.fillStyle='#9fc4ef';if(k==='cloud')for(let b=0;b<h;b++)for(let a=0;a<w;a++)if(!d0[at(a,b)+3]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([p,q])=>{const i=at(a+p,b+q);return i&&d0[i+3]&&Math.min(d0[i],d0[i+1],d0[i+2])>200;}))x.fillRect(a,b,1,1);   /* white on white paper: the cloud gets a blue rim */
+  const d=x.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;for(let i=0;i<w*h;i++)if(d[i*4+3]>9){const a=i%w,b=i/w|0;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);}
+  const o=document.createElement('canvas');o.width=Math.max(1,x1-x0+1);o.height=Math.max(1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);
+  o.style.width=o.width*2+'px';o.style.height=o.height*2+'px';o.setAttribute('aria-hidden','true');return pxCanvas(o);}
+/* the same low tray as for the vegetables (Sisi, 26 Dec 2026): the meadow stays in sight; what you found in the forest first, then by growing time */
 function openFloraSeeds(){
-  if(visiting||!home)return;const m=flMine(),coins=wallet().n,box=vgM.querySelector('#vegL'),full=m.p.length>=FL_MAX;
-  vgM.querySelector('#vegT').textContent='Sow a plant';box.textContent='';box.className='vegl seeds';
-  FLORA.filter(f=>flHave(f,m)).sort((a,c)=>a.seed-c.seed||a.ms-c.ms).forEach(f=>{const b=document.createElement('button');b.type='button';b.className='vegs';b.disabled=full||coins<f.seed;b.dataset.k=f.k;
-    b.setAttribute('aria-label',flName(f.k)+', '+(f.wild?m.s[f.k]+' from the forest':f.seed+' coins')+', grows in '+vgTime(f.ms));
-    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',flName(f.k)),pgEl('span','','Grows in '+vgTime(f.ms)));
-    const pr=document.createElement('span');pr.className='vegc';if(f.wild)pr.append(pgEl('span','vn','x'+m.s[f.k]));else{pr.append(document.createElement('i'),pgEl('span','vn',String(f.seed)));pr.firstChild.className='ci';}
-    b.append(flIcon(f.k),tx,pr);b.onclick=()=>{vgClose();flPutStart(f.k);};box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent=full?'The meadow is full. Tap a grown plant, then the shovel, to make room.':coins<FLORA[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'Pick one, then tap where it should grow.';
-  vgM.classList.add('show');}
+  if(visiting||!home)return;const m=flMine(),coins=wallet().n,full=m.p.length>=FL_MAX,L=FLORA.filter(f=>flHave(f,m)).sort((a,c)=>(c.wild||0)-(a.wild||0)||a.ms-c.ms||a.seed-c.seed);
+  vgSel=[];const box=vgTrayBox('Sow a plant',L.length);box.classList.add('fl');
+  if(full)box.appendChild(pgEl('span','vgfull','The meadow is full'));
+  L.forEach(f=>{const b=vgTrayBtn(f.k,flIcon(f.k),f.ms,f.wild?'x'+m.s[f.k]:f.seed,!f.wild);b.disabled=full||coins<f.seed;b.classList.toggle('short',!full&&coins<f.seed);
+    b.title=flName(f.k);b.setAttribute('aria-label',flName(f.k)+', '+(f.wild?m.s[f.k]+' from the forest':f.seed+' coins')+', grows in '+vgSeedTime(f.ms));
+    b.onclick=()=>{vgClose();flPutStart(f.k);};box.appendChild(b);});
+  vgTrayShow([FL_ZONE.y0+20,FL_ZONE.y1]);}
 // for the tests
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
