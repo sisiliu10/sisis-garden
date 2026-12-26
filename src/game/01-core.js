@@ -462,7 +462,7 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===0)return {w:276,h:CH,top:0,bot:0};   /* the room is wider than the garden: on a phone one whole step further out, with air round it */
+function sceneBox(){if(scene==='house'&&hroom===0){const ph=innerWidth<innerHeight&&innerWidth<700;return {w:181,h:ph?1:Math.min(330,innerHeight*realDpr()/2),top:0,bot:0,desk:!ph};}   /* the room is as wide as a phone (Sisi, 26 Dec 2026: "über ganzen Bildschirm"); up and down it scrolls where it has to (03-room.js) */
   if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?Math.min(ARH,384)+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};   /* at least twice as big, a low window scrolls */   // the arcade on a computer: four rows of games at a time sign included (Vera, 13 Dec 2026)
   if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 /* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */

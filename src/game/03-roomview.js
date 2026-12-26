@@ -1,10 +1,9 @@
-/* ================= the room from every side (Sisi, 25 Dec 2026: "dass man den Raum so mit dem Finger hin und her drehen kann &
-   Winkel ändern"; to trying it out: "Ok") =================
-   A small renderer for 03-room.js: flat faces, balls and upright pictures are put into one picture at game-pixel size, each pixel
-   with its depth, so every angle stays hard pixels and what stands in front really covers what is behind. No library, no WebGL.
-   Places are floor units (u, v) and height z like in 03-room.js. yaw 45 and tilt 30 degrees are the view the room always had.
-   The picture is RV_W x RV_H; its corner lies at (RV_X, RV_Y) in the room's own coordinates. */
-const RV_W=208,RV_H=460,RV_X=2,RV_Y=-36,RV_C=66,RV_D=130,RV_YAW=0,RV_TILT=50*Math.PI/180;
+/* ================= the renderer for the room (03-room.js) =================
+   Flat faces, balls and upright pictures are put into one picture at game-pixel size, each pixel with its depth, so every angle
+   stays hard pixels and what stands in front really covers what is behind. No library, no WebGL.
+   Places are floor units (u, v) and height z like in 03-room.js. yaw 0 looks straight at the back wall; the catalogue's stickers
+   use yaw 45, tilt 30. The picture is RV_W x RV_H; its corner lies at (RV_X, RV_Y) in the room's own coordinates. */
+const RV_W=208,RV_H=460,RV_X=2,RV_Y=-36,RV_C=66,RV_D=130,RV_YAW=0,RV_TILT=46*Math.PI/180;
 /* colours as numbers the picture can take directly */
 const rvHexs={};
 const rvInt=c=>rvHexs[c]!==undefined?rvHexs[c]:(rvHexs[c]=(()=>{const n=parseInt(c.slice(1),16);return (255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0;})());
@@ -17,7 +16,7 @@ function rvMake(){
   const N=RV_W*RV_H,sc=new Uint32Array(N),sd=new Float32Array(N),si=new Uint8Array(N),lit=new Uint32Array(N),fc=new Uint32Array(N),fd=new Float32Array(N),fi=new Uint8Array(N);
   let col=sc,dep=sd,ids=si,mul=null,cs,sn,sp,cp,kz,cy;const cx=RV_W/2+.01,Q2=Math.SQRT2,C30=Math.cos(Math.PI/6);
   const V={ids:si,boxes:{},yaw:RV_YAW,tilt:RV_TILT};
-  V.cam=(yaw,tilt)=>{V.yaw=yaw;V.tilt=tilt;cs=Math.cos(yaw)*Q2;sn=Math.sin(yaw)*Q2;sp=Math.sin(tilt);cp=Math.cos(tilt);kz=cp/C30;cy=RV_H/2+60+.01;};
+  V.cam=(yaw,tilt)=>{V.yaw=yaw;V.tilt=tilt;cs=Math.cos(yaw)*Q2;sn=Math.sin(yaw)*Q2;sp=Math.sin(tilt);cp=Math.cos(tilt);kz=cp/C30;cy=RV_H-146+.01;};
   V.cam(RV_YAW,RV_TILT);
   const px=(u,v)=>cx+(u-RV_C)*cs-(v-RV_D)*sn,gd=(u,v)=>(u-RV_C)*sn+(v-RV_D)*cs,py=(u,v,z)=>cy+gd(u,v)*sp-z*kz,pd=(u,v,z)=>gd(u,v)*cp+z*sp/C30;
   /* floor unit -> the room's picture coordinates, and back for a spot on the floor; a direction on the screen as one on the floor and the other way round */

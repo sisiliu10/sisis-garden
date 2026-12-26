@@ -21,12 +21,9 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
   const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),avail=H-top-bot;
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
   RX=Math.floor((W-RW)/2);
-  if(scene==='house'&&hroom===0&&rmBarOn){   /* the bar is open: the room moves up, on a wide screen the bar stands beside it */
-    if(rmWide()){const l=Math.max(8,Math.floor((W-276-400/S)/2)),x=Math.round((l+284)*S)+'px';RX=l+32;RY=Math.max(top,Math.floor((H-RH)/2)-14);if(rmBar.style.left!==x){rmBar.style.left=x;rmBar.style.right='auto';}}
-    else{RY=Math.max(top-2,Math.floor(top+(H-top-Math.ceil((rmBar.offsetHeight+14+SAB)/S)-RH)/2)-14);if(rmBar.style.left)rmBar.style.left=rmBar.style.right='';}
-    return;}
+  if(scene==='house'&&hroom===0){rmOrigin();return;}   // your room (03-room.js)
   if(scene==='house'&&hroom===2){arOrigin();return;}   // the arcade: taller than the screen, the view follows you or your swipe
-  RY=Math.max(top,Math.floor(top+(avail-RH)/2)-(hroom===0?14:0));}
+  RY=Math.max(top,Math.floor(top+(avail-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -41,8 +38,8 @@ function houseBlocked(x,y){
 function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
 
   av.swim=false;av.jump=null;
-  scene='house'; hroom=0; kSeat=null; roomOrigin(); try{Sfx.door();}catch(e){}
-  [av.x,av.y]=rmXY(RM_DU,RM_M-7); av.back=true; av.target=null; av.water=0; deskSit=false;
+  scene='house'; hroom=0; kSeat=null; try{Sfx.door();}catch(e){}
+  [av.x,av.y]=rmXY(RM_DU,RM_M-7); rmLook=rmCam=null; roomOrigin(); av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
   [cat.x,cat.y]=rmXY(RM_DU+4,RM_M-18);
