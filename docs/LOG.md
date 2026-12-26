@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Duck Dive spielt sich wie das Vorbild (live)
+- Sisi: "Sprungbrett ist irgendwie nicht so hoch", "Blümchen Muster auch unnötig", "Konzentrier dich wirklich aufs Spiel und wie es bei panfu ist". Das Original nochmal gespielt und verglichen.
+- Turm 340 statt 230 Pixel und schlicht. Jeder geworfene Pfeil macht die Sprünge höher, mehrere Pfeile pro Sprung, die Ente klettert allein und springt oben von selbst. Raus: Ballon, Pfeilblase, Schaum, goldene Zone, Brett-Timing, Tiere mit Noten.
+- Neu von uns: ist der nächste Pfeil zu weit weg, flattert die Ente.
+
 ## 26 Dec 2026: Pflanzen erst verschieben, dann einpflanzen (live)
 - André (Wunsch 19:27): "wenn man es verschieben will wird es sofort da gepflanzt wo man es hinschiebt". Sisi: "Fix his last point. Make it more user friendly."
 - Ziehen oder woanders hintippen verschiebt die schwebende Pflanze nur noch, so oft man will. Erst der grüne Haken über ihr pflanzt sie ein (am Computer auch Enter), das × legt sie zurück. Beim Ziehen bleibt sie da am Finger, wo man sie anfasst.
