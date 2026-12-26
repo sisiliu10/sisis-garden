@@ -1465,7 +1465,7 @@ function zhFarmBanks(){
 }
 /* The koi pond (Sisi, 25 Dec 2026: "Koi Teich bitte bei Chinese courtyard garden", her pick of five): turquoise water,
    a thin sandy bank instead of the grey stones, few lotuses, so the koi are what you look at. */
-const ZH_KOI_LOTUS=[[-56,8],[-46,14],[42,15]];
+const ZH_KOI_LOTUS=[[-47,8],[-38,14],[35,15]];
 function zhKoiWater(cx,cy,rx,ry){
   const layer=(grow,dy,c)=>{const a=rx+grow,b=ry+grow*.62;
     for(let y=-ry-8;y<=ry+8;y++){let l=null,r=0;
@@ -1479,8 +1479,8 @@ function zhKoiWater(cx,cy,rx,ry){
 const ZH_KOI=['f....ff......','ff.wwooowww..','.fwwooowwwow.','ff.wwwoowww..','f....ff......'];
 const ZH_KOI_TURN=['..w..','.wow.','fwowf','.www.','..w..','.fff.'];   /* while it turns round */
 /* centre, swing left/right and up/down, speed, start, body, patch, fins; every path stays in open water beside or below the jetty */
-const ZH_KOI_SWIM=[[-35,-3,13,3,.17,0,'#f28c28','#fffdf7','#f7a54a'],[30,3,13,3,.14,2.2,'#fffdf7','#e8643a','#eef3f2'],[-9,12,22,3,.12,4.1,'#fffdf7','#f28c28','#eef3f2'],
-  [37,-8,12,3,.19,5.2,'#e8643a','#fffdf7','#f28c28'],[12,15,15,2,.15,1.1,'#ffd23f','#fffdf7','#f2d16b']];
+const ZH_KOI_SWIM=[[-32,-3,9,3,.17,0,'#f28c28','#fffdf7','#f7a54a'],[27,3,11,3,.14,2.2,'#fffdf7','#e8643a','#eef3f2'],[-8,12,19,3,.12,4.1,'#fffdf7','#f28c28','#eef3f2'],
+  [32,-7,9,3,.19,5.2,'#e8643a','#fffdf7','#f28c28'],[10,15,13,2,.15,1.1,'#ffd23f','#fffdf7','#f2d16b']];
 function zhKoiArt(rows,x,y,flip,w,o,f){rows.forEach((row,j)=>{const n=row.length;for(let i=0;i<n;i++){const ch=row[flip?n-1-i:i];
   if(ch!=='.')R(x-(n>>1)+i,y-2+j,1,1,ch==='w'?w:ch==='o'?o:f);}});}
 function drawZhKoi(P,t){
