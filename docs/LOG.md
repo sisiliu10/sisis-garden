@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, the shovel itself redrawn (live, Sisi: "Live stellen")
+- Sisi: "Schaufel schöner machen": round red grip like the roof, wooden shaft, light steel blade, stuck in a little heap of earth; in your hands and in the catalogue the whole blade shows.
+
 ## 26 Dec 2026: Teich etwas schmaler (live)
 - Sisi: "Teich ein kleines bisschen weniger breit damit man gut durchkommen kann". 12 Pixel weniger auf jeder Seite (`POND.rx` 64 statt 76), Höhe, Steg und alles drumherum unverändert, in allen Stilen. Seerosen, Kois, Schilf und Flamingo sind mitgerückt (`POND_PADS`).
 - Gespeichertes bleibt, wo es ist; am Ufer ist jetzt einfach Wiese.

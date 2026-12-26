@@ -1,4 +1,4 @@
-/*ea6bb7525a*/
+/*1a5010f668*/
 
 
 const SHOP=[
@@ -357,7 +357,7 @@ else if(it.id==='flam'){ell(15,23,9,2,'#4796a8');ell(15,23,7,1,'#7fb2e8');drawFl
 else if(it.id==='gnome')drawGnome(15,25,0);
 else if(it.id==='car'){if(carFrames){const f=carFrames[CAR_PARK],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((64-(x1-x0+1))/2)-x0,Math.round((36-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
 else if(it.id==='tramp')drawTramp(16,24,0);
-else if(it.id==='shov')drawShovel(16,23);
+else if(it.id==='shov')drawShovel(16,23,true);
 else if(it.id==='fire')drawCampfire(16,22,.3,false,true);
 else if(it.id==='gun'){drawGun(4,20,1);[[21,13,4],[26,7,3],[28,15,2],[17,8,2]].forEach(([bx,by,r])=>{disc(bx,by,r,'#7fb2e8');disc(bx,by,r-1,'#eef3f2');R(bx-1,by-1,1,1,'#ffffff');});}
 else if(it.id==='line')lineSticker();
