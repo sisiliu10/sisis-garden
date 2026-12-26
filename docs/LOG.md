@@ -9,6 +9,32 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Decisions: old places of the furniture were for the corner room and are left out once; everyone starts with the usual places, colours and walls stay. Things hang only on the back wall. Pieces no longer turn by themselves near a wall.
 - Assumption: the door mat lies in the middle at the bottom, between the shop button and the place's own button.
 
+## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
+- Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
+- Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
+- Sisi, 26 Dec morning: "es sollte zum bisherigen Stil des Gartens passen und man sollte nicht zu schnell aus Versehen zeichnen": water like the garden's pond, boards like the jetty, flowers in the meadow without a dark mat; opens on Move, taps and slips draw nothing, digging starts when the finger lifts.
+- Sisi, 08:36: "Das ist zu schnell (man malt zu schnell aus Versehen was)": with a ground picked a swipe now moves the view, only a finger that rested 0.28 s draws.
+- Sisi, 08:39: "Es sollte halt nicht so kleinteilig sein, die einzelnen Quadrate": the shovel lays whole tiles, 18 px wide instead of 12, on a fixed grid; a shaky finger no longer makes little steps.
+- Sisi, 08:43: "Blumen Boden sollte schöner aussehen": first a bed of small blossoms, then three more drafts (wild meadow, bushes, tulip rows): "Sieht nicht schön aus". Now few, big, hand-drawn blossoms with their own rim, stem and leaves, right in the lawn. "Nimm die lilanen da raus sonst ok": only tulips and daisies.
+- Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
+- Assumptions: five tiles a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 40 px apart.
+
+## 26 Dec 2026: Der Katalog ist ein Bilderbuch (live, Sisi: "Ja, live")
+- Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
+- Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).
+
+## 26 Dec 2026: Die Laternen aus dem Katalog sind neu gezeichnet (live, Sisi: "Yes")
+- Sisi: "Laterne zum Kauf bitte schöner gestalten". Statt der kleinen schwarzen Kästchen jetzt schmale alte Straßenlaternen in verwittertem Grün mit warmem Glas (`LANT_PIX` in `10-coins.js`), im Katalog und im Garten gleich.
+- Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
+- Verworfen: Hakenlaterne, Holzpfosten, Glockenblume. Zu breit, zwischen den Paaren blieb kein Platz auf dem Weg. Preis, Plätze und Verschieben unverändert.
+
+## 26 Dec 2026: Der Shop-Knopf ist ein Einkaufswagen (live)
+- Sisi: "Markt Symbol nicht so ganz klar". Nach vier Runden mit Bildern: "Einfacher Wagen. Aber sollte simpel aussehen. Und gute Farbe". Jetzt ein schlichter blauer Wagen ohne Muster statt Marktstand.
+- Annahme: Blau, weil sich Rot mit der Tulpe daneben beißt (Sisi) und Lila, Grün und Braun in der Leiste schon vergeben sind.
+
+## 26 Dec 2026, morgens: Mochi trabt ins Bett (live)
+- Sisi: "Wenn man auf Bett klickt sollte Lama etwas schneller dahin laufen". Er läuft jetzt zweieinhalbmal so schnell hin (45 statt 18, du selbst gehst 70), die Beine gehen schneller mit.
+
 ## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
 - Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
 - Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.
