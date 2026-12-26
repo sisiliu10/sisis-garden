@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Duck Dive spielt sich wie das Vorbild (wartet auf Sisis Ja)
+- Sisi: "Sprungbrett ist irgendwie nicht so hoch", "Blümchen Muster auch unnötig", "Konzentrier dich wirklich aufs Spiel und wie es bei panfu ist". Das Original nochmal gespielt und verglichen.
+- Turm 340 statt 230 Pixel und schlicht. Jeder geworfene Pfeil macht die Sprünge höher, mehrere Pfeile pro Sprung, die Ente klettert allein und springt oben von selbst. Raus: Ballon, Pfeilblase, Schaum, goldene Zone, Brett-Timing, Tiere mit Noten.
+- Neu von uns: ist der nächste Pfeil zu weit weg, flattert die Ente.
+
 ## 26 Dec 2026: Duck Dive passt besser zum Garten (live)
 - Sisi: "Judge design cohesiveness and aesthetics". Eigenes Urteil: das Spiel selbst gut, der Hintergrund wirkte wie aus einem anderen Spiel (Palme, olivgrüne Büsche, fleckige Berge, Schaum wie leere Sprechblase, zwölf Pfeile über dem Turm).
 - Gebaut: Bäume und Grün vom Garten statt Palme, ruhige Berge in zwei Tönen, ein cremefarbener Turm für alle Runden, Seifenblasen, Pfeilzahl auf einem Papierschild wie die Münzen, Sonne und Mond frei am Himmel, am Handy keine Hütte mehr. Spielablauf unverändert.
