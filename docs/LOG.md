@@ -8,6 +8,21 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Ich will dass das Enten Spiel als separate Mini Game Fenster kommt", "soll mehr wie Panfu Spiel sein", "Sprungbrett statt Blume". Die Ente im Pool öffnet ein Bild über den ganzen Bildschirm. Du hüpfst auf einem Trampolin und wirfst Saugnapf-Pfeile an den Sprungturm, sie sind die Leiter für die Ente. Oben springt sie vom Sprungbrett in den Schwimmring. So ging Bolly Hop laut panfu.de und panfutimes.de.tl; Bilder, Figuren und Name sind unsere.
 - Nach jedem Sprung hüpfst du schneller und es ist eine andere Tageszeit. Zu zweit: Der Freund tippt im selben Garten auch auf die Ente, dann wechselt ihr euch auf dem Trampolin ab.
 - Annahmen: 12 Pfeile und Münzen wie vorher; den Absprung tippt man selbst; man muss nicht mehr zum Pool laufen.
+- Sisi (26 Dec): "ich komme nicht auf das Entenspiel". In der alten Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy gar nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall, auch vom Traktor oder von der Schaukel aus.
+
+## 25 Dec 2026, nachts: Seitenprofile neu gezeichnet (live, Sisi: "Yes besser")
+- Sisi: "Bitte überarbeite generell seitenprofile", "Sieht gerade nicht so süß aus", nach dem ersten Entwurf "Noch besser machen pls". `drawAvatarSide` zeigt die Figur jetzt halb gedreht statt ganz von der Seite: beide Augen, Mund und Ausschnitt wie von vorne, runde Haare, kräftiger Körper, Arme schwingen beim Gehen. Alle Frisuren, Kleider, Hüte und Brillen passen dazu; beim Kuss spitzt man die Lippen.
+- Dritte Runde ("Schon besser, jetzt optimier dass es wirklich professionell aussieht"): ein geschlossener Umriss um die ganze Figur im dunklen Ton der Farbe daneben (`avatarRim`), Licht von oben links, Schatten an Körper, Kinn und Rock, Glanzband und Strähnen im Haar, ruhiger Stand, beim Gehen wippt der Körper und beide Arme schwingen.
+- "Der weiße Punkt fehlt beim anderen": beide Augen gleich groß, jedes mit Glanzpunkt oben links.
+- Auch die Arme bei der Umarmung haben keine schwarzen Balken mehr. Im Office Crush tragen Boss und Praktikantin Tasse und Kartons mit `hold`.
+- Entfernt: Leiter- und Sitzhaltung von der Seite (benutzte niemand mehr). Baut auf der Umarmung (PR 98) auf.
+
+## 25 Dec 2026, nachts: Umarmung und Kuss sehen verschieden aus, Winken ist raus (live)
+- Sisi: "Zwischen hug und kiss gibt es grade keinen unterschied". Stimmt: Beide zeigten nur dieselben kleinen Herzen, die Figuren standen still.
+- Hug: Beide drehen sich zueinander, legen die Arme umeinander und wiegen sich, darüber schlägt ein großes Herz. Kiss: ein Küsschen auf die Wange, der andere wird rot und hüpft, viele kleine Herzen. Auf beiden Bildschirmen, mit allen Kleidern und Frisuren.
+- Sisi: "Wave Funktion bitte Raus nehmen": Wave ist aus der Freundeskarte, der Rest rückt zusammen.
+- Beim Testen gefunden: Wer einen Garten betrat, stand für den anderen bis zum ersten Schritt am falschen Platz (`bridge.js` schickt jetzt auch einen Sprung). Auf dem Weg zum Freund bleibt man nicht mehr an Hängematte oder Brunnen hängen.
+- Annahmen: Beim Reiten, Schwimmen, Schaukeln oder mit Zaubertrank kommen nur die Herzen; der Kuss geht auf die Wange.
 
 ## 26.12.2026: Das Zimmer dreht sich nicht mehr (Sisi: "Das drehen doch raus pls")
 - Immer die gewohnte Ansicht, ein Wisch tut nichts. Vorher ein Entwurf mit vier festen Ansichten, nie live. Möbel einzeln drehen (Turn) bleibt.

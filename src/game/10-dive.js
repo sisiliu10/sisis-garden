@@ -51,16 +51,18 @@ function dvIdleDuck(t){if(!dvBare())return;const x=POOL.x0+14,y=POOL.y1-10-(pool
   R(x,y,6,3,'#ffd23f');R(x+5,y-2,3,3,'#ffd23f');R(x+8,y-1,2,1,'#f2a03a');R(x+6,y-2,1,1,'#2a2430');}
 
 /* ---------- in the garden: the duck opens the window ---------- */
-const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x)<11&&ly>y-10&&ly<y+7;};
-const dvCan=()=>!(av.jump||av.hop||knock||fling||slide||passOf||tramp||drive||wsSeat!==null||mySeat!==null||fish||arr||hamOn||climb||fireSeat!==null);
+/* the duck and the bubble above it, with room for a finger */
+const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-1)<14&&ly>y-20&&ly<y+9;};
+/* from anywhere in the garden, whatever you are doing (Sisi, 26 Dec 2026): not in mid-air, on someone's back or while you arrange things */
+const dvCan=()=>!(av.jump||av.hop||knock||fling||slide||passOf||arr||climb);
 /* a friend in this garden who plays and has nobody yet */
 const dvHost=()=>livePeers().find(p=>p.scene==='garden'&&p.dv&&!p.dv[7]);
-function dvTap(lx,ly){if(!dvNear(lx,ly)||!dvCan())return false;dvOpen();return true;}   /* gardenDown: true = the tap was for the game */
+function dvTap(lx,ly){if(moving||!dvNear(lx,ly)||!dvCan()||peerAt(lx,ly))return false;dvOpen();return true;}   /* gardenDown: true = the tap was for the game */
 function dvItems(t){if(!dvOn()&&dvCan()&&!moving){const [x,y]=dvIdleAt();if(Math.hypot(av.x-x,av.y-y)<(dvHost()?170:62))ACTB.push([x+3,y-3,'dive',t]);}return [];}
 
 /* ---------- the window ---------- */
 const dvM=document.getElementById('dvM'),dvCan0=document.getElementById('dvCv'),dvG=dvCan0.getContext('2d'),dvTitle=document.getElementById('dvT'),dvEndEl=document.getElementById('dvEnd'),dvPts=document.getElementById('dvPts'),dvAgain=document.getElementById('dvAgain'),dvSeeds=document.getElementById('dvBar');
-function dvOpen(){const h=dvHost();if(riding)dismount();if(gun)gunPut();av.target=null;for(const k in keys)keys[k]=false;
+function dvOpen(){const h=dvHost();if(riding)dismount();if(gun)gunPut();av.target=null;fish=null;for(const k in keys)keys[k]=false;
   dvLv=0;dvMood=skyState().night>.5?3:0;dvLeap=0;dvBits=[];dvM.classList.add('show');dvFit();dvSnd('quack',.5);buzz('tap');
   if(h){dv=null;dvFly=[];dvJ={peer:h.id,id:h.dv[0],k:0,h:0,wait:0,at:performance.now()};dvFollow(livePeers());}else dvStart();}
 function dvClose(){dv=null;dvJ=null;dvFly=[];dvBits=[];lastPres='';dvM.classList.remove('show');}

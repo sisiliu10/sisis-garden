@@ -2074,10 +2074,10 @@ def friend_water(pw, chk, device):
         chk("friend: the host's own row is untouched", host == 0, str(host))
         # tap a friend: one card of stickers with one word each
         pg.evaluate("()=>{const r=document.getElementById('c').getBoundingClientRect();window.__actMenu(r.left+r.width/2,r.top+r.height*.6);}"); pg.wait_for_timeout(300)
-        words = [pg.locator("#actMenu .amc", has_text=w) for w in ("Wave", "Hug", "Kiss", "Push", "Splash")]
-        chk("tap a friend: stickers Wave, Hug, Kiss, Push, Splash", all(seen(w) for w in words))
+        words = [pg.locator("#actMenu .amc", has_text=w) for w in ("Hug", "Kiss", "Push", "Splash")]
+        chk("tap a friend: stickers Hug, Kiss, Push, Splash, no Wave (Sisi, 25 Dec 2026)", all(seen(w) for w in words) and pg.locator("#actMenu .amc", has_text="Wave").count() == 0)
         c.press(words[0]); pg.wait_for_timeout(300)
-        chk("Wave closes the card", not seen(pg.locator("#actMenu .amc").first))
+        chk("Hug closes the card", not seen(pg.locator("#actMenu .amc").first))
     finally:
         c.close()
     # back home as Sisi: André watered her tree; her game folds it in and tells her
@@ -2381,6 +2381,25 @@ def friend_hearts(pw, chk, device):
         c.close()
 
 
+# --- a hug and a kiss are two different things, on both screens (Sisi, 25 Dec 2026) ---
+def hug_kiss(pw, chk, device):
+    a = Ctx(pw, device); A = a.pg
+    L = lambda q: q.evaluate("()=>window.__love()[0]||null")
+    try:
+        A.goto(BASE + "?u=" + SISI); A.wait_for_function("()=>window.__loveDo&&window.__firstSet")
+        B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
+        B.get_by_placeholder("Your name").fill("Andre"); a.press(B.get_by_role("button", name="Boy", exact=True)); a.press(B.get_by_role("button", name="Into the garden"))
+        for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
+        A.wait_for_timeout(1500)
+        for k in ("hug", "kiss"):
+            chk(f"{k}: André is there", wait_text_fn(A, lambda: A.evaluate("(k)=>window.__loveDo(k)", k), 8000))
+            both = lambda: all((l or {}).get("k") == k and l["on"] for l in (L(A), L(B)))
+            chk(f"{k}: the two of them really do it, on both screens", wait_text_fn(A, both, 6000), str([L(A), L(B)]))
+            chk(f"{k}: then they stand as before", wait_text_fn(A, lambda: not L(A) and not L(B), 6000), str([L(A), L(B)]))
+    finally:
+        a.close()
+
+
 # --- the post robin (Sisi, 25 Dec 2026: a gentle nudge to write or draw when friends meet) ---
 def post_robin(pw, chk, device):
     B = lambda pg, o=None: pg.evaluate("(o)=>window.__postBird(o)", o)
@@ -2529,6 +2548,8 @@ JOURNEYS = [
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
+    ("D hug and kiss", hug_kiss, DESKTOP),
+    ("P hug and kiss", hug_kiss, PHONE),
     ("D ask letter", ask_letter, DESKTOP),
     ("P ask letter", ask_letter, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
@@ -5229,6 +5250,19 @@ def pool_dive(pw, chk, device):
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())
         c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
         chk("the × leads back to the garden", D() is None and pg.locator("#dvM").is_hidden() and pg.locator("#barB").is_visible())
+        # Sisi (26 Dec 2026): she could not get in: the bubble took no tap, and with the pool moved to the left the duck did nothing
+        sc = pg.evaluate("()=>(__garden(10,0)[0]-__garden(0,0)[0])/10")
+        def opens(dx=0, dy=0):
+            q = pg.evaluate("()=>window.__diveSpot()"); c.point(q[0] + dx * sc, q[1] + dy * sc)
+            ok = wait_text_fn(pg, lambda: ph() == "up", 2500)
+            if ok: c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
+            return ok
+        chk("a tap on the bubble above the duck opens it too", opens(3, -13))
+        pg.evaluate("()=>window.__avAt(60,230)"); pg.wait_for_timeout(1200)
+        chk("and the duck from far away, without a bubble", opens())
+        q = pg.evaluate("()=>window.__big.screen('pool')"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300)
+        pg.mouse.move(q[0] - 60 * sc, q[1], steps=5); pg.mouse.move(q[0] - 126 * sc, q[1], steps=5); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(500)
+        chk("and with the pool on the other side of the garden", pg.evaluate("()=>window.__big.at('pool')[0]") < -100 and opens())
     finally:
         c.close()
 
