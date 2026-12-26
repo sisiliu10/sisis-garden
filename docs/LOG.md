@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Pflanzen erst verschieben, dann einpflanzen (live)
+- André (Wunsch 19:27): "wenn man es verschieben will wird es sofort da gepflanzt wo man es hinschiebt". Sisi: "Fix his last point. Make it more user friendly."
+- Ziehen oder woanders hintippen verschiebt die schwebende Pflanze nur noch, so oft man will. Erst der grüne Haken über ihr pflanzt sie ein (am Computer auch Enter), das × legt sie zurück. Beim Ziehen bleibt sie da am Finger, wo man sie anfasst.
+- Annahme: am Computer folgt sie nicht mehr von selbst der Maus, sonst käme man nie an den Haken; Handy und Computer sind jetzt gleich.
+
 ## 26 Dec 2026: Duck Dive passt besser zum Garten (live)
 - Sisi: "Judge design cohesiveness and aesthetics". Eigenes Urteil: das Spiel selbst gut, der Hintergrund wirkte wie aus einem anderen Spiel (Palme, olivgrüne Büsche, fleckige Berge, Schaum wie leere Sprechblase, zwölf Pfeile über dem Turm).
 - Gebaut: Bäume und Grün vom Garten statt Palme, ruhige Berge in zwei Tönen, ein cremefarbener Turm für alle Runden, Seifenblasen, Pfeilzahl auf einem Papierschild wie die Münzen, Sonne und Mond frei am Himmel, am Handy keine Hütte mehr. Spielablauf unverändert.
