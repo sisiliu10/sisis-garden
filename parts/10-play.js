@@ -1,4 +1,4 @@
-/*72fc0e15f5*/
+/*b3c93e0263*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -354,7 +354,7 @@ const toBed=!pendRide&&abedGo();
 if(!toBed&&now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
 if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
 const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;alpTreatTick(dt);
-if(alp.moving){const sp=alpTreat||alpGag?30:toBed?18:11;const nx=alp.x+dx/d*sp*dt,ny=alp.y+dy/d*sp*dt;
+if(alp.moving){const sp=alpTreat||alpGag?30:toBed?45:11,go=Math.min(d,sp*dt),nx=alp.x+dx/d*go,ny=alp.y+dy/d*go;
 
 const w=drive&&drive.tr?26:20;if(drive&&alpIn({x:nx,y:ny},av.x,av.y,w)&&(!alpIn(alp,av.x,av.y,w)||Math.hypot(nx-av.x,ny-av.y)<Math.hypot(alp.x-av.x,alp.y-av.y))||tracBlocked(nx,ny)&&!tracBlocked(alp.x,alp.y)){alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;return;}
 alp.x=nx;alp.y=ny;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}

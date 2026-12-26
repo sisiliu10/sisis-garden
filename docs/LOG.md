@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, morgens: Mochi trabt ins Bett
+- Sisi: "Wenn man auf Bett klickt sollte Lama etwas schneller dahin laufen". Er läuft jetzt zweieinhalbmal so schnell hin (45 statt 18, du selbst gehst 70), die Beine gehen schneller mit.
+
 ## 26 Dec 2026: „The Forest" steht in der Mitte (live)
 - Sisi: "das The Forest sollte mittigen erscheinen wenn man reingeht". Das Namensband stand auf 40 % der Höhe, jetzt genau in der Bildschirmmitte, am Handy und am Computer. Gilt für jedes Namensband (`showTitle`), auch in Gruppengärten.
 
