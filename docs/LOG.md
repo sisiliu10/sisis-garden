@@ -7,6 +7,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26 Dec 2026: Der Katalog ist ein Bilderbuch
 - Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
 - Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).
+## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
+- Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
+- Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.
+- Annahme: Wie viele Likes und Aufrufe der eigene Garten hat, stand nur auf der Insel-Karte und ist jetzt nirgends zu sehen, bis Sisi einen neuen Platz dafür will.
+
+## 26 Dec 2026: Pflanzen für die Wiese im gleichen Look (live)
+- Sisi zu "Sow a plant": "Das auch nicer gestalten". Gleiche flache Karte wie beim Gemüse: alle 14 Pflanzen auf einmal und doppelt so groß, darunter nur Zeit und Preis, Funde aus dem Wald zuerst. Die Wiese bleibt hell und zu sehen. Ist sie voll, steht nur "The meadow is full" da.
 
 ## 26 Dec 2026: Saat-Karte liegt flach unten, das Beet bleibt sichtbar (live)
 - Sisi: "Wie das hier besser gestalten" (Karte "Plant 5 seeds"). Drei Entwürfe gezeigt, sie nahm "Beet bleibt sichtbar". Alle 15 Pflanzen auf einmal, ohne Scrollen, nach Wachszeit; weg sind Titel, Levelbalken, Uhren, Namen und der Satz unten. Der Garten bleibt hell, die Ansicht rückt, bis die gewählten Felder über der Karte stehen. Tippen in den Garten schließt sie, auf ein anderes Feld wählt dieses.
