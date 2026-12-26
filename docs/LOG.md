@@ -7,8 +7,26 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26 Dec 2026: Duck Dive neu, im eigenen Fenster (noch nicht live)
 - Sisi: "als separate Mini Game Fenster", "mehr wie Panfu Spiel", "Sprungbrett statt Blume", dann "redesigned das Spiel, dass es nicer aussieht und mehr Spaß macht". Trampolin auf einer Wolke, Pfeile an den Sprungturm, die Ente klettert daran hoch, das Bild fährt mit. Ballon, Pfeile in der Blase, Schaum; Absprung vom Brett, Saltos per Tipp, Noten von Katze, Huhn und Hase. Jeder Turm ist höher, hat eine andere Farbe und Tageszeit.
 - Sisi: "ich komme nicht auf das Entenspiel". In der Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall.
-- Sisi: "soll aber simpler aussehen". Weg sind Berge, Haus, Bäume, Wimpel, Holzdeck, Fliesen, Fenster, Sonnenschirm und Muster. Jetzt ein einfarbiger Himmel, ein Hügel, Wiese, Pool und ein weißer Turm mit breiten Streifen; statt zwölf Pfeilen unten einer mit Zahl. Spiel und Regeln unverändert.
-- Annahmen: Münzen wie vorher (höchstens 16, drei bezahlte Sprünge am Tag); sechs Türme, danach bleibt es beim höchsten.
+- Sisi: "soll aber simpler aussehen", dann "mehr wie bei Panfu". Zwei Entwürfe (Freibad, Insel), sie nahm das Freibad: ein festes Bild mit Sprungturm, Trampolin am Boden, Palme und großem Pool. Man springt neben dem Turm so hoch wie der Turm, nichts fährt mehr mit, die Wolke ist weg. Jede Runde ist schneller und hat einen anderen Turm ("Next" statt "Higher").
+- Annahmen: Münzen wie vorher (höchstens 16, drei bezahlte Sprünge am Tag); sechs Runden, danach bleibt es bei der schnellsten.
+
+## 26 Dec 2026, quicker through the long room
+- Built: a tap on something far away in the cottage's room makes you run there (the wardrobe from the door took 4.3 s). Journey "chat+panels" waits for the way and belongs to `03-room` now; the wardrobe itself always worked.
+
+## 26 Dec 2026: Der Wald in einer Handschrift (live, Sisi: "Yes")
+- Sisi nannte sechs Punkte, die die Qualität drücken (Pixeldichte, Konturen, Fluss, Brücke, Schatten, Weg), am deutlichsten: großer Baum neben simplen Beerenbüschen.
+- Beerenbüsche, Baumstamm, Rotkehlchen, Farne, kleine Eichen und der Lianen-Ast sind neu gezeichnet, aus denselben Blattpolstern und derselben Rinde wie die alten Bäume. Pflanzen haben eine dunkelgrüne Kontur, Dinge und Tiere die Tintenkontur.
+- Der Schnee auf den Kronen sah wie eine weiße Kontur aus; jetzt sind es einzelne Schneehauben, der dunkle Waldrand hat keinen.
+- Fluss mit Buchten, Erdkante, kleinen Stränden, Steinen, Seerosen; er kommt hinter dem großen Baum hervor, keine abgeschnittenen Stücke mehr. Brücke mit zehn verschiedenen Brettern, Pfosten und Seilen. Weg mit wechselnder Breite, ausgetretenen Stellen, Kieseln, ohne Steinplatten.
+- Weiche gemeinsame Kronenschatten nach rechts unten, dunkler Kontakt am Boden und Grashalme vor jedem Fuß. Neue Datei `03-forest-ground.js`.
+- Annahmen: Laufwege, Wasser zum Laufen und alle Plätze sind unverändert. Der Avatar bleibt, wie er ist, er gilt im ganzen Spiel.
+
+## 26 Dec 2026, the shovel itself redrawn (live, Sisi: "Live stellen")
+- Sisi: "Schaufel schöner machen": round red grip like the roof, wooden shaft, light steel blade, stuck in a little heap of earth; in your hands and in the catalogue the whole blade shows.
+
+## 26 Dec 2026: Teich etwas schmaler (live)
+- Sisi: "Teich ein kleines bisschen weniger breit damit man gut durchkommen kann". 12 Pixel weniger auf jeder Seite (`POND.rx` 64 statt 76), Höhe, Steg und alles drumherum unverändert, in allen Stilen. Seerosen, Kois, Schilf und Flamingo sind mitgerückt (`POND_PADS`).
+- Gespeichertes bleibt, wo es ist; am Ufer ist jetzt einfach Wiese.
 
 ## 26 Dec 2026, the room fills the phone's screen
 - Built: the cottage's room is seen straight from the front and as big as the screen (Sisi: "Ansicht die freundlicher ist fürs Handy", "Über ganzen Bildschirm", then "Ja, so bauen" on the picture). Everything about 1.75x bigger on her phone, twice as long a floor, colours, walls, floor and things work as before. Shorter screens scroll, a computer shows it in the middle.

@@ -598,8 +598,8 @@ def chat_and_panels(pw, chk, device):
         c.home()  # new people start as visitors; the wardrobe is in their own cottage
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         # tap the wardrobe on the right wall of the cottage, like a person would
-        pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')")); pg.wait_for_timeout(3500)
-        chk("the wardrobe opens the outfit editor", seen(pg.get_by_role("heading", name=re.compile("wardrobe", re.I))) and
+        pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')"))   # a walk through the whole room first
+        chk("the wardrobe opens the outfit editor", wait_seen(pg, pg.get_by_role("heading", name=re.compile("wardrobe", re.I)), 8000) and
             seen(c.btn("✦ Surprise me")))
         # Clothes has four drawers (tops, bottoms, shoes, coats), one tap each, no scrolling through everything
         c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)
@@ -5267,13 +5267,13 @@ def pool_dive(pw, chk, device):
         dive_play(pg, tap)
         chk("the duck climbed the arrows and dived into the pool", wait_text_fn(pg, lambda: (D() or {}).get("win", -1) >= 0 and ph() == "end", 4000), str(D()))
         chk("it turned somersaults and the animals hold up their marks", D()["fl"] >= 1 and len(D()["marks"]) == 3 and all(1 <= m <= 10 for m in D()["marks"]), str(D()))
-        higher = pg.get_by_role("button", name="Higher"); again = pg.get_by_role("button", name="Again")
+        higher = pg.locator("#dvM").get_by_role("button", name="Next"); again = pg.get_by_role("button", name="Again")
         chk("then the coins show and you can play again", wait_text_fn(pg, lambda: higher.is_visible() and pg.locator("#dvPts").is_visible(), 6000))
         chk("the dive paid coins", 4 <= coins() - n0 <= 16, f"{n0} -> {coins()}")
         c.press(higher)
-        chk("the next tower is higher", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1 and D()["H"] > 150, str(D()))
+        chk("the next tower comes", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1, str(D()))
         for _ in range(12):   # all arrows thrown far above the duck: nothing to climb on
-            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+42}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+112}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
         n1 = coins()
         chk("without an arrow in reach the round just ends", wait_text_fn(pg, lambda: ph() == "end" and again.is_visible(), 9000), str(D()))
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())
@@ -5323,7 +5323,7 @@ def pool_dive_two(pw, chk, device):
             if D(a).get("ph") == "end" or not D(a): break
             pg = a if D(a).get("mine") else b; pg.bring_to_front(); dive_play(pg, lambda: pg.mouse.click(300, 300), 2 if D(a).get("ph") == "top" else 1); a.wait_for_timeout(500)
         chk("the dive ends the round for both", wait_text_fn(b, lambda: D(a).get("ph") == "end" and D(b).get("ph") == "end", 8000), f"{D(a)} {D(b)}")
-        a.bring_to_front(); a.get_by_role("button", name=re.compile("Again|Higher")).click()
+        a.bring_to_front(); a.locator("#dvM").get_by_role("button", name=re.compile("Again|Next")).click()
         chk("the next tower takes the friend along", wait_text_fn(b, lambda: D(b).get("ph") == "up" and D(b).get("mate") and D(b).get("n") == 12 and D(a).get("mate"), 8000), f"{D(a)} {D(b)}")
         a.keyboard.press("Escape")
         chk("one leaves, the round is over for both", wait_text_fn(b, lambda: not D(b), 5000), str(D(b)))

@@ -1,21 +1,22 @@
 /* ================= Duck Dive: the little game behind the pool's duck (Sisi, 25 Dec 2026) =================
    Tap the duck in the garden pool and the game opens in its own window over the whole screen (Sisi: "als separate Mini Game
    Fenster", "mehr wie Panfu Spiel", "Sprungbrett statt Blume"; 26 Dec: "nicer aussieht und mehr Spaß macht").
-   You bounce on a trampoline that stands on a cloud; a tap throws one of twelve sucker arrows, it sticks to the diving tower as
-   high as your hand is right then. The arrows are the duck's ladder: it hops at most `DV_REACH` (yellow on the tower). In the
-   bright part on top (`DV_GOLD`) the throw is perfect, three in a row bring an arrow back. Cloud and view climb along.
-   On the tower hang a balloon (carries the duck up) and arrows in a bubble (+2), and from the second tower on foam, where
-   nothing sticks (`dvPlan`). On the springboard a tap jumps, best when the board is bent (it shines); every tap in the air is a
-   somersault, but it must be over before the water. Kitty, hen and bunny hold up their marks. Every tower is higher, faster and
-   at another time of day; without arrows it starts at the first one again. Behind it only a plain sky and one hill.
+   An open-air pool after Bolly Hop's own place (Sisi, 26 Dec 2026: "mehr wie bei Panfu", her pick "Freibad"): everything stands in
+   one still picture. You bounce on a trampoline beside the diving tower, as high as the tower; a tap throws one of twelve sucker
+   arrows, it sticks where your hand is right then. The arrows are the duck's ladder: it hops at most `DV_REACH` (white on the
+   tower). In the wide part on top (`DV_GOLD`) the throw is perfect, three in a row bring an arrow back. On the tower hang a
+   balloon (carries the duck up) and arrows in a bubble (+2), and from the second round on foam, where nothing sticks (`dvPlan`).
+   On the springboard a tap jumps, best when the board is bent (it shines); every tap in the air is a somersault, but it must be
+   over before the water. Kitty, hen and bunny hold up their marks. Every round is faster, with another tower and at another time
+   of day; without arrows it starts at the first one again.
    With a friend: who opened the window runs the round (`dv.own`) and sends it in presence `dv`. A friend in the same garden
    sees the bubble over the duck; a tap opens the same round on their screen and you bounce and throw in turns, their throws
    come back in presence `dj`. Nothing is stored. */
-const DV_SEEDS=12,DV_REACH=34,DV_GOLD=25,DV_AMP=68,DV_DAY=3,DV_PH=['grow','up','top','fall','end'],DV_HS=[150,185,215,245,275,300],DV_SPIN=.36,DV_BAL=48;
+const DV_SEEDS=12,DV_REACH=34,DV_GOLD=25,DV_DAY=3,DV_PH=['grow','up','top','fall','end'],DV_H=150,DV_LV=6,DV_SPIN=.36,DV_BAL=40;
 let dv=null,dvJ=null,dvLv=0,dvMood=0,dvFly=[],dvBits=[],dvMarkT=0,dvLeap=0;   /* dvJ: the round I help with {peer,id,k,h,wait} */
-let dvCam=0,dvCld=6,dvShake=0,dvWave=9;   /* how far the view climbed, how high the cloud floats, the ripples since the splash */
+let dvShake=0,dvWave=9;   /* the ripples since the splash */
 let dvV={W:130,H:282,k:3,sat:0,cx:65,base:200,x0:6,x1:124,y0:206,y1:244,key:''};   /* the window: its size, the tower's foot, the pool */
-const dvTx=()=>dvV.cx-3,dvLx=()=>dvV.cx+38,dvBx=()=>dvV.cx-45,dvRingY=()=>Math.round((dvV.y0+dvV.y1)/2)+5;
+const dvTx=()=>dvV.cx-3,dvLx=()=>dvV.cx+38,dvBx=()=>dvV.cx-45,dvRingY=()=>dvV.base+42;
 /* dvTx: the tower's left side; dvLx: where the duck comes down; dvBx: the trampoline */
 const dvOn=()=>dvM.classList.contains('show');
 const dvSnd=(k,a)=>{try{Sfx[k](a);}catch(e){}};
@@ -29,17 +30,19 @@ function dvCv(k,w,h,fn){if(DV_CV[k])return DV_CV[k];const c=document.createEleme
   return DV_CV[k]=c;}
 /* an ellipse from rows of pixels, for the painter P */
 const dvO=(P,cx,cy,rx,ry,c)=>{for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y-cy)*(y-cy)/((ry+.4)*(ry+.4)))));if(w>0)P(Math.round(cx)-w,y,2*w+1,1,c);}};
-/* Plain on purpose (Sisi, 26 Dec 2026: "soll aber simpler aussehen"): big calm areas, one shade each, nothing that has no job. */
-/* the diving tower: a white column with wide bands, a colour per tower, a wooden platform on top */
-const DV_TOPH=2,DV_COL=['#f4a7b9','#8fd17c','#7fb2e8','#ffd23f','#c9a6e8','#f2a03a'];
-const dvTowerCv=(lv,H)=>dvCv('tower'+lv,54,H+DV_TOPH+3,P=>{const y0=DV_TOPH,b=y0+H,C=DV_COL[lv%DV_COL.length];
-  P(17,y0+4,20,H-4,'#fffdf7');for(let y=b-60;y>y0-30;y-=60){const a=Math.max(y0+4,y);P(17,a,20,y+30-a,C);}
-  P(10,y0,34,5,'#dfa868');});
+/* Big calm areas, a light and a dark edge, nothing that has no job (Sisi, 26 Dec 2026: "soll aber simpler aussehen"). */
+/* the diving tower: a round column with bands, other colours every round, a red platform on top */
+const DV_TOPH=2,DV_Y=['#f2d16b','#ffd23f','#f2a03a'],DV_R=['#f4a7b9','#e8506c','#d9483b'],DV_W=['#ffffff','#eef3f2','#cfd6da'],
+  DV_COL=[[DV_Y,DV_R],[DV_W,DV_R],[['#b8e0a8','#8fd17c','#5c9a3c'],DV_W],[['#fde4d0','#f4a7b9','#eba3bb'],DV_W],[['#f2d16b','#f2a03a','#cf7652'],DV_W],[['#eef3f2','#c9a6e8','#7a90c2'],DV_Y]];
+const dvTowerCv=lv=>dvCv('tower'+lv,54,DV_H+DV_TOPH+3,P=>{const y0=DV_TOPH,b=y0+DV_H,[A,B]=DV_COL[lv%DV_COL.length];
+  const col=(y,h,C)=>{P(17,y,20,h,C[1]);P(17,y,4,h,C[0]);P(31,y,6,h,C[2]);};
+  col(y0+4,DV_H-4,A);for(let y=b-18;y>y0+14;y-=34)col(y,9,B);
+  P(13,b-4,28,5,'#cfd6da');P(13,b-4,28,2,'#ffffff');
+  P(9,y0+1,35,4,DV_R[1]);P(10,y0,33,6,DV_R[1]);P(10,y0,33,2,DV_R[0]);});
 /* a toy arrow: a wooden shaft, a red sucker in front, green at the end; f: it flies or is in your hand, without squeezed sucker */
 const dvArrowCv=f=>dvCv('arr'+f,24,9,P=>{P(4,4,15,1,'#dfa868');P(1,3,5,3,'#8fd17c');if(f)P(18,2,3,5,'#e8506c');else P(19,1,3,7,'#e8506c');});
-/* a cloud with a trampoline on it */
-const dvCloudCv=()=>dvCv('cloud',50,20,P=>{for(const [x,y,r] of [[10,10,7],[24,11,8],[38,10,7]])dvO(P,x,y,r,7,'#ffffff');P(8,14,34,4,'#ffffff');});
-const dvTrampCv=d=>dvCv('tr'+d,38,12,P=>{P(5,5,2,5,'#e8506c');P(31,5,2,5,'#e8506c');P(1,3,36,3,'#e8506c');P(5,d?4:2,28,2,'#7a90c2');});
+/* the trampoline; d: somebody lands on it */
+const dvTrampCv=d=>dvCv('tr'+d,44,22,P=>{P(5,9,3,11,'#e8506c');P(35,9,3,11,'#e8506c');dvO(P,21,8,20,4,'#e8506c');dvO(P,21,7,19,3,'#f4a7b9');dvO(P,21,d?8:7,15,2,'#7a90c2');});
 /* the duck, 24 x 24, looking right. 0 standing, 1 wings up, 2 rolled up for a somersault; b: a red scarf when it freezes; s: which way it looks */
 const dvDuckCv=(f,b,s)=>dvCv('dk'+f+b+s,24,24,P0=>{const P=(x,y,w,h,c)=>P0(s>0?x:24-x-w,y,w,h,c),Y='#ffd23f',D='#f2a03a',L='#f6ead2',M='#f2d16b';
   if(f===2){dvO(P,11,12,9,8,D);dvO(P,11,11,8.6,7.4,Y);dvO(P,14,9,5,4,M);dvO(P,14,9,4,3,Y);P(15,7,2,3,'#2a2430');P(15,7,1,1,'#ffffff');P(19,9,4,2,D);P(19,11,3,1,'#cf7652');dvO(P,8,13,4.4,3.4,D);dvO(P,8,12,4,3,M);P(4,19,3,3,D);P(9,20,3,3,D);P(13,11,3,2,'#f4a7b9');return;}
@@ -77,26 +80,25 @@ function dvItems(t){if(!dvOn()&&dvCan()&&!moving){const [x,y]=dvIdleAt();if(Math
 /* ---------- the window ---------- */
 const dvM=document.getElementById('dvM'),dvCan0=document.getElementById('dvCv'),dvG=dvCan0.getContext('2d'),dvTitle=document.getElementById('dvT'),dvEndEl=document.getElementById('dvEnd'),dvPts=document.getElementById('dvPts'),dvAgain=document.getElementById('dvAgain'),dvSeeds=document.getElementById('dvBar');
 function dvOpen(){const h=dvHost();if(riding)dismount();if(gun)gunPut();av.target=null;fish=null;for(const k in keys)keys[k]=false;
-  dvLv=0;dvCam=0;dvMood=skyState().night>.5?3:0;dvLeap=0;dvBits=[];dvM.classList.add('show');dvFit();dvSnd('quack',.5);buzz('tap');
+  dvLv=0;dvMood=skyState().night>.5?3:0;dvLeap=0;dvBits=[];dvM.classList.add('show');dvFit();dvSnd('quack',.5);buzz('tap');
   if(h){dv=null;dvFly=[];dvJ={peer:h.id,id:h.dv[0],k:0,h:0,wait:0,at:performance.now()};dvFollow(livePeers());}else dvStart();}
 function dvClose(){dv=null;dvJ=null;dvFly=[];dvBits=[];lastPres='';dvM.classList.remove('show');}
-const dvNew=(own,id,lv)=>({own,id,lv,H:DV_HS[lv],plan:dvPlan(id,lv),ph:'grow',t:0,n:DV_SEEDS,st:[],dh:0,hop:null,tn:0,mate:null,win:-1,idle:0,pay:0,pw:0,fl:0,sp:0,more:false,gold:0,used:{}});
+const dvNew=(own,id,lv)=>({own,id,lv,H:DV_H,plan:dvPlan(id,lv),ph:'grow',t:0,n:DV_SEEDS,st:[],dh:0,hop:null,tn:0,mate:null,win:-1,idle:0,pay:0,pw:0,fl:0,sp:0,more:false,gold:0,used:{}});
 /* what hangs on this tower, the same on both screens: bal = balloon, bag = two arrows, foam = nothing sticks there */
-function dvPlan(id,lv){const r=rng([...id].reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,7+lv)),H=DV_HS[lv],o={bal:[],bag:[],foam:[]};
-  o.bal.push(Math.round(H*.28+r()*H*.2));if(lv>2)o.bal.push(Math.round(H*.62+r()*20));
-  if(lv)o.bag.push(Math.round(H*.56+r()*12));
+function dvPlan(id,lv){const r=rng([...id].reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,7+lv)),H=DV_H,o={bal:[],bag:[],foam:[]};
+  o.bal.push(Math.round(H*.24+r()*H*.13));
+  if(lv)o.bag.push(Math.round(H*.62+r()*12));
   const free=h=>h>34&&h<H-22&&o.bal.concat(o.bag).every(v=>Math.abs(v-h)>17)&&o.foam.every(v=>Math.abs(v-h)>38);
   for(let i=0,n=Math.min(4,lv);i<60&&o.foam.length<n;i++){const h=Math.round(30+r()*(H-50));if(free(h))o.foam.push(h);}
   return o;}
 const DV_FOAM=6,dvFoamAt=h=>dv.plan.foam.some(f=>Math.abs(f-h)<=DV_FOAM);
 function dvStart(){dv=dvNew(true,Math.random().toString(36).slice(2,8),dvLv);dvFresh();dvSnd('hop',.4);dvHud();}
-function dvFresh(){dvFly=[];dvMarkT=0;dvCld=6;dvWave=9;lastPres='';dvCam=dvCamTop();}   /* the view starts up at the springboard and comes down */
-const dvCamTop=()=>Math.max(0,dv.H-(dvV.base-Math.round(dvV.H*.5)));
+function dvFresh(){dvFly=[];dvMarkT=0;dvWave=9;lastPres='';}
 function dvFit(){const dpr=devicePixelRatio||1,w=dvM.clientWidth,h=dvM.clientHeight;if(w<80)return;
   const k=Math.max(1,Math.floor(Math.min(w*dpr/130,h*dpr/270)+.001)),W=Math.ceil(w*dpr/k),H=Math.ceil(h*dpr/k),sat=Math.ceil(SAT*dpr/k),sab=Math.ceil(SAB*dpr/k);
   if(dvCan0.width!==W||dvCan0.height!==H){dvCan0.width=W;dvCan0.height=H;}dvCan0.style.width=W*k/dpr+'px';dvCan0.style.height=H*k/dpr+'px';dvG.imageSmoothingEnabled=false;
-  const y1=H-sab-24,y0=y1-40,hw=Math.min(Math.floor(W/2)-5,96),cx=Math.floor(W/2);
-  dvV={W,H,k:k/dpr,sat,cx,base:y0-7,x0:cx-hw,x1:cx+hw,y0,y1,key:W+'x'+H};dvArt={};dvSeeds.style.width=DV_BW*dvV.k+'px';dvSeeds.style.height=17*dvV.k+'px';dvSeeds.style.bottom=(sab+3)*dvV.k+'px';}
+  const base=H-sab-76,y0=base+14,y1=H-sab,hw=Math.min(Math.floor(W/2)-4,95),cx=Math.floor(W/2);
+  dvV={W,H,k:k/dpr,sat,cx,base,x0:cx-hw,x1:cx+hw,y0,y1,key:W+'x'+H};dvArt={};dvSeeds.style.width=DV_BW*dvV.k+'px';dvSeeds.style.height=17*dvV.k+'px';dvSeeds.style.bottom=(sab+3)*dvV.k+'px';}
 addEventListener('resize',()=>{if(dvOn())dvFit();});
 /* the arrows you still have (one arrow and its number), and what stands there after a round */
 let dvHudK='';const DV_BW=46;
@@ -104,14 +106,14 @@ function dvHud(){if(!dv)return;const end=dv.ph==='end'&&dv.t>(dv.win<0?1:2.4),ke
   const w=DV_BW,h=17,x=dvSeeds.getContext('2d'),two=dv.n>9;dvSeeds.width=w;dvSeeds.height=h;x.fillStyle='#2a2430';x.fillRect(1,0,w-2,h);x.fillRect(0,1,w,h-2);x.fillStyle='#fffdf7';x.fillRect(2,1,w-4,h-2);x.fillRect(1,2,w-2,h-4);
   x.drawImage(dvArrowCv(1),two?3:6,4);x.fillStyle='#2a2430';const num=(d,a)=>[...DV_DIG[d]].forEach((v,i)=>{if(v==='1')x.fillRect(a+i%3*2,4+Math.floor(i/3)*2,2,2);});if(two)num(1,28);num(dv.n%10,two?36:33);
   dvSeeds.setAttribute('aria-label',dv.n+(dv.n===1?' arrow left':' arrows left'));
-  dvTitle.hidden=dv.ph!=='grow';dvTitle.textContent=dv.lv?'Tower '+(dv.lv+1):'Duck Dive';dvEndEl.hidden=!end;dvPts.hidden=!dv.pay;dvPts.textContent='+'+dv.pay;dvAgain.textContent=dv.win<0?'Again':'Higher';dvAgain.hidden=!dv.own;}
+  dvTitle.hidden=dv.ph!=='grow';dvTitle.textContent=dv.lv?'Tower '+(dv.lv+1):'Duck Dive';dvEndEl.hidden=!end;dvPts.hidden=!dv.pay;dvPts.textContent='+'+dv.pay;dvAgain.textContent=dv.win<0?'Again':'Next';dvAgain.hidden=!dv.own;}
 dvAgain.onclick=()=>{if(!dv||!dv.own||dv.ph!=='end')return;dvSnd('tick',.3);dvStart();};
 document.getElementById('dvX').onclick=()=>dvClose();
 
 /* ---------- playing ---------- */
-const dvPace=()=>2.3-.14*dv.lv;   /* seconds from the trampoline up to the top and back: faster on every tower */
-const dvUp=()=>(1-Math.cos(dvMarkT/dvPace()*Math.PI*2))/2,dvBounce=()=>dvUp()*DV_AMP,dvFloor=()=>Math.max(6,dv.dh-30);
-const dvMark=()=>Math.round(clamp(dvFloor()+18+dvBounce(),8,dv.H-6));   /* the height of your hand: there the arrow sticks */
+const dvPace=()=>3.2-.16*dv.lv;   /* seconds up along the tower and down again: faster every round */
+const dvUp=()=>(1-Math.cos(dvMarkT/dvPace()*Math.PI*2))/2;
+const dvMark=()=>Math.round(18+dvUp()*(dv.H-24));   /* the height of your hand: there the arrow sticks */
 const dvBend=()=>dv.t<.2?0:(1-Math.cos((dv.t-.2)/1.15*Math.PI*2))/2;   /* the springboard under the duck, 1 = bent as far as it goes */
 const dvMyTurn=()=>!!dv&&(dv.own?!dv.mate||dv.tn===0:dv.tn===1&&!!dv.mate);
 function dvTell(h){dvJ.k++;dvJ.h=h;dvJ.wait=performance.now();lastPres='';}
@@ -142,7 +144,7 @@ const dvMarks=()=>{const s=(dv.win===1?5:2)+dv.fl*(dv.win===1?1:.6)+dv.pw*.7;ret
 function dvLand(){const x=dvLx(),y=dvRingY(),ice=poolIce(),good=dv.own||dv.win<0?(!dv.sp||dv.sp>.7?1:0):dv.win;if(dv.sp>.7)dv.fl++;
   dv.win=good;dv.ph='end';dv.t=0;dv.sp=0;lastPres='';dvWave=0;dvShake=good?.12:.3;dv.said=0;
   dvPuff(good?36:60,x,y,ice?['#ffffff','#eef3f2']:['#ffffff','#9fc4ef','#7fb2e8'],ice?70:good?80:150,ice?60:good?150:120);dvSnd(ice?'drop':'splash');
-  dvLv=Math.min(DV_HS.length-1,dv.lv+1);dvLeap++;buzz('double');dvPay();}
+  dvLv=Math.min(DV_LV-1,dv.lv+1);dvLeap++;buzz('double');dvPay();}
 function dvTick(dt){if(!dvOn())return;
   if(scene!=='garden'){dvClose();return;}
   const L=livePeers();if(dvJ)dvFollow(L);if(!dv){if(!dvOn())return;dvDraw(0);return;}
@@ -153,15 +155,11 @@ function dvTick(dt){if(!dvOn())return;
   if(dv.hop){dv.hop.t+=dt/(dv.hop.fly?.9:dv.hop.down?.7:.32);if(dv.hop.t>=1){dv.hop=null;if(dv.dh>=dv.H&&dv.ph==='up'){dv.ph='top';dv.t=0;dvSnd('quack',.6);dvStars(dvPos(dv.H),8);}}}
   else if(dv.own&&dv.ph==='up'){const b=dv.plan.bal.find(h=>!dv.used[h]&&dvGrab(h,dv.dh));
     if(b){dv.used[b]=1;dvHop(Math.min(dv.H,dv.dh+DV_BAL));}else{const n=dvNext(dv);if(n>dv.dh)dvHop(n);}}
-  if(dv.ph==='grow'&&dv.t>1.5){dv.ph='up';dv.t=0;dvMarkT=0;}
+  if(dv.ph==='grow'&&dv.t>1.2){dv.ph='up';dv.t=0;dvMarkT=0;}
   if(dv.ph==='fall'){if(dv.sp){dv.sp+=dt/DV_SPIN;if(dv.sp>=1){dv.fl++;dv.sp=dv.more?.001:0;dv.more=false;dvSnd('tick',.3);}}if(dv.t>=dvFallT())dvLand();}
   if(dv.ph==='end'&&dv.win>=0){const m=dvMarks(),n=Math.min(3,Math.floor((dv.t-.7)/.42)+1);   /* one card after the other */
     if(n>dv.said){dv.said=n;try{Sfx.harvest(Math.round(m[n-1]*.6));}catch(e){}if(n===3&&m[0]+m[1]+m[2]>=24){dvSnd('yay',.8);for(let i=0;i<20;i++)dvBits.push({x:Math.random()*dvV.W,y:dvV.sat-Math.random()*70,vx:Math.random()*16-8,vy:46+Math.random()*34,t:3.4,pap:1,c:['#e8506c','#ffd23f','#7fb2e8','#8fd17c','#c9a6e8'][i%5]});}}}
   if(dv.own)dvOwnTick(dt,L);
-  /* the cloud and the view climb along */
-  dvCld+=((dv.ph==='end'?6:dvFloor())-dvCld)*Math.min(1,dt*3.2);
-  const lim=dvV.base-Math.round(dvV.H*.56),to=dv.ph==='fall'?Math.max(0,dvV.base-dvFallY()-(dvV.base-Math.round(dvV.H*.42))):dv.ph==='end'?0:dv.ph==='grow'?0:Math.max(0,dv.dh-lim);
-  if(dv.ph==='grow')dvCam=dvCamTop()*(1-ease01((dv.t-.35)/1.05));else dvCam+=(to-dvCam)*Math.min(1,dt*(dv.ph==='fall'?14:dv.ph==='end'?9:3.6));
   dvHud();dvDraw(performance.now()/1000);}
 const ease01=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
 /* an arrow arrives: it sticks, slips off the foam, or takes what hangs there */
@@ -190,12 +188,12 @@ const dvSend=()=>dv&&dv.own&&scene==='garden'?[dv.id,DV_PH.indexOf(dv.ph),dv.n,d
 const dvSendJ=()=>dvJ&&scene==='garden'?[dvJ.id,dvJ.k,dvJ.h]:undefined;
 /* what another player sends is checked before it is used (livePeers) */
 function dvRead(o,q){const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,id=v=>typeof v==='string'&&/^[a-z0-9]{1,8}$/.test(v),g0=q.s==='g',a=q.dv,j=q.dj;
-  o.dv=g0&&Array.isArray(a)&&a.length>=9&&a.length<=39&&id(a[0])&&I(a[1],0,4)&&I(a[2],0,DV_SEEDS)&&I(a[3],0,300)&&I(a[4],0,1)&&I(a[5],0,60)&&I(a[6],-1,1)&&typeof a[7]==='string'&&a[7].length<=80&&I(a[8],0,DV_HS.length-1)&&a[3]<=DV_HS[a[8]]&&a.slice(9).every(v=>I(v,1,330))?a:null;
+  o.dv=g0&&Array.isArray(a)&&a.length>=9&&a.length<=39&&id(a[0])&&I(a[1],0,4)&&I(a[2],0,DV_SEEDS)&&I(a[3],0,300)&&I(a[4],0,1)&&I(a[5],0,60)&&I(a[6],-1,1)&&typeof a[7]==='string'&&a[7].length<=80&&I(a[8],0,DV_LV-1)&&a[3]<=DV_H&&a.slice(9).every(v=>I(v,1,330))?a:null;
   o.dj=g0&&Array.isArray(j)&&j.length===3&&id(j[0])&&I(j[1],0,9999)&&I(j[2],-2,300)?j:null;}
 function dvFollow(L){const p=L.find(q=>q.id===dvJ.peer&&q.scene==='garden'),a=p&&p.dv;
   if(!a||a[7]&&a[7]!==String(myPeer())){dvClose();return;}   /* the friend stopped, or somebody else was quicker */
   const ph=DV_PH[a[1]];
-  if(!dv||dv.id!==a[0]){const s=dvNew(false,a[0],a[8]);s.ph=ph==='end'||ph==='fall'?'end':a[1]?'up':'grow';s.dh=a[3];s.win=ph==='fall'?-1:a[6];s.said=3;dv=s;dvFresh();if(s.ph!=='grow')dvCam=0;dvJ.id=a[0];dvJ.wait=0;}
+  if(!dv||dv.id!==a[0]){const s=dvNew(false,a[0],a[8]);s.ph=ph==='end'||ph==='fall'?'end':a[1]?'up':'grow';s.dh=a[3];s.win=ph==='fall'?-1:a[6];s.said=3;dv=s;dvFresh();dvJ.id=a[0];dvJ.wait=0;}
   dv.n=a[2];if(dv.tn!==a[4]){dv.tn=a[4];dvMarkT=0;}dv.st=a.slice(9);dv.mate=a[7]?p.id:null;
   dv.plan.bag.forEach(v=>{if(dv.st.some(h=>Math.abs(h-v)<=9))dv.used[v]=1;});dv.plan.bal.forEach(v=>{if(a[3]-dv.dh>DV_REACH&&dvGrab(v,dv.dh))dv.used[v]=1;});
   if(dvJ.wait&&(dv.tn===0||ph==='fall'||performance.now()-dvJ.wait>2500))dvJ.wait=0;
@@ -203,75 +201,82 @@ function dvFollow(L){const p=L.find(q=>q.id===dvJ.peer&&q.scene==='garden'),a=p&
   if(ph==='fall'&&dv.ph!=='fall'&&dv.ph!=='end'){dv.ph='fall';dv.t=0;dv.win=-1;dv.pw=a[5]%3;dv.fl=0;dv.hop=null;dv.dh=dv.H;dvLeapGo();}
   else if(ph==='fall'&&dv.ph==='fall'&&Math.floor(a[5]/3)>dv.fl&&!dv.sp)dv.fl=Math.floor(a[5]/3);
   else if(ph==='end'){if(a[6]<0&&dv.ph!=='end'){dv.ph='end';dv.t=0;dvLv=0;}else if(a[6]>=0){dv.win=a[6];dv.pw=a[5]%3;if(dv.ph==='end')dv.fl=Math.floor(a[5]/3);}}
-  else if(ph==='up'&&dv.ph==='grow'&&dv.t>1.4){dv.ph='up';dv.t=0;}
+  else if(ph==='up'&&dv.ph==='grow'&&dv.t>1.1){dv.ph='up';dv.t=0;}
   else if(ph==='top'&&dv.ph==='up'&&!dv.hop&&dv.dh>=dv.H){dv.ph='top';dv.t=0;}}
 
 /* ---------- drawing ---------- */
 let dvArt={};
 function dvEll(x,cx,cy,rx,ry,c){x.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));x.fillRect(Math.round(cx)-w,Math.round(cy)+dy,2*w+1,1);}}
-/* everything that stands still, painted once per time of day and window: one plain sky with a sun or moon, one hill far behind
-   (it sinks slower when the view climbs), the meadow and the pool */
-const DV_SKY=['#9fc4ef','#f6ead2','#f4a7b9','#221a42'];
+/* the open-air pool, painted once per time of day and window: sky, a hedge of round trees, a palm, light stone, the big pool */
+const DV_SKY=[['#7fb2e8','#9fc4ef'],['#9fc4ef','#f6ead2'],['#f4a7b9','#f7d3b5'],['#17132e','#221a42']];
+const dvPalmCv=()=>dvCv('palm',52,94,P=>{const h=78;
+  for(let i=0;i<h;i++)P(12+Math.round(9*(i/h)*(i/h)),93-i,5,1,Math.floor(i/6)%2?'#caa476':'#8a5a36');
+  for(const [a,b,g] of [[-20,8,1],[20,8,1],[-21,-3,0],[21,-3,0],[-12,-11,0],[12,-11,0],[0,14,1]])for(let i=0;i<=26;i++){const t=i/26,x=Math.round(23+a*t),w=Math.max(1,Math.round((1-Math.abs(t-.4)*1.5)*3.2)+1),y=Math.round(16+b*t-Math.sin(t*Math.PI)*8+t*t*6)-(w>>1);P(x,y,2,w,g?'#3c8a3a':'#5f9a50');if(!g)P(x,y,2,1,'#8fd17c');}
+  dvO(P,20,20,2,2,'#8a5a36');dvO(P,26,21,2,2,'#8a5a36');});
 function dvBack(m,ice){const key=m+(ice?'i':'');if(dvArt[key])return dvArt[key];
-  const V=dvV,gy=V.base-14,P=BEE_SKIES[m],N=m===3,{x0,x1,y0,y1}=V,pw=x1-x0;
-  const sky=beeCv(V.W,V.H),s=sky.getContext('2d'),sx=Math.round(V.W*.8),sy=V.sat+Math.round(V.H*.3);beeR(s,0,0,V.W,V.H,DV_SKY[m]);
-  beeDisc(s,sx,sy,11,N?'#f6ead2':m===2?'#f6ead2':'#ffd23f');if(N)beeDisc(s,sx+5,sy-4,9,DV_SKY[m]);
-  const far=beeCv(V.W,200),f=far.getContext('2d');for(let a=0;a<V.W;a++)beeR(f,a,Math.round(24-14*Math.sin((a-V.cx)/52+2.4)),1,200,P.hill[0]);
-  const c=beeCv(V.W,V.H),x=c.getContext('2d');beeR(x,0,gy,V.W,V.H-gy,P.gr[1]);
-  /* the pool: a light rim with stepped corners, water or ice */
-  const box=(d,col)=>{const h=y1-y0-2*d;beeR(x,x0+d+3,y0+d,pw-2*d-6,h,col);beeR(x,x0+d+1,y0+d+1,pw-2*d-2,h-2,col);beeR(x,x0+d,y0+d+3,pw-2*d,h-6,col);},wa=ice?['#9fc4ef','#ffffff']:N?['#1f3fa8','#7a90c2']:['#7fb2e8','#eef3f2'];
-  box(-1,'#2a2430');box(0,N?'#8fa0d6':'#fffdf7');box(5,wa[0]);if(ice)for(const [a,b] of [[.2,16],[.45,26]])for(let i=0;i<12;i+=2)beeR(x,x0+pw*a+i,y0+b-(i>>1),2,1,'#ffffff');
-  const cloud=beeCv(34,13),q=cloud.getContext('2d'),cc=N?'#7a90c2':m===2?'#f7d3b5':'#ffffff';for(const [a,b,r] of [[7,8,4],[16,6,6],[26,8,4]])beeDisc(q,a,b,r,cc);
-  return dvArt[key]={sky,far,c,cloud,wa,gy,x0:x0+8,x1:x1-8};}
+  const V=dvV,{W,H,cx,base:b,x0,x1,y0}=V,N=m===3,T=BEE_SKIES[m].tree,S=DV_SKY[m],D=N?['#8fa0d6','#7a90c2']:['#f6ead2','#dab78c'];
+  const c=beeCv(W,H),x=c.getContext('2d'),R=(p,q,w,h,k)=>beeR(x,p,q,w,h,k);R(0,0,W,H,S[0]);
+  for(let i=0;i<W;i++)R(i,b-109+Math.round(5*Math.sin((i-cx+65)/15)),1,H,S[1]);
+  const sx=cx-42,sy=V.sat+62;beeDisc(x,sx,sy,13,N||m===2?'#f6ead2':'#ffd23f');if(N)beeDisc(x,sx+6,sy-5,11,S[0]);
+  for(let i=cx%15-15,n=0;i<W+14;i+=15,n++)beeDisc(x,i,b-34-[0,5,2,7][n%4],13,T[2]);R(0,b-34,W,40,T[2]);
+  for(let i=cx%17-17,n=0;i<W+14;i+=17,n++)beeDisc(x,i,b-18-[3,0,4][n%3],11,T[1]);R(0,b-18,W,30,T[1]);
+  x.drawImage(dvPalmCv(),cx+26,b-97);if(W>210){x.drawImage(dvPalmCv(),cx-122,b-97);x.drawImage(dvPalmCv(),cx+122,b-97);}
+  R(0,b-7,W,H,D[0]);R(0,b-7,W,1,'#2a2430');   /* big light tiles */
+  for(let j=0;j<8;j++){R(0,b+5+j*14,W,1,D[1]);for(let i=(cx+j%2*13)%26-26;i<W;i+=26)R(i,b-6+j*14,1,j?13:11,D[1]);}
+  /* the pool runs out of the picture at the bottom */
+  const wa=ice?['#9fc4ef','#ffffff','#7fb2e8']:N?['#1f3fa8','#7a90c2','#221a42']:['#4b9bd6','#9fc4ef','#1f3fa8'],
+    box=(d,r0,k,top)=>{for(let y=y0+d;y<(top||H);y++){const q=y-y0-d,r=q<r0?Math.round(r0-Math.sqrt(r0*r0-(r0-q)*(r0-q))):0;R(x0+d+r,y,x1-x0-2*(d+r),1,k);}};
+  box(-1,13,'#2a2430');box(0,12,N?'#cfd6da':'#ffffff');box(5,9,wa[0]);box(5,9,wa[2],y0+10);
+  if(ice)for(const [p,q] of [[.2,24],[.42,38],[.12,48]])for(let i=0;i<14;i+=2)R(x0+(x1-x0)*p+i,y0+q-(i>>1),2,1,wa[1]);
+  const cloud=beeCv(34,17),z=cloud.getContext('2d'),cc=N?'#7a90c2':m===2?'#fde4d0':'#ffffff';for(const [p,q,r] of [[6,11,5],[15,8,7],[25,11,5]])beeDisc(z,p,q,r,cc);beeR(z,2,13,28,4,cc);
+  return dvArt[key]={c,cloud,wa,x0:x0+6,x1:x1-6};}
 function dvDuckPut(x,y,f,s){dvG.drawImage(dvDuckCv(f?1:0,poolIce()?1:0,s),Math.round(x)-11,Math.round(y)-23);}
 /* a few glints that drift over the water, and rings running out from the splash */
-function dvWater(A,t,front,cy){if(poolIce())return;const x=dvG,y0=dvV.y0+cy,w=A.x1-A.x0-12;
-  for(let j=0;j<4;j++){const b=11+j*7;if((dvV.y0+b>dvRingY()+3)!==front)continue;beeR(x,A.x0+2+(j*.37*w+t*3)%w,y0+b,9,1,A.wa[1]);}
+function dvWater(A,t,front,cy){if(poolIce())return;const x=dvG,y0=dvV.y0+cy,w=A.x1-A.x0-14;
+  for(let j=0;j<6;j++){const b=15+j*8;if((dvV.y0+b>dvRingY()+3)!==front)continue;beeR(x,A.x0+2+(j*.37*w+t*3)%w,y0+b,9+j%3*2,2,A.wa[1]);}
   if(!front&&dvWave<1.6)for(const q of [0,.28,.56]){const r=(dvWave-q)*46;if(r<4||r>58)continue;for(let i=0;i<48;i++){const a=i/48*Math.PI*2,X=dvLx()+Math.cos(a)*r,Y=dvRingY()+Math.sin(a)*r*.36;if(X>A.x0&&X<A.x1&&Y>dvV.y0+7&&Y<dvV.y1-7)beeR(x,X,Y+cy,2,1,'#eef3f2');}}}
-/* whoever throws bounces on the cloud, the other one stands on the deck and waits */
+/* whoever throws bounces on the trampoline, the other one stands on the right of the tower and waits */
 function dvPerson(mine,t,cy){const p=mine?null:livePeers().find(q=>q.id===(dvJ?dvJ.peer:dv.mate));if(!mine&&!p)return;
-  const x=dvG,host=mine===dv.own,on=host===(dv.tn===0),joy=dv.ph==='end'&&dv.win>=0&&dv.t>.3,look=mine?me().look:p.look,o={frame:0,t,cheer:joy,blink:(t+(mine?0:1.7))%4<.12};
-  const b=dvV.base+cy;
-  if(!on){drawAvatar(x,dvV.cx+Math.min(54,Math.floor(dvV.W/2)-11),b-1-(joy?Math.round(Math.abs(Math.sin(t*9))*4):0),look,o);return;}
-  const up=dv.ph==='up',c=Math.round(b-dvCld+Math.sin(t*1.6)*1.4),h=up?Math.round(dvBounce()):Math.round(Math.abs(Math.sin(t*4))*6),lift=dv.ph==='end'?Math.round(46*ease01(dv.t/1.2)):0,y=c-lift;
-  o.shadow=false;o.cheer=joy||up&&dvUp()>.9;
-  x.drawImage(dvCloudCv(),dvBx()-25,y-5);x.drawImage(dvTrampCv(h<4?1:0),dvBx()-19,y-11);drawAvatar(x,dvBx(),y-9-h+(h<4?2:0),look,o);
+  const x=dvG,host=mine===dv.own,on=host===(dv.tn===0),up=dv.ph==='up',joy=dv.ph==='end'&&dv.win>=0&&dv.t>.3,look=mine?me().look:p.look,o={frame:0,t,cheer:joy||on&&up&&dvUp()>.93,blink:(t+(mine?0:1.7))%4<.12},b=dvV.base+cy;
+  if(!on){drawAvatar(x,dvV.cx+27,b-1-(joy?Math.round(Math.abs(Math.sin(t*9))*4):0),look,o);return;}
+  const h=up?dvMark()-18:Math.round(Math.abs(Math.sin(t*4))*(joy?14:5));o.shadow=false;
+  x.drawImage(dvTrampCv(h<4?1:0),dvBx()-21,b-12);drawAvatar(x,dvBx(),b-4-h+(h<4?1:0),look,o);
+  if(up&&h>24)for(const i of [-6,0,6])beeR(x,dvBx()+i,b+2-h+(i?0:4),1,8,'#ffffff');
   if(up&&dv.n>0&&!dvFly.some(f=>!f.off)&&!(dvJ&&dvJ.wait))x.drawImage(dvArrowCv(1),dvBx()+4,Math.round(b-dvMark()-4));}   /* the next arrow in your hand */
 /* what hangs on the tower */
 function dvThings(t,b){const x=dvG,tx=dvTx();
   dv.plan.foam.forEach(h=>{for(const [r,c] of [[6,'#2a2430'],[5,'#ffffff']])for(const a of [0,7,13,20])dvEll(x,tx+a,b-h,r,r,c);});
   dv.plan.bag.forEach(h=>{if(!dv.used[h])x.drawImage(dvBagCv(),tx-20,b-h-10+Math.round(Math.sin(t*2.2)*1.4));});
   dv.plan.bal.forEach(h=>{if(dv.used[h])return;const s=Math.round(Math.sin(t*1.7+h)*1.5);for(let i=0;i<9;i++)beeR(x,tx-1-i,b-h+3-i,1,1,'#2a2430');x.drawImage(dvBalCv(),tx-18+s,b-h-26);});}
-function dvDraw(t){const x=dvG,V=dvV,ice=poolIce(),A=dvBack(dvMoodNow(),ice);x.drawImage(A.sky,0,0);
+function dvDraw(t){const x=dvG,V=dvV,ice=poolIce(),A=dvBack(dvMoodNow(),ice);
   if(!dv)return;
-  const cy=Math.round(dvCam+(dvShake?Math.sin(t*70)*dvShake*9:0)),b=V.base+cy;
-  for(let i=0;i<5;i++){const s=V.W+40;x.drawImage(A.cloud,Math.round((i*.62*s+t*2)%s)-36,V.sat+54+Math.round(cy*.5-i*74));}   /* one now and then on the way up */
-  x.drawImage(A.far,0,A.gy-50+Math.round(cy*.45));x.drawImage(A.c,0,cy);
+  const cy=dvShake?Math.round(Math.sin(t*70)*dvShake*9):0,b=V.base+cy;x.drawImage(A.c,0,0);
+  for(let i=0;i<Math.ceil(V.W/130);i++)x.drawImage(A.cloud,Math.round((V.cx+21+i*150+t*2)%(V.W+40))-36,V.sat+16+i%2*26);
   const tx=dvTx(),yb=b-dv.H,low=dv.ph==='top'&&!dv.hop?Math.round(dvBend()*7):dv.ph==='fall'&&dv.t<.3?Math.round(-4*Math.cos(dv.t*30)*(1-dv.t/.3)):0,hot=dv.ph==='top'&&dvBend()>.8;
-  x.drawImage(dvTowerCv(dv.lv,dv.H),tx-17,yb-DV_TOPH);
-  for(let i=0;i<20;i++){const a=tx+25+i,y=yb+Math.round(low*(i/20)*(i/20));beeR(x,a,y-1,1,5,'#2a2430');beeR(x,a,y,1,3,hot?'#ffd23f':'#7fb2e8');}beeR(x,tx+45,yb+low,1,3,'#2a2430');   /* the springboard bends; it shines when a tap throws the duck highest */
-  if(dv.ph==='up'&&!dv.hop)for(let h=dv.dh+4;h<=Math.min(dv.H-6,dv.dh+DV_REACH);h++){const g=h>=dv.dh+DV_GOLD;beeR(x,tx,b-h,g?6:3,1,g?'#f2a03a':'#ffd23f');}   /* as far as the duck can hop, the best part wider */
+  x.drawImage(dvTowerCv(dv.lv),tx-17,yb-DV_TOPH);
+  for(let i=0;i<20;i++){const a=tx+25+i,y=yb+Math.round(low*(i/20)*(i/20));beeR(x,a,y-1,1,5,'#2a2430');beeR(x,a,y,1,3,hot?'#ffd23f':i>14?'#7fb2e8':'#ffffff');}beeR(x,tx+45,yb+low,1,3,'#2a2430');   /* the springboard bends; it shines when a tap throws the duck highest */
+  if(dv.ph==='up'&&!dv.hop&&dv.dh<dv.H-DV_REACH){const g=b-dv.dh-DV_REACH,z=DV_REACH-DV_GOLD;beeR(x,tx,g-1,9,z+2,'#2a2430');beeR(x,tx,g+z,5,DV_GOLD-3,'#2a2430');beeR(x,tx,g+z,4,DV_GOLD-4,'#ffffff');beeR(x,tx,g,8,z,'#ffd23f');}   /* as far as the duck can hop, the best part wide and golden */
   dvThings(t,b);dv.st.forEach(h=>x.drawImage(dvArrowCv(0),tx-22,b-h-4));
   dvJury(t,cy);if(dv.mate)dvPerson(false,t,cy);
   dvWater(A,t,false,cy);dvRingDraw(t,cy);dvWater(A,t,true,cy);dvPerson(true,t,cy);if(!(dv.ph==='end'&&dv.win>=0))dvDuck(t,cy,low);
   dvFly.forEach(f=>{const x0=dvBx()+4;if(f.off)x.drawImage(dvArrowCv(1),Math.round(f.x),Math.round(f.y+cy));else x.drawImage(dvArrowCv(1),Math.round(x0+(tx-22-x0)*f.t),b-f.h-4);});
   dvBits.forEach(q=>{const y=q.y+(q.pap?0:cy);if(q.star)x.drawImage(dvStarCv(),Math.round(q.x)-5,Math.round(y)-5);else if(q.pap)beeR(x,q.x+Math.sin(t*5+q.vx)*3,y,Math.sin(t*9+q.vx*3)>0?3:1,2,q.c);else beeR(x,q.x,y,q.t>.35?2:1,q.t>.35?2:1,q.c);});}
 const dvMoodNow=()=>(dvMood+(dv&&dv.ph==='end'&&dv.win>=0?Math.max(0,dvLeap-1):dvLeap))%BEE_SKIES.length;   /* the next round starts at another time of day */
-/* after the dive kitty, hen and bunny come in from the left and hold up their marks */
-function dvJury(t,cy){if(dv.ph!=='end'||dv.win<0)return;const x=dvG,b=dvV.base+cy+3,m=dvMarks(),far=Math.round((dvV.cx>90?dvV.cx:62)*(1-ease01(dv.t/.6)));
-  ['kitty','hen','bunny'].forEach((id,i)=>{const c=petCv(id,0,(t+i*1.3)%4<.12),X=(dvV.cx>90?dvV.cx-78:3)+i*19-far,up=dv.t>.7+i*.42,j=up||far?Math.round(Math.abs(Math.sin(t*8+i))*(far||m[i]>7?3:1)):0;
+/* after the dive kitty, hen and bunny come in from the right and hold up their marks */
+function dvJury(t,cy){if(dv.ph!=='end'||dv.win<0)return;const x=dvG,b=dvV.base+cy+9,m=dvMarks(),far=Math.round((dvV.W-dvV.cx)*(1-ease01(dv.t/.6)));
+  ['kitty','hen','bunny'].forEach((id,i)=>{const c=petCv(id,0,(t+i*1.3)%4<.12),X=dvV.cx+9+i*18+far,up=dv.t>.7+i*.42,j=up||far?Math.round(Math.abs(Math.sin(t*8+i))*(far||m[i]>7?3:1)):0;
     x.drawImage(c,X,b-c.height-j);if(up){const k=clamp((dv.t-.7-i*.42)/.16,0,1);beeR(x,X+9,b-c.height-7-j,1,8,'#8a5a36');x.drawImage(dvCardCv(m[i]),X+1,Math.round(b-c.height-19-j+(1-k)*8));}});}
 /* the ring in the water (or the heap of snow on the ice), and the duck once it is in */
 function dvRingDraw(t,cy){const x=dvG,ice=poolIce(),end=dv.ph==='end'&&dv.win>=0,rx=dvLx()+(end&&!dv.win?-24:0),ry=dvRingY()+cy+(ice||Math.sin(t*2)>0?0:1);
   if(ice)x.drawImage(dvHeapCv(),rx-16,ry-9);
-  else{dvEll(x,rx,ry,15,6,'#2a2430');dvEll(x,rx,ry,14,5,'#e8506c');for(const [a,c,w] of [[-14,-2,5],[10,-2,5],[-3,-5,6],[-3,3,6]])beeR(x,rx+a,ry+c,w,2,'#fffdf7');dvEll(x,rx,ry,8,2,'#2a2430');dvEll(x,rx,ry,7,1,dvMoodNow()===3?'#1f3fa8':'#7fb2e8');}
+  else{dvEll(x,rx,ry,15,6,'#2a2430');dvEll(x,rx,ry,14,5,'#e8506c');for(const [a,c,w] of [[-14,-2,5],[10,-2,5],[-3,-5,6],[-3,3,6]])beeR(x,rx+a,ry+c,w,2,'#fffdf7');dvEll(x,rx,ry,8,2,'#2a2430');dvEll(x,rx,ry,7,1,dvMoodNow()===3?'#1f3fa8':'#4b9bd6');}
   if(!end)return;
   const swim=(a,y,bot,s,fly)=>{x.save();x.beginPath();x.rect(a-14,y-44,30,bot);x.clip();dvDuckPut(a,y,fly,s);x.restore();};
   if(dv.win===1){const y=ry+3+(Math.sin(t*4)>0?0:1);swim(rx,ice?ry-1:y,ice?44:39,1,dv.t<1);if(!ice){beeR(x,rx-9,ry+2,19,2,'#e8506c');beeR(x,rx-3,ry+2,6,2,'#fffdf7');}return;}
   const a=dvLx()+3;   /* beside it: up it comes, a little dizzy */
   if(dv.t<.35)return;if(ice)dvDuckPut(a,ry+5,false,-1);else{swim(a,ry+5,39,-1);beeR(x,a-9,ry,18,1,'#9fc4ef');}
   for(let i=0;i<3;i++){const q=t*4+i*2.1;beeR(x,a-3+Math.cos(q)*9,ry-20+Math.sin(q)*3,2,2,'#ffd23f');}}
-const dvFallY=()=>{const T=dvFallT(),k=clamp(dv.t/T,0,1),y0=dvPos(dv.H)[1],y1=dvRingY(),A=120+dv.pw*62;return y0+(y1-y0)*k*k*(1.5-.5*k)-A*(k-k*k)*(1-k*.6);};
+const dvFallY=()=>{const T=dvFallT(),k=clamp(dv.t/T,0,1),y0=dvPos(dv.H)[1],y1=dvRingY(),A=120+dv.pw*40;return y0+(y1-y0)*k*k*(1.5-.5*k)-A*(k-k*k)*(1-k*.6);};
 function dvDuck(t,cy,low){const x=dvG;
   if(dv.ph==='fall'){const k=clamp(dv.t/dvFallT(),0,1),x0=dvPos(dv.H)[0],X=x0+(dvLx()-x0)*k,y=dvFallY()+cy;
     if(dv.sp)x.drawImage(dvRollCv(Math.floor(dv.sp*4)%4,poolIce()?1:0),Math.round(X)-12,Math.round(y)-23);else dvDuckPut(X,y,true,1);

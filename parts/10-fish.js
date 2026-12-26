@@ -1,4 +1,4 @@
-/*35a803e00c*/
+/*81575a2208*/
 
 
 
@@ -244,6 +244,7 @@ drawAngler(p.x,p.y,side,f[0],f[1],f[2]===2?'bite':f[2]===4?'fight':'wait',t,null
 }
 
 
+const POND_PADS=[[-38,7,4],[-28,14,3],[35,2,4],[45,10,3],[-12,17,3],[20,-5,3]];
 function drawPondBG(r){
 const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
 const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#82b05a'; /*palette:off*/
@@ -261,7 +262,7 @@ if(!NP)[[-.97,-.05,3],[-.62,-.86,2],[.42,-.95,3],[.95,.15,3],[.72,.78,2],[-.78,.
 ell(x,y+1,s+1,Math.max(1,s-1),'#6f9474');ell(x,y,s,Math.max(1,s-1),'#b5aa93');R(x-s+1,y-Math.max(1,s-1),s,1,'#cfd6da');});
 
 const lilyFl=!gsVisualWinter(winterOn(),theme);
-if(!NP)[[-44,7,4],[-33,14,3],[42,2,4],[54,11,3],[-14,17,3],[16,-6,3]].forEach(([a,b,s],i)=>{const x=cx+a,y=cy+b;
+if(!NP)POND_PADS.forEach(([a,b,s],i)=>{const x=cx+a,y=cy+b;
 ell(x,y,s+1,Math.max(1,s-2),'#4f9e43');ell(x,y-1,s,Math.max(1,s-2),'#6f9f4a');R(x+1,y-2,2,2,'#4796a8');R(x-s+1,y-1,2,1,'#7dc46c');
 if(theme.lotus&&(i===0||i===3||i===4)){gsLotus(x,y);}
 else if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#eba3bb');R(x-1,y-4,2,1,'#cfd6da');R(x-1,y-3,2,1,'#f2d16b');}});
@@ -281,8 +282,8 @@ R(dx-1,dy0,1,dy1-dy0,'#6b4430');R(dx+dw,dy0,1,dy1-dy0,'#6b4430');
 function pondBite(){return !fish?0:fish.ph==='bite'?1:fish.ph==='wait'&&fish.t>fish.wait-1.4?clamp((fish.t-(fish.wait-1.4))/1.4,0,1):0;}
 function drawPond(t){
 const zh=gsty().ground==='courtyard';if(zh)zhReflections(POND,t);
-gsFrogs([[-44,7],[-14,17],[16,-6],[42,2],[54,11],[-33,14]].map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
-for(let i=0;i<9;i++){const x=POND.x-56+((i*31+Math.floor(t*5))%112),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
+gsFrogs(POND_PADS.map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
+for(let i=0;i<9;i++){const x=POND.x-48+((i*31+Math.floor(t*5))%96),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
 if((Math.floor(t*2)+i)%3)R(x,y,3,1,gsty().ground==='savanna'?'#f7d3b5':zh?'#a8e0da':'#a8e0da');}
 if(zh)drawZhKoi(POND,t);
 else for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;
