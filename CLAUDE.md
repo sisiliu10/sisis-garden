@@ -321,7 +321,7 @@ login: Supabase. Email: Resend.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
 - The two bars (`12-bars.js`, block "the two bars" in `style.css`, Sisi 25 Dec 2026, chosen from before/after pictures): on top what you have, at the bottom what you do, same on phone and computer.
-  `#barT` left: level star with its bar and the coins, each on a small paper sign with stepped corners. Right (`.hud.r`): Friends with a small green sign = how many online (`#live`, tap = islands map), Add (Like on a visit, a paint roller in your own room), menu `#bMenu` (three bars; a gear read as a flower) with Music and Help (`#barM`); music off = a small grey note on the menu button (`menuMute`).
+  `#barT` left: level star with its bar and the coins, each on a small paper sign with stepped corners. Right (`.hud.r`): Friends with a small green sign = how many online (`#live`, tap = friend book), Add (Like on a visit, a paint roller in your own room), menu `#bMenu` (three bars; a gear read as a flower) with Music and Help (`#barM`); music off = a small grey note on the menu button (`menuMute`).
   `#barB`: four places of the same size (`--barz`, `hstSize()`): chat, shop, the place's own thing (`#barS`: tulip in your garden, basket in the forest, Home on a visit, else empty), map. No boxes behind the buttons. New things for a place go into `#barS`, not into a longer row.
   Typing on a phone (`12-chatview.js`, Sisi 25 Dec 2026: "when I type I don't see my character"): while the keyboard is up the chat window rests, only the line stays above the keys, words stand in the bubbles over the heads, the picture slides (`chatShift`, CSS `translate`) so you and a friend near you are in the free part; a line from someone out of sight is one small paper (`chatFar`). Anything placed over the canvas by JS adds `chatShift`. Keyboard gone = the window is back; a tap on the picture closes the chat. Journey "chat typing".
   Forest basket (`#bBag`, `03-forest.js`): a tap shows all in a bubble (`#wdBag`); picking up, hunting or throwing shows only what changed for 2 s.
@@ -378,14 +378,13 @@ login: Supabase. Email: Resend.
   Last online (Sisi, 25 Dec 2026): the friend book shows under each mutual friend "online" or when they were last there (`fbStatusDe`, field `seen`, noted every 10 min and on leaving). Journey "friend online".
   Find a player (Sisi, 25 Dec 2026): the field on top of the friend book (`fbFindRender`, `08-friendbook.js`) finds every account by garden name or username (two letters are enough; start of
   the name first, then part of it), shows only avatar, name, @username, never blocked people; tap = their page, "Add" = friend request. It replaced "+ Add friend". Journey "find player".
-  Typing in a window on a phone (Sisi, 25 Dec 2026): while the keyboard is up every `.modal` and "My island" live in the free part of the screen (`kwTick`, `12-chatview.js`, class `kbWin`); a new window with a text field must be a `.modal`. Journey "window typing".
+  Typing in a window on a phone (Sisi, 25 Dec 2026): while the keyboard is up every `.modal` lives in the free part of the screen (`kwTick`, `12-chatview.js`, class `kbWin`); a new window with a text field must be a `.modal`. Journey "window typing".
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
   public row `isl`. No coins for likes. Journey "likes".
-- Your island (`12-likes.js` + `renderMap` in `07-world.js`): the islands map (online chip) draws every garden as an island
-  from its public row `isl` (house kind, beds and crops, sown plants, flag, likes, views); "My island" sets name and flag
-  (`home.isl`). Grid of islands (phone 2 staggered columns, computer 3); most liked first.
+- The islands map (every garden as an island, "My island" with name and flag) is OUT (Sisi, 26 Dec 2026: "raus pls"), code in git. The green online sign opens the friend book like the Friends sticker;
+  visits start there or on the world map. The row `isl` stays (name, flag, likes, views), names and flags picked before are kept.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

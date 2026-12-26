@@ -138,20 +138,20 @@ def map_and_island(pw, chk, device):
         c.enter(); c.home()
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
         chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and lv.inner_text().strip() == "1" and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
-        chk("tapping the chip opens the Map", c.open_map_via_chip())
-        # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
-        chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
-        chk("own garden island labelled 'Your island' on map", seen(pg.get_by_role("button", name=re.compile(r"^Your island\b"))))
-        others = [b for b in pg.locator(".isl").all() if b.evaluate(JS_SEEN)]
-        chk("map shows the gardens' islands", len(others) >= 2, str(len(others)))
+        c.press(lv); pg.wait_for_timeout(700)
+        chk("tapping the chip opens the friend book, no islands map (Sisi, 26 Dec 2026)", pg.locator("#gardens.show").count() == 1 and pg.locator("#mapM").count() == 0)
+        him = pg.locator("#gardens").get_by_text("Sisi", exact=True).first
+        chk("the other gardens are in it", seen(him))
+        c.press(him); pg.wait_for_timeout(700)
+        c.press(pg.get_by_role("button", name=re.compile("Visit garden"))); pg.wait_for_timeout(2500)
+        chk("and a visit still works from there", (pg.evaluate("()=>window.__likesDbg()") or {}).get("host") == SISI, str(pg.evaluate("()=>window.__likesDbg()")))
     finally:
         c.close()
 
 
 # 8 ---------------------------------------------------------------------------
 def _goto_island(c):
-    c.open_map_via_chip()
-    c.press(c.btn("Idea Island", exact=False))
+    c.pg.evaluate("()=>window.__scene('island')")
     wait_seen(c.pg, c.pg.get_by_text("Idea Island", exact=True), 5000)
     c.pg.wait_for_timeout(1200)
 
@@ -540,11 +540,6 @@ def window_typing(pw, chk, device):
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         c.press(c.btn("Help")); pg.wait_for_timeout(700)
         up("wish", pg.locator("#ideaIn"), "#help .panel"); down()
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        c.open_map_via_chip(); pg.wait_for_timeout(300)
-        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
-        up("my island", pg.locator("#islCard input"), "#islCard"); down()
-        chk("my island: back where it was", pg.evaluate("()=>document.getElementById('islCard').style.translate") == "")
     finally: c.close()
 
 
@@ -2273,25 +2268,16 @@ def likes(pw, chk, device):
         chk("one view a day, however often", again is False and row(pg, "gardens/%s/x/view-uid-andre" % SISI)["n"] == 1)
     finally:
         c.close()
-    # at home: what others gave her adds up on her island; she names it and picks a flag
+    # at home: what others gave her adds up in her public row
     c = ctx({"gardens/uid-andre/x/like-%s" % SISI: {"g": 1, "h": 1}, "gardens/uid-x1/x/like-%s" % SISI: {"g": 1, "h": 0},
              "gardens/uid-andre/x/view-%s" % SISI: {"d": day, "n": 3}, "gardens/uid-x1/x/view-%s" % SISI: {"d": day, "n": 2}}); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);}")
         chk("at home: no like sticker", not L(pg)["shown"])
-        chk("her island counts 3 likes and 5 views", wait_text_fn(pg, lambda: (L(pg)["isl"]["l"] == {"g": 2, "h": 1} and L(pg)["isl"]["w"] == 5), 6000), str(L(pg)["isl"]))
+        chk("her garden counts 3 likes and 5 views", wait_text_fn(pg, lambda: (L(pg)["isl"]["l"] == {"g": 2, "h": 1} and L(pg)["isl"]["w"] == 5), 6000), str(L(pg)["isl"]))
         pub = lambda: (row(pg, "gardens/" + SISI) or {}).get("isl") or {}
         chk("and puts them on her public garden row", wait_text_fn(pg, lambda: pub().get("w") == 5, 6000), str(pub()))
-        chk("the islands map shows them", c.open_map_via_chip() and wait_text_fn(pg, lambda: "3 likes, 5 views" in (pg.locator(".isl .ilk").first.get_attribute("aria-label") or ""), 4000))
-        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
-        pg.locator("#islCard input").fill("Moon Bay")
-        c.press(pg.locator("#islCard .amc[aria-label=Blue]")); pg.wait_for_timeout(300)
-        c.press(pg.locator("#islCard .amc[aria-label=Star]")); pg.wait_for_timeout(300)
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(600)
-        i = L(pg)["isl"]
-        chk("My island: a name and a blue flag with a star", i["n"] == "Moon Bay" and i["c"] == 2 and i["m"] == 2, str(i))
-        chk("the map shows the new name", seen(pg.locator(".isl .in", has_text="Moon Bay")))
     finally:
         c.close()
 
