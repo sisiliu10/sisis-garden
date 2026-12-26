@@ -164,13 +164,14 @@ login: Supabase. Email: Resend.
   Harvest swipe (Sisi, 25 Dec 2026: "schneller ernten"): a sideways swipe starting on a ripe plot harvests every ripe plot it crosses, at once (`vgSwipePick`, `travelTouch.rip`); up/down first still scrolls.
   Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
   empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
-  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds" and shows
+  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed tray shows
   prices for all of them, no picture of the beds (Sisi, 24 Dec 2026: out); one tap on a seed
   sows them all. Closing the card lets go. No switch, no held seed, no whole-bed tag. Journey "veg swipe".
   Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
-  Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
-  time and price on one line under it, no boxes or windows;
-  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
+  Seed tray (Sisi, 26 Dec 2026, her pick of three, "Beet bleibt sichtbar"): a low paper card at the bottom (`.vgtray`, `openVegSeeds`), no dark veil, title, level bar, clock or sentence; all
+  seeds at once, 5 a row (8 or 15 on wide screens), by growing time, locked ones last; only sticker, time and price. One tap sows. The view glides until the chosen plots stand over it (`vgTrayCam`; under
+  the last beds the picture itself slides, `vgTrayUp`). A tap into the garden closes it, on another plot it chooses that one. Must fit without scrolling at 390 x 664 when a seed is added.
+  Stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`).
   Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026; with its bar since 25 Dec): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
   number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").

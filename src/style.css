@@ -1766,8 +1766,6 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
    like stuck on by hand. A locked one is a faded sticker with a padlock and its level. */
 .vegp.wide{width:min(440px,100%)}
 .vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 0;padding:4px 4px 10px;align-content:start}
-.vegl.packets>.vglv,.vegl.packets>.vgsw{grid-column:1/-1}
-.vegl.packets>.vgsw{justify-self:center}
 .vegl.packets .vegs{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;padding:0 0 2px;background:none;box-shadow:none;text-align:center}
 .vegl.packets .vgwin{display:flex;align-items:flex-end;justify-content:center;width:100%;height:62px;background:none;box-shadow:none;position:relative}
 .vegl.packets .vgwin canvas{transition:transform .12s}
@@ -1775,7 +1773,6 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.packets .vgmeta{display:flex;align-items:center;gap:4px;font:600 12px PxNum,'Pixelify Sans',sans-serif;color:#5a5560;line-height:14px}
 .vegl.packets .vegc{display:flex;align-items:center;gap:4px;font:700 14px PxNum,'Pixelify Sans',sans-serif}
 .vegl.packets .vginfo{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
-.vgclock{display:inline-block;width:8px;height:8px;box-shadow:inset 0 0 0 1px #5a5560;background:linear-gradient(#5a5560,#5a5560) 3px 2px/1px 3px no-repeat,linear-gradient(#5a5560,#5a5560) 3px 4px/3px 1px no-repeat}
 .vegl.packets button.vegs:hover:not(:disabled),.vegl.packets button.vegs:focus-visible{background:none;outline:none}
 .vegl.packets button.vegs:hover:not(:disabled) .vgwin canvas,.vegl.packets button.vegs:focus-visible .vgwin canvas{transform:translateY(-3px)}
 .vegl.packets button.vegs:active:not(:disabled) .vgwin canvas{transform:translateY(1px)}
@@ -1783,15 +1780,6 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.packets button.vegs:disabled{opacity:1}
 .vegl.packets button.vegs:disabled .vgwin{opacity:.55}
 .vegl.packets button.vegs:disabled .vegc{color:#c96f6f}
-.vegl.packets .vegs.locked{background:none}
-.vegl.packets .vegs.locked .vgwin{filter:grayscale(1);opacity:.6}
-.vegl.packets .vegs.locked .vgnm{color:#5a5560}
-.vegl.packets .vegs.locked .vglock{position:absolute;top:32px;left:50%;margin-left:-5px}
-/* "This plot / All 12 empty": two words to tap, the chosen one dark and underlined, no box round them */
-.vegl.packets .vgsw{border:0;gap:18px;margin:0 0 4px}
-.vegl.packets .vgsw button{background:none;padding:4px 2px;color:#9f9ca2;border:0}
-.vegl.packets .vgsw button+button{border-left:0}
-.vegl.packets .vgsw button[aria-pressed="true"]{background:none;color:#2a2430;box-shadow:inset 0 -2px 0 #2a2430}
 @media (min-width:600px){.vegp.wide{width:min(560px,100%)}.vegl.packets{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:360px){.vegl.packets{gap:8px 4px}.vegl.packets .vgnm{font-size:13px}}
 
@@ -1826,8 +1814,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .stHop{animation:stHop .36s steps(4) 1}
 
 /* how to level up (Sisi, 14 Dec 2026): a short line under the level bar; the HUD level chip; the level card */
-.vglv.hasnx{grid-template-columns:auto 1fr auto auto}
-.vglvnx{filter:grayscale(1);opacity:.6;justify-self:end}
 .vegl.lvcard{gap:12px}
 .vegl.lvcard>.vglv{margin-bottom:2px}
 .lvway{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:12px;padding:0 8px}
@@ -1867,10 +1853,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .bntool .bnbuy:disabled{background:#fffdf7;color:#5a5560;cursor:default}
 .vegl.bntool~.vegn{text-align:center;color:#5a5560}
 .vegl.bntool~.vegn:empty{display:none}
-/* the seed card (Sisi, 14 Dec 2026: "Plant a seed looks a bit lost"): the garden level stays under the title while the seeds
-   scroll, so the title never floats alone above half-cut stickers */
-.vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
-.vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
 /* your house card (10-house.js): two houses a row, a little firewood sticker next to the price */
 .vegl.houses .vgwin{height:auto}
 .vegl.houses .vegc.hswood{gap:2px}
@@ -2404,3 +2386,22 @@ body.dvplay :is(#barT,#barB,.chatbar,#chatWin,.hud,#title,#whEdge,.frtip){displa
 #dvX{position:fixed;z-index:6;top:calc(var(--sat,0px) + 8px);right:8px;padding:8px;background:none;border:0;box-shadow:none;cursor:pointer;line-height:0}
 #dvX canvas{image-rendering:pixelated;display:block}
 #dvBar[hidden],#dvX[hidden]{display:none}
+
+/* the seed tray (10-veg.js, Sisi 26 Dec 2026, her pick "Beet bleibt sichtbar"): low at the bottom, no veil, no title, no x: a tap
+   into the garden puts it away. Three rows of five on a phone, two rows or one where there is room */
+html #vegM:has(.vgtray){align-items:flex-end;background:none;padding:0 8px calc(max(var(--sab,0px),env(safe-area-inset-bottom)) + 10px);pointer-events:none}
+#vegM .panel.vegp:has(.vgtray){pointer-events:auto;box-sizing:border-box;width:min(430px,100%);max-height:62vh;margin:0;padding:14px 8px 18px;overflow-x:hidden;overflow-y:auto;background-color:#fffdf7;scrollbar-width:none}
+#vegM .vegp:has(.vgtray) :is(#vegT,#vegN,.mx){display:none}
+body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
+.vegl.vgtray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 0;margin:0;padding:0;max-height:none;overflow:visible;border:0}
+.vgtray .vegs{display:flex;flex-direction:column;align-items:center;gap:3px;width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;clip-path:none;text-align:center}
+.vgtray .vgwin{display:flex;align-items:flex-end;justify-content:center;height:58px}
+.vgtray .vgmeta{font:600 12px/14px PxNum,'Pixelify Sans',sans-serif;color:#5a5560;white-space:nowrap}
+.vgtray .vegc{display:flex;align-items:center;justify-content:center;gap:4px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
+.vgtray button.vegs:is(:hover,:focus-visible):not(:disabled){background:none;outline:none}
+.vgtray button.vegs:is(:hover,:focus-visible):not(:disabled) .vgwin canvas{transform:translateY(-3px)}
+.vgtray button.vegs:active:not(:disabled) .vgwin canvas{transform:translateY(1px)}
+.vgtray button.vegs:disabled{opacity:1}.vgtray button.vegs:disabled .vgwin{opacity:.5}.vgtray button.vegs:disabled .vegc{color:#c96f6f}
+.vgtray .vn{min-width:0}.vgtray .locked canvas{opacity:1}.vgtray .locked .vgwin{filter:grayscale(1);opacity:.4}
+@media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:1130px}.vegl.vgtray{grid-template-columns:repeat(15,minmax(0,1fr))}}
