@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
+- Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
+- Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.
+- Annahme: Wie viele Likes und Aufrufe der eigene Garten hat, stand nur auf der Insel-Karte und ist jetzt nirgends zu sehen, bis Sisi einen neuen Platz dafür will.
+
 ## 26 Dec 2026: Pflanzen für die Wiese im gleichen Look (live)
 - Sisi zu "Sow a plant": "Das auch nicer gestalten". Gleiche flache Karte wie beim Gemüse: alle 14 Pflanzen auf einmal und doppelt so groß, darunter nur Zeit und Preis, Funde aus dem Wald zuerst. Die Wiese bleibt hell und zu sehen. Ist sie voll, steht nur "The meadow is full" da.
 
