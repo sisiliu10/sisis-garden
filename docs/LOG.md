@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Die Laternen aus dem Katalog sind neu gezeichnet
+- Sisi: "Laterne zum Kauf bitte schöner gestalten". Statt der kleinen schwarzen Kästchen jetzt schmale alte Straßenlaternen in verwittertem Grün mit warmem Glas (`LANT_PIX` in `10-coins.js`), im Katalog und im Garten gleich.
+- Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
+- Verworfen: Hakenlaterne, Holzpfosten, Glockenblume. Zu breit, zwischen den Paaren blieb kein Platz auf dem Weg. Preis, Plätze und Verschieben unverändert.
+
 ## 26 Dec 2026: „The Forest" steht in der Mitte (live)
 - Sisi: "das The Forest sollte mittigen erscheinen wenn man reingeht". Das Namensband stand auf 40 % der Höhe, jetzt genau in der Bildschirmmitte, am Handy und am Computer. Gilt für jedes Namensband (`showTitle`), auch in Gruppengärten.
 
