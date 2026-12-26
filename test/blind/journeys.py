@@ -2425,6 +2425,40 @@ def hug_kiss(pw, chk, device):
         a.close()
 
 
+# --- sitting down on a bench (André's wish, Sisi, 26 Dec 2026: a tap used to pick the bench up) ---
+def bench_sit(pw, chk, device):
+    a = Ctx(pw, device); A = a.pg
+    T = lambda q: q.evaluate("()=>window.__toys().seat")
+    spot = lambda q, dx=0, dy=-4: q.evaluate("([dx,dy])=>{const [x,y]=window.__arr.spots('bench')[0];return window.__garden(x+dx,y+dy);}", [dx, dy])
+    near = lambda q: q.evaluate("()=>{const [x,y]=window.__arr.spots('bench')[0];window.__avAt(x-50,y+22);}")
+    a.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const k='gardens/%s/x/coins',o=v[k]||(v[k]={path:k,data:{n:20,own:[]}});o.data.own=(o.data.own||[]).concat('bench');"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % SISI)   # both pages know that she owns the bench
+    try:
+        A.goto(BASE + "?u=" + SISI); A.wait_for_function("()=>window.__decoOwn&&window.__firstSet"); A.wait_for_timeout(2500)
+        A.evaluate("()=>window.__firstSet(9)"); near(A); A.wait_for_timeout(1500)
+        s0 = A.evaluate("()=>window.__arr.spots('bench')[0]")
+        a.point(*spot(A))
+        chk("tap the bench: you walk over and sit down", wait_text_fn(A, lambda: T(A) == 2, 8000), str(T(A)))
+        chk("the bench stays where it is", A.evaluate("()=>window.__arr.state()") is None and A.evaluate("()=>window.__arr.spots('bench')[0]") == s0)
+        A.wait_for_timeout(2500); B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
+        B.get_by_placeholder("Your name").fill("Andre"); B.get_by_role("button", name="Boy", exact=True).click(); B.get_by_role("button", name="Into the garden").click()
+        B.evaluate("()=>window.__firstSet(9)"); B.wait_for_timeout(1500)
+        chk("a visitor sees the bench", wait_text_fn(B, lambda: len(B.evaluate("()=>window.__arr.spots('bench')")) == 1, 8000))
+        near(B); B.wait_for_timeout(2000)
+        x, y = spot(B, 0, -4); (B.touchscreen.tap if a.mobile else B.mouse.click)(x, y)
+        chk("a friend's tap on the seat: they sit down beside you", wait_text_fn(B, lambda: T(B) == 2, 8000) and T(A) == 2, str([T(A), T(B)]))
+        B.wait_for_timeout(1200)
+        me = lambda q: q.evaluate("()=>window.__toys().me[0]") - spot(q)[0]
+        chk("side by side, one left and one right", me(A) * me(B) < 0, str([me(A), me(B)]))
+        a.point(*spot(A, -50, 24)); A.wait_for_timeout(500)
+        chk("a tap on the grass: you get up", T(A) is None and T(B) == 2, str([T(A), T(B)]))
+        B.close(); A.wait_for_timeout(1500)
+        x, y = spot(A); A.mouse.move(x, y); A.mouse.down(); A.mouse.move(x - 40, y + 5, steps=6); A.mouse.up(); A.wait_for_timeout(500)
+        chk("dragging still moves it", A.evaluate("()=>window.__arr.spots('bench')[0]") != s0 and T(A) is None, str(s0))
+    finally:
+        a.close()
+
+
 # --- the post robin (Sisi, 25 Dec 2026: a gentle nudge to write or draw when friends meet) ---
 def post_robin(pw, chk, device):
     B = lambda pg, o=None: pg.evaluate("(o)=>window.__postBird(o)", o)
@@ -2743,6 +2777,7 @@ def portal(pw, chk, device):
         c.close()
 
 
+JOURNEYS += [("P bench", bench_sit, PHONE), ("D bench", bench_sit, DESKTOP)]
 JOURNEYS += [
     ("D signals", signals, DESKTOP),
     ("P signals", signals, PHONE),
