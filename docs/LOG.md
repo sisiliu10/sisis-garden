@@ -4,12 +4,22 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026: Mehr Pflanzen und zwölf kleine
+## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
 - 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.
 - Kleine stehen dicht beieinander, man läuft hindurch, einmal gießen reicht für die Gruppe, und nach dem Haken schwebt gleich die nächste daneben, bis man × tippt.
 - Die Samenkarte hat zwei Reiter, Small und Big, sonst verdeckt sie die Wiese.
 - Annahmen: Preise und Zeiten; über kleinen keine Gießblasen; Freunde gießen bis zu 40 statt 10 Pflanzen.
+
+## 26 Dec 2026: Auf die Parkbank setzen (live)
+- André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
+- Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
+- Gebaut mit den Plätzen vom Lagerfeuer (Platz 2 bis 4), nichts Neues gespeichert.
+## 26 Dec 2026: Gelesene Briefe bleiben gelesen (live)
+- André (Wunsch 19:41): "Die Briefe sind immer wieder ungelesen in der Post".
+- Zwei Ursachen: Was gelesen ist, stand nur im Browser des einen Geräts (anderes Gerät, App oder gelöschter Browserspeicher = alles wieder ungelesen). Und jede gegossene Pflanze machte aus der Gieß-Nachricht eine neue.
+- Neu: Gelesenes steht im Konto (Zeile `zoo`, Feld `rd`), alte Merker vom Gerät ziehen mit um. Gießen ergibt je Freund und Tag eine Nachricht.
+- Annahme: die letzte Gieß-Nachricht erscheint nach dem Update einmal neu.
 
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
