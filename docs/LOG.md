@@ -4,9 +4,18 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026: Teich etwas schmaler
+## 26 Dec 2026: Teich etwas schmaler (live)
 - Sisi: "Teich ein kleines bisschen weniger breit damit man gut durchkommen kann". 12 Pixel weniger auf jeder Seite (`POND.rx` 64 statt 76), Höhe, Steg und alles drumherum unverändert, in allen Stilen. Seerosen, Kois, Schilf und Flamingo sind mitgerückt (`POND_PADS`).
 - Gespeichertes bleibt, wo es ist; am Ufer ist jetzt einfach Wiese.
+
+## 26 Dec 2026, the room fills the phone's screen
+- Built: the cottage's room is seen straight from the front and as big as the screen (Sisi: "Ansicht die freundlicher ist fürs Handy", "Über ganzen Bildschirm", then "Ja, so bauen" on the picture). Everything about 1.75x bigger on her phone, twice as long a floor, colours, walls, floor and things work as before. Shorter screens scroll, a computer shows it in the middle.
+- Decisions: old places of the furniture were for the corner room and are left out once; everyone starts with the usual places, colours and walls stay. Things hang only on the back wall. Pieces no longer turn by themselves near a wall.
+- Assumption: the door mat lies in the middle at the bottom, between the shop button and the place's own button.
+
+## 26 Dec 2026: Der Traktor ist kleiner und warm rot (live, Sisi wählte "Warmes Rot")
+- Sisi: "Traktor etwas kleiner machen / Und niceres rot / Gerade passt das rot nicht / Oder Gelb". Beide Farben neben dem alten gezeigt, sie nahm das Rot.
+- Neu gezeichnet auf 42 x 28 (vorher 48 x 32). Figur, Blume und schwarzer Umriss bleiben. Mähwerk, Säkasten und Pflug haben dasselbe Rot und sitzen 3 Pixel näher am Traktor (`FLD_REACH`, `fldStart`).
 
 ## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
 - Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".

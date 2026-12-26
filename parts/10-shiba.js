@@ -1,11 +1,11 @@
-/*13444b1e1b*/
+/*44110e7992*/
 
 
 
 
 const dogImg=new Image();dogImg.src=DOG_SHEET;
 const shiba={x:60,y:140,tx:60,ty:140,dir:-1,mode:'idle',next:0,t:0,hop:0,heart:0,wagT:0,eatT:0,after:null,run:false};
-const BOWL={x:48,y:183};
+const BOWL=(([x,y])=>({x,y}))(rmXY(22,232));
 function shibaHere(){return scene==='house'&&(visiting?visiting.id===OWNER_ID:(isOwner||myId===OWNER_ID));}
 function dogKey(k){return 'shiba-'+k+'-'+(myId||'me');}
 function dogGet(k){try{return localStorage.getItem(dogKey(k));}catch(e){return null;}}
@@ -29,7 +29,7 @@ const r=Math.random();D.run=false;D.after=null;D.mode='walk';
 if(bowlFull()&&r<.2){D.tx=BOWL.x+12;D.ty=BOWL.y;D.after='eat';}
 else if(r<.35){[D.tx,D.ty]=rmRugMid();D.after='sleep';}
 else if(r<.6&&!napping){D.tx=av.x+(av.x>D.x?-16:16);D.ty=av.y-1;D.run=Math.hypot(av.x-D.x,av.y-D.y)>70;}
-else{for(let k=0;k<10;k++){const tx=14+Math.random()*(RW-28),ty=WALL+16+Math.random()*(RH-WALL-22);if(!houseBlocked(tx,ty)){D.tx=tx;D.ty=ty;break;}}}
+else{for(let k=0;k<10;k++){const [tx,ty]=rmXY(8+Math.random()*(RM_N-16),40+Math.random()*(RM_M-56));if(!houseBlocked(tx,ty)){D.tx=tx;D.ty=ty;break;}}}
 }
 function dogFrame(t){
 const D=shiba,sad=shibaSad();
