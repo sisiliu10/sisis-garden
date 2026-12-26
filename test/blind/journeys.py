@@ -1,5 +1,5 @@
 """Player journeys derived from the feature description. Each journey gets `chk(name, ok, detail)`."""
-import json
+import math, json
 import re
 from helpers import *
 
@@ -87,6 +87,7 @@ def sow_and_water(pw, chk, device):
             c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
         chk("the Plant button opens the seeds", F()["open"])
+        chk("the same low tray as for the vegetables, the garden stays bright, all plants at once (Sisi, 26 Dec 2026)", seen(pg.locator('#vegL.vgtray[aria-label="Sow a plant"]')) and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1&&getComputedStyle(document.getElementById('vegM')).backgroundColor==='rgba(0, 0, 0, 0)'}"))
         coins = F()["coins"]
         # you choose the spot (Sisi, 24 Dec 2026): the plant hovers over the meadow until you tap or drop it somewhere
         T = lambda: pg.evaluate("()=>window.__flPut()")
@@ -138,20 +139,20 @@ def map_and_island(pw, chk, device):
         c.enter(); c.home()
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
         chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and lv.inner_text().strip() == "1" and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
-        chk("tapping the chip opens the Map", c.open_map_via_chip())
-        # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
-        chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
-        chk("own garden island labelled 'Your island' on map", seen(pg.get_by_role("button", name=re.compile(r"^Your island\b"))))
-        others = [b for b in pg.locator(".isl").all() if b.evaluate(JS_SEEN)]
-        chk("map shows the gardens' islands", len(others) >= 2, str(len(others)))
+        c.press(lv); pg.wait_for_timeout(700)
+        chk("tapping the chip opens the friend book, no islands map (Sisi, 26 Dec 2026)", pg.locator("#gardens.show").count() == 1 and pg.locator("#mapM").count() == 0)
+        him = pg.locator("#gardens").get_by_text("Sisi", exact=True).first
+        chk("the other gardens are in it", seen(him))
+        c.press(him); pg.wait_for_timeout(700)
+        c.press(pg.get_by_role("button", name=re.compile("Visit garden"))); pg.wait_for_timeout(2500)
+        chk("and a visit still works from there", (pg.evaluate("()=>window.__likesDbg()") or {}).get("host") == SISI, str(pg.evaluate("()=>window.__likesDbg()")))
     finally:
         c.close()
 
 
 # 8 ---------------------------------------------------------------------------
 def _goto_island(c):
-    c.open_map_via_chip()
-    c.press(c.btn("Idea Island", exact=False))
+    c.pg.evaluate("()=>window.__scene('island')")
     wait_seen(c.pg, c.pg.get_by_text("Idea Island", exact=True), 5000)
     c.pg.wait_for_timeout(1200)
 
@@ -540,11 +541,6 @@ def window_typing(pw, chk, device):
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         c.press(c.btn("Help")); pg.wait_for_timeout(700)
         up("wish", pg.locator("#ideaIn"), "#help .panel"); down()
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        c.open_map_via_chip(); pg.wait_for_timeout(300)
-        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
-        up("my island", pg.locator("#islCard input"), "#islCard"); down()
-        chk("my island: back where it was", pg.evaluate("()=>document.getElementById('islCard').style.translate") == "")
     finally: c.close()
 
 
@@ -2273,25 +2269,16 @@ def likes(pw, chk, device):
         chk("one view a day, however often", again is False and row(pg, "gardens/%s/x/view-uid-andre" % SISI)["n"] == 1)
     finally:
         c.close()
-    # at home: what others gave her adds up on her island; she names it and picks a flag
+    # at home: what others gave her adds up in her public row
     c = ctx({"gardens/uid-andre/x/like-%s" % SISI: {"g": 1, "h": 1}, "gardens/uid-x1/x/like-%s" % SISI: {"g": 1, "h": 0},
              "gardens/uid-andre/x/view-%s" % SISI: {"d": day, "n": 3}, "gardens/uid-x1/x/view-%s" % SISI: {"d": day, "n": 2}}); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);}")
         chk("at home: no like sticker", not L(pg)["shown"])
-        chk("her island counts 3 likes and 5 views", wait_text_fn(pg, lambda: (L(pg)["isl"]["l"] == {"g": 2, "h": 1} and L(pg)["isl"]["w"] == 5), 6000), str(L(pg)["isl"]))
+        chk("her garden counts 3 likes and 5 views", wait_text_fn(pg, lambda: (L(pg)["isl"]["l"] == {"g": 2, "h": 1} and L(pg)["isl"]["w"] == 5), 6000), str(L(pg)["isl"]))
         pub = lambda: (row(pg, "gardens/" + SISI) or {}).get("isl") or {}
         chk("and puts them on her public garden row", wait_text_fn(pg, lambda: pub().get("w") == 5, 6000), str(pub()))
-        chk("the islands map shows them", c.open_map_via_chip() and wait_text_fn(pg, lambda: "3 likes, 5 views" in (pg.locator(".isl .ilk").first.get_attribute("aria-label") or ""), 4000))
-        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
-        pg.locator("#islCard input").fill("Moon Bay")
-        c.press(pg.locator("#islCard .amc[aria-label=Blue]")); pg.wait_for_timeout(300)
-        c.press(pg.locator("#islCard .amc[aria-label=Star]")); pg.wait_for_timeout(300)
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(600)
-        i = L(pg)["isl"]
-        chk("My island: a name and a blue flag with a star", i["n"] == "Moon Bay" and i["c"] == 2 and i["m"] == 2, str(i))
-        chk("the map shows the new name", seen(pg.locator(".isl .in", has_text="Moon Bay")))
     finally:
         c.close()
 
@@ -3789,13 +3776,26 @@ def shovel(pw, chk, device):
         c.press(pg.locator("[aria-label=Shop]")); pg.wait_for_timeout(500); pg.evaluate("()=>window.__catGo('shov')"); pg.wait_for_timeout(700)
         c.press(pg.locator("[aria-label='Buy Shovel for 150 coins']")); pg.wait_for_timeout(400); c.press(c.btn("Buy")); pg.wait_for_timeout(2500)
         c.point(*P("shovel()")); pg.wait_for_timeout(500)
-        chk("a tap on the shovel opens the five grounds, Move, Undo and Done", P("dig()") == "p" and all(seen(pg.locator("#pthPal [aria-label=%s]" % k)) for k in ("Path", "Flowers", "Water", "Wood", "Grass", "Move")) and all(seen(pg.locator("#pthBar [aria-label=%s]" % k)) for k in ("Undo", "Done")))
-        draw((40, 246), (90, 246), "Water"); chk("a drag draws water", P("at(45,245)") == 2 and P("at(85,245)") == 2)
+        chk("a tap on the shovel opens the five grounds, Move, Undo and Done, and nothing draws yet (Move)", P("dig()") == "m" and all(seen(pg.locator("#pthPal [aria-label=%s]" % k)) for k in ("Path", "Flowers", "Water", "Wood", "Grass", "Move")) and seen(pg.locator("#pthBar [aria-label=Done]")))
+        n0 = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Water]")); (x0, y0) = at(60, 240)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.up(); pg.mouse.down(); pg.mouse.move(x0 + 9, y0, steps=3); pg.mouse.up(); pg.wait_for_timeout(200)
+        chk("a tap or a small slip draws nothing", P("gr()") == n0)
+        draw((40, 246), (90, 246), "Water"); chk("a drag draws water in whole tiles of 3 x 3 cells", P("at(45,245)") == 2 and P("at(85,245)") == 2 and all(P("at(%d,%d)" % (x, y)) == 2 for x in (39, 105) for y in (237, 249)), str(P("gr()")))
         draw((66, 238), (66, 254), "Wood"); chk("boards go over the water, one thing per cell", P("at(66,245)") == 3 and P("at(45,245)") == 2)
         draw((40, 262), (80, 262), "Flowers"); chk("flowers", P("at(60,262)") == 1)
         draw((66, 262), (66, 280), "Path"); chk("a path replaces the flowers under it", P("at(66,262)") == 0 and P("has(66,262)"))
         c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(250); chk("Undo brings the flowers back", P("at(66,262)") == 1 and not P("has(66,262)"))
         draw((40, 246), (52, 246), "Grass"); chk("Grass takes it away again", P("at(45,245)") == 0 and P("at(85,245)") == 2)
+        # a ring of water that nearly closes fills up by itself, you dig it scoop by scoop, ducks come; Undo takes the filling first
+        c.press(pg.locator("#pthPal [aria-label=Water]")); ring = [at(62 + 34 * math.cos(a * .23 - 1.57), 316 + 20 * math.sin(a * .23 - 1.57)) for a in range(26)]
+        pg.mouse.move(*ring[0]); pg.mouse.down()
+        for q in ring: pg.mouse.move(*q)
+        pg.mouse.up(); left = pg.evaluate("()=>window.__dig().left")
+        chk("a ring of water fills up, dug scoop by scoop", P("at(62,316)") == 2 and left > 5, str(left))
+        pg.wait_for_function("()=>window.__dig().left===0", timeout=15000)
+        chk("ducks and lily pads on the pond", pg.evaluate("()=>window.__dig().duck&&window.__dig().lily>0"))
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200); chk("Undo empties the ring first", P("at(62,316)") == 0 and P("at(62,296)") == 2)
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200); chk("then takes the ring away", P("at(62,296)") == 0)
         n = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Move]")); y0 = at(120, 240)[1]
         pg.mouse.move(*at(150, 260)); pg.mouse.down(); x, y = at(150, 260); pg.mouse.move(x, y - 160, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
         chk("Move moves the view and draws nothing", at(120, 240)[1] < y0 - 60 and P("gr()") == n, str((y0, at(120, 240)[1])))
@@ -3806,6 +3806,16 @@ def shovel(pw, chk, device):
             for d in range(20, 130, 15): two("touchMove", d)
             two("touchEnd", 0, 0); pg.wait_for_timeout(300)
             chk("two fingers move the view and draw nothing", at(120, 300)[1] > y0 + 50 and P("gr()") == n, str((y0, at(120, 300)[1], n, P("gr()"))))
+            one = lambda t, x, y: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [] if t == "touchEnd" else [{"x": x, "y": y, "id": 9}]})
+            y1 = at(120, 300)[1]; one("touchStart", 200, 560)
+            for d in range(12, 100, 12): one("touchMove", 200, 560 - d)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a swipe moves the view and draws nothing, with a ground picked", at(120, 300)[1] < y1 - 40 and P("gr()") == n, str((y1, at(120, 300)[1])))
+            one("touchStart", 200, 420); pg.wait_for_timeout(450)
+            for d in range(8, 70, 8): one("touchMove", 200 + d, 420)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a finger that rests first draws", P("gr()") > n)
+            c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200)
         c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(300)
         chk("Done brings the usual bars back", not P("on()") and not seen(pg.locator("#pthPal")) and seen(pg.locator("#barB")))
         pg.wait_for_timeout(800); pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)
@@ -4203,11 +4213,17 @@ def catalogue(pw, chk, device):
         c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
         pg.evaluate("()=>window.__noGroundCoins&&window.__noGroundCoins()")
         c.press(pg.get_by_role("button", name="Coins and shop"))
-        chk("the catalogue opens on its cover", wait_seen(pg, pg.locator("#shopList .ctitle"), 4000) and "Garden Catalogue" in on().first.inner_text())
+        chk("the catalogue opens on its cover", wait_seen(pg, pg.locator("#shopList .ctitle"), 4000) and "Garden" in on().first.inner_text() and "Decor" in on().first.inner_text())
         wide = on().count() == 2
         chk("phone one page, computer two side by side", wide == (device is DESKTOP), str(on().count()))
-        if not wide: c.press(on().last.get_by_role("button", name="Next page")); pg.wait_for_timeout(300)
-        chk("the curled corner turns the page (computer: next to the cover): Bench is there", on().locator(".shi", has_text="Bench").count() == 1, on().first.inner_text()[:80])
+        lit = pg.evaluate("()=>{const r=document.getElementById('coins').getBoundingClientRect(),b=document.querySelector('.cbook').getBoundingClientRect();return [getComputedStyle(document.getElementById('barT')).zIndex,r.bottom<b.top||r.right<b.left,b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth]}")
+        chk("the coins stand once, in the bar, over the dimmed garden; the book fits the screen (Sisi, 26 Dec 2026)", lit == ["11", True, True] and pg.locator("#shopM .shwal").is_hidden(), str(lit))
+        if not wide:
+            c.press(on().locator(".ctoc button", has_text="Decor")); pg.wait_for_timeout(300); first = on().first.get_attribute("data-i")
+            c.press(on().last.get_by_role("button", name="Next page")); pg.wait_for_timeout(300)
+            chk("the curled corner turns the page", on().first.get_attribute("data-i") == str(int(first) + 1), first)
+            c.press(on().first.get_by_role("button", name="Previous page")); pg.wait_for_timeout(300)
+        chk("a chapter on the cover leads to its scene (computer: next to the cover): Bench is there", on().locator(".shi", has_text="Bench").count() == 1, on().first.inner_text()[:80])
         wait_text_fn(pg, lambda: coins() == 100, 5000)   # the wallet shows its 100 (under load the HUD read 0 at first: "0 -> 40", 17 Dec)
         n0 = coins()
         c.press(on().locator(".shi", has_text="Bench").locator(".shb"))
@@ -4217,13 +4233,15 @@ def catalogue(pw, chk, device):
         chk("Escape (or a tap beside it) closes the card without buying", card.count() == 0 and coins() == n0 and pg.locator("#shopM.show").count() == 1, f"{n0} -> {coins()}")
         c.press(on().locator(".shi", has_text="Bench").locator(".cart-pic"))
         c.press(card.get_by_role("button", name="Buy")); pg.wait_for_timeout(300)
-        chk("Buy closes the book and leads you to the bench (Sisi, 25 Dec 2026)", coins() == n0 - 60 and pg.locator("#shopM.show").count() == 0 and wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 6000), f"{n0} -> {coins()}")
+        chk("Buy closes the book and leads you to the bench (Sisi, 25 Dec 2026)", coins() == n0 - 60 and pg.locator("#shopM.show").count() == 0 and wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 6000), f"{n0} -> {coins()} open {pg.locator('#shopM.show').count()} {pg.evaluate('()=>JSON.stringify(window.__ownAt())')}")
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); pg.evaluate("()=>window.__catGo('bench')"); pg.wait_for_timeout(300)
-        chk("in the book it says 1 of 3", on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "1 of 3", f"{n0} -> {coins()}")
-        pv = on().locator(".shi", has_text="Lanterns").locator(".shb")
+        chk("in the book it says x1", on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "x1", f"{n0} -> {coins()}")
+        pv = on().locator(".shi", has_text="Trampoline").locator(".shb")
         chk("too little left: the price is greyed", "poor" in (pv.get_attribute("class") or ""))
         c.press(pg.locator(".cattab[data-k=home]")); pg.wait_for_timeout(300)
-        chk("two books (Sisi, 15 Dec 2026): the Home tab opens the Home Catalogue with Cottage and Outfit", "Home Catalogue" in on().first.inner_text() and "Cottage" in on().first.inner_text() and "Pond" not in on().first.inner_text())
+        chk("the Home tab opens straight in the room, no cover", on().first.locator(".shi", has_text="Sofa").count() == 1 and pg.locator("#shopList .ctoc").count() == 0)
+        every = pg.evaluate("()=>['garden','home','outfit'].every(k=>{document.querySelector('.cattab[data-k='+k+']').click();const P=[...document.querySelectorAll('#shopList .cpg')];return P.every(p=>[...p.querySelectorAll('.shb')].every(b=>{const l=parseFloat(b.style.left),t=parseFloat(b.style.top),w=parseFloat(b.style.width),h=parseFloat(b.style.height),k=document.querySelector('.cbook').style;return l>=0&&t>=0&&l+w<=parseFloat(k.getPropertyValue('--cw'))&&t+h<=parseFloat(k.getPropertyValue('--ch'));}));})")
+        chk("every price sign lies whole on its page", every)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         chk("Escape closes the catalogue", pg.locator("#shopM.show").count() == 0)
     finally:
@@ -5199,7 +5217,7 @@ def ride_out(pw, chk, device):
         pg.wait_for_timeout(700); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(500)
         c.point(*pg.evaluate("()=>window.__alpSpot()")); chk("get off: it swims on your pond", wait_text_fn(pg, lambda: not R()["duck"] and R()["pond"], 5000), str(R()))
         # sow the wild plant
-        c.press(pg.get_by_role("button", name="Plant", exact=True)); w = pg.locator("#vegL button", has_text=re.compile("Bluebells|Fern|Moon mushrooms"))
+        c.press(pg.get_by_role("button", name="Plant", exact=True)); w = pg.locator("#vegL button:is([data-k=bell],[data-k=fern],[data-k=glow])")
         chk("the wild plant is in the seed card, free", wait_seen(pg, w.first, 3000) and w.count() == 1 and "x1" in w.first.inner_text(), str(w.count()))
         c0 = pg.evaluate("()=>window.__veg_state().coins"); c.press(w.first); pg.wait_for_timeout(1200)
         p = pg.evaluate("()=>window.__flPut()"); c.point(*pg.evaluate(f"()=>window.__garden({p['x']},{p['y']})"))

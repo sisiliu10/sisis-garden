@@ -11,6 +11,39 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Fluss mit Buchten, Erdkante, kleinen Stränden, Steinen, Seerosen; er kommt hinter dem großen Baum hervor, keine abgeschnittenen Stücke mehr. Brücke mit zehn verschiedenen Brettern, Pfosten und Seilen. Weg mit wechselnder Breite, ausgetretenen Stellen, Kieseln, ohne Steinplatten.
 - Weiche gemeinsame Kronenschatten nach rechts unten, dunkler Kontakt am Boden und Grashalme vor jedem Fuß. Neue Datei `03-forest-ground.js`.
 - Annahmen: Laufwege, Wasser zum Laufen und alle Plätze sind unverändert. Der Avatar bleibt, wie er ist, er gilt im ganzen Spiel.
+## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
+- Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
+- Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
+- Sisi, 26 Dec morning: "es sollte zum bisherigen Stil des Gartens passen und man sollte nicht zu schnell aus Versehen zeichnen": water like the garden's pond, boards like the jetty, flowers in the meadow without a dark mat; opens on Move, taps and slips draw nothing, digging starts when the finger lifts.
+- Sisi, 08:36: "Das ist zu schnell (man malt zu schnell aus Versehen was)": with a ground picked a swipe now moves the view, only a finger that rested 0.28 s draws.
+- Sisi, 08:39: "Es sollte halt nicht so kleinteilig sein, die einzelnen Quadrate": the shovel lays whole tiles, 18 px wide instead of 12, on a fixed grid; a shaky finger no longer makes little steps.
+- Sisi, 08:43: "Blumen Boden sollte schöner aussehen": first a bed of small blossoms, then three more drafts (wild meadow, bushes, tulip rows): "Sieht nicht schön aus". Now few, big, hand-drawn blossoms with their own rim, stem and leaves, right in the lawn. "Nimm die lilanen da raus sonst ok": only tulips and daisies.
+- Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
+- Assumptions: five tiles a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 40 px apart.
+
+## 26 Dec 2026: Der Katalog ist ein Bilderbuch (live, Sisi: "Ja, live")
+- Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
+- Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).
+
+## 26 Dec 2026: Die Laternen aus dem Katalog sind neu gezeichnet (live, Sisi: "Yes")
+- Sisi: "Laterne zum Kauf bitte schöner gestalten". Statt der kleinen schwarzen Kästchen jetzt schmale alte Straßenlaternen in verwittertem Grün mit warmem Glas (`LANT_PIX` in `10-coins.js`), im Katalog und im Garten gleich.
+- Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
+- Verworfen: Hakenlaterne, Holzpfosten, Glockenblume. Zu breit, zwischen den Paaren blieb kein Platz auf dem Weg. Preis, Plätze und Verschieben unverändert.
+
+## 26 Dec 2026: Der Shop-Knopf ist ein Einkaufswagen (live)
+- Sisi: "Markt Symbol nicht so ganz klar". Nach vier Runden mit Bildern: "Einfacher Wagen. Aber sollte simpel aussehen. Und gute Farbe". Jetzt ein schlichter blauer Wagen ohne Muster statt Marktstand.
+- Annahme: Blau, weil sich Rot mit der Tulpe daneben beißt (Sisi) und Lila, Grün und Braun in der Leiste schon vergeben sind.
+
+## 26 Dec 2026, morgens: Mochi trabt ins Bett (live)
+- Sisi: "Wenn man auf Bett klickt sollte Lama etwas schneller dahin laufen". Er läuft jetzt zweieinhalbmal so schnell hin (45 statt 18, du selbst gehst 70), die Beine gehen schneller mit.
+
+## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
+- Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
+- Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.
+- Annahme: Wie viele Likes und Aufrufe der eigene Garten hat, stand nur auf der Insel-Karte und ist jetzt nirgends zu sehen, bis Sisi einen neuen Platz dafür will.
+
+## 26 Dec 2026: Pflanzen für die Wiese im gleichen Look (live)
+- Sisi zu "Sow a plant": "Das auch nicer gestalten". Gleiche flache Karte wie beim Gemüse: alle 14 Pflanzen auf einmal und doppelt so groß, darunter nur Zeit und Preis, Funde aus dem Wald zuerst. Die Wiese bleibt hell und zu sehen. Ist sie voll, steht nur "The meadow is full" da.
 
 ## 26 Dec 2026: Saat-Karte liegt flach unten, das Beet bleibt sichtbar (live)
 - Sisi: "Wie das hier besser gestalten" (Karte "Plant 5 seeds"). Drei Entwürfe gezeigt, sie nahm "Beet bleibt sichtbar". Alle 15 Pflanzen auf einmal, ohne Scrollen, nach Wachszeit; weg sind Titel, Levelbalken, Uhren, Namen und der Satz unten. Der Garten bleibt hell, die Ansicht rückt, bis die gewählten Felder über der Karte stehen. Tippen in den Garten schließt sie, auf ein anderes Feld wählt dieses.

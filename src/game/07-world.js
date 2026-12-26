@@ -168,7 +168,7 @@ async function loadIsle(){
   if(isleBusy||!window.__isle)return;isleBusy=true;
   try{const rows=await window.__isle.load();if(Array.isArray(rows)){const out=[],mine=[];
       rows.forEach(r=>{(Array.isArray(r.list)?r.list:[]).slice(-60).forEach(x=>{const c=cleanIsle(x,'',r.me);if(c){out.push(c);if(r.me)mine.push(c);}});});
-      isleItems=out.sort((a,b)=>a.t-b.t);isleMine=mine;isleLoaded=Date.now();isleHudTxt();if(mapM.classList.contains('show'))renderMap();}}
+      isleItems=out.sort((a,b)=>a.t-b.t);isleMine=mine;isleLoaded=Date.now();isleHudTxt();}}
   catch(e){}
   isleBusy=false;
 }
@@ -314,67 +314,3 @@ function openIslePick(){
   document.getElementById('iLeft').textContent=left===1?'One more today.':'Today: '+left+' more.';
   isleOpenT=performance.now();isleM.classList.add('show');
 }
-
-/* ================= the map: every garden as a small island ================= */
-const mapM=document.createElement('div');mapM.className='modal';mapM.id='mapM';
-mapM.innerHTML='<div class="panel mapp"><div class="maph"><h2>Map</h2><span class="mapon" id="mapOn"></span><button class="islbtn" id="mapIsl" type="button" aria-label="My island" hidden><img alt=""><b>My island</b></button><button class="btn" id="mapClose" type="button" aria-label="Close">×</button></div><div class="sea" id="mapSea"></div></div>';
-document.body.appendChild(mapM);
-mapM.querySelector('#mapClose').onclick=()=>mapM.classList.remove('show');
-{const b=mapM.querySelector('#mapIsl');b.onclick=e=>{e.stopPropagation();islOpen();};}
-mapM.addEventListener('click',e=>{if(e.target===mapM)mapM.classList.remove('show');});
-let mapTimer=null;
-function openMap(){mapM.classList.add('show');{const b=mapM.querySelector('#mapIsl');b.hidden=SOLO||!myId||!home;if(!b.hidden){const i=islMine();b.querySelector('img').src=islFlagSticker(i.c,i.m);}}renderMap();if(Date.now()-isleLoaded>30000)loadIsle();clearInterval(mapTimer);mapTimer=setInterval(()=>{if(!mapM.classList.contains('show')){clearInterval(mapTimer);return;}renderMap(true);},2000);}
-function mapGardens(){const fr=(home&&home.fr)||[];
-  const all=myId&&home&&!gardensList.some(gd=>gd.id===myId)?gardensList.concat([{id:myId,data:home}]):gardensList;
-  return all.filter(gd=>gd.id===myId||gd.data.owner||gd.data.listed||fr.includes(gd.id)||(visiting&&visiting.id===gd.id))
-    .sort((a,b)=>(b.data.owner-a.data.owner)||((b.id===myId)-(a.id===myId))||(mapLikes(b)-mapLikes(a))||String(a.data.name||'').localeCompare(String(b.data.name||'')));}
-/* most liked islands first (12-likes.js) */
-function mapLikes(gd){try{const i=islOf(gd.data);return i.l.g+i.l.h;}catch(e){return 0;}}
-function islandSprite(gd,big){
-  const w=big?64:44,h=big?40:30,c=document.createElement('canvas');c.width=w;c.height=h;const keep=X;X=c.getContext('2d');
-  const cx=w/2,cy=h/2+1,rx=w/2-3,ry=h/2-5;
-  ell(cx,cy+2,rx+2,ry+2,'#7cc4ea');ell(cx,cy+1,rx,ry,'#f0d8a0');
-  const dry=gd&&gardenAvg(gd.data)<35;ell(cx,cy-1,rx-3,ry-3,dry?'#b7b46a':'#86c96f');ell(cx,cy+ry-4,rx-6,1,dry?'#a3a05c':'#6fb35c');
-  if(big){R(cx-1,cy-14,3,12,'#fdfaf2');R(cx-1,cy-10,3,3,'#e8506c');R(cx-2,cy-16,5,2,'#3a2f38');R(cx-1,cy-15,3,1,'#ffe08a');R(cx-2,cy-18,5,2,'#e8506c');
-    const pick=isleItems.slice(-40);pick.forEach((it,i)=>{const x=Math.round(cx+(it.x-ISL.cx)/ISL.rx*(rx-5)),y=Math.round(cy-1+(it.y-ISL.cy)/ISL.ry*(ry-4));
-      if(Math.abs(x-cx)<3&&y<cy)return;R(x,y,1,1,it.k==='stone'?'#9aa0a8':it.k==='lantern'?'#ffe08a':it.k==='mushroom'?'#d84a4a':it.k==='shell'?'#f6d3c4':ISLE_COL[it.c||0][0]);});}
-  else if(gd){const ps=(gd.data.projects||[]).slice(0,6),r=rng(hashStr(gd.id));
-    ps.forEach((p,i)=>{const x=Math.round(cx-12+i*5+r()*2),y=Math.round(cy-2+(i%2?2:-1));const tall=p.progress>60;R(x,y-(tall?5:3),1,tall?5:3,'#4f9e3f');R(x-1,y-(tall?7:4),3,2,p.kind==='tree'||p.kind==='plum'?'#3f8f44':ISLE_COL[i%4][0]);});
-    R(cx+10,cy-6,6,4,'#f6ead2');R(cx+9,cy-8,8,2,'#c55a3c');R(cx+12,cy-4,2,2,'#7a5434');}
-  X=keep;return pxCanvas(c);
-}
-function renderMap(soft){
-  const sea=document.getElementById('mapSea');if(!sea)return;
-  {const b=document.getElementById('mapIsl');if(b&&!b.hidden){const i=islMine(),src=islFlagSticker(i.c,i.m);if(b.dataset.f!==i.c+':'+i.m){b.dataset.f=i.c+':'+i.m;b.querySelector('img').src=src;}}}
-  const gs=mapGardens(),on=globalOnline();
-  document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'1 online':'';
-  const sig=gs.map(gd=>gd.id+':'+peopleAt(keyOf(gd.id)).length+':'+JSON.stringify(gd.id===myId?islPub():gd.data.isl||0)).join('|')+'#'+peopleAt('isle').length+':'+isleItems.length+':'+(visiting?visiting.id:'')+scene+':'+sea.clientWidth;
-  if(soft&&sea.dataset.sig===sig)return;sea.dataset.sig=sig;sea.innerHTML='';
-  const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}
-  const narrow=Wd<420,sx=Wd/2,ringX=Wd*(narrow?.3:.3),ringY=narrow?112:108,top=narrow?104:84;
-  /* a phone: Idea Island on top, the gardens' islands below in two staggered columns, so names never overlap */
-  const cols=narrow?2:3,g0=ISLE_OFF?70:184;
-  const Hd=(narrow||ISLE_OFF)?g0-18+Math.max(1,Math.ceil(gs.length/cols))*118:Math.max(320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=(narrow||ISLE_OFF)?78:Hd/2;
-  // centred on (x,y) on whole pixels: no -50% transform, so the names stay sharp
-  const place=(el,x,y)=>{sea.appendChild(el);const w=el.offsetWidth,h=el.offsetHeight;
-    if(!w){el.style.transform='translate(-50%,-50%)';el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';return;}   // map not on screen yet: measured next time
-    el.style.left=Math.round(x-w/2)+'px';el.style.top=Math.round(y-h/2)+'px';};
-  const mk=(name,sprite,count,cls,onTap,sub)=>{const b=document.createElement('button');b.type='button';b.className='isl '+(cls||'');b.appendChild(sprite);
-    const n=document.createElement('span');n.className='in';n.textContent=name;b.appendChild(n);
-    if(count>0){const o=document.createElement('span');o.className='io';o.textContent=count;o.title=count+' here now';n.appendChild(o);}
-    if(sub){const s=document.createElement('span');s.className='is';s.textContent=sub;b.appendChild(s);}
-    b.onclick=onTap;return b;};
-  const isleN=peopleAt('isle').length+(scene==='island'?1:0);
-  if(!ISLE_OFF)place(mk('Idea Island',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 thing':isleItems.length+' things'):''),sx,sy);
-  let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
-      const a=-Math.PI/2+2*Math.PI*(j+(narrow?0:.5))/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
-      const grid=narrow||ISLE_OFF,col=idx%cols,row=Math.floor(idx/cols),nRow=Math.min(cols,gs.length-row*cols),x=grid?Math.round(Wd*(.5+(col-(nRow-1)/2)*(cols===2?.48:.3))):clamp(sx+Math.cos(a)*rx,52,Wd-52),y=grid?g0+row*118+((col&1)?40:0):sy+Math.sin(a)*ry;
-      const mine=gd.id===myId,here=scene!=='island'&&((mine&&!visiting)||(visiting&&visiting.id===gd.id));
-      const cnt2=peopleAt(keyOf(gd.id)).length+(here?1:0);
-      const isb=mk(islTitle(gd,mine),islDraw(gd,mine),cnt2,here?'here':'',()=>{mapM.classList.remove('show');
-        if(mine){if(visiting)goHome();else if(scene!=='garden')goScene('garden');}
-        else if(visiting&&visiting.id===gd.id){if(scene!=='garden')goScene('garden');}
-        else{visit(gd);toast('Welcome to '+gd.data.name+"'s garden 🌱",2600);}});
-      isb.appendChild(islCounts(mine?islOf({isl:islPub()}):islOf(gd.data)));place(isb,x,y);}});
-}
-

@@ -1,4 +1,4 @@
-/*7d6b8b50cf*/
+/*5e255feef6*/
 
 const ISLE_OFF=true;
 const BURGER_OFF=true;
@@ -107,7 +107,6 @@ document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contain
 window.__scene=k=>goScene(k);window.__sceneNow=()=>scene;
 window.__room=(x,y)=>{[x,y]=rmEye(x,y);return [(RX+x)*S,(RY+y)*S];};
 function goScene(k){if(k==='island'&&ISLE_OFF)return;if(voy){voy=null;document.body.classList.remove('voyaging');}
-if(k==='map'){openMap();return;}
 if(k==='groups'){openGroups();return;}
 if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;
 if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}
