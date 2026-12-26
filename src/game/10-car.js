@@ -203,43 +203,39 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '....................................kkk.........',
-  '...................................kEEk.........',
-  '.....khhkk.............ts.........kEekk.........',
-  '....kBBhhk............tst.........kek...........',
-  '....kbBhBk..........tstT..........kek...........',
-  '....kbbBBk.........tstT..........kkkkk..........',
-  '.....kbbBkkkkkkk...tT.tT.........kestk..........',
-  '.....kbbbhhhhhhkk.....tT....kkkkkkkkkkkkkk......',
-  '.....kbbbbbbbbbbbk.....tTkkkppppppppppppRRkk....',
-  '......kkkkkkkbbbbk.....kRRppRRwwRwwRRRRRRRRk....',
-  '....kkppppppkkkkkk.....kRRrrrwwwCwwwrrrrrrrkkkkk',
-  '...kpppRRRRRRRkkk......kRrrrwwwwCwwwwrrrcccckyYk',
-  '..kppRRrrrrrrRRkk......krrrrwwwyyywwwrrrcCCkkyYk',
-  '.kRRrrrkkkkkkrrrRRk....krccrrCCyyyCCrrcrckkkkyyk',
-  '.kRrrkkkkkkkkkkrrrrk...krrrrwwwyyywwwrrrrcckkyyk',
-  'krrrkkkkkkkkkkkkkrrrk..krrrrwwwwCwwwwrrrkkkkkkkk',
-  'krrkkkkkkkkkkkkkkkrrk..kkrrrrwwwCwwwrrrrcccck...',
-  'kkkk.............kkrrkkkkrrrrrwwrwwrrrrrkkkkk...',
-  '..................krrkrrqkrrrrrkkkkkkkkrcccck...',
-  '..................krrkqqqkrrrkkppppppppkkkkkk...',
-  '..................krrkqqqkrrkpRRkkkkkkRRkccck...',
-  '..................krrkqqqkrrkRRkkkkkkkkkkRRkk...',
-  '..................krrkeeekrrkRkkkkkkkkkkkkRrk...',
-  '...................krktttkrkRkkkkkkkkkkkkkkrk...',
-  '...................krEEEEErkRkkkkkkkkkkkkkrk....',
-  '...................kktttttkkrkkkkkkkkkkkkkk.....',
-  '...................kkkEEEEkkkk..................',
-  '.....................kteetk.....................',
-  '.....................kkkkkk.....................',
-  '................................................',
-  '................................................',
-  '................................................'];
-const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
+  '................................kkk.......',
+  '....khhkk...........ts.........kEEk.......',
+  '...kBBhhk..........tst.........kek........',
+  '...kbBhBk.........tstT.........kek........',
+  '...kbbBBk.........tstT........kestk.......',
+  '....kbbBkkkkkk...tT.tkkkkkkkkkkkkkkkkk....',
+  '....kbbbhhhhhkk.....kppppppppppppppRRk....',
+  '....kbbbkkkkbbk.....kRRRRwwwrwwRRRRRRk....',
+  '.....kkkppppkkk.....kRrrrwwwCwwwrrrrrk....',
+  '...kkpppRRRRpppkk...kRrrwwwwCwwwwrrccckkkk',
+  '..kppRRrrrrrrRRRRk..kRrrrwwyyywwwrrcCCkyYk',
+  '.kppRrkkkkkkkkrRRRk.kRrrrCCyyyCCrrrkkkkyyk',
+  'kpRRrkk......kkrRRRkkRrrrwwyyywwrrrccckyyk',
+  'ppRkk..........kkRRRkRrrwwwwCwwwwrrkkkkkkk',
+  'pRrk............krRRkRrrrwwwCwwwrrrccck...',
+  'krk..............krRkRrrrrwwrwwrrrrkkkk...',
+  'kkk..............kkRkrrrrrrrkkkppkkkcck...',
+  'k................kkrkkkkkkkkppppppppk.....',
+  '.................kkrrkEEEEEkpkkkkkkppk....',
+  '.................kkrRkeeeeEkkkkkkkkkRRk...',
+  '................kEkrRkkkkkkRkkkkkkkkkRk...',
+  '................ktttttkk.kRkkkkkkkkkkRk...',
+  '.................kkkkk....kkkkkkkkkkkk....',
+  '..........................................',
+  '..........................................',
+  '..........................................',
+  '..........................................',
+  '..........................................'];
+const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#d9382e',R:'#ee5340',p:'#ff8a6c',q:'#7d1f26',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture; the red a warm one since 26 Dec 2026 ("niceres rot", her pick) */
 /* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
-   hubs; an eighth smaller since the same night ("10–15% smaller"). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   hubs; an eighth smaller since the same night ("10–15% smaller"), another eighth on 26 Dec 2026 ("etwas kleiner"). The art is the body, tracWheel2 puts the wheels in front of it: middle,
    radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
-const TRAC_WHEELS2=[[10.5,22.5,9,4.75,10],[35.5,25.5,6,2.9,8]];
+const TRAC_WHEELS2=[[9.5,19.5,8,4.1,9],[31.5,22.5,5.2,2.9,7]];
 function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
     if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
       return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
@@ -247,7 +243,7 @@ function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){co
     return dy>r*.62?'T':'t';}
   return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:48,h:32,ax:24,ay:31,pipe:[37,-1],lamp:31}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:42,h:28,ax:21,ay:27,pipe:[33,-1],lamp:27}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
 function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
@@ -263,13 +259,13 @@ const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit 
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
   const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
-  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(24),py+30,22,3,'#1e3a1e');else ell(px+25,py+K.h-1,25,3,'#1e3a1e');X.globalAlpha=1;
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(21),py+26,19,3,'#1e3a1e');else ell(px+25,py+K.h-1,25,3,'#1e3a1e');X.globalAlpha=1;
   put(0,0,K.w,K.h);
   if(o){X.save();X.beginPath();
-    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,50);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,48);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
     const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
-    X.clip();drawAvatar(X,mx(TRAC_KIND?13:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?17:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
+    X.clip();drawAvatar(X,mx(TRAC_KIND?11:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?15:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
@@ -364,7 +360,7 @@ function alpGagTick(dt){const G=alpGag;if(!G)return;
     for(const [a,b] of [[-G.d*30,26],[-G.d*30,-26],[0,34],[0,-34],[-G.d*44,0]]){const x=alp.x+a,y=alp.y+b;if(!blocked(x,y)&&!isWater(x,y)&&!inPond(x,y,8)){alp.tx=x;alp.ty=y;break;}}}
   if(G.t>4.2)alpGag=null;}
 /* the middle of the driver's face */
-function alpGagFace(){return drive&&drive.tr?[Math.round(av.x)-(av.dir<0?-10:10),Math.round(av.y)-(TRAC_KIND?35:30)]:[Math.round(av.x),Math.round(av.y)-13];}
+function alpGagFace(){return drive&&drive.tr?[Math.round(av.x)-(av.dir<0?-10:10),Math.round(av.y)-(TRAC_KIND?33:30)]:[Math.round(av.x),Math.round(av.y)-13];}
 function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagFace();
   if(!G.spit){if(G.t>.2&&G.t<2.4)dizzyStars(fx,fy-9,t);return;}
   if(G.t>.5&&G.t<.8){const k=(G.t-.5)/.3,sx=alp.x+G.d*14,sy=alp.y-24,x=Math.round(sx+(fx-sx)*k),y=Math.round(sy+(fy-sy)*k-Math.sin(k*Math.PI)*7);

@@ -9,6 +9,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Decisions: old places of the furniture were for the corner room and are left out once; everyone starts with the usual places, colours and walls stay. Things hang only on the back wall. Pieces no longer turn by themselves near a wall.
 - Assumption: the door mat lies in the middle at the bottom, between the shop button and the place's own button.
 
+## 26 Dec 2026: Der Traktor ist kleiner und warm rot (live, Sisi wählte "Warmes Rot")
+- Sisi: "Traktor etwas kleiner machen / Und niceres rot / Gerade passt das rot nicht / Oder Gelb". Beide Farben neben dem alten gezeigt, sie nahm das Rot.
+- Neu gezeichnet auf 42 x 28 (vorher 48 x 32). Figur, Blume und schwarzer Umriss bleiben. Mähwerk, Säkasten und Pflug haben dasselbe Rot und sitzen 3 Pixel näher am Traktor (`FLD_REACH`, `fldStart`).
+
 ## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
 - Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
 - Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
