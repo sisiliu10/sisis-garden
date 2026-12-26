@@ -157,7 +157,7 @@ const WD_OBJ=[
   {x:wdPathX(WD_H-12),y:WD_H-12,label:'Back to the garden',act:()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};},box:[wdPathX(WD_H)-14,WD_H-24,wdPathX(WD_H)+14,WD_H]},
   {vine:true,get x(){return WD_VX[wdSideOf(av.x,av.y)];},y:WD_VG,label:'Swing across',sub:'Hold on tight',act:()=>wdSwingGo(),box:[WD_PV.x-9,WD_PV.y+4,WD_PV.x+9,WD_PV.y+WD_L+8]},
   ...WD_BUSH.map((b,i)=>({x:b.x+(b.x<WD_CLEAR.x?18:-18),y:b.y+2,bush:i,get label(){return wdBag().bu[i]?'Picked today':'Pick berries';},
-    get sub(){return wdBag().bu[i]?'They grow back tomorrow':WD_BERRIES+' berries';},act:()=>wdPick(i),box:[b.x-14,b.y-14,b.x+14,b.y+8]})),
+    get sub(){return wdBag().bu[i]?'They grow back tomorrow':WD_BERRIES+' berries';},act:()=>wdPick(i),box:[b.x-17,b.y-22,b.x+17,b.y+6]})),
 ];
 function wdPick(i){const b=wdBag();if(b.bu[i]){wdSayAt('Picked today. They grow back tomorrow');try{Sfx.err();}catch(e){}return;}
   b.bu[i]=1;b.b+=WD_BERRIES;wdSave();try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}
@@ -357,13 +357,14 @@ function forestUpdate(dt,t){
 /* ---------- where the trails go (Sisi, 12 Dec 2026: "the paths lead nowhere"): little wooden signs, a picture and an arrow, no words ---------- */
 const WD_SIGNS=[{x:214,y:566,ic:'fire',ar:'u',to:[102,206]},{x:92,y:580,ic:'wave',ar:'l',to:[WD_VX[0]-4,WD_VG+4]}];   // over the bridge up to the camp, left to the stream and the liana (the path down is the way you came)
 function drawWdSign(o,nt){const sh=c=>mix(c,'#16214a',nt*.55),{x,y}=o,bx=x-8,by=y-19;
-  X.globalAlpha=.22;ell(x,y+1,4,1,'#13240f');X.globalAlpha=1;
+  wdFoot(x,y,5,2);
   R(x-1,y-11,3,11,sh('#2a2430'));R(x,y-11,1,11,sh('#7a5434'));   // the post
   R(bx,by,17,10,sh('#2a2430'));R(bx+1,by+1,15,8,sh('#c9a46a'));R(bx+1,by+1,15,1,sh('#e0c288'));R(bx+1,by+8,15,1,sh('#a8844e'));R(bx+2,by+4,1,1,sh('#a8844e'));R(bx+14,by+6,1,1,sh('#a8844e'));
   const ix=bx+2,iy=by+2,P=(a,b2,w,h,c)=>R(ix+a,iy+b2,w,h,sh(c));
   if(o.ic==='fire'){P(1,4,5,1,'#5e3f26');P(2,1,3,3,'#e87a2a');P(3,0,1,1,'#e87a2a');P(3,2,1,2,'#f6c84a');}
   else if(o.ic==='home'){P(0,2,7,1,'#b8443a');P(1,1,5,1,'#b8443a');P(2,0,3,1,'#b8443a');P(1,3,5,3,'#fff6e0');P(3,4,1,2,'#5e3f26');}
   else{P(0,1,2,1,'#3a86a2');P(2,0,2,1,'#3a86a2');P(4,1,2,1,'#3a86a2');P(0,4,2,1,'#2f7590');P(2,3,2,1,'#2f7590');P(4,4,2,1,'#2f7590');}
+  wdBlades(x,y+1,3,rng(x));
   const ax=bx+11,ay=by+2,A=(a,b2)=>R(ax+a,ay+b2,1,1,sh('#2a2430'));
   if(o.ar==='u'){A(1,0);A(0,1);A(1,1);A(2,1);for(let k=2;k<6;k++)A(1,k);}
   else if(o.ar==='d'){for(let k=0;k<4;k++)A(1,k);A(0,4);A(1,4);A(2,4);A(1,5);}
@@ -381,16 +382,16 @@ function wdBirdsUpdate(dt){if(wdCalm)return;
       const scare=near(b,av.x,av.y,34)||wdAnimals.some(a=>!a.gone&&near(b,a.x,a.y,22))||(wdSpear&&near(b,wdSpear.x,wdSpear.y,30));
       if(scare){const p=wdBirdSpot(av.x,av.y);b.ph='f';b.sx=b.x;b.sy=b.y;b.tx=p.x+(i-1)*6;b.ty=p.y+(i%2)*4;b.fl=0;b.face=b.tx>b.x?1:-1;b.dur=Math.max(.9,Math.hypot(b.tx-b.x,b.ty-b.y)/80);try{if(i===0)Sfx.flap&&Sfx.flap();}catch(e){}}}
     else{b.fl+=dt;const k=Math.min(1,b.fl/b.dur);b.x=b.sx+(b.tx-b.sx)*k;b.y=b.sy+(b.ty-b.sy)*k;b.z=Math.round(Math.sin(k*Math.PI)*22);if(k>=1){b.ph='g';b.z=0;b.t=.6+Math.random();}}});}
-function drawWdBird(b,nt){const sh=c=>mix(c,'#16214a',nt*.55),x=Math.round(b.x),y=Math.round(b.y),f=b.face,px=(a,yy,w,h,c)=>R(f>0?x+a:x-a-w+1,yy,w,h,sh(c));
-  X.globalAlpha=b.z?.14:.22;ell(x,y+1,b.z?2:3,1,'#13240f');X.globalAlpha=1;
-  const yy=y-b.z,fl=b.ph==='f',wing=fl&&Math.floor(b.fl*14)%2===0,pk=b.peck>0?1:0;
-  // a round brown body, an orange-red breast, a little dark head with a white eye-ring dot, legs
-  if(!fl){R(x-1,y-1,1,1,sh('#5e3f26'));R(x+1,y-1,1,1,sh('#5e3f26'));}
-  px(-3,yy-5,6,4,'#2a2430');px(-2,yy-6,4,1,'#2a2430');px(1+pk,yy-8+pk*2,4,4,'#2a2430');
-  px(-2,yy-5,4,3,'#8a6444');px(-2,yy-5,4,1,'#a07a50');px(0,yy-4,2,2,'#e0703a');px(1,yy-3,1,1,'#f09050');
-  px(2+pk,yy-7+pk*2,2,2,'#6a4a30');px(3+pk,yy-7+pk*2,1,1,'#1a1418');px(4+pk,yy-6+pk*2,1,1,'#e8b04a');
-  px(-4,yy-4,1,1,'#5e3f26');
-  if(fl){if(wing){px(-2,yy-9,3,3,'#2a2430');px(-1,yy-8,2,2,'#7a5a3c');}else{px(-2,yy-3,3,2,'#2a2430');px(-1,yy-3,2,1,'#7a5a3c');}}}
+// the robin, drawn like the other animals (26 Dec 2026): ink round it, a shaded back, the red breast, a pale belly
+const RBN_P={k:'#2a2430',b:'#a06c48',d:'#8a5a36',w:'#6b4430',l:'#bc966c',o:'#d9483b',a:'#f2a03a',c:'#f6ead2',s:'#d9c4a3',y:'#c99b5c',e:'#1d1a22',i:'#ffffff'};
+const RBN={g:['.......kkkk...','......klbbbk..','......kbbiek..','......kbooeyy.','.kk..kbdoooky.','.kwkkbbdoook..','..kwwdddaook..','..kkwwddcaak..','....kkwdccsk..','......kksskk..','.......k.k....','.......k.kk...'],
+  p:['..............','..............','..............','.kk...........','.kwkkkkkkk....','..kwwdbbblkk..','..kkwwddbbbbk.','....kwwdobbiek','.....kccaooekk','......kscaokyy','.......k.k..y.','.......k.kk...'],
+  u:['....kkk.......','...kwwk.......','...kwdkkkkk...','...kwdkklbbbk.','....kddkbbiek.','.kkkkdddbooeyy','.kwwwwddoooky.','..kkkwddaook..','.....kkccsk...','.......kkk....'],
+  n:['.......kkkk...','......klbbbk..','.kkkkkkbbiek..','.kwwwwddbooeyy','..kkkddddooky.','....kddwaook..','....kdwkcsk...','....kwwkkk....','....kkk.......']};
+function wdBirdCv(k,f){const key='robin'+k+f;return wdAniC[key]||(wdAniC[key]=(()=>{const A=RBN[k],cv=wdPaint(14,A.length,c=>A.forEach((r,y)=>[...r].forEach((q,x)=>{if(RBN_P[q])cR(c,x,y,1,1,RBN_P[q]);})));return f<0?wdFlip(cv):cv;})());}
+function drawWdBird(b){const x=Math.round(b.x),y=Math.round(b.y),fl=b.ph==='f',cv=wdBirdCv(fl?(Math.floor(b.fl*14)%2?'u':'n'):b.peck>0?'p':'g',b.face);
+  if(b.z){X.globalAlpha=.14;ell(x,y+1,3,1,'#10241a');X.globalAlpha=1;}else wdFoot(x,y,5,2);
+  X.drawImage(cv,x-7,y-b.z-cv.height+(fl?-2:1));}
 /* ---------- drawing (Bob) ---------- */
 // Sisi, 4 Dec 2026: lush like a cosy pixel forest, not the same tree over and over. Firs in three greens, round
 // broadleaf trees made of leaf clumps (light from the top left), birches, stumps, two giant old trees with lianas,
@@ -399,7 +400,7 @@ const WDC={floor:'#4e7f34',floorD:'#43702c',floorL:'#5e8f3c',clear:'#79a852',cle
   can:'#2f6b34',canD:'#1f4a26',canM:'#3f8a40',canL:'#58a84a',path:'#c9a46a',pathD:'#a8844e',fern:'#4f9e43',fernL:'#7cc05a'};
 const FIR_PALS=[['#163a22','#1f5a2e','#2e7a36','#4a9a40','#7cc05a','#a8dc6a'],['#112c26','#1a4638','#245e48','#367a58','#5a9e78','#86c49c'],
   ['#1f3618','#2c5222','#3e6e2a','#588c34','#86b04a','#b0d06a']];
-const OAK_PALS=[['#24552a','#357a34','#4f9a3e','#7cc05a'],['#21482e','#2f6640','#448552','#6aa86e'],['#3a5f24','#517f30','#6c9c3a','#97c058']];
+const OAK_PALS=[['#1f5a2e','#2f7a3a','#4f9e43','#7dc46c'],['#1f5a2e','#2f7a3a','#3c8a3a','#5f9a50'],['#1f5a2e','#4a7a32','#6f9f4a','#84bc52']];
 const cR=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
 function cDisc(c,cx,cy,r,col){c.fillStyle=col;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));c.fillRect(cx-w,cy+dy,2*w+1,1);}}
 // a sprite canvas; ol: a 1 px outline drawn round everything afterwards
@@ -435,9 +436,10 @@ function wdFirSnow(c,w,cx,k,t0,t1,maxHalf){
 // the shoulders, none down the steep sides; lit white on the left, blue-grey on the right.
 function wdTopSnow(c,w,h,maxY){const d=c.getImageData(0,0,w,h).data,top=[];
   for(let x=0;x<w;x++){let y=0;while(y<maxY&&d[(y*w+x)*4+3]===0)y++;top.push(y<maxY?y:-1);}
-  for(let x=1;x<w-1;x++){const y=top[x];if(y<0||top[x-1]<0||top[x+1]<0)continue;const sl=Math.abs(top[x+1]-top[x-1]);if(sl>=4)continue;
-    const lit=x<w*.45,rt=x>w*.62;cR(c,x,y,1,1,lit?SNW.hi:rt?SNW.lo:SNW.b);
-    if(sl<=1&&(x*7)%5<3)cR(c,x,y+1,1,1,rt?SNW.sh:SNW.lo);}}
+  /* caps, not a white line round the crown (Sisi, 26 Dec 2026: "andere weiße Konturen"): thick where the leaves are flat, green between */
+  for(let x=Math.round(w*.1);x<w*.86;x++){const y=top[x];if(y<0||top[x-2]<0||top[x+2]<0||Math.abs(top[x+2]-top[x-2])>4)continue;const sl=Math.abs(top[x+2]-top[x-2]);
+    const n=Math.round((wdVn(x/7,w,h)-.33)*10-Math.max(0,sl-1)*1.4);if(n<1)continue;const k=Math.min(4,n),rt=x>w*.6;
+    cR(c,x,y,1,k,rt?SNW.lo:SNW.b);if(!rt)cR(c,x,y,1,Math.max(1,k-1),SNW.hi);cR(c,x,y+k,1,1,SNW.sh);}}
 // a fir: tiers of branches whose tips hang down in even teeth, lit from the left, a clean dark outline
 function firCv(h,seed,p){const PAL=FIR_PALS[p||0],w=(Math.round(h*[.68,.5,.6][seed%3])|1)+2,cx=(w-1)>>1,r=rng(seed*97+h);
   return wdPaint(w,h+1,c=>{const P=(x,y,i)=>{if(x<1||x>=w-1)return;cR(c,x,y,1,1,PAL[i]);};
@@ -460,17 +462,18 @@ function firCv(h,seed,p){const PAL=FIR_PALS[p||0],w=(Math.round(h*[.68,.5,.6][se
     }
     P(cx,0,4);P(cx,1,3);if(wdSnowNow){cR(c,cx,0,1,1,SNW.hi);cR(c,cx,1,1,1,SNW.b);}
   },'#10241a');}
-// a round broadleaf tree: a short trunk with roots, a crown of leaf clumps
-function oakCv(h,seed,p){const P=OAK_PALS[p||0],w=(Math.round(h*.9)|1)+2,cx=(w-1)>>1,r=rng(seed*131+h);
-  return wdPaint(w,h+1,c=>{const th=Math.round(h*.42),ty=h-th;
-    cR(c,cx-2,ty,5,th,'#5e3f26');cR(c,cx-2,ty,1,th,'#7a5434');cR(c,cx+2,ty,1,th,'#3f2a18');
-    cR(c,cx-4,h-2,9,2,'#5e3f26');cR(c,cx-3,h-3,7,1,'#5e3f26');cR(c,cx-4,h-2,1,2,'#7a5434');cR(c,cx+4,h-2,1,2,'#3f2a18');
-    for(let i=0;i<6;i++){cR(c,cx-2-(i>>1),ty-i,2,1,'#5e3f26');cR(c,cx+1+(i>>1),ty-i,2,1,'#4a3220');}
-    const R0=Math.round((w-2)*.42),cy=Math.round(h*.38),bl=[[0,0,R0*.6]],n=6+Math.floor(r()*3);
-    for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*Math.PI*2+r()*.4,d=R0*(.42+r()*.18);bl.push([Math.cos(a)*d,Math.sin(a)*d*.82,R0*(.36+r()*.14)]);}
-    bl.sort((a,b)=>a[1]-b[1]).forEach(([dx,dy,rr])=>wdClump(c,cx+Math.round(dx),cy+Math.round(dy),Math.max(3,Math.round(rr)),P,r));
+// a young oak, in the same hand as the old ones (26 Dec 2026): a bent trunk that forks, a crown of leaf pads; round, tall or wide
+function oakCv(h,seed,p){const P=OAK_PALS[p||0],w=(Math.round(h*.9)|1)+4,cx=(w-1)>>1,r=rng(seed*131+h),K=BARK.oak,v=seed%3,b=(r()-.5)*5,a=(w-4)/2,ty=Math.round(h*.52);
+  return wdPaint(w,h+1,c=>{const L=A=>wdCurve(A,6),pad=(x,y,rx,ry)=>wdPad(c,cx+x*a,h*y,Math.round(rx*a),Math.max(4,Math.round(ry*h)),P,r);
+    pad(-.1,.3,.62,.17);
+    wdLimb(c,L([[cx,h-3],[cx+b*.6,h*.72],[cx+b*.3,ty-4]]),Math.max(4,h*.13),4,K);
+    wdLimb(c,L([[cx+b*.6,h*.68],[cx-a*.3,h*.58],[cx-a*.5,h*.48]]),3,2,K);wdLimb(c,L([[cx+b*.6,h*.66],[cx+a*.3,h*.57],[cx+a*.5,h*.46]]),3,2,K);
+    wdLimb(c,[[cx-1,h-3],[cx-6,h-1]],3,2,K);wdLimb(c,[[cx+1,h-3],[cx+6,h-1]],3,2,K);
+    (v===0?[[-.5,.44,.46,.12],[.52,.42,.44,.12],[-.36,.26,.46,.13],[.34,.24,.5,.13],[-.02,.38,.44,.12],[0,.14,.42,.11]]
+      :v===1?[[-.4,.46,.42,.11],[.44,.42,.42,.12],[-.3,.3,.48,.13],[.26,.26,.48,.13],[.02,.12,.38,.1]]
+      :[[-.56,.38,.42,.12],[.56,.4,.42,.12],[.04,.42,.46,.11],[-.28,.24,.5,.13],[.36,.23,.46,.12],[.02,.16,.4,.1]]).forEach(A=>pad(...A));
     if(wdSnowNow)wdTopSnow(c,w,h+1,ty);
-  },'#14281a');}
+  },'#10241a');}
 // a birch: a long white trunk with black marks that runs up into an upright, airy oval crown (it never pokes out on top)
 function birchCv(h,seed){const P=['#3f7a2e','#5c9a3c','#84bc52','#b4dc78'],w=(Math.round(h*.6)|1)+2,cx=(w-1)>>1,r=rng(seed*53+h);
   return wdPaint(w,h+1,c=>{const ct=1,cb=Math.round(h*.64),ccy=Math.round((ct+cb)/2),crx=(w-2)/2-4,cry=(cb-ct)/2-3,top=Math.round(ccy-cry*.4);
@@ -558,21 +561,21 @@ const WD_KIND={giant:{hw:()=>34,up:()=>90,foot:[17,6]},aoak:{hw:h=>h*.55,up:h=>h
 /* what grows between the trees (Sisi, 24 Dec 2026: "ferns, fallen leaves, moss, roots and wildflowers"): ferns, low bushes,
    mossy rocks, bluebells, and little mushrooms that shine at night */
 function underCv(k,s,p){const r=rng(s*17+p*5+k.length),sn=wdSnowNow;
-  if(k==='fern')return wdPaint(27,16,c=>{const A=p?['#2f7a3a','#4f9e43','#8fd17c']:['#2f7a3a','#5f9a50','#84bc52'];
-    [[-12,5],[12,5],[-10,9],[10,9],[-5,13],[6,12],[0,14]].forEach(([dx,hh],i)=>{for(let j=0;j<=13;j++){const u=j/13,x=13+Math.round(dx*u),y=14-Math.round(hh*Math.sin(u*(Math.abs(dx)>9?2.5:1.9)));   // a frond rises and bows over
-      if(j>2&&j%2===0&&j<13){const n=j<9?2:1;cR(c,x,y+1,1,n,A[0]);cR(c,x+(dx<0?1:-1),y-n,1,n,A[1]);}cR(c,x,y,1,1,A[j>7?2:1]);}});},'#1f5a2e');
+  if(k==='fern')return wdPaint(29,17,c=>{const A=p?['#1f5a2e','#4f9e43','#8fd17c']:['#1f5a2e','#3c8a3a','#7dc46c'];   /* seven fronds, each a bowed blade with a lit spine and a feathered underside */
+    [[-6,14],[6,13],[-12,10],[12,9],[0,13],[-11,5],[11,5]].forEach(([dx,hh],i)=>{for(let j=0;j<=18;j++){const u=j/18,x=14+Math.round(dx*u),y=15-Math.round(hh*Math.sin(u*(Math.abs(dx)>9?2.35:1.9))),t=Math.round(3.4*Math.sin(Math.PI*(u*.9+.1)));
+      cR(c,x,y+1,1,t+(j%4<2?1:0),A[0]);cR(c,x,y,1,Math.max(1,t),A[1]);cR(c,x,y-(t>2?1:0),1,1,A[2]);}});},'#10241a');
   if(k==='shrub')return wdPaint(33,20,c=>{const P=[PAD_PALS.oak[0],PAD_PALS.oak[1],PAD_PALS.pine][p%3];wdPad(c,9,13,7,5,P,r);wdPad(c,24,13,7,5,P,r);wdPad(c,16,10,10,7,P,r);},'#10241a');
   if(k==='rock')return wdPaint(25,17,c=>{const b=p%2?[[12,10,9,5],[7,12,5,3]]:[[11,11,7,4],[17,13,4,2]];
     b.forEach(([x,y,a,d])=>{cEll(c,x,y,a,d,'#5e5a68');cEll(c,x-1,y-1,a-1,d-1,'#7d7a86');cEll(c,x-Math.round(a*.3),y-Math.round(d*.5),Math.round(a*.5),1,'#9f9ca2');});
     const [x,y,a,d]=b[0],m=Math.round(a*.35),n=Math.max(1,Math.round(d*.4));cEll(c,x-Math.round(a*.25),y-d+n,a-m,n,'#4f7a34');cEll(c,x-Math.round(a*.3),y-d+n-1,a-m-1,Math.max(1,n-1),'#5f9a50');cR(c,x-Math.round(a*.5),y-d+1,3,1,'#84bc52');   // a cushion of moss
-    if(sn)cR(c,x-Math.round(a*.3),y-d,Math.round(a*.8),1,SNW.b);},'#1d1a22');
-  if(k==='bell')return wdPaint(15,12,c=>{[[2,5],[5,2],[8,4],[11,3],[13,6]].forEach(([x,y],i)=>{cR(c,x,y,1,11-y,'#4f9e43');cR(c,x-1,y,2,2,i%2?'#c9a6e8':'#8fa0d6');cR(c,x+1,y+3,1,1,i%2?'#8fa0d6':'#c9a6e8');});cR(c,3,9,9,2,'#3c8a3a');});
-  return wdPaint(15,12,c=>{[[4,5,3],[10,7,2]].forEach(([x,y,a])=>{cR(c,x,y,1,11-y,'#eef3f2');cR(c,x-a,y-1,2*a+1,2,'#52a3b4');cR(c,x-a+1,y-2,2*a-1,1,'#a8e0da');cR(c,x-a,y-1,a,1,'#a8e0da');});},'#2f7590');}
+    if(sn)cR(c,x-Math.round(a*.3),y-d,Math.round(a*.8),1,SNW.b);},'#2a2430');
+  if(k==='bell')return wdPaint(15,12,c=>{[[2,5],[5,2],[8,4],[11,3],[13,6]].forEach(([x,y],i)=>{cR(c,x,y,1,11-y,'#4f9e43');cR(c,x-1,y,2,2,i%2?'#c9a6e8':'#8fa0d6');cR(c,x+1,y+3,1,1,i%2?'#8fa0d6':'#c9a6e8');});cR(c,3,9,9,2,'#3c8a3a');},'#10241a');
+  return wdPaint(15,12,c=>{[[4,5,3],[10,7,2]].forEach(([x,y,a])=>{cR(c,x,y,1,11-y,'#eef3f2');cR(c,x-a,y-1,2*a+1,2,'#52a3b4');cR(c,x-a+1,y-2,2*a-1,1,'#a8e0da');cR(c,x-a,y-1,a,1,'#a8e0da');});},'#2a2430');}
 const WD_UNDER={fern:1,shrub:1,rock:1,bell:1,glow:1};
 function stumpCv(){return wdPaint(18,15,c=>{cR(c,3,6,12,7,'#6a4a30');cR(c,3,6,2,7,'#8a6a44');cR(c,13,6,2,7,'#4a3220');cR(c,2,12,14,2,'#5e4030');cR(c,1,13,3,1,'#5e4030');cR(c,14,13,3,1,'#4a3220');
   cR(c,4,3,10,1,'#c9a46a');cR(c,3,4,12,2,'#c9a46a');cR(c,4,6,10,1,'#b8935c');cR(c,6,4,6,1,'#a8844e');cR(c,8,4,2,1,'#c9a46a');cR(c,5,5,1,1,'#a8844e');cR(c,12,5,1,1,'#a8844e');
   cR(c,3,7,2,3,'#5e9a40');cR(c,4,3,3,1,'#5e9a40');
-  if(wdSnowNow){cR(c,4,2,10,1,SNW.hi);cR(c,3,3,12,1,SNW.hi);cR(c,3,4,12,1,SNW.b);cR(c,12,3,3,2,SNW.b);for(let x=3;x<15;x++)if(x%3)cR(c,x,5,1,1,SNW.sh);}},'#2a1c14');}
+  if(wdSnowNow){cR(c,4,2,10,1,SNW.hi);cR(c,3,3,12,1,SNW.hi);cR(c,3,4,12,1,SNW.b);cR(c,12,3,3,2,SNW.b);for(let x=3;x<15;x++)if(x%3)cR(c,x,5,1,1,SNW.sh);}},'#2a2430');}
 // fly agarics (Sisi: "Fliegenpilze sollten da auch sein"): a red cap with white flecks, a cream stem with a little
 // skirt and a bulb at the foot. Sizes: big dome, medium, wide and flat (older), small.
 const WD_FLY=[[5,5,5],[4,4,4],[6,3,4],[3,3,3]];
@@ -587,27 +590,34 @@ function flyCv(v,seed){const [a,b,sl]=WD_FLY[v]||WD_FLY[1],sw=a>=5?4:a>=4?3:2,w=
     for(let i=0;i<a+1;i++){const y=y0+1+Math.floor(r()*Math.max(1,b-1)),k=(b-(y-y0))/(b+.5),hw=Math.round(a*Math.sqrt(Math.max(0,1-k*k)))-1;if(hw<1)continue;
       const x=cx-hw+Math.floor(r()*(2*hw));if(a>=5&&i%2===0){cR(c,x,y,2,2,'#fff6ea');cR(c,x+1,y+1,1,1,'#e6d2c0');}else cR(c,x,y,a>=4?2:1,1,'#fff6ea');}
     if(wdSnowNow)for(let y=0;y<(b>=4?2:1);y++){const k=(b-y)/(b+.5),hw=Math.max(1,Math.round(a*Math.sqrt(Math.max(0,1-k*k))))-(y?1:0);cR(c,cx-hw,y0+y,2*hw+1,1,SNW.b);cR(c,cx-hw,y0+y,hw,1,SNW.hi);if(y)cR(c,cx+hw,y0+y,1,1,SNW.sh);}
-  },'#4a1e18');}
+  },'#2a2430');}
 // sprite caches; nb: how far away, 1-3 are darker silhouettes for the forest's edge. Night is laid over the whole picture
 // (wdNight), so no night copies (iPhones drop pictures when there are too many, Sisi saw the garden turn black, 5 Dec 2026)
+// a few blades in front of the foot, so nothing stands on the grass like a sticker
+const WD_GRASSY={giant:22,aoak:14,pine:6,crook:7,oak:7,fir:5,rock:10,shrub:13,stump:8,bbush:14,log:22,fern:0};
+function wdGrassy(k,cv){const n=WD_GRASSY[k];if(!n)return cv;const c=cv.getContext('2d'),w=cv.width,h=cv.height,r=rng(w*31+h);
+  for(let i=0;i<Math.round(n/2.6);i++){const x=Math.round(w/2+(r()-.5)*2*n),a=2+Math.floor(r()*4),q=r()<.5;if(x<1||x>w-3)continue;cR(c,x,h-a,1,a,q?'#3c8a3a':'#4f9e43');cR(c,x+(q?1:-1),h-a+1,1,a-1,q?'#5f9a50':'#2f7a3a');}
+  return cv;}
 const wdH=h=>h>8?Math.round(h/4)*4:h;   // sizes in steps of 4, so trees share pictures
-let wdSprC={0:{}};
-function wdSpr(k,h,s,p,nb){const wn=winterOn(),key=k+'|'+h+'|'+s+'|'+p+(wn?'|w':''),C=wdSprC[nb]||(wdSprC[nb]={});if(C[key])return C[key];
-  if(nb)return C[key]=wdTint(wdSpr(k,h,s,p,0),nb*.22);
+let wdSprC={0:{}},wdEdge=false;   // wdEdge: while the dark edge is baked, no snow on it (tinted, it read as grey chips)
+function wdSpr(k,h,s,p,nb){const wn=winterOn()&&!wdEdge,key=k+'|'+h+'|'+s+'|'+p+(wn?'|w':''),C=wdSprC[nb]||(wdSprC[nb]={});if(C[key])return C[key];
+  if(nb){const a=wdSpr(k,h,s,p,0),cv=C[key]=wdTint(a,nb*.22);if(wn&&(k==='giant'||k==='aoak'||k==='pine')){   /* the leaves get darker, the snow on them stays white (world map) */
+      const c=cv.getContext('2d');c.globalAlpha=1;const d=a.getContext('2d').getImageData(0,0,a.width,a.height).data;for(let y=0;y<a.height/2;y++)for(let x=0;x<a.width;x++){const i=(y*a.width+x)*4;if(d[i]>195&&d[i+2]>205)cR(c,x,y,1,1,d[i]>235?SNW.b:SNW.lo);}}return cv;}
   const was=wdSnowNow;wdSnowNow=wn&&(k==='giant'||k==='aoak'||k==='pine');   /* snow only on the big old crowns (Sisi, 25 Dec 2026) */
-  try{return C[key]=k==='fir'?firCv(h,s,p):k==='oak'?oakCv(h,s,p):k==='birch'?birchCv(h,s):k==='giant'||k==='aoak'?aoakCv(h,s,p):k==='pine'?pineCv(h,s):k==='crook'?crookCv(h,s,p):k==='stump'?stumpCv(s):WD_UNDER[k]?underCv(k,s,p):flyCv(p,s);}finally{wdSnowNow=was;}}
+  try{return C[key]=wdGrassy(k,k==='bbush'?bbushCv(p):k==='log'?wdLogCv():k==='plot'?wdPlotCv():k==='branch'?branchCv():k==='fir'?firCv(h,s,p):k==='oak'?oakCv(h,s,p):k==='birch'?birchCv(h,s):k==='giant'||k==='aoak'?aoakCv(h,s,p):k==='pine'?pineCv(h,s):k==='crook'?crookCv(h,s,p):k==='stump'?stumpCv(s):WD_UNDER[k]?underCv(k,s,p):flyCv(p,s));}finally{wdSnowNow=was;}}
 // iOS may also throw these away: when the baked forest is empty, bake it again and forget the sprites
 function wdHeal(){if(!wdBase)return;let lost=false;try{lost=wdBase.bg.getContext('2d').getImageData(WD_M,WD_M,1,1).data[3]===0;}catch(e){lost=true;}
   if(lost){wdBase=null;wdSprC={0:{}};for(const k in wdAniC)delete wdAniC[k];}}
 function drawWdTree(t,nb){const cv=wdSpr(t.k,t.h,t.s,t.p,nb);
-  if(t.k!=='fly'&&t.k!=='bell'&&t.k!=='glow'){X.globalAlpha=.22;ell(t.x,t.y,t.k==='pine'?9:t.k==='crook'?14:Math.max(3,Math.round(cv.width*.3)),2,'#13240f');X.globalAlpha=1;}
+  if(t.k==='fly'||t.k==='bell'||t.k==='glow')wdFoot(t.x,t.y,4,1);else wdFoot(t.x,t.y,t.k==='pine'?8:t.k==='crook'?11:t.k==='fir'||t.k==='oak'?Math.max(5,Math.round(cv.width*.2)):Math.max(3,Math.round(cv.width*.34)),3);
   X.drawImage(cv,t.x-((cv.width-1)>>1),t.y-cv.height+1);}
 function drawFir(x,y,h,seed,nb){drawWdTree({k:'fir',x,y,h:wdH(h),s:13+(seed%6)*7,p:(seed>>2)%3},nb);}
 // the giant branch over the stream, and the liana
-function drawVineBranch(nb){const sh=c=>nb?mix(c,'#16214a',nb*.1375):c,x0=68,x1=WD_PV.x+28,by=x=>Math.round(WD_PV.y-1+Math.sin((x-x0)/11)*1.5-(x-WD_PV.x)*.04);
-  for(let x=x0;x<=x1;x++){const y=by(x),th=x<x0+20?5:x>x1-10?2:4;R(x,y-1,1,th+2,sh('#2a1c14'));R(x,y,1,th,sh('#6a4a30'));R(x,y,1,1,sh('#8a6a44'));if((x*7)%11<4)R(x,y-1,1,1,sh('#5e9a40'));}
-  for(let i=0;i<16;i++){R(x0+16,by(x0+16)+3+i,1,1,sh('#3f6a26'));if(i%4===2)R(x0+15,by(x0+16)+3+i,1,1,sh('#6aa844'));}
-  [[x0+4,0,6],[x0+30,-1,4],[WD_PV.x+12,-1,3],[x1-1,0,3]].forEach(([x,dy,rr])=>{const y=by(x)+dy-2;disc(x,y,rr,sh('#1f4a26'));disc(x-1,y-1,rr-1,sh('#2c6532'));R(x-2,y-2,2,1,sh('#5ea24c'));});}
+function branchCv(){return wdPaint(112,34,c=>{const r=rng(35),K=BARK.oak,P=PAD_PALS.oak[0],L=A=>wdCurve(A,10);
+    wdLimb(c,L([[66,15],[74,9],[80,6]]),3,1,K);wdLimb(c,L([[2,20],[18,15],[36,17],[54,14],[72,17],[92,14],[104,16]]),7,2,K);wdLimb(c,L([[84,15],[92,20],[98,21]]),2,1,K);
+    [[24,12],[25,9],[46,14],[60,13]].forEach(([x,n])=>cR(c,x,n>12?13:14,5,1,'#5f9a50'));wdMoss(c,16,20,6,13,r);
+    wdPad(c,81,6,6,4,P,r);wdPad(c,99,20,6,4,P,r);wdPad(c,104,14,7,5,P,r);},'#10241a');}
+function drawVineBranch(nb){X.drawImage(wdSpr('branch',0,1,0,nb),62,WD_PV.y-16);}
 // an owl on the giant's branch: awake at night, asleep by day
 function drawOwl(x,y,t,up){R(x-4,y-11,9,11,'#2a2430');R(x-3,y-12,2,1,'#2a2430');R(x+2,y-12,2,1,'#2a2430');R(x-3,y-10,7,9,'#8a5a36');R(x-3,y-10,1,9,'#a06c48');R(x-2,y-5,5,4,'#dab78c');R(x-1,y-4,1,1,'#8a5a36');R(x+1,y-3,1,1,'#8a5a36');
   const bl=!up||(t%5)<.15;[-3,1].forEach(d=>{R(x+d,y-9,3,3,bl?'#a06c48':'#f6ead2');if(bl)R(x+d,y-7,3,1,'#2a2430');else R(x+d+1,y-8,1,1,'#2a2430');});R(x,y-7,1,2,'#f2a03a');R(x-2,y,2,1,'#f2a03a');R(x+1,y,2,1,'#f2a03a');}
@@ -616,28 +626,40 @@ function wdVineLine(x0,y0,x1,y1,sh){const n=Math.max(1,Math.round(Math.hypot(x1-
     if(i%6===3){const s=(i/6|0)%2?3:-3;R(x+s-(s>0?0:1),y,3,1,sh('#24300f'));R(x+s,y,2,1,sh('#6aae48'));R(x+(s>0?s+1:s),y-1,1,1,sh('#9ccc6a'));}}}
 
 function drawRock(nt){const {x,y}=WD_ROCK,sh=c=>mix(c,'#16214a',nt*.55);
-  X.globalAlpha=.25;ell(x,y+1,15,3,'#13240f');X.globalAlpha=1;
+  wdFoot(x+1,y,16,4);
   const o=(X0,Y0,a,b,c)=>ell(x+X0,y+Y0,a,b,sh(c));   // two old boulders with a cushion of moss, like the small rocks
   o(-3,-9,13,10,'#2a2430');o(8,-5,8,6,'#2a2430');o(-3,-9,12,9,'#5e5a68');o(-4,-10,11,8,'#7d7a86');o(-6,-12,7,4,'#9f9ca2');
   o(8,-5,7,5,'#5e5a68');o(7,-6,6,4,'#7d7a86');R(x-1,y-8,1,5,sh('#5e5a68'));R(x,y-5,1,3,sh('#5e5a68'));
-  o(-5,-15,8,3,'#4f7a34');o(-6,-16,6,2,'#5f9a50');R(x-9,y-17,4,1,sh('#84bc52'));R(x-11,y-13,2,3,sh('#4f7a34'));R(x+1,y-13,2,2,sh('#4f7a34'));o(7,-9,4,1,'#5f9a50');}
+  o(-5,-15,8,3,'#4f7a34');o(-6,-16,6,2,'#5f9a50');R(x-9,y-17,4,1,sh('#84bc52'));R(x-11,y-13,2,3,sh('#4f7a34'));R(x+1,y-13,2,2,sh('#4f7a34'));o(7,-9,4,1,'#5f9a50');const r=rng(9);wdBlades(x-11,y+2,4,r);wdBlades(x+5,y+3,4,r);}
 function drawFern(x,y,nt){const c=mix(WDC.fern,'#16214a',nt*.55),l=mix(WDC.fernL,'#16214a',nt*.55);
   [[-6,-3],[-4,-6],[-1,-8],[2,-7],[5,-4]].forEach(([dx,dy])=>{const sx=Math.sign(dx)||1;for(let k=0;k<4;k++){R(x+Math.round(dx*k/3),y+Math.round(dy*k/3),1,1,c);if(k%2)R(x+Math.round(dx*k/3)+sx,y+Math.round(dy*k/3)+1,1,1,l);}});}
 function drawFlowers(x,y,nt,seed){const r=rng(seed),sh=c=>mix(c,'#16214a',nt*.55);
   for(let i=0;i<9;i++){const fx=x+Math.round((r()-.5)*16),fy=y+Math.round((r()-.5)*8),col=['#ffffff','#bfe0ff','#fff2a8'][i%3];R(fx,fy,1,1,sh(col));if(i%3===0){R(fx-1,fy,1,1,sh(col));R(fx+1,fy,1,1,sh(col));R(fx,fy-1,1,1,sh(col));R(fx,fy,1,1,sh('#f2c94c'));}}}
-function drawWdLog(nt){const {x,y}=WD_LOG,sh=c=>mix(c,'#16214a',nt*.55);
-  X.globalAlpha=.22;ell(x,y+1,21,3,'#13240f');X.globalAlpha=1;
-  R(x-21,y-9,42,9,sh('#2a2430'));R(x-20,y-8,40,7,sh(WDC.trunk));R(x-20,y-8,40,2,sh(WDC.trunkL));R(x-20,y-2,40,1,sh(WDC.trunkD));
-  for(let i=-16;i<18;i+=6)R(x+i,y-6,3,1,sh(WDC.trunkD));
-  disc(x+20,y-5,4,sh('#2a2430'));disc(x+20,y-5,3,sh('#c9a46a'));R(x+19,y-5,2,1,sh(WDC.trunkD));
-  R(x-14,y-10,12,2,sh('#5e9a40'));R(x-12,y-11,6,1,sh('#7cc05a'));R(x+2,y-10,7,1,sh('#5e9a40'));
-  R(x-6,y-3,5,2,sh('#e89a3a'));R(x-6,y-3,5,1,sh('#f6c06a'));R(x+6,y-4,4,2,sh('#e89a3a'));R(x+6,y-4,4,1,sh('#f6c06a'));}
-function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#16214a',nt*.55),picked=wdBag().bu[i];
-  X.globalAlpha=.2;ell(b.x,b.y+2,13,3,'#1a2a14');X.globalAlpha=1;
-  disc(b.x,b.y-6,10,sh(WDC.canD));disc(b.x-6,b.y-3,7,sh(WDC.can));disc(b.x+6,b.y-3,7,sh(WDC.can));disc(b.x,b.y-9,6,sh(WDC.canM));R(b.x-4,b.y-14,3,1,sh(WDC.canL));
-  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#5a6fe0':'#e8443a';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});
-  if(!picked&&nt<.5){const tt=performance.now()/1000+i*1.7,ph=tt%3.4;if(ph<.4){const k=Math.floor(tt/3.4)%6,[dx,dy]=[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]][k],a=ph<.2?1:0;   // a glint: ripe, come and pick
-    R(b.x+dx+1,b.y+dy-1-a,1,1,'#ffffff');R(b.x+dx,b.y+dy-a,1,1,'#ffffff');R(b.x+dx+2,b.y+dy-a,1,1,'#ffffff');if(a){R(b.x+dx+1,b.y+dy-3,1,1,'#ffffff');R(b.x+dx-2,b.y+dy,1,1,'#fff6c8');R(b.x+dx+4,b.y+dy,1,1,'#fff6c8');}}}}
+// the fallen log: old bark with moss on its back, a broken bough, shelf mushrooms, the rings at its end
+function wdLogCv(){return wdPaint(53,21,c=>{const K=BARK.oak;
+    wdLimb(c,[[13,10],[9,5],[8,2]],4,2,K);cR(c,7,1,2,1,'#c69f72');
+    cEll(c,5,13,3,5,K[0]);for(let i=5;i<45;i++){const t=Math.round(Math.sin(i/7)*.8);cR(c,i,8+t,1,11-t,K[1]);cR(c,i,8+t,1,2,K[2]);cR(c,i,16,1,3,K[0]);}
+    [[9,12,8],[21,14,6],[31,11,7],[14,15,4],[36,14,5]].forEach(([x,y,n])=>{cR(c,x,y,n,1,K[0]);cR(c,x+1,y-1,n-3,1,K[2]);});cR(c,25,11,3,2,K[0]);cR(c,26,11,1,1,'#1d1a22');
+    cEll(c,45,13,4,6,K[0]);cEll(c,45,13,3,5,'#c69f72');cEll(c,45,13,2,3,'#a06c48');cEll(c,45,13,1,2,'#dab78c');cR(c,45,13,1,1,'#6b4430');
+    cR(c,15,7,17,2,'#4a7a32');cR(c,16,6,13,2,'#5f9a50');cR(c,18,6,6,1,'#84bc52');cR(c,17,9,3,2,'#4a7a32');cR(c,27,9,2,2,'#4a7a32');cR(c,35,8,5,1,'#5f9a50');
+    [[20,15,5],[33,13,4],[26,17,4]].forEach(([x,y,n])=>{cR(c,x-1,y+1,n+2,2,'#3b2a22');cR(c,x,y,n,2,'#f2a03a');cR(c,x,y,n,1,'#f2d16b');});
+  },'#2a2430');}
+function drawWdLog(){const {x,y}=WD_LOG,cv=wdSpr('log',0,1,0,0);wdFoot(x,y+1,24,4);X.drawImage(cv,x-26,y-18);}
+// the berry bushes, in the same hand as the old trees (Sisi, 26 Dec 2026: "sehr simple Beerenbüsche"): leaf pads, light from
+// the top left, twigs below, ripe berries in little bunches under a leaf
+const BB_AT=[[9,14],[13,17],[17,8],[21,10],[27,14],[30,17],[19,18],[23,20],[7,20]];
+function bbushCv(p){const blue=p>1,full=p%2===0,r=rng(blue?88:87),P=blue?PAD_PALS.pine:PAD_PALS.oak[0];
+  return wdPaint(39,29,c=>{[[[19,27],[13,22],[9,18]],[[19,27],[20,20],[19,14]],[[20,27],[26,22],[30,18]]].forEach(A=>wdLimb(c,A,3,2,BARK.oak));
+    wdPad(c,19,9,11,7,P,r);wdPad(c,8,17,7,6,P,r);wdPad(c,30,17,7,6,P,r);wdPad(c,13,14,9,6,P,r);wdPad(c,26,13,9,6,P,r);wdPad(c,20,19,10,6,P,r);
+    if(full)BB_AT.forEach(([x,y],i)=>{const [d,m,l]=blue?['#221a42','#1f3fa8','#8fa0d6']:['#5a3420','#d9483b','#f4a7b9'];
+      cR(c,x-1,y,5,3,P[0]);cR(c,x,y-1,3,5,P[0]);cR(c,x,y,3,3,m);cR(c,x+2,y+2,1,1,d);cR(c,x+1,y+2,1,1,d);cR(c,x,y,1,1,l);
+      if(i%3!==2){const a=x+(i%2?-3:3),b=y+2;cR(c,a-1,b,4,3,P[0]);cR(c,a,b,2,2,m);cR(c,a,b,1,1,l);}cR(c,x+1,y-2,3,1,P[3]);cR(c,x+2,y-1,1,1,P[2]);});
+    else BB_AT.forEach(([x,y],i)=>{if(i%2)cR(c,x,y,2,1,P[3]);});
+  },'#10241a');}
+function drawBush(i){const b=WD_BUSH[i],picked=wdBag().bu[i],cv=wdSpr('bbush',0,1,(i===2?2:0)+(picked?1:0),0),x0=b.x-19,y0=b.y-26;
+  wdFoot(b.x+1,b.y+1,17,4);X.drawImage(cv,x0,y0);
+  if(!picked){const tt=performance.now()/1000+i*1.7,ph=tt%3.4;if(ph<.4){const [dx,dy]=BB_AT[Math.floor(tt/3.4)%BB_AT.length],x=x0+dx,y=y0+dy,a=ph<.2?1:0;   // a glint: ripe, come and pick
+    R(x+1,y-1-a,1,1,'#ffffff');R(x,y-a,1,1,'#ffffff');R(x+2,y-a,1,1,'#ffffff');if(a)R(x+1,y-3,1,1,'#ffffff');}}}
 // the animals (Bob, Sisi: "make the animals prettier", the rabbit looked odd): drawn from soft shapes with the same dark
 // outline as the trees, light on the back, a lighter belly, side view facing right (mirrored when they run left).
 // Rabbit: a round body, a big hind leg, a round head with two long ears, a white cotton tail. Frames: sitting, stretched.
@@ -660,7 +682,7 @@ function rabbitCv(fr){return wdPaint(22,19,c=>{c.translate(0,2);const B='#a8876a
     cR(c,16,11,3,1,L);cR(c,18,12,1,1,L);   // front paws reaching
     cDisc(c,4,8,2,W);cR(c,3,9,3,1,WD);
     cR(c,17,6,1,2,E);cR(c,19,8,1,1,'#c96a6a');}
-},'#3a2a22');}
+},'#2a2430');}
 function boarCv(fr){return wdPaint(28,18,c=>{const B='#6a4a3a',D='#4a3226',L='#8a6a54',M='#3a2620',S='#d99a8a';
   wdEll(c,12,10,9,5,B);wdEll(c,11,8,7,2,L);cR(c,5,14,14,1,D);   // body: light back, dark belly
   for(let x=6;x<18;x+=2)cR(c,x,4+(x%4?0:1),1,2,M);cR(c,6,5,12,1,M);   // the bristly mane along the back
@@ -670,14 +692,14 @@ function boarCv(fr){return wdPaint(28,18,c=>{const B='#6a4a3a',D='#4a3226',L='#8
   cR(c,20,8,1,2,'#1a1418');
   cR(c,2,7,2,1,D);cR(c,2,6,1,1,D);   // the curly tail
   const st=fr?1:0;[[6,st],[9,1-st],[15,st],[18,1-st]].forEach(([x,u])=>{cR(c,x,14,2,3-u,M);cR(c,x,17-u,2,1,'#2a1c14');});
-},'#24160e');}
+},'#2a2430');}
 const wdAniC={};
 function wdAni(k,fr,face,nb){const key=k+fr+face+'|'+nb;if(wdAniC[key])return wdAniC[key];
   let cv=nb?wdTint(wdAni(k,fr,1,0),nb*.1375):k==='boar'?boarCv(fr):rabbitCv(fr);
   if(face<0){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.translate(cv.width,0);c.scale(-1,1);c.drawImage(cv,0,0);cv=o;}
   return wdAniC[key]=cv;}
 function drawBoar(x,y,f,hop,nb){const fr=Math.floor(hop)%2,cv=wdAni('boar',fr,f,nb||0);
-  X.globalAlpha=.25;ell(x,y+1,9,2,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-14,y-cv.height+1);}
+  wdFoot(x,y,10,3);X.drawImage(cv,x-14,y-cv.height+1);}
 function drawRabbit(x,y,f,hop,nb){const u=hop%1,air=hop>0&&u<.6,au=u/.6,up=air?Math.round(16*au*(1-au)):0,fr=air&&au>.12&&au<.88?1:0,cv=wdAni('rabbit',fr,f,nb||0);
   X.globalAlpha=.25;ell(x,y+1,up>2?4:5,1,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-11,y-cv.height+1-up);}
 function drawSpear(s){const x=Math.round(s.x),y=Math.round(s.y),a=Math.atan2(s.uy,s.ux);X.save();X.translate(x,y);X.rotate(Math.round(a/(Math.PI/4))*(Math.PI/4));
@@ -735,7 +757,7 @@ function wdBake(){
     const moss=(x,y,n)=>{for(let i=0;i<n;i++){const a=r()*6.28,d=r()*n*.32;R(Math.round(x+Math.cos(a)*d*1.7),Math.round(y+Math.sin(a)*d*.7),2+Math.floor(r()*4),1,['#3c8a3a','#2f7a3a','#5f9a50'][i%3]);}};
     const spk=['#43702c','#548a38','#3f6a28','#5a8f3a','#4e7f34'];
     for(let i=0;i<Math.round(3600*BW*BH/(832*752));i++)R(Math.floor(r()*BW)-MX,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
-    for(let i=0;i<40;i++){X.globalAlpha=.35;ell(Math.floor(r()*WD_W),110+Math.floor(r()*(WD_H-110)),8+Math.floor(r()*14),3+Math.floor(r()*4),r()<.5?'#3f6a28':'#5b8f3c');X.globalAlpha=1;}
+    X.globalAlpha=.4;wdRuns(0,100,WD_W,WD_H-100,(x,y)=>wdVn(x/21,y/11,51)+(wdVn(x/3,y/2,52)-.5)*.16>.66?'#2f7a3a':null);X.globalAlpha=1;   // darker moss in slow patches, no ovals
     // the clearing and the meadow, lighter, with ragged edges
     const blob=(e,col,j)=>{ell(e.x,e.y,e.rx,e.ry,col);for(let i=0;i<e.rx*5;i++){const a=r()*Math.PI*2,d=Math.floor(r()*r()*j*2);R(Math.round(e.x+Math.cos(a)*(e.rx+d))-Math.floor(r()*j),Math.round(e.y+Math.sin(a)*(e.ry+d*.7)),1+Math.floor(r()*j),1,col);}};   // no hard rim
     const sub=(e,dx,dy)=>({x:e.x,y:e.y,rx:e.rx-dx,ry:e.ry-dy});
@@ -743,34 +765,15 @@ function wdBake(){
     blob(WD_MEAD,'#6c9c48',6);blob(sub(WD_MEAD,16,10),'#76a650',4);blob(sub(WD_MEAD,60,26),'#7eae56',3);
     for(let i=0;i<14;i++){const e=i<6?WD_CLEAR:WD_MEAD,a=r()*Math.PI*2,d=r()*.7;X.globalAlpha=.45;ell(Math.round(e.x+Math.cos(a)*e.rx*d),Math.round(e.y+Math.sin(a)*e.ry*d),6+Math.floor(r()*8),2+Math.floor(r()*2),'#93c06a');X.globalAlpha=1;}
     wdWorld().T.forEach(t=>{const n=t.k==='giant'?60:t.k==='aoak'?44:20;moss(t.x,t.y+2,n);});   // moss round every foot
-    // the paths wind, their edges wander, and no path just stops: from the garden through the clearing up to the camp
-    const lay=(P,wv,seed,thin)=>{const q=rng(seed),A=wdCurve(P,14),E=A.map((_,i)=>[wv+Math.sin(i*.55+seed)*wv*.22+q()*1.3,wv+Math.cos(i*.43+seed)*wv*.22+q()*1.3].map(v=>thin?v*Math.min(1,(A.length-i)/16):v));
-      A.forEach(([x,y],i)=>{const k=E[i][0];ell(Math.round(x),Math.round(y),Math.round(k+1),Math.round(k*.62+1),'#6b4430');});A.forEach(([x,y],i)=>{const k=E[i][1];ell(Math.round(x),Math.round(y),Math.round(k),Math.round(k*.62),'#a06c48');});
-      A.forEach(([x,y])=>{if(q()<.5)R(Math.round(x-wv*.6+q()*wv),Math.round(y-1+q()*2),2+Math.floor(q()*2),1,q()<.4?'#8a5a36':'#bc966c');});
-      if(thin){const [ex,ey]=A[A.length-1];for(let i=0;i<26;i++)R(Math.round(ex+(q()-.5)*26),Math.round(ey+(q()-.6)*14),1+Math.floor(q()*3),1,'#a06c48');}return A;};
-    const slab=(x,y,w)=>{x=Math.round(x);y=Math.round(y);ell(x,y+1,w,2,'#4a3830');ell(x,y,w,2,'#9f9ca2');R(x-w+1,y-1,w+1,1,'#d9c4a3');R(x-w+1,y,w-1,1,'#b5aa93');if(w>4)R(x+2,y+1,2,1,'#5f9a50');};
-    const main=[];for(let y=WD_H+M;y>=690;y-=16)main.push([wdPathX(y),y]);lay(main,8,3);
-    const stones=(A,a,b)=>{for(let i=a,n=0;i<A.length-b;n++){slab(A[i][0]+[2,-3,0,3,-2][n%5],A[i][1],[5,4,3,5,4][n%5]);i+=[26,9,31,24,8][n%5];}};   // stepping stones
-    {const A=wdCurve(WD_GTR,14);for(let i=16;i<A.length-4;i+=11)slab(A[i][0]+(i%2?2:-2),A[i][1],5);}   // to the liana only a row of stepping stones: ONE path (Sisi, 25 Dec 2026)
-    stones(lay(WD_TRAIL1,6,5),12,8);stones(lay(WD_TRAIL2,5,7,1),8,12);
+    // the path from the garden through the clearing up to the camp, then a row of stepping stones to the liana (ONE path: Sisi, 25 Dec 2026)
+    {const main=[];for(let y=WD_H+M;y>=690;y-=16)main.push([wdPathX(y),y]);const A1=wdCurve(WD_TRAIL1,14),A2=wdCurve(WD_TRAIL2,14),q=rng(8);
+      wdPaintPaths([[main,8.5,1],[A1,6.5,2],[A2,6,3,1]]);
+      const A=wdCurve(WD_GTR,14);for(let i=15,n=0;i<A.length-4;n++){wdSlab(A[i][0]+[2,-2,3,-3,0][n%5],A[i][1],[6,5,7,5,6][n%5],q);i+=[11,13,10,14][n%4];}
+    }
     // fallen leaves under the trees
     for(let i=0;i<110;i++){const x=14+Math.floor(r()*(WD_W-28)),y=112+Math.floor(r()*(WD_H-116)),in1=wdInEll(x,y,WD_CLEAR,-10)||wdInEll(x,y,WD_MEAD,-10);if(in1&&r()<.86||wdWater(x,y))continue;
       const c=['#c69f72','#cf7652','#bc966c','#dfa868','#8a5a36'][i%5];R(x,y,2,1,c);if(i%3===0)R(x+1,y-1,1,1,c);}
-    // grass growing over the edges of the path and the trails
-    for(let i=0;i<60;i++){const y=700+Math.floor(r()*(WD_H-700)),x=wdPathX(y)+(r()<.5?-1:1)*(6+Math.floor(r()*7));R(x,y-2,1,2,'#3f7a2a');R(x+1,y-3,1,3,'#6aa848');}
-    // the stream: muddy banks, sand, deep water in the middle, ripples, rocks with foam, reeds
-    const SP=wdStr(),band=(d,dx,dy,c)=>SP.forEach(q=>disc(Math.round(q.x)+dx,Math.round(q.y)+dy,q.hw+d,c));
-    band(3,0,0,'#6b5236');band(2,0,0,'#8f7550');band(0,0,0,'#2a6680');band(-1,1,1,'#58a6c0');band(-2,0,0,'#3a86a2');band(-5,0,1,'#2f7590');
-    const at=k=>SP[Math.min(SP.length-1,Math.floor(k*SP.length))];
-    for(let i=0;i<220;i++){const q=at(r()),o=(r()-.5)*2*(q.hw-5);R(Math.round(q.x+q.nx*o)-1,Math.round(q.y+q.ny*o),2+Math.floor(r()*3),1,'#5aa8c4');}
-    for(let i=0;i<22;i++){const q=at(r()),o=(r()-.5)*12,x=Math.round(q.x+q.nx*o),y=Math.round(q.y+q.ny*o);if(wdOnBridge(x,y,10)||Math.abs(y-WD_VG)<12)continue;
-      ell(x,y+1,4,2,'#24576c');ell(x,y,3,2,'#7a7c88');R(x-2,y-1,2,1,'#a4a6b2');R(x-5,y+2,2,1,'#e8f6fa');R(x+4,y+2,2,1,'#e8f6fa');}
-    for(let i=0;i<90;i++){const q=at(r()),o=(r()<.5?-1:1)*(q.hw+2+Math.floor(r()*3)),x=Math.round(q.x+q.nx*o),y=Math.round(q.y+q.ny*o);if(wdOnBridge(x,y,8)||Math.abs(y-WD_VG)<16)continue;
-      for(let k=0;k<3;k++){const hh=5+Math.floor(r()*5),xx=x+k*2-2;R(xx,y-hh,1,hh,'#4f8a34');if(k===1&&r()<.6)R(xx,y-hh-3,1,3,'#7a4a2c');}}
-    {const {x,y,hw,l}=WD_BR,a=x-hw;   // the bridge: logs side by side across two beams, posts at the corners
-      R(a-2,y-l+4,2,2*l-6,'#1d3f4e');R(x+hw,y-l+4,3,2*l-6,'#1d3f4e');
-      for(let yy=y-l,i=0;yy<y+l;yy+=5,i++){const o=[0,1,0,-1][i%4];R(a+o,yy,2*hw,5,'#3b2a22');R(a+1+o,yy,2*hw-2,4,'#8a5a36');R(a+1+o,yy,2*hw-2,1,'#bc966c');R(a+1+o,yy+3,2*hw-2,1,'#6b4430');R(a+5+o+(i%3)*4,yy+1,2,1,'#6b4430');}
-      [[a-3,y-l],[x+hw-1,y-l],[a-3,y+l-3],[x+hw-1,y+l-3]].forEach(([px,yy])=>{R(px-1,yy-6,6,10,'#2a2430');R(px,yy-5,4,8,'#8a5a36');R(px,yy-5,1,8,'#bc966c');R(px,yy-5,4,2,'#dab78c');});}
+    wdPaintStream();wdPaintBridge();wdPaintShade();
     // grass tufts everywhere, taller ones and flowers in the meadow and the clearing
     const tuft=(x,y,a,b)=>{R(x,y-2,1,2,a);R(x-1,y-1,1,1,a);R(x+1,y-3,1,3,b);R(x+2,y-1,1,1,a);};
     for(let i=0;i<120;i++){const x=20+Math.floor(r()*(WD_W-40)),y=100+Math.floor(r()*(WD_H-96));if(wdStreamD(x,y)<4||wdOnBridge(x,y,4))continue;tuft(x,y,'#3f7a2a','#6aa848');}
@@ -780,7 +783,7 @@ function wdBake(){
     // the depth of the forest: dark foliage far back, then trees that get lighter the nearer they stand
     const leafy=(y,step,rad,col)=>{for(let x=-MX;x<WD_W+MX;x+=step){const q=rad+Math.floor(r()*rad*.6);disc(x+Math.floor(r()*6),y+Math.floor(r()*8),q,col);}};
     R(-MX,-M,BW,M+96,'#10241a');leafy(4,9,8,mix('#10241a','#1f5a2e',.25));leafy(34,10,9,mix('#10241a','#1f5a2e',.5));R(-MX,40,BW,56,mix('#10241a','#1f5a2e',.5));leafy(94,12,6,mix('#10241a','#1f5a2e',.8));
-    const rows=[],tree=(x,y,max)=>{const q=r(),z=r(),k=q<.5?'fir':q<.6&&max>90?'pine':'oak';   // max: how tall it may be there
+    wdEdge=true;const rows=[],tree=(x,y,max)=>{const q=r(),z=r(),k=q<.5?'fir':q<.6&&max>90?'pine':'oak';   // max: how tall it may be there
       return {k,x,y,h:k==='pine'?Math.min(max,88+Math.floor(z*48)):k==='fir'?30+Math.floor(z*(Math.min(max,84)-30)):k==='aoak'?64+Math.floor(z*16):38+Math.floor(z*18),p:Math.floor(r()*(k==='crook'?4:3))};};
     for(let x=-MX;x<WD_W+MX;x+=15+Math.floor(r()*9)){const y=68+Math.floor(r()*10),z=r();rows.push(z<.3?{k:'pine',x,y,h:72+Math.floor(r()*16),p:0,far:2}:{k:z<.6?'oak':'fir',x,y,h:40+Math.floor(r()*30),p:Math.floor(r()*3),far:2});}
     for(let x=-MX+6;x<WD_W+MX;x+=19+Math.floor(r()*12))rows.push(Object.assign(tree(x,92+Math.floor(r()*11),104),{far:1}));
@@ -788,14 +791,14 @@ function wdBake(){
     for(let y=110;y<WD_H;y+=13+Math.floor(r()*6)){
       for(let x=-MX+4;x<=10;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(1+Math.round((6-x)/34),1,3)}));
       for(let x=WD_W-10;x<WD_W+MX;x+=18+Math.floor(r()*10))rows.push(Object.assign(tree(x,y+Math.floor(r()*8),136),{far:clamp(1+Math.round((x-WD_W-6)/34),1,3)}));}
-    rows.filter(t=>wdStreamD(t.x,t.y)>9).sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
+    rows.filter(t=>t.x<-6||t.x>WD_W+30||wdStreamD(t.x,t.y)>9).sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
     // in front of everything: the trees along the bottom, with a gap where the path leads out
     X=fg.getContext('2d');X.translate(MX,M);const fr=[];
     for(let y=WD_H-14;y<WD_H+M;y+=13+Math.floor(r()*4))for(let x=-MX+Math.floor(r()*14);x<WD_W+MX;x+=17+Math.floor(r()*9)){
       const t=tree(x,y+Math.floor(r()*5),clamp(56+(y-WD_H)*.7,56,136)),gap=Math.abs(x-wdPathX(y));if(gap<24||gap<WD_KIND[t.k].hw(t.h)+10)continue;t.far=clamp(1+Math.round((y-WD_H-10)/38),1,3);fr.push(t);}
     for(let x=-MX;x<WD_W+MX;x+=26+Math.floor(r()*20)){const y=WD_H-20+Math.floor(r()*9);if(Math.abs(x-wdPathX(y))>24)fr.push({k:'shrub',far:1,x,y,h:0,p:Math.floor(r()*3)});}   // low green in front of the last trees
     fr.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%3)*7;t.h=wdH(t.h);drawWdTree(t,t.far||0);});
-  }finally{X=old;wdSprC={0:{}};}   // the edge's many tree pictures are in the baked layers now: let them go (iPhones)
+  }finally{X=old;wdEdge=false;wdSprC={0:{}};}   // the edge's many tree pictures are in the baked layers now: let them go (iPhones)
   return {bg,fg};}
 let wdBase=null;
 function wdLayers(){const wn=winterOn();if(wdBase&&wdBase.win!==wn){wdBase=null;wdSprC={0:{}};}
@@ -812,7 +815,7 @@ function wdLightMaps(nt){const q=Math.round(nt*8)/8;if(wdLm&&wdLm.q===q)return w
   const M0=mix('#ffffff',WD_MOON,q),A0=mix('#000000',WD_MOONADD,q),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q),{x,y}=CV_FIRE;
   cm.globalCompositeOperation=ca.globalCompositeOperation='source-over';cm.fillStyle=M0;cm.setTransform(1,0,0,1,0,0);ca.setTransform(1,0,0,1,0,0);cm.fillRect(0,0,LW,WD_H);ca.fillStyle=A0;ca.fillRect(0,0,LW,WD_H);cm.translate(WD_MX,0);ca.translate(WD_MX,0);
   wdPool(cm,x,y-12,132,102,M0,to(WD_AMBER),20);wdPool(ca,x,y-6,108,78,A0,ad(WD_AMBERADD),16);
-cm.fillStyle=to('#46608a');wdStr().forEach(p=>{const n=p.hw;for(let j=-n;j<=n;j++){const k=Math.round(Math.sqrt(n*n-j*j));cm.fillRect(Math.round(p.x)-k,Math.round(p.y)+j,2*k+1,1);}});cm.fillStyle=M0;cm.fillRect(WD_BR.x-WD_BR.hw,WD_BR.y-WD_BR.l,2*WD_BR.hw,2*WD_BR.l);   /*palette:off*/   /* dark water, only the glints shine */
+cm.fillStyle=to('#46608a');wdStr().forEach(p=>{if(p.x<WD_SRC||p.x>WD_W+16)return;const n=p.hw-1;for(let j=-n;j<=n;j++){const k=Math.round(Math.sqrt(n*n-j*j));cm.fillRect(Math.round(p.x)-k,Math.round(p.y)+j,2*k+1,1);}});cm.fillStyle=M0;cm.fillRect(WD_BR.x-WD_BR.hw,WD_BR.y-WD_BR.l,2*WD_BR.hw,2*WD_BR.l);   /*palette:off*/   /* dark water, only the glints shine */
   cm.globalCompositeOperation=ca.globalCompositeOperation='lighten';
   wdPool(cm,WD_CLEAR.x,WD_CLEAR.y,104,62,M0,to(WD_POOL),14);wdPool(ca,WD_CLEAR.x,WD_CLEAR.y,86,50,A0,ad('#0a1c3a'),10);   /*palette:off*/   /* the moon on the clearing */
   wdWorld().U.filter(o=>o.k==='glow').forEach(({x:gx,y:gy})=>{wdPool(cm,gx,gy-4,10,8,M0,'#ffffff',4);wdPool(ca,gx,gy-4,11,8,A0,ad('#0a3440'),4);});   /*palette:off*/
@@ -836,7 +839,7 @@ function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   g.save();g.globalCompositeOperation='multiply';g.drawImage(wdNm,0,0);g.globalCompositeOperation='lighter';g.drawImage(wdNa,0,0);g.restore();
   g.save();g.translate(RX,RY);
   if(q>.4){WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on){R(p.x-1,p.y,3,1,'#c99b5c');R(p.x,p.y-1,1,3,'#c99b5c');R(p.x,p.y,1,1,'#ffd23f');}});
-const P=wdStr();for(let i=0;i<60;i++){const p=P[(i*61)%P.length],o=((i*17)%21/10-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>2&&x<WD_W-2&&!wdOnBridge(x,y,4)&&Math.sin(t*1.6+i*2.1)>.25)R(x-1,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
+const P=wdStr();for(let i=0;i<60;i++){const p=P[(i*61)%P.length],o=((i*17)%21/10-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>WD_SRC+4&&x<WD_W-14&&!wdOnBridge(x,y,6)&&wdStreamD(x,y)<-4&&Math.sin(t*1.6+i*2.1)>.25)R(x-1,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
   g.restore();}
 // where you are going: four little corners that breathe
 function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=null;return;}
@@ -862,7 +865,7 @@ function renderForest(t){
   g.save();g.translate(RX,RY);
   g.drawImage(L.bg,-WD_MX,-WD_M);
   // the stream flows
-  {const P=wdStr();for(let i=0;i<90;i++){const p=P[Math.floor(i*37+t*14)%P.length],o=((i*13)%17/8-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>2&&x<WD_W-2&&!wdOnBridge(x,y,2))R(x-1,y,3,1,sh('#8fd4e6'));}}
+  {const P=wdStr();for(let i=0;i<90;i++){const p=P[Math.floor(i*37+t*14)%P.length],o=((i*13)%17/8-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>WD_SRC+4&&x<WD_W-14&&!wdOnBridge(x,y,6)&&wdStreamD(x,y)<-4)R(x-1,y,3,1,sh('#8fd4e6'));}}
   const x0=-RX-70,x1=-RX+W+70,y0=-RY-10,y1=-RY+H+150,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,blink=(t%4)<.12,nt4=0;
   const list=[{y:WD_LOG.y,d:()=>drawWdLog(nt4)},{y:WD_ROCK.y,d:()=>drawRock(nt4)}];
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,tr.far||nb);if(tr===w.T[0]){drawVineBranch(nb);drawOwl(84,WD_PV.y-2,t,nt>.4);}}});});

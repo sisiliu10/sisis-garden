@@ -4,6 +4,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Der Wald in einer Handschrift (live, Sisi: "Yes")
+- Sisi nannte sechs Punkte, die die Qualität drücken (Pixeldichte, Konturen, Fluss, Brücke, Schatten, Weg), am deutlichsten: großer Baum neben simplen Beerenbüschen.
+- Beerenbüsche, Baumstamm, Rotkehlchen, Farne, kleine Eichen und der Lianen-Ast sind neu gezeichnet, aus denselben Blattpolstern und derselben Rinde wie die alten Bäume. Pflanzen haben eine dunkelgrüne Kontur, Dinge und Tiere die Tintenkontur.
+- Der Schnee auf den Kronen sah wie eine weiße Kontur aus; jetzt sind es einzelne Schneehauben, der dunkle Waldrand hat keinen.
+- Fluss mit Buchten, Erdkante, kleinen Stränden, Steinen, Seerosen; er kommt hinter dem großen Baum hervor, keine abgeschnittenen Stücke mehr. Brücke mit zehn verschiedenen Brettern, Pfosten und Seilen. Weg mit wechselnder Breite, ausgetretenen Stellen, Kieseln, ohne Steinplatten.
+- Weiche gemeinsame Kronenschatten nach rechts unten, dunkler Kontakt am Boden und Grashalme vor jedem Fuß. Neue Datei `03-forest-ground.js`.
+- Annahmen: Laufwege, Wasser zum Laufen und alle Plätze sind unverändert. Der Avatar bleibt, wie er ist, er gilt im ganzen Spiel.
+
 ## 26 Dec 2026, the shovel itself redrawn (live, Sisi: "Live stellen")
 - Sisi: "Schaufel schöner machen": round red grip like the roof, wooden shaft, light steel blade, stuck in a little heap of earth; in your hands and in the catalogue the whole blade shows.
 
