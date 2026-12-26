@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Auf die Parkbank setzen (live)
+- André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
+- Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
+- Gebaut mit den Plätzen vom Lagerfeuer (Platz 2 bis 4), nichts Neues gespeichert.
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.
