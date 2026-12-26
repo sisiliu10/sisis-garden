@@ -7,6 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26 Dec 2026, shovel: softer shapes, calmer digging (branch, waiting for Sisi)
 - Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
 - Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
+- Sisi, 26 Dec morning: "es sollte zum bisherigen Stil des Gartens passen und man sollte nicht zu schnell aus Versehen zeichnen": water like the garden's pond, boards like the jetty, flowers in the meadow without a dark mat; opens on Move, taps and slips draw nothing, digging starts when the finger lifts.
 - Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
 - Assumptions: nine scoops a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 30 px apart.
 
