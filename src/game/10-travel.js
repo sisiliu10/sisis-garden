@@ -63,6 +63,7 @@ function travelTick(){
 const CAM_T=.24;
 let camV=0,camAvY=0,camTap=false;   /* camTap: a tap came after the swipe */
 function gardenCam(dt){
+  if(vgTrayCam(dt)){camV=0;camAvY=av.y;return;}   /* the seed tray is open (10-veg.js) */
   const sy=av.y+OY-camY,zt=H*.3,zb=H*(camY<1?.8:.62),dy=av.y-camAvY;camAvY=av.y;
   if(browseY!==null&&camTap&&!travelTouch&&(sy>=zt&&sy<=zb||dy<0&&sy<zt||dy>0&&sy>zb))browseY=null;
   if(browseY!==null){camV=0;return;}

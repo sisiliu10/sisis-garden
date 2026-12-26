@@ -1,4 +1,4 @@
-/*ded1c2b36f*/
+/*633f038044*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -63,6 +63,7 @@ lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
 const CAM_T=.24;
 let camV=0,camAvY=0,camTap=false;
 function gardenCam(dt){
+if(vgTrayCam(dt)){camV=0;camAvY=av.y;return;}
 const sy=av.y+OY-camY,zt=H*.3,zb=H*(camY<1?.8:.62),dy=av.y-camAvY;camAvY=av.y;
 if(browseY!==null&&camTap&&!travelTouch&&(sy>=zt&&sy<=zb||dy<0&&sy<zt||dy>0&&sy>zb))browseY=null;
 if(browseY!==null){camV=0;return;}

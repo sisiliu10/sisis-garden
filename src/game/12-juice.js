@@ -76,7 +76,8 @@ setInterval(gxTypeTick,16);
 /* ---------- title card: the name of a place glides in as a ribbon and goes again ---------- */
 const tcard=document.createElement('div');tcard.id='tcard';tcard.hidden=true;tcard.innerHTML='<span class="rb l"></span><b id="tcardT"></b><span class="rb r"></span>';document.body.appendChild(tcard);
 let tcardTimer=0;
-function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidden=false;tcard.classList.remove('go');void tcard.offsetWidth;tcard.classList.add('go');
+function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidden=false;tcard.style.top=Math.round((innerHeight-tcard.offsetHeight)/2)+'px';   /* right in the middle of the screen (Sisi, 26 Dec 2026) */
+  tcard.classList.remove('go');void tcard.offsetWidth;tcard.classList.add('go');
   clearTimeout(tcardTimer);tcardTimer=setTimeout(()=>{tcard.hidden=true;tcard.classList.remove('go');},2900);}
 function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='house'&&hroom===4?':forest':scene==='house'&&hroom===5?':cafe':'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
 function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';if(scene==='house'&&hroom===4)return 'The Forest';if(scene==='house'&&hroom===5)return '';   // no banner: the sign on the wall says it (Sisi)

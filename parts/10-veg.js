@@ -1,4 +1,4 @@
-/*985d7b30b5*/
+/*f41ed8e1fa*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -922,7 +922,6 @@ function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return
 const vgOpen=v=>!v.lv||vgLevel()>=v.lv;
 
 
-const vgNextSeed=()=>VEG.find(v=>v.lv===vgLevel()+1);
 
 
 
@@ -1014,36 +1013,39 @@ const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)retu
 
 if(frFreeSeed('radish')){vgSel=[];vgPlant(plots[0],'radish');return;}
 vgSel=plots.slice();
-const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-{const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
-const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
-box.appendChild(hd);}
+const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length,head=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';
+vgM.querySelector('#vegT').textContent=head;vgM.querySelector('#vegN').textContent='';vgM.querySelector('.vegp').classList.remove('wide');
+box.textContent='';box.className='vegl vgtray';box.setAttribute('aria-label',head);
 
-
-const pkCol=k=>{const a=VEG_ART[k],c=a?a[1]:{};return c.o||c.r||c.u||c.y||c.P||c.G||'#8fd17c';};
-VSEEDS.forEach(v=>{if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
+VSEEDS.slice().sort((a,b)=>vgOpen(b)-vgOpen(a)||(vgOpen(a)?a.ms-b.ms:a.lv-b.lv)).forEach(v=>{
 const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
-const lk=document.createElement('i');lk.className='vglock';
-b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
+if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;b.title=v.n;b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);
+b.append(win,pgEl('span','vgmeta','Level'),pgEl('span','vgmeta',String(v.lv)));box.appendChild(b);return;}
 const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());const many=drive&&drive.tr&&!free?Math.min(cnt,Math.floor(coins/v.seed)):cnt;
 b.disabled=!free&&(!many||coins<v.seed*many);b.dataset.k=v.k;
 const cost=free?0:v.seed*(many||cnt);
-b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+(many||cnt)+' plots':''))+', grows in '+vgTime(v.ms));
-b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
-const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
-const meta=document.createElement('span');meta.className='vgmeta';const clk=document.createElement('i');clk.className='vgclock';meta.append(clk,vgTime(v.ms));
+b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+(many||cnt)+' plots':''))+', grows in '+vgSeedTime(v.ms));
 const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
-const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);
-b.append(win,pgEl('b','vgnm',v.n),info);
-b.title='Sells for '+v.sell;b.onclick=()=>{if(drive&&drive.tr){vgClose();fldSow(plots.slice(0,many),v.k);return;}let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
-vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
-box.scrollTop=0;vgM.classList.add('show');requestAnimationFrame(()=>{vgSnapPad(box);box.scrollTop=0;});}
+b.append(win,pgEl('span','vgmeta',vgSeedTime(v.ms)),pr);
+b.title=v.n+', sells for '+v.sell;b.onclick=()=>{if(drive&&drive.tr){vgClose();fldSow(plots.slice(0,many),v.k);return;}let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
+vgM.classList.add('show');box.scrollTop=0;vgTrayV=null;}
+const vgSeedTime=ms=>ms<36e5?vgTime(ms):Math.round(ms/36e4)/10+' h';
 
 
-function vgSnapPad(box){box.style.paddingBottom='';const hd=box.querySelector('.vglv'),hh=hd?hd.offsetHeight:0;box.style.setProperty('--vghh',hh+'px');
-const nat=box.scrollHeight-box.clientHeight;if(nat<=0)return;const tops=[...new Set([...box.querySelectorAll('.vegs')].map(e=>e.offsetTop))].sort((a,b)=>a-b);
-const want=tops.map(t=>t-hh).find(v=>v>=nat-1);if(want===undefined)return;const pb=parseFloat(getComputedStyle(box).paddingBottom)||0;box.style.paddingBottom=Math.round(pb+want-nat)+'px';}
+
+
+let vgTrayV=null,vgTrayUp=0;
+const vgTrayOn=()=>vgM.classList.contains('show')&&vgM.querySelector('#vegL').classList.contains('vgtray');
+function vgTrayCam(dt){
+if(!vgTrayOn()||!vgSel.length){if(vgTrayUp||vgTrayV!==null){vgTrayUp=0;vgTrayV=null;camTap=true;}return false;}
+const max=Math.max(0,TH-H);
+if(vgTrayV===null){const ys=vgSel.map(i=>VPLOTS[i][1]+OY),lo=Math.min(...ys)-24,hi=Math.max(...ys)+22,top=(SAT+62)/S,bot=(vgM.querySelector('.vegp').getBoundingClientRect().top-8)/S;
+vgTrayV=Math.max(0,hi-camY>bot?hi-bot:lo-camY<top?lo-top:camY);}
+const goal=Math.min(vgTrayV,max);vgTrayUp=Math.max(0,vgTrayV-max)*S;scrollFling=null;
+browseY=camY+=Math.abs(goal-camY)<.5?goal-camY:(goal-camY)*Math.min(1,dt*9);return true;}
+addEventListener('resize',()=>{vgTrayV=null;});
+cvs.addEventListener('pointerdown',e=>{if(!vgTrayOn())return;const i=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);vgClose();
+if(i<0||!vgOwnedPlot(i)){e.stopImmediatePropagation();e.preventDefault();}},true);
 
 
 
