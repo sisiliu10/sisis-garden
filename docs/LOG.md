@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Das Schaf neu gezeichnet (Entwurf, wartet auf Sisi)
+- Sisi: "Schaf redesign". Das alte hatte ein braunes Gesicht mit runden Ohren an der Seite und sah eher nach Affe aus als nach Schaf.
+- Neu im Zweig: Wolkenschaf mit hellem Gesicht, Hängeohren, Locken am Rand und zwei dunklen Hufen, gleicher Stil wie Huhn und Hase. Zwei weitere Entwürfe (dunkles Gesicht, Wollknäuel mit Blume) liegen Sisi zur Wahl vor.
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.
