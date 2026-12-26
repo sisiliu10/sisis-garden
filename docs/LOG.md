@@ -7,6 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26 Dec 2026: Der Katalog ist ein Bilderbuch
 - Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
 - Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).
+
 ## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
 - Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
 - Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.

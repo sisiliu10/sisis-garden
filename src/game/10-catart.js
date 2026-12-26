@@ -104,7 +104,7 @@ function cgScene(pg,W,H,ox){
   const c=cgBox(W,H);cgC=c.getContext('2d');
   if(pg.kind==='room'){cgRoom(pg,W,H,['#e9b9a9','#f7d3b5','#f7d3b5','#fde4d0']);}
   else if(pg.kind==='boutique'){const L=mix('#c9a6e8','#fffdf7',.35),M=mix('#c9a6e8','#fffdf7',.6);cgRoom(pg,W,H,['#c9a6e8',L,L,M]);
-    const keep=X;X=cgC;try{pg.items.forEach(o=>{ell(o.x,o.y+1,14,4,'#c99b5c');ell(o.x,o.y-1,14,4,'#eba3bb');ell(o.x,o.y-2,14,4,'#f4a7b9');ell(o.x,o.y-2,10,2,'#fde4d0');});}finally{X=keep;}}
+    const keep=X;X=cgC;try{pg.items.forEach(o=>{ell(o.x,o.y+1,14,4,'#c99b5c');ell(o.x,o.y-1,14,4,'#eba3bb');ell(o.x,o.y-2,14,4,'#f4a7b9');ell(o.x,o.y-2,10,2,'#eba3bb');});}finally{X=keep;}}
   else if(pg.kind==='pond')cgPond(pg,W,H,ox);
   else{cgMeadow(pg,W,H,ox);pg.items.forEach(o=>{if(o.it.id!=='arch'&&o.it.id!=='flam')cgShade(o,'#6f9f4a');});}
   if(pg.guest){cgShade(pg.guest,'#6f9f4a');cgPut(pg.guest.pic,pg.guest.x,pg.guest.y);}
