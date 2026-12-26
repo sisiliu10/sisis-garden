@@ -1,5 +1,5 @@
 """Player journeys derived from the feature description. Each journey gets `chk(name, ok, detail)`."""
-import json
+import math, json
 import re
 from helpers import *
 
@@ -3776,13 +3776,26 @@ def shovel(pw, chk, device):
         c.press(pg.locator("[aria-label=Shop]")); pg.wait_for_timeout(500); pg.evaluate("()=>window.__catGo('shov')"); pg.wait_for_timeout(700)
         c.press(pg.locator("[aria-label='Buy Shovel for 150 coins']")); pg.wait_for_timeout(400); c.press(c.btn("Buy")); pg.wait_for_timeout(2500)
         c.point(*P("shovel()")); pg.wait_for_timeout(500)
-        chk("a tap on the shovel opens the five grounds, Move, Undo and Done", P("dig()") == "p" and all(seen(pg.locator("#pthPal [aria-label=%s]" % k)) for k in ("Path", "Flowers", "Water", "Wood", "Grass", "Move")) and all(seen(pg.locator("#pthBar [aria-label=%s]" % k)) for k in ("Undo", "Done")))
-        draw((40, 246), (90, 246), "Water"); chk("a drag draws water", P("at(45,245)") == 2 and P("at(85,245)") == 2)
+        chk("a tap on the shovel opens the five grounds, Move, Undo and Done, and nothing draws yet (Move)", P("dig()") == "m" and all(seen(pg.locator("#pthPal [aria-label=%s]" % k)) for k in ("Path", "Flowers", "Water", "Wood", "Grass", "Move")) and seen(pg.locator("#pthBar [aria-label=Done]")))
+        n0 = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Water]")); (x0, y0) = at(60, 240)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.up(); pg.mouse.down(); pg.mouse.move(x0 + 9, y0, steps=3); pg.mouse.up(); pg.wait_for_timeout(200)
+        chk("a tap or a small slip draws nothing", P("gr()") == n0)
+        draw((40, 246), (90, 246), "Water"); chk("a drag draws water in whole tiles of 3 x 3 cells", P("at(45,245)") == 2 and P("at(85,245)") == 2 and all(P("at(%d,%d)" % (x, y)) == 2 for x in (39, 105) for y in (237, 249)), str(P("gr()")))
         draw((66, 238), (66, 254), "Wood"); chk("boards go over the water, one thing per cell", P("at(66,245)") == 3 and P("at(45,245)") == 2)
         draw((40, 262), (80, 262), "Flowers"); chk("flowers", P("at(60,262)") == 1)
         draw((66, 262), (66, 280), "Path"); chk("a path replaces the flowers under it", P("at(66,262)") == 0 and P("has(66,262)"))
         c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(250); chk("Undo brings the flowers back", P("at(66,262)") == 1 and not P("has(66,262)"))
         draw((40, 246), (52, 246), "Grass"); chk("Grass takes it away again", P("at(45,245)") == 0 and P("at(85,245)") == 2)
+        # a ring of water that nearly closes fills up by itself, you dig it scoop by scoop, ducks come; Undo takes the filling first
+        c.press(pg.locator("#pthPal [aria-label=Water]")); ring = [at(62 + 34 * math.cos(a * .23 - 1.57), 316 + 20 * math.sin(a * .23 - 1.57)) for a in range(26)]
+        pg.mouse.move(*ring[0]); pg.mouse.down()
+        for q in ring: pg.mouse.move(*q)
+        pg.mouse.up(); left = pg.evaluate("()=>window.__dig().left")
+        chk("a ring of water fills up, dug scoop by scoop", P("at(62,316)") == 2 and left > 5, str(left))
+        pg.wait_for_function("()=>window.__dig().left===0", timeout=15000)
+        chk("ducks and lily pads on the pond", pg.evaluate("()=>window.__dig().duck&&window.__dig().lily>0"))
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200); chk("Undo empties the ring first", P("at(62,316)") == 0 and P("at(62,296)") == 2)
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200); chk("then takes the ring away", P("at(62,296)") == 0)
         n = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Move]")); y0 = at(120, 240)[1]
         pg.mouse.move(*at(150, 260)); pg.mouse.down(); x, y = at(150, 260); pg.mouse.move(x, y - 160, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
         chk("Move moves the view and draws nothing", at(120, 240)[1] < y0 - 60 and P("gr()") == n, str((y0, at(120, 240)[1])))
@@ -3793,6 +3806,16 @@ def shovel(pw, chk, device):
             for d in range(20, 130, 15): two("touchMove", d)
             two("touchEnd", 0, 0); pg.wait_for_timeout(300)
             chk("two fingers move the view and draw nothing", at(120, 300)[1] > y0 + 50 and P("gr()") == n, str((y0, at(120, 300)[1], n, P("gr()"))))
+            one = lambda t, x, y: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [] if t == "touchEnd" else [{"x": x, "y": y, "id": 9}]})
+            y1 = at(120, 300)[1]; one("touchStart", 200, 560)
+            for d in range(12, 100, 12): one("touchMove", 200, 560 - d)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a swipe moves the view and draws nothing, with a ground picked", at(120, 300)[1] < y1 - 40 and P("gr()") == n, str((y1, at(120, 300)[1])))
+            one("touchStart", 200, 420); pg.wait_for_timeout(450)
+            for d in range(8, 70, 8): one("touchMove", 200 + d, 420)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a finger that rests first draws", P("gr()") > n)
+            c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200)
         c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(300)
         chk("Done brings the usual bars back", not P("on()") and not seen(pg.locator("#pthPal")) and seen(pg.locator("#barB")))
         pg.wait_for_timeout(800); pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)

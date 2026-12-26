@@ -2,7 +2,8 @@
    The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
    visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). holding a path (19 Dec 2026: no longer in "+ Add"):
    a bar with Undo and Done. A finger on grass draws path, a finger on path rubs it out (or hold a path in the garden). Paths are only ground: they never block anything, and never go into the pond. */
-const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
+const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220,PTH_REST=280,PTH_BLK=3;   /* the shovel lays whole tiles of 3 x 3 cells on a fixed grid (Sisi, 26 Dec 2026: "nicht so kleinteilig") */
+const pthTile=(x,y)=>[Math.floor(x/PTH_C/PTH_BLK)*PTH_BLK,Math.floor(y/PTH_C/PTH_BLK)*PTH_BLK];
 const pthKey=(c,r)=>(c+100)*1000+r;
 function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
 /* the paths the garden always had: the gate down to the jetty, and on the farm the path down and its arm to the left */
@@ -17,27 +18,49 @@ function cleanGr(a){if(!Array.isArray(a))return null;const m=new Map();for(const
 let grMemo={a:null,m:new Map()};
 function grMap(){const a=hereW().gr||null;if(grMemo.a!==a)grMemo={a,m:new Map((a||[]).map(n=>[n%1e6,Math.floor(n/1e6)]))};return grMemo.m;}
 const grAt=(x,y)=>grMap().get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))||0;
-function grDraw(paths){const M=grMap();if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',
-    W=dark?['#2f7590','#221a42','#4796a8','#4796a8']:['#7fb2e8','#4b9bd6','#9fc4ef','#eef3f2'];
+/* the soft shape of water and flowers (Sisi, 26 Dec 2026: "die Form ist weird"): the cells are blurred into each other and cut where they
+   are half full, so a line of the finger becomes a bank without stairs. Paths and boards keep their straight steps ("Will keine runden Kurven").
+   Returns the shape as cells with 36 pixels each; other ground and paths touching it count as full, so it ends flush. */
+function grSoft(M,paths,t,ring){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has(k)||paths.has(k)),v=k=>own(k)||oth(k)&&(own(k+1)||own(k-1)||own(k+1000)||own(k-1000))?1:0,memo=new Map(),B=k=>{let s=memo.get(k);if(s===undefined){s=0;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)s+=(3-Math.abs(a))*(3-Math.abs(b))*v(k+a*1000+b);s/=81;memo.set(k,s);}return s;};
+  const C=new Set();M.forEach((q,k)=>{if(q===t)for(const o of ring?[0,1,-1,1000,-1000,1001,999,-1001,-999]:[0,1,-1,1000,-1000])if(!oth(k+o))C.add(k+o);});
+  const S=new Map();C.forEach(k=>{if([0,1,-1,1000,-1000,1001,999,-1001,-999].every(o=>B(k+o)>.44)){S.set(k,1);return;}
+    const m=new Uint8Array(36);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const sx=i<3?-1:1,sy=j<3?-1:1,a=Math.abs(i-2.5)/6,b=Math.abs(j-2.5)/6;
+      const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[j*6+i]=f>=.44?1:ring&&f>=.28?2:0;}S.set(k,m);});   /* 2 = just outside (the greener rim round water) */
+  return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
+/* a bed of flowers (Sisi, 26 Dec 2026: "Blumen Boden sollte schöner aussehen", then "sieht nicht schön aus" to three beds of tiny dots): few,
+   big blossoms drawn by hand, each with its own dark rim, stem and leaves, three to a tile; tulips and daisies in groups (no purple: Sisi) */
+const GR_FLW={
+T:[['.d.d.d.','dPdPdPd','dLPPPDd','dLPPPDd','dLPPPDd','.dPPDd.','..ddd..'],{d:'#c65f7b',P:'#f4a7b9',L:'#fbd3dc',D:'#e8829b'}],
+M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#a9b4bd',W:'#fffdf7',S:'#d9dfe2',Y:'#ffd23f',y:'#f0a030'}]};
+const grHash=(a,b)=>{let h=Math.imul(a+911,374761393)^Math.imul(b+77,668265263);h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};
+function grBloom([m,c],x,y){const w=m[0].length;x-=w>>1;m.forEach((r,j)=>{for(let i=0;i<w;){let n=i;while(n<w&&r[n]===r[i])n++;if(c[r[i]])R(x+i,y+j,n-i,1,c[r[i]]);i=n;}});}
+function grFlowers(M){const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1,T=new Set(),F=[],n=PTH_BLK*PTH_C;
+  M.forEach((t,k)=>{if(t===1)T.add(Math.floor((Math.floor(k/1000)-100)/PTH_BLK)+','+Math.floor(k%1000/PTH_BLK));});
+  T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>0?'T':'M';
+    [[4,8],[13,6],[9,15]].forEach(([i,j],q)=>{const x=a*n+(h&1?17-i:i)+((h>>>(4+q))&1),y=b*n+j;if(is(x,y))F.push([x,y,k,(h>>>(8+q))&1]);});});
+  F.sort((p,q)=>p[1]-q[1]).forEach(([x,y,k,t])=>{const top=y-9-t,D='#2f7a3a',E='#4f9e43';   /* stem, a dark leaf and a light one, the blossom over it */
+    R(x,top+5,1,y-top-3,D);R(x-3,y-3,1,2,D);R(x-2,y-2,1,3,D);R(x-1,y,1,2,D);R(x-4,y-5,1,2,E);R(x-3,y-4,1,1,E);
+    R(x+3,y-4,1,3,E);R(x+2,y-2,1,3,E);R(x+1,y,1,2,E);R(x+4,y-5,1,2,E);grBloom(GR_FLW[k],x,top);});}
+function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',zh=T.ground==='courtyard',
+    /* water like the garden's own pond (drawPondBG, 10-fish.js; Sisi, 26 Dec 2026: "zum bisherigen Stil des Gartens passen"): rim, earth bank, water, two lighter depths, light line at the front */
+    W=zh?['#679a42','#b5976c','#52a3b4','#6fbcc6','#8accd0','#c4ecea']:T.npond?['#1d1a22','#5cf5ff','#3d8a9c','#4796a8','#52a3b4','#86c9c9']:[gsIsTheme(T.ground)||T.ground==='savanna'?L[1]:'#82b05a',T.ground==='savanna'?pc[1]:'#a06c48','#3d8a9c','#4796a8','#52a3b4','#86c9c9']; /*palette:off*/
   const cell=(k,t)=>{const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,is=(a,b)=>M.get(pthKey(a,b))===t,any=(a,b)=>M.has(pthKey(a,b))||paths.has(pthKey(a,b)),
       u=is(c,r-1),d=is(c,r+1),l=is(c-1,r),rt=is(c+1,r),h=((c*73856093)^(r*19349663))>>>0;
-    if(t===1){R(x,y,6,6,L[1]);   /* a dense patch with a soft, uneven edge; the colours change in drifts */
-      if(!u)R(x+1+h%3,y-1,2,1,L[1]);if(!d)R(x+h%4,y+6,2,1,L[1]);if(!l)R(x-1,y+1+h%3,1,2,L[1]);if(!rt)R(x+6,y+h%4,1,2,L[1]);
-      R(x+(h>>>5)%5,y+(h>>>7)%5,1,2,'#2f7a3a');
-      const v=Math.sin(c*.42+r*.5)+Math.sin(r*.7-c*.2),q=(h>>>8)%7===0?'#fffdf7':v>.45?'#f4a7b9':v>-.6?'#fffdf7':'#c9a6e8';
-      if((c+r)%2===0||h%3===0){const bx=x+1+(h>>>3)%3,by=y+(h>>>6)%2;R(bx+1,by,1,3,q);R(bx,by+1,3,1,q);R(bx+1,by+1,1,1,'#ffd23f');R(bx+1,by+3,1,2,'#2f7a3a');}
-      return;}
-    if(t===2){R(x,y,6,6,W[0]);   /* shallow water between low banks */
-      if(!u){R(x,y,6,1,pc[1]);R(x,y+1,6,1,W[1]);}
-      if(!l){R(x,y,1,6,pc[1]);R(x+1,u?y:y+1,1,u?6:5,W[1]);}
-      if(!rt)R(x+5,y,1,6,pc[1]);if(!d){R(x,y+5,6,1,pc[0]);R(x,y+4,6,1,W[2]);}
-      if(u&&d&&l&&rt&&h%4===0)R(x+(h>>>9)%2,y+2+(h>>>4)%3,4,1,h%8?W[2]:W[3]);}
-    else{for(const o of [0,3]){R(x,y+o,6,2,'#c99b5c');R(x,y+o,6,1,'#dfa868');R(x,y+o+2,6,1,'#8a5a36');}   /* boards across */
-      if(!l){R(x,y,1,6,'#6b4430');R(x+2,y+1,1,1,'#6b4430');R(x+2,y+4,1,1,'#6b4430');}if(!rt){R(x+5,y,1,6,'#6b4430');R(x+3,y+1,1,1,'#6b4430');R(x+3,y+4,1,1,'#6b4430');}
-      if(!d)R(x,y+5,6,1,'#5a3420');return;}
+    if(t===1)return;   /* grFlowers */
+    if(t===2){if(u&&d&&l&&rt&&h%5===0)R(x+(h>>>9)%2,y+2+(h>>>4)%3,3,1,'#7cc0cc');return;}   /* glints */
+    for(let j=0;j<6;j++){const q=(y+j)%4;R(x,y+j,6,1,q===0?'#d39a5e':q===3?'#8a5a36':'#b9854f');}   /* planks like the jetty's, one rhythm over all cells */
+    if(h%3===0){const j=(5-y%4)%4;R(x+1+(h>>>4)%3,y+j,2,1,'#a8744a');}
+    if(!l)R(x,y,1,6,'#6a4228');if(!rt)R(x+5,y,1,6,'#6a4228');if(!d)R(x,y+5,6,1,'#6a4228');
     const U=any(c,r-1),D=any(c,r+1),A=any(c-1,r),B=any(c+1,r),g0=L[0];   /* stepped corners where it meets grass */
     if(!U&&!A){R(x,y,2,1,g0);R(x,y+1,1,1,g0);}if(!U&&!B){R(x+4,y,2,1,g0);R(x+5,y+1,1,1,g0);}if(!D&&!A){R(x,y+5,2,1,g0);R(x,y+4,1,1,g0);}if(!D&&!B){R(x+4,y+5,2,1,g0);R(x+5,y+4,1,1,g0);}};
-  for(const [k,t] of M)if(t===1)cell(k,t);for(const [k,t] of M)if(t!==1)cell(k,t);}   /* flowers first: their edge never hangs over a bank */
+  const soft=(F,col)=>F.S.forEach((m,k)=>{const x=(Math.floor(k/1000)-100)*6,y=k%1000*6;if(m===1){R(x,y,6,6,col(1));return;}
+    for(let j=0;j<6;j++)for(let i=0,p=null,i0=0;i<=6;i++){const v=i<6?m[j*6+i]:0,c=v?col(v,F.at,x+i,y+j):null;if(c!==p){if(p)R(x+i0,y+j,i-i0,1,p);p=c;i0=i;}}});
+  soft(grSoft(M,paths,1),()=>dark?'#1f5a2e':T.lawn?L[1]:L[0]);   /* in the usual garden the plain lawn: the flowers stand right in the meadow, no slab under them */
+  soft(grSoft(M,paths,2,true),(v,at,x,y)=>v===2?W[0]:!at?W[2]:!at(x,y-1)?W[1]:!at(x,y-2)||!at(x,y-3)&&at(x-3,y)&&at(x+3,y)?W[1]:!at(x,y+1)?W[5]:W[2]);
+  /* the lighter middle: the same shape two cells further in, then once more */
+  const none=new Set();let D=M;for(const c of [W[3],W[4]]){const N=new Map();D.forEach((t,k)=>{if(t===2&&[1,-1,1000,-1000,1001,999,-1001,-999].every(o=>D.get(k+o)===2||D===M&&(M.has(k+o)||paths.has(k+o))))N.set(k,2);});if(!N.size)break;soft(grSoft(N,none,2),()=>c);D=N;}
+  for(const [k,t] of M)cell(k,t);
+  grFlowers(M);}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
 // The default academy walk is background art. Custom paths always take priority.
@@ -70,8 +93,8 @@ function daCourtWalk(){
   daCobbles(112,411,16,DOCK.y0-409);
   daCobbles(40,686,80,12);daCobbles(111,600,18,93);
 }
-function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3',M=grMap(),free=(c,r)=>!M.has(pthKey(c,r));
-  grDraw(S0);
+function pthDraw(){const [L,M]=dgShown(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3',free=(c,r)=>!M.has(pthKey(c,r));
+  grDraw(S0,M);
   if(L===PTH_DEFAULT&&gsty().ground==='courtyard'){
     zhPave(112,413,16,DOCK.y0-413);
     zhPave(111,601,18,98);zhPave(40,686,71,13);return;
@@ -98,8 +121,8 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
         for(let i=0;i<5;i++){const ry=oy+(sy<0?i:-i),w=5-i;R(sx<0?ox:ox-w+1,ry,w,1,sand);}}}}}
 /* redraw the background when the paths you look at change (yours, or the host's when the visit's row arrives) */
 let pthSeen=null;
-function pthTick(){if(pth&&(scene!=='garden'||visiting))pthStop();if(scene!=='garden')return;const L=pthHere(),G=hereW().gr||null;if(pthSeen&&pthSeen[0]===L&&pthSeen[1]===G)return;
-  const first=!pthSeen;pthSeen=[L,G];if((!first||G)&&typeof drawBG==='function'&&bg.width)drawBG();}
+function pthTick(){if(pth&&(scene!=='garden'||visiting))pthStop();if(scene!=='garden')return;const L=pthHere(),G=hereW().gr||null;if(pthSeen&&pthSeen[0]===L&&pthSeen[1]===G&&pthSeen[2]===dgVer)return;
+  const first=!pthSeen;pthSeen=[L,G,dgVer];if((!first||G)&&typeof drawBG==='function'&&bg.width)drawBG();}
 /* ---------- laying paths ---------- */
 let pth=null;   /* null, or {tool:'lay'|'erase'}; with the shovel {dig:true, tool:'p' path, 'f' flowers, 'w' water, 'b' wood, 'g' grass, 'm' move the view} */
 let pthUndo=[],pthNew=false;   /* the paths before each of your last strokes (null = the garden's own); pthNew: the next change starts a stroke */
@@ -112,9 +135,9 @@ const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(1
   undo:['Undo',P=>{P(4,4,7,2,'#5b9bd5');P(11,5,2,2,'#5b9bd5');P(12,7,2,4,'#5b9bd5');P(10,11,3,2,'#5b9bd5');P(5,12,6,2,'#5b9bd5');P(1,4,3,2,'#5b9bd5');P(3,2,2,2,'#5b9bd5');P(3,6,2,2,'#5b9bd5');P(5,4,5,1,'#9fd4e8');}],
   erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#6bb35c');P(4,6,2,2,'#6bb35c');P(10,4,2,2,'#6bb35c');P(8,10,2,2,'#6bb35c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
 Object.assign(PTH_ART,{p:['Path',PTH_ART.lay[1]],g:['Grass',PTH_ART.erase[1]],
-  f:['Flowers',P=>{P(2,2,12,12,'#5f9a50');[[3,3,'#f4a7b9'],[9,3,'#fffdf7'],[6,8,'#c9a6e8'],[11,9,'#f4a7b9'],[2,10,'#fffdf7']].forEach(([x,y,c])=>{P(x+1,y,1,3,c);P(x,y+1,3,1,c);P(x+1,y+1,1,1,'#ffd23f');P(x+1,y+3,1,1,'#2f7a3a');});}],
-  w:['Water',P=>{P(2,2,12,12,'#7fb2e8');P(2,2,12,1,'#4b9bd6');P(2,2,1,12,'#4b9bd6');P(4,5,4,1,'#eef3f2');P(9,8,4,1,'#9fc4ef');P(4,11,3,1,'#9fc4ef');}],
-  b:['Wood',P=>{for(let i=0;i<4;i++){P(2,2+i*3,12,3,'#c99b5c');P(2,2+i*3,12,1,'#dfa868');P(2,4+i*3,12,1,'#8a5a36');P(3,3+i*3,1,1,'#6b4430');P(12,3+i*3,1,1,'#6b4430');}}],
+  f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3f8f3f');P(3,9,1,1,'#5fae4e');P(12,8,1,1,'#5fae4e');P(7,4,1,1,'#5fae4e');[[3,3,'#f4a7b9','#e8829b'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#f4a7b9','#e8829b']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
+  w:['Water',P=>{P(2,2,12,12,'#3d8a9c');P(2,2,12,2,'#a06c48');P(4,6,8,6,'#4796a8');P(5,7,3,1,'#7cc0cc');P(8,10,3,1,'#7cc0cc');P(2,13,12,1,'#86c9c9');}],
+  b:['Wood',P=>{for(let i=0;i<3;i++){P(2,2+i*4,12,4,'#b9854f');P(2,2+i*4,12,1,'#d39a5e');P(2,5+i*4,12,1,'#8a5a36');}P(5,4,2,1,'#a8744a');P(9,8,2,1,'#a8744a');P(4,12,2,1,'#a8744a');}],
   m:['Move',P=>{const C='#fffdf7',D='#cfd6da';P(7,1,2,14,C);P(6,2,4,1,C);P(5,3,6,1,C);P(6,13,4,1,C);P(5,12,6,1,D);P(8,4,1,8,D);}]});
 /* the shovel stands in the grass beside the mailbox; tap it to reshape the ground (dig), hold and drag it like any bought thing */
 const SHOV={x:112,y:173};
@@ -123,9 +146,9 @@ function shovTap(x,y){if(visiting||!myId||!shovAt(x,y))return false;av.target=nu
 function drawShovel(x,y){R(x-4,y,9,1,'#6b4430');R(x-3,y+1,7,1,'#5a3420');
   R(x-2,y-19,5,1,'#5a3420');R(x-2,y-18,1,2,'#5a3420');R(x+2,y-18,1,2,'#5a3420');R(x-2,y-16,5,1,'#5a3420');
   R(x-1,y-15,3,8,'#5a3420');R(x,y-15,1,8,'#c69f72');R(x-3,y-8,7,8,'#2a2430');R(x-2,y-7,5,7,'#9f9ca2');R(x-2,y-7,2,7,'#eef3f2');R(x,y-8,1,3,'#8a5a36');}
-function pthStart(dig){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();dig=!!dig||owns('shov');pth=dig?{dig:true,tool:'p'}:{tool:'lay'};if(dig){browseY=camY;pthUndo=[];}
+function pthStart(dig){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();dig=!!dig||owns('shov');pth=dig?{dig:true,tool:'m'}:{tool:'lay'};if(dig){browseY=camY;pthUndo=[];}
   document.body.classList.add('pathing');document.body.classList.toggle('digging',dig);pthPaint();}
-function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing','digging');pthPal.hidden=true;}
+function pthStop(){pth=null;dgFlush();pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing','digging');pthPal.hidden=true;}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pth&&!document.querySelector('.modal.show'))pthStop();});
 function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthBar.textContent='';const row=document.createElement('div');row.className='pthT';
   const pick=(k,to)=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);b.setAttribute('aria-pressed',pth.tool===k);
@@ -140,19 +163,20 @@ function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthB
 /* Undo: back to how the paths were before your last stroke */
 const pthSnap=()=>{const w=wallet();return {pa:w.pa||null,gr:w.gr||null};};
 function pthSave(){const w=wallet();w.gd=(w.gd||0)+1;saveWallet();}   /* gd: the ground changed on this device and is not on the server yet (walMerge) */
-function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];pthSave();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
-/* a brush of 2 x 2 cells round the finger; nothing in the pond. kind: 'p' path, 'f', 'w', 'b', or 'g' back to grass */
-function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1,t=GR_KIND[kind]||0;let P=null,G=null;   /* copies, made only when a cell changes */
+function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];dgFlush();pthSave();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
+/* a brush of 2 x 2 cells round the finger (the shovel: the whole tile under it); nothing in the pond. kind: 'p' path, 'f', 'w', 'b', or 'g' back to grass */
+function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),big=!!pth&&!!pth.dig,[c0,r0]=big?pthTile(x,y):[Math.round(x/PTH_C)-1,Math.round(y/PTH_C)-1],bn=big?PTH_BLK:2,t=GR_KIND[kind]||0;let P=null,G=null;const ch=[];   /* copies, made only when a cell changes */
   const pa=()=>P||Array.isArray(w.pa)&&w.pa||PTH_DEFAULT,had=pthSnap();
-  for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3,on=pa().includes(k),g0=(G||grMap()).get(k)||0;
+  for(let c=c0;c<c0+bn;c++)for(let r=r0;r<r0+bn;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3,on=pa().includes(k),g0=(G||grMap()).get(k)||0;
     if(kind!=='g'&&(inPond(cx,cy,3)||cy<150||cy>WORLD_H-2||cx<-OX||cx>CW+OX))continue;
     if(kind==='p'?on:t?g0===t:!on&&!g0)continue;
     if(kind==='p'&&pa().length>=PTH_MAX||t&&!g0&&(G||grMap()).size>=GR_MAX)continue;
-    if(kind==='p')P=pa().concat(k);else if(on)P=pa().filter(v=>v!==k);
+    ch.push([k,on,g0]);if(kind==='p')P=pa().concat(k);else if(on)P=pa().filter(v=>v!==k);
     if(g0!==t){G=G||new Map(grMap());if(t)G.set(k,t);else G.delete(k);}}
   if(!P&&!G)return false;
   if(pthNew){pthNew=false;pthUndo.push(had);if(pthUndo.length>30)pthUndo.shift();if(pth)pthPaint();}
-  if(P)w.pa=P.length?P:[0];if(G)w.gr=[...G].map(([k,v])=>v*1e6+k);return true;}
+  if(P)w.pa=P.length?P:[0];if(G)w.gr=[...G].map(([k,v])=>v*1e6+k);
+  dgAdd(ch,kind);if(pthDrag&&pthDrag.cells)ch.forEach(c=>pthDrag.cells.add(c[0]));return true;}
 /* one gesture, no switching (Sisi, 16 Dec 2026: "so easy to understand wie möglich"): a finger that starts on grass lays
    path, a finger that starts on path takes it away; a tap does one piece, a drag a whole stretch. Near the top or bottom
    edge the view scrolls on its own while you draw. */
@@ -161,28 +185,33 @@ const pthAt=(cx,cy)=>[cx/S-VX,cy/S+camR-OY];
 function pthDown(e){if(!pth||!e.isPrimary)return false;
   if(pth.tool==='m'){pthDrag={pid:e.pointerId,ly:e.clientY,view:scrollGetY()};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
   pthNew=true;const [x,y]=pthAt(e.clientX,e.clientY);
-  pthDrag={pid:e.pointerId,t0:performance.now(),cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
+  pthDrag={pid:e.pointerId,t0:performance.now(),cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:pth.dig?pth.tool:!pthOnCell(x,y),auto:null,cells:new Set(),a:null,b:null,len:0};if(!pth.dig)pth.tool=pthDrag.lay?'lay':'erase';
+  /* a finger must rest a moment before it draws; a swipe only moves the view, whatever ground is picked (Sisi, 26 Dec 2026: "man malt zu schnell aus Versehen was"). A mouse draws at once. */
+  if(pth.dig){const d=pthDrag;d.rdy=e.pointerType==='mouse';d.view0=scrollGetY();if(!d.rdy)d.tm=setTimeout(()=>{if(pthDrag!==d||d.view!==undefined)return;d.rdy=true;d.cx=d.lx;d.cy=d.ly;buzzLive('tap');try{Sfx.tick(.2);}catch(er){}},PTH_REST);}
   try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 /* two fingers move the view instead of painting; the little the first finger has just painted goes away again */
 function pthTwo(){const d=pthDrag;if(!d||!pth.dig||d.view!==undefined)return;clearInterval(d.auto);
-  if(d.ch&&performance.now()-d.t0<400&&!pthNew&&pthUndo.length){const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];pthPaint();}
+  if(d.ch&&performance.now()-d.t0<400&&!pthNew&&pthUndo.length){const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];dgFlush();pthPaint();}
   else if(d.ch)pthSave();
   d.ch=false;d.view=scrollGetY();}
 function pthStroke(d,px,py){const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
-  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(pthBrush(x,y,d.lay)){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
-function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const m=70,v=d.ly<m?-1:d.ly>innerHeight-(pth&&pth.dig?110:m)?1:0;if(!v)return;
-  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*3);const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
+  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(d.b)d.len+=Math.hypot(x-d.b[0],y-d.b[1]);else d.a=[x,y];d.b=[x,y];if(pthBrush(x,y,d.lay)){if(!d.ch&&!pth.dig||i===n&&!pth.dig)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
+function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const dig=pth&&pth.dig,m=dig?44:70,v=d.ly<m?-1:d.ly>(dig?pthPal.getBoundingClientRect().top-14:innerHeight-m)?1:0;if(!v)return;
+  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*(dig?1:3));const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
 cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;if(d.view!==undefined){scrollSetY(d.view-(e.clientY-d.ly)/S);return;}
   const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
-  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)<5)return;d.on=true;pthStroke(d,d.cx,d.cy);}
+  const far=Math.hypot(d.lx-d.cx,d.ly-d.cy);
+  if(!d.on&&pth&&pth.dig&&!d.rdy){if(far>=10){clearTimeout(d.tm);d.view=d.view0;d.ly=d.cy;scrollSetY(d.view-(e.clientY-d.ly)/S);}return;}
+  if(!d.on){if(far<(pth&&pth.dig?14:5))return;d.on=true;pthStroke(d,d.cx,d.cy);}
   pthStroke(d,px,py);pthAutoScroll(d);});
-function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearInterval(d.auto);pthDrag=null;if(d.view!==undefined)return;
-  if(!d.on&&pth){const [x,y]=pthAt(d.cx,d.cy);if(pthBrush(x,y,d.lay)){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}   /* a tap: one piece */
+function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);clearInterval(d.auto);if(d.view!==undefined){pthDrag=null;return;}
+  if(d.on&&pth&&pth.dig&&d.ch)dgRing(d);pthDrag=null;
+  if(!d.on&&pth&&!pth.dig){const [x,y]=pthAt(d.cx,d.cy);if(pthBrush(x,y,d.lay)){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}   /* a tap: one piece */
   if(d.ch)pthSave();}
 cvs.addEventListener('pointerup',pthUp);cvs.addEventListener('pointercancel',pthUp);
 /* hold a path in your own garden (about half a second, not moving) and you are straight in path mode */
 let pthHold=null;
-function pthHoldDown(e){if(pth||scene!=='garden'||visiting||!myId||!e.isPrimary)return;const [x,y]=pthAt(e.clientX,e.clientY);if(!pthOnCell(x,y)||peerAt(x,y))return;
+function pthHoldDown(e){if(pth||owns('shov')||scene!=='garden'||visiting||!myId||!e.isPrimary)return;const [x,y]=pthAt(e.clientX,e.clientY);if(!pthOnCell(x,y)||peerAt(x,y))return;
   const h=pthHold={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY};
   h.tm=setTimeout(()=>{if(pthHold!==h||Math.hypot(h.lx-h.cx,h.ly-h.cy)>6||scene!=='garden')return;pthHold=null;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');pthStart();},520);}
 cvs.addEventListener('pointermove',e=>{const h=pthHold;if(!h||h.pid!==e.pointerId)return;h.lx=e.clientX;h.ly=e.clientY;if(Math.hypot(h.lx-h.cx,h.ly-h.cy)>6){clearTimeout(h.tm);pthHold=null;}});
