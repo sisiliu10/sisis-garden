@@ -321,6 +321,7 @@ function decoItems(t){
   if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
   if(!tracBusy())L.push({y:TRAC.y,d:()=>drawTractor(TRAC.x,TRAC.y,TRAC.dir)});   /* 10-car.js */
   if(hereOwns('shov')&&!(pth&&pth.dig))L.push({y:SHOV.y,d:()=>drawShovel(SHOV.x,SHOV.y)});   /* in your hands while you dig */
+  L.push(...dgItems(t));   /* digging, and life on your ground (10-dig.js) */
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }

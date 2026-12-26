@@ -2049,18 +2049,22 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
-/* the shovel: the grounds stand where the four places are, Undo and Done in the top corners */
+/* the shovel: one sheet of paper at the bottom with the grounds, Undo and Done right above it, all near the thumb (Sisi, 26 Dec 2026) */
 body.digging :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox){display:none!important}
-body.digging #pthBar{top:calc(10px + env(safe-area-inset-top))}
-body.digging #pthBar .pthT{width:min(100% - 16px,430px);justify-content:space-between}
-#pthPal{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(100% - 12px,430px);margin:0 auto;display:flex;justify-content:space-between}
+body.digging #pthBar{top:auto;bottom:calc(114px + env(safe-area-inset-bottom))}
+body.digging #pthBar .pthT{width:min(100% - 20px,430px);justify-content:space-between}
+body.digging #pthBar .acell{width:auto;height:44px;box-sizing:border-box;flex-direction:row;gap:6px;padding:0 10px 2px 8px;background:#fffdf7;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip)}
+body.digging #pthBar .acell img{width:36px;height:36px;margin:-4px 0}
+body.digging #pthBar .acell b{color:var(--ink);text-shadow:none}
+body.digging #pthBar .acell.off{visibility:hidden}
+#pthPal{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(100% - 20px,430px);height:96px;box-sizing:border-box;margin:0 auto;padding:8px 4px 6px;display:flex;justify-content:space-between;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
 #pthPal[hidden]{display:none}
-#pthPal .acell{flex:1 1 0;min-width:0;gap:2px}
-#pthPal .acell img{width:54px;height:54px}
-#pthPal .acell b{color:#fffdf7;text-shadow:var(--out);font-size:14px}
-#pthPal .acell.on img{transform:translateY(-6px)}
-#pthPal .acell.on b{color:#ffd23f}
-@media (max-width:359px){#pthPal .acell img{width:36px;height:36px}#pthPal .acell b{font-size:12px}}
+#pthPal .acell{flex:1 1 0;min-width:0;gap:2px;padding:0;justify-content:flex-end}
+#pthPal .acell img{width:54px;height:54px;margin:-4px 0}
+#pthPal .acell b{color:#766764;font-size:14px}
+#pthPal .acell.on img{transform:translateY(-4px)}
+#pthPal .acell.on b{color:var(--ink);box-shadow:0 2px 0 #f2a03a}
+@media (max-width:359px){#pthPal .acell img{width:36px;height:36px;margin:2px 0}#pthPal .acell b{font-size:12px}}
 /* the style card (10-style.js): your garden as a picture, a sticker per style under it */
 #gsM{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(42,36,48,.45)}
 #gsM[hidden]{display:none}
