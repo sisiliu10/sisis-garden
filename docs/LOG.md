@@ -7,6 +7,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 26 Dec 2026: Der Katalog ist ein Bilderbuch
 - Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
 - Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).
+## 26 Dec 2026: Die Laternen aus dem Katalog sind neu gezeichnet (live, Sisi: "Yes")
+- Sisi: "Laterne zum Kauf bitte schöner gestalten". Statt der kleinen schwarzen Kästchen jetzt schmale alte Straßenlaternen in verwittertem Grün mit warmem Glas (`LANT_PIX` in `10-coins.js`), im Katalog und im Garten gleich.
+- Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
+- Verworfen: Hakenlaterne, Holzpfosten, Glockenblume. Zu breit, zwischen den Paaren blieb kein Platz auf dem Weg. Preis, Plätze und Verschieben unverändert.
+
+## 26 Dec 2026: Der Shop-Knopf ist ein Einkaufswagen (live)
+- Sisi: "Markt Symbol nicht so ganz klar". Nach vier Runden mit Bildern: "Einfacher Wagen. Aber sollte simpel aussehen. Und gute Farbe". Jetzt ein schlichter blauer Wagen ohne Muster statt Marktstand.
+- Annahme: Blau, weil sich Rot mit der Tulpe daneben beißt (Sisi) und Lila, Grün und Braun in der Leiste schon vergeben sind.
+
+## 26 Dec 2026, morgens: Mochi trabt ins Bett (live)
+- Sisi: "Wenn man auf Bett klickt sollte Lama etwas schneller dahin laufen". Er läuft jetzt zweieinhalbmal so schnell hin (45 statt 18, du selbst gehst 70), die Beine gehen schneller mit.
 
 ## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
 - Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.

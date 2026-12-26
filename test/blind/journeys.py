@@ -4210,7 +4210,7 @@ def catalogue(pw, chk, device):
         chk("Escape (or a tap beside it) closes the card without buying", card.count() == 0 and coins() == n0 and pg.locator("#shopM.show").count() == 1, f"{n0} -> {coins()}")
         c.press(on().locator(".shi", has_text="Bench").locator(".cart-pic"))
         c.press(card.get_by_role("button", name="Buy")); pg.wait_for_timeout(300)
-        chk("Buy closes the book and leads you to the bench (Sisi, 25 Dec 2026)", coins() == n0 - 60 and pg.locator("#shopM.show").count() == 0 and wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 6000), f"{n0} -> {coins()}")
+        chk("Buy closes the book and leads you to the bench (Sisi, 25 Dec 2026)", coins() == n0 - 60 and pg.locator("#shopM.show").count() == 0 and wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__ownAt()") or {}).get("seen"), 6000), f"{n0} -> {coins()} open {pg.locator('#shopM.show').count()} {pg.evaluate('()=>JSON.stringify(window.__ownAt())')}")
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); pg.evaluate("()=>window.__catGo('bench')"); pg.wait_for_timeout(300)
         chk("in the book it says x1", on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "x1", f"{n0} -> {coins()}")
         pv = on().locator(".shi", has_text="Trampoline").locator(".shb")
