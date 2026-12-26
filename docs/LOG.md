@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, evening: the room's layout again
+- Sisi: "Sieht nicht gut aus", then "Generell Layout". The room was too long: everything stood along the walls, half the floor was empty, bowl and dog lay behind the buttons.
+- Built: floor 200 instead of 260 deep, three zones (sleeping, desk and records, living on a big rug), a low front wall under the buttons, window over the bed, pictures left and right of it, garland clear of the top bar.
+- Fronts, tops, wallpaper, floor, rug and window painted in screen pixels (before, floor units smeared them). Evening: lamps on, warm, instead of the blue tint and hard light ovals.
+- While you nap near the door the prompt says "Get up", not "Go outside".
+- Saved places stay; the ones too far down move to the nearest free spot (assumption: fine, the room went out only this morning).
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.
