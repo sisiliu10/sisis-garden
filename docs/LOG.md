@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Auf die Parkbank setzen (live)
+- André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
+- Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
+- Gebaut mit den Plätzen vom Lagerfeuer (Platz 2 bis 4), nichts Neues gespeichert.
 ## 26 Dec 2026: Gelesene Briefe bleiben gelesen (live)
 - André (Wunsch 19:41): "Die Briefe sind immer wieder ungelesen in der Post".
 - Zwei Ursachen: Was gelesen ist, stand nur im Browser des einen Geräts (anderes Gerät, App oder gelöschter Browserspeicher = alles wieder ungelesen). Und jede gegossene Pflanze machte aus der Gieß-Nachricht eine neue.
