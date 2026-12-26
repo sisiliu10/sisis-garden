@@ -359,8 +359,8 @@ login: Supabase. Email: Resend.
   A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
-  (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
-  on the device). Unread post: a small envelope floats over the mailbox until it is read (`mailboxNews`, Sisi 25 Dec 2026: "subtly"). Old v/w letters stay stored, hidden.
+  (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, one watering note
+  per friend and day; what you opened is `rd` in the row `zoo`, so it stays read on every device). Unread post: a small envelope floats over the mailbox until it is read (`mailboxNews`, Sisi 25 Dec 2026: "subtly"). Old v/w letters stay stored, hidden.
   Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture";
   Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".

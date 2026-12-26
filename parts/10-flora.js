@@ -1,4 +1,4 @@
-/*334d69d7de*/
+/*5766fbc6a5*/
 
 
 
@@ -169,6 +169,7 @@ try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
 if(first)earnCoins(FW_COINS,q.x,q.y-18);
 const nq=flHere().p.find(z=>z.t===q.t)||q;vgSayAt(q.x,q.y-20,flProg(nq)>=1?flName(q.k)+', fully grown':'Watered!');}
 
+window.__fwNow=()=>{fwFoldAt=0;fwFold();};
 window.__fwDbg=()=>({loaded:flMeLoaded,fr:(home&&home.fr)||null,vis:!!visiting,scene,my:!!myId,api:!!window.__fwater,at:fwFoldAt,g:flMine().g});
 function fwFold(){
 if(SOLO||visiting||!myId||!window.__fwater||scene!=='garden')return;flMine();if(!flMeLoaded)return;
