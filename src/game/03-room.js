@@ -8,7 +8,7 @@
    turn 0 to v=0, 1 to u=0, 2 to v=132, 3 to u=132.
    What you changed is in the coins row, field rm: w walls, f floor, c a colour per piece, p places {id:[u,v,turn]},
    z 1 = the places belong to the bigger floor (132, 26 Dec 2026); older ones (108) are spread over it once, what stood at a wall stays at it. */
-const RM_N=132,RM_WH=90,RM_CX=106,RM_CY=94,RM_DU=111;   /* RM_DU: the middle of the door in the wall v=108 */
+const RM_N=132,RM_M=260,RM_WH=180,RM_HANG=96,RM_GAR=122,RM_CX=106,RM_CY=94,RM_DU=84;   /* RM_DU: the middle of the door in the wall v=108 */
 const rmUV=(x,y)=>{const a=x-RM_CX,b=(y-RM_CY)*2;return [(b+a)/2,(b-a)/2];},rmXY=(u,v)=>[RM_CX+u-v,RM_CY+(u+v)/2];
 const rmView=rvMake();
 /* a spot in the house (x, y) in the picture as it is turned now; only the living room turns */
@@ -44,7 +44,7 @@ const RM_FLOORS=[
   {id:'candy',n:'Candy',f:rmChk('#fffdf7','#f4a7b9',12)},
   {id:'mint',n:'Mint',f:rmChk('#eef3f2','#a8e0da',9)},
   {id:'chess',n:'Chess',f:rmChk('#eef3f2','#2d2d35',12)},
-  {id:'carpet',n:'Carpet',f:(u,v)=>{const d=Math.min(u,v,RM_N-1-u,RM_N-1-v);return d===5||d===6?'#fffdf7':'#c9a6e8';}},
+  {id:'carpet',n:'Carpet',f:(u,v)=>{const d=Math.min(u,v,RM_N-1-u,RM_M-1-v);return d===5||d===6?'#fffdf7':'#c9a6e8';}},
   {id:'meadow',n:'Meadow',f:(u,v)=>{const a=(u+(Math.floor(v/27)%2)*13)%27-13,b=v%27-13;return a===0&&b===0?'#ffd23f':Math.abs(a)<2&&Math.abs(b)<2?'#fffdf7':(Math.floor(v/12)%2)?'#8fd17c':'#84bc52';}},
 ];
 const rmPick=(L,id)=>L.find(x=>x.id===id)||L[0];
@@ -64,7 +64,7 @@ function rmGrow(id,p,z){const it=RM_IT[id];if(z||!it)return p;const f=(x,w)=>Mat
 function cleanRm(o){const r={z:1};if(!o||typeof o!=='object')return r;const k8=x=>/^[a-z]{2,8}$/.test(x);
   ['w','f'].forEach(k=>{if(typeof o[k]==='string'&&k8(o[k]))r[k]=o[k];});
   if(o.c&&typeof o.c==='object')Object.keys(o.c).filter(k8).slice(0,30).forEach(k=>{if(typeof o.c[k]==='string'&&k8(o.c[k]))(r.c=r.c||{})[k]=o.c[k];});
-  if(o.p&&typeof o.p==='object')Object.keys(o.p).filter(k8).slice(0,30).forEach(k=>{const p=o.p[k];if(Array.isArray(p)&&p.length===3&&p.every(v=>Number.isFinite(+v)))(r.p=r.p||{})[k]=rmGrow(k,[Math.round(clamp(+p[0],0,RM_N)),Math.round(clamp(+p[1],0,RM_N)),Math.round(clamp(+p[2],0,3))],o.z);});
+  if(o.p&&typeof o.p==='object')Object.keys(o.p).filter(k8).slice(0,30).forEach(k=>{const p=o.p[k];if(Array.isArray(p)&&p.length===3&&p.every(v=>Number.isFinite(+v)))(r.p=r.p||{})[k]=rmGrow(k,[Math.round(clamp(+p[0],0,RM_N)),Math.round(clamp(+p[1],0,RM_M)),Math.round(clamp(+p[2],0,3))],o.z);});
   return r;}
 const rmOf=()=>hereW().rm||{};
 const rmColKey=id=>{const k=(rmOf().c||{})[id];return RM_COL[k]?k:id==='rug'&&hereOwns('rug')?'mint':RM_IT[id].c;};
@@ -134,12 +134,12 @@ const rmBody=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [p[0],p[1],p[0]+a,p[1]+b
 const rmChair=p=>{const m=rmMap(p,38,18),a=m(11,20,0),b=m(23,32,0);return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];};
 const rmFeet=(id,p)=>id==='desk'?[rmBody(id,p),rmChair(p)]:[rmBody(id,p)];
 const rmOver=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-const RM_DOOR=[RM_DU-9,RM_N-20,RM_DU+9,RM_N+9];
+const RM_DOOR=[RM_DU-9,RM_M-20,RM_DU+9,RM_M+9];
 function rmFits(id,p,L){if(id==='rug')return true;
-  return rmFeet(id,p).every(f=>f[0]>=1&&f[1]>=1&&f[2]<=RM_N-1&&f[3]<=RM_N-1&&!rmOver(f,RM_DOOR)&&!RM_STAND.some(o=>o!==id&&L[o]&&rmFeet(o,L[o]).some(q=>rmOver(f,q))));}
-const rmInside=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [Math.round(clamp(p[0],1,RM_N-1-a)),Math.round(clamp(p[1],1,RM_N-1-b)),p[2]];};
+  return rmFeet(id,p).every(f=>f[0]>=1&&f[1]>=1&&f[2]<=RM_N-1&&f[3]<=RM_M-1&&!rmOver(f,RM_DOOR)&&!RM_STAND.some(o=>o!==id&&L[o]&&rmFeet(o,L[o]).some(q=>rmOver(f,q))));}
+const rmInside=(id,p)=>{const [a,b]=rmDim(id,p[2]);return [Math.round(clamp(p[0],1,RM_N-1-a)),Math.round(clamp(p[1],1,RM_M-1-b)),p[2]];};
 function rmNear(id,p,L){p=rmInside(id,p);if(rmFits(id,p,L))return p;let best=null,bd=1e9;const [a,b]=rmDim(id,p[2]);
-  for(let u=1;u<=RM_N-1-a;u+=2)for(let v=1;v<=RM_N-1-b;v+=2){const d=(u-p[0])**2+(v-p[1])**2;if(d<bd&&rmFits(id,[u,v,p[2]],L)){bd=d;best=[u,v,p[2]];}}return best;}
+  for(let u=1;u<=RM_N-1-a;u+=2)for(let v=1;v<=RM_M-1-b;v+=2){const d=(u-p[0])**2+(v-p[1])**2;if(d<bd&&rmFits(id,[u,v,p[2]],L)){bd=d;best=[u,v,p[2]];}}return best;}
 /* a picture hung on one of the two walls in front (possible while the room could turn, 25 Dec 2026) comes over to the wall opposite, to the nearest free place */
 function rmHang(id,p,L){if(p[2]<2)return p;const it=RM_IT[id],free=(o,r)=>!Object.keys(L).some(k=>RM_IT[k].wall&&L[k][2]===r&&rmOver([o,p[1],o+it.w,p[1]+it.h],[L[k][0]-1,L[k][1]-1,L[k][0]+RM_IT[k].w+1,L[k][1]+RM_IT[k].h+1]));
   for(const r of [p[2]-2,3-p[2]])for(let i=0;i<RM_N;i++)for(const o of [p[0]+i,p[0]-i])if(o>1&&o<RM_N-1-it.w&&free(o,r))return [o,p[1],r];return it.at;}
@@ -147,27 +147,27 @@ function rmHang(id,p,L){if(p[2]<2)return p;const it=RM_IT[id],free=(o,r)=>!Objec
 let rmMemo=null;
 function rmLay(){const own=RM_IDS.filter(rmHere),P=rmOf().p||{},k=JSON.stringify([own,P,xmasOn()]);if(rmMemo&&rmMemo.k===k)return rmMemo;
   const L={},M={k,L,spot:{}};own.forEach(id=>{const it=RM_IT[id],w=P[id]||it.at;
-    if(it.wall)L[id]=rmHang(id,[clamp(w[0],1,RM_N-1-it.w),clamp(w[1],25,RM_WH-2-it.h),w[2]],L);else L[id]=rmNear(id,w,L)||rmNear(id,[w[0],w[1],(w[2]+1)%4],L)||rmInside(id,w);});
+    if(it.wall)L[id]=rmHang(id,[clamp(w[0],1,RM_N-1-it.w),clamp(w[1],25,RM_HANG+20-it.h),w[2]],L);else L[id]=rmNear(id,w,L)||rmNear(id,[w[0],w[1],(w[2]+1)%4],L)||rmInside(id,w);});
   M.solid=RM_STAND.filter(id=>L[id]).map(id=>rmBody(id,L[id]));rmMemo=M;
   own.forEach(id=>{const p=L[id],it=RM_IT[id];let q;
     if(it.wall){const o=p[0]+it.w/2;q=[[o,8],[8,o],[o,RM_N-8],[RM_N-8,o]][p[2]];}
     else if(id==='desk'){const c=rmChair(p);M.spot[id]=rmXY((c[0]+c[2])/2,(c[1]+c[3])/2);return;}
     else{const [a,b]=rmDim(id,p[2]);q=[[p[0]+a/2,p[1]+b+7],[p[0]+a+7,p[1]+b/2],[p[0]+a/2,p[1]-7],[p[0]-7,p[1]+b/2]][p[2]];}
-    let best=q,bd=1e9;for(let u=6;u<RM_N-4;u+=2)for(let v=6;v<RM_N-4;v+=2){const d=(u-q[0])**2+(v-q[1])**2;if(d<bd&&!rmSolid(u,v,3)){bd=d;best=[u,v];}}M.spot[id]=rmXY(...best);});
+    let best=q,bd=1e9;for(let u=6;u<RM_N-4;u+=2)for(let v=6;v<RM_M-4;v+=2){const d=(u-q[0])**2+(v-q[1])**2;if(d<bd&&!rmSolid(u,v,3)){bd=d;best=[u,v];}}M.spot[id]=rmXY(...best);});
   return M;}
 const rmAt=id=>rmLay().L[id];
 const rmSpot=id=>rmLay().spot[id]||[RM_CX,170];
-function rmSolid(u,v,m){m=m||1;return u<4||v<4||u>RM_N-3||v>RM_N-3||rmLay().solid.some(b=>u>b[0]-m&&u<b[2]+m&&v>b[1]-m&&v<b[3]+m);}
-function rmBlocked(x,y){const [u,v]=rmUV(x,y);if(v>96&&v<RM_N+10&&Math.abs(u-RM_DU)<6)return false;return rmSolid(u,v);}
+function rmSolid(u,v,m){m=m||1;return u<4||v<4||u>RM_N-3||v>RM_M-3||rmLay().solid.some(b=>u>b[0]-m&&u<b[2]+m&&v>b[1]-m&&v<b[3]+m);}
+function rmBlocked(x,y){const [u,v]=rmUV(x,y);if(v>RM_M-36&&v<RM_M+10&&Math.abs(u-RM_DU)<6)return false;return rmSolid(u,v);}
 /* walking round the furniture: a search over the floor, then only the corners of the way */
 let rmWay=null;
-function rmGo(x,y,cb){const G=3,n=Math.floor(RM_N/G),free=[],c2=i=>[(i%n)*G+1.5,Math.floor(i/n)*G+1.5],[au,av0]=rmUV(av.x,av.y),[tu,tv]=rmUV(x,y);
-  for(let i=0;i<n*n;i++)free[i]=!rmSolid(...c2(i));
-  let s=-1,sd=1e9;for(let i=0;i<n*n;i++)if(free[i]){const [u,v]=c2(i),d=(u-au)**2+(v-av0)**2;if(d<sd){sd=d;s=i;}}
+function rmGo(x,y,cb){const G=3,n=Math.floor(RM_N/G),m=Math.floor(RM_M/G),free=[],c2=i=>[(i%n)*G+1.5,Math.floor(i/n)*G+1.5],[au,av0]=rmUV(av.x,av.y),[tu,tv]=rmUV(x,y);
+  for(let i=0;i<n*m;i++)free[i]=!rmSolid(...c2(i));
+  let s=-1,sd=1e9;for(let i=0;i<n*m;i++)if(free[i]){const [u,v]=c2(i),d=(u-au)**2+(v-av0)**2;if(d<sd){sd=d;s=i;}}
   if(s<0){av.target={x,y,onArrive:cb};return;}
-  const from=new Int32Array(n*n).fill(-2),q=[s];from[s]=-1;let best=s,bd=1e9;
+  const from=new Int32Array(n*m).fill(-2),q=[s];from[s]=-1;let best=s,bd=1e9;
   for(let h=0;h<q.length;h++){const i=q[h],a=i%n,b=Math.floor(i/n),[u,v]=c2(i),d=(u-tu)**2+(v-tv)**2;if(d<bd){bd=d;best=i;}
-    for(const [p,r] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const c=a+p,e=b+r,j=e*n+c;if(c<0||e<0||c>=n||e>=n||from[j]!==-2||!free[j]||p&&r&&(!free[b*n+c]||!free[e*n+a]))continue;from[j]=i;q.push(j);}}
+    for(const [p,r] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const c=a+p,e=b+r,j=e*n+c;if(c<0||e<0||c>=n||e>=m||from[j]!==-2||!free[j]||p&&r&&(!free[b*n+c]||!free[e*n+a]))continue;from[j]=i;q.push(j);}}
   let W=[];for(let i=best;i>=0;i=from[i])W.unshift(c2(i));
   if(bd<=9&&!rmSolid(tu,tv))W.push([tu,tv]);
   const clear=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(d/2);for(let i=1;i<m;i++)if(rmSolid(a[0]+(b[0]-a[0])*i/m,a[1]+(b[1]-a[1])*i/m,1.5))return false;return true;};
@@ -184,26 +184,26 @@ const rmLifted=id=>!!hfDrag&&hfDrag.moved&&hfDrag.id===id;
 const rmNow=id=>rmLifted(id)?(RM_IT[id].wall?hfDrag.p:[...hfDrag.p,3]):rmAt(id);
 let rmBookN=0,rmBookM=null;
 const rmTexs={},rmTexOf=(k,f)=>{if(rmTexs[k])return rmTexs[k];const n=Object.keys(rmTexs);if(n.length>40)n.slice(0,20).forEach(q=>delete rmTexs[q]);return rmTexs[k]=f();};
-const rmWallTex=(W0,sh,xm)=>rmTexOf('w'+W0.id+sh+xm,()=>{const N=RM_N,d=new Uint32Array(N*RM_WH);for(let o=0;o<N;o++){const wire=RM_WH-3-Math.round(Math.sin(Math.PI*((o%36)/36))*5);for(let z=0;z<RM_WH;z++){
+const rmWallTex=(W0,sh,xm)=>rmTexOf('w'+W0.id+sh+xm,()=>{const N=RM_N,d=new Uint32Array(N*RM_WH);for(let o=0;o<N;o++){const wire=RM_GAR-Math.round(Math.sin(Math.PI*((o%36)/36))*5);for(let z=0;z<RM_WH;z++){
   const c=xm&&z===wire?'#2f7a3a':z<2?W0.q:z<22?(o%16>=5&&o%16<15&&z>4&&z<19?W0.q:W0.p):z<24?W0.l:W0.f(o,z-24)||W0.w;d[z*N+o]=rvInt(sh?shade(c,sh):c);}}return {w:N,h:RM_WH,d};});
 const RM_DOORTEX=()=>rmTexOf('door',()=>{const d=new Uint32Array(22*50);for(let z=0;z<50;z++)for(let x=0;x<22;x++)d[z*22+x]=rvInt(x<2||x>19||z>47?'#fffdf7':x===17&&z>21&&z<25?'#f2a03a':x>4&&x<17&&(z>5&&z<22||z>27&&z<44)?(x===5||z===6||z===28?'#b97a8c':'#f4a7b9'):'#eba3bb');return {w:22,h:50,d};});
 /* the floor with everything flat on it: rug, door mat, soft shadows, the dashed place where a piece will land */
-function rmFloorTex(F0,L){const N=RM_N,base=rmTexOf('f'+F0.id,()=>{const d=new Uint32Array(N*N);for(let v=0;v<N;v++)for(let u=0;u<N;u++)d[v*N+u]=rvInt(F0.f(u,v));return {d};}).d,d=base.slice(),id=new Uint8Array(N*N);
-  const set=(u,v,c)=>{if(u>=0&&v>=0&&u<N&&v<N)d[v*N+u]=c;},rug=rmNow('rug');
-  if(L.rug&&!(rmLifted('rug')&&binEl.classList.contains('hot'))){const C=RM_COL[rmColKey('rug')].map(rvInt),[du,dv]=rmDim('rug',rug[2]),k=rmKey('rug');for(let v=0;v<dv;v++)for(let u=0;u<du;u++){const q=Math.min(u,v,du-1-u,dv-1-v),x=rug[0]+u,y=rug[1]+v;if(x<N&&y<N){set(x,y,q<2?C[1]:q<6?C[2]:q<8?C[3]:C[2]);id[y*N+x]=k;}}}
-  for(let v=0;v<14;v++)for(let u=0;u<14;u++)set(RM_DU-7+u,N-17+v,rvInt(Math.min(u,v,13-u,13-v)<2?'#b97a8c':'#f4a7b9'));
+function rmFloorTex(F0,L){const N=RM_N,M=RM_M,base=rmTexOf('f'+F0.id,()=>{const d=new Uint32Array(N*M);for(let v=0;v<M;v++)for(let u=0;u<N;u++)d[v*N+u]=rvInt(F0.f(u,v));return {d};}).d,d=base.slice(),id=new Uint8Array(N*M);
+  const set=(u,v,c)=>{if(u>=0&&v>=0&&u<N&&v<M)d[v*N+u]=c;},rug=rmNow('rug');
+  if(L.rug&&!(rmLifted('rug')&&binEl.classList.contains('hot'))){const C=RM_COL[rmColKey('rug')].map(rvInt),[du,dv]=rmDim('rug',rug[2]),k=rmKey('rug');for(let v=0;v<dv;v++)for(let u=0;u<du;u++){const q=Math.min(u,v,du-1-u,dv-1-v),x=rug[0]+u,y=rug[1]+v;if(x<N&&y<M){set(x,y,q<2?C[1]:q<6?C[2]:q<8?C[3]:C[2]);id[y*N+x]=k;}}}
+  for(let v=0;v<14;v++)for(let u=0;u<14;u++)set(RM_DU-7+u,M-17+v,rvInt(Math.min(u,v,13-u,13-v)<2?'#b97a8c':'#f4a7b9'));
   const land=hfDrag&&hfDrag.moved&&hfDrag.id&&!RM_IT[hfDrag.id].wall&&hfDrag.id!=='rug'&&!binEl.classList.contains('hot')?rmNear(hfDrag.id,hfDrag.p,L):null,g1=rvInt('#8fd17c'),g2=rvInt('#4f9e43');
-  if(land)rmFeet(hfDrag.id,land).forEach(f=>{for(let v=f[1];v<f[3];v++)for(let u=f[0];u<f[2];u++){const a=u-f[0],b=v-f[1],eu=a<2||u>=f[2]-2,ev=b<2||v>=f[3]-2;if(u<N&&v<N)d[v*N+u]=ev&&a%8<5||eu&&b%8<5?g2:rvMix(d[v*N+u],g1,.4);}});
-  const dark=rvInt('#2a2430'),hit=new Uint8Array(N*N);RM_STAND.forEach(k=>{if(L[k]&&!rmLifted(k))rmFeet(k,L[k]).forEach(f=>{for(let v=Math.max(0,f[1]-1);v<Math.min(N,f[3]+2);v++)for(let u=Math.max(0,f[0]-1);u<Math.min(N,f[2]+2);u++)hit[v*N+u]=1;});});
-  for(let i=0;i<N*N;i++)if(hit[i])d[i]=rvMix(d[i],dark,.16);
-  return {w:N,h:N,d,id};}
+  if(land)rmFeet(hfDrag.id,land).forEach(f=>{for(let v=f[1];v<f[3];v++)for(let u=f[0];u<f[2];u++){const a=u-f[0],b=v-f[1],eu=a<2||u>=f[2]-2,ev=b<2||v>=f[3]-2;if(u<N&&v<M)d[v*N+u]=ev&&a%8<5||eu&&b%8<5?g2:rvMix(d[v*N+u],g1,.4);}});
+  const dark=rvInt('#2a2430'),hit=new Uint8Array(N*M);RM_STAND.forEach(k=>{if(L[k]&&!rmLifted(k))rmFeet(k,L[k]).forEach(f=>{for(let v=Math.max(0,f[1]-1);v<Math.min(M,f[3]+2);v++)for(let u=Math.max(0,f[0]-1);u<Math.min(N,f[2]+2);u++)hit[v*N+u]=1;});});
+  for(let i=0;i<N*M;i++)if(hit[i])d[i]=rvMix(d[i],dark,.16);
+  return {w:N,h:M,d,id};}
 /* a flat picture on wall r, from o along it and z up */
-const rmOnWall=(id,r,o,z,w,h,t,b)=>({O:[[o,0,z],[0,o,z],[o,RM_N,z],[RM_N,o,z]][r],A:r%2?[0,w,0]:[w,0,0],B:[0,0,h],n:RM_FACE[r],t,id,b:b||.6,w0:r});
+const rmOnWall=(id,r,o,z,w,h,t,b)=>({O:[[o,0,z],[0,o,z],[o,RM_M,z],[RM_N,o,z]][r],A:r%2?[0,w,0]:[w,0,0],B:[0,0,h],n:RM_FACE[r],t,id,b:b||.6,w0:r});
 const rmFlatTex=(cv,r)=>rvTex(cv,r===1||r===2);   /* seen from inside, two of the walls run the other way */
-function rmShell(F,W0,F0,L){const N=RM_N,H0=RM_WH,e=W0.e,E=[shade(e,-.06),shade(e,.1),shade(e,.34)],xm=xmasOn();
-  rmBox(F,0,-3,-3,-6,N+6,N+6,6,[shade(e,-.1),shade(e,.06),shade(e,.28)]);rmBox(F,0,RM_DU-9,N+3,-6,18,9,3,[shade(e,-.1),shade(e,.06),shade(e,.34)]);   /* the step outside the door */
-  F.push({O:[0,0,0],A:[N,0,0],B:[0,N,0],n:[0,0,1],b:.05,t:rmFloorTex(F0,L)});
-  [[-3,-3,N+6,3],[-3,-3,3,N+6],[-3,N,N+6,3],[N,-3,3,N+6]].forEach(([u,v,du,dv],r)=>{rmBox(F,0,u,v,0,du,dv,H0,E,{w0:r});F.push(rmOnWall(0,r,0,0,N,H0,rmWallTex(W0,[0,-.07,-.03,-.1][r],xm),.3));});
+function rmShell(F,W0,F0,L){const N=RM_N,M=RM_M,H0=RM_WH,e=W0.e,E=[shade(e,-.06),shade(e,.1),shade(e,.34)],xm=xmasOn();
+  rmBox(F,0,-3,-3,-6,N+6,M+6,6,[shade(e,-.1),shade(e,.06),shade(e,.28)]);rmBox(F,0,RM_DU-9,M+3,-6,18,9,3,[shade(e,-.1),shade(e,.06),shade(e,.34)]);   /* the step outside the door */
+  F.push({O:[0,0,0],A:[N,0,0],B:[0,M,0],n:[0,0,1],b:.05,t:rmFloorTex(F0,L)});
+  [[-3,-3,N+6,3],[-3,-3,3,M+6],[-3,M,N+6,3],[N,-3,3,M+6]].forEach(([u,v,du,dv],r)=>{rmBox(F,0,u,v,0,du,dv,H0,E,{w0:r});F.push(rmOnWall(0,r,0,0,r%2?M:N,H0,rmWallTex(W0,[0,-.07,-.03,-.1][r],xm),.3));});
   F.push(rmOnWall(0,2,RM_DU-11,0,22,50,RM_DOORTEX(),.5));}
 function rmFaces(F,id,p,extra){const it=RM_IT[id]||{w:12,d:12};RM_DRAW[id](rmPen(F,rmKey(id),p,it.w,it.d),id==='stool'?RM_COL[rmColKey('desk')==='pink'?'sun':'pink']:RM_COL[rmColKey(id)],extra);}
 function rmLine(id){const k=rmColKey(id==='stool'?'desk':id);return k==='night'&&id!=='bed'&&id!=='stool'?'#7a90c2':k==='walnut'?'#2a2430':'#8a5a36';}
@@ -230,14 +230,14 @@ function rmHit(lx,ly){rmScene();const x=Math.floor(lx-RV_X),y=Math.floor(ly-RV_Y
 function rmBoxOf(id){rmScene();const b=rmView.boxes[rmKey(id)];return b?[b[0]+RV_X,b[1]+RV_Y,b[2]+1+RV_X,b[3]+1+RV_Y]:[0,0,0,0];}
 const rmHobj=id=>HOBJ.find(o=>o.pc===id&&(!o.own||!visiting));
 function rmHov(){const id=rmHit(hovMX/S-RX,hovMY/S-RY),o=id&&rmHobj(id);return o&&!rmBarOn?[o]:[];}
-function rmOut(){rmGo(...rmXY(RM_DU,RM_N-7),()=>{const [x,y]=rmXY(RM_DU,RM_N+6);av.target={x,y};});}
+function rmOut(){rmGo(...rmXY(RM_DU,RM_M-7),()=>{const [x,y]=rmXY(RM_DU,RM_M+6);av.target={x,y};});}
 /* a tap on something that stands upright on (x, y): the same distance from it as in the usual view */
 const rmBy=(lx,ly,q)=>{const [a,b]=rmEye(q.x,q.y);return [lx-a+q.x,ly-b+q.y];};
 function rmPointer(lx,ly){const id=rmHit(lx,ly),w=rmView.sees(2)&&rmView.wall(2,lx,ly),[u,v]=rmView.floor(lx,ly);
   if(rmBarOn){if(id){rmSelect(id);return;}if(rmHeld){rmHeld=false;return;}}
   if(bowlAt(...rmBy(lx,ly,BOWL))){rmGo(BOWL.x-10,BOWL.y+2,fillBowl);return;}
   if(shibaAt(...rmBy(lx,ly,shiba))){rmGo(shiba.x+(av.x<shiba.x?-14:14),shiba.y+1,petShiba);return;}
-  if(!id&&(v>RM_N-18&&v<RM_N+15&&Math.abs(u-RM_DU)<10||w&&Math.abs(w[0]-RM_DU)<11&&w[1]>0&&w[1]<50)){rmOut();return;}
+  if(!id&&(v>RM_M-18&&v<RM_M+15&&Math.abs(u-RM_DU)<10||w&&Math.abs(w[0]-RM_DU)<11&&w[1]>0&&w[1]<50)){rmOut();return;}
   const o=id&&rmHobj(id);
   if(!visiting&&deskSit&&id==='desk'){if(foRun())openFocus();else openDash();return;}   /* already sitting: the card, and you stay seated */
   if(o){rmGo(o.x,o.y,o.act);return;}
@@ -284,7 +284,7 @@ function rmAlive(t){const {L}=rmLay(),hot=binEl.classList.contains('hot'),up=id=
   if(up('pin')){const p=rmNow('pin'),cv=rmPinFlat(t);rmLive(rmOnWall(rmKey('pin'),p[2],p[0]-1,p[1]-1,cv.width,cv.height,rmFlatTex(cv,p[2]),.8));}
   const dot=(r,o,z,w,h,c)=>{const f=rmOnWall(0,r,o,z,w,h,null,.9);delete f.t;f.c=c;rmLive(f);};
   if(up('win')&&winterOn()){const p=rmNow('win');for(let i=0;i<7;i++){const o=8+(i*7+Math.floor(t*2+i))%24,z=32-(Math.floor(t*7)+i*5)%22;if(o!==19&&o!==20&&z!==19&&z!==20)dot(p[2],p[0]+o,p[1]+z,1,1,'#ffffff');}}
-  if(xmasOn()){for(let r=0;r<4;r++)for(let o=4;o<RM_N;o+=9){const i=Math.floor(o/9)+r*3;dot(r,o,RM_WH-6-Math.round(Math.sin(Math.PI*((o%36)/36))*5),2,2,(Math.floor(t*2)+i)%3?XL[i%XL.length]:shade(XL[i%XL.length],-.4));}
+  if(xmasOn()){for(let r=0;r<4;r++)for(let o=4;o<RM_N;o+=9){const i=Math.floor(o/9)+r*3;dot(r,o,RM_GAR-3-Math.round(Math.sin(Math.PI*((o%36)/36))*5),2,2,(Math.floor(t*2)+i)%3?XL[i%XL.length]:shade(XL[i%XL.length],-.4));}
     if(up('plant'))rmLive(Object.assign(rmTreeBill(t,rmNow('plant')),{b:8.2}));}}
 function rmBackdrop(nt){const c=mix('#c9a6e8','#221a42',nt);R(0,0,W,H,c);
   if(nt>.4){const r=rng(5);for(let i=0;i<Math.round(W*H/3600);i++)R(Math.floor(r()*W),Math.floor(r()*H),1,1,i%4?'#8fa0d6':'#ffffff');return;}
@@ -324,9 +324,9 @@ function rmDragTo(d,e){const lx=e.clientX/S-RX,ly=e.clientY/S-RY,it=RM_IT[d.id];
     const [r,o,z]=best,same=r===d.p[2],q=[Math.round(clamp(o-(same?d.go:it.w/2),2,RM_N-2-it.w)),Math.round(clamp(z-d.gz,26,RM_WH-4-it.h)),r],{L}=rmLay(),box=[q[0],q[1],q[0]+it.w,q[1]+it.h];
     if(r===2&&rmOver(box,[RM_DU-12,0,RM_DU+12,51]))return;
     if(!RM_IDS.some(k=>k!==d.id&&RM_IT[k].wall&&L[k]&&L[k][2]===r&&rmOver(box,[L[k][0]-1,L[k][1]-1,L[k][0]+RM_IT[k].w+1,L[k][1]+RM_IT[k].h+1])))d.p=q;return;}
-  const [x,y]=rmView.dirIn((e.clientX-d.cx)/S,(e.clientY-d.cy)/S),u=clamp(d.m[0]+x,0,RM_N),v=clamp(d.m[1]+y,0,RM_N);let r=d.p[2];
-  if(it.w!==it.d&&d.id!=='rug'){const h=Math.min(it.w,it.d)/2,far=[v-h,u-h,RM_N-v-h,RM_N-u-h],k=far.indexOf(Math.min(...far));if(far[k]<7&&k<2)r=k;}   /* only the two walls you see */
-  const [a,b]=rmDim(d.id,r);d.p=rmInside(d.id,[u-a/2,v-b/2,r]);[[0,a],[1,b]].forEach(([i,w])=>{if(d.p[i]<5)d.p[i]=1;if(d.p[i]>RM_N-5-w)d.p[i]=RM_N-1-w;});}
+  const [x,y]=rmView.dirIn((e.clientX-d.cx)/S,(e.clientY-d.cy)/S),u=clamp(d.m[0]+x,0,RM_N),v=clamp(d.m[1]+y,0,RM_M);let r=d.p[2];
+  if(it.w!==it.d&&d.id!=='rug'){const h=Math.min(it.w,it.d)/2,far=[v-h,u-h,RM_M-v-h,RM_N-u-h],k=far.indexOf(Math.min(...far));if(far[k]<7&&k<2)r=k;}   /* only the two walls you see */
+  const [a,b]=rmDim(d.id,r);d.p=rmInside(d.id,[u-a/2,v-b/2,r]);[[0,a],[1,b]].forEach(([i,w])=>{if(d.p[i]<5)d.p[i]=1;const E=i?RM_M:RM_N;if(d.p[i]>E-5-w)d.p[i]=E-1-w;});}
 cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
   if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(!d.id)return;d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}
   if(!d.id)return;
@@ -341,7 +341,7 @@ cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)r
 cvs.addEventListener('pointercancel',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;binShow(false);});
 function rmStow(id){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;saveWallet();try{Sfx.stow();}catch(er){}binStore(id);if(rmSel===id){rmSel='bed';rmHeld=false;}if(rmBarOn)rmPaint();}
 function rmPut(id,p){const w=wallet();w.rm=w.rm||{z:1};w.rm.p=w.rm.p||{};w.rm.p[id]=p;saveWallet();
-  if(rmBlocked(av.x,av.y)){const [u,v]=rmUV(av.x,av.y);let b=null,bd=1e9;for(let a=6;a<RM_N-4;a+=2)for(let c=6;c<RM_N-4;c+=2){const d=(a-u)**2+(c-v)**2;if(d<bd&&!rmSolid(a,c,2)){bd=d;b=[a,c];}}if(b)[av.x,av.y]=rmXY(...b);}}   /* never stuck inside it */
+  if(rmBlocked(av.x,av.y)){const [u,v]=rmUV(av.x,av.y);let b=null,bd=1e9;for(let a=6;a<RM_N-4;a+=2)for(let c=6;c<RM_M-4;c+=2){const d=(a-u)**2+(c-v)**2;if(d<bd&&!rmSolid(a,c,2)){bd=d;b=[a,c];}}if(b)[av.x,av.y]=rmXY(...b);}}   /* never stuck inside it */
 
 /* ---------- the bar: Walls, Floor, Things, Colours ---------- */
 let rmBarOn=false,rmTab='Walls',rmSel='bed',rmHeld=true;   /* rmHeld: the picked piece shows its rim and its buttons */

@@ -42,11 +42,11 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 
   av.swim=false;av.jump=null;
   scene='house'; hroom=0; kSeat=null; roomOrigin(); try{Sfx.door();}catch(e){}
-  [av.x,av.y]=rmXY(RM_DU,RM_N-7); av.back=true; av.target=null; av.water=0; deskSit=false;
+  [av.x,av.y]=rmXY(RM_DU,RM_M-7); av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
-  [cat.x,cat.y]=rmXY(RM_DU+4,RM_N-18);
-  [shiba.x,shiba.y]=rmXY(RM_DU-11,RM_N-12);shiba.mode='walk';[shiba.tx,shiba.ty]=rmXY(RM_DU-22,RM_N-14);shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
+  [cat.x,cat.y]=rmXY(RM_DU+4,RM_M-18);
+  [shiba.x,shiba.y]=rmXY(RM_DU-11,RM_M-12);shiba.mode='walk';[shiba.tx,shiba.ty]=rmXY(RM_DU-22,RM_M-14);shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
 }
 function exitHouse(){
   scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
@@ -76,10 +76,10 @@ function houseUpdate(dt,t){
   if(hroom===4){forestUpdate(dt,t);return;}
   if(hroom===5){cafeUpdate(dt,t);return;}
   if(hroom===6){barnUpdate(dt,t);return;}
-  const [avU,avV]=rmUV(av.x,av.y);if(avV>RM_N+2){exitHouse();return;}   /* over the door mat and down the step */
+  const [avU,avV]=rmUV(av.x,av.y);if(avV>RM_M+2){exitHouse();return;}   /* over the door mat and down the step */
   deskSpot();
   houseNear=null; let bd=1e9;
-  const door=avV>90&&Math.abs(avU-RM_DU)<11;
+  const door=avV>RM_M-42&&Math.abs(avU-RM_DU)<11;
   if(!door)for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.pc==='pin'?14:22)&&d<bd){bd=d;houseNear=o;}}
   if(rmBarOn)setPrompt(null);
   else if(houseNear) setPrompt(houseNear.label,'E');
