@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Duck Dive noch einmal neu, wie das Vorbild wirklich spielt (noch nicht live)
+- Sisi: "I think pool game is better designed in panfu, pls redo". Diesmal das Original angesehen (Bild und Spielablauf), statt nach Beschreibungen zu bauen. Übernommen ist die Idee, nicht die Kunst.
+- Neu: nah dran, riesiger bemalter Turm am linken Rand, Figur von der Seite auf einem großen Trampolin, jeder Sprung etwas höher, das Bild fliegt mit in den Himmel und mit der Ente hinunter ins Becken. Berge, Wald, Umkleide. Turm 230 statt 150 hoch.
+- Gelernt: bei einem Vorbild zuerst echte Bilder suchen.
+
 ## 26 Dec 2026: Duck Dive neu, im eigenen Fenster (live)
 - Sisi: "als separate Mini Game Fenster", "mehr wie Panfu Spiel", "Sprungbrett statt Blume", dann "redesigned das Spiel, dass es nicer aussieht und mehr Spaß macht". Trampolin auf einer Wolke, Pfeile an den Sprungturm, die Ente klettert daran hoch, das Bild fährt mit. Ballon, Pfeile in der Blase, Schaum; Absprung vom Brett, Saltos per Tipp, Noten von Katze, Huhn und Hase. Jeder Turm ist höher, hat eine andere Farbe und Tageszeit.
 - Sisi: "ich komme nicht auf das Entenspiel". In der Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall.
