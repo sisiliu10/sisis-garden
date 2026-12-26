@@ -1,4 +1,4 @@
-/*64c38c5205*/
+/*129cb12953*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -132,7 +132,6 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
 alpTools.hidden=true;
 if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}
-if(scene==='garden'&&dvDown(e)){travelTouch=null;return;}
 const flung=scrollStop();
 if(scene==='house'&&hfDragDown(e))return;
 if(scene==='house'&&hroom===4){

@@ -255,6 +255,7 @@ function gardenDown(e){
   if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* already on the way to the jetty */
     tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
+  if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* the pool's duck: Duck Dive, also from a seat or the tractor (10-dive.js) */
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
     if(fldHold(lx0,ly0))return;
     if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
@@ -276,7 +277,6 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(!moving&&!peerAt(lx,ly)&&dvTap(lx,ly))return;   /* the pool's duck: Duck Dive (10-dive.js) */
   if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */

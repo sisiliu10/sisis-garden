@@ -1,4 +1,4 @@
-/*3afe1843d6*/
+/*7d81ec230d*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -55,7 +55,7 @@ flBtnTick();rmTick();
 const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);
 frameT=t;
 
-bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick(); updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
 uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
 requestAnimationFrame(frame);
 }
@@ -325,7 +325,7 @@ g.restore();
 drawAtmosphere(t);
 rdGlowDraw();
 if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
-g.save();g.translate(VX,OY-camR);loveHearts();dvMarkDraw();g.restore();
+g.save();g.translate(VX,OY-camR);loveHearts();g.restore();
 placeTags(livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)).map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
@@ -507,10 +507,10 @@ r(23,3,6,1,'#8a5a36');r(25,2,2,1,'#dab78c');
 
 
 
-const MX_CLOSE={coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+const MX_CLOSE={dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
 wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 
-const MX_NOTAP=new Set(['arcM','coM','quizM','c4M','creator','eggM']);
+const MX_NOTAP=new Set(['dvM','arcM','coM','quizM','c4M','creator','eggM']);
 function mxCan(m){return !(m.id==='creator'&&!(home&&home.created));}
 function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
 if(m.classList.contains('pgm')&&m._close)return m._close();

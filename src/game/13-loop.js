@@ -55,7 +55,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -325,7 +325,7 @@ function render(t){
   drawAtmosphere(t);
   rdGlowDraw();   /* moon mushrooms shine through the night (10-ride.js) */
   if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
-  g.save();g.translate(VX,OY-camR);loveHearts();dvMarkDraw();g.restore();   /* a hug, a kiss (10-love.js) */   /* action bubbles stay bright at night, like UI */
+  g.save();g.translate(VX,OY-camR);loveHearts();g.restore();   /* a hug, a kiss (10-love.js) */   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)).map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
@@ -507,10 +507,10 @@ function drawMirror(c,t){
 
 /* ================= every view can be left the same way: a × in its top-right corner, Escape, a tap beside it ================= */
 // each view closes through its own function, so games end cleanly and the desk lets you get up
-const MX_CLOSE={coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+const MX_CLOSE={dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
   wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 // games: a tap next to the board would end them by accident, so there only the × and Escape close
-const MX_NOTAP=new Set(['arcM','coM','quizM','c4M','creator','eggM']);
+const MX_NOTAP=new Set(['dvM','arcM','coM','quizM','c4M','creator','eggM']);
 function mxCan(m){return !(m.id==='creator'&&!(home&&home.created));}   // the very first avatar has to be made
 function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
   if(m.classList.contains('pgm')&&m._close)return m._close();

@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",532],["03-cottage.js",1349],["03-roomview.js",1907],["03-room.js",1969],["03-kitchen.js",2385],["03-arcart.js",2575],["03-arcroom.js",2589],["03-treehouse.js",2776],["03-forest-ground.js",2916],["03-forest.js",3011],["03-cafe.js",3953],["03-cafe-art.js",5432],["03-cafe-yard.js",5933],["03-focus.js",6220],["04-quiz.js",6471],["04-quiz-art.js",7110],["04-games.js",7203],["04-party.js",7404],["04-hang.js",7526],["04-hang-art.js",7683],["04-slf.js",7835],["04-doodles.js",7936],["04-draw.js",8046],["05-live.js",8358],["06-ui.js",8469],["07-world.js",8740],["07-worldmap.js",9056],["07-thought.js",9322],["07-thought2.js",9841],["07-voyage.js",10190],["07-group.js",10236],["08-garden.js",10411],["08-friendbook.js",11107],["08-ideas.js",11377],["09-cuelume.js",11463],["09-sound.js",13515],["10-play.js",13856],["10-love.js",14541],["10-fish.js",14616],["10-leap.js",15040],["10-dogsheet.js",15126],["10-shiba.js",15128],["10-coins.js",15187],["10-catart.js",16025],["10-paths.js",16171],["10-dig.js",16397],["10-potion.js",16479],["10-car.js",16751],["10-toys.js",17123],["10-zoo.js",17303],["10-whimsy.js",17714],["10-veg.js",18079],["10-field.js",19221],["10-gift.js",19347],["10-hearts.js",19392],["10-letter.js",19458],["10-postbird.js",19635],["10-travel.js",19743],["10-flora.js",19948],["10-lawn.js",20158],["10-alpaca.js",20306],["10-pets-art.js",20592],["10-pets.js",20603],["10-ride.js",20736],["03-barn.js",20908],["10-folk.js",21122],["10-town.js",21163],["10-serve.js",21302],["10-dive.js",21588],["10-burger.js",21787],["10-house.js",23284],["10-style.js",23606],["10-safari.js",25200],["10-cave.js",25495],["10-smith.js",25737],["10-arcade.js",25877],["10-bee.js",26066],["10-bee2.js",26271],["10-rain.js",26406],["10-crush.js",26556],["10-twofold.js",26842],["10-claw.js",27145],["10-booth.js",27347],["10-coop.js",27495],["10-egg.js",28064],["10-hive.js",28176],["11-sfx.js",28438],["12-compost-chat.js",28739],["12-chatview.js",28903],["12-safety.js",28970],["12-pinboard.js",29060],["12-records.js",29139],["12-polish.js",29183],["12-likes.js",29355],["12-levels.js",29405],["12-juice.js",29537],["12-portal.js",29758],["12-where.js",29847],["12-bars.js",29911],["12-first.js",29930],["13-loop.js",30054]],"gl":3,"b":2851};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",532],["03-cottage.js",1349],["03-roomview.js",1907],["03-room.js",1969],["03-kitchen.js",2385],["03-arcart.js",2575],["03-arcroom.js",2589],["03-treehouse.js",2776],["03-forest-ground.js",2916],["03-forest.js",3011],["03-cafe.js",3953],["03-cafe-art.js",5432],["03-cafe-yard.js",5933],["03-focus.js",6220],["04-quiz.js",6471],["04-quiz-art.js",7110],["04-games.js",7203],["04-party.js",7404],["04-hang.js",7526],["04-hang-art.js",7683],["04-slf.js",7835],["04-doodles.js",7936],["04-draw.js",8046],["05-live.js",8358],["06-ui.js",8469],["07-world.js",8740],["07-worldmap.js",9056],["07-thought.js",9322],["07-thought2.js",9841],["07-voyage.js",10190],["07-group.js",10236],["08-garden.js",10411],["08-friendbook.js",11107],["08-ideas.js",11377],["09-cuelume.js",11463],["09-sound.js",13515],["10-play.js",13856],["10-love.js",14541],["10-fish.js",14616],["10-leap.js",15040],["10-dogsheet.js",15126],["10-shiba.js",15128],["10-coins.js",15187],["10-catart.js",16025],["10-paths.js",16171],["10-dig.js",16397],["10-potion.js",16479],["10-car.js",16751],["10-toys.js",17123],["10-zoo.js",17303],["10-whimsy.js",17714],["10-veg.js",18079],["10-field.js",19221],["10-gift.js",19347],["10-hearts.js",19392],["10-letter.js",19458],["10-postbird.js",19635],["10-travel.js",19743],["10-flora.js",19947],["10-lawn.js",20157],["10-alpaca.js",20305],["10-pets-art.js",20591],["10-pets.js",20602],["10-ride.js",20735],["03-barn.js",20907],["10-folk.js",21121],["10-town.js",21162],["10-serve.js",21301],["10-dive.js",21587],["10-burger.js",21887],["10-house.js",23384],["10-style.js",23706],["10-safari.js",25300],["10-cave.js",25595],["10-smith.js",25837],["10-arcade.js",25977],["10-bee.js",26166],["10-bee2.js",26371],["10-rain.js",26506],["10-crush.js",26656],["10-twofold.js",26942],["10-claw.js",27245],["10-booth.js",27447],["10-coop.js",27595],["10-egg.js",28164],["10-hive.js",28276],["11-sfx.js",28538],["12-compost-chat.js",28839],["12-chatview.js",29003],["12-safety.js",29070],["12-pinboard.js",29160],["12-records.js",29239],["12-polish.js",29283],["12-likes.js",29455],["12-levels.js",29505],["12-juice.js",29637],["12-portal.js",29858],["12-where.js",29947],["12-bars.js",30011],["12-first.js",30030],["13-loop.js",30154]],"gl":3,"b":2868};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798277358',
+release: 'garden@1798279985',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798277358'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798279985'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798277358" as="script">
+<link rel="preload" href="config.js?v=1798279985" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2425,11 +2425,19 @@ body.chatKb #chatWin .cwl{padding:0;overflow:visible}
 body.chatKb #chatWin .cm{max-width:100%;padding:3px 8px 4px}
 
 
-body.dvplay :is(#barT,#barB,.chatbar,#chatWin,.hud,#title,#whEdge,.frtip){display:none!important}
-#dvBar{position:fixed;z-index:6;bottom:calc(var(--sab,0px) + 26px);image-rendering:pixelated;pointer-events:none}
-#dvX{position:fixed;z-index:6;top:calc(var(--sat,0px) + 8px);right:8px;padding:8px;background:none;border:0;box-shadow:none;cursor:pointer;line-height:0}
-#dvX canvas{image-rendering:pixelated;display:block}
-#dvBar[hidden],#dvX[hidden]{display:none}
+#dvM{padding:0!important;background:#5c9a3c;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dvM .cop{position:relative;width:100%;height:100%;overflow:hidden;color:#2a2430;touch-action:none}
+#dvCv{position:absolute;left:0;top:0;max-width:none;image-rendering:pixelated;touch-action:none}
+#dvM .arctop{position:absolute;inset:calc(var(--sat,0px) + 10px) 12px auto;margin:0;z-index:3;display:flex;justify-content:flex-end;pointer-events:none}
+#dvM .arcx{pointer-events:auto;width:44px!important;height:44px;padding:0!important;font-size:34px;line-height:1;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);text-decoration:none;background:#f6ead2!important;color:#2a2430!important;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#dvM .arct,#dvM .dvpts{text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;line-height:1;color:#ffd23f;pointer-events:none;text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 7px #2a2430}
+#dvM .arct{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 64px);font-size:clamp(46px,14vw,84px);letter-spacing:1px}
+#dvM .dvpts{font-size:72px}
+.dvend{position:absolute;left:0;right:0;top:34vh;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;pointer-events:none}
+.dvend .arcgo{pointer-events:auto;width:180px;margin:0;font-size:24px;font-weight:700;background:#ffd23f!important;color:#2a2430!important}
+#dvBar{position:absolute;left:0;right:0;margin:0 auto;z-index:1;image-rendering:pixelated;pointer-events:none}
+#dvM [hidden]{display:none!important}
+body:has(#dvM.show) .coinpop{display:none}   
 
 
 html #vegM:has(.vgtray){align-items:flex-end;background:none;padding:0 8px calc(max(var(--sab,0px),env(safe-area-inset-bottom)) + 10px);pointer-events:none}
@@ -2488,7 +2496,7 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 /* the game comes in parts, one per file of src/game (build.py), each kept by the browser until its content changes: after an
    update only the changed parts are downloaded (25 Dec 2026). A part starts with its own mark; the wrong mark means the
    site is being updated right now: ask again. After six tries take what is there, it is better than no garden. */
-window.__game=(()=>{const L=[["01-core.js","d6d6924562"],["02-draw.js","2bcc36fc26"],["03-cottage.js","0cef4e6d37"],["03-roomview.js","9712c027b4"],["03-room.js","09c67ec94b"],["03-kitchen.js","54bcd8b4a4"],["03-arcart.js","49e2e44620"],["03-arcroom.js","582c648ab7"],["03-treehouse.js","382004e7c4"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","f15588f14d"],["03-cafe.js","3cc2caec97"],["03-cafe-art.js","3e80ad1541"],["03-cafe-yard.js","5fa52b2ed1"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","ad9c83782f"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","276e539605"],["06-ui.js","d2fb7c86e0"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","564fe2e643"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","1c925b8ef6"],["08-friendbook.js","80e70d6ee1"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","0aeea4e768"],["10-love.js","f1551b6a8f"],["10-fish.js","81575a2208"],["10-leap.js","2fbaa80e2f"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","44110e7992"],["10-coins.js","1a5010f668"],["10-catart.js","4746e03e2d"],["10-paths.js","178db8d874"],["10-dig.js","36ea1c7a1a"],["10-potion.js","66adff2ee5"],["10-car.js","d37f55d3b4"],["10-toys.js","bc0cb4e8e6"],["10-zoo.js","0d5fc43701"],["10-whimsy.js","bd8ab7fcb6"],["10-veg.js","711f162e09"],["10-field.js","959ce98070"],["10-gift.js","1062358aff"],["10-hearts.js","352b4543a4"],["10-letter.js","2cc3a5e7ad"],["10-postbird.js","82b1c76fcb"],["10-travel.js","64c38c5205"],["10-flora.js","3418b31228"],["10-lawn.js","6481604e9a"],["10-alpaca.js","92e4e39135"],["10-pets-art.js","ed669b320a"],["10-pets.js","6f5d557cdc"],["10-ride.js","3578c39ce7"],["03-barn.js","440c480c39"],["10-folk.js","f1548420bb"],["10-town.js","9e8e734ba2"],["10-serve.js","086827b149"],["10-dive.js","f2da539cee"],["10-burger.js","8a963fbc98"],["10-house.js","a0c115f1a8"],["10-style.js","0d1dd8a74f"],["10-safari.js","b254baf1bf"],["10-cave.js","71bab72033"],["10-smith.js","ab9d83895a"],["10-arcade.js","319698f98d"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","376737d378"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","07aebfc7d3"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","badab3b9d8"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","f8ce5ef793"],["12-likes.js","1f795d806a"],["12-levels.js","3d7eef3b03"],["12-juice.js","0f0c0780ce"],["12-portal.js","b259ac585c"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-first.js","54d29efe0a"],["13-loop.js","3afe1843d6"]];
+window.__game=(()=>{const L=[["01-core.js","d6d6924562"],["02-draw.js","198d04388e"],["03-cottage.js","0cef4e6d37"],["03-roomview.js","9712c027b4"],["03-room.js","09c67ec94b"],["03-kitchen.js","54bcd8b4a4"],["03-arcart.js","49e2e44620"],["03-arcroom.js","582c648ab7"],["03-treehouse.js","382004e7c4"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","f15588f14d"],["03-cafe.js","3cc2caec97"],["03-cafe-art.js","3e80ad1541"],["03-cafe-yard.js","5fa52b2ed1"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","ad9c83782f"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","276e539605"],["06-ui.js","d2fb7c86e0"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","564fe2e643"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","478095c8ca"],["08-friendbook.js","80e70d6ee1"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","0aeea4e768"],["10-love.js","f1551b6a8f"],["10-fish.js","81575a2208"],["10-leap.js","2fbaa80e2f"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","44110e7992"],["10-coins.js","abc95eb1c6"],["10-catart.js","4746e03e2d"],["10-paths.js","178db8d874"],["10-dig.js","36ea1c7a1a"],["10-potion.js","66adff2ee5"],["10-car.js","d37f55d3b4"],["10-toys.js","bc0cb4e8e6"],["10-zoo.js","0d5fc43701"],["10-whimsy.js","bd8ab7fcb6"],["10-veg.js","31df675ced"],["10-field.js","959ce98070"],["10-gift.js","1062358aff"],["10-hearts.js","352b4543a4"],["10-letter.js","2cc3a5e7ad"],["10-postbird.js","82b1c76fcb"],["10-travel.js","129cb12953"],["10-flora.js","3418b31228"],["10-lawn.js","6481604e9a"],["10-alpaca.js","92e4e39135"],["10-pets-art.js","ed669b320a"],["10-pets.js","6f5d557cdc"],["10-ride.js","3578c39ce7"],["03-barn.js","440c480c39"],["10-folk.js","f1548420bb"],["10-town.js","9e8e734ba2"],["10-serve.js","086827b149"],["10-dive.js","566df48daf"],["10-burger.js","8a963fbc98"],["10-house.js","a0c115f1a8"],["10-style.js","0d1dd8a74f"],["10-safari.js","b254baf1bf"],["10-cave.js","71bab72033"],["10-smith.js","ab9d83895a"],["10-arcade.js","319698f98d"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","376737d378"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","07aebfc7d3"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","badab3b9d8"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","f8ce5ef793"],["12-likes.js","1f795d806a"],["12-levels.js","3d7eef3b03"],["12-juice.js","0f0c0780ce"],["12-portal.js","b259ac585c"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-first.js","54d29efe0a"],["13-loop.js","7d81ec230d"]];
   const get=async([f,h])=>{let old=null;
     for(let n=0;n<6;n++){
       if(n)await new Promise(r=>setTimeout(r,500*n));
@@ -2643,6 +2651,15 @@ window.__game=(()=>{const L=[["01-core.js","d6d6924562"],["02-draw.js","2bcc36fc
     <ol class="arcboard" id="arcBoard"></ol>
     <div class="arclive" id="arcLive"></div>
     </div>
+  </div>
+</div>
+<div class="modal" id="dvM">
+  <div class="cop" role="dialog" aria-labelledby="dvT">
+    <canvas id="dvCv" width="130" height="282" aria-label="Duck Dive, the duck and the diving tower"></canvas>
+    <div class="arctop"><button class="gclose arcx" id="dvX" type="button" aria-label="Close">×</button></div>
+    <div class="arct" id="dvT">Duck Dive</div>
+    <div class="dvend" id="dvEnd" hidden><div class="dvpts" id="dvPts" hidden></div><button class="btn arcgo" id="dvAgain" type="button">Again</button></div>
+    <canvas id="dvBar" role="img" width="117" height="17"></canvas>
   </div>
 </div>
 <div class="modal" id="coM">
@@ -2846,7 +2863,7 @@ window.__game=(()=>{const L=[["01-core.js","d6d6924562"],["02-draw.js","2bcc36fc
 #gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
 .gaLogo{line-height:1}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798277358"></script>
+<script src="config.js?v=1798279985"></script>
 <script>
 
 
@@ -3022,7 +3039,7 @@ try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '26.12. 10:29';
+const BUILD = '26.12. 11:13';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -4066,7 +4083,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 26.12. 10:29';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 26.12. 11:13';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
