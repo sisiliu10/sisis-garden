@@ -11,6 +11,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - While you nap near the door the prompt says "Get up", not "Go outside".
 - Saved places stay; the ones too far down move to the nearest free spot (assumption: fine, the room went out only this morning).
 
+## 26 Dec 2026: Gelesene Briefe bleiben gelesen (live)
+- André (Wunsch 19:41): "Die Briefe sind immer wieder ungelesen in der Post".
+- Zwei Ursachen: Was gelesen ist, stand nur im Browser des einen Geräts (anderes Gerät, App oder gelöschter Browserspeicher = alles wieder ungelesen). Und jede gegossene Pflanze machte aus der Gieß-Nachricht eine neue.
+- Neu: Gelesenes steht im Konto (Zeile `zoo`, Feld `rd`), alte Merker vom Gerät ziehen mit um. Gießen ergibt je Freund und Tag eine Nachricht.
+- Annahme: die letzte Gieß-Nachricht erscheint nach dem Update einmal neu.
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.

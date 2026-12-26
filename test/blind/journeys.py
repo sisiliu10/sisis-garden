@@ -2247,6 +2247,30 @@ def friend_letter(pw, chk, device):
         c.press(pg.locator("#mailM .mlback", has_text="All letters")); pg.wait_for_timeout(400)
         c.press(pg.locator("#mailM .mlt", has_text="André").nth(1)); pg.wait_for_timeout(600)
         chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
+        zk = "gardens/%s/x/zoo" % SISI
+        zrow = lambda: pg.evaluate("(k)=>((window.__store[k]||{}).data)||null", zk)
+        chk("opened letters are noted in her row", wait_text_fn(pg, lambda: len((zrow() or {}).get("rd", [])) == 2, 6000), str(zrow())[:300])
+        zoo = zrow()
+    finally:
+        c.close()
+    # another device (nothing stored in the browser): what was read stays read; André's waterings of one day are one note
+    # (André, 26 Dec 2026: "Die Briefe sind immer wieder ungelesen in der Post")
+    if not zoo: return
+    day = time.strftime("%Y-%m-%d"); t0 = now - 5 * 3600000
+    for l in zoo["m"]: l["r"] = 1
+    c = ctx({zk: zoo, "gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"g": "picnic", "t": "Sunday?", "at": now - 90000}, {"t": "Come fishing tonight?", "at": now - 60000}]},
+             "gardens/uid-andre/x/fw-%s" % SISI: {"d": day, "n": "André", "p": [{"t": t0, "b": 1000, "at": now - 50000}]}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
+        chk("another device: only the watering is new", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2 and pg.evaluate("()=>window.__mailNews()"), 9000))
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("another device: the read letters stay read", pg.locator("#mailM .mlt").count() >= 3 and pg.locator("#mailM .mlt.new").count() == 1, str(pg.locator("#mailM .mlt.new").count()))
+        c.press(pg.locator("#mailM .mlt.new").first); pg.wait_for_timeout(500)
+        chk("all read: no envelope over the mailbox", not pg.evaluate("()=>window.__mailNews()"))
+        pg.evaluate("([k,t,at])=>{window.__store[k].data.p.push({t:t,b:1000,at:at});}", ["gardens/uid-andre/x/fw-%s" % SISI, t0 + 5000, now + 1000])
+        pg.evaluate("()=>window.__fwNow()"); pg.wait_for_timeout(800)
+        chk("he waters one more plant that day: still read", not pg.evaluate("()=>window.__mailNews()"))
     finally:
         c.close()
 
