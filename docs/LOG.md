@@ -11,6 +11,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Die Samenkarte hat zwei Reiter, Small und Big, sonst verdeckt sie die Wiese.
 - Annahmen: Preise und Zeiten; über kleinen keine Gießblasen; Freunde gießen bis zu 40 statt 10 Pflanzen.
 
+## 26 Dec 2026, evening: the room's layout again
+- Sisi: "Sieht nicht gut aus", then "Generell Layout". The room was too long: everything stood along the walls, half the floor was empty, bowl and dog lay behind the buttons.
+- Built: floor 200 instead of 260 deep, three zones (sleeping, desk and records, living on a big rug), a low front wall under the buttons, window over the bed, pictures left and right of it, garland clear of the top bar.
+- Fronts, tops, wallpaper, floor, rug and window painted in screen pixels (before, floor units smeared them). Evening: lamps on, warm, instead of the blue tint and hard light ovals.
+- While you nap near the door the prompt says "Get up", not "Go outside".
+- Saved places stay; the ones too far down move to the nearest free spot (assumption: fine, the room went out only this morning).
+
+## 26 Dec 2026, abends: Mochis Bett funktioniert wieder überall (live)
+- André: "Das Alpaka Bett funktioniert nicht". Nachgestellt: Stand Mochi unten beim Gemüse, blieb er am Heckentor hängen und kam nie an. Saß man auf ihm, passierte beim Tipp aufs Bett nichts.
+- Jetzt geht er erst ganz durchs Tor. Wer reitet, steigt beim Tipp ab und Mochi geht schlafen. Zweimal tippen ruft ihn nicht mehr zurück, ein langsamer Tipp zählt auch, ein geparkter Traktor hält ihn nicht auf.
+
 ## 26 Dec 2026: Auf die Parkbank setzen (live)
 - André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
 - Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
