@@ -590,12 +590,6 @@
 
 /* the mailbox: letters */
 #mailM .mailp{width:min(460px,100%)}
-.mltl{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.mlt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);padding:8px 10px;font:inherit;font-size:15px;line-height:1.2;color:var(--ink);cursor:pointer}
-.mlt .mt{flex:1;min-width:0}
-.mlt .md{font-size:13px;color:#6d6472;white-space:nowrap}
-.mlt.new{background:#fff6e0}.mlt.new .mt{font-weight:700}
-.mlt:hover{background:#f4eef8}
 .env{width:24px;height:18px;flex:none;image-rendering:pixelated}
 .mlv{margin-top:12px;background:#fffdf7;border:2px solid var(--ink);padding:12px 14px 14px;box-shadow:3px 3px 0 rgba(42,36,48,.18)}
 .mlv .mh{font-size:18px;font-weight:700;line-height:1.25}
@@ -1811,19 +1805,50 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#5a5560;text-align:center}
 
-/* the mailbox as a pile of envelopes (Sisi, 14 Dec 2026: "Mailbox zu langweilig"): no boxed rows, each letter an envelope
-   with a stamp of who wrote it, a short title and the day under it */
-.mltl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;margin-top:16px}
-.mlt{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px;text-align:center;font-size:13px;line-height:15px}
-.mlt:hover,.mlt.new{background:none}
-.mlt canvas.env2{width:76px;height:64px;image-rendering:pixelated;margin-bottom:3px;transition:transform .12s}
-.mlt:hover canvas.env2,.mlt:focus-visible canvas.env2{transform:translateY(-3px)}
-.mlt:active canvas.env2{transform:translateY(1px)}
+/* the mailbox (10-mail.js, Sisi 26 Dec 2026): the open mailbox itself instead of a card, envelopes in it; --mq = one art pixel */
+#mailM{--mq:3px}
+#mailM .mailp.mbox{width:calc(125*var(--mq));margin:0 calc(-14*1px);padding:0;border:0;border-image:none;background:none;clip-path:none;overflow:visible}
+#mailM .mailp:is(.mbox,.mbpaper)>.askt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mailM .mailp.mbox .mx{position:absolute;top:0;right:calc(var(--mq)*2);margin:0}
+.mbbox{position:relative;width:calc(125*var(--mq));height:calc(196*var(--mq))}
+.mbbox>canvas,.mbstage canvas,.mlt canvas,.mbhd canvas,.mbtul{display:block;image-rendering:pixelated}
+.mltl{position:absolute;left:calc(16*var(--mq));top:calc(38*var(--mq));width:calc(86*var(--mq));height:calc(120*var(--mq));overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;display:flex;flex-direction:column}
+.mltl::-webkit-scrollbar{display:none}
+.mlt{position:relative;flex:none;width:calc(86*var(--mq));height:calc(56*var(--mq));margin:calc(-37*var(--mq)) 0 0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.mlt:first-child{margin-top:auto}
+.mlt:last-child{margin-bottom:calc(2*var(--mq))}
+.mlt:active{transform:translateY(var(--mq))}
 .mlt:focus-visible{outline:none}
-.mlt .mt{flex:none;font-size:13px;line-height:15px}
-.mlt .md{font-size:11px;line-height:13px}
-.mlt.new .mt{font-weight:700}
-@media (min-width:600px){.mltl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mlt .mt,.mbstage>.mt{position:absolute;left:calc(27*var(--mq));top:calc(35*var(--mq));height:calc(17*var(--mq));line-height:calc(17*var(--mq));white-space:nowrap;font-family:Ink,'Pixelify Sans',cursive;font-weight:400;color:#1f3fa8;pointer-events:none}
+.mbstage>.mt{left:0;top:0}
+@media (hover:hover){.mlt:hover .mt{text-decoration:underline 1px;text-underline-offset:4px}}
+.mlt:focus-visible .mt{text-decoration:underline 2px;text-underline-offset:4px}
+.mbnone{margin:auto 0;text-align:center;color:#f6ead2}
+.mbstage{position:fixed;inset:0;z-index:5;overflow:hidden;cursor:pointer}
+.mbstage>canvas{position:absolute;left:0;top:0}
+#mailM.mbgo .mailp{visibility:hidden}
+/* a letter: one sheet of lined paper */
+#mailM .mailp.mbpaper{width:min(calc(114*var(--mq)),100%);padding:calc(6*var(--mq)) calc(7*var(--mq)) calc(3*var(--mq))}
+#mailM .mailp.mbpaper .mx{margin:0}
+.mlv.ltrw{border:0;box-shadow:none;padding:0;background-position:0 0}
+.mbpaper .mlv{margin:0;padding:0;border:0;box-shadow:none;background:none}
+.mbhd{display:flex;align-items:center;gap:calc(4*var(--mq))}
+.mbhd .mh{font-size:20px;line-height:24px;font-weight:700}
+.mbhd .md{font-size:15px;line-height:18px;color:#6d6472}
+.mbtx{margin-top:calc(4*var(--mq))}
+#mailM .mbtx>p{margin:0;font:400 24px/36px Ink,'Pixelify Sans',cursive;word-spacing:4px;color:#1f3fa8;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background-image:repeating-linear-gradient(transparent 0 33px,#f6ead2 33px 36px);padding-left:2px}
+#mailM .mbtx.long>p{font-size:18px;line-height:30px;background-image:repeating-linear-gradient(transparent 0 27px,#f6ead2 27px 30px)}
+.mbsg{display:flex;align-items:flex-start;justify-content:flex-end;gap:calc(8*var(--mq));margin-top:6px}
+.mbsg span{font:400 24px/36px Ink,'Pixelify Sans',cursive;color:#1f3fa8;white-space:nowrap}
+.ltrfoot.mbft{position:relative;justify-content:center;margin-top:0;min-height:60px}
+.mbrow{display:flex;align-items:flex-end;gap:36px}
+.mbrow .ltrstk{margin:0;min-width:56px}
+#mailM .mbrow .ltrstk img{width:54px;height:54px}
+.mblove.pop img{animation:lkpop .32s steps(4)}
+.mbmore{position:absolute;left:-8px;bottom:-4px;display:flex;gap:3px;padding:19px 9px;border:0;background:none;cursor:pointer}
+.mbmore i{width:6px;height:6px;background:#b5aa93}
+.mbft .ltrrep[hidden]{display:none}
+.mbft .ltrrep{position:absolute;left:0;bottom:36px}
 
 /* a tool's card in the barn: the tool big in the middle, one line, the price button (Sisi, 14 Dec 2026) */
 .vegl.bntool{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px;text-align:center}
