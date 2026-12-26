@@ -2380,7 +2380,12 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .vgtray button.vegs:active:not(:disabled) .vgwin canvas{transform:translateY(1px)}
 .vgtray button.vegs:disabled{opacity:1}.vgtray button.vegs:disabled .vgwin{opacity:.5}.vgtray .short .vegc{color:#c96f6f}
 .vgtray .vn{min-width:0}.vgtray .locked canvas{opacity:1}.vgtray .locked .vgwin{filter:grayscale(1);opacity:.4}
-.vgtray.fl .vgwin{height:76px}.vgtray.many{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vgtray.fl .vgwin{height:76px}.vgtray.fl.sm .vgwin{height:44px}
+#vegM .panel.vegp:has(.vgtray.fl){max-height:68vh}
+.fltabs{grid-column:1/-1;display:flex;justify-content:center;gap:8px}
+.fltabs button{min-width:92px;height:34px;padding:0 12px 3px;border:0;font:600 17px/1 'Pixelify Sans',sans-serif;color:var(--ink);background:#f6ead2;clip-path:var(--sf-small-clip);cursor:pointer}
+.fltabs button.on{background:#ffd23f}
+.vgtray.many{grid-template-columns:repeat(6,minmax(0,1fr))}
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}

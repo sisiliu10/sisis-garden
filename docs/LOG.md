@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
+- André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
+- 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.
+- Kleine stehen dicht beieinander, man läuft hindurch, einmal gießen reicht für die Gruppe, und nach dem Haken schwebt gleich die nächste daneben, bis man × tippt.
+- Die Samenkarte hat zwei Reiter, Small und Big, sonst verdeckt sie die Wiese.
+- Annahmen: Preise und Zeiten; über kleinen keine Gießblasen; Freunde gießen bis zu 40 statt 10 Pflanzen.
+
 ## 26 Dec 2026, evening: the room's layout again
 - Sisi: "Sieht nicht gut aus", then "Generell Layout". The room was too long: everything stood along the walls, half the floor was empty, bowl and dog lay behind the buttons.
 - Built: floor 200 instead of 260 deep, three zones (sleeping, desk and records, living on a big rug), a low front wall under the buttons, window over the bed, pictures left and right of it, garland clear of the top bar.
