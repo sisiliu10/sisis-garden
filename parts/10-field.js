@@ -1,11 +1,11 @@
-/*a330be2160*/
+/*959ce98070*/
 
 
 
 
 
 
-const FLD_COL={k:'#2a2430',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',t:'#424554',g:'#9f9ca2',G:'#cfd6da',s:'#8a5a36',S:'#b07a4c'}; /*palette:off*/
+const FLD_COL={k:'#2a2430',r:'#d9382e',R:'#ee5340',p:'#ff8a6c',q:'#7d1f26',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',t:'#424554',g:'#9f9ca2',G:'#cfd6da',s:'#8a5a36',S:'#b07a4c'}; /*palette:off*/
 function fldArt(rows){const w=rows[0].length+2,h=rows.length+2,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),at=(i,j)=>{const q=(rows[j]||'')[i];return !!q&&q!=='.';};
 for(let j=-1;j<h-1;j++)for(let i=-1;i<w-1;i++){const q=at(i,j)?rows[j][i]:at(i-1,j)||at(i+1,j)||at(i,j-1)||at(i,j+1)?'k':'';if(q){x.fillStyle=FLD_COL[q];x.fillRect(i+1,j+1,1,1);}}
 return c;}
@@ -33,7 +33,7 @@ if(i<6&&j>1&&j<15&&d>5)q=i<1||j>13?'r':j<4?'p':'R';s+=q;}rows.push(s);}return fl
 
 const FLD_DISC=(()=>{const rows=[];for(let j=0;j<15;j++){let r='';for(let i=0;i<20;i++){const dx=i-12,dy=j-7,d=Math.hypot(dx,dy);
 r+=d<1.6?'r':d<2.8?'R':d<=7.3?(d>6?'g':dx+dy<-3?'w':dx+dy>5?'g':'G'):i<8&&j>8+Math.abs(i-4)*.7&&j<14?(j<11?'S':'s'):'.';}rows.push(r);}return fldArt(rows);})();
-const FLD_LINE=37,FLD_REACH=[0,37,-38,-38];
+const FLD_LINE=37,FLD_REACH=[0,34,-35,-35];
 
 function fldItems(x,y,dir,k,up){
 if(!k)return [];
@@ -42,14 +42,14 @@ const flip=fn=>()=>{X.save();if(dir<0){X.translate(2*tx,0);X.scale(-1,1);}fn();X
 const sh=(cx,cy,w)=>{X.globalAlpha=.25;ell(cx,cy,w,2,'#10241a');X.globalAlpha=1;};
 const beam=(cx,q0,q1)=>{R(cx-3,q0-1-u,6,q1-q0+2,INK);R(cx-2,q0-u,4,q1-q0,FLD_COL.R);R(cx-2,q0-u,1,q1-q0,FLD_COL.p);R(cx+1,q0-u,1,q1-q0,FLD_COL.r);};
 const bar=(x0,x1,cy)=>{R(x0,cy-2,x1-x0,5,INK);R(x0,cy-1,x1-x0,3,FLD_COL.r);R(x0,cy-1,x1-x0,1,FLD_COL.R);};
-if(k===1){const cx=tx+37,f=((Math.floor(tx/3)%2)+2)%2;
-return [{y:y-3,d:flip(()=>{sh(cx,a+2,9);X.drawImage(FLD_REEL[f],cx-12,a-18-u);})},{y:y-2,d:flip(()=>{bar(tx+16,cx-7,ty-8);beam(cx-8,a-6,b-9);})},
+if(k===1){const cx=tx+34,f=((Math.floor(tx/3)%2)+2)%2;
+return [{y:y-3,d:flip(()=>{sh(cx,a+2,9);X.drawImage(FLD_REEL[f],cx-12,a-18-u);})},{y:y-2,d:flip(()=>{bar(tx+13,cx-7,ty-8);beam(cx-8,a-6,b-9);})},
 {y:b+1,d:flip(()=>{sh(cx,b+2,9);X.drawImage(FLD_REEL[1-f],cx-12,b-18-u);})}];}
-if(k===2){const cx=tx-38;
-return [{y:y-3,d:flip(()=>{sh(cx,a+2,8);X.drawImage(FLD_SEED,cx-9,a-15-u);bar(cx+4,tx-20,ty-10);beam(cx+5,a-6,b-9);})},
+if(k===2){const cx=tx-35;
+return [{y:y-3,d:flip(()=>{sh(cx,a+2,8);X.drawImage(FLD_SEED,cx-9,a-15-u);bar(cx+4,tx-17,ty-10);beam(cx+5,a-6,b-9);})},
 {y:b+1,d:flip(()=>{sh(cx,b+2,8);X.drawImage(FLD_SEED,cx-9,b-15-u);if(!u)for(const q of [a,b])for(const [i,j] of [[0,-1],[3,1],[-2,2]])R(cx+i,q+j,1,1,'#f6ead2');})}];}
-const cx=tx-36,disc=q=>X.drawImage(FLD_DISC,cx-15,y0+q-u);
-return [{y:y-3,d:flip(()=>{bar(cx+2,tx-20,ty-10);beam(cx,y0+4,y0+VBH-10);disc(5);disc(23);})},{y:b,d:flip(()=>disc(42))}];}
+const cx=tx-33,disc=q=>X.drawImage(FLD_DISC,cx-15,y0+q-u);
+return [{y:y-3,d:flip(()=>{bar(cx+2,tx-17,ty-10);beam(cx,y0+4,y0+VBH-10);disc(5);disc(23);})},{y:b,d:flip(()=>disc(42))}];}
 const fldJob=()=>drive&&drive.tr&&drive.job||null;
 const fldOn=()=>{const J=fldJob();return J&&J.ph!=='go'?J.k:0;};
 const fldMine=()=>{const J=fldJob();return fldItems(av.x,av.y,av.dir||1,fldOn(),!(J&&J.ph==='work'&&J.seg[0]&&J.seg[0].w));};
@@ -62,9 +62,9 @@ function fldStart(kind,beds,todo,seed){
 if(!drive||!drive.tr||visiting||!beds.length)return false;
 const A=VBEDS[beds[0]],B=VBEDS[beds[1]],s0=B?(A.x0<B.x0?-1:1):fldSide(beds[0]),mx=Math.round(B?(Math.min(A.x1,B.x1)+Math.max(A.x0,B.x0))/2:s0<0?A.x1+12:A.x0-12),seg=[];
 beds.forEach((b,n)=>{const P=VBEDS[b],s=n?-s0:s0,out=s<0?P.x0:P.x1,inn=s<0?P.x1:P.x0;
-if(kind===1)seg.push({x:out-s*(15+35),w:1,b});
-else if(kind===2)seg.push({x:out-s*(15+36),w:0},{x:inn+s*(15-41),w:1,b});
-else seg.push({x:out-s*46,w:0},{x:inn-s*42,w:1,b});});
+if(kind===1)seg.push({x:out-s*(15+32),w:1,b});
+else if(kind===2)seg.push({x:out-s*(15+33),w:0},{x:inn+s*(15-38),w:1,b});
+else seg.push({x:out-s*43,w:0},{x:inn-s*39,w:1,b});});
 seg.push({x:mx,w:0});
 const at=[A.y1+11,A.y0-9].map(y=>[rigHits(mx,y)?1:0,Math.abs(y-av.y),y]).sort((p,q)=>p[0]-q[0]||p[1]-q[1])[0][2];
 const J=drive.job={k:kind,ph:'go',mx,y:A.y0+FLD_LINE,ox:mx,oy:at,seg,todo,seed,lot:kind===3?beds[0]:-1,wait:0,n:0};
@@ -116,7 +116,7 @@ const fldPlough=k=>fldStart(3,[k],[]);
 const fldLot=()=>{const J=fldJob();return J&&J.k===3&&J.ph!=='go'?J.lot:-1;};
 
 function fldSoil(k,x,y){if(fldLot()!==k)return;const J=fldJob(),G=J.seg[0],s=fldSide(k);if(J.ph!=='work'||!G||!G.w)return;
-const C=gsty().bed==='thorn'?SV_SOIL:VG_STYLE,e=clamp(Math.round(av.x+s*44)-x,0,VBW),x0=s<0?x:x+e,w=s<0?e:VBW-e;if(w<4)return;
+const C=gsty().bed==='thorn'?SV_SOIL:VG_STYLE,e=clamp(Math.round(av.x+s*41)-x,0,VBW),x0=s<0?x:x+e,w=s<0?e:VBW-e;if(w<4)return;
 R(x0,y,w,VBH,C.shade);R(x0,y,w,1,C.deep);R(x0,y+VBH-1,w,1,C.deep);R(s<0?x:x+VBW-1,y,1,VBH,C.deep);
 X.save();X.beginPath();X.rect(x0+2,y+1,w-3,VBH-2);X.clip();
 for(let j=3;j<VBH-2;j+=10){const f=j/10|0;

@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Der Traktor ist kleiner und warm rot (live, Sisi wählte "Warmes Rot")
+- Sisi: "Traktor etwas kleiner machen / Und niceres rot / Gerade passt das rot nicht / Oder Gelb". Beide Farben neben dem alten gezeigt, sie nahm das Rot.
+- Neu gezeichnet auf 42 x 28 (vorher 48 x 32). Figur, Blume und schwarzer Umriss bleiben. Mähwerk, Säkasten und Pflug haben dasselbe Rot und sitzen 3 Pixel näher am Traktor (`FLD_REACH`, `fldStart`).
+
 ## 26 Dec 2026: Die Laternen aus dem Katalog sind neu gezeichnet (live, Sisi: "Yes")
 - Sisi: "Laterne zum Kauf bitte schöner gestalten". Statt der kleinen schwarzen Kästchen jetzt schmale alte Straßenlaternen in verwittertem Grün mit warmem Glas (`LANT_PIX` in `10-coins.js`), im Katalog und im Garten gleich.
 - Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
