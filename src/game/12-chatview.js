@@ -36,6 +36,7 @@ function chatViewTick(dt){
     const seen=who&&y(who)+ckV>top+40&&y(who)+ckV<bot+20&&x(who)>8&&x(who)<innerWidth-8;
     document.body.classList.toggle('chatFar',!!m&&Date.now()-m.t<60000&&!seen);
   }
+  if(!F&&scene==='garden')ckGoal=-vgTrayUp;   /* the seed tray under the last beds (10-veg.js) */
   chatShift+=(ckGoal-chatShift)*Math.min(1,dt*10);if(Math.abs(ckGoal-chatShift)<.4)chatShift=ckGoal;
   ckApply(chatShift);
 }
