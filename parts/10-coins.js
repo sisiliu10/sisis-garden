@@ -1,4 +1,4 @@
-/*806eec9a64*/
+/*33b3cc1775*/
 
 
 const SHOP=[
@@ -623,7 +623,7 @@ function arrDecoAt(x,y){let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id)
 if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));return best;}
 
 
-function arrQuickTap(x,y){if(arr||!arrCanStart())return false;const h=arrDecoAt(x,y);if(!h)return false;h.at=[x,y];
+function arrQuickTap(x,y){if(arr||!arrCanStart())return false;const h=arrDecoAt(x,y);if(!h||h.id==='bench')return false;h.at=[x,y];
 arr={hold:h,quick:true};document.body.classList.add('arranging');av.target=null;buzz('tap');try{Sfx.lift();}catch(e){}arrPaint();return true;}
 function arrTap(e){const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;
 if(arr.hold&&!arr.hold.fixed){arrPlace(x,y);return;}
@@ -636,7 +636,7 @@ let decoDrag=null;
 function decoDragBegin(e,h,held){const sp=decoSpots(h.id)[h.i]||[0,0],x=e.clientX/S-VX,y=e.clientY/S+camR-OY;
 decoDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,h,held,moved:false,lx:0,ly:0,ox:sp[0]-x,oy:sp[1]-y}; try{cvs.setPointerCapture(e.pointerId);}catch(er){}}
 function decoDragDown(e){if(arr||!arrCanStart()||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
-const h=arrDecoAt(x,y);if(!h)return false;h.at=[x,y];decoDragBegin(e,h,false);return true;}
+const h=arrDecoAt(x,y);if(!h||h.id==='bench'&&fireSeat===h.i+2)return false;h.at=[x,y];decoDragBegin(e,h,false);return true;}
 cvs.addEventListener('pointermove',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;
 if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;
 if(!d.held){arr={hold:d.h,quick:true,drag:true};document.body.classList.add('arranging');av.target=null;try{Sfx.lift();}catch(er){}arrPaint();}
