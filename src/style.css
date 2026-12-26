@@ -2347,12 +2347,20 @@ body.chatKb #chatWin :is(.cwh,.cm:not(.last),.cm i,.crep){display:none}
 body.chatKb #chatWin .cwl{padding:0;overflow:visible}
 body.chatKb #chatWin .cm{max-width:100%;padding:3px 8px 4px}
 
-/* Duck Dive at the pool (10-dive.js): the bars rest, only the seeds and the × are there */
-body.dvplay :is(#barT,#barB,.chatbar,#chatWin,.hud,#title,#whEdge,.frtip){display:none!important}
-#dvBar{position:fixed;z-index:6;bottom:calc(var(--sab,0px) + 26px);image-rendering:pixelated;pointer-events:none}
-#dvX{position:fixed;z-index:6;top:calc(var(--sat,0px) + 8px);right:8px;padding:8px;background:none;border:0;box-shadow:none;cursor:pointer;line-height:0}
-#dvX canvas{image-rendering:pixelated;display:block}
-#dvBar[hidden],#dvX[hidden]{display:none}
+/* Duck Dive (10-dive.js): its own window over the whole screen, like Bee Flight */
+#dvM{padding:0!important;background:#5c9a3c;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dvM .cop{position:relative;width:100%;height:100%;overflow:hidden;color:#2a2430;touch-action:none}
+#dvCv{position:absolute;left:0;top:0;max-width:none;image-rendering:pixelated;touch-action:none}
+#dvM .arctop{position:absolute;inset:calc(var(--sat,0px) + 10px) 12px auto;margin:0;z-index:3;display:flex;justify-content:flex-end;pointer-events:none}
+#dvM .arcx{pointer-events:auto;width:44px!important;height:44px;padding:0!important;font-size:34px;line-height:1;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);text-decoration:none;background:#f6ead2!important;color:#2a2430!important;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#dvM .arct,#dvM .dvpts{text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;line-height:1;color:#ffd23f;pointer-events:none;text-shadow:3px 0 #2a2430,-3px 0 #2a2430,0 3px #2a2430,0 -3px #2a2430,3px 3px #2a2430,-3px 3px #2a2430,3px -3px #2a2430,-3px -3px #2a2430,0 7px #2a2430}
+#dvM .arct{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 64px);font-size:clamp(46px,14vw,84px);letter-spacing:1px}
+#dvM .dvpts{font-size:72px}
+.dvend{position:absolute;left:0;right:0;top:34vh;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;pointer-events:none}
+.dvend .arcgo{pointer-events:auto;width:180px;margin:0;font-size:24px;font-weight:700;background:#ffd23f!important;color:#2a2430!important}
+#dvBar{position:absolute;left:0;right:0;margin:0 auto;z-index:1;image-rendering:pixelated;pointer-events:none}
+#dvM [hidden]{display:none!important}
+body:has(#dvM.show) .coinpop{display:none}   /* the picture says it itself */
 
 /* the seed tray (10-veg.js, Sisi 26 Dec 2026, her pick "Beet bleibt sichtbar"): low at the bottom, no veil, no title, no x: a tap
    into the garden puts it away. Three rows of five on a phone, two rows or one where there is room */

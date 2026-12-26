@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Duck Dive neu, im eigenen Fenster (live)
+- Sisi: "als separate Mini Game Fenster", "mehr wie Panfu Spiel", "Sprungbrett statt Blume", dann "redesigned das Spiel, dass es nicer aussieht und mehr Spaß macht". Trampolin auf einer Wolke, Pfeile an den Sprungturm, die Ente klettert daran hoch, das Bild fährt mit. Ballon, Pfeile in der Blase, Schaum; Absprung vom Brett, Saltos per Tipp, Noten von Katze, Huhn und Hase. Jeder Turm ist höher, hat eine andere Farbe und Tageszeit.
+- Sisi: "ich komme nicht auf das Entenspiel". In der Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall.
+- Sisi: "soll aber simpler aussehen", dann "mehr wie bei Panfu". Zwei Entwürfe (Freibad, Insel), sie nahm das Freibad: ein festes Bild mit Sprungturm, Trampolin am Boden, Palme und großem Pool. Man springt neben dem Turm so hoch wie der Turm, nichts fährt mehr mit, die Wolke ist weg. Jede Runde ist schneller und hat einen anderen Turm ("Next" statt "Higher").
+- Sisi: "live aber bitte Sprungbrett redesignen davor". Neu gezeichnet: langes blaues Brett mit roter Spitze, Plattform mit Geländer, Leiter am Turm.
+- Annahmen: Münzen wie vorher (höchstens 16, drei bezahlte Sprünge am Tag); sechs Runden, danach bleibt es bei der schnellsten.
+
 ## 26 Dec 2026, Session 13:13: Feuerwerk an Silvester, zwei Fehler weg
 - Gebaut: An Silvester ab 17 Uhr (sobald es dunkel ist) bis halb zwei gehen über dem Himmel des Gartens ab und zu Raketen hoch und zerplatzen in warmen Farben, um Mitternacht öfter. Nie hinter dem Gartennamen oder vor dem Baumhaus, nur in Stilen mit normalem Himmel, kein Ton, nichts gespeichert (`10-nye.js`, Journey "new year").
 - Behoben (Sentry, 25 Dec): Im Office Crush warf am Handy jedes Loslassen einen Fehler (`arcG.up is not a function`): das Spiel nannte seinen Hochkant-Schalter `up`, die Arcade hält das für die Loslassen-Funktion. Heißt jetzt `tall`, die Arcade prüft, ob es eine Funktion ist. Office Crush prüft jetzt, dass Loslassen keinen Fehler wirft (fiel mit dem alten Code durch).

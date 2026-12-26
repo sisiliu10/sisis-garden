@@ -1,4 +1,4 @@
-/*2bcc36fc26*/
+/*198d04388e*/
 
 
 let winC=null,winT=0;
@@ -666,12 +666,12 @@ if(gsty().deck==='stone')gsStoneEdge(POOL,gsty().id!=='gszh'&&winterOn());
 
 const b=Math.sin(t*2)>0?0:1;
 const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-if(!NE&&!winterOn()&&!PD&&!dvOn()){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');} /*palette:off*/
+if(!NE&&!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');} /*palette:off*/
 if(NE){
 for(let i=0;i<3;i++){const a=x0+6+i*15;R(a,y0+3,6,19,'#123b54');R(a+2,y0+3,2,19,'#47bfd4');R(a-1,y0+20,8,4,'#0b2f48');R(a+1,y0+21,4,1,'#60ffff');} /*palette:off*/
 R(x0+3,y1-5,x1-x0-6,2,'#69faff'); /*palette:off*/
 }
-else if(!dvOn()){R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
+else {R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
 
 if(gsty().deck==='stone')gsJadeJetty();
 else if(gsty().deck==='neon'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#2d2d35');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#a8e0da');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,3,6,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,1,6,'#4a3830');}
@@ -712,7 +712,7 @@ const dy2=y1-14;if(!pdk)pdk={x:x0+20,dir:1,t};const ddt=Math.min(.1,Math.max(0,t
 const me=scene==='garden'&&Math.abs(av.y-(dy2+4))<10?av.x:null;
 if(pdk.x<x0+12)pdk.dir=1;else if(pdk.x>x1-20)pdk.dir=-1;else if(me!==null&&Math.abs(me-(pdk.x+3+pdk.dir*4))<10&&(me-pdk.x)*pdk.dir>0)pdk.dir=-pdk.dir;
 pdk.x+=pdk.dir*ddt*4;const dir=pdk.dir,dx=Math.round(pdk.x),dk=dy2;
-if(!dvOn()){R(dx-1,dk+4,8,1,'#7fb2e8');
+{R(dx-1,dk+4,8,1,'#7fb2e8');
 const q=(a,b,c,d,col)=>R(dir>0?dx+a:dx+6-a-c,dk+b,c,d,col);
 q(0,0,6,3,'#ffd23f');q(0,2,6,1,'#dfa868');q(5,-2,3,3,'#ffd23f');q(8,-1,2,1,'#f2a03a');q(6,-2,1,1,'#2a2430');q(-1,0,1,1,'#ffd23f');
 q(1,3,1,1,'#f2a03a');q(4,3,1,1,'#f2a03a');}
