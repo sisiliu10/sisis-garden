@@ -4,7 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026, the shovel itself redrawn (branch, waiting for Sisi)
+## 26 Dec 2026, the shovel itself redrawn (live, Sisi: "Live stellen")
 - Sisi: "Schaufel schöner machen": round red grip like the roof, wooden shaft, light steel blade, stuck in a little heap of earth; in your hands and in the catalogue the whole blade shows.
 
 ## 26 Dec 2026, shovel: softer shapes, calmer digging (live, Sisi: "sonst ok")
