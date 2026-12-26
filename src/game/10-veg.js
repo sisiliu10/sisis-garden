@@ -1013,33 +1013,37 @@ function openVegSeeds(sel){
   /* the first round (Sisi, 24 Dec 2026: "onboarding simpler"): the first tap on a plot sows the free radish, no seed book */
   if(frFreeSeed('radish')){vgSel=[];vgPlant(plots[0],'radish');return;}
   vgSel=plots.slice();
-  const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length,head=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';
-  vgM.querySelector('#vegT').textContent=head;vgM.querySelector('#vegN').textContent='';vgM.querySelector('.vegp').classList.remove('wide');
-  box.textContent='';box.className='vegl vgtray';box.setAttribute('aria-label',head);
+  const coins=wallet().n,cnt=plots.length,box=vgTrayBox(cnt>1?'Plant '+cnt+' seeds':'Plant a seed',VSEEDS.length);
   /* what you can sow first, by growing time; then what the next levels bring */
   VSEEDS.slice().sort((a,b)=>vgOpen(b)-vgOpen(a)||(vgOpen(a)?a.ms-b.ms:a.lv-b.lv)).forEach(v=>{
-    const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
-    if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;b.title=v.n;b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);
+    if(!vgOpen(v)){const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
+      const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;b.title=v.n;b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);
       b.append(win,pgEl('span','vgmeta','Level'),pgEl('span','vgmeta',String(v.lv)));box.appendChild(b);return;}
-    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());const many=drive&&drive.tr&&!free?Math.min(cnt,Math.floor(coins/v.seed)):cnt;   /* the seeder sows as many as the coins are enough for (10-field.js) */
-    b.disabled=!free&&(!many||coins<v.seed*many);b.dataset.k=v.k;
-    const cost=free?0:v.seed*(many||cnt);
+    const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree()),many=drive&&drive.tr&&!free?Math.min(cnt,Math.floor(coins/v.seed)):cnt;   /* the seeder sows as many as the coins are enough for (10-field.js) */
+    const cost=free?0:v.seed*(many||cnt),b=vgTrayBtn(v.k,vegSticker(v.k),v.ms,free?'Free':cost,!free);
+    b.disabled=!free&&(!many||coins<v.seed*many);b.classList.toggle('short',b.disabled);
     b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+(many||cnt)+' plots':''))+', grows in '+vgSeedTime(v.ms));
-    const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
-    b.append(win,pgEl('span','vgmeta',vgSeedTime(v.ms)),pr);
     b.title=v.n+', sells for '+v.sell;b.onclick=()=>{if(drive&&drive.tr){vgClose();fldSow(plots.slice(0,many),v.k);return;}let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
-  vgM.classList.add('show');box.scrollTop=0;vgTrayV=null;}
+  const ys=plots.map(i=>VPLOTS[i][1]);vgTrayShow([Math.min(...ys)-24,Math.max(...ys)+22]);}
 const vgSeedTime=ms=>ms<36e5?vgTime(ms):Math.round(ms/36e4)/10+' h';   /* an hour and a half is 1.5 h, not 2 */
 /* The seed tray (Sisi, 26 Dec 2026, her pick of three: "Beet bleibt sichtbar"): a low card at the bottom, no dark veil, the garden
    stays bright and the plots you chose in sight. The view glides just far enough that they stand over the tray; under the
    last beds the garden ends, there the picture itself slides up (`vgTrayUp`, CSS px, 12-chatview.js). A tap into the garden
    puts the tray away; on another plot it does what it always does. */
-let vgTrayV=null,vgTrayUp=0;
+let vgTrayV=null,vgTrayUp=0,vgTrayYs=[0,0];   /* vgTrayYs: from where to where the garden has to stay in sight */
+/* the empty tray, one button in it (sticker, time, price), and up it comes; the meadow's seeds use it too (10-flora.js) */
+function vgTrayBox(head,n){const box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=head;vgM.querySelector('#vegN').textContent='';vgM.querySelector('.vegp').classList.remove('wide');
+  box.textContent='';box.className='vegl vgtray';box.parentElement.style.setProperty('--tn',n);box.classList.toggle('many',n>15);box.setAttribute('aria-label',head);return box;}
+function vgTrayBtn(k,art,ms,price,coin){const b=document.createElement('button');b.type='button';b.className='vegs';b.dataset.k=k;
+  const win=document.createElement('span');win.className='vgwin';win.append(art);
+  const pr=document.createElement('span');pr.className='vegc';if(coin){const i=document.createElement('i');i.className='ci';pr.append(i);}pr.append(pgEl('span','vn',String(price)));
+  b.append(win,pgEl('span','vgmeta',vgSeedTime(ms)),pr);return b;}
+function vgTrayShow(ys){vgTrayYs=ys;vgTrayV=null;vgM.classList.add('show');vgM.querySelector('.vegp').scrollTop=0;}
 const vgTrayOn=()=>vgM.classList.contains('show')&&vgM.querySelector('#vegL').classList.contains('vgtray');
 function vgTrayCam(dt){
-  if(!vgTrayOn()||!vgSel.length){if(vgTrayUp||vgTrayV!==null){vgTrayUp=0;vgTrayV=null;camTap=true;}return false;}
+  if(!vgTrayOn()){if(vgTrayUp||vgTrayV!==null){vgTrayUp=0;vgTrayV=null;camTap=true;}return false;}
   const max=Math.max(0,TH-H);
-  if(vgTrayV===null){const ys=vgSel.map(i=>VPLOTS[i][1]+OY),lo=Math.min(...ys)-24,hi=Math.max(...ys)+22,top=(SAT+62)/S,bot=(vgM.querySelector('.vegp').getBoundingClientRect().top-8)/S;
+  if(vgTrayV===null){const [lo,hi]=vgTrayYs.map(y=>y+OY),top=(SAT+62)/S,bot=(vgM.querySelector('.vegp').getBoundingClientRect().top-8)/S;
     vgTrayV=Math.max(0,hi-camY>bot?hi-bot:lo-camY<top?lo-top:camY);}
   const goal=Math.min(vgTrayV,max);vgTrayUp=Math.max(0,vgTrayV-max)*S;scrollFling=null;
   browseY=camY+=Math.abs(goal-camY)<.5?goal-camY:(goal-camY)*Math.min(1,dt*9);return true;}

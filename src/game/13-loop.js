@@ -55,7 +55,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -519,7 +519,7 @@ function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
   if(own)return own.click();
   m.classList.remove('show');}
 function mxFit(m){const box=m.firstElementChild;if(!box)return;
-  const has=box.querySelector('.mx,.catx,.qtop button[aria-label="Close"],.arctop .arcx,.maph #mapClose,.wmh #wmClose,.fbx');
+  const has=box.querySelector('.mx,.catx,.qtop button[aria-label="Close"],.arctop .arcx,.wmh #wmClose,.fbx');
   if(!has){const b=document.createElement('button');b.type='button';b.className='mx';b.textContent='×';b.setAttribute('aria-label','Close');
     b.addEventListener('click',e=>{e.stopPropagation();closeModal(m);});box.prepend(b);}
   const x=box.querySelector('.mx');if(x)x.hidden=!mxCan(m);
