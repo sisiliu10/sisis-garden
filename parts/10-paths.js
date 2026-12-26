@@ -1,4 +1,4 @@
-/*4c85bc035f*/
+/*c0993e1abf*/
 
 
 
@@ -31,13 +31,12 @@ return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);
 
 const GR_FLW={
 T:[['.d.d.d.','dPdPdPd','dLPPPDd','dLPPPDd','dLPPPDd','.dPPDd.','..ddd..'],{d:'#c96f6f',P:'#f4a7b9',L:'#fde4d0',D:'#f4a7b9'}],
-M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#9f9ca2',W:'#fffdf7',S:'#cfd6da',Y:'#ffd23f',y:'#f2a03a'}],
-V:[['..ddddd..','.dLLVLVd.','dLVVdVVVd','dVdVVVdVd','dVVVdVVDd','dVdVVVDDd','.dVVDDDd.','..ddddd..'],{d:'#6a3aa0',L:'#cfd6da',V:'#c9a6e8',D:'#c9a6e8'}]};
+M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#9f9ca2',W:'#fffdf7',S:'#cfd6da',Y:'#ffd23f',y:'#f2a03a'}]};
 const grHash=(a,b)=>{let h=Math.imul(a+911,374761393)^Math.imul(b+77,668265263);h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};
 function grBloom([m,c],x,y){const w=m[0].length;x-=w>>1;m.forEach((r,j)=>{for(let i=0;i<w;){let n=i;while(n<w&&r[n]===r[i])n++;if(c[r[i]])R(x+i,y+j,n-i,1,c[r[i]]);i=n;}});}
 function grFlowers(M){const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1,T=new Set(),F=[],n=PTH_BLK*PTH_C;
 M.forEach((t,k)=>{if(t===1)T.add(Math.floor((Math.floor(k/1000)-100)/PTH_BLK)+','+Math.floor(k%1000/PTH_BLK));});
-T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>.35?'T':v>-.6?'M':'V';
+T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>0?'T':'M';
 [[4,8],[13,6],[9,15]].forEach(([i,j],q)=>{const x=a*n+(h&1?17-i:i)+((h>>>(4+q))&1),y=b*n+j;if(is(x,y))F.push([x,y,k,(h>>>(8+q))&1]);});});
 F.sort((p,q)=>p[1]-q[1]).forEach(([x,y,k,t])=>{const top=y-9-t,D='#2f7a3a',E='#4f9e43';
 R(x,top+5,1,y-top-3,D);R(x-3,y-3,1,2,D);R(x-2,y-2,1,3,D);R(x-1,y,1,2,D);R(x-4,y-5,1,2,E);R(x-3,y-4,1,1,E);
@@ -136,7 +135,7 @@ done:['Done',P=>{P(2,8,3,3,'#3c8a3a');P(4,10,3,3,'#3c8a3a');P(6,8,3,3,'#3c8a3a')
 undo:['Undo',P=>{P(4,4,7,2,'#4b9bd6');P(11,5,2,2,'#4b9bd6');P(12,7,2,4,'#4b9bd6');P(10,11,3,2,'#4b9bd6');P(5,12,6,2,'#4b9bd6');P(1,4,3,2,'#4b9bd6');P(3,2,2,2,'#4b9bd6');P(3,6,2,2,'#4b9bd6');P(5,4,5,1,'#a8e0da');}],
 erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#7dc46c');P(4,6,2,2,'#7dc46c');P(10,4,2,2,'#7dc46c');P(8,10,2,2,'#7dc46c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
 Object.assign(PTH_ART,{p:['Path',PTH_ART.lay[1]],g:['Grass',PTH_ART.erase[1]],
-f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3c8a3a');P(3,9,1,1,'#4f9e43');P(12,8,1,1,'#4f9e43');P(7,4,1,1,'#4f9e43');[[3,3,'#f4a7b9','#f4a7b9'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#c9a6e8','#c9a6e8']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
+f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3c8a3a');P(3,9,1,1,'#4f9e43');P(12,8,1,1,'#4f9e43');P(7,4,1,1,'#4f9e43');[[3,3,'#f4a7b9','#f4a7b9'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#f4a7b9','#f4a7b9']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
 w:['Water',P=>{P(2,2,12,12,'#4796a8');P(2,2,12,2,'#a06c48');P(4,6,8,6,'#4796a8');P(5,7,3,1,'#a8e0da');P(8,10,3,1,'#a8e0da');P(2,13,12,1,'#a8e0da');}],
 b:['Wood',P=>{for(let i=0;i<3;i++){P(2,2+i*4,12,4,'#c99b5c');P(2,2+i*4,12,1,'#dfa868');P(2,5+i*4,12,1,'#8a5a36');}P(5,4,2,1,'#8a5a36');P(9,8,2,1,'#8a5a36');P(4,12,2,1,'#8a5a36');}],
 m:['Move',P=>{const C='#fffdf7',D='#cfd6da';P(7,1,2,14,C);P(6,2,4,1,C);P(5,3,6,1,C);P(6,13,4,1,C);P(5,12,6,1,D);P(8,4,1,8,D);}]});

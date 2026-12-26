@@ -107,7 +107,6 @@ document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contain
 window.__scene=k=>goScene(k);window.__sceneNow=()=>scene; // used by the automated checks
 window.__room=(x,y)=>{[x,y]=rmEye(x,y);return [(RX+x)*S,(RY+y)*S];}; // automated checks: a spot in the cottage on the screen (the cottage has its own scale)
 function goScene(k){if(k==='island'&&ISLE_OFF)return;if(voy){voy=null;document.body.classList.remove('voyaging');}
-  if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
   if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;   // the forest, also from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}

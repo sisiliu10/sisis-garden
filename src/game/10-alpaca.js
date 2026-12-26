@@ -127,7 +127,7 @@ function alpDrawHere(t){if(abedIn()&&!alpGagOn()){abedSleep(t);alpCareFX(Math.ro
   if(nap){
     X.drawImage(alpBedLayers(bed)[0],x-24,y-22);
   }
-  drawAlpaca(alp.x,alp.y-alpHopY(),alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap,performance.now()<alpHappyUntil);
+  drawAlpaca(alp.x,alp.y-alpHopY(),alp.dir,nap?0:alp.moving?Math.floor(t*(abedWant?9:5))%2+1:0,t,nap,performance.now()<alpHappyUntil);
   if(nap)X.drawImage(alpBedLayers(bed)[1],x-24,y-22);
   alpCareFX(x,y);
   if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
