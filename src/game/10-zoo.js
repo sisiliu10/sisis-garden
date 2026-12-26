@@ -50,13 +50,16 @@ function zooClean(o){
     const L={i:String(x.i),t:int(x.t,9e15),k:x.k,r:x.r?1:0,g:x.g?1:0,c:int(x.c,200),l:(Array.isArray(x.l)?x.l:[]).filter(kk).slice(-80).map(e=>[String(e[0]),int(e[1],1e9)])};
     if(x.x&&typeof x.x==='object'){const w=x.x;L.x={d:int(w.d,7),n:int(w.n,9999),top:str(w.top,40),th:str(w.th,40),v:(Array.isArray(w.v)?w.v:[]).filter(kk).slice(0,15).map(e=>[String(e[0]),int(e[1],999)])};}
     return L;});
-  return {a,t:int(o.t,1e9),f:str(o.f,10),w:str(o.w,10),m};
+  const rd=[...new Set((Array.isArray(o.rd)?o.rd:[]).filter(i=>typeof i==='string'&&/^f[glw][\w-]{1,64}\d{13}$/.test(i)))].sort((p,q)=>q.slice(-13)-p.slice(-13)).slice(0,120);   // opened letters from friends
+  return {a,t:int(o.t,1e9),f:str(o.f,10),w:str(o.w,10),m,rd};
 }
 let zooZ=null, zooReady=false, zooSaveT=null;
 const zooKey=()=>'garden-zoo-'+(myId||'me');
 function zooState(){
   if(zooZ&&zooZ._k===zooKey())return zooZ;
   let z=zooClean(null);try{z=zooClean(JSON.parse(localStorage.getItem(zooKey())));}catch(e){}
+  /* until 26 Dec 2026 opened letters were only noted on the device: take those along */
+  try{z.rd=zooClean({rd:z.rd.concat(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[])}).rd;}catch(e){}
   z._k=zooKey();zooZ=z;zooReady=!(window.__zoo&&myId);
   if(!zooReady){const k=z._k;window.__zoo.load().then(d=>{if(d&&zooZ&&zooZ._k===k){Object.assign(zooZ,window.__zoo.merge(zooZ,d));zooKeep();}}).catch(()=>{}).finally(()=>{zooReady=true;});}
   return z;
@@ -64,7 +67,7 @@ function zooState(){
 function zooKeep(){try{localStorage.setItem(zooKey(),JSON.stringify(zooClean(zooZ)));}catch(e){}}
 function zooSave(){
   zooKeep();if(!(window.__zoo&&myId))return;clearTimeout(zooSaveT);
-  zooSaveT=setTimeout(()=>{const k=zooZ._k;window.__zoo.save(zooClean(zooZ)).then(d=>{if(d&&typeof d==='object'&&zooZ._k===k){Object.assign(zooZ,zooClean(d));zooKeep();}}).catch(()=>{});},1500);
+  zooSaveT=setTimeout(()=>{const k=zooZ._k;window.__zoo.save(zooClean(zooZ)).then(d=>{if(d&&typeof d==='object'&&zooZ._k===k){Object.assign(zooZ,window.__zoo.merge(zooZ,d));zooKeep();}}).catch(()=>{});},1500);
 }
 const zooPad=n=>String(n).padStart(2,'0');
 const zooDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+zooPad(d.getMonth()+1)+'-'+zooPad(d.getDate());};
@@ -162,7 +165,7 @@ function zooTapAt(lx,ly){
       return true;}}
   return false;
 }
-const mailboxNews=()=>!visiting&&!!myId&&!!zooState().t&&zooUnread()>0;
+const mailboxNews=()=>!visiting&&!!myId&&zooReady&&!!zooState().t&&zooUnread()>0;
 const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-(mailboxNews()?41:26)&&ly<MAILBOX.y+3;
 // the mailbox right of the cottage: blue, a red flag that is up when there is something new
 function drawMailbox(t){
@@ -347,17 +350,15 @@ function animalCanvas(k,seen,w,h){
   pxCanvas(c);return c;
 }
 /* letters from friends (Sisi, 15 Dec 2026): made from what friends did, read from their own rows (10-gift.js, 10-flora.js);
-   nothing stored but which ones you opened, on this device */
+   stored is only which ones you opened (`rd` in the zoo row, so on every device). Waterings: one note per friend and day */
 function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e5;
   (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
-  (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
+  (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+(Date.parse(r.d)||at),t:at,k:'f',f:'water',n:r.n||'A friend'});});
   const lold=Date.now()-60*864e5;
   (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,drw:e.d,g:e.g,y:e.y,by:e.by});});
   return out;}
-let mailFrSeen=null;
-function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
-const mailFrRead=m=>mailFrSet().has(m.i);
-function mailFrMark(m){const s=mailFrSet();if(s.has(m.i))return;s.add(m.i);try{localStorage.setItem('garden-fmail-'+(myId||'me'),JSON.stringify([...s].slice(-200)));}catch(e){}}
+const mailFrRead=m=>zooState().rd.includes(m.i);
+function mailFrMark(m){const Z=zooState();if(Z.rd.includes(m.i))return;Z.rd.push(m.i);zooSave();}
 const mailAll=Z=>mailFriendL().concat(Z.m.filter(m=>m.k==='h')).sort((a,b)=>b.t-a.t);
 function renderMail(){
   const Z=zooState(),body=document.getElementById('mailBody');body.innerHTML='';
