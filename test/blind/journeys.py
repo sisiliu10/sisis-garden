@@ -4008,7 +4008,7 @@ def cottage_drag(pw, chk, device):
         chk("and moves neither the sofa nor you", at("sofa") == s0 and pg.evaluate("()=>window.__avPos()")[:2] == p0[:2])
         hit = [i for i in ids if ev("(()=>{const q=window.__hf.screen(a[0]);return document.elementFromPoint(q[0],q[1])&&document.elementFromPoint(q[0],q[1]).id})()", i) == "c"]
         chk("every piece can be reached", len(hit) >= 12, str(hit))
-        free = next(q for q in ((60, 180), (92, 122), (60, 210), (90, 70)) if ev("window.__hf.free('lamp',a[0]-4,a[1]-4)", *q))
+        free = next(q for q in ((60, 172), (88, 100), (24, 150), (90, 70)) if ev("window.__hf.free('lamp',a[0]-4,a[1]-4)", *q))
         c.point(*ev("window.__hf.floor(a[0],a[1])", *free)); pg.wait_for_timeout(3500)
         a = pg.evaluate("()=>window.__avPos()"); uv = ((a[1] - 94) * 2 + a[0] - 106) / 2, ((a[1] - 94) * 2 - a[0] + 106) / 2
         chk("a tap on the floor walks right there", abs(uv[0] - free[0]) < 5 and abs(uv[1] - free[1]) < 5, "%s %s" % (free, uv))
@@ -4021,7 +4021,7 @@ def cottage_drag(pw, chk, device):
         chk("the spot is saved", (rm().get("p") or {}).get("sofa") == s1, str(rm()))
         b = at("bed")
         chk("it never lands on the bed", not ev("window.__hf.free('sofa',a[0]+4,a[1]+10)", *b))
-        chk("nor in front of the door", not ev("window.__hf.free('ctab',58,244)"))
+        chk("nor in front of the door", not ev("window.__hf.free('ctab',58,184)"))
         c.point(14, 130); pg.wait_for_timeout(200)
         chk("a tap beside everything lets go of the piece", not pg.locator("#rmAsk").is_visible())
         l0 = at("lamp"); lx, ly = ev("window.__hf.screen('lamp')")
@@ -4077,9 +4077,9 @@ def cottage_drag(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__scene('house');}"); pg.wait_for_timeout(1500)
-        r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [47, 100, 0], str((r, at("sofa"))))
+        r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [47, 104, 0], str((r, at("sofa"))))
         chk("no paint roller on a visit", not seen(c.btn("Decorate")))
-        drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [47, 100, 0], str(at("sofa")))
+        drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [47, 104, 0], str(at("sofa")))
         chk("everything on the walls hangs on the one you see", at("pin")[2] == 0, str(at("pin")))
         if SHOT: pg.screenshot(path=SHOT)
     finally:

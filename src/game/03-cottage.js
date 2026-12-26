@@ -76,7 +76,7 @@ function houseUpdate(dt,t){
   const [avU,avV]=rmUV(av.x,av.y);if(avV>RM_M+2){exitHouse();return;}   /* over the door mat and down the step */
   deskSpot();
   houseNear=null; let bd=1e9;
-  const door=avV>RM_M-42&&Math.abs(avU-RM_DU)<11;
+  const door=!napping&&avV>RM_M-42&&Math.abs(avU-RM_DU)<11;
   if(!door)for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.pc==='pin'?14:22)&&d<bd){bd=d;houseNear=o;}}
   if(rmBarOn)setPrompt(null);
   else if(houseNear) setPrompt(houseNear.label,'E');
