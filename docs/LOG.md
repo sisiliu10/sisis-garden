@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, nachts: Schere, Stein, Papier
+- Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen".
+- Neuer Sticker "Duel" auf der Karte neben Hug und Kiss. Man läuft hin, der andere nimmt an oder nicht, beide wählen, die Hände schütteln dreimal und gehen auf. Gleichstand = nochmal. Alle im Garten sehen zu.
+- Die Karte hat jetzt zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
+- Von Panfu belegt ist nur das Einladen, Annehmen und Gewinnen einer Runde; ein Bild war nicht zu finden, Aussehen und Ablauf der Hände sind unsere.
+- Annahmen: eine Runde entscheidet, keine Münzen, auch mit Fremden im selben Garten, nur im Garten (wie Hug und Kiss).
+
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
 - 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.

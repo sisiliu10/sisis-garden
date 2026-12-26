@@ -2389,3 +2389,13 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}
+/* ---------- rock, paper, scissors: a low paper at the bottom (10-duel.js) ---------- */
+#duM{position:fixed;left:0;right:0;bottom:calc(max(var(--sab,0px),env(safe-area-inset-bottom)) + 10px);z-index:7;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;margin:0 auto;padding:8px 40px 8px;display:flex;justify-content:center;gap:4px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+#duM[hidden]{display:none}
+#duM .acell{width:84px;gap:4px;padding:2px 0;opacity:1}
+#duM .acell:disabled:not(.on){opacity:.4}
+#duM .acell.on img{transform:translateY(-4px)}
+#duM .duwho{cursor:default}#duM .duwho img{width:52px;height:52px;margin:1px 0}
+#duM .duwho b{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#duM .mx{position:absolute;top:8px;right:8px;margin:0;float:none}
+body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}

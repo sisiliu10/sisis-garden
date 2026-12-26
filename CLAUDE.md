@@ -358,6 +358,8 @@ login: Supabase. Email: Resend.
   host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
   Tapping a friend opens a sticker card (Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js; no Wave: Sisi, 25 Dec 2026). Journey "friend water".
   Hug and kiss are two different pictures (`10-love.js`, Sisi 25 Dec 2026): hug = arms round each other, one big beating heart; kiss = a peck on the cheek, the kissed one blushes and hops, many little hearts. Every look works (side view with `noArms`/`kiss`, `sideHugArm`); riding, swimming, on the swing or under a potion only the hearts show. Journey "hug and kiss".
+  Duel = rock, paper, scissors (`10-duel.js`, Sisi 26 Dec 2026, "wie bei Panfu"; only the invitation is known from there: ask somebody in the same place, they take it or not, win a round): sticker beside Hug and Kiss for everyone in the garden. A bubble over the asker's head, a low paper at the bottom (`#duM`: Play, then the three hands in your own skin colour), shake three times, open; even = again, else over.
+  No coins, no hearts, nothing stored. Presence `du`: a hand is only sent once both have chosen. Everybody in the garden sees it. Tests: `__duel()`, `__duelAsk()`. Journey "duel".
   A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
