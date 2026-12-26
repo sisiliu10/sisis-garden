@@ -143,9 +143,13 @@ Object.assign(PTH_ART,{p:['Path',PTH_ART.lay[1]],g:['Grass',PTH_ART.erase[1]],
 const SHOV={x:112,y:173};
 const shovAt=(x,y)=>hereOwns('shov')&&Math.abs(x-SHOV.x)<9&&y>SHOV.y-24&&y<SHOV.y+5;
 function shovTap(x,y){if(visiting||!myId||!shovAt(x,y))return false;av.target=null;av.run=false;buzz('tap');try{Sfx.lift();}catch(e){}pthStart(true);return true;}
-function drawShovel(x,y){R(x-4,y,9,1,'#6b4430');R(x-3,y+1,7,1,'#5a3420');
-  R(x-2,y-19,5,1,'#5a3420');R(x-2,y-18,1,2,'#5a3420');R(x+2,y-18,1,2,'#5a3420');R(x-2,y-16,5,1,'#5a3420');
-  R(x-1,y-15,3,8,'#5a3420');R(x,y-15,1,8,'#c69f72');R(x-3,y-8,7,8,'#2a2430');R(x-2,y-7,5,7,'#9f9ca2');R(x-2,y-7,2,7,'#eef3f2');R(x,y-8,1,3,'#8a5a36');}
+/* the shovel (redrawn 26 Dec 2026, Sisi: "Schaufel schöner machen"): round red grip like the cottage's roof, wooden shaft, light steel blade;
+   held = in your hands or in the catalogue (the whole blade), else it stands in a little heap of earth */
+const SHOV_PX=['..ooooo..','.oLRRRDo.','oLo...oRo','oRo...oDo','.oRooRDo.','..oRRDo..','...owo...','...owo...','...owo...','...owo...','...owo...','...owo...','ppppppppp','pHHSpSMSp','pHMMSMMSp','pHMMSMMSp','pHMMMMMSp','pHMMMMMSp','pHMMMMSSp','.pHMMMSp.','..pMMSp..','...ppp...'],
+  SHOV_C={o:'#5a3420',L:'#f4a7b9',R:'#e9506a',D:'#c23a52',w:'#d39a5e',p:'#4a5568',H:'#fffdf7',M:'#d9dfe2',S:'#a9b4bd'};
+function drawShovel(x,y,held){if(held){grBloom([SHOV_PX,SHOV_C],x,y-21);return;}
+  R(x-7,y+1,15,2,'#5f9a50');grBloom([SHOV_PX.slice(0,19),SHOV_C],x,y-18);
+  R(x-5,y-1,11,1,'#6b4430');R(x-6,y,13,2,'#6b4430');R(x-3,y-1,6,1,'#a06c48');R(x-5,y,11,1,'#8a5a36');R(x+2,y,2,1,'#a06c48');R(x-2,y+1,2,1,'#8a5a36');R(x-7,y,1,2,'#4f9e43');R(x+7,y-1,1,3,'#4f9e43');}
 function pthStart(dig){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();dig=!!dig||owns('shov');pth=dig?{dig:true,tool:'m'}:{tool:'lay'};if(dig){browseY=camY;pthUndo=[];}
   document.body.classList.add('pathing');document.body.classList.toggle('digging',dig);pthPaint();}
 function pthStop(){pth=null;dgFlush();pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing','digging');pthPal.hidden=true;}

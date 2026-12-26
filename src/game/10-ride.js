@@ -69,7 +69,7 @@ function rdWatch(dt){
     for(let i=0;i<6;i++)spawn({kind:'spark',x:av.x+(Math.random()*16-8),y:av.y-14-Math.random()*8,vy:-10,life:.5});
     earnCoins(RD_DUCK_COINS,av.x,av.y-18);try{Sfx.quack(.8);}catch(e){}buzz('double');}}
 /* the duckling on your pond, for a day; visitors see it too */
-const rdDuckAt=t=>[POND.x-34+Math.round(Math.sin(t*.16)*22),POND.y+5+Math.round(Math.sin(t*.23)*5)];
+const rdDuckAt=t=>[POND.x-32+Math.round(Math.sin(t*.16)*16),POND.y+5+Math.round(Math.sin(t*.23)*5)];
 const rdDuckHome=()=>scene==='garden'&&!(rdDuckOn&&!visiting)&&flHere().d>flNow();
 let rdDip=0;
 function rdPondItems(t){if(!rdDuckHome())return [];const [x,y]=rdDuckAt(t);

@@ -289,7 +289,7 @@ function svElephant(x,y,dir,frame,tuck){const k='el'+(tuck?'z':frame||0),cv=svFa
 /* a few tufts, no more than the garden has, and one flamingo in the shallows (13-loop.js, in depth order) */
 const SV_TUFTS=[[226,304,1],[16,318,0],[92,396,1],[214,478,0],[222,520,1],[168,622,1],[232,652,0]];
 function svItems(t,list){SV_TUFTS.forEach(([x,y,k],i)=>list.push({y,d:()=>svPut(svS('gr'+k+i%3,()=>svGrassCv(i%3+2,k)),x,y)}));
-  const x=POND.x+48,y=POND.y+5,m=t%9<5.4?1:0;list.push({y,d:()=>{R(x-5,y+1,10,1,'#9fc4ef');svPut(svFace('fl'+m,()=>svFlamingo(m),-1),x,y);}});}
+  const x=POND.x+40,y=POND.y+5,m=t%9<5.4?1:0;list.push({y,d:()=>{R(x-5,y+1,10,1,'#9fc4ef');svPut(svFace('fl'+m,()=>svFlamingo(m),-1),x,y);}});}
 /* the sky's life: one balloon, a small flock (gsLife, behind everything) */
 function svAir(t){const bx=((92+t*.35+300)%600)-300,c=svS('bird',()=>[mix('#6a3aa0','#4a3830',.55)])[0];X.drawImage(svS('bl',()=>svBalloonCv(0)),Math.round(120+bx),Math.round(74+Math.sin(t*.35)*2));
   const fx=-180+((40+t*5+600)%900),fy=122+Math.sin(t*.2)*4;for(let i=0;i<5;i++){const k=(i+1)>>1,x=Math.round(fx-k*6-(i&1)*2),y=Math.round(fy+(i&1?-1:1)*k*2.4),u=Math.floor(t*4+i*.7)%2;R(x-2,y-1+u,2,1,c);R(x,y,1,1,c);R(x+1,y-1+u,2,1,c);}}
