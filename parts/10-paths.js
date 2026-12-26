@@ -1,8 +1,9 @@
-/*d0598ba938*/
+/*6e36a7bb51*/
 
 
 
-const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220,PTH_REST=280;
+const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220,PTH_REST=280,PTH_BLK=3;
+const pthTile=(x,y)=>[Math.floor(x/PTH_C/PTH_BLK)*PTH_BLK,Math.floor(y/PTH_C/PTH_BLK)*PTH_BLK];
 const pthKey=(c,r)=>(c+100)*1000+r;
 function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
 
@@ -20,11 +21,11 @@ const grAt=(x,y)=>grMap().get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))||
 
 
 
-function grSoft(M,paths,t,ring){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has(k)||paths.has(k)),v=k=>own(k)||oth(k)&&(own(k+1)||own(k-1)||own(k+1000)||own(k-1000))?1:0,memo=new Map(),B=k=>{let s=memo.get(k);if(s===undefined){s=(4*v(k)+2*(v(k+1)+v(k-1)+v(k+1000)+v(k-1000))+v(k+1001)+v(k+999)+v(k-1001)+v(k-999))/16;memo.set(k,s);}return s;};
+function grSoft(M,paths,t,ring){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has(k)||paths.has(k)),v=k=>own(k)||oth(k)&&(own(k+1)||own(k-1)||own(k+1000)||own(k-1000))?1:0,memo=new Map(),B=k=>{let s=memo.get(k);if(s===undefined){s=0;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)s+=(3-Math.abs(a))*(3-Math.abs(b))*v(k+a*1000+b);s/=81;memo.set(k,s);}return s;};
 const C=new Set();M.forEach((q,k)=>{if(q===t)for(const o of ring?[0,1,-1,1000,-1000,1001,999,-1001,-999]:[0,1,-1,1000,-1000])if(!oth(k+o))C.add(k+o);});
 const S=new Map();C.forEach(k=>{if([0,1,-1,1000,-1000,1001,999,-1001,-999].every(o=>B(k+o)>.44)){S.set(k,1);return;}
 const m=new Uint8Array(36);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const sx=i<3?-1:1,sy=j<3?-1:1,a=Math.abs(i-2.5)/6,b=Math.abs(j-2.5)/6;
-const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[j*6+i]=f>=.44?1:ring&&f>=.2?2:0;}S.set(k,m);});
+const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[j*6+i]=f>=.44?1:ring&&f>=.28?2:0;}S.set(k,m);});
 return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
 function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',zh=T.ground==='courtyard',
 
@@ -153,9 +154,9 @@ const pthSnap=()=>{const w=wallet();return {pa:w.pa||null,gr:w.gr||null};};
 function pthSave(){const w=wallet();w.gd=(w.gd||0)+1;saveWallet();}
 function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p.pa)w.pa=p.pa;else delete w.pa;w.gr=p.gr||[];dgFlush();pthSave();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
 
-function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1,t=GR_KIND[kind]||0;let P=null,G=null;const ch=[];
+function pthBrush(x,y,kind){kind=kind===true?'p':kind||'g';const w=wallet(),big=!!pth&&!!pth.dig,[c0,r0]=big?pthTile(x,y):[Math.round(x/PTH_C)-1,Math.round(y/PTH_C)-1],bn=big?PTH_BLK:2,t=GR_KIND[kind]||0;let P=null,G=null;const ch=[];
 const pa=()=>P||Array.isArray(w.pa)&&w.pa||PTH_DEFAULT,had=pthSnap();
-for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3,on=pa().includes(k),g0=(G||grMap()).get(k)||0;
+for(let c=c0;c<c0+bn;c++)for(let r=r0;r<r0+bn;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3,on=pa().includes(k),g0=(G||grMap()).get(k)||0;
 if(kind!=='g'&&(inPond(cx,cy,3)||cy<150||cy>WORLD_H-2||cx<-OX||cx>CW+OX))continue;
 if(kind==='p'?on:t?g0===t:!on&&!g0)continue;
 if(kind==='p'&&pa().length>=PTH_MAX||t&&!g0&&(G||grMap()).size>=GR_MAX)continue;

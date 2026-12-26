@@ -3789,7 +3789,7 @@ def shovel(pw, chk, device):
         n0 = P("gr()"); c.press(pg.locator("#pthPal [aria-label=Water]")); (x0, y0) = at(60, 240)
         pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.up(); pg.mouse.down(); pg.mouse.move(x0 + 9, y0, steps=3); pg.mouse.up(); pg.wait_for_timeout(200)
         chk("a tap or a small slip draws nothing", P("gr()") == n0)
-        draw((40, 246), (90, 246), "Water"); chk("a drag draws water", P("at(45,245)") == 2 and P("at(85,245)") == 2)
+        draw((40, 246), (90, 246), "Water"); chk("a drag draws water in whole tiles of 3 x 3 cells", P("at(45,245)") == 2 and P("at(85,245)") == 2 and all(P("at(%d,%d)" % (x, y)) == 2 for x in (39, 105) for y in (237, 249)), str(P("gr()")))
         draw((66, 238), (66, 254), "Wood"); chk("boards go over the water, one thing per cell", P("at(66,245)") == 3 and P("at(45,245)") == 2)
         draw((40, 262), (80, 262), "Flowers"); chk("flowers", P("at(60,262)") == 1)
         draw((66, 262), (66, 280), "Path"); chk("a path replaces the flowers under it", P("at(66,262)") == 0 and P("has(66,262)"))

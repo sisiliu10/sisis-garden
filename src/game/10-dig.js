@@ -2,7 +2,7 @@
    The finger only marks: what you paint is yours at once (wallet, Undo, saving: 10-paths.js), but the garden shows it scoop by
    scoop. You walk over with the shovel, the turf comes off (earth), then the new ground lies there. A water or flower line that
    closes a ring fills up by itself. Water gets ducks and lily pads, flowers get butterflies. */
-const DG_RATE=9,DG_EARTH=.26,DG_FILL=420,DG_GAP=30;
+const DG_RATE=5,DG_EARTH=.26,DG_FILL=420,DG_GAP=40;
 let dgQ=[],dgOpen=[],dgBits=[],dgVer=0,dgT=0,dgSide=1,dgBob=0;   /* dgQ: scoops still to dig [{cells,x,y,k}], dgOpen: scoops showing earth, dgBits: clods in the air */
 const dgWas=new Map();   /* cell -> what the garden still shows there: {p: path, g: ground kind} */
 /* a brush stroke changed these cells: [[key, was path, was ground]] */
@@ -15,7 +15,7 @@ function dgShown(){const L=pthHere(),M=grMap();if(!dgWas.size)return [L,M];
   const P=new Set(L),G=new Map(M);dgWas.forEach((o,k)=>{if(o.p)P.add(k);else P.delete(k);if(o.g)G.set(k,o.g);else G.delete(k);});return [[...P],G];}
 /* ---------- a closed ring fills up ---------- */
 /* d: the stroke that just ended ({lay, a, b, len}: first and last point, length in garden pixels); returns true if something was filled */
-function dgRing(d){const t=GR_KIND[d.lay];if(t!==1&&t!==2||!d.a||d.len<70)return false;const w=wallet(),gap=Math.hypot(d.a[0]-d.b[0],d.a[1]-d.b[1]);
+function dgRing(d){const t=GR_KIND[d.lay];if(t!==1&&t!==2||!d.a||d.len<90)return false;const w=wallet(),gap=Math.hypot(d.a[0]-d.b[0],d.a[1]-d.b[1]);
   if(gap<=DG_GAP){const n=Math.ceil(gap/3);for(let i=1;i<n;i++)pthBrush(d.b[0]+(d.a[0]-d.b[0])*i/n,d.b[1]+(d.a[1]-d.b[1])*i/n,d.lay);}   /* nearly closed counts */
   const M=grMap(),P=new Set(pthHere()),seen=new Set(),wide=new Set(),add=[];
   for(const s of d.cells){for(const o of [1,-1,1000,-1000]){const k0=s+o;if(seen.has(k0)||M.get(k0)===t)continue;
@@ -24,7 +24,7 @@ function dgRing(d){const t=GR_KIND[d.lay];if(t!==1&&t!==2||!d.a||d.len<70)return
     if(out)R0.forEach(k=>wide.add(k));else add.push(...R0.filter(k=>!M.has(k)&&!P.has(k)&&!inPond((Math.floor(k/1000)-100)*PTH_C+3,k%1000*PTH_C+3,3)));}}
   if(!add.length||M.size+add.length>GR_MAX)return false;
   pthUndo.push(pthSnap());w.gr=(w.gr||[]).concat(add.map(k=>t*1e6+k));pthPaint();   /* its own step: Undo takes only the filling away again */
-  add.sort((a,b)=>a%1000-b%1000||a-b);const n=Math.max(4,Math.ceil(add.length/14));for(let i=0;i<add.length;i+=n)dgAdd(add.slice(i,i+n).map(k=>[k,false,0]),d.lay);
+  add.sort((a,b)=>a%1000-b%1000||a-b);const n=Math.max(4,Math.ceil(add.length/10));for(let i=0;i<add.length;i+=n)dgAdd(add.slice(i,i+n).map(k=>[k,false,0]),d.lay);
   if(dgQ.length)dgQ[dgQ.length-1].end=true;
   const xs=[...d.cells].map(k=>(Math.floor(k/1000)-100)*PTH_C),mid=(add[0]%1000+add[add.length-1]%1000)/2*PTH_C+3,hi=Math.max(...xs)+17,lo=Math.min(...xs)-11,at=(Math.abs(d.b[0]-lo)<Math.abs(d.b[0]-hi)?[lo,hi]:[hi,lo]).map(x=>[x,mid]).find(([x,y])=>!blocked(x,y)&&!isWater(x,y));
   if(at)dgQ.slice(-Math.ceil(add.length/n)).forEach(q=>{q.at=at;});return true;}   /* you watch it fill from the bank */
@@ -67,7 +67,7 @@ function dgLife(){const M=grMap();if(dgLf.m===M&&dgLf.v===dgVer)return dgLf;cons
   for(let i=0;i<n;i++){const [c,r]=cr(fl[Math.floor((i+.5)*fl.length/n)]);F.fly.push([c*PTH_C+3,r*PTH_C-3,['#f4a7b9','#ffd23f','#fffdf7'][i]]);}
   return dgLf=F;}
 function dgItems(t){const L=[],F=dgLife(),PC=(gsty().lawn||[])[2]||'#b8e0a8';
-  if(pthDrag&&pthDrag.rdy&&!pthDrag.on&&pth&&pth.dig&&pthDrag.view===undefined){const [x,y]=pthAt(pthDrag.lx,pthDrag.ly),a=(Math.round(x/PTH_C)-3)*PTH_C,b=(Math.round(y/PTH_C)-3)*PTH_C;L.push({y:-60,d:()=>{R(a+6,b,24,36,PC==='#8fd17c'?'#b8e0a8':PC);R(a,b+6,36,24,PC==='#8fd17c'?'#b8e0a8':PC);}});}   /* the finger has rested: now it draws */
+  if(pthDrag&&pthDrag.rdy&&!pthDrag.on&&pth&&pth.dig&&pthDrag.view===undefined){const [c,r]=pthTile(...pthAt(pthDrag.lx,pthDrag.ly)),n=PTH_BLK*PTH_C;L.push({y:-60,d:()=>R(c*PTH_C,r*PTH_C,n,n,PC==='#8fd17c'?'#b8e0a8':PC)});}   /* the finger has rested: now it draws */
   /* marked: paler grass; just dug: open earth with a dark upper edge */
   dgQ.forEach(q=>q.cells.forEach(k=>{const x=(Math.floor(k/1000)-100)*PTH_C,y=k%1000*PTH_C;L.push({y:-60,d:()=>{R(x,y,6,6,PC==='#8fd17c'?'#b8e0a8':PC);}});}));
   dgOpen.forEach(q=>q.cells.forEach(k=>{const x=(Math.floor(k/1000)-100)*PTH_C,y=k%1000*PTH_C;L.push({y:-59,d:()=>{R(x,y,6,6,'#8a5a36');R(x,y,6,1,'#5a3420');R(x+k%4,y+3,2,1,'#6b4430');}});}));
