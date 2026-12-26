@@ -147,7 +147,7 @@ login: Supabase. Email: Resend.
   vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
 - Plants you sow (`10-flora.js`): the tulip button at the bottom beside the map (`#bPlant`, own garden only; Sisi, 24 Dec 2026: "zu versteckt oben",
-  so no Plant in "+ Add"; the vegetable bed is only for food) opens "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins). You choose the
+  so no Plant in "+ Add"; the vegetable bed is only for food) opens the same low tray as the vegetables (`vgTrayBox`, `vgTrayBtn`, `vgTrayShow`; Sisi, 26 Dec 2026) (FLORA, 10 min to 24 h, 2-40 coins). You choose the
   spot (Sisi, same evening): the plant hovers over the meadow (`flPut`), tap or drag it to where it grows (nearest free spot in
   `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; a grown one stays when tapped, you walk over; only its shovel bubble (`flDig`, 5 s) takes it out (Sisi, 24 Dec 2026: plants vanished);
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
