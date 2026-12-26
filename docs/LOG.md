@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Der Shop-Knopf ist ein Einkaufswagen (live)
+- Sisi: "Markt Symbol nicht so ganz klar". Nach vier Runden mit Bildern: "Einfacher Wagen. Aber sollte simpel aussehen. Und gute Farbe". Jetzt ein schlichter blauer Wagen ohne Muster statt Marktstand.
+- Annahme: Blau, weil sich Rot mit der Tulpe daneben beißt (Sisi) und Lila, Grün und Braun in der Leiste schon vergeben sind.
+
 ## 26 Dec 2026, morgens: Mochi trabt ins Bett (live)
 - Sisi: "Wenn man auf Bett klickt sollte Lama etwas schneller dahin laufen". Er läuft jetzt zweieinhalbmal so schnell hin (45 statt 18, du selbst gehst 70), die Beine gehen schneller mit.
 
