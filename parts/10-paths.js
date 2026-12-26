@@ -1,4 +1,4 @@
-/*f91c50a1b0*/
+/*4c85bc035f*/
 
 
 
@@ -29,16 +29,19 @@ const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[
 return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
 
 
-function grFlowers(M,G){let c0=1e9,c1=-1e9,r0=1e9,r1=-1e9;const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1;
-M.forEach((t,k)=>{if(t!==1)return;const c=Math.floor(k/1000)-100,r=k%1000;c0=Math.min(c0,c);c1=Math.max(c1,c);r0=Math.min(r0,r);r1=Math.max(r1,r);});
-for(let b=Math.floor(r0*PTH_C/6);b*6<(r1+1)*PTH_C;b++)for(let a=Math.floor(c0*PTH_C/9)-1;a*9<=(c1+1)*PTH_C;a++){
-const h=((a*73856093)^(b*19349663))>>>0,x=a*9+(b&1?6:2)+(h>>>4)%2,y=b*6+4;if(!is(x-2,y)||!is(x+2,y))continue;
-const v=Math.sin(x*.05+y*.035+1)+Math.sin(y*.06-x*.03),n=v>.5?0:v>-.55?1:2;
-R(x-3,y,2,1,G[2]);R(x-2,y+1,2,1,G[2]);R(x+2,y,2,1,G[2]);R(x+1,y+1,2,1,G[2]);R(x-1,y+2,3,1,G[0]);R(x,y-1,1,3,G[0]);
-if(!is(x,y+6)){R(x-3,y+1,1,2,G[1]);R(x+3,y+1,1,2,G[1]);}
-if(n===0){R(x-2,y-5,5,4,'#f4a7b9');R(x-1,y-5,1,1,'#f4a7b9');R(x+1,y-5,1,1,'#f4a7b9');R(x-1,y-1,3,1,'#f4a7b9');R(x+2,y-4,1,3,'#f4a7b9');R(x-1,y-4,1,2,'#fde4d0');}
-else if(n===1){R(x-1,y-5,3,5,'#fffdf7');R(x-2,y-4,5,3,'#fffdf7');R(x-1,y-1,3,1,'#cfd6da');R(x,y-3,1,1,'#ffd23f');R(x-1,y-3,1,1,'#ffd23f');R(x+1,y-3,1,1,'#f2a03a');}
-else{R(x-1,y-5,3,4,'#c9a6e8');R(x-2,y-4,5,2,'#c9a6e8');R(x-1,y-2,3,1,'#c9a6e8');R(x,y-4,1,1,'#fffdf7');}}}
+const GR_FLW={
+T:[['.d.d.d.','dPdPdPd','dLPPPDd','dLPPPDd','dLPPPDd','.dPPDd.','..ddd..'],{d:'#c96f6f',P:'#f4a7b9',L:'#fde4d0',D:'#f4a7b9'}],
+M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#9f9ca2',W:'#fffdf7',S:'#cfd6da',Y:'#ffd23f',y:'#f2a03a'}],
+V:[['..ddddd..','.dLLVLVd.','dLVVdVVVd','dVdVVVdVd','dVVVdVVDd','dVdVVVDDd','.dVVDDDd.','..ddddd..'],{d:'#6a3aa0',L:'#cfd6da',V:'#c9a6e8',D:'#c9a6e8'}]};
+const grHash=(a,b)=>{let h=Math.imul(a+911,374761393)^Math.imul(b+77,668265263);h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};
+function grBloom([m,c],x,y){const w=m[0].length;x-=w>>1;m.forEach((r,j)=>{for(let i=0;i<w;){let n=i;while(n<w&&r[n]===r[i])n++;if(c[r[i]])R(x+i,y+j,n-i,1,c[r[i]]);i=n;}});}
+function grFlowers(M){const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1,T=new Set(),F=[],n=PTH_BLK*PTH_C;
+M.forEach((t,k)=>{if(t===1)T.add(Math.floor((Math.floor(k/1000)-100)/PTH_BLK)+','+Math.floor(k%1000/PTH_BLK));});
+T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>.35?'T':v>-.6?'M':'V';
+[[4,8],[13,6],[9,15]].forEach(([i,j],q)=>{const x=a*n+(h&1?17-i:i)+((h>>>(4+q))&1),y=b*n+j;if(is(x,y))F.push([x,y,k,(h>>>(8+q))&1]);});});
+F.sort((p,q)=>p[1]-q[1]).forEach(([x,y,k,t])=>{const top=y-9-t,D='#2f7a3a',E='#4f9e43';
+R(x,top+5,1,y-top-3,D);R(x-3,y-3,1,2,D);R(x-2,y-2,1,3,D);R(x-1,y,1,2,D);R(x-4,y-5,1,2,E);R(x-3,y-4,1,1,E);
+R(x+3,y-4,1,3,E);R(x+2,y-2,1,3,E);R(x+1,y,1,2,E);R(x+4,y-5,1,2,E);grBloom(GR_FLW[k],x,top);});}
 function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',zh=T.ground==='courtyard',
 
 W=zh?['#679a42','#b5976c','#52a3b4','#6fbcc6','#8accd0','#c4ecea']:T.npond?['#1d1a22','#5cf5ff','#3d8a9c','#4796a8','#52a3b4','#86c9c9']:[gsIsTheme(T.ground)||T.ground==='savanna'?L[1]:'#82b05a',T.ground==='savanna'?pc[1]:'#a06c48','#3d8a9c','#4796a8','#52a3b4','#86c9c9']; /*palette:off*/
@@ -53,13 +56,12 @@ const U=any(c,r-1),D=any(c,r+1),A=any(c-1,r),B=any(c+1,r),g0=L[0];
 if(!U&&!A){R(x,y,2,1,g0);R(x,y+1,1,1,g0);}if(!U&&!B){R(x+4,y,2,1,g0);R(x+5,y+1,1,1,g0);}if(!D&&!A){R(x,y+5,2,1,g0);R(x,y+4,1,1,g0);}if(!D&&!B){R(x+4,y+5,2,1,g0);R(x+5,y+4,1,1,g0);}};
 const soft=(F,col)=>F.S.forEach((m,k)=>{const x=(Math.floor(k/1000)-100)*6,y=k%1000*6;if(m===1){R(x,y,6,6,col(1));return;}
 for(let j=0;j<6;j++)for(let i=0,p=null,i0=0;i<=6;i++){const v=i<6?m[j*6+i]:0,c=v?col(v,F.at,x+i,y+j):null;if(c!==p){if(p)R(x+i0,y+j,i-i0,1,p);p=c;i0=i;}}});
-const FG=dark?['#1f5a2e','#1f5a2e','#2f7a3a','#4f9e43']:['#3c8a3a','#4f9e43','#4f9e43','#8fd17c'];
-soft(grSoft(M,paths,1),(v,at,x,y)=>!at?FG[1]:!at(x,y+1)?FG[0]:FG[1]);
+soft(grSoft(M,paths,1),()=>dark?'#1f5a2e':T.lawn?L[1]:L[0]);
 soft(grSoft(M,paths,2,true),(v,at,x,y)=>v===2?W[0]:!at?W[2]:!at(x,y-1)?W[1]:!at(x,y-2)||!at(x,y-3)&&at(x-3,y)&&at(x+3,y)?W[1]:!at(x,y+1)?W[5]:W[2]);
 
 const none=new Set();let D=M;for(const c of [W[3],W[4]]){const N=new Map();D.forEach((t,k)=>{if(t===2&&[1,-1,1000,-1000,1001,999,-1001,-999].every(o=>D.get(k+o)===2||D===M&&(M.has(k+o)||paths.has(k+o))))N.set(k,2);});if(!N.size)break;soft(grSoft(N,none,2),()=>c);D=N;}
 for(const [k,t] of M)cell(k,t);
-grFlowers(M,FG);}
+grFlowers(M);}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 
 
