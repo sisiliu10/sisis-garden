@@ -36,8 +36,7 @@ const dvO=(P,cx,cy,rx,ry,c)=>{for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){const w=M
 /* the diving tower: a wall with a side in the shade, its height painted on it, and up the front a vine with big blossoms (another
    colour every round); at the foot the step where the duck waits, on top the platform with a rail */
 const DV_TOPH=20,DV_FOOT=9,DV_COL=[   /* front, its light edge, side, blossom, its shade */
-  ['#eef3f2','#ffffff','#cfd6da','#f4a7b9','#fde4d0'],['#f6ead2','#fffdf7','#d9c4a3','#f4a7b9','#fde4d0'],['#eef3f2','#ffffff','#cfd6da','#9fc4ef','#eef3f2'],
-  ['#fde4d0','#fffdf7','#f7d3b5','#ffffff','#fffdf7'],['#f6ead2','#fffdf7','#d9c4a3','#9fc4ef','#eef3f2'],['#eef3f2','#ffffff','#cfd6da','#ffd23f','#f6ead2']];
+  ['#fffdf7','#ffffff','#d9c4a3','#f4a7b9','#fde4d0'],['#fffdf7','#ffffff','#d9c4a3','#ffd23f','#f6ead2'],['#fffdf7','#ffffff','#d9c4a3','#9fc4ef','#eef3f2'],['#fffdf7','#ffffff','#d9c4a3','#c9a6e8','#eef3f2'],['#fffdf7','#ffffff','#d9c4a3','#e8506c','#f4a7b9'],['#fffdf7','#ffffff','#d9c4a3','#f2a03a','#f6ead2']];
 const dvBloom=(P,x,y,a,b)=>{for(const [i,j] of [[0,-4],[4,-1],[2,3],[-3,3],[-4,-1]])dvO(P,x+i,y+j,2.4,2.4,a);for(const [i,j] of [[0,-5],[4,-2],[-4,-2]])P(x+i,y+j,1,1,b);dvO(P,x,y,2,2,b==='#f6ead2'?'#f2a03a':'#ffd23f');P(x,y+2,1,1,'#f2a03a');};
 const dvTowerCv=lv=>dvCv('tower'+lv,52,DV_TOPH+DV_H+DV_FOOT+2,P=>{const y0=DV_TOPH,b=y0+DV_H,[A,L,S,F,G]=DV_COL[lv%DV_COL.length],D='#2a2430';
   P(1,y0+4,20,DV_H+DV_FOOT-4,A);P(1,y0+4,1,DV_H+DV_FOOT-4,L);P(21,y0+4,1,DV_H+DV_FOOT-4,D);P(22,y0+4,8,DV_H+DV_FOOT-4,S);
@@ -58,7 +57,6 @@ function dvBoard(x,tx,y,low,hot){const a0=tx-12,n=44,at=i=>y-4+(i<13?0:Math.roun
   beeR(x,a0+3,y-5,3,4,'#cfd6da');}
 /* a toy arrow: a wooden shaft, a red sucker in front, green at the end; f: it flies or is in your hand, without squeezed sucker */
 const dvArrowCv=f=>dvCv('arr'+f,24,9,P0=>{const P=(x,y,w,h,c)=>P0(24-x-w,y,w,h,c);P(4,4,15,1,'#dfa868');P(1,2,4,2,'#fffdf7');P(1,5,4,2,'#fffdf7');P(3,4,3,1,'#dfa868');if(f){P(17,3,2,3,'#d9483b');P(19,1,3,7,'#e8506c');P(21,1,1,7,'#f4a7b9');}else{P(18,3,2,3,'#d9483b');P(20,1,3,7,'#e8506c');}});
-const dvDartCv=()=>dvCv('dart',5,12,P=>{P(1,1,3,3,'#e8506c');P(1,1,3,1,'#f4a7b9');P(2,4,1,4,'#dfa868');P(1,8,3,3,'#fffdf7');});   /* the same, standing, for the row at the top */
 /* the trampoline; d: somebody lands on it */
 const dvTrampCv=d=>dvCv('tr'+d,54,28,P=>{for(const [a,h] of [[4,13],[17,17],[34,17],[47,13]]){P(a,9,3,h,'#9f9ca2');P(a,9,1,h,'#eef3f2');P(a,8+h,3,2,'#2a2430');}
   dvO(P,26,11,25,7,'#d9483b');dvO(P,26,9,25,7,'#e8506c');dvO(P,26,8,24,6,'#f4a7b9');dvO(P,26,9,24,6,'#e8506c');dvO(P,26,9,20,4.4,'#2a2430');dvO(P,26,d?11:9,19,d?3.4:4,'#4b9bd6');dvO(P,26,d?12:10,16,2.4,'#7fb2e8');dvO(P,26,d?12:10,6,1.2,'#eef3f2');});
@@ -75,6 +73,7 @@ const dvDuckCv=(f,b,s)=>dvCv('dk'+f+b+s,24,24,P0=>{const P=(x,y,w,h,c)=>P0(s>0?x
 const dvRollCv=(q,b)=>{const k='roll'+q+b;if(DV_CV[k])return DV_CV[k];const c=beeCv(24,24),x=c.getContext('2d');x.translate(12,12);x.rotate(q*Math.PI/2);x.drawImage(dvDuckCv(2,b,1),-12,-12);return DV_CV[k]=c;};
 const dvBalCv=()=>dvCv('bal',17,30,P=>{dvO(P,8,9,7,8,'#e8506c');P(4,5,2,3,'#f4a7b9');P(7,18,3,2,'#e8506c');});
 const dvBagCv=()=>dvCv('bag',21,21,P=>{dvO(P,10,10,9,9,'#fffdf7');for(const a of [6,12]){P(a+1,7,1,7,'#dfa868');P(a,5,3,3,'#e8506c');P(a,12,3,3,'#eef3f2');}});
+const dvFoamCv=()=>dvCv('foam',26,20,P=>{const B=[[12,8,6],[6,11,5],[19,11,5],[13,14,4]],q=(d,k,o)=>{for(const [a,b,r] of B)dvO(P,a-(o||0),b-(o||0),r-d,r-d,k);};q(-1,'#2a2430');for(const [a,b,r] of B){dvO(P,a,b,r,r,'#9fc4ef');dvO(P,a,b,r-1,r-1,'#eef3f2');P(a-r+3,b-r+2,2,2,'#ffffff');}});   /* a dollop of soap bubbles, nothing sticks on it */
 const dvHeapCv=()=>dvCv('heap',33,18,P=>{P(8,4,14,2,'#ffffff');P(5,6,21,3,'#ffffff');P(2,9,28,4,'#ffffff');P(1,13,30,3,'#eef3f2');P(3,16,26,1,'#cfd6da');P(20,6,6,3,'#eef3f2');P(24,9,6,4,'#eef3f2');P(18,13,12,3,'#cfd6da');});
 const dvStarCv=()=>dvCv('star',11,11,P=>{P(5,1,1,9,'#ffd23f');P(4,3,3,5,'#ffd23f');P(1,4,9,2,'#ffd23f');P(2,6,7,1,'#ffd23f');P(3,7,2,2,'#f2a03a');P(6,7,2,2,'#f2a03a');P(4,4,2,2,'#f6ead2');});
 /* the marks: a paper card with a small number */
@@ -117,12 +116,13 @@ function dvFit(){const dpr=devicePixelRatio||1,w=dvM.clientWidth,h=dvM.clientHei
   const k=Math.max(1,Math.floor(Math.min(w*dpr/97,h*dpr/190)+.001)),W=Math.ceil(w*dpr/k),H=Math.ceil(h*dpr/k),sat=Math.ceil(SAT*dpr/k),sab=Math.ceil(SAB*dpr/k);
   if(dvCan0.width!==W||dvCan0.height!==H){dvCan0.width=W;dvCan0.height=H;}dvCan0.style.width=W*k/dpr+'px';dvCan0.style.height=H*k/dpr+'px';dvG.imageSmoothingEnabled=false;
   const base=H-sab-64,cx=Math.floor(W/2),gx=W<120?0:cx-54,hw=Math.min(cx-2,100);
-  dvV={W,H,k:k/dpr,sat,cx,gx,base,x0:cx-hw,x1:cx+hw,y0:base+17,y1:H-sab,key:W+'x'+H};dvArt={};dvSeeds.style.width=DV_BW*dvV.k+'px';dvSeeds.style.height=13*dvV.k+'px';dvSeeds.style.top=(sat+3)*dvV.k+'px';}
+  dvV={W,H,k:k/dpr,sat,cx,gx,base,x0:cx-hw,x1:cx+hw,y0:base+17,y1:H-sab,key:W+'x'+H};dvArt={};dvSeeds.style.width=DV_BW*dvV.k+'px';dvSeeds.style.height=15*dvV.k+'px';dvSeeds.style.top=(sat+2)*dvV.k+'px';}
 addEventListener('resize',()=>{if(dvOn())dvFit();});
-/* the arrows you still have in a row at the top left, and what stands there after a round */
-let dvHudK='';const DV_BW=76;
+/* how many arrows you still have, on a paper sign like the coins, and what stands there after a round */
+let dvHudK='';const DV_BW=44;
 function dvHud(){if(!dv)return;const end=dv.ph==='end'&&dv.t>(dv.win<0?1:2.4),key=[dv.n,dv.ph==='grow',end,dv.pay,dv.own,dv.win,dv.lv].join();if(key===dvHudK)return;dvHudK=key;
-  const x=dvSeeds.getContext('2d');dvSeeds.width=DV_BW;dvSeeds.height=13;for(let i=0;i<dv.n;i++)x.drawImage(dvDartCv(),2+i*6,0);
+  const x=dvSeeds.getContext('2d');const N=String(dv.n),w=33+N.length*4;dvSeeds.width=DV_BW;dvSeeds.height=15;for(const [q,c] of [[0,'#2a2430'],[1,'#fffdf7']]){beeR(x,q,q+1,w-q*2,13-q*2,c);beeR(x,q+1,q,w-2-q*2,15-q*2,c);}x.save();x.translate(27,3);x.scale(-1,1);x.drawImage(dvArrowCv(0),0,0);x.restore();
+  [...N].forEach((d,a)=>[...DV_DIG[+d]].forEach((v,i)=>v==='1'&&beeR(x,30+a*4+i%3,5+Math.floor(i/3),1,1,'#2a2430')));
   dvSeeds.setAttribute('aria-label',dv.n+(dv.n===1?' arrow left':' arrows left'));
   dvTitle.hidden=dv.ph!=='grow';dvTitle.textContent=dv.lv?'Tower '+(dv.lv+1):'Duck Dive';dvEndEl.hidden=!end;dvPts.hidden=!dv.pay;dvPts.textContent='+'+dv.pay;dvAgain.textContent=dv.win<0?'Again':'Next';dvAgain.hidden=!dv.own;}
 dvAgain.onclick=()=>{if(!dv||!dv.own||dv.ph!=='end')return;dvSnd('tick',.3);dvStart();};
@@ -236,18 +236,16 @@ function dvEll(x,cx,cy,rx,ry,c){x.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const 
    a calm sky, mountains, a thick wood with palms, the lawn with the changing hut, and the pool with its stone rim. */
 const DV_LAND=[   /* sky from high up to the horizon; mountains light, shade, top; leaves dark to light; lawn; stone; clouds. Few, close tones, so that
      only the duck, you, the arrows and the ring stand out (Sisi, 26 Dec 2026: "bisschen farblich zu wild") */
-  {sky:['#7fb2e8','#9fc4ef'],mt:['#7fb2e8','#6fa6e3','#ffffff'],lf:['#6f9f4a','#79a852','#82b05a','#84bc52'],gr:['#b8e0a8','#8fd17c','#7dc46c'],st:['#f6ead2','#d9c4a3'],cl:['#ffffff','#eef3f2']},
-  {sky:['#9fc4ef','#f6ead2'],mt:['#cfd6da','#d9c4a3','#fffdf7'],lf:['#6f9f4a','#79a852','#82b05a','#84bc52'],gr:['#b8e0a8','#8fd17c','#7dc46c'],st:['#f6ead2','#d9c4a3'],cl:['#ffffff','#fffdf7']},
-  {sky:['#f7d3b5','#fde4d0'],mt:['#f4a7b9','#eba3bb','#fffdf7'],lf:['#5c9a3c','#5f9a50','#6f9474','#6f9f4a'],gr:['#82b05a','#79a852','#6f9f4a'],st:['#f6ead2','#d9c4a3'],cl:['#fffdf7','#f6ead2']},
-  {sky:['#17132e','#221a42'],mt:['#2d2d35','#221a42','#7a90c2'],lf:['#10241a','#1f5a2e','#1f5a2e','#2f7a3a'],gr:['#2f7a3a','#1f5a2e','#1f5a2e'],st:['#8fa0d6','#7a90c2'],cl:['#7a90c2','#7a90c2']}];
-const dvPalmCv=()=>dvCv('palm',52,94,P=>{const h=78;
-  for(let i=0;i<h;i++)P(12+Math.round(9*(i/h)*(i/h)),93-i,5,1,i%7?'#caa476':'#8a5a36');
-  for(const [a,b,g] of [[-20,8,1],[20,8,1],[-21,-3,0],[21,-3,0],[-12,-11,0],[12,-11,0],[0,14,1]])for(let i=0;i<=26;i++){const t=i/26,x=Math.round(23+a*t),w=Math.max(1,Math.round((1-Math.abs(t-.4)*1.5)*3.2)+1),y=Math.round(16+b*t-Math.sin(t*Math.PI)*8+t*t*6)-(w>>1);P(x,y,2,w,g?'#5c9a3c':'#6f9f4a');if(!g)P(x,y,2,1,'#84bc52');}
-  dvO(P,23,20,2,2,'#8a5a36');});
+  {sky:['#7fb2e8','#9fc4ef'],mt:['#8fa0d6','#7fb2e8','#eef3f2'],lf:['#4f9e43','#5f9a50','#79a852','#8fd17c'],gr:['#8fd17c','#7dc46c','#5f9a50'],st:['#f6ead2','#d9c4a3'],cl:['#ffffff','#eef3f2']},
+  {sky:['#9fc4ef','#f6ead2'],mt:['#c9a6e8','#9fc4ef','#fffdf7'],lf:['#4f9e43','#5f9a50','#79a852','#8fd17c'],gr:['#8fd17c','#7dc46c','#5f9a50'],st:['#f6ead2','#d9c4a3'],cl:['#ffffff','#fffdf7']},
+  {sky:['#f4a7b9','#fde4d0'],mt:['#c9a6e8','#eba3bb','#fde4d0'],lf:['#3c8a3a','#5c9a3c','#5f9a50','#7dc46c'],gr:['#7dc46c','#79a852','#5c9a3c'],st:['#f6ead2','#d9c4a3'],cl:['#fffdf7','#fde4d0']},
+  {sky:['#17132e','#221a42'],mt:['#2a2430','#1f3fa8','#8fa0d6'],lf:['#10241a','#1f5a2e','#1f5a2e','#2f7a3a'],gr:['#2f7a3a','#1f5a2e','#10241a'],st:['#8fa0d6','#7a90c2'],cl:['#7a90c2','#7a90c2']}];
 /* a round bush: dark rim, body, light side, a few leaves */
 function dvBush(x,a,b,r,C){beeDisc(x,a,b,r+1,C[0]);beeDisc(x,a,b,r,C[1]);beeDisc(x,a-1,b-2,r-2,C[2]);for(const [p,q,w] of [[-.45,-.5,4],[.2,-.25,3]])beeR(x,a+p*r,b+q*r,w,1,C[3]);}
-function dvMount(x,a,b,h,C){for(let y=0;y<h;y++){const w=y*.82,j=Math.round(Math.sin(y*.9)*1.2),l=Math.round(a-w)+j,r=Math.round(a+w)+j,m=Math.round(a+Math.sin(y*.5)*2+y*.12),Y=b-h+y,top=y<h*.3+Math.round(Math.sin(y*2.1));
-  beeR(x,l,Y,m-l,1,top?C[2]:C[0]);beeR(x,m,Y,r-m,1,C[1]);}}
+/* the garden's own farm trees (10-veg.js), so the pool belongs to it; by night in the night's greens */
+function dvTree(x,a,b,r,night,shape){const c=beeCv(r*4,r*4),k=X;X=c.getContext('2d');try{farmTree(r*2,r*2,r,false,{shape});}finally{X=k;}
+  if(night){const z=c.getContext('2d'),d=z.getImageData(0,0,c.width,c.height),q=d.data;for(let i=0;i<q.length;i+=4){q[i]*=.42;q[i+1]*=.55;q[i+2]=Math.min(255,q[i+2]*.7+26);}z.putImageData(d,0,0);}
+  x.drawImage(c,a-r*2,b-r*3-3);}
 /* the changing hut: planks, a little tilted roof, a curtain */
 const dvHutCv=()=>dvCv('hut',34,36,P=>{P(4,11,26,23,'#dfa868');for(let i=9;i<30;i+=5)P(i,11,1,23,'#caa476');
   P(11,16,12,18,'#8a5a36');P(12,17,10,14,'#fffdf7');for(let i=0;i<3;i++)P(14+i*3,17,1,14,'#cfd6da');
@@ -258,19 +256,21 @@ function dvBack(m,ice){const key=m+(ice?'i':'');if(dvArt[key])return dvArt[key];
   /* the sky, taller than the window: steps of colour melting into each other */
   const [sky,s]=mk(H+up),end=b-60+up;beeR(s,0,0,W,H+up,L.sky[1]);for(let a=0;a<W;a++)beeR(s,a,0,1,Math.round(end*.55+5*Math.sin((a-gx)/17)),L.sky[0]);
   if(N)for(let i=0;i<W*H/420;i++)beeR(s,(i*61+17)%W,(i*37+5)%(end*.7),1,1,i%3?'#8fa0d6':'#fffdf7');
-  const sx=gx+(W<120?48:96),sy=up+V.sat+50;beeDisc(s,sx,sy,10,N||m===2?'#f6ead2':'#ffd23f');if(N)beeDisc(s,sx+5,sy-4,8,L.sky[1]);
+  const sx=gx+(W<120?52:96),sy=up+V.sat+34;beeDisc(s,sx,sy,10,N?'#f6ead2':'#ffd23f');if(N)beeDisc(s,sx+5,sy-4,8,L.sky[1]);
   /* the mountains */
-  const [mt,q]=mk(H);for(let a=gx-180;a<W+60;a+=74){dvMount(q,a+38,b-34,40,L.mt);dvMount(q,a+76,b-34,54,L.mt);}
+  const [mt,q]=mk(H),range=(f,y0,c)=>{for(let a=0;a<W;a++)beeR(q,a,y0-Math.round(f(a-gx)),1,H,c);},peak=(p,w,h)=>v=>Math.max(...[-3,-2,-1,0,1,2,3].map(i=>h-Math.sqrt(9+Math.pow(((v-p)-i*w)*1.05,2))));
+  range(peak(58,92,46),b-32,L.mt[1]);range(peak(14,92,34),b-32,L.mt[0]);   /* two soft ranges, one behind the other */
   for(let a=0;a<W;a++){const y=b-46+Math.round(5*Math.sin((a-gx)/11)+3*Math.sin((a-gx)/5.3));beeR(q,a,y,1,H,L.lf[2]);beeR(q,a,y,1,2,L.lf[3]);}   /* far hills at their feet */
-  /* the wood: palms look out over round bushes */
-  const [wood,w]=mk(H);for(const [a,y,f] of W<120?[[56,-106,1]]:[[-110,-100,0],[56,-106,1],[150,-98,0]]){w.save();w.translate(gx+a+(f?52:0),b+y);w.scale(f?-1:1,1);w.drawImage(dvPalmCv(),0,0);w.restore();}
+  /* the wood: round bushes */
+  const [wood,w]=mk(H);
   for(let a=gx%19-19,n=0;a<W+16;a+=19,n++)dvBush(w,a,b-40-[2,7,0,5][n%4],12,L.lf);
   for(let a=gx%16-20,n=0;a<W+16;a+=16,n++)dvBush(w,a+6,b-28-[0,4,2][n%3],10,L.lf);beeR(w,0,b-26,W,H,L.lf[1]);
   /* the lawn, the hut, the stone round the pool */
   const [land,x]=mk(H),R=(p,r,a,h,k)=>beeR(x,p,r,a,h,k);
   for(let a=0;a<W;a++){const y=b-22+Math.round(2*Math.sin((a-gx)/13));R(a,y,1,H,L.gr[0]);R(a,y,1,1,L.gr[2]);}
   for(let i=0;i<W*.3;i++){const a=(i*47+9)%W,y=b-14+(i*31)%25;R(a,y,3,1,L.gr[1]);R(a+1,y-1,1,1,L.gr[1]);}
-  const things=W<120?[[dvHutCv(),76,-46]]:[[dvHutCv(),112,-46],[dvBallCv(),100,-6],[dvBallCv(),-52,-9]];for(const [c,a,y] of things){R(gx+a+2,b+y+c.height-1,c.width-2,2,L.gr[2]);x.drawImage(c,gx+a,b+y);}
+  for(const [a,y,r,k] of W<120?[[95,-20,17,'tall']]:[[-126,-18,17,'round'],[-88,-12,14,'wide'],[-30,-20,15,'tall'],[122,-18,18,'tall'],[196,-14,16,'round'],[236,-18,18,'wide']])dvTree(x,gx+a,b+y,r,N,k);
+  if(W>=120){const c=dvHutCv();R(gx+154,b-46+c.height-1,c.width-2,2,L.gr[2]);x.drawImage(c,gx+152,b-46);x.drawImage(dvBallCv(),gx-52,b-9);}
   const wa=ice?['#9fc4ef','#ffffff','#7fb2e8']:N?['#1f3fa8','#7a90c2','#221a42']:['#4b9bd6','#9fc4ef','#2f7590'],
     box=(d,r0,k,top)=>{for(let y=y0+d;y<(top||H);y++){const e=y-y0-d,r=e<r0?Math.round(r0-Math.sqrt(r0*r0-(r0-e)*(r0-e))):0;R(x0+d+r,y,x1-x0-2*(d+r),1,k);}};
   box(-6,15,'#2a2430');box(-5,14,L.st[0]);
@@ -296,14 +296,14 @@ function dvPerson(mine,t,cy){const p=mine?null:livePeers().find(q=>q.id===(dvJ?d
   if(has)x.drawImage(dvArrowCv(1),X-24,y-15);}   /* the next arrow in your hand */
 /* what hangs on the tower */
 function dvThings(t,b){const x=dvG,tx=dvTx();
-  dv.plan.foam.forEach(h=>{for(const [r,c] of [[6,'#2a2430'],[5,'#ffffff']])for(const a of [-8,-2,3])dvEll(x,tx+a,b-h,r,r,c);});
+  dv.plan.foam.forEach(h=>x.drawImage(dvFoamCv(),tx-13,b-h-9));
   dv.plan.bag.forEach(h=>{if(!dv.used[h])x.drawImage(dvBagCv(),tx+2,b-h-10+Math.round(Math.sin(t*2.2)*1.4));});
   dv.plan.bal.forEach(h=>{if(dv.used[h])return;const s=Math.round(Math.sin(t*1.7+h)*1.5);for(let i=0;i<9;i++)beeR(x,tx+i,b-h+3-i,1,1,'#2a2430');x.drawImage(dvBalCv(),tx+1+s,b-h-26);});}
 function dvDraw(t){const x=dvG,V=dvV,ice=poolIce(),A=dvBack(dvMoodNow(),ice);
   if(!dv)return;
   const cam=Math.round(dvCam),cy=cam+(dvShake?Math.round(Math.sin(t*70)*dvShake*9):0),b=V.base+cy;
   x.drawImage(A.sky,0,-A.up+Math.min(A.up,Math.round(cam*.32)));x.drawImage(A.mt,0,Math.round(cam*.5));
-  for(let i=0;i<Math.ceil(V.W/50)+2;i++){const y=V.sat+34-i%3*62-i%2*17+Math.round(cam*.62);if(y<V.H)x.drawImage(A.cloud,Math.round((V.gx+48+i*67+t*(2+i%2))%(V.W+44))-40,y);}   /* you fly past them */
+  for(let i=0;i<Math.ceil(V.W/50)+2;i++){const y=V.sat+62-i%3*62-i%2*17+Math.round(cam*.62);if(y<V.H)x.drawImage(A.cloud,Math.round((V.gx+48+i*67+t*(2+i%2))%(V.W+44))-40,y);}   /* you fly past them */
   x.drawImage(A.wood,0,Math.round(cam*.8));x.drawImage(A.land,0,cy);
   const tx=dvTx(),yb=b-dv.H,low=dv.ph==='top'&&!dv.hop?Math.round(dvBend()*7):dv.ph==='fall'&&dv.t<.3?Math.round(-4*Math.cos(dv.t*30)*(1-dv.t/.3)):0,hot=dv.ph==='top'&&dvBend()>.8;
   x.drawImage(dvTowerCv(dv.lv),tx-30,yb-DV_TOPH);
