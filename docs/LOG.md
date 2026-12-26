@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Mehr Pflanzen und zwölf kleine
+- André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
+- 40 statt 10 Pflanzen auf der Wiese. Zwölf kleine, von Hand gezeichnet (Gänseblümchen, Klee, Löwenzahn, Krokus, Pilze, Mohn, Tulpen, Narzissen, Vergissmeinnicht, Sukkulente, Röschen, Kaktus), 1 bis 5 Münzen, 5 min bis 1 h.
+- Kleine stehen dicht beieinander, man läuft hindurch, einmal gießen reicht für die Gruppe, und nach dem Haken schwebt gleich die nächste daneben, bis man × tippt.
+- Die Samenkarte hat zwei Reiter, Small und Big, sonst verdeckt sie die Wiese.
+- Annahmen: Preise und Zeiten; über kleinen keine Gießblasen; Freunde gießen bis zu 40 statt 10 Pflanzen.
+
 ## 26 Dec 2026: Das Huhn legt Eier (live)
 - Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
 - Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.

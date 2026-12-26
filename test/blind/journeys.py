@@ -91,6 +91,7 @@ def sow_and_water(pw, chk, device):
         coins = F()["coins"]
         # you choose the spot (Sisi, 24 Dec 2026): the plant hovers over the meadow until you tap or drop it somewhere
         T = lambda: pg.evaluate("()=>window.__flPut()")
+        c.press(c.btn("Big")); pg.wait_for_timeout(300)   # little ones first, big ones on the second tab (André, 26 Dec 2026)
         c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
         chk("picking a seed sows nothing yet: it waits for a spot, nothing paid", T() and not T()["go"] and F()["n"] == 0 and F()["coins"] == coins, str((T(), F())))
         c.press(c.btn("Put it back")); pg.wait_for_timeout(300)
@@ -136,6 +137,25 @@ def sow_and_water(pw, chk, device):
         dig = pg.evaluate("()=>window.__flDig()"); chk("standing at it, a shovel bubble shows", bool(dig))
         c.point(*dig)
         chk("only the shovel takes it out", wait_text_fn(pg, lambda: F()["n"] == 0, 3000), str(F()))
+        # little plants (André, 26 Dec 2026): the next one hovers beside the last, they stand close, one can waters the patch, more than ten fit
+        pg.wait_for_timeout(400); c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000)
+        chk("the tray remembers its tab", seen(pg.locator("#vegL button[data-k=toadstool]")) and not pg.locator("#vegL button[data-k=daisy]").count())
+        c.press(c.btn("Small")); pg.wait_for_timeout(300)
+        chk("twelve little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 12 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
+        coins = F()["coins"]
+        c.press(pg.locator("#vegL button[data-k=daisy]")); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__garden(60,290)")); pg.wait_for_timeout(300)
+        for i in (1, 2):
+            c.press(tick)
+            chk("daisy %d is in, the next one hovers beside it" % i, wait_text_fn(pg, lambda: F()["n"] == i and T() and not T()["go"], 9000), str((F(), T())))
+        P2 = F()["plants"]
+        chk("they stand close together and cost a coin each", abs(P2[0]["x"] - P2[1]["x"]) <= 14 and F()["coins"] == coins - 2, str(F()))
+        chk("a little one fits close by, a big one keeps its distance", pg.evaluate("p=>window.__flFreeAt(p.x+12,p.y,'daisy')||window.__flFreeAt(p.x-12,p.y,'daisy')", P2[0]) and not pg.evaluate("p=>window.__flFreeAt(p.x+12,p.y)", P2[0]))
+        c.press(c.btn("Put it back")); pg.wait_for_timeout(300)
+        chk("the x ends it", T() is None and F()["n"] == 2 and seen(plant))
+        before = [q["prog"] for q in F()["plants"]]
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
+        chk("one watering does the whole patch", wait_text_fn(pg, lambda: all(q["prog"] >= b + .2 for q, b in zip(F()["plants"], before)), 5000), str((before, F())))
     finally:
         c.close()
 
