@@ -18,6 +18,7 @@ TOUCHES = {
     "10-pets": ["animals"], "11-sfx": ["animals"],
     "01-core": ["quiet frames"], "12-first": ["quiet frames", "first round"],
     "04-quiz": ["quiz show"], "04-draw": ["doodle guess", "doodle friends"], "04-doodles": ["doodle guess", "doodle friends"], "04-party": ["doodle guess", "doodle friends", "hangman"],
+    "10-catart": ["catalogue", "own things"],
     "10-coins": ["own things", "coins two devices", "coins two devices (no db check)", "move things", "cottage drag", "big drag", "bed drag", "fixed drag", "potions", "portal", "catalogue", "menu+cottage"],
     "03-cafe": ["ida day", "quiet frames", "cafe top", "cafe", "town", "serve", "swipe glide", "cafe winter"], "10-serve": ["serve", "cafe"], "10-dive": ["pool dive"], "03-cafe-art": ["cafe", "town", "cafe winter"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["ride out", "forest", "smithy", "forest steer", "town", "zoom", "winter", "veg", "elves", "berry gift"], "10-safari": ["safari"], "10-town": ["town", "berry gift", "cafe", "forest"], "10-cave": ["forest", "cave", "elves", "smithy"], "10-smith": ["smithy", "forest", "cave"],
     "03-room": ["menu+cottage", "cottage drag", "chat typing", "friend where", "pinboard", "book cover", "music", "catalogue", "likes", "town"],
