@@ -1,4 +1,4 @@
-/*b35a7fb490*/
+/*ab9d83895a*/
 
 
 
@@ -73,7 +73,7 @@ WD_OBJ.push({x:SM_STAND[0],y:SM_STAND[1],smith:true,get label(){return smBuilt()
 const smPost=(x,y,h)=>{R(x-2,y-h,5,h+1,SK);R(x-1,y-h+1,3,h-1,'#8a5a36');R(x-1,y-h+1,1,h-1,'#bc966c');};
 
 function smPlotDraw(){const {x,y}=SM_AT,b=wdBag(),n=b.ss+b.sg;
-ell(x,y-8,30,12,'#8a5a36');ell(x,y-8,28,10,'#a06c48');
+X.drawImage(wdSpr('plot',0,1,0,0),x-35,y-24);
 if(n>=4){[-25,25].forEach(a=>smPost(x+a,y-18,24));R(x-28,y-44,57,4,SK);R(x-27,y-43,55,2,'#8a5a36');R(x-27,y-43,55,1,'#bc966c');}
 if(b.sg>0){const h=b.sg>=4?12:7,x0=x-2,y0=y-8-h;R(x0,y0,23,h,SK);R(x0+1,y0+1,21,h-2,'#9f9ca2');R(x0+1,y0+1,21,2,'#cfd6da');R(x0+8,y0+3,1,3,'#9f9ca2');if(h>8){R(x0+1,y0+6,21,1,'#9f9ca2');R(x0+15,y0+7,1,4,'#9f9ca2');}}
 [-25,25].forEach(a=>smPost(x+a,y+2,14));

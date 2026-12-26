@@ -4,6 +4,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Der Wald in einer Handschrift (wartet auf Sisis "live")
+- Sisi nannte sechs Punkte, die die Qualität drücken (Pixeldichte, Konturen, Fluss, Brücke, Schatten, Weg), am deutlichsten: großer Baum neben simplen Beerenbüschen.
+- Beerenbüsche, Baumstamm, Rotkehlchen, Farne, kleine Eichen und der Lianen-Ast sind neu gezeichnet, aus denselben Blattpolstern und derselben Rinde wie die alten Bäume. Pflanzen haben eine dunkelgrüne Kontur, Dinge und Tiere die Tintenkontur.
+- Der Schnee auf den Kronen sah wie eine weiße Kontur aus; jetzt sind es einzelne Schneehauben, der dunkle Waldrand hat keinen.
+- Fluss mit Buchten, Erdkante, kleinen Stränden, Steinen, Seerosen; er kommt hinter dem großen Baum hervor, keine abgeschnittenen Stücke mehr. Brücke mit zehn verschiedenen Brettern, Pfosten und Seilen. Weg mit wechselnder Breite, ausgetretenen Stellen, Kieseln, ohne Steinplatten.
+- Weiche gemeinsame Kronenschatten nach rechts unten, dunkler Kontakt am Boden und Grashalme vor jedem Fuß. Neue Datei `03-forest-ground.js`.
+- Annahmen: Laufwege, Wasser zum Laufen und alle Plätze sind unverändert. Der Avatar bleibt, wie er ist, er gilt im ganzen Spiel.
+
 ## 26 Dec 2026: Saat-Karte liegt flach unten, das Beet bleibt sichtbar (live)
 - Sisi: "Wie das hier besser gestalten" (Karte "Plant 5 seeds"). Drei Entwürfe gezeigt, sie nahm "Beet bleibt sichtbar". Alle 15 Pflanzen auf einmal, ohne Scrollen, nach Wachszeit; weg sind Titel, Levelbalken, Uhren, Namen und der Satz unten. Der Garten bleibt hell, die Ansicht rückt, bis die gewählten Felder über der Karte stehen. Tippen in den Garten schließt sie, auf ein anderes Feld wählt dieses.
 - Mais und Aubergine zeigen jetzt 1.5 h und 2.5 h statt gerundet 2 h und 3 h.
