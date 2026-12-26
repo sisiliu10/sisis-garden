@@ -2163,6 +2163,8 @@ body.binOn #barB{visibility:hidden}
   box-shadow:0 calc(-1*var(--u)) 0 #2a2430,0 var(--u) 0 #2a2430,var(--u) 0 0 #2a2430,calc(-1*var(--u)) 0 0 #2a2430,calc(2*var(--u)) calc(2*var(--u)) 0 0 rgba(42,36,48,.22)}
 #whBox .whc::before{content:"";position:absolute;inset:calc(-5*var(--u)) calc(-4*var(--u)) calc(-5*var(--u)) calc(-10*var(--u))}
 #whBox .whc i{position:absolute;left:calc(-13*var(--u));top:calc(-7*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));background:no-repeat center/100% 100%;image-rendering:pixelated}
+#flOk{position:fixed;z-index:4;width:54px;height:54px;margin:0;padding:0;border:0;background:no-repeat center/100% 100%;image-rendering:pixelated;box-shadow:none;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28))}
+#flOk[hidden]{display:none}#flOk:active{transform:translateY(1px)}
 #whEdge{position:fixed;left:0;top:0;width:calc(26*var(--u));height:0;z-index:4}
 #whEdge .whe,#wmM .wmf{position:fixed;width:calc(26*var(--u));height:calc(26*var(--u));margin:0;padding:0;border:0;background:no-repeat center/100% 100%;image-rendering:pixelated;box-shadow:none;cursor:pointer}
 #wmM .wmf{position:absolute;z-index:2}
