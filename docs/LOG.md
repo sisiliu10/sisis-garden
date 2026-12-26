@@ -4,7 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026: Duck Dive passt besser zum Garten (Entwurf, wartet auf Sisis Ja)
+## 26 Dec 2026: Duck Dive passt besser zum Garten (live)
 - Sisi: "Judge design cohesiveness and aesthetics". Eigenes Urteil: das Spiel selbst gut, der Hintergrund wirkte wie aus einem anderen Spiel (Palme, olivgrüne Büsche, fleckige Berge, Schaum wie leere Sprechblase, zwölf Pfeile über dem Turm).
 - Gebaut: Bäume und Grün vom Garten statt Palme, ruhige Berge in zwei Tönen, ein cremefarbener Turm für alle Runden, Seifenblasen, Pfeilzahl auf einem Papierschild wie die Münzen, Sonne und Mond frei am Himmel, am Handy keine Hütte mehr. Spielablauf unverändert.
 
