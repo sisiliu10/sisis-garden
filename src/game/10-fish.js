@@ -244,6 +244,7 @@ function drawPeerFishing(p,t){
 }
 
 // still parts of the pond, painted once into the background
+const POND_PADS=[[-38,7,4],[-28,14,3],[35,2,4],[45,10,3],[-12,17,3],[20,-5,3]];   /* lily pads: x and y from the pond's middle, size */
 function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
   const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#82b05a';   /* 2084: a dark rim with a cyan tube, no stones or lily pads */ /*palette:off*/
@@ -261,7 +262,7 @@ function drawPondBG(r){
     ell(x,y+1,s+1,Math.max(1,s-1),'#5f6b5a');ell(x,y,s,Math.max(1,s-1),'#a9aaa0');R(x-s+1,y-Math.max(1,s-1),s,1,'#cfd0c6');});
   // lily pads, two with a flower (none in December: pads only, Taste "no flowers in the snow")
   const lilyFl=!gsVisualWinter(winterOn(),theme);
-  if(!NP)[[-44,7,4],[-33,14,3],[42,2,4],[54,11,3],[-14,17,3],[16,-6,3]].forEach(([a,b,s],i)=>{const x=cx+a,y=cy+b;
+  if(!NP)POND_PADS.forEach(([a,b,s],i)=>{const x=cx+a,y=cy+b;
     ell(x,y,s+1,Math.max(1,s-2),'#3f8a3a');ell(x,y-1,s,Math.max(1,s-2),'#5aa84a');R(x+1,y-2,2,2,'#4796a8');R(x-s+1,y-1,2,1,'#7cc46a');
     if(theme.lotus&&(i===0||i===3||i===4)){gsLotus(x,y);}
     else if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#f4a7c4');R(x-1,y-4,2,1,'#fcd3e2');R(x-1,y-3,2,1,'#ffe27a');}});
@@ -281,8 +282,8 @@ function drawPondBG(r){
 function pondBite(){return !fish?0:fish.ph==='bite'?1:fish.ph==='wait'&&fish.t>fish.wait-1.4?clamp((fish.t-(fish.wait-1.4))/1.4,0,1):0;}
 function drawPond(t){
   const zh=gsty().ground==='courtyard';if(zh)zhReflections(POND,t);
-  gsFrogs([[-44,7],[-14,17],[16,-6],[42,2],[54,11],[-33,14]].map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
-  for(let i=0;i<9;i++){const x=POND.x-56+((i*31+Math.floor(t*5))%112),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
+  gsFrogs(POND_PADS.map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
+  for(let i=0;i<9;i++){const x=POND.x-48+((i*31+Math.floor(t*5))%96),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
     if((Math.floor(t*2)+i)%3)R(x,y,3,1,gsty().ground==='savanna'?'#f7d3b5':zh?'#c4ecea':'#7cc0cc');}
   if(zh)drawZhKoi(POND,t);
   else for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;

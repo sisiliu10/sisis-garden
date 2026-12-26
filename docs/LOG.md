@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Teich etwas schmaler
+- Sisi: "Teich ein kleines bisschen weniger breit damit man gut durchkommen kann". 12 Pixel weniger auf jeder Seite (`POND.rx` 64 statt 76), Höhe, Steg und alles drumherum unverändert, in allen Stilen. Seerosen, Kois, Schilf und Flamingo sind mitgerückt (`POND_PADS`).
+- Gespeichertes bleibt, wo es ist; am Ufer ist jetzt einfach Wiese.
+
 ## 26 Dec 2026: Der Katalog ist ein Bilderbuch (live, Sisi: "Ja, live")
 - Sisi: "Wie Kataloge schöner machen" (Bild vom Garden-Cover). Drei Entwürfe (Bilderbuch, Stickerbogen, Marktstand), sie nahm das Bilderbuch: Cover mit Baumhaus, jede Seite eine kleine Szene, Preise auf Schildern, bunte Reiter, Münzen nur noch einmal (die Leiste oben bleibt hell).
 - Home und Outfit öffnen direkt in ihrem Zimmer, ohne Cover. Namen stehen nur auf der Kaufkarte. Neue Sachen im `SHOP` bekommen von allein einen Platz (`10-catart.js`).

@@ -1,4 +1,4 @@
-/*2d95d35fc0*/
+/*0d1dd8a74f*/
 
 
 
@@ -1465,7 +1465,7 @@ zhStep(120,590,7,3,1);zhStep(118,597,7,3,2);
 }
 
 
-const ZH_KOI_LOTUS=[[-56,8],[-46,14],[42,15]];
+const ZH_KOI_LOTUS=[[-47,8],[-38,14],[35,15]];
 function zhKoiWater(cx,cy,rx,ry){
 const layer=(grow,dy,c)=>{const a=rx+grow,b=ry+grow*.62;
 for(let y=-ry-8;y<=ry+8;y++){let l=null,r=0;
@@ -1479,8 +1479,8 @@ layer(-2,1,'#52a3b4');layer(-5,3,'#6fbcc6');layer(-19,5,'#8accd0'); /*palette:of
 const ZH_KOI=['f....ff......','ff.wwooowww..','.fwwooowwwow.','ff.wwwoowww..','f....ff......'];
 const ZH_KOI_TURN=['..w..','.wow.','fwowf','.www.','..w..','.fff.'];
 
-const ZH_KOI_SWIM=[[-35,-3,13,3,.17,0,'#f2a03a','#fffdf7','#f2a03a'],[30,3,13,3,.14,2.2,'#fffdf7','#d9483b','#eef3f2'],[-9,12,22,3,.12,4.1,'#fffdf7','#f2a03a','#eef3f2'],
-[37,-8,12,3,.19,5.2,'#d9483b','#fffdf7','#f2a03a'],[12,15,15,2,.15,1.1,'#ffd23f','#fffdf7','#f2d16b']];
+const ZH_KOI_SWIM=[[-32,-3,9,3,.17,0,'#f2a03a','#fffdf7','#f2a03a'],[27,3,11,3,.14,2.2,'#fffdf7','#d9483b','#eef3f2'],[-8,12,19,3,.12,4.1,'#fffdf7','#f2a03a','#eef3f2'],
+[32,-7,9,3,.19,5.2,'#d9483b','#fffdf7','#f2a03a'],[10,15,13,2,.15,1.1,'#ffd23f','#fffdf7','#f2d16b']];
 function zhKoiArt(rows,x,y,flip,w,o,f){rows.forEach((row,j)=>{const n=row.length;for(let i=0;i<n;i++){const ch=row[flip?n-1-i:i];
 if(ch!=='.')R(x-(n>>1)+i,y-2+j,1,1,ch==='w'?w:ch==='o'?o:f);}});}
 function drawZhKoi(P,t){
