@@ -28,16 +28,15 @@ function grSoft(M,paths,t,ring){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has
       const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[j*6+i]=f>=.44?1:ring&&f>=.28?2:0;}S.set(k,m);});   /* 2 = just outside (the greener rim round water) */
   return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
 /* a bed of flowers (Sisi, 26 Dec 2026: "Blumen Boden sollte schöner aussehen", then "sieht nicht schön aus" to three beds of tiny dots): few,
-   big blossoms drawn by hand, each with its own dark rim, stem and leaves, three to a tile; tulips, daisies and lilac pompoms in groups */
+   big blossoms drawn by hand, each with its own dark rim, stem and leaves, three to a tile; tulips and daisies in groups (no purple: Sisi) */
 const GR_FLW={
 T:[['.d.d.d.','dPdPdPd','dLPPPDd','dLPPPDd','dLPPPDd','.dPPDd.','..ddd..'],{d:'#c65f7b',P:'#f4a7b9',L:'#fbd3dc',D:'#e8829b'}],
-M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#a9b4bd',W:'#fffdf7',S:'#d9dfe2',Y:'#ffd23f',y:'#f0a030'}],
-V:[['..ddddd..','.dLLVLVd.','dLVVdVVVd','dVdVVVdVd','dVVVdVVDd','dVdVVVDDd','.dVVDDDd.','..ddddd..'],{d:'#7d5ba6',L:'#e6d5f5',V:'#c9a6e8',D:'#a683cf'}]};
+M:[['..oo.oo..','.oWWoWWo.','oWWWWWWWo','oWWYYYWWo','.ooYYyoo.','oWWYyyWWo','oWWWWWWSo','.oWSoWSo.','..oo.oo..'],{o:'#a9b4bd',W:'#fffdf7',S:'#d9dfe2',Y:'#ffd23f',y:'#f0a030'}]};
 const grHash=(a,b)=>{let h=Math.imul(a+911,374761393)^Math.imul(b+77,668265263);h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};
 function grBloom([m,c],x,y){const w=m[0].length;x-=w>>1;m.forEach((r,j)=>{for(let i=0;i<w;){let n=i;while(n<w&&r[n]===r[i])n++;if(c[r[i]])R(x+i,y+j,n-i,1,c[r[i]]);i=n;}});}
 function grFlowers(M){const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1,T=new Set(),F=[],n=PTH_BLK*PTH_C;
   M.forEach((t,k)=>{if(t===1)T.add(Math.floor((Math.floor(k/1000)-100)/PTH_BLK)+','+Math.floor(k%1000/PTH_BLK));});
-  T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>.35?'T':v>-.6?'M':'V';
+  T.forEach(s=>{const [a,b]=s.split(',').map(Number),h=grHash(a,b),v=Math.sin(a*.9+b*.5+2)+Math.sin(b*.8-a*.35),k=v>0?'T':'M';
     [[4,8],[13,6],[9,15]].forEach(([i,j],q)=>{const x=a*n+(h&1?17-i:i)+((h>>>(4+q))&1),y=b*n+j;if(is(x,y))F.push([x,y,k,(h>>>(8+q))&1]);});});
   F.sort((p,q)=>p[1]-q[1]).forEach(([x,y,k,t])=>{const top=y-9-t,D='#2f7a3a',E='#4f9e43';   /* stem, a dark leaf and a light one, the blossom over it */
     R(x,top+5,1,y-top-3,D);R(x-3,y-3,1,2,D);R(x-2,y-2,1,3,D);R(x-1,y,1,2,D);R(x-4,y-5,1,2,E);R(x-3,y-4,1,1,E);
@@ -136,7 +135,7 @@ const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(1
   undo:['Undo',P=>{P(4,4,7,2,'#5b9bd5');P(11,5,2,2,'#5b9bd5');P(12,7,2,4,'#5b9bd5');P(10,11,3,2,'#5b9bd5');P(5,12,6,2,'#5b9bd5');P(1,4,3,2,'#5b9bd5');P(3,2,2,2,'#5b9bd5');P(3,6,2,2,'#5b9bd5');P(5,4,5,1,'#9fd4e8');}],
   erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#6bb35c');P(4,6,2,2,'#6bb35c');P(10,4,2,2,'#6bb35c');P(8,10,2,2,'#6bb35c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
 Object.assign(PTH_ART,{p:['Path',PTH_ART.lay[1]],g:['Grass',PTH_ART.erase[1]],
-  f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3f8f3f');P(3,9,1,1,'#5fae4e');P(12,8,1,1,'#5fae4e');P(7,4,1,1,'#5fae4e');[[3,3,'#f4a7b9','#e8829b'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#c9a6e8','#a683cf']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
+  f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3f8f3f');P(3,9,1,1,'#5fae4e');P(12,8,1,1,'#5fae4e');P(7,4,1,1,'#5fae4e');[[3,3,'#f4a7b9','#e8829b'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#f4a7b9','#e8829b']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
   w:['Water',P=>{P(2,2,12,12,'#3d8a9c');P(2,2,12,2,'#a06c48');P(4,6,8,6,'#4796a8');P(5,7,3,1,'#7cc0cc');P(8,10,3,1,'#7cc0cc');P(2,13,12,1,'#86c9c9');}],
   b:['Wood',P=>{for(let i=0;i<3;i++){P(2,2+i*4,12,4,'#b9854f');P(2,2+i*4,12,1,'#d39a5e');P(2,5+i*4,12,1,'#8a5a36');}P(5,4,2,1,'#a8744a');P(9,8,2,1,'#a8744a');P(4,12,2,1,'#a8744a');}],
   m:['Move',P=>{const C='#fffdf7',D='#cfd6da';P(7,1,2,14,C);P(6,2,4,1,C);P(5,3,6,1,C);P(6,13,4,1,C);P(5,12,6,1,D);P(8,4,1,8,D);}]});
