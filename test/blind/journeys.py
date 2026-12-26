@@ -4003,9 +4003,14 @@ def cottage_drag(pw, chk, device):
         view = lambda: ev("window.__hf.view()")
         def swipe(dx, dy, frm=None):
             x, y = frm or ev("window.__hf.floor(66,66)"); pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx / 2, y + dy / 2, steps=3); pg.mouse.move(x + dx, y + dy, steps=4); pg.wait_for_timeout(150); pg.mouse.up(); pg.wait_for_timeout(200)
-        s0 = at("sofa"); p0 = pg.evaluate("()=>window.__avPos()"); swipe(-120, 20, ev("window.__hf.screen('sofa')")); swipe(120, 40); pg.wait_for_timeout(500)
+        s0 = at("sofa"); p0 = pg.evaluate("()=>window.__avPos()"); swipe(120, 40); swipe(-20, -90); pg.wait_for_timeout(500)
         chk("a swipe does not turn the room", view() == [0, 46], str(view()))
         chk("and moves neither the sofa nor you", at("sofa") == s0 and pg.evaluate("()=>window.__avPos()")[:2] == p0[:2])
+        # directly, without the paint roller (Sisi, 26 Dec 2026: "Möbel im cottage direkt mit drag & drop verschieben")
+        drag("sofa", -8, 6, up=False)
+        chk("without the bar a piece is lifted at once, the store box is there", (ev("window.__hf.drag()") or {}).get("id") == "sofa" and pg.locator("#binBox").is_visible() and not pg.locator("#rmBar").is_visible())
+        pg.mouse.up(); pg.wait_for_timeout(300); s1 = at("sofa")
+        chk("and set down on a free place, saved, you did not walk", s1 != s0 and ev("window.__hf.free('sofa',...a)", *s1) and rm().get("p", {}).get("sofa") == s1 and pg.evaluate("()=>window.__avPos()")[:2] == p0[:2], "%s %s" % (s1, rm()))
         hit = [i for i in ids if ev("(()=>{const q=window.__hf.screen(a[0]);return document.elementFromPoint(q[0],q[1])&&document.elementFromPoint(q[0],q[1]).id})()", i) == "c"]
         chk("every piece can be reached", len(hit) >= 12, str(hit))
         free = next(q for q in ((60, 172), (88, 100), (24, 150), (90, 70)) if ev("window.__hf.free('lamp',a[0]-4,a[1]-4)", *q))

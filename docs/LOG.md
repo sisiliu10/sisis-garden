@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, night: furniture directly by drag and drop
+- Sisi: "Will dass man Möbel im cottage direkt mit drag & drop verschieben kann". Pressing on a piece and pulling moves it without opening the paint roller first: white rim, dashed place, Store box for bought things. A tap still uses it.
+- Decided: colours and turning stay behind the paint roller; on low screens a swipe on the big rug still scrolls (the rug moves there with the roller open).
+
 ## 26 Dec 2026, evening: the room's layout again
 - Sisi: "Sieht nicht gut aus", then "Generell Layout". The room was too long: everything stood along the walls, half the floor was empty, bowl and dog lay behind the buttons.
 - Built: floor 200 instead of 260 deep, three zones (sleeping, desk and records, living on a big rug), a low front wall under the buttons, window over the bed, pictures left and right of it, garland clear of the top bar.

@@ -1,4 +1,4 @@
-/*7db6a151b2*/
+/*6637f62d63*/
 
 
 
@@ -250,7 +250,7 @@ let rmSet0=null;
 
 function rmScene(){const R0=rmOf(),{L,k}=rmLay(),q=Math.round(skyState().night*5)/5,hot=binEl.classList.contains('hot'),D=hfDrag&&hfDrag.moved&&hfDrag.id?hfDrag:null,m=shelfBooks(),wd=!visiting&&creator.classList.contains('show');
 if(m!==rmBookM){rmBookM=m;rmBookN++;}
-const key=[k,rmWH(),JSON.stringify(R0),q,winterOn(),rmBookN,recCol(),wd,D?D.id+D.p.join()+hot:''].join('|'),sel=rmBarOn&&rmHeld&&L[rmSel]&&!(D&&hot)?rmSel:'',V=rmView,see=[key,sel].join('|');
+const key=[k,rmWH(),JSON.stringify(R0),q,winterOn(),rmBookN,recCol(),wd,D?D.id+D.p.join()+hot:''].join('|'),sel=(rmBarOn||D)&&rmHeld&&L[rmSel]&&!(D&&hot)?rmSel:'',V=rmView,see=[key,sel].join('|');
 if(rmSet0&&rmSet0.see===see)return rmSet0;
 if(!rmSet0||rmSet0.key!==key){const F=[],line={};rmShell(F,rmPick(RM_WALLS,R0.w),rmPick(RM_FLOORS,R0.f),L);
 RM_IDS.forEach(id=>{if(!L[id]||id==='rug'||rmLifted(id)&&hot)return;const p=rmNow(id),it=RM_IT[id];
@@ -372,9 +372,11 @@ function rmKeys(dx,dy){const [u,v]=rmView.dirIn(dx,dy),x=u-v,y=(u+v)/2,l=Math.hy
 
 
 
+
+
 let hfDrag=null;
 function hfDragDown(e){if(scene!=='house'||hroom!==0)return false;if(!e.isPrimary||hfDrag)return true;
-const lx=e.clientX/S-RX,ly=e.clientY/S-RY,id=rmBarOn&&!visiting?rmHit(lx,ly):null,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,lx,ly,ry:RY,id,moved:false};
+const lx=e.clientX/S-RX,ly=e.clientY/S-RY,hit=visiting?null:rmHit(lx,ly),id=hit==='rug'&&!rmBarOn&&rmSpan()[0]<rmSpan()[1]?null:hit,d=hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,lx,ly,ry:RY,id,moved:false};
 if(id){const p=d.p=rmAt(id).slice();if(RM_IT[id].wall){const w=rmView.wall(0,lx,ly);d.go=w[0]-p[0];d.gz=w[1]-p[1];}else{const [a,b]=rmDim(id,p[2]);d.m=[p[0]+a/2,p[1]+b/2];}}
 try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 function rmDragTo(d){const lx=d.x/S-RX,ly=d.y/S-RY,it=RM_IT[d.id];
@@ -383,7 +385,7 @@ if(!RM_IDS.some(k=>k!==d.id&&RM_IT[k].wall&&L[k]&&rmOver(box,[L[k][0]-1,L[k][1]-
 const [x,y]=rmView.dirIn(lx-d.lx,ly-d.ly),u=clamp(d.m[0]+x,0,RM_N),v=clamp(d.m[1]+y,0,RM_M),r=d.p[2],[a,b]=rmDim(d.id,r);
 d.p=rmInside(d.id,[u-a/2,v-b/2,r]);[[0,a,RM_N],[1,b,RM_M]].forEach(([i,w,E])=>{if(d.p[i]<5)d.p[i]=1;if(d.p[i]>E-5-w)d.p[i]=E-1-w;});}
 cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
-if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(!d.id){rmLook=RY;return;}d.lp=d.p;av.target=null;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}
+if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;if(!d.id){rmLook=RY;return;}d.lp=d.p;av.target=null;if(deskSit)standDesk();napping=false;napT=0;rmSel=d.id;rmHeld=true;try{Sfx.lift();}catch(er){}buzzNow('tap');}
 d.x=e.clientX;d.y=e.clientY;
 if(!d.id){rmLook=rmCam=clamp(d.ry+(d.y-d.cy)/S,...rmSpan());return;}
 rmDragTo(d);if(RM_IT[d.id].s||d.id==='rug'&&hereOwns('rug'))binShow(true,e);
