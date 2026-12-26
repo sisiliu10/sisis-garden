@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026: Das Huhn legt Eier
+- Sisi: "Huhn Soll Eier legen können". Bisher lag nur einmal am Tag ein Ei plötzlich neben dem Huhn, das sah man kaum.
+- Neu: ein kleines Strohnest neben seinem Platz. Das Huhn läuft hin, setzt sich, ruckelt, gackert, und das Ei liegt im Nest. Ein Tipp aufs Nest bringt alle Eier in die Kiste.
+- Annahmen: alle acht Stunden ein Ei, höchstens drei warten (vorher eins am Tag); ein Ei bringt weiter 10 Münzen. Das neueste legt es erst, wenn man hinsieht. Besucher sehen das Nest, aber keine Eier.
+
 ## 26 Dec 2026: Duck Dive spielt sich wie das Vorbild (live)
 - Sisi: "Sprungbrett ist irgendwie nicht so hoch", "Blümchen Muster auch unnötig", "Konzentrier dich wirklich aufs Spiel und wie es bei panfu ist". Das Original nochmal gespielt und verglichen.
 - Turm 340 statt 230 Pixel und schlicht. Jeder geworfene Pfeil macht die Sprünge höher, mehrere Pfeile pro Sprung, die Ente klettert allein und springt oben von selbst. Raus: Ballon, Pfeilblase, Schaum, goldene Zone, Brett-Timing, Tiere mit Noten.
