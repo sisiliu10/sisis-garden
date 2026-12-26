@@ -19,7 +19,7 @@ const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31],
   bell:[5,6,6,9,12],fern:[5,6,8,12,16],glow:[5,6,6,9,12],   /* these three: wild plants (10-ride.js) */
-  daisy:[6,6,12,12,15],clover:[6,6,9,9,11],dandy:[6,6,12,12,15],crocus:[6,6,12,12,15],mushy:[6,6,7,7,13],poppy:[6,6,12,12,15],tulips:[6,6,12,12,15],daff:[6,6,12,12,15],forget:[6,6,9,9,12],succ:[6,6,7,7,13],minirose:[6,6,11,11,12],cactus:[6,6,9,9,16]};   /* the little ones (10-flora-small.js) */
+  daisy:[6,6,12,12,21],clover:[6,6,11,11,18],dandy:[6,6,13,13,19],lily:[6,6,13,13,19],mushy:[6,6,6,6,12],poppy:[6,6,11,11,19],tulips:[6,6,10,10,18],daff:[6,6,10,10,19],forget:[6,6,14,14,20],succ:[6,6,6,6,10],minirose:[6,6,10,10,20],cactus:[6,6,8,8,17]};   /* the little ones (10-flora-small.js) */
 const FOUNT={x:120,y:258};
 const WORLD_H=1010, BED_W=46, BED_H=28;
 /* the garden got more compact (Sisi, 14 Dec 2026 night: "zu weitläufig"): hedge to jetty 116 rows instead of 180, everything
