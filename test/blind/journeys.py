@@ -598,8 +598,8 @@ def chat_and_panels(pw, chk, device):
         c.home()  # new people start as visitors; the wardrobe is in their own cottage
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         # tap the wardrobe on the right wall of the cottage, like a person would
-        pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')")); pg.wait_for_timeout(3500)
-        chk("the wardrobe opens the outfit editor", seen(pg.get_by_role("heading", name=re.compile("wardrobe", re.I))) and
+        pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')"))   # a walk through the whole room first
+        chk("the wardrobe opens the outfit editor", wait_seen(pg, pg.get_by_role("heading", name=re.compile("wardrobe", re.I)), 8000) and
             seen(c.btn("✦ Surprise me")))
         # Clothes has four drawers (tops, bottoms, shoes, coats), one tap each, no scrolling through everything
         c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)

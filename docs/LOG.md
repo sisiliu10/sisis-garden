@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, quicker through the long room
+- Built: a tap on something far away in the cottage's room makes you run there (the wardrobe from the door took 4.3 s). Journey "chat+panels" waits for the way and belongs to `03-room` now; the wardrobe itself always worked.
+
 ## 26 Dec 2026: Der Wald in einer Handschrift (live, Sisi: "Yes")
 - Sisi nannte sechs Punkte, die die Qualität drücken (Pixeldichte, Konturen, Fluss, Brücke, Schatten, Weg), am deutlichsten: großer Baum neben simplen Beerenbüschen.
 - Beerenbüsche, Baumstamm, Rotkehlchen, Farne, kleine Eichen und der Lianen-Ast sind neu gezeichnet, aus denselben Blattpolstern und derselben Rinde wie die alten Bäume. Pflanzen haben eine dunkelgrüne Kontur, Dinge und Tiere die Tintenkontur.
