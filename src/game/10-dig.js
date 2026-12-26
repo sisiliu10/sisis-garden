@@ -67,6 +67,7 @@ function dgLife(){const M=grMap();if(dgLf.m===M&&dgLf.v===dgVer)return dgLf;cons
   for(let i=0;i<n;i++){const [c,r]=cr(fl[Math.floor((i+.5)*fl.length/n)]);F.fly.push([c*PTH_C+3,r*PTH_C-3,['#f4a7b9','#ffd23f','#fffdf7'][i]]);}
   return dgLf=F;}
 function dgItems(t){const L=[],F=dgLife(),PC=(gsty().lawn||[])[2]||'#b8e0a8';
+  if(pthDrag&&pthDrag.rdy&&!pthDrag.on&&pth&&pth.dig&&pthDrag.view===undefined){const [x,y]=pthAt(pthDrag.lx,pthDrag.ly),a=(Math.round(x/PTH_C)-3)*PTH_C,b=(Math.round(y/PTH_C)-3)*PTH_C;L.push({y:-60,d:()=>{R(a+6,b,24,36,PC==='#8fd17c'?'#b8e0a8':PC);R(a,b+6,36,24,PC==='#8fd17c'?'#b8e0a8':PC);}});}   /* the finger has rested: now it draws */
   /* marked: paler grass; just dug: open earth with a dark upper edge */
   dgQ.forEach(q=>q.cells.forEach(k=>{const x=(Math.floor(k/1000)-100)*PTH_C,y=k%1000*PTH_C;L.push({y:-60,d:()=>{R(x,y,6,6,PC==='#8fd17c'?'#b8e0a8':PC);}});}));
   dgOpen.forEach(q=>q.cells.forEach(k=>{const x=(Math.floor(k/1000)-100)*PTH_C,y=k%1000*PTH_C;L.push({y:-59,d:()=>{R(x,y,6,6,'#8a5a36');R(x,y,6,1,'#5a3420');R(x+k%4,y+3,2,1,'#6b4430');}});}));

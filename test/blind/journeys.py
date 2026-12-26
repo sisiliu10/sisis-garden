@@ -1671,6 +1671,9 @@ def forest(pw, chk, device):
         inside = wait_text_fn(pg, lambda: F()["room"], 20000)
         chk("Map -> Forest: you are in the forest", inside, str(F()))
         if not inside: return
+        mid = lambda: pg.evaluate("()=>{const e=document.getElementById('tcard');if(e.hidden||getComputedStyle(e).opacity!=='1')return null;const r=e.getBoundingClientRect();return [r.x+r.width/2-innerWidth/2,r.y+r.height/2-innerHeight/2]}")
+        off = wait_text_fn(pg, mid, 4000) and mid()
+        chk("the name 'The Forest' appears in the middle of the screen", off and abs(off[0]) <= 1 and abs(off[1]) <= 1, str(off))
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]
         bag = pg.locator("#bBag")
@@ -3812,6 +3815,16 @@ def shovel(pw, chk, device):
             for d in range(20, 130, 15): two("touchMove", d)
             two("touchEnd", 0, 0); pg.wait_for_timeout(300)
             chk("two fingers move the view and draw nothing", at(120, 300)[1] > y0 + 50 and P("gr()") == n, str((y0, at(120, 300)[1], n, P("gr()"))))
+            one = lambda t, x, y: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [] if t == "touchEnd" else [{"x": x, "y": y, "id": 9}]})
+            y1 = at(120, 300)[1]; one("touchStart", 200, 560)
+            for d in range(12, 100, 12): one("touchMove", 200, 560 - d)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a swipe moves the view and draws nothing, with a ground picked", at(120, 300)[1] < y1 - 40 and P("gr()") == n, str((y1, at(120, 300)[1])))
+            one("touchStart", 200, 420); pg.wait_for_timeout(450)
+            for d in range(8, 70, 8): one("touchMove", 200 + d, 420)
+            one("touchEnd", 0, 0); pg.wait_for_timeout(300)
+            chk("a finger that rests first draws", P("gr()") > n)
+            c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(200)
         c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(300)
         chk("Done brings the usual bars back", not P("on()") and not seen(pg.locator("#pthPal")) and seen(pg.locator("#barB")))
         pg.wait_for_timeout(800); pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)

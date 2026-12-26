@@ -8,8 +8,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi on her iPhone: "Gerade ist die Form die raus kommt weird", "das geht zu schnell", "Denke Bedienungsfreundlichkeit".
 - Built: water and flowers with a soft outline instead of stairs; the finger marks, your own figure digs it scoop by scoop; a ring that nearly closes fills up; ducks, lily pads, butterflies; grounds on one sheet of paper, Undo and Done by the thumb; slower scrolling at the edge while painting.
 - Sisi, 26 Dec morning: "es sollte zum bisherigen Stil des Gartens passen und man sollte nicht zu schnell aus Versehen zeichnen": water like the garden's pond, boards like the jetty, flowers in the meadow without a dark mat; opens on Move, taps and slips draw nothing, digging starts when the finger lifts.
+- Sisi, 08:36: "Das ist zu schnell (man malt zu schnell aus Versehen was)": with a ground picked a swipe now moves the view, only a finger that rested 0.28 s draws.
 - Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
 - Assumptions: nine scoops a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 30 px apart.
+
+## 26 Dec 2026: „The Forest" steht in der Mitte (live)
+- Sisi: "das The Forest sollte mittigen erscheinen wenn man reingeht". Das Namensband stand auf 40 % der Höhe, jetzt genau in der Bildschirmmitte, am Handy und am Computer. Gilt für jedes Namensband (`showTitle`), auch in Gruppengärten.
 
 ## 25 Dec 2026, nachts: Seitenprofile neu gezeichnet (live, Sisi: "Yes besser")
 - Sisi: "Bitte überarbeite generell seitenprofile", "Sieht gerade nicht so süß aus", nach dem ersten Entwurf "Noch besser machen pls". `drawAvatarSide` zeigt die Figur jetzt halb gedreht statt ganz von der Seite: beide Augen, Mund und Ausschnitt wie von vorne, runde Haare, kräftiger Körper, Arme schwingen beim Gehen. Alle Frisuren, Kleider, Hüte und Brillen passen dazu; beim Kuss spitzt man die Lippen.
