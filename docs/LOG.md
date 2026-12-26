@@ -4,11 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 25 Dec 2026, nachts: Duck Dive im eigenen Fenster, mit Sprungturm
-- Sisi: "Ich will dass das Enten Spiel als separate Mini Game Fenster kommt", "soll mehr wie Panfu Spiel sein", "Sprungbrett statt Blume". Die Ente im Pool öffnet ein Bild über den ganzen Bildschirm. Du hüpfst auf einem Trampolin und wirfst Saugnapf-Pfeile an den Sprungturm, sie sind die Leiter für die Ente. Oben springt sie vom Sprungbrett in den Schwimmring. So ging Bolly Hop laut panfu.de und panfutimes.de.tl; Bilder, Figuren und Name sind unsere.
-- Nach jedem Sprung hüpfst du schneller und es ist eine andere Tageszeit. Zu zweit: Der Freund tippt im selben Garten auch auf die Ente, dann wechselt ihr euch auf dem Trampolin ab.
-- Annahmen: 12 Pfeile und Münzen wie vorher; den Absprung tippt man selbst; man muss nicht mehr zum Pool laufen.
-- Sisi (26 Dec): "ich komme nicht auf das Entenspiel". In der alten Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy gar nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall, auch vom Traktor oder von der Schaukel aus.
+## 26 Dec 2026: Duck Dive neu, im eigenen Fenster (noch nicht live)
+- Sisi: "als separate Mini Game Fenster", "mehr wie Panfu Spiel", "Sprungbrett statt Blume", dann "redesigned das Spiel, dass es nicer aussieht und mehr Spaß macht". Trampolin auf einer Wolke, Pfeile an den Sprungturm, die Ente klettert daran hoch, das Bild fährt mit. Ballon, Pfeile in der Blase, Schaum; Absprung vom Brett, Saltos per Tipp, Noten von Katze, Huhn und Hase. Jeder Turm ist höher, hat eine andere Farbe und Tageszeit.
+- Sisi: "ich komme nicht auf das Entenspiel". In der Fassung im Garten nahm die Blase über der Ente keinen Tipp an, und stand der Pool weit links, startete auf dem Handy nichts, weil die Figur ihren Platz nicht erreichte. Jetzt öffnen Ente und Blase das Spiel sofort, von überall.
+- Annahmen: Münzen wie vorher (höchstens 16, drei bezahlte Sprünge am Tag); sechs Türme, danach bleibt es beim höchsten.
 
 ## 25 Dec 2026, nachts: Seitenprofile neu gezeichnet (live, Sisi: "Yes besser")
 - Sisi: "Bitte überarbeite generell seitenprofile", "Sieht gerade nicht so süß aus", nach dem ersten Entwurf "Noch besser machen pls". `drawAvatarSide` zeigt die Figur jetzt halb gedreht statt ganz von der Seite: beide Augen, Mund und Ausschnitt wie von vorne, runde Haare, kräftiger Körper, Arme schwingen beim Gehen. Alle Frisuren, Kleider, Hüte und Brillen passen dazu; beim Kuss spitzt man die Lippen.

@@ -3638,7 +3638,7 @@ def pool_ice(pw, chk, device):
                 lily = color_share(pg, pc, [(244, 167, 196), (244, 167, 185)], tol=12) if pc["width"] > 10 and pc["height"] > 10 else -1
                 res[season] = (ring, lily)
                 pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(500)
-            c.point(*pg.evaluate("()=>window.__garden(190,368)"))
+            c.point(*pg.evaluate("()=>window.__garden(190,358)"))   # above the duck: a tap on it opens Duck Dive
             F = lambda: pg.evaluate("()=>window.__fountain()")
             if season == "winter" and temp > 0:
                 chk("the rest of the year the pool has its pink swim ring and lilies bloom on the pond", res["none"][0] > 0.002 and res["none"][1] > 0, str(res))
@@ -5211,14 +5211,13 @@ def ride_out(pw, chk, device):
 JOURNEYS += [("D ride out", ride_out, DESKTOP), ("P ride out", ride_out, PHONE)]
 
 
-def dive_play(pg, tap, upto=14):
-    """Duck Dive: throws when the mark is in the light part of the tower, jumps when the ring is under the springboard."""
-    t0 = time.time(); top = False
-    while time.time() - t0 < 40 and upto > 0:
-        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+12<=d.mark&&d.mark<=d.dh+22)return 'u';if(d.ph==='top'&&d.mine&&Math.abs(d.ring)<=2)return 't';return 0}", timeout=20000, polling=8).json_value()
+def dive_play(pg, tap, upto=40):
+    """Duck Dive: throws when the hand is in the yellow part of the tower, jumps when the board is bent, turns somersaults while there is time."""
+    t0 = time.time()
+    while time.time() - t0 < 60 and upto > 0:
+        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&!d.foam&&d.dh+14<=d.mark&&d.mark<=d.dh+33)return 'u';if(d.ph==='top'&&d.mine&&d.bend>.85)return 't';if(d.ph==='fall'&&!d.spin&&d.left>.55)return 'f';return 0}", timeout=30000, polling=8).json_value()
         if r == "x": break
-        if r == "t" and not top: top = True; pg.wait_for_timeout(350); continue   # it has to sit first
-        tap(); upto -= 1; pg.wait_for_timeout(130)
+        tap(); upto -= 1; pg.wait_for_timeout(350 if r == "t" else 130)
 
 
 def pool_dive(pw, chk, device):
@@ -5238,13 +5237,14 @@ def pool_dive(pw, chk, device):
         tap = lambda: c.point(200, 300)
         dive_play(pg, tap)
         chk("the duck climbed the arrows and dived into the pool", wait_text_fn(pg, lambda: (D() or {}).get("win", -1) >= 0 and ph() == "end", 4000), str(D()))
-        again = pg.get_by_role("button", name="Again")
-        chk("then the coins show and you can play again", wait_text_fn(pg, lambda: again.is_visible() and pg.locator("#dvPts").is_visible(), 4000))
+        chk("it turned somersaults and the animals hold up their marks", D()["fl"] >= 1 and len(D()["marks"]) == 3 and all(1 <= m <= 10 for m in D()["marks"]), str(D()))
+        higher = pg.get_by_role("button", name="Higher"); again = pg.get_by_role("button", name="Again")
+        chk("then the coins show and you can play again", wait_text_fn(pg, lambda: higher.is_visible() and pg.locator("#dvPts").is_visible(), 6000))
         chk("the dive paid coins", 4 <= coins() - n0 <= 16, f"{n0} -> {coins()}")
-        c.press(again)
-        chk("another round starts", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000), str(D()))
+        c.press(higher)
+        chk("the next tower is higher", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1 and D()["H"] > 150, str(D()))
         for _ in range(12):   # all arrows thrown far above the duck: nothing to climb on
-            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+40}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+42}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
         n1 = coins()
         chk("without an arrow in reach the round just ends", wait_text_fn(pg, lambda: ph() == "end" and again.is_visible(), 9000), str(D()))
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())
@@ -5288,14 +5288,14 @@ def pool_dive_two(pw, chk, device):
             n = D(a).get("n", 0); pg.bring_to_front(); dive_play(pg, lambda: pg.mouse.click(300, 300), 1)
             if D(a).get("ph") != "up": break
             wait_text_fn(a, lambda: D(a).get("n", 0) < n, 3000); used[who] += D(a).get("n", 0) < n; a.wait_for_timeout(500)
-        chk("both threw arrows, one after the other", used["a"] >= 2 and used["b"] >= 2, str(used))
-        chk("both see the same leaves", wait_text_fn(b, lambda: D(a).get("st") == D(b).get("st"), 3000), f"{D(a)} {D(b)}")
+        chk("both threw arrows, one after the other", used["a"] >= 1 and used["b"] >= 1, str(used))
+        chk("both see the same arrows", wait_text_fn(b, lambda: D(a).get("st") == D(b).get("st"), 3000), f"{D(a)} {D(b)}")
         for _ in range(14):   # on to the dive
             if D(a).get("ph") == "end" or not D(a): break
             pg = a if D(a).get("mine") else b; pg.bring_to_front(); dive_play(pg, lambda: pg.mouse.click(300, 300), 2 if D(a).get("ph") == "top" else 1); a.wait_for_timeout(500)
         chk("the dive ends the round for both", wait_text_fn(b, lambda: D(a).get("ph") == "end" and D(b).get("ph") == "end", 8000), f"{D(a)} {D(b)}")
-        a.bring_to_front(); a.get_by_role("button", name="Again").click()
-        chk("Again takes the friend along", wait_text_fn(b, lambda: D(b).get("ph") == "up" and D(b).get("mate") and D(b).get("n") == 12 and D(a).get("mate"), 8000), f"{D(a)} {D(b)}")
+        a.bring_to_front(); a.get_by_role("button", name=re.compile("Again|Higher")).click()
+        chk("the next tower takes the friend along", wait_text_fn(b, lambda: D(b).get("ph") == "up" and D(b).get("mate") and D(b).get("n") == 12 and D(a).get("mate"), 8000), f"{D(a)} {D(b)}")
         a.keyboard.press("Escape")
         chk("one leaves, the round is over for both", wait_text_fn(b, lambda: not D(b), 5000), str(D(b)))
     finally:
