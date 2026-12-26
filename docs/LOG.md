@@ -9,6 +9,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Nachts leuchtet das Glas und hellt den Weg auf (`nightLight` statt durchsichtigem Schein), im Winter liegt Schnee auf dem Dach (nur in Stilen mit Winter).
 - Verworfen: Hakenlaterne, Holzpfosten, Glockenblume. Zu breit, zwischen den Paaren blieb kein Platz auf dem Weg. Preis, Plätze und Verschieben unverändert.
 
+## 26 Dec 2026: Insel-Karte der Freunde ist raus (live)
+- Sisi: "Diese map Ansicht von Freunden Islands raus pls". Das Fenster "Map" mit den Garten-Inseln und "My island" (Name, Flagge) ist weg. Das grüne Online-Schild öffnet jetzt das Freundebuch, wie der Friends-Sticker; besucht wird von dort oder über die Weltkarte.
+- Nichts gelöscht: Likes, Aufrufe, Inselnamen und Flaggen bleiben gespeichert. Der Herz-Sticker beim Besuch bleibt.
+- Annahme: Wie viele Likes und Aufrufe der eigene Garten hat, stand nur auf der Insel-Karte und ist jetzt nirgends zu sehen, bis Sisi einen neuen Platz dafür will.
+
+## 26 Dec 2026: Pflanzen für die Wiese im gleichen Look (live)
+- Sisi zu "Sow a plant": "Das auch nicer gestalten". Gleiche flache Karte wie beim Gemüse: alle 14 Pflanzen auf einmal und doppelt so groß, darunter nur Zeit und Preis, Funde aus dem Wald zuerst. Die Wiese bleibt hell und zu sehen. Ist sie voll, steht nur "The meadow is full" da.
+
+## 26 Dec 2026: Saat-Karte liegt flach unten, das Beet bleibt sichtbar (live)
+- Sisi: "Wie das hier besser gestalten" (Karte "Plant 5 seeds"). Drei Entwürfe gezeigt, sie nahm "Beet bleibt sichtbar". Alle 15 Pflanzen auf einmal, ohne Scrollen, nach Wachszeit; weg sind Titel, Levelbalken, Uhren, Namen und der Satz unten. Der Garten bleibt hell, die Ansicht rückt, bis die gewählten Felder über der Karte stehen. Tippen in den Garten schließt sie, auf ein anderes Feld wählt dieses.
+- Mais und Aubergine zeigen jetzt 1.5 h und 2.5 h statt gerundet 2 h und 3 h.
+
 ## 26 Dec 2026: „The Forest" steht in der Mitte (live)
 - Sisi: "das The Forest sollte mittigen erscheinen wenn man reingeht". Das Namensband stand auf 40 % der Höhe, jetzt genau in der Bildschirmmitte, am Handy und am Computer. Gilt für jedes Namensband (`showTitle`), auch in Gruppengärten.
 
