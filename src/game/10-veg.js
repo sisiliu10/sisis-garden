@@ -17,7 +17,7 @@ const VEG=[
   {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
   {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},   /* level 7 reward (Sisi, 14 Dec 2026); its sticker is in 12-levels.js */
   {k:'berry',n:'Berries',bush:true,sell:4},
-  {k:'egg',n:'Egg',bush:true,sell:10},   /* from your hen, one a day (10-pets.js): not sown */
+  {k:'egg',n:'Egg',bush:true,sell:10},   /* laid by your hen, up to three a day (10-pets.js): not sown */
   {k:'wool',n:'Wool',bush:true,sell:12},   /* from the alpaca, once a day when all its needs are green (10-alpaca.js): not sown */
   {k:'wood',n:'Firewood',bush:true,sell:8},   // cut with the chainsaw in the barn, 3 a day (03-barn.js): not sown   // from the berry bush, every day: not sown
 ];
