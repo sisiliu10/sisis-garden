@@ -10,6 +10,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi, 26 Dec morning: "es sollte zum bisherigen Stil des Gartens passen und man sollte nicht zu schnell aus Versehen zeichnen": water like the garden's pond, boards like the jetty, flowers in the meadow without a dark mat; opens on Move, taps and slips draw nothing, digging starts when the finger lifts.
 - Sisi, 08:36: "Das ist zu schnell (man malt zu schnell aus Versehen was)": with a ground picked a swipe now moves the view, only a finger that rested 0.28 s draws.
 - Sisi, 08:39: "Es sollte halt nicht so kleinteilig sein, die einzelnen Quadrate": the shovel lays whole tiles, 18 px wide instead of 12, on a fixed grid; a shaky finger no longer makes little steps.
+- Sisi, 08:43: "Blumen Boden sollte schöner aussehen": a real bed of flowers now, bigger blossoms in rows and groups (tulips, daisies, lilac ones) on calm leaves; a first dense version with five colours looked like confetti and is out.
 - Decisions: what you paint is saved at once, only the picture follows; paths and boards keep straight steps (her rule); Move stays, two fingers alone are hard to discover.
 - Assumptions: five tiles a second, a long line never much longer than about three seconds; a ring counts as closed when its ends are 40 px apart.
 

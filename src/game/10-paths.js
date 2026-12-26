@@ -27,16 +27,24 @@ function grSoft(M,paths,t,ring){const own=k=>M.get(k)===t,oth=k=>!own(k)&&(M.has
     const m=new Uint8Array(36);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const sx=i<3?-1:1,sy=j<3?-1:1,a=Math.abs(i-2.5)/6,b=Math.abs(j-2.5)/6;
       const f=(B(k)*(1-a)+B(k+sx*1000)*a)*(1-b)+(B(k+sy)*(1-a)+B(k+sx*1000+sy)*a)*b;m[j*6+i]=f>=.44?1:ring&&f>=.28?2:0;}S.set(k,m);});   /* 2 = just outside (the greener rim round water) */
   return {S,at:(x,y)=>{const k=pthKey(Math.floor(x/6),Math.floor(y/6)),m=S.get(k);return m===undefined?oth(k):m===1||m[(y-Math.floor(y/6)*6)*6+x-Math.floor(x/6)*6]===1;}};}
+/* a bed of flowers (Sisi, 26 Dec 2026: "Blumen Boden sollte schöner aussehen"): calm leaves, blossoms big enough to read, in loose rows;
+   three kinds (pink tulips, white daisies, lilac ones), always a group of the same beside each other; back row first, the front leaves hang over the edge */
+function grFlowers(M,G){let c0=1e9,c1=-1e9,r0=1e9,r1=-1e9;const is=(x,y)=>M.get(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)))===1;
+  M.forEach((t,k)=>{if(t!==1)return;const c=Math.floor(k/1000)-100,r=k%1000;c0=Math.min(c0,c);c1=Math.max(c1,c);r0=Math.min(r0,r);r1=Math.max(r1,r);});
+  for(let b=Math.floor(r0*PTH_C/6);b*6<(r1+1)*PTH_C;b++)for(let a=Math.floor(c0*PTH_C/9)-1;a*9<=(c1+1)*PTH_C;a++){
+    const h=((a*73856093)^(b*19349663))>>>0,x=a*9+(b&1?6:2)+(h>>>4)%2,y=b*6+4;if(!is(x-2,y)||!is(x+2,y))continue;
+    const v=Math.sin(x*.05+y*.035+1)+Math.sin(y*.06-x*.03),n=v>.5?0:v>-.55?1:2;
+    R(x-3,y,2,1,G[2]);R(x-2,y+1,2,1,G[2]);R(x+2,y,2,1,G[2]);R(x+1,y+1,2,1,G[2]);R(x-1,y+2,3,1,G[0]);R(x,y-1,1,3,G[0]);
+    if(!is(x,y+6)){R(x-3,y+1,1,2,G[1]);R(x+3,y+1,1,2,G[1]);}
+    if(n===0){R(x-2,y-5,5,4,'#f4a7b9');R(x-1,y-5,1,1,'#e8829b');R(x+1,y-5,1,1,'#e8829b');R(x-1,y-1,3,1,'#e8829b');R(x+2,y-4,1,3,'#e8829b');R(x-1,y-4,1,2,'#fbd3dc');}
+    else if(n===1){R(x-1,y-5,3,5,'#fffdf7');R(x-2,y-4,5,3,'#fffdf7');R(x-1,y-1,3,1,'#d9dfe2');R(x,y-3,1,1,'#ffd23f');R(x-1,y-3,1,1,'#ffd23f');R(x+1,y-3,1,1,'#f0a030');}
+    else{R(x-1,y-5,3,4,'#c9a6e8');R(x-2,y-4,5,2,'#c9a6e8');R(x-1,y-2,3,1,'#a683cf');R(x,y-4,1,1,'#fffdf7');}}}
 function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','#5f9a50','#8fd17c'],pc=T.path||['#dab78c','#caa476','#d9c4a3'],dark=T.npond||T.ground==='gothic',zh=T.ground==='courtyard',
     /* water like the garden's own pond (drawPondBG, 10-fish.js; Sisi, 26 Dec 2026: "zum bisherigen Stil des Gartens passen"): rim, earth bank, water, two lighter depths, light line at the front */
     W=zh?['#679a42','#b5976c','#52a3b4','#6fbcc6','#8accd0','#c4ecea']:T.npond?['#1d1a22','#5cf5ff','#3d8a9c','#4796a8','#52a3b4','#86c9c9']:[gsIsTheme(T.ground)||T.ground==='savanna'?L[1]:'#82b05a',T.ground==='savanna'?pc[1]:'#a06c48','#3d8a9c','#4796a8','#52a3b4','#86c9c9']; /*palette:off*/
   const cell=(k,t)=>{const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,is=(a,b)=>M.get(pthKey(a,b))===t,any=(a,b)=>M.has(pthKey(a,b))||paths.has(pthKey(a,b)),
       u=is(c,r-1),d=is(c,r+1),l=is(c-1,r),rt=is(c+1,r),h=((c*73856093)^(r*19349663))>>>0;
-    if(t===1){   /* flowers standing in the meadow: stem, two leaves, blossom; the colours change in drifts */
-      const v=Math.sin(c*.42+r*.5)+Math.sin(r*.7-c*.2),q=(h>>>8)%6===0?'#fffdf7':v>.45?'#f4a7b9':v>-.6?'#fffdf7':'#c9a6e8';
-      if((c+r)%2===0){const bx=x+1+(h>>>3)%3,by=y-1+(h>>>6)%3;R(bx+1,by+3,1,3,'#2f7a3a');R(bx,by+4,1,1,'#4f9e43');R(bx+2,by+5,1,1,'#4f9e43');R(bx+1,by,1,3,q);R(bx,by+1,3,1,q);R(bx+1,by+1,1,1,'#ffd23f');}
-      else{R(x+1+h%2,y+2,1,3,'#4f9e43');R(x+3,y+3,1,2,'#4f9e43');}
-      return;}
+    if(t===1)return;   /* grFlowers */
     if(t===2){if(u&&d&&l&&rt&&h%5===0)R(x+(h>>>9)%2,y+2+(h>>>4)%3,3,1,'#7cc0cc');return;}   /* glints */
     for(let j=0;j<6;j++){const q=(y+j)%4;R(x,y+j,6,1,q===0?'#d39a5e':q===3?'#8a5a36':'#b9854f');}   /* planks like the jetty's, one rhythm over all cells */
     if(h%3===0){const j=(5-y%4)%4;R(x+1+(h>>>4)%3,y+j,2,1,'#a8744a');}
@@ -45,11 +53,13 @@ function grDraw(paths,M){if(!M.size)return;const T=gsty(),L=T.lawn||['#7dc46c','
     if(!U&&!A){R(x,y,2,1,g0);R(x,y+1,1,1,g0);}if(!U&&!B){R(x+4,y,2,1,g0);R(x+5,y+1,1,1,g0);}if(!D&&!A){R(x,y+5,2,1,g0);R(x,y+4,1,1,g0);}if(!D&&!B){R(x+4,y+5,2,1,g0);R(x+5,y+4,1,1,g0);}};
   const soft=(F,col)=>F.S.forEach((m,k)=>{const x=(Math.floor(k/1000)-100)*6,y=k%1000*6;if(m===1){R(x,y,6,6,col(1));return;}
     for(let j=0;j<6;j++)for(let i=0,p=null,i0=0;i<=6;i++){const v=i<6?m[j*6+i]:0,c=v?col(v,F.at,x+i,y+j):null;if(c!==p){if(p)R(x+i0,y+j,i-i0,1,p);p=c;i0=i;}}});
-  soft(grSoft(M,paths,1),()=>dark?L[1]:W[0]);
+  const FG=dark?['#1f5a2e','#25663a','#2f7a3a','#4f9e43']:['#3f8f3f','#4f9e43','#5fae4e','#8fd17c'];
+  soft(grSoft(M,paths,1),(v,at,x,y)=>!at?FG[1]:!at(x,y+1)?FG[0]:FG[1]);
   soft(grSoft(M,paths,2,true),(v,at,x,y)=>v===2?W[0]:!at?W[2]:!at(x,y-1)?W[1]:!at(x,y-2)||!at(x,y-3)&&at(x-3,y)&&at(x+3,y)?W[1]:!at(x,y+1)?W[5]:W[2]);
   /* the lighter middle: the same shape two cells further in, then once more */
   const none=new Set();let D=M;for(const c of [W[3],W[4]]){const N=new Map();D.forEach((t,k)=>{if(t===2&&[1,-1,1000,-1000,1001,999,-1001,-999].every(o=>D.get(k+o)===2||D===M&&(M.has(k+o)||paths.has(k+o))))N.set(k,2);});if(!N.size)break;soft(grSoft(N,none,2),()=>c);D=N;}
-  for(const [k,t] of M)cell(k,t);}
+  for(const [k,t] of M)cell(k,t);
+  grFlowers(M,FG);}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
 // The default academy walk is background art. Custom paths always take priority.
@@ -124,7 +134,7 @@ const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(1
   undo:['Undo',P=>{P(4,4,7,2,'#5b9bd5');P(11,5,2,2,'#5b9bd5');P(12,7,2,4,'#5b9bd5');P(10,11,3,2,'#5b9bd5');P(5,12,6,2,'#5b9bd5');P(1,4,3,2,'#5b9bd5');P(3,2,2,2,'#5b9bd5');P(3,6,2,2,'#5b9bd5');P(5,4,5,1,'#9fd4e8');}],
   erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#6bb35c');P(4,6,2,2,'#6bb35c');P(10,4,2,2,'#6bb35c');P(8,10,2,2,'#6bb35c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
 Object.assign(PTH_ART,{p:['Path',PTH_ART.lay[1]],g:['Grass',PTH_ART.erase[1]],
-  f:['Flowers',P=>{P(2,2,12,12,'#7dc46c');P(2,13,12,1,'#6bb35c');[[3,3,'#f4a7b9'],[9,4,'#fffdf7'],[6,8,'#c9a6e8'],[11,9,'#f4a7b9'],[2,9,'#fffdf7']].forEach(([x,y,c])=>{P(x+1,y+3,1,2,'#2f7a3a');P(x+1,y,1,3,c);P(x,y+1,3,1,c);P(x+1,y+1,1,1,'#ffd23f');});}],
+  f:['Flowers',P=>{P(2,2,12,12,'#4f9e43');P(2,13,12,1,'#3f8f3f');P(3,9,1,1,'#5fae4e');P(12,8,1,1,'#5fae4e');P(7,4,1,1,'#5fae4e');[[3,3,'#f4a7b9','#e8829b'],[9,3,'#fffdf7','#ffd23f'],[3,9,'#fffdf7','#ffd23f'],[9,9,'#c9a6e8','#a683cf']].forEach(([x,y,a,b])=>{P(x+1,y,2,4,a);P(x,y+1,4,2,a);P(x+1,y+2,2,1,b);});}],
   w:['Water',P=>{P(2,2,12,12,'#3d8a9c');P(2,2,12,2,'#a06c48');P(4,6,8,6,'#4796a8');P(5,7,3,1,'#7cc0cc');P(8,10,3,1,'#7cc0cc');P(2,13,12,1,'#86c9c9');}],
   b:['Wood',P=>{for(let i=0;i<3;i++){P(2,2+i*4,12,4,'#b9854f');P(2,2+i*4,12,1,'#d39a5e');P(2,5+i*4,12,1,'#8a5a36');}P(5,4,2,1,'#a8744a');P(9,8,2,1,'#a8744a');P(4,12,2,1,'#a8744a');}],
   m:['Move',P=>{const C='#fffdf7',D='#cfd6da';P(7,1,2,14,C);P(6,2,4,1,C);P(5,3,6,1,C);P(6,13,4,1,C);P(5,12,6,1,D);P(8,4,1,8,D);}]});
