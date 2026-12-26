@@ -341,3 +341,15 @@ harvest said who it was for. Sisi saw it on her phone and wanted it "komplett ra
 - 14-20 Dec 2026, the alpaca care screen (replaced on 20 Dec by tap-to-ride, Sisi): Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi = the garden's own `drawAlpaca` sprite at 8 CSS px per pixel (Sisi: "wie Lama im Garten, kein Stilwechsel"), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun, all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
 
 - 15 to 24 Dec 2026: a quick sideways swipe went garden <-> arcade and garden <-> café (`sideSwipe`, `swipeSlide` in `10-travel.js`); removed on Sisi's wish.
+
+## Shop catalogue until 26 Dec 2026 (replaced by the picture book)
+- Shop = the Garden Catalogue (`10-coins.js`, Sisi 14 Dec 2026, after Panfu's furniture book; own art and names): a paper
+  book, cover with contents, two things per page as die-cut stickers (`catSticker`) with a short name and the price under
+  them, tree and car a page each; phone one page, computer two; curled corners, swipe, arrow keys. A tap opens a card with
+  only "Buy" (tap beside or Escape closes it). No coloured panels, no boxes. Tests: `__catGo(id)`, journey "catalogue".
+  Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
+  meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
+  left of the farm path (`CAT_STAND`, `drawCatStand`), OFF since 15 Dec 2026 (`CAT_STAND_ON=false`, Sisi: "Katalog bitte nicht im Garten"): it opens from the coins.
+  Three books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage) in the
+  cottage, Outfit Catalogue, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
+  `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
