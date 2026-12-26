@@ -87,6 +87,7 @@ def sow_and_water(pw, chk, device):
             c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
         chk("the Plant button opens the seeds", F()["open"])
+        chk("the same low tray as for the vegetables, the garden stays bright, all plants at once (Sisi, 26 Dec 2026)", seen(pg.locator('#vegL.vgtray[aria-label="Sow a plant"]')) and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1&&getComputedStyle(document.getElementById('vegM')).backgroundColor==='rgba(0, 0, 0, 0)'}"))
         coins = F()["coins"]
         # you choose the spot (Sisi, 24 Dec 2026): the plant hovers over the meadow until you tap or drop it somewhere
         T = lambda: pg.evaluate("()=>window.__flPut()")
@@ -5185,7 +5186,7 @@ def ride_out(pw, chk, device):
         pg.wait_for_timeout(700); pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(500)
         c.point(*pg.evaluate("()=>window.__alpSpot()")); chk("get off: it swims on your pond", wait_text_fn(pg, lambda: not R()["duck"] and R()["pond"], 5000), str(R()))
         # sow the wild plant
-        c.press(pg.get_by_role("button", name="Plant", exact=True)); w = pg.locator("#vegL button", has_text=re.compile("Bluebells|Fern|Moon mushrooms"))
+        c.press(pg.get_by_role("button", name="Plant", exact=True)); w = pg.locator("#vegL button:is([data-k=bell],[data-k=fern],[data-k=glow])")
         chk("the wild plant is in the seed card, free", wait_seen(pg, w.first, 3000) and w.count() == 1 and "x1" in w.first.inner_text(), str(w.count()))
         c0 = pg.evaluate("()=>window.__veg_state().coins"); c.press(w.first); pg.wait_for_timeout(1200)
         p = pg.evaluate("()=>window.__flPut()"); c.point(*pg.evaluate(f"()=>window.__garden({p['x']},{p['y']})"))
