@@ -186,6 +186,12 @@ const Sfx=(()=>{
     o.frequency.setValueAtTime(95+i*5,t);o.frequency.exponentialRampToValueAtTime(48,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.13*(1-i*.08),t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.12);});}
   function hop(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.05,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(720,t+.16);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
+  // a trampoline: a soft thump of the cloth, then the springs ring and wobble until they are still; big (0-1) = a high jump, deeper and longer
+  function boing(vol,big){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.2,b=Math.max(0,Math.min(1,big||0)),d=.34+b*.16,f=430-b*70,out=c.createGain();
+    out.gain.setValueAtTime(.0001,t);out.gain.linearRampToValueAtTime(v,t+.012);out.gain.setValueAtTime(v,t+.09);out.gain.exponentialRampToValueAtTime(.0005,t+d);out.connect(c.destination);
+    const w=c.createOscillator(),wg=c.createGain();w.frequency.setValueAtTime(26,t);w.frequency.linearRampToValueAtTime(15,t+d);wg.gain.setValueAtTime(130,t);wg.gain.exponentialRampToValueAtTime(12,t+d);w.connect(wg);w.start(t);w.stop(t+d);   // the wobble, in cents
+    for(const [m,a] of [[1,.5],[2.13,.42],[2.6,.2]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*m*.8,t);o.frequency.exponentialRampToValueAtTime(f*m*1.12,t+.07);o.frequency.exponentialRampToValueAtTime(f*m*.94,t+d);wg.connect(o.detune);g.gain.value=a;o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);}
+    const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(62,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*1.1,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.11);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13);}
   // the egg in the pan: soft filtered noise that fades out
   function sizzle(dur,vol){const c=ready();if(!c)return;const t=c.currentTime+.01,d=dur||3,v=(vol===undefined?1:vol)*.05;
     const n=c.createBufferSource();n.buffer=noiseBuf(c,d);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=3200;const g=c.createGain();
@@ -296,6 +302,6 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
     {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
       g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-  return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,boing,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

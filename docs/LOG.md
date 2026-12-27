@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
+- Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".
+- Im Original nachgemessen: der Vogel schafft gut eine Zahl am Turm, unsere Ente schaffte mehr als anderthalb. Jetzt klettert sie höchstens 38 statt 48 (`DV_REACH`), und man fliegt weit über ihre Reichweite hinaus (`dvPeak`): oben am höchsten Punkt werfen ist zu hoch, man muss den Moment treffen.
+- Jede Landung auf dem Trampolin klingt nach Federn (`Sfx.boing`), selbst erzeugt, bei hohen Sprüngen tiefer und länger.
+- Annahme: wie im Original braucht man ungefähr neun gut gesetzte Pfeile von zwölf.
+
 ## 26 Dec 2026: Überall gleich laufen und springen (live)
 - Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
 - Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.

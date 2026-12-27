@@ -11,15 +11,15 @@
    With a friend: who opened the window runs the round (`dv.own`) and sends it in presence `dv`. A friend in the same garden
    sees the bubble over the duck; a tap opens the same round on their screen and you bounce and throw in turns, their throws
    come back in presence `dj`. Nothing is stored. */
-const DV_SEEDS=12,DV_REACH=48,DV_DAY=3,DV_PH=['grow','up','top','fall','end'],DV_H=340,DV_LV=6,DV_G=440,DV_UP=30,DV_WALK=1.7;
+const DV_SEEDS=12,DV_REACH=38,DV_DAY=3,DV_PH=['grow','up','top','fall','end'],DV_H=340,DV_LV=6,DV_G=300,DV_UP=60,DV_WALK=1.7;
 let dv=null,dvJ=null,dvLv=0,dvMood=0,dvFly=[],dvBits=[],dvLeap=0;   /* dvJ: the round I help with {peer,id,k,h,wait} */
 let dvShake=0,dvWave=9;   /* the ripples since the splash */
 let dvV={W:98,H:211,k:4,sat:0,cx:49,gx:0,base:147,x0:3,x1:95,y0:163,y1:211,key:''};   /* the window: its size, the scene's left edge, the ground, the pool */
-let dvCam=0,dvBn={t:0,pk:48,h:0};   /* how far the picture has flown up; the bounce: its time, its height, where your feet are */
+let dvCam=0,dvBn={t:0,pk:28,h:0};   /* how far the picture has flown up; the bounce: its time, its height, where your feet are */
 const dvTx=()=>dvV.gx+26,dvLx=()=>dvV.gx+64,dvBx=()=>dvV.gx+72,dvRingY=()=>dvV.base+38;
 /* dvTx: the tower's right side; dvLx: where the duck comes down; dvBx: the trampoline */
 const dvOn=()=>dvM.classList.contains('show');
-const dvSnd=(k,a)=>{try{Sfx[k](a);}catch(e){}};
+const dvSnd=(k,...a)=>{try{Sfx[k](...a);}catch(e){}};
 
 /* ---------- sprites: painted once, one ink outline ---------- */
 const DV_CV={};
@@ -90,7 +90,7 @@ function dvOpen(){const h=dvHost();if(riding)dismount();if(gun)gunPut();av.targe
 function dvClose(){dv=null;dvJ=null;dvFly=[];dvBits=[];lastPres='';dvM.classList.remove('show');}
 const dvNew=(own,id,lv)=>({own,id,lv,H:DV_H,ph:'grow',t:0,n:DV_SEEDS,st:[],dh:0,hop:null,tn:0,mate:null,win:-1,idle:0,pay:0});
 function dvStart(){dv=dvNew(true,Math.random().toString(36).slice(2,8),dvLv);dvFresh();dvSnd('hop',.4);dvHud();}
-function dvFresh(){dvFly=[];dvBn={t:0,pk:48,h:0};dvWave=9;dvCam=dvV.H*.5-(dvV.base-dv.H);lastPres='';}
+function dvFresh(){dvFly=[];dvBn={t:0,pk:28,h:0};dvWave=9;dvCam=dvV.H*.5-(dvV.base-dv.H);lastPres='';}
 function dvFit(){const dpr=devicePixelRatio||1,w=dvM.clientWidth,h=dvM.clientHeight;if(w<80)return;
   const k=Math.max(1,Math.floor(Math.min(w*dpr/97,h*dpr/190)+.001)),W=Math.ceil(w*dpr/k),H=Math.ceil(h*dpr/k),sat=Math.ceil(SAT*dpr/k),sab=Math.ceil(SAB*dpr/k);
   if(dvCan0.width!==W||dvCan0.height!==H){dvCan0.width=W;dvCan0.height=H;}dvCan0.style.width=W*k/dpr+'px';dvCan0.style.height=H*k/dpr+'px';dvG.imageSmoothingEnabled=false;
@@ -108,10 +108,11 @@ dvAgain.onclick=()=>{if(!dv||!dv.own||dv.ph!=='end')return;dvSnd('tick',.3);dvSt
 document.getElementById('dvX').onclick=()=>dvClose();
 
 /* ---------- playing ---------- */
-/* a bounce: thrown up and pulled down like a real one; with every arrow that is thrown the next one is higher */
-const dvPeak=()=>Math.min(48+(DV_SEEDS-dv.n)*DV_UP,dv.H-18);
+/* a bounce: thrown up and pulled down like a real one. It carries you `DV_UP` over the highest arrow, well past what the duck can
+   climb, so the right moment is short, on the way up and down (measured in the original; Sisi, 27 Dec 2026: ours was too easy) */
+const dvPeak=()=>{const h=Math.max(0,...dv.st,...dvFly.map(f=>f.h));return h?Math.min(h+DV_UP-14,dv.H-18):28;};
 function dvBounce(dt){if(dv.ph!=='up'){dvBn={t:0,pk:dvPeak(),h:0};return;}
-  const T=2*Math.sqrt(2*dvBn.pk/(DV_G+dv.lv*32));dvBn.t+=dt;if(dvBn.t>=T){dvBn={t:Math.min(.1,dvBn.t-T),pk:dvPeak(),h:0};dvSnd('hop',.18);buzz('tap');return;}
+  const T=2*Math.sqrt(2*dvBn.pk/(DV_G+dv.lv*26));dvBn.t+=dt;if(dvBn.t>=T){dvBn={t:Math.min(.1,dvBn.t-T),pk:dvPeak(),h:0};dvSnd('boing',.6,dvBn.pk/dv.H);buzz('tap');return;}
   const q=2*dvBn.t/T-1;dvBn.h=dvBn.pk*(1-q*q);}
 const dvMark=()=>Math.round(14+dvBn.h);   /* the height of your hand: there the arrow sticks */
 const dvStuck=()=>dv.ph==='up'&&!dv.hop&&dvNext(dv)<=dv.dh&&dv.st.some(h=>h>dv.dh+2);   /* the next arrow is too far: it flaps */
@@ -251,7 +252,7 @@ function dvPerson(mine,t,cy){const p=mine?null:livePeers().find(q=>q.id===(dvJ?d
   const h=up?Math.round(dvBn.h):Math.round(Math.abs(Math.sin(t*4))*(joy?14:dv.ph==='top'||dv.ph==='fall'?3:6)),X=dvBx(),y=b-4-h+(h<4?2:0),has=up&&dv.n>0&&!dvFly.length&&!(dvJ&&dvJ.wait);o.shadow=false;
   x.drawImage(dvTrampCv(h<4?1:0),X-26,b-13);
   if(!joy){o.side=true;o.dir=-1;o.hold=has;}drawAvatar(x,X,y,look,o);
-  if(up&&h>30)for(const [i,l] of [[-9,7],[0,11],[9,7]])beeR(x,X+i,dvBn.t<Math.sqrt(2*dvBn.pk/(DV_G+dv.lv*32))?y+5+(i?0:3):y-44-l,1,l,'#ffffff');
+  if(up&&h>30)for(const [i,l] of [[-9,7],[0,11],[9,7]])beeR(x,X+i,dvBn.t<Math.sqrt(2*dvBn.pk/(DV_G+dv.lv*26))?y+5+(i?0:3):y-44-l,1,l,'#ffffff');
   if(has)x.drawImage(dvArrowCv(1),X-24,y-15);}   /* the next arrow in your hand */
 function dvDraw(t){const x=dvG,V=dvV,ice=poolIce(),A=dvBack(dvMoodNow(),ice);
   if(!dv)return;

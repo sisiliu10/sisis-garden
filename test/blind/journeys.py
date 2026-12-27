@@ -5374,7 +5374,7 @@ def dive_play(pg, tap, upto=40):
     """Duck Dive: throws whenever the hand is where the duck can hop to next; on top it dives by itself."""
     t0 = time.time()
     while time.time() - t0 < 60 and upto > 0:
-        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end'||d.ph==='fall')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+24<=d.mark&&d.mark<=d.dh+46)return 'u';return 0}", timeout=30000, polling=8).json_value()
+        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end'||d.ph==='fall')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+20<=d.mark&&d.mark<=d.dh+36)return 'u';return 0}", timeout=30000, polling=8).json_value()
         if r == "x": break
         tap(); upto -= 1; pg.wait_for_timeout(130)
 
@@ -5404,7 +5404,7 @@ def pool_dive(pw, chk, device):
         chk("the next tower comes", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1, str(D()))
         chk('the first bounces are low', D()['peak'] < 60, str(D()))
         for _ in range(12):   # all arrows thrown just out of the duck's reach: nothing to climb on
-            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+51}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+41}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
         n1 = coins()
         chk("without an arrow in reach the round just ends", wait_text_fn(pg, lambda: ph() == "end" and again.is_visible(), 9000), str(D()))
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())
