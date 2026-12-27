@@ -4,11 +4,17 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 27 Dec 2026: Gärtner-Modus, nichts mehr aus Versehen ausgraben
+## 27 Dec 2026: Gärtner-Modus, nichts mehr aus Versehen ausgraben (live)
 - André (Wünsche 10:10 und 10:19): beim Ausgraben von Bäumen kann man dahinter nichts anklicken und gräbt aus Versehen etwas aus; dafür lieber ein Gärtnermodus zum Verschieben und Löschen. Sisi: "Pls fix".
 - "+ Add" -> "Gardener": ziehen verschiebt (jetzt auch Pflanzen), antippen zeigt einen Knopf ("Dig up" oder "Store"), "Undo" für jeden Schritt, "Done" beendet.
 - Sonst hebt oder gräbt ein Tipp nichts mehr aus. Pflanzen, die kein Wasser brauchen, lassen den Tipp durch zu dem, was dahinter steht.
 - Ersetzt Sisis Direkt-Antippen vom 13. Dez. Annahmen: kurz halten und ziehen geht auch ohne Modus weiter (außer bei Pflanzen); Ausgraben gibt keine Münzen zurück, wie bisher.
+
+## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
+- Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
+- Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
+- Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
+- Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
 
 ## 27 Dec 2026: Pflanzen im ganzen Garten (live)
 - André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
