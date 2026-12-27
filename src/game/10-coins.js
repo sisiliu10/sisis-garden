@@ -698,6 +698,7 @@ const BIG_FIX={
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
   tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-20,-6,20,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-26,-9,26,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
+  bake:{a:()=>[BH.x,BH.y],s:(x,y)=>{BH.x=x;BH.y=y;},f:[-28,-12,27,3],on:()=>bhOn(),busy:()=>!!bhGoing,hit:(x,y)=>bhHit(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -715,7 +716,7 @@ function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':r
 function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
   case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;{const k=gsty().camp?SV_SEAT:14;FIRE_SEATS[0][0]=x+k;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-k;}FIRE_SEATS[1][1]=y-2;break;
   case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;case 'shov':SHOV.x=x;SHOV.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
-const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||id==='abed'&&abedAuto||[0,0]));
+const bigOff=id=>id==='fire'&&gsty().camp?[FOUNT.x-bigBase.fire[0],FOUNT.y+4-bigBase.fire[1]]:bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||id==='abed'&&abedAuto||id==='bake'&&bhAuto||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
 const bigStorable=id=>!BIG_FIX[id]||id==='line';   /* of the garden's own things only the washing line goes into the store box */

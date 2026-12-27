@@ -25,7 +25,7 @@ function smSpotList(){if(smSpots)return smSpots;const w=wdWorld(),r=rng(6203),L=
     L.push({x,y});}
   return smSpots=L;}
 // a few at a time, never one right beside another or beside you; a picked one comes back somewhere else after a while
-function smFindTick(dt){const want=smBuilt()?2:3,b=wdBag();
+function smFindTick(dt){const want=smBuilt()&&bhBuilt()?2:3,b=wdBag();
   if((smFindT-=dt)<=0){smFindT=smFinds.length?20:0;
     ['st','sn'].some(k=>{if(smFinds.filter(f=>f.k===k).length>=want)return false;
       const S1=smSpotList().filter(s=>smFinds.every(f=>Math.hypot(f.x-s.x,f.y-s.y)>44)&&Math.hypot(av.x-s.x,av.y-s.y)>60);if(!S1.length)return false;
@@ -122,7 +122,7 @@ function smithPartMove(q,dt){if(q.age<0)return;if(q.kind==='spark'){q.x+=q.vx*dt
   if(q.kind!=='smith')return;const [a,b]=q.to||[av.x,av.y-14],k=q.m==='sp'&&q.age<.4?0:Math.min(1,dt*(q.to?9:7));q.x+=(a-q.x)*k;q.y+=(b-q.y)*k;}
 
 /* ---------- the bubble over it: pictures and numbers, no words. Only while you are in the camp ---------- */
-const SM_DIG={0:['###','#.#','#.#','#.#','###'],1:['.#.','##.','.#.','.#.','###'],2:['###','..#','###','#..','###'],3:['###','..#','###','..#','###'],4:['#.#','#.#','###','..#','..#'],5:['###','#..','###','..#','###'],6:['###','#..','###','#.#','###'],'/':['..#','..#','.#.','#..','#..']};
+const SM_DIG={0:['###','#.#','#.#','#.#','###'],1:['.#.','##.','.#.','.#.','###'],2:['###','..#','###','#..','###'],3:['###','..#','###','..#','###'],4:['#.#','#.#','###','..#','..#'],5:['###','#..','###','..#','###'],6:['###','#..','###','#.#','###'],7:['###','..#','..#','.#.','.#.'],8:['###','#.#','###','#.#','###'],9:['###','#.#','###','..#','###'],'/':['..#','..#','.#.','#..','#..']};
 const smNum=(s,x,y)=>[...s].forEach((c,i)=>smArt(SM_DIG[c],{'#':SK},x+i*4,y));
 function smBox(x,y,w,h,m){R(x+1,y,w-2,h,SK);R(x,y+1,w,h-2,SK);R(x+2,y+1,w-4,h-2,'#fffdf7');R(x+1,y+2,w-2,h-4,'#fffdf7');R(m-3,y+h-1,7,1,SK);R(m-2,y+h,5,1,SK);R(m-1,y+h+1,3,1,SK);R(m,y+h+2,1,1,SK);R(m-2,y+h-1,5,1,'#fffdf7');R(m-1,y+h,3,1,'#fffdf7');R(m,y+h+1,1,1,'#fffdf7');}
 function smithTop(){const {x,y}=SM_AT,b=wdBag(),d=Math.hypot(av.x-x,av.y-y),plus=(a,c)=>{R(a,c,5,1,SK);R(a+2,c-2,1,5,SK);};

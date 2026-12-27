@@ -1,4 +1,4 @@
-/*3d7eef3b03*/
+/*c50112ac55*/
 
 
 
@@ -8,6 +8,7 @@ const LV_STK={"scare":[[".........abbbba.........","........abccbbda........",".
 Object.assign(VEG_STK,LV_STK,{coins:GS_STK.coins});
 const LV_GIFTS=[
 {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
+{lv:3,k:'bakeh',n:'Bakehouse',w:'Corn and a bakehouse to build!'},
 {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},
 {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
 {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},

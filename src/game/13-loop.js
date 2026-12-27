@@ -55,7 +55,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();abedTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();abedTick();bakeTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -253,6 +253,7 @@ function render(t){
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
   rdPondItems(t).forEach(o=>list.push(o));   /* the duckling on the pond (10-ride.js) */
   abedItems().concat(ownMark(t)).forEach(o=>list.push(o));   /* Mochi's bed; the frame round a thing you were led to (10-coins.js) */
+  bakeItems(t).forEach(o=>list.push(o));   /* the bakehouse (10-bake.js) */
   petItems(t).forEach(o=>list.push(o));   /* your animals (10-pets.js) */
   alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */

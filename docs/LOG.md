@@ -9,6 +9,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
   template change in Supabase (docs/APPSTORE.md) and build 7. Journey "login link".
 
+## 27 Dec 2026: Das Backhaus (wartet auf Sisis "live")
+- Andrés Wunsch: "Man braucht mehr Arcs auf die man hinarbeitet eg neue Gebäude, neue Tiere, kochen, Handwerk etc." Vier Vorschläge mit Bild (Backhaus, Kuh großziehen, Werkstatt, Heißluftballon), Sisi wählte das Backhaus.
+- Auf der Farm in drei Schritten: Bauplatz, Ofen, Haus, gebaut aus Stöcken und Steinen vom Wald. Sechs Rezepte, eins hat man, die anderen schenken Pia, Otto, Leon, Marta und Ida.
+- Annahmen: ab Level 3; 8 und 8, dann 12 und 12; ein Gast am Tag, er zahlt den doppelten Preis; Backzeit 10 Minuten bis 4 Stunden; Karotten- und Erdbeerkuchen brauchen ein Ei vom Huhn.
+- Offen: die anderen drei Ziele.
+
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
 - Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.

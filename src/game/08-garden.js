@@ -201,6 +201,7 @@ function solidAt(x,y){
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
   if(scene==='garden'&&farmSignBlocked(x,y)) return true;
+  if(scene==='garden'&&bakeBlocked(x,y)) return true;   // the bakehouse
   if(scene==='garden'&&abedBlocked(x,y)) return true;   // Mochi's bed
   if(scene==='garden'&&catStandBlocked(x,y)) return true;   // the catalogue stand   // the farm signs' posts
   if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y))) return true;
@@ -284,6 +285,7 @@ function gardenDown(e){
   if(!moving&&petTap(lx,ly))return;   /* your animals and what they brought (10-pets.js) */
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
+  if(!moving&&bhTap(lx,ly))return;   /* the bakehouse (10-bake.js) */
   if(benchTap(lx,ly))return;   /* sit down on a bench, in any garden (10-toys.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse

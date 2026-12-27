@@ -8,6 +8,7 @@ const LV_STK={"scare":[[".........abbbba.........","........abccbbda........",".
 Object.assign(VEG_STK,LV_STK,{coins:GS_STK.coins});   /* the chili is a crop, the rest only use the sticker code */
 const LV_GIFTS=[
   {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
+  {lv:3,k:'bakeh',n:'Bakehouse',w:'Corn and a bakehouse to build!'},   /* the building site appears on the farm (10-bake.js) */
   {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},
   {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
   {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},

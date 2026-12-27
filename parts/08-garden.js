@@ -1,4 +1,4 @@
-/*f3e3ba60f5*/
+/*e1d1f89037*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -201,6 +201,7 @@ if(decoBlocked(x,y)) return true;
 if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
 if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;
 if(scene==='garden'&&farmSignBlocked(x,y)) return true;
+if(scene==='garden'&&bakeBlocked(x,y)) return true;
 if(scene==='garden'&&abedBlocked(x,y)) return true;
 if(scene==='garden'&&catStandBlocked(x,y)) return true;
 if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y))) return true;
@@ -284,6 +285,7 @@ if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}
 if(!moving&&petTap(lx,ly))return;
 if(!moving&&tracTap(lx,ly))return;
 if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;
+if(!moving&&bhTap(lx,ly))return;
 if(benchTap(lx,ly))return;
 if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;
 if(whimTap(lx,ly))return;
