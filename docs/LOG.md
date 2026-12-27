@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Sonne und goldener Abend im Wald (live, Sisi: "Live")
+- Sisi: "überlege wie man wald noch bisschen nicer machen kann". Nachts hatte er Stimmung, am Tag war alles gleich hell. Jetzt liegt Schatten unter den Kronen, Lichtung, Camp und Ufer liegen in der Sonne, Strahlen fallen durch die Bäume. Morgens und abends wird es golden und geht in die Nacht über.
+- Dabei behoben: In der Dämmerung lag ein grauer Schleier über dem Wald, weil Schwarz beim Bauen auf einen Palettenton gerückt wurde.
+- Gemessen (6x gebremst): am Tag etwa 40-47 statt 25-40 ms pro Bild, nachts wie bisher etwa 55.
+- Weitere Ideen, nicht gebaut: Farne und Vögel reagieren auf dich, kleiner Wasserfall als Quelle, scheues Reh in der Dämmerung.
+- Annahme: Es scheint auch dann die Sonne, wenn es in München regnet; der Wald zeigt kein Regenwetter.
+
 ## 27 Dec 2026: Gärtner-Modus, nichts mehr aus Versehen ausgraben (live)
 - André (Wünsche 10:10 und 10:19): beim Ausgraben von Bäumen kann man dahinter nichts anklicken und gräbt aus Versehen etwas aus; dafür lieber ein Gärtnermodus zum Verschieben und Löschen. Sisi: "Pls fix".
 - "+ Add" -> "Gardener": ziehen verschiebt (jetzt auch Pflanzen), antippen zeigt einen Knopf ("Dig up" oder "Store"), "Undo" für jeden Schritt, "Done" beendet.
