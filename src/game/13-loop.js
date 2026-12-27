@@ -508,7 +508,7 @@ function drawMirror(c,t){
 
 /* ================= every view can be left the same way: a × in its top-right corner, Escape, a tap beside it ================= */
 // each view closes through its own function, so games end cleanly and the desk lets you get up
-const MX_CLOSE={dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+const MX_CLOSE={mailM:()=>mailBack(),dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
   wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 // games: a tap next to the board would end them by accident, so there only the × and Escape close
 const MX_NOTAP=new Set(['dvM','arcM','coM','quizM','c4M','creator','eggM']);

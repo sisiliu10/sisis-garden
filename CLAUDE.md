@@ -360,11 +360,14 @@ login: Supabase. Email: Resend.
   Hug and kiss are two different pictures (`10-love.js`, Sisi 25 Dec 2026): hug = arms round each other, one big beating heart; kiss = a peck on the cheek, the kissed one blushes and hops, many little hearts. Every look works (side view with `noArms`/`kiss`, `sideHugArm`); riding, swimming, on the swing or under a potion only the hearts show. Journey "hug and kiss".
   A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  Mailbox look (`10-mail.js`, Sisi 26 Dec 2026, her yes to the picture): your own mailbox opens as the big mailbox itself (colours of the garden's style, flag up = unread), no card, no list, no "All letters": envelopes lying on each other, newest on top, the sender's face as a stamp, a red heart seal = new.
+  A tap on a new one breaks the seal and the letter slides out (`mbFly`, 2 s, a tap skips it, not with reduced motion); a read one opens at once. The letter = one lined sheet with a tulip, Reply and Love (allowed in your own mailbox again since that day), Report behind three dots. × leads back into the mailbox, a tap beside closes.
+  Love = one heart per letter, kept beside your own letters (`h` in `gardens/<you>/x/ltr-<friend>`), arrives as "<name> loves your letter"; no coins, no hearts points. One art pixel = `mbQ` CSS px everywhere there.
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, one watering note
   per friend and day; what you opened is `rd` in the row `zoo`, so it stays read on every device). Unread post: a small envelope floats over the mailbox until it is read (`mailboxNews`, Sisi 25 Dec 2026: "subtly"). Old v/w letters stay stored, hidden.
-  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture";
-  Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
+  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written at a friend's mailbox ("Letter", "Picture")
+  or as Reply in a letter you got; no Write in your own mailbox or the friend book; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
   Letters are written in royal-blue fountain-pen ink (Sisi, 16 Dec 2026, "auf Lamy zurückgreifen": font `Ink` = Homemade
   Apple in `fonts/`, colour #1f3fa8, lined paper; the Write tile is a fountain pen; never a brand name or logo in the game).
