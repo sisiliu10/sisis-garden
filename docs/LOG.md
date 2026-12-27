@@ -9,6 +9,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - "+ Add" -> "Gardener": ziehen verschiebt (jetzt auch Pflanzen), antippen zeigt einen Knopf ("Dig up" oder "Store"), "Undo" für jeden Schritt, "Done" beendet.
 - Sonst hebt oder gräbt ein Tipp nichts mehr aus. Pflanzen, die kein Wasser brauchen, lassen den Tipp durch zu dem, was dahinter steht.
 - Ersetzt Sisis Direkt-Antippen vom 13. Dez. Annahmen: kurz halten und ziehen geht auch ohne Modus weiter (außer bei Pflanzen); Ausgraben gibt keine Münzen zurück, wie bisher.
+
+## 27 Dec 2026: Pflanzen im ganzen Garten (live)
+- André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
+- Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
+- Frei bleiben Wege, Hecke, Teichufer, Beete, der Platz fürs nächste Beet und alles, was schon steht (auch unter Hängematte und Wippe).
+- Steht eine Pflanze, wo später ein Beet hinkäme, rückt das Bauschild auf den nächsten freien Platz. Dabei behoben: ein so ausgewichenes Beet sprang nach dem Kauf auf seinen alten Platz zurück.
+- Annahme: das Gemüsebeet bleibt nur für Essen, daran ändert sich nichts.
+
 ## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
 - Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
 
