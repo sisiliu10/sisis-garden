@@ -1,4 +1,4 @@
-/*bc0cb4e8e6*/
+/*f2eeae2232*/
 
 
 
@@ -70,6 +70,16 @@ for(let i=0;i<14;i++)addBubble(mx,my+Math.round(Math.random()*2-1),d,true);try{S
 
 
 const FIRE_SEATS=[[FIRE.x+14,FIRE.y-2],[FIRE.x-14,FIRE.y-2]];
+
+
+const benchSitters=i=>livePeers().filter(p=>p.scene==='garden'&&p.cf&&p.cf[0]===i).map(p=>p.id);
+function seatXY(i,who){if(i<2)return FIRE_SEATS[i];const [x,y]=decoSpots('bench')[i-2]||[av.x,av.y],L=benchSitters(i);if(fireSeat===i)L.push(myPeer());
+L.sort();return [x+(L.length<2||who===undefined?0:L.indexOf(who)?6:-6),y];}
+function benchTap(lx,ly){const h=arrDecoAt(lx,ly);if(!h||h.id!=='bench')return false;const y=decoSpots('bench')[h.i][1],s=h.i+2;
+if(ly<y-14||peerAt(lx,ly)&&(ly<y-9||benchSitters(s).length>1))return false;
+if(toyBusy())return true;if(riding)dismount();if(gun)gunPut();
+if(benchSitters(s).length>1){try{Sfx.err();}catch(e){}return true;}
+pendFire=s;av.run=false;gGo(decoSpots('bench')[h.i][0],y+5);return true;}
 const FLAMES=[
 ['....r......','....r...r..','...ro...r..','...roo.ro..','..rooo.ro..','..royoorr..','.rroyyoor..','.royyyyoor.','.royywyyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.'],
 ['......r....','.....rr....','..r..ro....','..r.roo..r.','..rrooo..r.','..roooyorr.','.rooyyyoor.','.royyyyyor.','royywwyyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.'],
@@ -111,25 +121,27 @@ const taken=fireSeatsTaken();let s=[0,1].filter(i=>!taken.has(i));if(!s.length){
 if(s.length>1&&av.x<FIRE.x)s=[1];
 const [x,y]=FIRE_SEATS[s[0]];pendFire=s[0];av.run=false;av.target={x,y:y+5};
 }
-function fireOn(seat){pendFire=null;fireSeat=seat;mallow={t:0};av.target=null;av.moving=false;av.back=false;const [x,y]=FIRE_SEATS[seat];av.x=x;av.y=y;lastPres='';try{Sfx.sit(.6);}catch(e){}}
-function fireOff(walkTo){if(fireSeat===null)return;const [x,y]=FIRE_SEATS[fireSeat];fireSeat=null;av.x=x;av.y=y+5;lastPres='';
+function fireOn(seat){pendFire=null;fireSeat=seat;mallow={t:0};av.target=null;av.moving=false;av.back=false;const [x,y]=seatXY(seat,myPeer());av.x=x;av.y=y;lastPres='';try{Sfx.sit(.6);}catch(e){}}
+function fireOff(walkTo){if(fireSeat===null)return;const [x,y]=seatXY(fireSeat,myPeer());fireSeat=null;av.x=x;av.y=y+5;lastPres='';
 if(walkTo)av.target={x:clamp(walkTo.x,-OX+6,CW+OX-6),y:clamp(walkTo.y,145,WORLD_H-6)};}
 function fireEat(){
+if(fireSeat>1){fireOff();return;}
 const st=mallowStage();if(st<0)return;const [sx,sy]=FIRE_SEATS[fireSeat];
 if(st===3){try{Sfx.err();}catch(e){}for(let i=0;i<5;i++)spawn({kind:'smoke',x:FIRE.x+(fireSeat?-4:4)+(Math.random()*4-2),y:FIRE.y-20,vx:(Math.random()-.5)*6,vy:-8-Math.random()*5,life:1.2});}
 else if(st===0){try{Sfx.plop();}catch(e){}}
 else{try{Sfx.yay(.35);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'heart',x:sx+(Math.random()*8-4),y:sy-26,vx:(Math.random()-.5)*14,vy:-14-Math.random()*6,life:1.1});}
 mallow={t:-.9};lastPres='';
 }
+const seatThere=i=>i<2?hereOwns('fire'):i-2<decoSpots('bench').length;
 function fireSim(dt){
-if(pendFire!==null&&fireSeat===null){const [x,y]=FIRE_SEATS[pendFire];
-if(!hereOwns('fire')||scene!=='garden')pendFire=null;
-else if(Math.hypot(av.x-x,av.y-(y+5))<6){if(fireSeatsTaken().has(pendFire))pendFire=null;else fireOn(pendFire);}
+if(pendFire!==null&&fireSeat===null){const [x,y]=seatXY(pendFire),d=Math.hypot(av.x-x,av.y-(y+5));
+if(!seatThere(pendFire)||scene!=='garden')pendFire=null;
+else if(d<6||pendFire>1&&!av.target&&d<26){if(pendFire<2?fireSeatsTaken().has(pendFire):benchSitters(pendFire).length>1)pendFire=null;else fireOn(pendFire);}
 else if(!av.target)pendFire=null;}
 if(fireSeat===null)return false;
-if(scene!=='garden'||!hereOwns('fire')){fireSeat=null;return false;}
+if(scene!=='garden'||!seatThere(fireSeat)){fireSeat=null;return false;}
 const was=mallowStage();mallow.t+=dt;if(mallowStage()!==was)lastPres='';
-const [x,y]=FIRE_SEATS[fireSeat];av.x=x;av.y=y;av.moving=false;av.target=null;av.kh=0;
+const [x,y]=seatXY(fireSeat,myPeer());av.x=x;av.y=y;av.moving=false;av.target=null;av.kh=0;
 return true;
 }
 
@@ -150,14 +162,18 @@ bubTick(dt);
 function toyItems(t,night){
 const L=[];
 if(hereOwns('gun')){const [x,y]=GUN_AT,free=!gun&&!livePeers().some(p=>p.scene==='garden'&&p.bb);L.push({y,d:()=>drawGunCrate(x,y,free)});}
+const myL=myWetUntil>performance.now()?wetLook(meLook()):meLook(),bench=(seat,who,look,blink)=>{if(!seatThere(seat))return;const [x,y]=seatXY(seat,who);
+L.push({y:y+.1,d:()=>drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink})});};
+if(fireSeat>1)bench(fireSeat,myPeer(),myL,(t%4)<.12);
+livePeers().forEach(p=>{if(p.scene==='garden'&&p.cf&&p.cf[0]>1)bench(p.cf[0],p.id,wetL(p),((t+p.x)%4)<.12);});
 if(hereOwns('fire')){
 L.push({y:FIRE.y,d:()=>drawCampfire(FIRE.x,FIRE.y,t,night)});
 FIRE_SEATS.forEach(([x,y],i)=>L.push({y:y-1,d:()=>gsty().camp?svChair(x,y):drawLogSeat(x,y,i?-1:1)}));
 const sit=(seat,look,stage,blink)=>{const [x,y]=FIRE_SEATS[seat];
 L.push({y,d:()=>drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink})});
 L.push({y:FIRE.y+.5,d:()=>drawStick(seat,stage,t)});};
-if(fireSeat!==null)sit(fireSeat,myWetUntil>performance.now()?wetLook(me().look):me().look,mallowStage(),(t%4)<.12);
-livePeers().forEach(p=>{if(p.scene==='garden'&&p.cf&&p.cf[0]!==fireSeat)sit(p.cf[0],wetL(p),p.cf[1]-1,false);});
+if(fireSeat!==null&&fireSeat<2)sit(fireSeat,myL,mallowStage(),(t%4)<.12);
+livePeers().forEach(p=>{if(p.scene==='garden'&&p.cf&&p.cf[0]<2&&p.cf[0]!==fireSeat)sit(p.cf[0],wetL(p),p.cf[1]-1,false);});
 }
 
 if(gun&&!av.swim&&!av.jump&&!av.hop&&!drive&&!tramp){

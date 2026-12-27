@@ -797,10 +797,11 @@
 
   /* ---------- the plants you sow (11 Dec 2026): kind, place, when sown, the time watering saved, when last watered; your own row,
      public so visitors see your plants ---------- */
-  const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow'];
+  const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow',
+    'daisy', 'clover', 'dandy', 'crocus', 'mushy', 'poppy', 'tulips', 'daff', 'forget', 'succ', 'minirose', 'cactus'];
   const floraDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
-    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 10)
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 40)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(800, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
     const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
     const s = {}; ['bell', 'fern', 'glow'].forEach(k => { const c = n(o.s && o.s[k], 99); if (c) s[k] = c; });   // wild plants from the forest, not sown yet; d: until when the duckling stays
@@ -822,7 +823,7 @@
      the host's game reads those rows, folds what is new into its own flora row and remembers how far it got ---------- */
   const fwDoc = o => {
     o = o && typeof o === 'object' ? o : {};
-    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 10)
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 40)
       .map(q => ({ t: Math.floor(+q.t), b: Math.max(0, Math.min(8 * 3600e3, Math.floor(+q.b || 0))), at: Math.max(0, Math.min(4e12, Math.floor(+q.at || 0))) }));
     return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), p };
   };
@@ -884,6 +885,8 @@
   };
 
   /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
+  // the letters from friends you opened, on any device (26 Dec 2026): ids end in a 13-digit time, the newest 120 stay
+  const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glwh][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};
     const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -893,7 +896,7 @@
       const L = { i: String(x.i), t: int(x.t, 9e15), k: x.k, r: x.r ? 1 : 0, g: x.g ? 1 : 0, c: int(x.c, 200), l: (Array.isArray(x.l) ? x.l : []).filter(kk).slice(-80).map(e => [String(e[0]), int(e[1], 1e9)]) };
       if (x.x && typeof x.x === 'object') { const w = x.x; L.x = { d: int(w.d, 7), n: int(w.n, 9999), top: str(w.top, 40), th: str(w.th, 40), v: (Array.isArray(w.v) ? w.v : []).filter(kk).slice(0, 15).map(e => [String(e[0]), int(e[1], 999)]) }; }
       return L; });
-    return { a, t: int(o.t, 1e9), f: str(o.f, 10), w: str(o.w, 10), m };
+    return { a, t: int(o.t, 1e9), f: str(o.f, 10), w: str(o.w, 10), m, rd: zooRd(o.rd) };
   };
   // two copies (this tab and the server, or two devices) become one: visits only go up, a letter read or a gift
   // taken anywhere stays read or taken
@@ -903,7 +906,7 @@
       a[k] = { n: Math.max(p.n, q.n), s: Math.max(p.s, q.s), d: [p.d, q.d].filter(Boolean).sort()[0] || '' }; });
     const by = {}; x.m.concat(y.m).forEach(L => { const o = by[L.i]; if (!o) { by[L.i] = L; return; }
       by[L.i] = Object.assign({}, L.l.length >= o.l.length ? L : o, { r: Math.max(L.r, o.r), g: Math.max(L.g, o.g), c: Math.max(L.c, o.c), t: Math.max(L.t, o.t) }); });
-    return { a, t: Math.max(x.t, y.t), f: [x.f, y.f].filter(Boolean).sort()[0] || '', w: [x.w, y.w].sort().pop() || '', m: Object.values(by).sort((p, q) => q.t - p.t).slice(0, 24) };
+    return { a, t: Math.max(x.t, y.t), f: [x.f, y.f].filter(Boolean).sort()[0] || '', w: [x.w, y.w].sort().pop() || '', m: Object.values(by).sort((p, q) => q.t - p.t).slice(0, 24), rd: zooRd(x.rd.concat(y.rd)) };
   };
   /* ---------- a gift in a friend's mailbox (Sisi, 15 Dec 2026): nobody sends new ones since 25 Dec 2026, old ones
      still arrive. Row gardens/<guest>/x/gift-<host>; the host's game takes it into its crate and remembers it (veg row gs) ---------- */
@@ -922,7 +925,8 @@
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
      gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
-    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
+    const hs = (Array.isArray(o.h) ? o.h : []).slice(-10).map(e => ({ y: Math.floor(+(e && e.y) || 0), at: Math.floor(+(e && e.at) || 0) })).filter(e => e.y > 0 && e.y < 4e12 && e.at > 0 && e.at < 4e12);   /* hearts for their letters */
+    return { n: String(o.n || '').slice(0, 14), h: hs, l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
       const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
@@ -933,7 +937,7 @@
       try {
         const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ltr-' + host).limit(200);
         if (error) return [];
-        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && d.l.length ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && (d.l.length || d.h.length) ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
       } catch (e) { return []; }
     },
     async mine(host) {

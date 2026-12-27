@@ -1,4 +1,4 @@
-/*ae9c38a47f*/
+/*f62dced39e*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -60,9 +60,9 @@ uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();pai
 requestAnimationFrame(frame);
 }
 function isWater(x,y){if(poolIce())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
-function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
-av.hop=hopLast={n:hopN=hopN%999+1,at:performance.now(),t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
-for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
+function startHop(tx,ty,o){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4&&!o)return;
+av.hop=hopLast=Object.assign({n:hopN=hopN%999+1,at:performance.now(),t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420),in:jumpPlace()},o);av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
+if(scene==='garden')for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop(o?.3:1);}catch(e){}}
 function startJump(tx,ty,high){av.jump={t:0,fx:av.x,fy:av.y,tx:clamp(tx,POOL.x0+8,POOL.x1-8),ty:clamp(ty,POOL.y0+9,POOL.y1-5),h:high?22:10,d:high?.75:.45};av.target=null;av.run=false;}
 function splash(x,y,n,vol,big){Sfx.splash(big===undefined?n>=20:big,vol===undefined?(n<10?.35:1):vol);for(let i=0;i<n;i++)spawn({kind:'splash',x:x+(Math.random()*10-5),y:y-2,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,floor:y,life:.8});}
 function update(dt,t){
@@ -70,9 +70,9 @@ if(voy){updateVoyage(dt);if(scene==='island'||scene==='thought')islandSparkTick(
 toysTick(dt);
 zooTick(dt);iceSim();
 
-if(av.hop&&(scene!=='garden'||av.jump||riding&&!av.hop.leap||slide))av.hop=null;
+if(av.hop&&(av.hop.in!==jumpPlace()||av.jump||riding&&!av.hop.leap||slide))av.hop=null;
 if(av.hop){const J=av.hop;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
-if(k>=1){if(J.leap)leapLand();av.hop=null;av.land=.14;for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
+if(k>=1){if(J.leap&&!J.go)leapLand();av.hop=null;av.land=.14;if(scene==='garden')for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
 updateCat(dt);return updateRest(dt,t);}
 if(pendSlide&&!slide){const [bx,by]=slBase();if(Math.hypot(av.x-bx,av.y-by)<8){pendSlide=false;av.target=null;slide={ph:'climb',t:0};}else if(!av.target)pendSlide=false;}
 if(slide&&scene==='garden'){updateSlide(dt);updateCat(dt);return updateRest(dt,t);}
@@ -90,7 +90,7 @@ if(av.land>0)av.land=Math.max(0,av.land-dt);
 if(av.jump&&scene==='garden'){const J=av.jump;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
 if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,undefined,riding||undefined);}
 updateCat(dt);return updateRest(dt,t);}
-leapCheck();
+leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
 {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
@@ -256,9 +256,10 @@ abedItems().concat(ownMark(t)).forEach(o=>list.push(o));
 petItems(t).forEach(o=>list.push(o));
 alpFeedItems(t).forEach(o=>list.push(o));
 list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));
-const myLook=me().look, blink=(t%4)<.12;
+const myLook=meLook(), blink=(t%4)<.12;
 loveTick();loveItems().forEach(o=>list.push(o));
-if(loveHas(null)){}
+duScene();duItems().forEach(o=>list.push(o));
+if(loveHas(null)||duIn(null)){}
 else if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:gsty().fence==='lattice'?av.y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
 else if(av.hop){const J=av.hop,k=Math.min(1,J.t),lift=Math.sin(Math.PI*k)*J.h;
 list.push({y:av.y,d:()=>hopShadow(av.x,av.y,lift,J.h,riding)});
@@ -269,7 +270,7 @@ else if(av.swim) list.push({y:av.y,d:()=>drawSwimmer(av.x,av.y,myLook,{t,moving:
 else if(slide){}
 else if(wsSeat!==null){}
 else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,null,passengerOf(myPeer()),rdDuckOn)});
-else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),list.push(...fldMine()),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
+else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),meLook(),t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),list.push(...fldMine()),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
 else if(fireSeat!==null){}
 else if(hamOn||climb){}
 else if(vgPullDrawing()) list.push(vgPullAvatar(t,myLook));
@@ -281,7 +282,7 @@ drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-(av.kh||0),myWetUntil>performance.now()&
 if(fling&&fling.ph==='head')list.push({y:av.y+.2,d:()=>dizzyStars(av.x,av.y,t)});
 if(hasCat()) list.push({y:cat.y,d:()=>drawCat(t)});
 livePeers().forEach(p=>{if(p.scene==='garden'&&p.cr>32&&p.tl)list.push(...fldItems(p.x,p.y,p.cr===33?1:-1,p.tl,false));});
-livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:p.hop&&gsty().fence!=='lattice'?9999:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id),p.rdk):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.hop?(hopShadow(p.x,p.hop.y,p.hop.lift,p.hop.h),drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.pt,frame:p.hop.k<.5?2:1,back:p.back,t,shadow:false})):p.tf?trDraw(p.x,p.y,wetL(p),p.tf,p.id,p.pt,t):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.fl?'':p.pt,shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:null,t}))}));
+livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)&&!duIn(p.id)&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:p.hop&&gsty().fence!=='lattice'?9999:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id),p.rdk):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.hop?(hopShadow(p.x,p.hop.y,p.hop.lift,p.hop.h),drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.pt,frame:p.hop.k<.5?2:1,back:p.back,t,shadow:false})):p.tf?trDraw(p.x,p.y,wetL(p),p.tf,p.id,p.pt,t):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.fl?'':p.pt,shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:null,t}))}));
 livePeers().forEach(p=>{if(p.scene==='garden'&&p.fl===4)list.push({y:p.y+.2,d:()=>dizzyStars(p.x,p.y,t)});});
 {const nowp=performance.now(),drip=(x,y)=>{if(Math.random()<.6)spawn({kind:'drop',x:x+Math.round(Math.random()*10-5),y:y-20+Math.random()*10,vy:10,floor:y,life:1});};
 
@@ -314,6 +315,7 @@ else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);for
 else if(q.kind==='pop'){const k=Math.max(0,1.6*(q.age/q.life)-.6);RD(x,y,1,1,'#7fb2e8',k);RD(x-1,y+1,3,2,'#7fb2e8',k);RD(x,y+3,1,1,'#4b9bd6',k);RD(x-1,y+1,1,1,'#cfd6da',k);}
 else if(q.kind==='cloth'){const k=q.age/q.life;if(k<.6||(k<.9&&Math.floor(q.age*16)%2))g.drawImage(q.img,x,y);}
 else if(q.kind==='powder'){const d=q.age<q.life*.5?2:1;R(x,y,d,d,q.vx<0?'#ffffff':'#eef3f2');}
+else if(q.kind==='balloon'&&q.flask)chkFlask(x,y);
 else if(q.kind==='balloon'&&q.snow){ell(x,y,3,3,'#7a90c2');ell(x,y-1,3,2,'#eef3f2');R(x-2,y-2,3,2,'#ffffff');R(x+1,y,2,2,'#9fc4ef');}
 else if(q.kind==='balloon'){R(x-2,y-2,4,4,'#7fb2e8');R(x-1,y-3,2,1,'#7fb2e8');R(x-3,y-1,1,2,'#7fb2e8');R(x+2,y-1,1,2,'#7a90c2');R(x-1,y+2,2,1,'#7a90c2');R(x-1,y-2,1,1,'#cfd6da');R(x,y+3,1,1,'#2a2430');}
 else if(q.kind==='heart'){const k=Math.max(0,2*(q.age/q.life)-1);[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#f4a7b9',k);}
@@ -326,8 +328,8 @@ drawAtmosphere(t);
 nyeDraw(t);
 rdGlowDraw();
 if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
-g.save();g.translate(VX,OY-camR);loveHearts();g.restore();
-placeTags(livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)).map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
+g.save();g.translate(VX,OY-camR);loveHearts();duBubbles(t);g.restore();
+placeTags(livePeers().filter(p=>p.scene==='garden'&&!loveHas(p.id)&&!duTag(p.id)).map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
 if(creator.classList.contains('show')){
@@ -508,7 +510,7 @@ r(23,3,6,1,'#8a5a36');r(25,2,2,1,'#dab78c');
 
 
 
-const MX_CLOSE={dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+const MX_CLOSE={mailM:()=>mailBack(),dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
 wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 
 const MX_NOTAP=new Set(['dvM','arcM','coM','quizM','c4M','creator','eggM']);
