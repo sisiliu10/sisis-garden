@@ -10,6 +10,21 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
 - Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
 
+## 27 Dec 2026: Pflanzen im ganzen Garten (live)
+- André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
+- Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
+- Frei bleiben Wege, Hecke, Teichufer, Beete, der Platz fürs nächste Beet und alles, was schon steht (auch unter Hängematte und Wippe).
+- Steht eine Pflanze, wo später ein Beet hinkäme, rückt das Bauschild auf den nächsten freien Platz. Dabei behoben: ein so ausgewichenes Beet sprang nach dem Kauf auf seinen alten Platz zurück.
+- Annahme: das Gemüsebeet bleibt nur für Essen, daran ändert sich nichts.
+
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
+- Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
+
+## 27 Dec 2026, login link opens the app (for 1.0.2)
+- André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
+  (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
+  template change in Supabase (docs/APPSTORE.md) and build 7. Journey "login link".
+
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
 - Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
