@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
+- Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
+- Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
+- Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
+- Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
+
 ## 27 Dec 2026: Pflanzen im ganzen Garten (live)
 - André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
 - Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
