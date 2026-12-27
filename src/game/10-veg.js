@@ -1082,6 +1082,7 @@ function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(
   vgM.querySelector('#vegN').textContent=wallet().n<c?'You need '+(c-wallet().n)+' more coins. Sell from the crate to save up.':'More beds, more harvest.';
   vgM.classList.add('show');}
 function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
+  if(vbAuto.k===k){w.vb=w.vb||{};w.vb[k]=vbAuto.o.slice();}   /* the lot had stepped aside: the bed stays where its sign stood */
   w.n-=c;saveWallet();m.n=k+1;vgSave();const P=vgBedRect(k);
   for(let n=0;n<14;n++)spawn({kind:'puff',x:P.x0+Math.random()*VBW,y:P.y0+Math.random()*VBH,vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');upWow('UPGRADE!',vegSticker('lettuce'),'Six more plots!');return true;}

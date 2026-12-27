@@ -730,6 +730,7 @@ function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1
   if(ok&&id!=='arch'){const g0=(y0+y1)/2;if(g0>396&&g0<420&&!(x0>105&&x1<135))ok=false;
     if(BIG_FIX[id]&&y1>398&&y0<424&&!(x0>105&&x1<135))ok=false;
     if(BIG_FIX[id]&&x1>110&&x0<130&&y1>410&&y0<DOCK.y0+2)ok=false;}   /* and not on the path down to the jetty */   /* nothing of the garden's own on or right under the hedge */
+  if(ok&&id==='bake'&&bhOnPlant(b[0]+dx,b[1]+dy))ok=false;
   bigOver=null;bigApply();return ok;}
 function bigNear(id,dx,dy){if(bigFree(id,dx,dy))return [dx,dy];
   for(let r=4;r<=60;r+=4)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r*.7)];if(bigFree(id,p[0],p[1]))return p;}return null;}
@@ -789,19 +790,23 @@ function vbOff(k){
   }
   return [0,0];
 }
-function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},key=nb+JSON.stringify(vb);if(vbAuto.key===key)return;
+function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},pl=flHere().p,key=nb+JSON.stringify(vb)+pl.reduce((a,q)=>a+q.x*7+q.y*13,0);if(vbAuto.key===key)return;
   vbAuto={key,k:-1,o:[0,0]};if(vb[nb])return;const P=VBEDS[nb];
   let hit=false;for(let o=0;o<nb;o++){const q=VBEDS[o];if(P.x0<q.x1+4&&P.x1>q.x0-4&&P.y0<q.y1+4&&P.y1>q.y0-4)hit=true;}
-  if(hit){const p=vbNear(nb,0,0);if(p)vbAuto={key,k:nb,o:p};}vbApply();}
+  if(pl.some(q=>vbOnPlant(P.x0,P.y0,q)))hit=true;   /* a plant you sowed stands there */
+  if(hit){const p=vbBase.slice(nb+1).map(b=>[b[0]-vbBase[nb][0],b[1]-vbBase[nb][1]]).find(o=>vbFree(nb,...o))||vbNear(nb,0,0);   /* a later lot's place first, so the beds stay in line */
+    if(p)vbAuto={key,k:nb,o:p};}vbApply();}
 function vbApply(){if(!vbBase)vbBase=VBEDS.map(b=>[b.x0,b.y0]);
   VBEDS.forEach((b,k)=>{const [dx,dy]=vbOff(k),x0=vbBase[k][0]+dx,y0=vbBase[k][1]+dy;b.x0=x0;b.y0=y0;b.x1=x0+VBW;b.y1=y0+VBH;
     for(let j=0;j<6;j++){const p=VPLOTS[k*6+j];p[0]=x0+15+(j%3)*VG_STEP;p[1]=y0+15+Math.floor(j/3)*VG_STEP;}});}
 function vbTick(){vbApply();if(scene==='garden')vbLotAside();}
 function vbAt(x,y){const nb=vgBeds();for(let k=0;k<nb;k++){const b=VBEDS[k];if(x>=b.x0&&x<=b.x1&&y>=b.y0&&y<=b.y1+2)return k;}return -1;}
+const vbOnPlant=(x,y,q)=>q.x>x-8&&q.x<x+VBW+8&&q.y>y-3&&q.y<y+VBH+Math.max(14,flTall(q.k)+4);   /* nor right in front of it: it would hide the front row */
 /* may the bed stand there? on open farm ground, off the other beds and lots, off the barn, the crate, the pond */
 function vbFree(k,dx,dy){const b=vbBase[k],x0=b[0]+dx,y0=b[1]+dy,x1=x0+VBW,y1=y0+VBH;
   if(x0<-OX+4||x1>CW+OX-4||y0<VZONE.y0+20||y1>WORLD_H-8)return false;
   for(let o=0;o<=Math.min(vgBeds(),VBEDS.length-1);o++){if(o===k)continue;   /* built beds and the next lot (the one with the sign) */const q=VBEDS[o];if(x0<q.x1+4&&x1>q.x0-4&&y0<q.y1+4&&y1>q.y0-4)return false;}
+  if(flHere().p.some(q=>vbOnPlant(x0,y0,q)))return false;
   vbOver={[k]:[-5000,-5000]};vbApply();
   let ok=true;for(let x=x0;x<=x1&&ok;x+=10)for(let y=y0;y<=y1+2;y+=10){if(blocked(x,y)||inPond(x,y,4)){ok=false;break;}}
   vbOver=null;vbApply();return ok;}

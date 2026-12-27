@@ -83,6 +83,7 @@ def sow_and_water(pw, chk, device):
         chk("+ Add has no Plant any more", pg.locator("#addM.show").count() == 1 and pg.locator("#aPlant").count() == 0)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
         if pg.locator("#addM.show").count(): pg.locator("#addM").click(position={"x": 5, "y": 5}); pg.wait_for_timeout(400)
+        pg.evaluate("()=>window.__area('meadow')"); pg.wait_for_timeout(600)   # it hovers where you are, home opens on the farm
         for _ in range(3):
             c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
@@ -156,6 +157,21 @@ def sow_and_water(pw, chk, device):
         before = [q["prog"] for q in F()["plants"]]
         c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
         chk("one watering does the whole patch", wait_text_fn(pg, lambda: all(q["prog"] >= b + .2 for q, b in zip(F()["plants"], before)), 5000), str((before, F())))
+        # everywhere in the garden (André, 27 Dec 2026: "nicht nur oben")
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1200); G = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y])
+        c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000); c.press(c.btn("Big")); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        chk("on the farm the plant hovers there, beside you, with its tick", T() and T()["y"] > 600 and seen(tick), str(T()))
+        cam = pg.evaluate("()=>window.__cam().camY"); at = T(); w = pg.evaluate("()=>[innerWidth,innerHeight]"); x, y = 24, w[1] * .45
+        fire("pointerdown", x, y)
+        for k in range(1, 7): fire("pointermove", x, y + k * 20); pg.wait_for_timeout(30)
+        pg.wait_for_timeout(150); fire("pointerup", x, y + 120); pg.wait_for_timeout(500)
+        chk("a swipe beside it moves the view, not the plant", pg.evaluate("()=>window.__cam().camY") < cam - 20 and T() and T()["x"] == at["x"] and T()["y"] == at["y"], str((cam, T())))
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(600)
+        c.point(*G(175, 860)); pg.wait_for_timeout(300); c.press(tick)
+        chk("it grows on the lawn below the beds", wait_text_fn(pg, lambda: any(q["y"] == 860 and q["x"] == 175 for q in F()["plants"]), 9000), str(F()))
+        free = lambda *a: pg.evaluate("a=>window.__flFreeAt(...a)", list(a))
+        chk("not in a bed, the next lot, the pond, the hedge, on the sand or the way to the jetty", not any([free(60, 730), free(175, 735), free(120, 560), free(60, 410), free(80, 692), free(120, 480)]))
     finally:
         c.close()
 
@@ -5806,8 +5822,13 @@ def bakehouse(pw, chk, device):
     try:
         c.enter(visit=False); pg.evaluate("()=>window.__vgXP(0)"); pg.wait_for_timeout(500)
         chk("a new gardener has no building site yet", not B()["on"], str(B()))
+        at = B()["at"]; free = lambda x, y: pg.evaluate("a=>window.__flFreeAt(...a)", [x, y])
+        chk("its place is kept free of plants", not free(at[0], at[1] - 8) and not free(at[0] + 20, at[1] - 50))
+        pg.evaluate("a=>window.__flAdd('toadstool',a[0],a[1]-8)", at)   # one that was sown there before the bakehouse came
         pg.evaluate("()=>window.__vgXP(400)"); near()
         chk("from level 3 it lies on the farm", B()["on"] and B()["stage"] == 0, str(B()))
+        chk("not on a plant that grows there", wait_text_fn(pg, lambda: B()["at"] != at, 6000), str(B()))
+        pg.evaluate("()=>window.__flDrop(window.__flora_state().n-1)")
         pg.evaluate("()=>window.__smithSet({st:0,sn:0})"); tap(); pg.wait_for_timeout(1800)
         chk("with nothing in the basket nothing is built", B()["w"] + B()["s"] == 0 and not B()["open"], str(B()))
         pg.evaluate("()=>window.__smithSet({st:10,sn:9})"); near(); tap()

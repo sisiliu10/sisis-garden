@@ -141,7 +141,10 @@ function bhTop(b,st,G){const {x,y}=BH,d=Math.hypot(av.x-x,av.y-y),done=b.k&&bhPr
   if(st<2&&!b.k&&d<90){const n=BH_NEED[st],ty=st?y-72:y-66;bub(()=>{smBox(x-39,ty,79,22,x);smThing('st',x-28,ty+17);smNum(Math.min(b.w,n)+'/'+n,x-20,ty+8);smThing('sn',x+10,ty+14);smNum(Math.min(b.s,n)+'/'+n,x+17,ty+8);});return;}
   if(b.k&&(done||d<90)){const h=done?28:33;bub(()=>{smBox(x-16,top-h-3,32,h,x);bhStk(b.k,x-12,top-h-2);if(!done){R(x-12,top-8,24,3,BH_INK);R(x-11,top-7,22,1,'#cfd6da');R(x-11,top-7,Math.round(22*bhProgress(b)),1,'#4f9e43');}});}}
 const bakeBlocked=(x,y)=>bhOn()&&x>BH.x-28&&x<BH.x+27&&y>BH.y-(bhStage(bhHere())>1?16:12)&&y<BH.y+2;
-/* the usual place taken by something you moved there: the next free spot, looked for now and then until you move the house yourself */
+/* the house's ground and what its roof would hide: nobody plants there, also before level 3 (flKeep in 10-flora.js), and it never lands on a plant */
+const bhPlot=(x,y)=>[x-34,y-66,x+33,y+8];
+const bhOnPlant=(x,y)=>{const [x0,y0,x1,y1]=bhPlot(x,y);return flHere().p.some(q=>q.x>x0&&q.x<x1&&q.y>y0&&q.y<y1);};
+/* the usual place taken by something you moved or sowed there: the next free spot, looked for now and then until you move the house yourself */
 let bhAuto=null,bhFor='',bhLook=0;
 function bakeTick(){const who=visiting?String(visiting.id||''):'';if(who!==bhFor){bhFor=who;bhAuto=null;bhLook=0;bhGoing=null;}
   if(scene!=='garden'||!bhOn()||(hereW().bg||{}).bake||bigDrag||performance.now()<bhLook)return;bhLook=performance.now()+4000;

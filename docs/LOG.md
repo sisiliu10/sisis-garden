@@ -4,6 +4,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Pflanzen im ganzen Garten (live)
+- André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
+- Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
+- Frei bleiben Wege, Hecke, Teichufer, Beete, der Platz fürs nächste Beet und alles, was schon steht (auch unter Hängematte und Wippe).
+- Steht eine Pflanze, wo später ein Beet hinkäme, rückt das Bauschild auf den nächsten freien Platz. Dabei behoben: ein so ausgewichenes Beet sprang nach dem Kauf auf seinen alten Platz zurück.
+- Annahme: das Gemüsebeet bleibt nur für Essen, daran ändert sich nichts.
+
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
+- Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
+
 ## 27 Dec 2026, login link opens the app (for 1.0.2)
 - André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
   (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
@@ -13,6 +23,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Andrés Wunsch: "Man braucht mehr Arcs auf die man hinarbeitet eg neue Gebäude, neue Tiere, kochen, Handwerk etc." Vier Vorschläge mit Bild (Backhaus, Kuh großziehen, Werkstatt, Heißluftballon), Sisi wählte das Backhaus.
 - Auf der Farm in drei Schritten: Bauplatz, Ofen, Haus, gebaut aus Stöcken und Steinen vom Wald. Sechs Rezepte, eins hat man, die anderen schenken Pia, Otto, Leon, Marta und Ida.
 - Annahmen: ab Level 3; 8 und 8, dann 12 und 12; ein Gast am Tag, er zahlt den doppelten Preis; Backzeit 10 Minuten bis 4 Stunden; Karotten- und Erdbeerkuchen brauchen ein Ei vom Huhn.
+- Seit man überall pflanzen kann: der Platz vom Backhaus bleibt frei, und wo schon etwas wächst, weicht der Bauplatz aus.
 - Offen: die anderen drei Ziele.
 
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
