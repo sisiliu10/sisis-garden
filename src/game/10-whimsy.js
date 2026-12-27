@@ -213,14 +213,14 @@ function whimItems(t,night){
   const L=[];
   if(hereOwns('tree'))L.push({y:TREE.y,d:()=>drawTreehouse(t,night)});
   L.push(...wdGateList(t,night));   // the forest edge on the right
-  if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,me().look,{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
+  if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,meLook(),{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
   if(hereOwns('scope'))L.push({y:SCOPE.y,d:()=>drawScope(SCOPE.x,SCOPE.y,t,night)});
   if(hereOwns('ice'))L.push({y:ICE.y,d:()=>drawIceCart(ICE.x,ICE.y,t,night)});
   if(hereOwns('ham')){
     L.push({y:HAM.y-.5,d:()=>{drawHamPosts();drawHamFabric(t,false);}});
     const lie=(look,blink)=>L.push({y:HAM.y,d:()=>{drawLying(X,HAM_MID,hamY(HAM_MID,t)-14,look,blink,t);drawHamFabric(t,true);
       hamZ.forEach(z=>{const k=Math.min(1,z.a/1.7),zx=Math.round(z.x),zy=Math.round(z.y);RD(zx,zy,3,1,'#ffffff',k);RD(zx+1,zy+1,1,1,'#ffffff',k);RD(zx,zy+2,3,1,'#ffffff',k);});}});
-    if(hamOn)lie(me().look,hamT>6||(t%4)<.12);
+    if(hamOn)lie(meLook(),hamT>6||(t%4)<.12);
     else{const p=livePeers().find(p=>p.scene==='garden'&&p.hm);if(p)lie(p.look,true);}
   }
   // ice creams in hands (mine follows the arm swing like the bubble blaster)

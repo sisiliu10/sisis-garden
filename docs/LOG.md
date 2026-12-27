@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Andere in ein Küken verwandeln
+- Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
+- Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
+- Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
+
 ## 26 Dec 2026: Überall gleich laufen und springen (live)
 - Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
 - Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.
