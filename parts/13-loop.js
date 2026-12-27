@@ -1,4 +1,4 @@
-/*e8f17939c7*/
+/*8c504ed1d2*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -459,8 +459,12 @@ start();
 
 
 
-const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='';
+
+
+const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='',edgeView='',edgeN=0;window.__edgeView=()=>[edgeView,edgeN];
 function edgeTint(){
+const v=[scene,hroom,camR,RX,RY,OY,VX,W,H,cvs.width,cvs.height,Math.floor(Date.now()/60000)].join();if(v!==edgeView){edgeView=v;edgeN=0;}
+if(++edgeN>4)return;
 try{const a=g.getImageData(0,0,1,1).data,b=g.getImageData(0,Math.max(0,cvs.height-1),1,1).data;
 const hex=d=>'#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''),top=hex(a),bot=hex(b),k=top+bot;
 if(k===edgeKey)return;edgeKey=k;

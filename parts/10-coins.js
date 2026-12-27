@@ -1,4 +1,4 @@
-/*b45dd523f9*/
+/*2495cdc23f*/
 
 
 const SHOP=[
@@ -393,6 +393,9 @@ function catBuild(){
 if(catKind==='mine')return ownPages();
 const P=catGrps().length>1?[{cover:1}]:[];
 catGrps().forEach(grp=>P.push(...cgPages(grp)));
+
+
+const l=P[P.length-1];if(catWide()&&P.length%2&&l&&l.items&&l.items.length&&(l.kind==='meadow'||l.kind==='pond'))P.push({kind:l.kind,grp:l.grp,hz:l.hz,k:(l.k||0)+1,items:[],end:1});
 return P;
 }
 function catWide(){return innerWidth>=780&&innerHeight>=520;}

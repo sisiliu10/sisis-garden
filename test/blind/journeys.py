@@ -2598,7 +2598,7 @@ def bench_sit(pw, chk, device):
         a.point(*spot(A, -50, 24)); A.wait_for_timeout(500)
         chk("a tap on the grass: you get up", T(A) is None and T(B) == 2, str([T(A), T(B)]))
         B.close(); A.wait_for_timeout(1500)
-        x, y = spot(A); A.mouse.move(x, y); A.mouse.down(); A.mouse.move(x - 40, y + 5, steps=6); A.mouse.up(); A.wait_for_timeout(500)
+        x, y = spot(A); A.mouse.move(x, y); A.mouse.down(); A.wait_for_timeout(600); A.mouse.move(x - 40, y + 5, steps=6); A.mouse.up(); A.wait_for_timeout(500)
         chk("dragging still moves it", A.evaluate("()=>window.__arr.spots('bench')[0]") != s0 and T(A) is None, str(s0))
     finally:
         a.close()
@@ -2775,10 +2775,10 @@ def game_center(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     me = uid("gc")
     c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};"
-        "window.__gk={auth:0,score:[],ach:[],show:0};window.Capacitor={isNativePlatform:()=>false,isPluginAvailable:k=>k==='GameCenter',Plugins:{GameCenter:{"
-        "auth:()=>{__gk.auth++;return Promise.resolve({ok:true});},score:o=>{__gk.score.push(o);return Promise.resolve({ok:true});},"
-        "achieve:o=>{__gk.ach.push(o.id);return Promise.resolve({ok:true});},show:()=>{__gk.show++;return Promise.resolve({ok:true});}}}};" % me)
-    G = lambda: pg.evaluate("()=>window.__gk")
+        "window.__gcFake={auth:0,score:[],ach:[],show:0};window.Capacitor={isNativePlatform:()=>false,isPluginAvailable:k=>k==='GameCenter',Plugins:{GameCenter:{"
+        "auth:()=>{__gcFake.auth++;return Promise.resolve({ok:true});},score:o=>{__gcFake.score.push(o);return Promise.resolve({ok:true});},"
+        "achieve:o=>{__gcFake.ach.push(o.id);return Promise.resolve({ok:true});},show:()=>{__gcFake.show++;return Promise.resolve({ok:true});}}}};" % me)
+    G = lambda: pg.evaluate("()=>window.__gcFake")
     V = lambda: pg.evaluate("()=>window.__veg_state()")
     spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
     try:
@@ -4514,6 +4514,9 @@ def catalogue(pw, chk, device):
         chk("in the book it says x1", on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "x1", f"{n0} -> {coins()}")
         pv = on().locator(".shi", has_text="Trampoline").locator(".shb")
         chk("too little left: the price is greyed", "poor" in (pv.get_attribute("class") or ""))
+        if wide:   # the Garden book's last page (the alpaca's) was one narrow page alone (27 Dec 2026)
+            pg.evaluate("()=>window.__catGo('abpil')"); pg.wait_for_timeout(300)
+            chk("computer: the last page has the meadow going on beside it, the book keeps its width", on().count() == 2 and pg.locator("#shopList .cbook.two").count() == 1, str(on().count()))
         c.press(pg.locator(".cattab[data-k=home]")); pg.wait_for_timeout(300)
         chk("the Home tab opens straight in the room, no cover", on().first.locator(".shi", has_text="Sofa").count() == 1 and pg.locator("#shopList .ctoc").count() == 0)
         every = pg.evaluate("()=>['garden','home','outfit'].every(k=>{document.querySelector('.cattab[data-k='+k+']').click();const P=[...document.querySelectorAll('#shopList .cpg')];return P.every(p=>[...p.querySelectorAll('.shb')].every(b=>{const l=parseFloat(b.style.left),t=parseFloat(b.style.top),w=parseFloat(b.style.width),h=parseFloat(b.style.height),k=document.querySelector('.cbook').style;return l>=0&&t>=0&&l+w<=parseFloat(k.getPropertyValue('--cw'))&&t+h<=parseFloat(k.getPropertyValue('--ch'));}));})")
@@ -5207,6 +5210,12 @@ def quiet_frames(pw, chk, device):
             a = pg.evaluate("()=>window.__pxRuns()"); pg.wait_for_timeout(ms); return pg.evaluate("()=>window.__pxRuns()") - a
         n = runs(2000)
         chk("in the garden the pictures are not laid out again and again", n <= 4, f"{n} times in 2 s")
+        # reading pixels back stalls a phone's graphics chip: the edge colour is read only after the view changed (27 Dec 2026)
+        pg.evaluate("()=>{const x=document.getElementById('c').getContext('2d'),o=x.getImageData;window.__gid=0;x.getImageData=function(){window.__gid++;return o.apply(this,arguments);};}")
+        n0 = pg.evaluate("()=>{window.__gid=0;window.__ev=new Set();window.__evT=setInterval(()=>window.__ev.add(window.__edgeView()[0]),100);return window.__edgeView()[1];}")
+        pg.wait_for_timeout(3000); gid = pg.evaluate("()=>window.__gid"); views = pg.evaluate("()=>{clearInterval(window.__evT);return window.__ev.size;}")
+        # it looks again a few times (2 pixels each) after the view moved, and once a minute (dusk, weather)
+        chk("standing still, the game reads no pixels back from its picture", gid <= 8 * (views - 1) + 2 * max(0, 4 - n0), f"{gid} reads in 3 s, {views} views, {n0} reads before")
         pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         n = runs(2000)
         chk("in the café neither", n <= 4, f"{n} times in 2 s")

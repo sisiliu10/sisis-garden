@@ -393,6 +393,9 @@ function catBuild(){
   if(catKind==='mine')return ownPages();
   const P=catGrps().length>1?[{cover:1}]:[];
   catGrps().forEach(grp=>P.push(...cgPages(grp)));
+  /* a computer shows two pages: an odd last page outdoors gets an empty one beside it, the landscape goes on (27 Dec 2026:
+     the Garden book shrank to one narrow page at its end); a one-page book indoors stays one page */
+  const l=P[P.length-1];if(catWide()&&P.length%2&&l&&l.items&&l.items.length&&(l.kind==='meadow'||l.kind==='pond'))P.push({kind:l.kind,grp:l.grp,hz:l.hz,k:(l.k||0)+1,items:[],end:1});
   return P;
 }
 function catWide(){return innerWidth>=780&&innerHeight>=520;}
