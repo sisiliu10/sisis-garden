@@ -6,7 +6,7 @@ INK='2a2430'
 RAMP={ # light, base, shade, dark(outline)
  'gold':['f2d16b','dfa868','c99b5c','6b4430'],'cream':['ffffff','fffdf7','f6ead2','8a5a36'],
  'ging':['f2a03a','f2a03a','cf7652','6b4430'],'tan':['f6ead2','dab78c','caa476','6e4632'],
- 'bun':['fde4d0','e9b9a9','cf9670','6e4632'],'wool':['ffffff','fffdf7','d9c4a3','6e4632'],'face':['a06c48','8a5a36','6e4632','3b2a22'],
+ 'bun':['fde4d0','e9b9a9','cf9670','6e4632'],'curl':['ffffff','fffdf7','f6ead2','8a5a36'],'skin':['fde4d0','fde4d0','f7d3b5','6e4632'],'ear':['f4a7b9','e9b9a9','e9b9a9','6e4632'],'face':['a06c48','8a5a36','6e4632','3b2a22'],
  'hen':['ffffff','fffdf7','f6ead2','6b4430'],'hog':['a06c48','8a5a36','6b4430','3b2a22'],'pink':['f4a7b9','f4a7b9','eba3bb','6e4632'],
  'red':['e8506c','d9483b','d9483b','6b4430'],'sun':['ffd23f','f2a03a','cf7652','6b4430'],'chick':['ffd23f','ffd23f','f2d16b','8a5a36'],
  'grey':['cfd6da','9f9ca2','9f9ca2','2d2d35'],'white':['ffffff','fffdf7','f6ead2','6e4632'],'leg':['fffdf7','f6ead2','d9c4a3','6e4632'],
@@ -116,19 +116,22 @@ def chick(F=0):
   s.keep|={(8,4),(3,8),(5,8)};s.r(8,4,1,1,'sun',1).r(3,8,1,1,'sun',1).r(5,8,1,1,'sun',1)
   s.eye([(6,3)]).p([(2,5),(3,6),(4,6)],'f2a03a')
   return s
-def lamb(F=0):
-  s=S(26,22,F)
-  s.leg(0,5,16,2,4,'face',2).leg(1,16,16,2,3,'face',2).leg(1,8,17,2,4,'face',1).leg(0,13,17,2,4,'face',1)
-  for k in range(10):
-    a=k*math.pi/5+.3; s.e(10+5.8*math.cos(a),11+3.9*math.sin(a),2.7,2.7,'wool',flat=2 if math.sin(a)>.55 else 1 if math.sin(a)>-.3 else 0)
-  s.e(10,10.6,6.4,4.6,'wool',flat=1)
-  s.p([(5,9),(6,10),(7,10),(8,9),(9,13),(10,14),(11,14),(12,13),(10,7),(11,8),(12,8),(13,7)],'d9c4a3')
-  s.e(18.6,9.8,4.6,4.6,'wool',flat=2)                      # a soft shaded rim parts the head from the wool
-  s.e(18.6,6.4,4.2,3,'wool',flat=1)
-  s.e(13.9,10,2,1.4,'bean',flat=1).e(23.4,10,1.8,1.4,'bean',flat=1)
-  s.e(18.8,10,3.8,3.9,'tan',lo=-.5,hi=2)
-  s.e(18.8,6.2,3.6,1.9,'wool',flat=1)
-  s.eye([(17,9),(17,10),(21,9),(21,10)]).p([(19,11),(20,11)],'8a5a36').p([(16,11),(22,11)],'f4a7b9')
+def lamb(F=0):   # redrawn 26 Dec 2026 (Sisi: "Schaf redesign"): a cloud of curls, light face, hanging ears, two dark hooves
+  s=S(28,24,F)
+  for i,x in((1,5),(0,13)):
+    s.leg(i,x,17,3,5,'skin',2)
+    if F!=3: s.r(x,20 if F==i%2+1 else 21,3,1,'face',2)
+  s.e(2.2,12.4,1.7,1.7,'curl',flat=1)                      # tail
+  for k in range(8):                                       # curls round the rim, the lower ones in soft shade
+    a=.2+k*math.pi/4; s.e(10+6*math.cos(a),13.2+3.9*math.sin(a),2.9,2.75,'curl',flat=2 if math.sin(a)>.45 else 1)
+  s.e(10,12.8,6,3.9,'curl',flat=1)
+  for x,y in((7,10),(3,13),(9,14)): s.p([(x,y),(x+1,y+1),(x+2,y+1),(x+3,y)],'d9c4a3')
+  for x,y in list(s.a):                                    # a soft shade parts the head from the wool
+    if ((x-19.1)/6.6)**2+((y-11.7)/5.4)**2<=1 and y>7: s.a[x,y]=('d9c4a3' if y>12 else 'f6ead2',s.a[x,y][1])
+  for d in(-1,1): s.e(19.5+d*4.7,10.9,1.7,1.3,'ear',flat=1).e(19.5+d*6,12.4,1.4,1.7,'ear',flat=1)
+  s.e(19.5,11.7,4.1,3.6,'skin',flat=1).e(19.5,13,3.6,2.9,'skin',flat=1)
+  for x,y,r in((16.1,8.2,2.1),(19.5,6.8,2.5),(22.9,8.2,2.1)): s.e(x,y,r,r,'curl',flat=1)
+  s.eye([(17,11),(17,12),(22,11),(22,12)]).p([(19,13),(20,13)],'e8506c').p([(16,13),(23,13)],'f4a7b9')
   return s
 def hog(F=0):
   s=S(22,16,F)
