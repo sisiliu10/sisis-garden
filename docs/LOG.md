@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu
+- Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
+
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
 - Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
