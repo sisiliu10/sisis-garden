@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Neandertaler und Ida hören besser hin
+- Zwei Tests schlugen fehl ("cave", "cafe"). Neandertaler: Lief einer hinter dem anderen vorbei, antwortete der vordere, auch wenn man den hinteren antippte. Jetzt antwortet der, dessen Mitte dem Finger am nächsten ist (`caveFigAt`).
+- Ida antwortete richtig, der Test tippte nur schneller als ein Mensch (in den ersten 0,4 s nach dem Öffnen nimmt ihr Fenster keine Tipps an). Der Test wartet jetzt kurz.
+- Dabei gefunden: Schickte man Ida etwas, während sie noch nachdachte, war der Satz weg. Jetzt bleibt er im Feld stehen.
+
 ## 26 Dec 2026: Überall gleich laufen und springen (live)
 - Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
 - Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.

@@ -1159,7 +1159,8 @@ function idaListen(){if(idaBusy||idaRec||!IdaSR)return;idaHush();let r;try{r=new
     const v=idaHeard.trim();idaHeard='';if(v){idaIn.value='';idaSend(v,false);}};
   try{r.start();}catch(e){idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute('aria-pressed','false');}}
 window.__idaListen=()=>{idaListen();return !!idaRec;};
-idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();const v=idaIn.value;idaIn.value='';idaSend(v,false);};
+idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();if(idaBusy)return;   /* she is still thinking: your next line stays in the field (27 Dec 2026: it was lost) */
+  const v=idaIn.value;idaIn.value='';idaSend(v,false);};
 idaIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeIda();}});
 idaP.addEventListener('keydown',e=>{if(e.key==='Escape'&&idaP.dataset.view!=='talk'){e.preventDefault();idaView('talk');}});
 // her voice (Sisi, 7 Dec 2026): what she says is read out by ElevenLabs in a warm voice, through our edge function with
