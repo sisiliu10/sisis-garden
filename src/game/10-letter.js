@@ -139,7 +139,7 @@ async function ltrSend(ta){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.n
   const r=ltrMine(to.id);await r.ready;const e={t,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5),h:r.h};
   const ok=await window.__letter.save(to.id,o);ltrBusy=0;
   if(!ok){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');return;}
-  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
+  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');pushLetter(to.id);gcAch('letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
   if(ltrTo===to){ltrSent=e;renderMail();}}
 async function ltrSendPic(){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.now()-ltrBusy<3000||!skStrokes)return;
   const pad=document.querySelector('#mailM .ltrpad'),d=skCode(skStrokes);
@@ -148,7 +148,7 @@ async function ltrSendPic(){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.
   const r=ltrMine(to.id);await r.ready;const e={d,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5),h:r.h};
   const ok=await window.__letter.save(to.id,o);ltrBusy=0;
   if(!ok){if(pad){pad.classList.remove('need');void pad.offsetWidth;pad.classList.add('need');}return;}
-  r.l=o.l;r.n=o.n;skStrokes=null;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
+  r.l=o.l;r.n=o.n;skStrokes=null;hrtAdd(to.id,'letter');pushLetter(to.id);gcAch('letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
   if(ltrTo===to){ltrSent=e;renderMail();}}
 /* "Yes!" on a voucher: an answer in my own row to them (not counted in the three a day) */
 const ltrSaidYes=(by,at)=>ltrMine(by).l.some(e=>e.y===at);
