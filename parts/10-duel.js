@@ -1,4 +1,4 @@
-/*00146e84c7*/
+/*95af54b0f5*/
 
 
 
@@ -84,7 +84,7 @@ duM.append(f,b);duX(duM);}
 
 const DW=176,DH=154,DU_PX=[31,89],DU_PY=54,DU_PW=56,DU_PH=76,DU_CY=[65,92,119];
 const DU_COL=[2,1,0];
-const duW=document.createElement('div');duW.id='duW';duW.hidden=true;duW.innerHTML='<div class="dubox" role="dialog" aria-label="Duel"><canvas width="'+DW+'" height="'+DH+'"></canvas><b class="duprize"></b><b class="duname l"></b><b class="duname r"></b><b class="dupts">Points</b></div>';document.body.appendChild(duW);
+const duW=document.createElement('div');duW.id='duW';duW.hidden=true;duW.innerHTML='<div class="dubox" role="dialog" aria-label="Rock Paper Scissors"><canvas width="'+DW+'" height="'+DH+'"></canvas><b class="duprize"></b><b class="duname l"></b><b class="duname r"></b><b class="dupts">Points</b></div>';document.body.appendChild(duW);
 const duBox=duW.firstChild,duG=duBox.querySelector('canvas').getContext('2d');let duRival=null;
 duX(duBox);
 DU_COL.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='duh';b.dataset.k=k;b.setAttribute('aria-label',DU_N[k]);b.style.top='calc(var(--q)*'+(DU_CY[i]-13)+')';b.addEventListener('click',e=>{e.stopPropagation();duPick(k);});duBox.appendChild(b);});
@@ -147,7 +147,7 @@ else['.OOO.','O...O','....O','...O.','..O..','.....','..O..'].forEach((r,b)=>[..
 
 [du.a,du.b].forEach((n,i)=>{for(let c=0;c<DU_WIN;c++){const cx=i?DU_PX[1]+DU_PW-7-(DU_WIN-1-c)*15:DU_PX[0]+6+c*15,cy=141,on=c<n,fall=on&&c===n-1&&win===i?Math.round(Math.max(0,1-(e-DU_SHAKE-.2)*4)*-6):0;
 disc2(cx,cy,6,O);disc2(cx,cy,5,'#d9c4a3');if(on){disc2(cx,cy+fall,5,'#f2a03a');disc2(cx,cy+fall,4,'#ffd23f');P(cx-2,cy-2+fall,1,2,'#fffdf7');P(cx,cy-2+fall,1,5,'#f2a03a');}}});
-const fin=duFin()&&open,t=fin?(du.a>du.b?'You win!':duRival.name+' wins!'):du.prize?'Prize '+DU_PRIZE:'Duel',pr=duBox.querySelector('.duprize');if(pr.textContent!==t)pr.textContent=t;}
+const fin=duFin()&&open,t=fin?(du.a>du.b?'You win!':duRival.name+' wins!'):du.prize?'Prize '+DU_PRIZE:'Rock Paper Scissors',pr=duBox.querySelector('.duprize');if(pr.textContent!==t)pr.textContent=t;}
 
 
 

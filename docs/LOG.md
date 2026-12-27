@@ -6,7 +6,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
 - Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
-- Kiss = Lippen, Duel = Schere, Push = Boxhandschuh; Hug, Date, Splash und Chick bleiben, wie sie waren.
+- "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon": Stein, Papier und Schere nebeneinander, mit dem neuen Namen.
+- Kiss = Lippen, Push = Boxhandschuh; Hug, Date, Splash und Chick bleiben, wie sie waren.
 
 
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)

@@ -1,4 +1,4 @@
-/*19eab68d64*/
+/*c2db350fcc*/
 
 const PAL={cream:'#f6ead2',cream2:'#f6ead2',lav:'#8fa0d6',lavD:'#7a90c2',pink:'#eba3bb',pinkD:'#b97a8c',wal:'#6b4430',walD:'#5a3420',ink:'#2a2430'};
 
@@ -80,14 +80,14 @@ window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zo
 
 
 
-function hudSticker(draw){const n=18,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
+function hudSticker(draw,m=18){const n=18,c=document.createElement('canvas');c.width=m;c.height=n;const x=c.getContext('2d');
 const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,w,h);};draw(P);
-const d=x.getImageData(0,0,n,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&a[(j*n+i)*4+3]>0,ink=[];
-for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
+const d=x.getImageData(0,0,m,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<m&&j<n&&a[(j*m+i)*4+3]>0,ink=[];
+for(let j=0;j<n;j++)for(let i=0;i<m;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
 x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));
 
-const e=x.getImageData(0,0,n,n).data;let x0=n,y0=n,x1=-1,y1=-1;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(e[(j*n+i)*4+3]>0){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}
-if(x1<0)return c.toDataURL();const o=document.createElement('canvas');o.width=o.height=n;o.getContext('2d').drawImage(c,Math.floor((n-(x1-x0+1))/2)-x0,Math.floor((n-(y1-y0+1))/2)-y0);return o.toDataURL();}
+const e=x.getImageData(0,0,m,n).data;let x0=m,y0=n,x1=-1,y1=-1;for(let j=0;j<n;j++)for(let i=0;i<m;i++)if(e[(j*m+i)*4+3]>0){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}
+if(x1<0)return c.toDataURL();const o=document.createElement('canvas');o.width=m;o.height=n;o.getContext('2d').drawImage(c,Math.floor((m-(x1-x0+1))/2)-x0,Math.floor((n-(y1-y0+1))/2)-y0);return o.toDataURL();}
 const HUD_ART={
 bGardens:P=>{
 P(9,0,4,1,'#3b2a22');P(8,1,6,4,'#3b2a22');P(9,3,4,4,'#eab892');P(8,3,1,2,'#3b2a22');P(13,3,1,2,'#3b2a22');P(10,4,1,1,'#2a2430');P(12,4,1,1,'#2a2430');
