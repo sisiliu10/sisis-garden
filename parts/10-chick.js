@@ -1,9 +1,9 @@
-/*a67ab7062c*/
+/*d4d2671670*/
 
 
 
 
-const CHK_MS=30000;
+const CHK_MS=10000;
 const CHK_PAL={O:'#2a2430',y:'#ffd23f',l:'#f6ead2',m:'#f2d16b',d:'#f2a03a',b:'#d9483b',p:'#f4a7b9',w:'#ffffff'};
 
 const CHK_ART={

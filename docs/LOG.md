@@ -20,6 +20,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
 - Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
 - Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
+- Sisi, kurz nach dem Livegehen: "nur für 10 Sekunden ein Küken und dann wieder normale figur". Jetzt 10 statt 30 Sekunden (`CHK_MS`).
 
 ## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
 - Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".
