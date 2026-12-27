@@ -35,7 +35,7 @@ function jumpWay(x,y,cb){if(Math.hypot(x-av.x,y-av.y)<JUMP_FAR||!jumpOk()||!(sce
 /* space: a little jump, on the spot or the way the arrow keys point */
 const jumpSits=()=>scene==='house'&&(napping||deskSit||tLie||inBooth||cSeat!==null||kSeat!==null||aSeat!==null)||scene==='garden'&&comeBusy();
 function jumpKey(){if(!jumpOk()||jumpSits())return;
-  const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=scene==='house'&&hroom===0?rmKeys(dx,dy):[dx,dy],l=Math.hypot(...u)||1;
+  const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=[dx,dy],l=Math.hypot(...u)||1;
   let x=av.x,y=av.y;if(dx||dy)for(const r of [32,24,16,8]){const a=av.x+u[0]/l*r,b=av.y+u[1]/l*r;if(!blocked(a,b)&&!(scene==='garden'&&isWater(a,b))){x=a;y=b;break;}}
   startHop(x,y,{go:1,leap:true,h:14,d:.36});}
 /* how high someone is in the air right now, outside the garden (which draws its jumps itself): drawAvatar lifts them */

@@ -1,4 +1,4 @@
-/*f62dced39e*/
+/*e8f17939c7*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -13,7 +13,7 @@ sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value=''
 logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
 
 
-function scrXY(sc,x,y,up){if(sc==='house')[x,y]=rmEye(x,y);y-=up||0;return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
+function scrXY(sc,x,y,up){y-=up||0;return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
 function drawBubbles(){
 const now=performance.now(), items=[];
 const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
@@ -94,7 +94,6 @@ leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
 {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
-if((dx||dy)&&scene==='house'&&hroom===0)[dx,dy]=rmKeys(dx,dy);
 if(av.water>0){dx=dy=0;}
 else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}} else{dx=tx/dd;dy=ty/dd;}}
 const len=Math.hypot(dx,dy); av.moving=false;

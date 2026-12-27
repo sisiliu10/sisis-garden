@@ -18,8 +18,8 @@ const KIND_LABEL={tree:'Tree',sunflower:'Sunflower',lantern:'Lantern plant',plum
 const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],[166,276]];
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31],
-  bell:[5,6,6,9,12],fern:[5,6,8,12,16],glow:[5,6,6,9,12],   /* these three: wild plants (10-ride.js) */
-  daisy:[6,6,12,12,21],clover:[6,6,11,11,18],dandy:[6,6,13,13,19],lily:[6,6,13,13,19],mushy:[6,6,6,6,12],poppy:[6,6,11,11,19],tulips:[6,6,10,10,18],daff:[6,6,10,10,19],forget:[6,6,14,14,20],bluelily:[6,6,12,12,21],succ:[6,6,6,6,10],minirose:[6,6,10,10,20],cactus:[6,6,8,8,17]};   /* the little ones (10-flora-small.js) */
+  bell:[6,6,14,14,20],fern:[5,6,8,12,16],glow:[6,6,7,7,13],   /* these three: wild plants (10-ride.js) */
+  daisy:[6,6,12,12,21],clover:[6,6,9,9,21],dandy:[6,6,13,13,19],lily:[6,6,13,13,19],mushy:[6,6,6,6,12],poppy:[6,6,11,11,19],tulips:[6,6,10,10,18],daff:[6,6,10,10,19],forget:[6,6,14,14,20],bluelily:[6,6,12,12,21],succ:[6,6,6,6,10],minirose:[6,6,10,10,20],cactus:[6,6,8,8,17]};   /* the little ones (10-flora-small.js) */
 const FOUNT={x:120,y:258};
 const WORLD_H=1010, BED_W=46, BED_H=28;
 /* the garden got more compact (Sisi, 14 Dec 2026 night: "zu weitläufig"): hedge to jetty 116 rows instead of 180, everything
@@ -463,7 +463,7 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===0){const ph=innerWidth<innerHeight&&innerWidth<700;return {w:181,h:ph?1:Math.min(330,innerHeight*realDpr()/2),top:0,bot:0,desk:!ph};}   /* the room is as wide as a phone (Sisi, 26 Dec 2026: "über ganzen Bildschirm"); up and down it scrolls where it has to (03-room.js) */
+function sceneBox(){if(scene==='house'&&hroom===0&&innerWidth>=1180)return {w:RW+180,h:RH+50,top:0,bot:0,desk:true};   /* your room on a computer: big, the tray beside it (03-room.js) */
   if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?Math.min(ARH,384)+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};   /* at least twice as big, a low window scrolls */   // the arcade on a computer: four rows of games at a time sign included (Vera, 13 Dec 2026)
   if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 /* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */

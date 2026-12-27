@@ -8,8 +8,24 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
 - "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon", dann "bitte simpler", "soll eine Hand darstellen": eine schlichte Scheren-Hand in der eigenen Hautfarbe.
 - "Alles besser alignen": gleich breite Spalten, volle Reihen, Rock Paper Scissors steht zuletzt (`actGrid`).
-- Kiss = Lippen, Push = Boxhandschuh; Hug, Date, Splash und Chick bleiben, wie sie waren.
+- Kiss = Lippen, Push = Boxhandschuh; Hug, Splash und Chick bleiben, wie sie waren.
+- "Don't put date there": kein Date-Sticker mehr auf der Karte, zum Date lädt man im Freundebuch ein ("Ask on a date").
 
+## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
+- Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
+- Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
+- Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
+- Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
+
+## 27 Dec 2026: Pflanzen im ganzen Garten (live)
+- André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
+- Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
+- Frei bleiben Wege, Hecke, Teichufer, Beete, der Platz fürs nächste Beet und alles, was schon steht (auch unter Hängematte und Wippe).
+- Steht eine Pflanze, wo später ein Beet hinkäme, rückt das Bauschild auf den nächsten freien Platz. Dabei behoben: ein so ausgewichenes Beet sprang nach dem Kauf auf seinen alten Platz zurück.
+- Annahme: das Gemüsebeet bleibt nur für Essen, daran ändert sich nichts.
+
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
+- Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
 
 ## 27 Dec 2026, login link opens the app (for 1.0.2)
 - André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
