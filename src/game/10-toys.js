@@ -162,7 +162,7 @@ function toysTick(dt){
 function toyItems(t,night){
   const L=[];
   if(hereOwns('gun')){const [x,y]=GUN_AT,free=!gun&&!livePeers().some(p=>p.scene==='garden'&&p.bb);L.push({y,d:()=>drawGunCrate(x,y,free)});}
-  const myL=myWetUntil>performance.now()?wetLook(me().look):me().look,bench=(seat,who,look,blink)=>{if(!seatThere(seat))return;const [x,y]=seatXY(seat,who);
+  const myL=myWetUntil>performance.now()?wetLook(meLook()):meLook(),bench=(seat,who,look,blink)=>{if(!seatThere(seat))return;const [x,y]=seatXY(seat,who);
     L.push({y:y+.1,d:()=>drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink})});};
   if(fireSeat>1)bench(fireSeat,myPeer(),myL,(t%4)<.12);
   livePeers().forEach(p=>{if(p.scene==='garden'&&p.cf&&p.cf[0]>1)bench(p.cf[0],p.id,wetL(p),((t+p.x)%4)<.12);});

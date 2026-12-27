@@ -4,12 +4,17 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 27 Dec 2026: Schere, Stein, Papier
+## 27 Dec 2026: Schere, Stein, Papier (live)
 - Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
 - Sticker "Duel" neben Hug und Kiss. Nimmt der andere an, geht für beide eine Karte auf: Preis, Namen, Zeitbalken, links die eigenen drei Hände, rechts Fragezeichen, in der Mitte zwei Arme in Haut- und Ärmelfarbe. Drei Punkte gewinnen.
 - Die gewählte Hand wird erst verschickt, wenn beide gewählt haben. Der grüne Rahmen sagt nur, dass jemand fertig ist.
 - Die Sticker-Karte hat zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
 - Annahmen: 15 Münzen für den Sieg (im Original 50), höchstens dreimal am Tag; 12 Sekunden zum Wählen, dann nimmt das Spiel irgendeine Hand; nur im Garten, auch mit Fremden.
+
+## 27 Dec 2026: Andere in ein Küken verwandeln (live)
+- Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
+- Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
+- Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
 
 ## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
 - Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".

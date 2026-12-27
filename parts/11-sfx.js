@@ -1,4 +1,4 @@
-/*bd846095b4*/
+/*37299ad095*/
 
 
 const UiCue=(()=>{
@@ -120,6 +120,10 @@ const f1=c.createBiquadFilter();f1.type='bandpass';f1.frequency.value=1000;f1.Q.
 const f2=c.createBiquadFilter();f2.type='bandpass';f2.frequency.value=2400;f2.Q.value=5;const g2=c.createGain();g2.gain.value=.55;
 o.connect(f1);o.connect(f2);f1.connect(env);f2.connect(g2);g2.connect(env);env.connect(c.destination);
 o.start(t);lfo.start(t);o.stop(t+d+.05);lfo.stop(t+d+.05);}
+
+function peep(vol){const c=ready();if(!c)return;const v=(vol===undefined?1:vol)*.16;[.12,.27].forEach((dt,i)=>{const t=c.currentTime+dt,o=c.createOscillator(),g=c.createGain();o.type='sine';
+o.frequency.setValueAtTime(2300+i*150,t);o.frequency.exponentialRampToValueAtTime(3500+i*200,t+.07);o.frequency.exponentialRampToValueAtTime(2900,t+.1);
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0003,t+.11);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13);});}
 
 function sit(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol);
 const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(62,t+.16);
@@ -302,6 +306,6 @@ function pluck(){const c=ready();if(!c)return;const t=c.currentTime+.005;
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
 {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
 g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,boing,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,boing,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,peep,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

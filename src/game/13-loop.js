@@ -256,7 +256,7 @@ function render(t){
   petItems(t).forEach(o=>list.push(o));   /* your animals (10-pets.js) */
   alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
-  const myLook=me().look, blink=(t%4)<.12;
+  const myLook=meLook(), blink=(t%4)<.12;
   loveTick();loveItems().forEach(o=>list.push(o));   /* two in a hug or a kiss are drawn together (10-love.js) */
   duScene();duItems().forEach(o=>list.push(o));   /* rock, paper, scissors (10-duel.js) */
   if(loveHas(null)||duIn(null)){}
@@ -270,7 +270,7 @@ function render(t){
   else if(slide){}
   else if(wsSeat!==null){}   // drawn on the seesaw
   else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,null,passengerOf(myPeer()),rdDuckOn)});
-  else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),list.push(...fldMine()),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
+  else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),meLook(),t,skyState().night>.3,blink||!!alpGag&&alpGag.ph>1)}),list.push(...fldMine()),alpGag&&list.push({y:Math.max(av.y,alp.y)+.3,d:()=>alpGagDraw(t)});
   else if(fireSeat!==null){}   // drawn on the log by the campfire
   else if(hamOn||climb){}   // in the hammock, on the treehouse ladder
   else if(vgPullDrawing()) list.push(vgPullAvatar(t,myLook));   // pulling a crop, then on your bottom
@@ -315,6 +315,7 @@ function render(t){
     else if(q.kind==='pop'){const k=Math.max(0,1.6*(q.age/q.life)-.6);RD(x,y,1,1,'#4fb3e8',k);RD(x-1,y+1,3,2,'#4fb3e8',k);RD(x,y+3,1,1,'#2f78b8',k);RD(x-1,y+1,1,1,'#bfe9ff',k);}
     else if(q.kind==='cloth'){const k=q.age/q.life;if(k<.6||(k<.9&&Math.floor(q.age*16)%2))g.drawImage(q.img,x,y);}   // blinks out instead of fading
     else if(q.kind==='powder'){const d=q.age<q.life*.5?2:1;R(x,y,d,d,q.vx<0?'#ffffff':'#eef3f2');}
+    else if(q.kind==='balloon'&&q.flask)chkFlask(x,y);
     else if(q.kind==='balloon'&&q.snow){ell(x,y,3,3,'#7a90c2');ell(x,y-1,3,2,'#eef3f2');R(x-2,y-2,3,2,'#ffffff');R(x+1,y,2,2,'#9fc4ef');}
     else if(q.kind==='balloon'){R(x-2,y-2,4,4,'#4fb3e8');R(x-1,y-3,2,1,'#4fb3e8');R(x-3,y-1,1,2,'#4fb3e8');R(x+2,y-1,1,2,'#2f7fc0');R(x-1,y+2,2,1,'#2f7fc0');R(x-1,y-2,1,1,'#bfe9ff');R(x,y+3,1,1,'#2a2430');}
     else if(q.kind==='heart'){const k=Math.max(0,2*(q.age/q.life)-1);[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#ffb3c4',k);}
