@@ -1,4 +1,4 @@
-/*f1a7ae4609*/
+/*4d3f0d13ea*/
 
 
 
@@ -168,8 +168,8 @@ const blink=(t%4)<.12,list=[
 ];
 const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
 if(inBooth){}
-else if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
-else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+else if(aSeat!==null)list.push(sitter(aSeat,meLook(),blink));
+else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),meLook(),{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
 inA.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.bo)return;
 if(p.as&&p.as-1!==aSeat)list.push(sitter(p.as-1,p.look,bl));
 else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});

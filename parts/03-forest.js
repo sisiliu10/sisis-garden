@@ -1,4 +1,4 @@
-/*5378618294*/
+/*496104e53e*/
 
 
 
@@ -850,7 +850,7 @@ function wdOutline(o,ride){if(av.kh>0||wdSw||av.hop)return;const w=wdWorld(),ax=
 const T=w.T.filter(q=>q.y>av.y&&q.k!=='stump'&&q.y-WD_KIND[q.k].up(q.h)-6<ay&&Math.abs(q.x-ax)<WD_KIND[q.k].hw(q.h)+16);if(!T.length&&ay<WD_H-90)return;
 if(!wdOutA)[wdOutA,wdOutB,wdOutC]=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=CW0;c.height=CH0;return c.getContext('2d');});
 const [A,B,C]=[wdOutA,wdOutB,wdOutC],clr=c=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW0,CH0);};[A,B,C].forEach(clr);
-A.setTransform(1,0,0,1,-ox,-oy);if(ride){const k=X;X=A;try{rdMe(o.t);}finally{X=k;}}else drawAvatar(A,ax,ay,me().look,Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
+A.setTransform(1,0,0,1,-ox,-oy);if(ride){const k=X;X=A;try{rdMe(o.t);}finally{X=k;}}else drawAvatar(A,ax,ay,meLook(),Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
 [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>B.drawImage(A.canvas,a,b));B.globalCompositeOperation='source-in';B.fillStyle='#f6ead2';B.fillRect(0,0,CW0,CH0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,0,0);
 if(!wdOutM){wdOutM=document.createElement('canvas');wdOutM.width=CW0;wdOutM.height=CH0;const m=wdOutM.getContext('2d');for(let y=0;y<CH0;y++)for(let x=y&1;x<CW0;x+=2)m.fillRect(x,y,1,1);}
 A.globalCompositeOperation='destination-in';A.drawImage(wdOutM,0,0);B.globalCompositeOperation='source-over';B.drawImage(A.canvas,0,0);
@@ -886,11 +886,11 @@ if(!held)list.push({y:WD_VG-1,d:()=>{const [ex,ey]=wdVineEnd(wdVine.a+Math.sin(t
 R(Math.round(ex)-1,Math.round(ey),3,2,sh('#1f5a2e'));R(Math.round(ex),Math.round(ey)+2,1,2,sh('#1f5a2e'));}});
 if(av.kh>0||held)list.push({y:WD_VG,d:()=>{X.globalAlpha=.25;ell(Math.round(av.x),Math.round(av.y),5,1,'#10241a');X.globalAlpha=1;
 if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
-drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
+drawAvatar(g,av.x,av.y-av.kh,meLook(),{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
 else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
 outO={pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn};
 if(riding)list.push({y:av.y,d:()=>rdMe(t)});
-else list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,outO)});}
+else list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),meLook(),outO)});}
 inF.forEach(p=>{
 if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
 if(p.rm)list.push({y:p.rm[1],d:()=>drawAlpaca(p.rm[0],p.rm[1],p.rm[2],0,t)});
