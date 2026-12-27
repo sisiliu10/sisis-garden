@@ -9,6 +9,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.
 - Annahmen: Küken Level 3, Frosch 5, Schaf 7 (dazwischen liegen die Gartenstile). Wer noch unter Level 3 ist, hat das Küken erst wieder ab Level 3.
 
+## 27 Dec 2026: Pflanzen im ganzen Garten (live)
+- André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
+- Pflanzen gehen jetzt überall auf der Wiese, vom Haus bis zur Farm. Die neue Pflanze schwebt da, wo man gerade steht. Wischen daneben bewegt den Garten, am Bildrand zieht die Ansicht beim Schieben mit.
+- Frei bleiben Wege, Hecke, Teichufer, Beete, der Platz fürs nächste Beet und alles, was schon steht (auch unter Hängematte und Wippe).
+- Steht eine Pflanze, wo später ein Beet hinkäme, rückt das Bauschild auf den nächsten freien Platz. Dabei behoben: ein so ausgewichenes Beet sprang nach dem Kauf auf seinen alten Platz zurück.
+- Annahme: das Gemüsebeet bleibt nur für Essen, daran ändert sich nichts.
+
 ## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
 - Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
 
