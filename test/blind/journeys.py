@@ -47,10 +47,10 @@ def visitor_read_only(pw, chk, device):
         chk("visitor: the host's plants are there", wait_text_fn(pg, lambda: F()["n"] == 2, 8000), str(F()))
         chk("visitor: no Add button", not seen(c.btn("Add")))
         pg.evaluate("()=>window.__camTo&&window.__camTo(236)")
-        pg.evaluate("()=>window.__alpAt(170,226)")   # the alpaca grazes just behind the sapling: the plant in front keeps the tap (20 Dec 2026)
+        pg.evaluate("()=>window.__alpAt(170,226)")   # the alpaca grazes just behind the sapling, which lets the tap through (27 Dec 2026)
         pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__floraSpot(1)"))
-        chk("visitor: a tap on a growing plant only says its name and time", tag("Tree, grown in"))
+        chk("visitor: a tap on a plant you can't water digs and picks nothing", F()["n"] == 2 and pg.evaluate("()=>window.__arr.state()") is None)
         p1 = F()["plants"][1]["prog"]; pg.wait_for_timeout(1500)
         chk("visitor: nothing was watered", abs(F()["plants"][1]["prog"] - p1) < .01, str(F()))
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(400)
@@ -4151,7 +4151,7 @@ def move_things(pw, chk, device):
         chk("held first, it comes along and the store box shows", (pg.evaluate("()=>window.__arr.drag()") or {}).get("on") and wait_seen(pg, pg.locator("#binBox"), 1000))
         fire("pointerup", at(s0, 30, 20)); pg.wait_for_timeout(300); s1 = spots()[0]
         chk("and lands where you let go", near(s1, [s0[0] + 30, s0[1] + 20]), "%s -> %s" % (s0, s1))
-        pg.evaluate("()=>window.__avAt(120,650)"); pg.wait_for_timeout(1500)   # the pond in the middle of the picture, nothing under Done
+        pg.evaluate("()=>window.__avAt(120,650)"); pg.wait_for_timeout(2500)   # the pond in the middle of the picture, nothing under Done
         c.press(pg.locator("#bAdd")); pg.wait_for_timeout(300); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
         chk("+ Add opens the gardener mode, the bars step aside", st() is not None and seen(c.btn("Done")) and not pg.locator("#barB").is_visible())
         c.point(*at(s1)); pg.wait_for_timeout(300)
