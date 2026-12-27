@@ -1,12 +1,12 @@
-/*9582a56d2e*/
+/*b335fc3465*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
-const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6'};
+const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6',m:'#5a3420'};
 const ACT_ART={
 hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
 P(4,4,2,1,'#f4a7b9');P(3,5,1,2,'#f4a7b9');P(11,6,2,2,'#e8506c');P(9,9,2,2,'#e8506c');}],
-kiss:['Kiss',P=>pxGrid(P,['...rr....rr...','.rrlrrrrrrlrr.','rrrrrrrrrrrrrr','kkrrkkkkkkrrkk','.rkkrrrrrrkkr.','..rrllrrrrdd..','....dddddd....'],1,4,ACT_PAL)],
+kiss:['Kiss',P=>pxGrid(P,['...rrrr.rrrr...','..rllrrrrllrr..','.rlrrrrrrrrrrr.','rrrdddmmmdddrrr','.rrrrrrmrrrrrr.','..rrlllllrrrr..','...rrrrrrrdd...','.....ddddd.....'],0,3,ACT_PAL)],
 duel:['Duel',P=>pxGrid(P,['w..........w','ww........ww','.ww......wg.','..ww....wg..','...ww..wg...','....wwwg....','.....ww.....','..bb.ww.bb..','.bbbb..bbbb.','bb..bb.b..bb','bb..bb.b..bb','.bbb....bbb.'],2,1,ACT_PAL)],
 push:['Push',P=>pxGrid(P,['......rrrrr....','.....rllrrrrr..','bb.wwrrrrrkrrr.','...wwkkkkkrrrrr','bb.wwrrrrrrrrrr','...wwrrrrrrrrrr','bb.wwrrrrrrrrdd','...wwrrrrrrrdd.','.....ddddddd...'],0,3,ACT_PAL)],
 balloon:['Splash',P=>{P(5,3,6,8,'#7fb2e8');P(4,4,8,6,'#7fb2e8');P(6,11,4,1,'#7a90c2');P(7,12,2,2,'#7a90c2');P(6,4,2,2,'#cfd6da');P(10,6,1,4,'#7a90c2');

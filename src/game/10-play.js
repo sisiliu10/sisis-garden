@@ -2,11 +2,11 @@
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 /* tap a friend: a card of stickers, one word each (Sisi, 14 Dec 2026: sticker style everywhere, more to do with friends) */
-const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6'};
+const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6',m:'#5a3420'};
 const ACT_ART={
   hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
     P(4,4,2,1,'#ff8fa6');P(3,5,1,2,'#ff8fa6');P(11,6,2,2,'#c9384e');P(9,9,2,2,'#c9384e');}],
-  kiss:['Kiss',P=>pxGrid(P,['...rr....rr...','.rrlrrrrrrlrr.','rrrrrrrrrrrrrr','kkrrkkkkkkrrkk','.rkkrrrrrrkkr.','..rrllrrrrdd..','....dddddd....'],1,4,ACT_PAL)],   /* lips after Sisi's picture (27 Dec 2026), so it never looks like Hug */
+  kiss:['Kiss',P=>pxGrid(P,['...rrrr.rrrr...','..rllrrrrllrr..','.rlrrrrrrrrrrr.','rrrdddmmmdddrrr','.rrrrrrmrrrrrr.','..rrlllllrrrr..','...rrrrrrrdd...','.....ddddd.....'],0,3,ACT_PAL)],   /* lips after Sisi's picture (27 Dec 2026), so it never looks like Hug */
   duel:['Duel',P=>pxGrid(P,['w..........w','ww........ww','.ww......wg.','..ww....wg..','...ww..wg...','....wwwg....','.....ww.....','..bb.ww.bb..','.bbbb..bbbb.','bb..bb.b..bb','bb..bb.b..bb','.bbb....bbb.'],2,1,ACT_PAL)],   /* the scissors of rock, paper, scissors (10-duel.js) */
   push:['Push',P=>pxGrid(P,['......rrrrr....','.....rllrrrrr..','bb.wwrrrrrkrrr.','...wwkkkkkrrrrr','bb.wwrrrrrrrrrr','...wwrrrrrrrrrr','bb.wwrrrrrrrrdd','...wwrrrrrrrdd.','.....ddddddd...'],0,3,ACT_PAL)],
   balloon:['Splash',P=>{P(5,3,6,8,'#4fb3e8');P(4,4,8,6,'#4fb3e8');P(6,11,4,1,'#2f7fc0');P(7,12,2,2,'#2f7fc0');P(6,4,2,2,'#bfe9ff');P(10,6,1,4,'#2f7fc0');
