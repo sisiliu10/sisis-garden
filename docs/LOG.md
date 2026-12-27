@@ -9,6 +9,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Ida antwortete richtig, der Test tippte nur schneller als ein Mensch (in den ersten 0,4 s nach dem Öffnen nimmt ihr Fenster keine Tipps an). Der Test wartet jetzt kurz.
 - Dabei gefunden: Schickte man Ida etwas, während sie noch nachdachte, war der Satz weg. Jetzt bleibt er im Feld stehen.
 
+## 27 Dec 2026: Andere in ein Küken verwandeln (live)
+- Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
+- Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
+- Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
+
+## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
+- Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".
+- Im Original nachgemessen: der Vogel schafft gut eine Zahl am Turm, unsere Ente schaffte mehr als anderthalb. Jetzt klettert sie höchstens 38 statt 48 (`DV_REACH`), und man fliegt weit über ihre Reichweite hinaus (`dvPeak`): oben am höchsten Punkt werfen ist zu hoch, man muss den Moment treffen.
+- Jede Landung auf dem Trampolin klingt nach Federn (`Sfx.boing`), selbst erzeugt, bei hohen Sprüngen tiefer und länger.
+- Annahme: wie im Original braucht man ungefähr neun gut gesetzte Pfeile von zwölf.
+
 ## 26 Dec 2026: Überall gleich laufen und springen (live)
 - Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
 - Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.

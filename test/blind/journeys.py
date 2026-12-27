@@ -2472,6 +2472,32 @@ def hug_kiss(pw, chk, device):
         a.close()
 
 
+# --- turning somebody into a chick (Sisi, 27 Dec 2026, like in Panfu) ---
+def chick(pw, chk, device):
+    a = Ctx(pw, device); A = a.pg
+    K = lambda q: q.evaluate("()=>window.__chick()")
+    try:
+        A.goto(BASE + "?u=" + SISI); A.wait_for_function("()=>window.__chick&&window.__firstSet")
+        B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
+        B.get_by_placeholder("Your name").fill("Andre"); a.press(B.get_by_role("button", name="Boy", exact=True)); a.press(B.get_by_role("button", name="Into the garden"))
+        for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
+        A.wait_for_timeout(1500)   # the garden first puts you on the farm
+        A.evaluate("()=>window.__avAt(150,490)"); B.evaluate("()=>window.__avAt(195,490)"); A.wait_for_timeout(2000)
+        tap = lambda: a.point(*A.evaluate("()=>window.__garden(195,480)"))
+        btn = A.locator("#actMenu .amc", has_text="Chick")
+        up = lambda: seen(btn) or (tap(), A.wait_for_timeout(400), seen(btn))[2]   # the view may still be gliding there
+        chk("tap a friend: the card has Chick", wait_text_fn(A, up, 6000))
+        a.press(btn)
+        chk("the friend is a chick, on both screens", wait_text_fn(A, lambda: K(B)["me"] and len(K(A)["peers"]) == 1, 5000), str([K(A), K(B)]))
+        chk("you are not", not K(A)["me"])
+        chk("only for a short time", 20000 < K(B)["left"] <= 30000, str(K(B)))
+        A.wait_for_timeout(600); tap()
+        chk("a chick can't be turned again", wait_seen(A, A.locator("#actMenu .amc", has_text="Hug"), 4000) and not seen(btn))
+        chk("half a minute later they are themselves again", wait_text_fn(A, lambda: not K(B)["me"] and not K(A)["peers"], 34000), str([K(A), K(B)]))
+    finally:
+        a.close()
+
+
 # --- sitting down on a bench (André's wish, Sisi, 26 Dec 2026: a tap used to pick the bench up) ---
 def bench_sit(pw, chk, device):
     a = Ctx(pw, device); A = a.pg
@@ -2654,6 +2680,8 @@ JOURNEYS = [
     ("P friend online", friend_online, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
+    ("D chick", chick, DESKTOP),
+    ("P chick", chick, PHONE),
     ("D hug and kiss", hug_kiss, DESKTOP),
     ("P hug and kiss", hug_kiss, PHONE),
     ("D ask letter", ask_letter, DESKTOP),
@@ -5386,7 +5414,7 @@ def dive_play(pg, tap, upto=40):
     """Duck Dive: throws whenever the hand is where the duck can hop to next; on top it dives by itself."""
     t0 = time.time()
     while time.time() - t0 < 60 and upto > 0:
-        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end'||d.ph==='fall')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+24<=d.mark&&d.mark<=d.dh+46)return 'u';return 0}", timeout=30000, polling=8).json_value()
+        r = pg.wait_for_function("()=>{const d=__dive();if(!d||d.ph==='end'||d.ph==='fall')return 'x';if(d.ph==='up'&&d.mine&&!d.busy&&d.n&&d.dh+20<=d.mark&&d.mark<=d.dh+36)return 'u';return 0}", timeout=30000, polling=8).json_value()
         if r == "x": break
         tap(); upto -= 1; pg.wait_for_timeout(130)
 
@@ -5416,7 +5444,7 @@ def pool_dive(pw, chk, device):
         chk("the next tower comes", wait_text_fn(pg, lambda: ph() == "up" and D()["n"] == 12, 5000) and D()["lv"] == 1, str(D()))
         chk('the first bounces are low', D()['peak'] < 60, str(D()))
         for _ in range(12):   # all arrows thrown just out of the duck's reach: nothing to climb on
-            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+51}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+41}", timeout=9000, polling=8); tap(); pg.wait_for_timeout(420)
         n1 = coins()
         chk("without an arrow in reach the round just ends", wait_text_fn(pg, lambda: ph() == "end" and again.is_visible(), 9000), str(D()))
         chk("and pays nothing", coins() == n1 and pg.locator("#dvPts").is_hidden())

@@ -894,7 +894,7 @@ function daSwing(t){
   const a=p?Math.round(p.x):x-6,b=p?Math.round(p.y)-4:y-9;
   for(const s of [-1,1])drawRope(x-6+s*9,y-36,a+s*9,b,'#d9c4a3');
   R(a-10,b,21,3,k);R(a-10,b,21,1,'#dfa868');
-  if(slide)drawAvatar(g,av.x,av.y,me().look,{sit:true,kick:1,shadow:false,t});
+  if(slide)drawAvatar(g,av.x,av.y,meLook(),{sit:true,kick:1,shadow:false,t});
   daRose(x+15,y-2);daRose(x+23,y-3);
 }
 function daBench(t){
@@ -908,7 +908,7 @@ function daBench(t){
   gardenLight(x-25,y-29,14,14);gardenLight(x-22,y+1,19,5);
   R(x+6,y-20,10,16,'#873a50');R(x+7,y-20,2,16,'#b95869');R(x+6,y-7,10,1,'#dfa868');
   for(let i=0;i<4;i++){R(x+6+3*i,y-4,1,2,'#dfa868');R(x+24+i%2,y-2-i*3,11,3,i%2?'#643658':'#193d40');R(x+25+i%2,y-1-i*3,9,1,'#ffe7b6');}
-  wsRiders().forEach((p,i)=>{if(p)drawAvatar(g,x+wsSide(i)*15,y-5,p.me?me().look:wetL(p),{sit:true,blink:t%4<.12,shadow:false,t});});
+  wsRiders().forEach((p,i)=>{if(p)drawAvatar(g,x+wsSide(i)*15,y-5,p.me?meLook():wetL(p),{sit:true,blink:t%4<.12,shadow:false,t});});
   daRose(x-31,y-1);
 }
 function daCat(x,y,d,f,t,sleep,mounted){
