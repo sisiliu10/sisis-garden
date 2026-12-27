@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798364022',
+release: 'garden@1798364300',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798364022'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798364300'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798364022" as="script">
+<link rel="preload" href="config.js?v=1798364300" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2914,7 +2914,7 @@ window.__game=(()=>{const L=[["01-core.js","461a1f2db6"],["02-draw.js","f57f5969
 #gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
 .gaLogo{line-height:1}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798364022"></script>
+<script src="config.js?v=1798364300"></script>
 <script>
 
 
@@ -3090,7 +3090,7 @@ try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '27.12. 10:33';
+const BUILD = '27.12. 10:38';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -3108,7 +3108,7 @@ updChip.onclick = () => goNew(v);
 } catch (e) {}
 }
 if (!SOLO) {
-if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
+if (!/access_token|error_description/.test(location.hash) && !/token_hash=/.test(location.search)) checkVersion(true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
 setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
 }
@@ -4156,7 +4156,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 27.12. 10:33';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 27.12. 10:38';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -4447,6 +4447,21 @@ const forApp = session => !!handoffIn && !!session && !ownTicket;
 if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
 sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+
+
+
+const linkQ = new URLSearchParams(location.search), linkHash = linkQ.get('token_hash');
+if (linkHash && /^[\w-]{8,200}$/.test(linkHash)) {
+const t0 = linkQ.get('type') === 'signup' ? 'signup' : 'email';
+linkQ.delete('token_hash'); linkQ.delete('type');
+try { history.replaceState(null, '', location.pathname + (linkQ.toString() ? '?' + linkQ : '') + location.hash); } catch (e) {}
+(async () => {
+let { error } = await sb.auth.verifyOtp({ token_hash: linkHash, type: t0 });
+if (error) { const r2 = await sb.auth.verifyOtp({ token_hash: linkHash, type: t0 === 'email' ? 'signup' : 'email' }); error = r2.error; }
+if (error) { const { data } = await sb.auth.getSession(); if (data && data.session) return; const pe = getPending(); if (pe) askCode(pe, ['That link has expired.', 'Use the latest code.']); else showGate(['That link has expired.', 'Ask for a new code.'], true); }
+else clearPending();
+})();
+} else
 sb.auth.getSession().then(({ data }) => {
 const s = data && data.session;
 if (s && forApp(s)) handOver(s);
