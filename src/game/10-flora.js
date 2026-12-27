@@ -12,7 +12,7 @@ const FLORA=[   // ms: time to grow on its own, seed: coins
   {k:'flytrap',ms:5*3600e3,seed:14},{k:'plum',ms:6*3600e3,seed:15},{k:'cloud',ms:8*3600e3,seed:20},{k:'tree',ms:24*3600e3,seed:25},
   {k:'crystal',ms:12*3600e3,seed:30},{k:'star',ms:24*3600e3,seed:40},
   // little ones (André, 26 Dec 2026; 10-flora-small.js): close together, no water bubble, you walk through them
-  {k:'daisy',ms:5*60e3,seed:1,small:1},{k:'clover',ms:5*60e3,seed:1,small:1},{k:'dandy',ms:10*60e3,seed:2,small:1},{k:'crocus',ms:10*60e3,seed:2,small:1},{k:'mushy',ms:15*60e3,seed:2,small:1},{k:'poppy',ms:15*60e3,seed:3,small:1},{k:'tulips',ms:20*60e3,seed:3,small:1},{k:'daff',ms:20*60e3,seed:3,small:1},{k:'forget',ms:30*60e3,seed:3,small:1},{k:'succ',ms:45*60e3,seed:4,small:1},{k:'minirose',ms:3600e3,seed:5,small:1},{k:'cactus',ms:3600e3,seed:5,small:1},
+  {k:'daisy',ms:5*60e3,seed:1,small:1},{k:'clover',ms:5*60e3,seed:1,small:1},{k:'dandy',ms:10*60e3,seed:2,small:1},{k:'lily',ms:10*60e3,seed:2,small:1},{k:'mushy',ms:15*60e3,seed:2,small:1},{k:'poppy',ms:15*60e3,seed:3,small:1},{k:'tulips',ms:20*60e3,seed:3,small:1},{k:'daff',ms:20*60e3,seed:3,small:1},{k:'forget',ms:30*60e3,seed:3,small:1},{k:'bluelily',ms:30*60e3,seed:4,small:1},{k:'succ',ms:45*60e3,seed:4,small:1},{k:'minirose',ms:3600e3,seed:5,small:1},{k:'cactus',ms:3600e3,seed:5,small:1},
   {k:'bell',ms:3600e3,seed:0,wild:1},{k:'fern',ms:2*3600e3,seed:0,wild:1},{k:'glow',ms:4*3600e3,seed:0,wild:1},   // dug up in the forest (10-ride.js): free, as many as you found
 ];
 const floraBy=k=>FLORA.find(f=>f.k===k);
@@ -21,7 +21,7 @@ const FL_MAX=40,FL_WATER_GAP=30*60e3,FL_GAP=22;   // plants at most (10 until 26
 const FL_ZONE={x0:30,x1:210,y0:184,y1:336};   // the plant meadow round the fountain
 const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clock on
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
-  const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
+  const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k==='crocus'?q.k='lily':q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
     .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
   const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
   const s={};FLORA.forEach(f=>{const c=f.wild&&n(o.s&&o.s[f.k],99);if(c)s[f.k]=c;});   // wild plants you haven't sown yet; d: until when the duckling stays
@@ -45,7 +45,7 @@ function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.
   if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
 // the old plant art draws each one: as a plant object with a made-up progress (a grown one as big as a well-kept project was)
 const flObj=(q,i)=>{const p=flProg(q);return {id:'fl'+i,slot:i,kind:q.k,progress:p>=1?80:Math.round(p*64),pos:{x:q.x,y:q.y},w:100,t:Date.now(),one:flSmall(q.k)};};
-const flName=k=>({bell:'Bluebells',fern:'Fern',glow:'Moon mushrooms'})[k]||FS_NAME[k]||KIND_LABEL[k]||k;
+const flName=k=>({fern:'Fern'})[k]||FS_NAME[k]||KIND_LABEL[k]||k;
 const flHave=(f,m)=>!f.wild||(m.s[f.k]||0)>0;
 
 /* ---- where a new plant goes: the free spot in the meadow nearest to you ---- */

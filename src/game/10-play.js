@@ -70,7 +70,6 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
   else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',snow,sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{
-    if(fromMe||toMe)try{teasePlay();}catch(e){}   /* 10-love.js */
     if(snow){
       for(let i=0;i<24;i++){
         const a=i*Math.PI/12,v=12+Math.random()*27;

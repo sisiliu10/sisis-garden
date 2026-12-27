@@ -101,3 +101,10 @@ such in the app. Account deletion: Help, Delete account."
   `garden.ach.lv5` Green Thumb: Reach garden level 5.
   `garden.ach.lv10` Garden Keeper: Reach garden level 10.
   `garden.ach.lv14` Master Gardener: Reach garden level 14.
+
+## Login link opens the app (André's wish via Sisi, 27 Dec 2026; 1.0.2)
+- Associated Domains `applinks:garden.sisi-liu.de` (entitlement; the App ID needs the capability), file
+  `.well-known/apple-app-site-association` on the site (GitHub Pages, `.nojekyll`): only URLs with `token_hash` open the app.
+- Sisi once in Supabase, Authentication, Email Templates: the button link in "Magic link or OTP" becomes
+  `https://garden.sisi-liu.de/?token_hash={{ .TokenHash }}&type=email`, in "Confirm sign up" the same with `type=signup`.
+  On the web the link then signs in on the page as well; the code keeps working.

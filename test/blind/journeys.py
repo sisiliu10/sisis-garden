@@ -141,7 +141,7 @@ def sow_and_water(pw, chk, device):
         pg.wait_for_timeout(400); c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000)
         chk("the tray remembers its tab", seen(pg.locator("#vegL button[data-k=toadstool]")) and not pg.locator("#vegL button[data-k=daisy]").count())
         c.press(c.btn("Small")); pg.wait_for_timeout(300)
-        chk("twelve little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 12 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
+        chk("thirteen little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 13 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
         coins = F()["coins"]
         c.press(pg.locator("#vegL button[data-k=daisy]")); pg.wait_for_timeout(1200)
         c.point(*pg.evaluate("()=>window.__garden(60,290)")); pg.wait_for_timeout(300)
@@ -2469,8 +2469,6 @@ def hug_kiss(pw, chk, device):
             chk(f"{k}: the two of them really do it, on both screens", wait_text_fn(A, both, 6000), str([L(A), L(B)]))
             chk(f"{k}: " + ("a smooch on both screens" if k == "kiss" else "no smooch"), [q.evaluate("()=>window.__kisses()") for q in (A, B)] == [int(k == "kiss")] * 2, str([q.evaluate("()=>[window.__kisses(),window.__music().sound]") for q in (A, B)]))
             chk(f"{k}: then they stand as before", wait_text_fn(A, lambda: not L(A) and not L(B), 6000), str([L(A), L(B)]))
-        chk("the balloon flies", A.evaluate("()=>window.__loveDo('balloon')"))
-        chk("it hits: a teasing tune on both screens, once", wait_text_fn(A, lambda: [q.evaluate("()=>window.__teases()") for q in (A, B)] == [1, 1], 6000), str([q.evaluate("()=>window.__teases()") for q in (A, B)]))
     finally:
         a.close()
 
@@ -2780,7 +2778,22 @@ def game_center(pw, chk, device):
     finally:
         c.close()
 
+
+def login_link(pw, chk, device):
+    """The login email's link (Sisi, 27 Dec 2026: in the app it opened the browser): ?token_hash= signs in on the page."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=out&token_hash=th-bad-999&type=email")
+        chk("an old link says it has expired", wait_text_fn(pg, lambda: "link has expired" in pg.locator("#gMsg").inner_text().lower(), 8000))
+        chk("the link's token leaves the address bar", "token_hash" not in pg.url, pg.url)
+        pg.goto(BASE + "?u=out&token_hash=th-good-123&type=email")
+        chk("a fresh link signs in without a code", wait_text_fn(pg, lambda: pg.evaluate("()=>(window.__vo||[]).some(o=>o.token_hash==='th-good-123')") and not pg.locator("#gate").is_visible(), 8000))
+        chk("the address bar is clean again", "token_hash" not in pg.url and "u=out" in pg.url, pg.url)
+    finally:
+        c.close()
+
 JOURNEYS = [
+    ("P login link", login_link, PHONE),
     ("P game center", game_center, PHONE),
     ("P push notes", push_notes, PHONE),
     ("D first visit", first_visit, DESKTOP),

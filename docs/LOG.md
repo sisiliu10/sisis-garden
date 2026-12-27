@@ -4,12 +4,22 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026, late evening: a smooch for the kiss, "nänänä" for the water balloon
-- Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen", and for the balloon "haha hab dich abgeworfen, nänänä". Before, the kiss was one very quiet 70 ms beep.
-- Both made live in `10-love.js`: the smooch (mm, suck, pop on the peck, ah) and the playground tune so-mi-la-so-mi after the splash, once per volley. Thrower and target / both kissers hear it. Snowballs in the winter style tease too (assumption).
-- 27 Dec: the first, sung "nänänä" was "bisschen komisch"; of three (glockenspiel, whistle, giggle) she picked the whistle.
-- Checked by picture of the sound and level, not by ear; Sisi gets a clip to listen to.
+## 26 Dec 2026, late evening: a smooch for the kiss
+- Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
+- A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
 
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
+- Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
+
+## 27 Dec 2026, login link opens the app (for 1.0.2)
+- André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
+  (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
+  template change in Supabase (docs/APPSTORE.md) and build 7. Journey "login link".
+
+## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
+- Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
+- Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
+- Annahme: Maiglöckchen statt Krokus (schon gesetzte Krokusse werden Maiglöckchen).
 
 ## 27 Dec 2026: Das Schaf neu gezeichnet (live)
 - Sisi: "Schaf redesign", ihre Wahl aus drei Entwürfen: das Wolkenschaf. Helles Gesicht, Hängeohren, Locken am Rand, zwei dunkle Hufe, gleicher Stil wie Huhn und Hase. Vorher braunes Gesicht mit runden Ohren.
