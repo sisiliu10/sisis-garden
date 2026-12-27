@@ -47,7 +47,7 @@ function kitchenPointer(lx,ly){
 }
 function kitchenUpdate(dt,t){
   if(av.x<-3){leaveKitchen();return;}
-  if(kSeat!==null){if(av.moving||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
+  if(kSeat!==null){if(av.moving||av.hop||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of KOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<26&&d<bd){bd=d;houseNear=o;}}
   if(houseNear)setPrompt(houseNear.label,'E');else setPrompt(null);
@@ -163,7 +163,7 @@ function renderKitchen(t){
   R(2,KDOOR.y0+1,9,KDOOR.y1-KDOOR.y0-2,'#b95a5a');R(3,KDOOR.y0+2,7,KDOOR.y1-KDOOR.y0-4,'#d47c6a');for(let y=KDOOR.y0+4;y<KDOOR.y1-3;y+=4)R(3,y,7,1,'#b95a5a');   // a mat
   drawKitchenBack(t,nt);
   ell(106,146,44,15,'#c7d9c4');ell(106,146,41,13,'#dfe9d6');ell(106,146,30,9,'#c7d9c4');ell(106,146,28,8,'#dfe9d6');   // a round rug under the table
-  const myLook=me().look,blink=(t%4)<.12,list=[
+  const myLook=meLook(),blink=(t%4)<.12,list=[
     {y:84,d:()=>drawKitchenStuff(t)},
     {y:86,d:()=>drawFridge(t)},
     {y:150,d:()=>drawKitchenTable(t)},

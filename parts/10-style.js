@@ -1,4 +1,4 @@
-/*0d1dd8a74f*/
+/*132cc41c8b*/
 
 
 
@@ -894,7 +894,7 @@ const p=slide?av:livePeers().find(p=>p.scene==='garden'&&p.sl);
 const a=p?Math.round(p.x):x-6,b=p?Math.round(p.y)-4:y-9;
 for(const s of [-1,1])drawRope(x-6+s*9,y-36,a+s*9,b,'#d9c4a3');
 R(a-10,b,21,3,k);R(a-10,b,21,1,'#dfa868');
-if(slide)drawAvatar(g,av.x,av.y,me().look,{sit:true,kick:1,shadow:false,t});
+if(slide)drawAvatar(g,av.x,av.y,meLook(),{sit:true,kick:1,shadow:false,t});
 daRose(x+15,y-2);daRose(x+23,y-3);
 }
 function daBench(t){
@@ -908,7 +908,7 @@ for(let i=0;i<3;i++){R(x-5+i%2,y-13-i*3,11,3,['#221a42','#d9483b','#10241a'][i])
 gardenLight(x-25,y-29,14,14);gardenLight(x-22,y+1,19,5);
 R(x+6,y-20,10,16,'#b97a8c');R(x+7,y-20,2,16,'#c96f6f');R(x+6,y-7,10,1,'#dfa868');
 for(let i=0;i<4;i++){R(x+6+3*i,y-4,1,2,'#dfa868');R(x+24+i%2,y-2-i*3,11,3,i%2?'#221a42':'#2d2d35');R(x+25+i%2,y-1-i*3,9,1,'#f7d3b5');}
-wsRiders().forEach((p,i)=>{if(p)drawAvatar(g,x+wsSide(i)*15,y-5,p.me?me().look:wetL(p),{sit:true,blink:t%4<.12,shadow:false,t});});
+wsRiders().forEach((p,i)=>{if(p)drawAvatar(g,x+wsSide(i)*15,y-5,p.me?meLook():wetL(p),{sit:true,blink:t%4<.12,shadow:false,t});});
 daRose(x-31,y-1);
 }
 function daCat(x,y,d,f,t,sleep,mounted){

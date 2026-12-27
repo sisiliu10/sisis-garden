@@ -1,4 +1,4 @@
-/*54bcd8b4a4*/
+/*544150d41a*/
 
 
 
@@ -47,7 +47,7 @@ kGo(clamp(lx,9,RW-9),clamp(ly,WALL+11,RH-4));
 }
 function kitchenUpdate(dt,t){
 if(av.x<-3){leaveKitchen();return;}
-if(kSeat!==null){if(av.moving||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
+if(kSeat!==null){if(av.moving||av.hop||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
 houseNear=null;let bd=1e9;
 for(const o of KOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<26&&d<bd){bd=d;houseNear=o;}}
 if(houseNear)setPrompt(houseNear.label,'E');else setPrompt(null);
@@ -163,7 +163,7 @@ R(-4,KDOOR.y0-2,5,KDOOR.y1-KDOOR.y0+4,'#dfa868');R(-4,KDOOR.y0+8,5,1,'#c99b5c');
 R(2,KDOOR.y0+1,9,KDOOR.y1-KDOOR.y0-2,'#c96f6f');R(3,KDOOR.y0+2,7,KDOOR.y1-KDOOR.y0-4,'#cf7652');for(let y=KDOOR.y0+4;y<KDOOR.y1-3;y+=4)R(3,y,7,1,'#c96f6f');
 drawKitchenBack(t,nt);
 ell(106,146,44,15,'#f6ead2');ell(106,146,41,13,'#f6ead2');ell(106,146,30,9,'#f6ead2');ell(106,146,28,8,'#f6ead2');
-const myLook=me().look,blink=(t%4)<.12,list=[
+const myLook=meLook(),blink=(t%4)<.12,list=[
 {y:84,d:()=>drawKitchenStuff(t)},
 {y:86,d:()=>drawFridge(t)},
 {y:150,d:()=>drawKitchenTable(t)},

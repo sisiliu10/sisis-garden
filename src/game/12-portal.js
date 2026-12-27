@@ -28,7 +28,7 @@ setInterval(()=>{
   if(fn&&fn.day===fnDay()&&!fn.done.min30){fn.act=(fn.act||0)+1;if(fn.act%15===0)fnWrite(fn);if(fn.act>=180)fnStep('min3');if(fn.act>=600)fnStep('min10');if(fn.act>=1800)fnStep('min30');}
   if(fn){
     if(home&&home.created)fnStep('name');
-    if(av&&av.moving)fnStep('move');
+    if(av&&(av.moving||av.hop))fnStep('move');
     if(home&&home.projects&&home.projects.length)fnStep('plant');
     if(home&&home.projects&&home.projects.some(p=>p.last>0))fnStep('water');
     if(scene==='house'&&hroom!==4&&hroom!==2&&hroom!==5&&hroom!==7)fnStep('cottage');

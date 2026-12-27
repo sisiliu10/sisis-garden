@@ -4,10 +4,52 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026: Die zwölf kleinen Pflanzen schöner
+## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
 - Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
 - Annahme: Maiglöckchen statt Krokus (schon gesetzte Krokusse werden Maiglöckchen).
+
+## 27 Dec 2026, iOS app: notifications and Game Center (for 1.0.2)
+- Built: Sisi's "ja pls enable" and "Ja mach das". Plugins `GardenPush` and `GameCenter` in `CapacitorView.swift` (no npm package),
+  `12-push.js` (question at the first sowing or letter, local note for ripe crops, letter push through agents 'push-letter' and APNs),
+  `12-gc.js` (sign-in, seven leaderboards, eight achievements, Trophies in the menu). Web unchanged outside the app.
+- Needs: Sisi's APNs key as Supabase secrets (`APNS_KEY`, `APNS_KEY_ID`) and an agents redeploy for letter pushes; leaderboards and
+  achievements created in App Store Connect; build 7 as 1.0.2. Update 1.0.1 (Mochi icon, Game Mode) is waiting for review.
+
+## 27 Dec 2026: Schere, Stein, Papier (live)
+- Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
+- Sticker "Duel" neben Hug und Kiss. Nimmt der andere an, geht für beide eine Karte auf: Preis, Namen, Zeitbalken, links die eigenen drei Hände, rechts Fragezeichen, in der Mitte zwei Arme in Haut- und Ärmelfarbe. Drei Punkte gewinnen.
+- Die gewählte Hand wird erst verschickt, wenn beide gewählt haben. Der grüne Rahmen sagt nur, dass jemand fertig ist.
+- Die Sticker-Karte hat zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
+- Annahmen: 15 Münzen für den Sieg (im Original 50), höchstens dreimal am Tag; 12 Sekunden zum Wählen, dann nimmt das Spiel irgendeine Hand; nur im Garten, auch mit Fremden.
+
+## 27 Dec 2026: Neandertaler und Ida hören besser hin
+- Zwei Tests schlugen fehl ("cave", "cafe"). Neandertaler: Lief einer hinter dem anderen vorbei, antwortete der vordere, auch wenn man den hinteren antippte. Jetzt antwortet der, dessen Mitte dem Finger am nächsten ist (`caveFigAt`).
+- Ida antwortete richtig, der Test tippte nur schneller als ein Mensch (in den ersten 0,4 s nach dem Öffnen nimmt ihr Fenster keine Tipps an). Der Test wartet jetzt kurz.
+- Dabei gefunden: Schickte man Ida etwas, während sie noch nachdachte, war der Satz weg. Jetzt bleibt er im Feld stehen.
+
+## 27 Dec 2026: Andere in ein Küken verwandeln (live)
+- Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
+- Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
+- Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
+- Sisi, kurz nach dem Livegehen: "nur für 10 Sekunden ein Küken und dann wieder normale figur". Jetzt 10 statt 30 Sekunden (`CHK_MS`).
+
+## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
+- Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".
+- Im Original nachgemessen: der Vogel schafft gut eine Zahl am Turm, unsere Ente schaffte mehr als anderthalb. Jetzt klettert sie höchstens 38 statt 48 (`DV_REACH`), und man fliegt weit über ihre Reichweite hinaus (`dvPeak`): oben am höchsten Punkt werfen ist zu hoch, man muss den Moment treffen.
+- Jede Landung auf dem Trampolin klingt nach Federn (`Sfx.boing`), selbst erzeugt, bei hohen Sprüngen tiefer und länger.
+- Annahme: wie im Original braucht man ungefähr neun gut gesetzte Pfeile von zwölf.
+
+## 26 Dec 2026: Überall gleich laufen und springen (live)
+- Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
+- Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.
+- Annahmen: Im Wald bleibt man auf Brücke und Weg, Anschleichen und Finger-ruhen-lassen bleiben Laufen; auf Mochi und dem Traktor ändert sich nichts.
+
+## 26 Dec 2026, nachts: Der Briefkasten sieht nach Post aus
+- Sisi: "Ideen wie man Mailbox schöner machen kann", "Zeig Vorschau", dann "Ja, mit Reply und Herz".
+- Statt der Karte geht der Briefkasten selbst groß auf: Umschläge mit dem Gesicht vom Absender als Briefmarke, neue mit rotem Herzsiegel. Ein Tipp bricht das Siegel, der Brief gleitet heraus. Darunter Reply und Love, Report hinter drei Punkten (`10-mail.js`).
+- Entschieden (Sisi): im eigenen Briefkasten darf man wieder antworten (war seit 16. Dez raus).
+- Annahmen: ein Herz pro Brief, es kommt beim Freund als kleiner Brief an und zählt nicht für Freundschaftsherzen; gelesene Briefe öffnen ohne Bewegung; Farben des Kastens folgen dem Gartenstil.
 
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".

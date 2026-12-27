@@ -243,7 +243,12 @@ function furCoat(r,back,o,O,top,sk){
 }
 const CHEER_ARM=['.OO....','OaaO...','OaaO...','OaaO...','OadO...','.OadO..','.OadO..','.OadO..','..OadO.','..OadO.','..OadO.','...Oaaa','...Oaad','....OOO'];
 function drawAvatar(ctx,fx,fy,look,o){
+  if(o.pk!==undefined&&!o.raw&&scene!=='garden'){   /* a jump in any other place (10-leap.js): the shadow stays on the floor; landing squashes a little */
+    const up=jumpUp(o.pk),sq=o.pk==='me'&&av.land>0?av.land/.14:0;
+    if(up){if(o.shadow!==false){ctx.fillStyle='rgba(29,26,34,.22)';const w=up>16?6:8,X0=Math.round(fx)-w/2,Y0=Math.round(fy);ctx.fillRect(X0+1,Y0-1,w-2,1);ctx.fillRect(X0,Y0,w,1);ctx.fillRect(X0+1,Y0+1,w-2,1);}fy-=up;o=Object.assign({},o,{shadow:false,run:false,frame:1});}
+    else if(sq){ctx.save();ctx.translate(fx,fy);ctx.scale(1+sq*.22,1-sq*.22);ctx.translate(-fx,-fy);potAvatar(ctx,fx,fy,look,o);ctx.restore();return;}}
   if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);   // a walking avatar that may be under a magic potion (10-potion.js)
+  if(look.chick)return chkDraw(ctx,fx,fy,o);   /* turned into a chick (10-chick.js) */
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
@@ -726,7 +731,7 @@ function drawPoolIce(t){
 function drawSwimmer(x,y,look,o){
   const wl=Math.round(y-9+Math.sin(o.t*3)*0.6);
   g.save();g.beginPath();g.rect(x-20,wl-40,40,40);g.clip();
-  drawAvatar(g,x,y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();
+  drawAvatar(g,x,look.chick?wl+6:y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();   /* a chick floats */
   const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fdcfa');ell(Math.round(x),wl,7,1,'#3f9ad8');
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
