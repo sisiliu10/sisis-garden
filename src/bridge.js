@@ -190,7 +190,7 @@
     } catch (e) {}
   }
   if (!SOLO) {
-    if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
+    if (!/access_token|error_description/.test(location.hash) && !/token_hash=/.test(location.search)) checkVersion(true);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
     setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
   }
@@ -1529,6 +1529,21 @@
   if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
   sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+  /* the link in the login email (Sisi, 27 Dec 2026: in the app it opened the browser): the Supabase template points at
+     this site with ?token_hash=...&type=email|signup; the iOS app opens such links itself (Universal Link,
+     .well-known/apple-app-site-association), and the page signs in here without a code */
+  const linkQ = new URLSearchParams(location.search), linkHash = linkQ.get('token_hash');
+  if (linkHash && /^[\w-]{8,200}$/.test(linkHash)) {
+    const t0 = linkQ.get('type') === 'signup' ? 'signup' : 'email';
+    linkQ.delete('token_hash'); linkQ.delete('type');
+    try { history.replaceState(null, '', location.pathname + (linkQ.toString() ? '?' + linkQ : '') + location.hash); } catch (e) {}
+    (async () => {
+      let { error } = await sb.auth.verifyOtp({ token_hash: linkHash, type: t0 });
+      if (error) { const r2 = await sb.auth.verifyOtp({ token_hash: linkHash, type: t0 === 'email' ? 'signup' : 'email' }); error = r2.error; }
+      if (error) { const { data } = await sb.auth.getSession(); if (data && data.session) return; const pe = getPending(); if (pe) askCode(pe, ['That link has expired.', 'Use the latest code.']); else showGate(['That link has expired.', 'Ask for a new code.'], true); }
+      else clearPending();
+    })();
+  } else
   sb.auth.getSession().then(({ data }) => {
     const s = data && data.session;
     if (s && forApp(s)) handOver(s);

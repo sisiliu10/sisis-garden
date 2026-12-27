@@ -45,7 +45,7 @@ function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.
   if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
 // the old plant art draws each one: as a plant object with a made-up progress (a grown one as big as a well-kept project was)
 const flObj=(q,i)=>{const p=flProg(q);return {id:'fl'+i,slot:i,kind:q.k,progress:p>=1?80:Math.round(p*64),pos:{x:q.x,y:q.y},w:100,t:Date.now(),one:flSmall(q.k)};};
-const flName=k=>({bell:'Bluebells',fern:'Fern',glow:'Moon mushrooms'})[k]||FS_NAME[k]||KIND_LABEL[k]||k;
+const flName=k=>({fern:'Fern'})[k]||FS_NAME[k]||KIND_LABEL[k]||k;
 const flHave=(f,m)=>!f.wild||(m.s[f.k]||0)>0;
 
 /* ---- where a new plant goes: any open grass from the cottage down to the farm, nearest to where you point ----

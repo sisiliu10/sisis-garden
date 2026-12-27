@@ -2793,7 +2793,22 @@ def game_center(pw, chk, device):
     finally:
         c.close()
 
+
+def login_link(pw, chk, device):
+    """The login email's link (Sisi, 27 Dec 2026: in the app it opened the browser): ?token_hash= signs in on the page."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=out&token_hash=th-bad-999&type=email")
+        chk("an old link says it has expired", wait_text_fn(pg, lambda: "link has expired" in pg.locator("#gMsg").inner_text().lower(), 8000))
+        chk("the link's token leaves the address bar", "token_hash" not in pg.url, pg.url)
+        pg.goto(BASE + "?u=out&token_hash=th-good-123&type=email")
+        chk("a fresh link signs in without a code", wait_text_fn(pg, lambda: pg.evaluate("()=>(window.__vo||[]).some(o=>o.token_hash==='th-good-123')") and not pg.locator("#gate").is_visible(), 8000))
+        chk("the address bar is clean again", "token_hash" not in pg.url and "u=out" in pg.url, pg.url)
+    finally:
+        c.close()
+
 JOURNEYS = [
+    ("P login link", login_link, PHONE),
     ("P game center", game_center, PHONE),
     ("P push notes", push_notes, PHONE),
     ("D first visit", first_visit, DESKTOP),
