@@ -1805,6 +1805,7 @@ def cafe(pw, chk, device):
         chk("she greets a regular as one, by name (from the server, in your own row)", wait_text_fn(pg, lambda: "Tessa" in greet() and any(w in greet().lower() for w in ("usual flat white", "regular", "wondering")), 4000), greet())
         chk("the little heart says Regular", "Regular" in pg.locator("#idaFr").inner_text(), pg.locator("#idaFr").inner_text())
         inp = pg.locator("#idaIn")
+        pg.wait_for_timeout(500)   # for 0.4 s after opening the panel ignores taps, so the tap that opened it can't land on it; no person types that fast
         inp.fill("show me markup")
         if c.mobile: c.press(pg.locator("#idaGo"))
         else: inp.press("Enter")
@@ -1819,6 +1820,13 @@ def cafe(pw, chk, device):
         chk("you type a line and send it: Ida answers", wait_text_fn(pg, lambda: "You said: An oat latte please" in pg.locator("#idaLog").inner_text(), 6000), pg.locator("#idaLog").inner_text()[-200:])
         b = last() or {}
         chk("your line goes with this visit's talk so far", b.get("line") == "An oat latte please" and b.get("hello") is False and len(b.get("hist") or []) >= 1, str(b)[:300])
+        # Enter while she is still thinking: the next line waits in the field, it is not lost (27 Dec 2026)
+        pg.evaluate("()=>{window.__aiDelay=1200;}")
+        inp.fill("First one"); inp.press("Enter"); inp.fill("Second one"); inp.press("Enter")
+        chk("a line sent while Ida thinks stays in the field", C()["busy"] and inp.input_value() == "Second one", str([C()["busy"], inp.input_value()]))
+        wait_text_fn(pg, lambda: "You said: First one" in pg.locator("#idaLog").inner_text(), 6000)
+        pg.evaluate("()=>{window.__aiDelay=0;}"); inp.press("Enter")
+        chk("and goes to her once she has answered", wait_text_fn(pg, lambda: "You said: Second one" in pg.locator("#idaLog").inner_text(), 6000))
         # talking instead of typing (Sisi, 13 Dec 2026): a stand-in for the browser's speech recognition hears a line
         pg.evaluate("""()=>{window.__fakeHeard='Hello Ida, how are you';}""")
         pg.wait_for_timeout(900)
@@ -3706,9 +3714,13 @@ def cave(pw, chk, device):
         chk("three of them live in the forest", sorted(f["k"] for f in fam) == ["arn", "bela", "kiko"], str(fam))
         bad = [b for b in pg.evaluate("()=>window.__caveOpen()") if b[1:] not in ([100, 166], [140, 168], [120, 178])]   # the seats on the logs (sleeping spots are checked too)
         chk("their stops are on open ground, not in trees or the stream", bad == [], str(bad))
-        k = fam[2]["k"]
-        c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
-        chk("tap one: they say something", wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 3000))
+        # over a whole town day they cross each other's way: a tap on one always reaches that one, also behind another (27 Dec 2026)
+        miss = pg.evaluate("()=>{const out=[];for(let h=5.1;h<20.9;h+=.01){window.__townAt(h);if(!window.__caveHits())out.push(+h.toFixed(2));}window.__townAt(10);return out;}")
+        chk("where two overlap, a tap reaches the one you tapped", miss == [], str(miss[:10]))
+        def said(k):
+            c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
+            return wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 2000)
+        chk("tap one: they say something", any(said(f["k"]) for f in fam))   # a resident or an elf may stand right in front of one of them
         # the hunt's catch goes to their fire (21 Dec 2026): tap one with meat in the bag, walk over, they take it and pay
         pg.evaluate("()=>window.__caveMeat(1,1)"); pg.evaluate("()=>window.__caveVisit(92,212)"); pg.wait_for_timeout(500)
         coins = pg.evaluate("()=>window.__veg_state().coins")

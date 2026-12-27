@@ -1,4 +1,4 @@
-/*b343969058*/
+/*4b52de55b0*/
 
 
 
@@ -1160,7 +1160,8 @@ r.onend=()=>{idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute
 const v=idaHeard.trim();idaHeard='';if(v){idaIn.value='';idaSend(v,false);}};
 try{r.start();}catch(e){idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute('aria-pressed','false');}}
 window.__idaListen=()=>{idaListen();return !!idaRec;};
-idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();const v=idaIn.value;idaIn.value='';idaSend(v,false);};
+idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();if(idaBusy)return;
+const v=idaIn.value;idaIn.value='';idaSend(v,false);};
 idaIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeIda();}});
 idaP.addEventListener('keydown',e=>{if(e.key==='Escape'&&idaP.dataset.view!=='talk'){e.preventDefault();idaView('talk');}});
 

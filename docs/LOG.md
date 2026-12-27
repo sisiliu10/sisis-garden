@@ -11,6 +11,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Die Sticker-Karte hat zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
 - Annahmen: 15 Münzen für den Sieg (im Original 50), höchstens dreimal am Tag; 12 Sekunden zum Wählen, dann nimmt das Spiel irgendeine Hand; nur im Garten, auch mit Fremden.
 
+## 27 Dec 2026: Neandertaler und Ida hören besser hin
+- Zwei Tests schlugen fehl ("cave", "cafe"). Neandertaler: Lief einer hinter dem anderen vorbei, antwortete der vordere, auch wenn man den hinteren antippte. Jetzt antwortet der, dessen Mitte dem Finger am nächsten ist (`caveFigAt`).
+- Ida antwortete richtig, der Test tippte nur schneller als ein Mensch (in den ersten 0,4 s nach dem Öffnen nimmt ihr Fenster keine Tipps an). Der Test wartet jetzt kurz.
+- Dabei gefunden: Schickte man Ida etwas, während sie noch nachdachte, war der Satz weg. Jetzt bleibt er im Feld stehen.
+
 ## 27 Dec 2026: Andere in ein Küken verwandeln (live)
 - Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
 - Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
