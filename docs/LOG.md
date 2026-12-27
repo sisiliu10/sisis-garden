@@ -4,9 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026, night: furniture directly by drag and drop
-- Sisi: "Will dass man Möbel im cottage direkt mit drag & drop verschieben kann". Pressing on a piece and pulling moves it without opening the paint roller first: white rim, dashed place, Store box for bought things. A tap still uses it.
-- Decided: colours and turning stay behind the paint roller; on low screens a swipe on the big rug still scrolls (the rug moves there with the roller open).
+## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
+- Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
+- Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
+- Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
+- Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
 
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.

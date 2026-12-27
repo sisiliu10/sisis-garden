@@ -1,4 +1,4 @@
-/*e893c35ea0*/
+/*8c4c5fd226*/
 
 
 
@@ -35,7 +35,7 @@ const was=av.target;av.target={x,y,onArrive:cb,w:1};jumpCheck();if(av.hop)return
 
 const jumpSits=()=>scene==='house'&&(napping||deskSit||tLie||inBooth||cSeat!==null||kSeat!==null||aSeat!==null)||scene==='garden'&&comeBusy();
 function jumpKey(){if(!jumpOk()||jumpSits())return;
-const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=scene==='house'&&hroom===0?rmKeys(dx,dy):[dx,dy],l=Math.hypot(...u)||1;
+const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=[dx,dy],l=Math.hypot(...u)||1;
 let x=av.x,y=av.y;if(dx||dy)for(const r of [32,24,16,8]){const a=av.x+u[0]/l*r,b=av.y+u[1]/l*r;if(!blocked(a,b)&&!(scene==='garden'&&isWater(a,b))){x=a;y=b;break;}}
 startHop(x,y,{go:1,leap:true,h:14,d:.36});}
 
