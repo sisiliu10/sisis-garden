@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Das Schaf neu gezeichnet (live)
+- Sisi: "Schaf redesign", ihre Wahl aus drei Entwürfen: das Wolkenschaf. Helles Gesicht, Hängeohren, Locken am Rand, zwei dunkle Hufe, gleicher Stil wie Huhn und Hase. Vorher braunes Gesicht mit runden Ohren.
+- Nicht gewählt: dunkles Gesicht, Wollknäuel mit Blume.
 ## 27 Dec 2026, iOS app: notifications and Game Center (for 1.0.2)
 - Built: Sisi's "ja pls enable" and "Ja mach das". Plugins `GardenPush` and `GameCenter` in `CapacitorView.swift` (no npm package),
   `12-push.js` (question at the first sowing or letter, local note for ripe crops, letter push through agents 'push-letter' and APNs),
