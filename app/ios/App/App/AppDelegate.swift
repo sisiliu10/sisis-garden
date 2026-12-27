@@ -16,6 +16,15 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         return configuration
     }
 
+    /* notifications: the device token goes to the page (GardenPushPlugin in CapacitorView.swift) */
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        GardenPushPlugin.got(deviceToken.map { String(format: "%02x", $0) }.joined(), nil)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        GardenPushPlugin.got(nil, error.localizedDescription)
+    }
+
     func application(
         _ application: UIApplication,
         supportedInterfaceOrientationsFor window: UIWindow?

@@ -17,6 +17,7 @@ function gGo(tx,ty,cb){
     if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
     gGo1(tx,ty,cb);}finally{rigPlan=null;}}
 function gGo1(tx,ty,cb){
+  if(jumpWay(tx,ty,cb))return;
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
@@ -212,14 +213,14 @@ function whimItems(t,night){
   const L=[];
   if(hereOwns('tree'))L.push({y:TREE.y,d:()=>drawTreehouse(t,night)});
   L.push(...wdGateList(t,night));   // the forest edge on the right
-  if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,me().look,{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
+  if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,meLook(),{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
   if(hereOwns('scope'))L.push({y:SCOPE.y,d:()=>drawScope(SCOPE.x,SCOPE.y,t,night)});
   if(hereOwns('ice'))L.push({y:ICE.y,d:()=>drawIceCart(ICE.x,ICE.y,t,night)});
   if(hereOwns('ham')){
     L.push({y:HAM.y-.5,d:()=>{drawHamPosts();drawHamFabric(t,false);}});
     const lie=(look,blink)=>L.push({y:HAM.y,d:()=>{drawLying(X,HAM_MID,hamY(HAM_MID,t)-14,look,blink,t);drawHamFabric(t,true);
       hamZ.forEach(z=>{const k=Math.min(1,z.a/1.7),zx=Math.round(z.x),zy=Math.round(z.y);RD(zx,zy,3,1,'#ffffff',k);RD(zx+1,zy+1,1,1,'#ffffff',k);RD(zx,zy+2,3,1,'#ffffff',k);});}});
-    if(hamOn)lie(me().look,hamT>6||(t%4)<.12);
+    if(hamOn)lie(meLook(),hamT>6||(t%4)<.12);
     else{const p=livePeers().find(p=>p.scene==='garden'&&p.hm);if(p)lie(p.look,true);}
   }
   // ice creams in hands (mine follows the arm swing like the bubble blaster)

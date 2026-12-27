@@ -182,7 +182,7 @@ function wdGo(tx,ty,cb,walk){
   const clear=(ax,ay,bx,by,f)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!f(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
   // long walks become a run (the forest is big); walking up to an animal never does, it would hear you
   const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=walk==='run'||!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>150);wdMark=walk?null:{x:lx,y:ly};
-    const step=k=>{const [x,y]=pts[k];av.run=rn;av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};step(0);};
+    const step=k=>{const [x,y]=pts[k];av.run=rn;av.target={x,y,wk:!!walk,onArrive:k===pts.length-1?cb:()=>step(k+1)};};step(0);};   /* wk: this way is walked, never jumped (jumpCheck) */
   if(clear(av.x,av.y,tx,ty,(x,y)=>!blk(x,y))){go([[tx,ty]]);return;}
   const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false,end=ti+tj*nx,best=1e9;
   for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx,far=Math.hypot(i-ti,j-tj);if(far<best){best=far;end=c;}
@@ -327,12 +327,12 @@ function forestPointer(lx,ly){
   const sg=WD_SIGNS.find(o=>Math.abs(lx-o.x)<14&&ly>o.y-25&&ly<o.y+6);if(sg){av.run=true;wdGo(...wdNear(...sg.to));return;}   // a sign takes you where it points
   wdGo(...wdNear(lx,ly));
 }
-// E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach
-function forestAct(){
+// E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach; space with none near: a jump
+function forestAct(space){
   if(wdSw)return;
   if(houseNear&&houseNear.act){houseNear.act();return;}
   const a=wdAnimals.filter(q=>!q.gone).sort((p,q)=>Math.hypot(p.x-av.x,p.y-av.y)-Math.hypot(q.x-av.x,q.y-av.y))[0];
-  if(a)wdAim(a);
+  if(a&&(!space||Math.hypot(a.x-av.x,a.y-av.y)<110))wdAim(a);else if(space)jumpKey();
 }
 function forestUpdate(dt,t){
   wdSteerTick(dt);
@@ -846,11 +846,11 @@ function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=n
   const x=Math.round(wdMark.x),y=Math.round(wdMark.y),k=3+(Math.floor(t*4)%2);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const cx=x+a*(k+2),cy=y+b*k;R(a<0?cx:cx-1,cy,2,1,'#fff6e0');R(cx,b<0?cy:cy-1,1,2,'#fff6e0');});}
 // behind a crown you stay visible: your outline and every second pixel of you, only where leaves or trunks cover you
 let wdOutA=null,wdOutB=null,wdOutC=null,wdOutM=null;
-function wdOutline(o,ride){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
+function wdOutline(o,ride){if(av.kh>0||wdSw||av.hop)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
   const T=w.T.filter(q=>q.y>av.y&&q.k!=='stump'&&q.y-WD_KIND[q.k].up(q.h)-6<ay&&Math.abs(q.x-ax)<WD_KIND[q.k].hw(q.h)+16);if(!T.length&&ay<WD_H-90)return;
   if(!wdOutA)[wdOutA,wdOutB,wdOutC]=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=CW0;c.height=CH0;return c.getContext('2d');});
   const [A,B,C]=[wdOutA,wdOutB,wdOutC],clr=c=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW0,CH0);};[A,B,C].forEach(clr);
-  A.setTransform(1,0,0,1,-ox,-oy);if(ride){const k=X;X=A;try{rdMe(o.t);}finally{X=k;}}else drawAvatar(A,ax,ay,me().look,Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
+  A.setTransform(1,0,0,1,-ox,-oy);if(ride){const k=X;X=A;try{rdMe(o.t);}finally{X=k;}}else drawAvatar(A,ax,ay,meLook(),Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>B.drawImage(A.canvas,a,b));B.globalCompositeOperation='source-in';B.fillStyle='#fff6e0';B.fillRect(0,0,CW0,CH0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,0,0);
   if(!wdOutM){wdOutM=document.createElement('canvas');wdOutM.width=CW0;wdOutM.height=CH0;const m=wdOutM.getContext('2d');for(let y=0;y<CH0;y++)for(let x=y&1;x<CW0;x+=2)m.fillRect(x,y,1,1);}
   A.globalCompositeOperation='destination-in';A.drawImage(wdOutM,0,0);B.globalCompositeOperation='source-over';B.drawImage(A.canvas,0,0);   // every second pixel of you between the leaves
@@ -886,11 +886,11 @@ function renderForest(t){
     R(Math.round(ex)-1,Math.round(ey),3,2,sh('#3f5a22'));R(Math.round(ex),Math.round(ey)+2,1,2,sh('#3f5a22'));}});
   if(av.kh>0||held)list.push({y:WD_VG,d:()=>{X.globalAlpha=.25;ell(Math.round(av.x),Math.round(av.y),5,1,'#13240f');X.globalAlpha=1;
     if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
-    drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
+    drawAvatar(g,av.x,av.y-av.kh,meLook(),{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     outO={pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn};
     if(riding)list.push({y:av.y,d:()=>rdMe(t)});   /* on Mochi's back (10-ride.js) */
-    else list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,outO)});}
+    else list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),meLook(),outO)});}
   inF.forEach(p=>{
     if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
     if(p.rm)list.push({y:p.rm[1],d:()=>drawAlpaca(p.rm[0],p.rm[1],p.rm[2],0,t)});

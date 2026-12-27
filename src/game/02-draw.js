@@ -243,7 +243,12 @@ function furCoat(r,back,o,O,top,sk){
 }
 const CHEER_ARM=['.OO....','OaaO...','OaaO...','OaaO...','OadO...','.OadO..','.OadO..','.OadO..','..OadO.','..OadO.','..OadO.','...Oaaa','...Oaad','....OOO'];
 function drawAvatar(ctx,fx,fy,look,o){
+  if(o.pk!==undefined&&!o.raw&&scene!=='garden'){   /* a jump in any other place (10-leap.js): the shadow stays on the floor; landing squashes a little */
+    const up=jumpUp(o.pk),sq=o.pk==='me'&&av.land>0?av.land/.14:0;
+    if(up){if(o.shadow!==false){ctx.fillStyle='rgba(29,26,34,.22)';const w=up>16?6:8,X0=Math.round(fx)-w/2,Y0=Math.round(fy);ctx.fillRect(X0+1,Y0-1,w-2,1);ctx.fillRect(X0,Y0,w,1);ctx.fillRect(X0+1,Y0+1,w-2,1);}fy-=up;o=Object.assign({},o,{shadow:false,run:false,frame:1});}
+    else if(sq){ctx.save();ctx.translate(fx,fy);ctx.scale(1+sq*.22,1-sq*.22);ctx.translate(-fx,-fy);potAvatar(ctx,fx,fy,look,o);ctx.restore();return;}}
   if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);   // a walking avatar that may be under a magic potion (10-potion.js)
+  if(look.chick)return chkDraw(ctx,fx,fy,o);   /* turned into a chick (10-chick.js) */
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
@@ -337,6 +342,7 @@ function drawAvatar(ctx,fx,fy,look,o){
 function drawPlantTile(p,t){
   X=pctx; pctx.clearRect(0,0,64,56);
   if(RD_WILD.includes(p.kind)){rdWildTile(p.kind,stageOf(p),p.id==='ic');X=g;return;}   /* wild plants from the forest (10-ride.js) */
+  if(FS_ART[p.kind]){const s=stageOf(p);pctx.drawImage(fsSpr(p.kind,s<2?0:s<4?1:2),22,32);X=g;return;}   /* the little ones (10-flora-small.js) */
   const st=stageOf(p),w=shownWater(p),d=clamp((40-w)/40,0,1);
   const c={L:mix('#4f9e3f','#a3954a',d),LL:mix('#78c65e','#c2b26a',d),LD:mix('#2f6f2c','#76662f',d),
     fl:col=>mix(col,'#a8937c',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};
@@ -725,7 +731,7 @@ function drawPoolIce(t){
 function drawSwimmer(x,y,look,o){
   const wl=Math.round(y-9+Math.sin(o.t*3)*0.6);
   g.save();g.beginPath();g.rect(x-20,wl-40,40,40);g.clip();
-  drawAvatar(g,x,y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();
+  drawAvatar(g,x,look.chick?wl+6:y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();   /* a chick floats */
   const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fdcfa');ell(Math.round(x),wl,7,1,'#3f9ad8');
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }

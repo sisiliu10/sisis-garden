@@ -797,10 +797,11 @@
 
   /* ---------- the plants you sow (11 Dec 2026): kind, place, when sown, the time watering saved, when last watered; your own row,
      public so visitors see your plants ---------- */
-  const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow'];
+  const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow',
+    'daisy', 'clover', 'dandy', 'crocus', 'lily', 'mushy', 'poppy', 'tulips', 'daff', 'forget', 'bluelily', 'succ', 'minirose', 'cactus'];
   const floraDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
-    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 10)
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 40)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(800, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
     const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
     const s = {}; ['bell', 'fern', 'glow'].forEach(k => { const c = n(o.s && o.s[k], 99); if (c) s[k] = c; });   // wild plants from the forest, not sown yet; d: until when the duckling stays
@@ -822,7 +823,7 @@
      the host's game reads those rows, folds what is new into its own flora row and remembers how far it got ---------- */
   const fwDoc = o => {
     o = o && typeof o === 'object' ? o : {};
-    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 10)
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 40)
       .map(q => ({ t: Math.floor(+q.t), b: Math.max(0, Math.min(8 * 3600e3, Math.floor(+q.b || 0))), at: Math.max(0, Math.min(4e12, Math.floor(+q.at || 0))) }));
     return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), p };
   };
@@ -885,7 +886,7 @@
 
   /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
   // the letters from friends you opened, on any device (26 Dec 2026): ids end in a 13-digit time, the newest 120 stay
-  const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glw][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
+  const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glwh][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};
     const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -924,7 +925,8 @@
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
      gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
-    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
+    const hs = (Array.isArray(o.h) ? o.h : []).slice(-10).map(e => ({ y: Math.floor(+(e && e.y) || 0), at: Math.floor(+(e && e.at) || 0) })).filter(e => e.y > 0 && e.y < 4e12 && e.at > 0 && e.at < 4e12);   /* hearts for their letters */
+    return { n: String(o.n || '').slice(0, 14), h: hs, l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
       const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
@@ -935,7 +937,7 @@
       try {
         const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ltr-' + host).limit(200);
         if (error) return [];
-        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && d.l.length ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && (d.l.length || d.h.length) ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
       } catch (e) { return []; }
     },
     async mine(host) {
@@ -945,6 +947,24 @@
     async save(host, o) {
       if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
       try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+  /* ---------- notifications in the iOS app (Sisi, 27 Dec 2026): this phone's device token in the player's private row
+     data/users/<uid>/push (t: at most 3 devices, s: which letter was last announced, kept by the agents function);
+     letter(): ask the agents function to tell the friend's phone (12-push.js) ---------- */
+  window.__push = {
+    async save(token) {
+      if (!uid || !/^[0-9a-f]{32,200}$/.test(String(token || ''))) return false;
+      try {
+        const d = await getDoc('data/users/' + uid + '/push'), o = d.exists ? (d.data() || {}) : {};
+        const t = (Array.isArray(o.t) ? o.t : []).filter(x => typeof x === 'string' && x !== token);
+        if (d.exists && Array.isArray(o.t) && o.t[o.t.length - 1] === token) return true;
+        await setDoc('data/users/' + uid + '/push', { t: t.concat(token).slice(-3), s: (o.s && typeof o.s === 'object') ? o.s : {}, at: Date.now() }); return true;
+      } catch (e) { return false; }
+    },
+    async letter(to) {
+      if (!uid || !to || !/^[\w-]{1,64}$/.test(to)) return null;
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'push-letter', to } }); return error ? null : (data || null); } catch (e) { return null; }
     },
   };
   /* ---------- "Ask for a letter" (Sisi, 25 Dec 2026): when you last asked a friend, only in your own row

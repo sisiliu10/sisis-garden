@@ -1,4 +1,4 @@
-/*6637f62d63*/
+/*be7687f0ba*/
 
 
 
@@ -189,7 +189,7 @@ function rmSolid(u,v,m){m=m||1;return u<4||v<4||u>RM_N-3||v>RM_M-3||rmLay().soli
 function rmBlocked(x,y){const [u,v]=rmUV(x,y);if(v>RM_M-30&&v<RM_M+10&&Math.abs(u-RM_DU)<6)return false;return rmSolid(u,v);}
 
 let rmWay=null;
-function rmGo(x,y,cb){const G=3,n=Math.floor(RM_N/G),m=Math.floor(RM_M/G),free=[],c2=i=>[(i%n)*G+1.5,Math.floor(i/n)*G+1.5],[au,av0]=rmUV(av.x,av.y),[tu,tv]=rmUV(x,y);
+function rmGo(x,y,cb){if(jumpWay(x,y,cb))return;const G=3,n=Math.floor(RM_N/G),m=Math.floor(RM_M/G),free=[],c2=i=>[(i%n)*G+1.5,Math.floor(i/n)*G+1.5],[au,av0]=rmUV(av.x,av.y),[tu,tv]=rmUV(x,y);
 for(let i=0;i<n*m;i++)free[i]=!rmSolid(...c2(i));
 let s=-1,sd=1e9;for(let i=0;i<n*m;i++)if(free[i]){const [u,v]=c2(i),d=(u-au)**2+(v-av0)**2;if(d<sd){sd=d;s=i;}}
 if(s<0){av.target={x,y,onArrive:cb};return;}
@@ -325,7 +325,7 @@ const beast=(k,o,f,h,fn)=>{const w=rmWalk(k,o.x,o.y),d=o[f],[u,v]=rmUV(o.x,o.y);
 const sit=(look,busy)=>{const c=rmChair(rmAt('desk')),r=rmAt('desk')[2],bob=busy&&Math.sin(t*2.2)>.55?1:0,back=rmView.dirOut(...[[0,-1],[-1,0],[0,1],[1,0]][r])[1]<0;
 rmLive(rmBill((c[0]+c[2])/2,(c[1]+c[3])/2,12,40,60,20,59,2,x=>drawAvatar(x,20,63+bob,look,{back,frame:0,shadow:false,blink:!back&&(t%4)<.12,t})));};
 const host=livePeers().find(p=>p.scene==='house'&&!p.hr&&p.dk);
-if(!visiting&&deskSit)sit(me().look,foRunning());else if(host)sit(host.look,!!(host.fo&&host.fo[0]));
+if(!visiting&&deskSit)sit(meLook(),foRunning());else if(host)sit(host.look,!!(host.fo&&host.fo[0]));
 if(!deskSit&&!napping){const rn=av.run&&av.moving,fr=frm({moving:av.moving,x:0},rn);stand('me',av.x,av.y,me().look,{pk:'me',pot:myPot(),frame:fr,blink:(t%4)<.12,t,run:rn},rn&&fr===1?1:0);}
 if(shibaHere()){beast('bowl',BOWL,'',30,drawBowl);beast('dog',shiba,'dir',48,()=>drawShiba(t));}
 if(hasCat())beast('cat',cat,'face',40,()=>drawCat(t));

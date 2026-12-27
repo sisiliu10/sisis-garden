@@ -18,7 +18,8 @@ const KIND_LABEL={tree:'Tree',sunflower:'Sunflower',lantern:'Lantern plant',plum
 const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],[166,276]];
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31],
-  bell:[5,6,6,9,12],fern:[5,6,8,12,16],glow:[5,6,6,9,12]};   /* the last three: wild plants (10-ride.js) */
+  bell:[5,6,6,9,12],fern:[5,6,8,12,16],glow:[5,6,6,9,12],   /* these three: wild plants (10-ride.js) */
+  daisy:[6,6,12,12,21],clover:[6,6,11,11,18],dandy:[6,6,13,13,19],lily:[6,6,13,13,19],mushy:[6,6,6,6,12],poppy:[6,6,11,11,19],tulips:[6,6,10,10,18],daff:[6,6,10,10,19],forget:[6,6,14,14,20],bluelily:[6,6,12,12,21],succ:[6,6,6,6,10],minirose:[6,6,10,10,20],cactus:[6,6,8,8,17]};   /* the little ones (10-flora-small.js) */
 const FOUNT={x:120,y:258};
 const WORLD_H=1010, BED_W=46, BED_H=28;
 /* the garden got more compact (Sisi, 14 Dec 2026 night: "zu weitläufig"): hedge to jetty 116 rows instead of 180, everything
@@ -181,7 +182,7 @@ const neglectDays=p=>(Date.now()-p.t)/DAY;
 const stageOf=p=>{const v=p.progress;return v<10?0:v<25?1:v<45?2:v<65?3:4;};
 // plants grow a little with every bit of progress, so each watering is visible: within a stage they swell, then switch to the next shape
 const STG=[0,10,25,45,65];
-const scaleOf=p=>{if(p.bed)return 1;const v=p.progress;if(v>=65)return 1+(v-65)/35;const st=stageOf(p),a=STG[st],b=STG[st+1];return .9+.25*(v-a)/(b-a);};
+const scaleOf=p=>{if(p.bed||p.one)return 1;const v=p.progress;if(v>=65)return 1+(v-65)/35;const st=stageOf(p),a=STG[st],b=STG[st+1];return .9+.25*(v-a)/(b-a);};
 const weedsOf=p=>{const d=neglectDays(p);return d<5?0:Math.min(9,2+Math.floor((d-5)/1.2));};
 const fliesOf=p=>{const d=neglectDays(p);return d<9?0:Math.min(6,2+Math.floor((d-9)/2));};
 const plantTop=p=>p.bed?12:TOPS[p.kind][stageOf(p)]*scaleOf(p);

@@ -1,4 +1,4 @@
-/*5766fbc6a5*/
+/*8ab61e9c8d*/
 
 
 
@@ -11,14 +11,17 @@ const FLORA=[
 {k:'lantern',ms:2*3600e3,seed:8},{k:'balloon',ms:2*3600e3,seed:10},{k:'lollipop',ms:3*3600e3,seed:12},{k:'bamboo',ms:4*3600e3,seed:10},
 {k:'flytrap',ms:5*3600e3,seed:14},{k:'plum',ms:6*3600e3,seed:15},{k:'cloud',ms:8*3600e3,seed:20},{k:'tree',ms:24*3600e3,seed:25},
 {k:'crystal',ms:12*3600e3,seed:30},{k:'star',ms:24*3600e3,seed:40},
+
+{k:'daisy',ms:5*60e3,seed:1,small:1},{k:'clover',ms:5*60e3,seed:1,small:1},{k:'dandy',ms:10*60e3,seed:2,small:1},{k:'lily',ms:10*60e3,seed:2,small:1},{k:'mushy',ms:15*60e3,seed:2,small:1},{k:'poppy',ms:15*60e3,seed:3,small:1},{k:'tulips',ms:20*60e3,seed:3,small:1},{k:'daff',ms:20*60e3,seed:3,small:1},{k:'forget',ms:30*60e3,seed:3,small:1},{k:'bluelily',ms:30*60e3,seed:4,small:1},{k:'succ',ms:45*60e3,seed:4,small:1},{k:'minirose',ms:3600e3,seed:5,small:1},{k:'cactus',ms:3600e3,seed:5,small:1},
 {k:'bell',ms:3600e3,seed:0,wild:1},{k:'fern',ms:2*3600e3,seed:0,wild:1},{k:'glow',ms:4*3600e3,seed:0,wild:1},
 ];
 const floraBy=k=>FLORA.find(f=>f.k===k);
-const FL_MAX=10,FL_WATER_GAP=30*60e3,FL_GAP=22;
+const flSmall=k=>!!floraBy(k).small,flGapOf=(a,b)=>flSmall(a)?flSmall(b)?11:14:flSmall(b)?14:FL_GAP;
+const FL_MAX=40,FL_WATER_GAP=30*60e3,FL_GAP=22;
 const FL_ZONE={x0:30,x1:210,y0:184,y1:336};
 const flNow=()=>Date.now()+(window.__flSkip||0);
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
-const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
+const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k==='crocus'?q.k='lily':q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
 .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
 const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
 const s={};FLORA.forEach(f=>{const c=f.wild&&n(o.s&&o.s[f.k],99);if(c)s[f.k]=c;});
@@ -41,42 +44,45 @@ const flProg=q=>clamp((flNow()-q.t+q.b)/floraBy(q.k).ms,0,1);
 function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.b))/1000));
 if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
 
-const flObj=(q,i)=>{const p=flProg(q);return {id:'fl'+i,slot:i,kind:q.k,progress:p>=1?80:Math.round(p*64),pos:{x:q.x,y:q.y},w:100,t:Date.now()};};
-const flName=k=>({bell:'Bluebells',fern:'Fern',glow:'Moon mushrooms'})[k]||KIND_LABEL[k]||k;
+const flObj=(q,i)=>{const p=flProg(q);return {id:'fl'+i,slot:i,kind:q.k,progress:p>=1?80:Math.round(p*64),pos:{x:q.x,y:q.y},w:100,t:Date.now(),one:flSmall(q.k)};};
+const flName=k=>({bell:'Bluebells',fern:'Fern',glow:'Moon mushrooms'})[k]||FS_NAME[k]||KIND_LABEL[k]||k;
 const flHave=(f,m)=>!f.wild||(m.s[f.k]||0)>0;
 
 
-function flFree(x,y,m){
+function flFree(x,y,m,k){k=k||'tree';const r=flSmall(k)?3:6;
 if(x<FL_ZONE.x0||x>FL_ZONE.x1||y<FL_ZONE.y0||y>FL_ZONE.y1)return false;
 if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
 if(x>36&&x<96&&y<178)return false;
 if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
 if(ALP_FEED_ON&&Math.abs(x-ALP_BOWL.x)<20&&y>ALP_BOWL.y-14&&y<ALP_BOWL.y+22)return false;
-if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y)||grAt(x,y)>1)return false;
-return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<FL_GAP);}
+if(blocked(x,y)||blocked(x-r,y)||blocked(x+r,y)||isWater(x,y)||grAt(x,y)>1)return false;
+return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<flGapOf(k,q.k));}
 
-function flNear(m,ax,ay){ax=Math.round(clamp(ax,FL_ZONE.x0,FL_ZONE.x1));ay=Math.round(clamp(ay,FL_ZONE.y0,FL_ZONE.y1));if(flFree(ax,ay,m))return [ax,ay];
-let best=null,bd=1e9;for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=2)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=2){const d=Math.hypot(x-ax,y-ay);if(d<bd&&flFree(x,y,m)){bd=d;best=[x,y];}}
+function flNear(m,ax,ay,k){ax=Math.round(clamp(ax,FL_ZONE.x0,FL_ZONE.x1));ay=Math.round(clamp(ay,FL_ZONE.y0,FL_ZONE.y1));if(flFree(ax,ay,m,k))return [ax,ay];
+let best=null,bd=1e9;for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=2)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=2){const d=Math.hypot(x-ax,y-ay);if(d<bd&&flFree(x,y,m,k)){bd=d;best=[x,y];}}
 return best;}
 
 
 
 
 
+
+
 let flPut=null;
-function flPutStart(k){const f=floraBy(k),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||wallet().n<f.seed||!flHave(f,m))return false;
-const far=av.y>FL_ZONE.y1+20,s=flNear(m,far?72:av.x+(av.x<120?24:-24),far?300:av.y);
+function flPutStart(k,at){const f=floraBy(k),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||wallet().n<f.seed||!flHave(f,m))return false;
+const far=av.y>FL_ZONE.y1+20,s=at?flNear(m,at[0],at[1],k):flNear(m,far?72:av.x+(av.x<120?24:-24),far?300:av.y,k);
 if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
-flPut={k,x:s[0],y:s[1]};flDig=null;scrollFling=null;try{Sfx.lift();}catch(e){}buzz('tap');return true;}
+flPut={k,x:s[0],y:s[1],more:!!at};flDig=null;scrollFling=null;try{Sfx.lift();}catch(e){}buzz('tap');return true;}
 function flPutStop(){if(!flPut)return;flPut=null;try{Sfx.tick(.3);}catch(e){}}
 const flPutXY=e=>[e.clientX/S-VX,e.clientY/S+camR-OY];
 const flPutObj=d=>flObj({k:d.k,x:d.x,y:d.y,t:0,b:0,w:0},'put');
 function flPutOn(e){const d=flPut,[x,y]=flPutXY(e);return Math.abs(x-d.x)<16&&y>d.y-plantTop(flPutObj(d))-8&&y<d.y+12;}
-function flPutMove(e){const d=flPut,[x,y]=flPutXY(e),s=flNear(flMine(),x+(d.ox||0),y+(d.oy||0));if(!s)return;
+function flPutMove(e){const d=flPut,[x,y]=flPutXY(e),s=flNear(flMine(),x+(d.ox||0),y+(d.oy||0),d.k);if(!s)return;
 if(Math.hypot(s[0]-(d.lx||d.x),s[1]-(d.ly||d.y))>=10){d.lx=s[0];d.ly=s[1];try{Sfx.tick(.2);}catch(er){}}d.x=s[0];d.y=s[1];}
 
 function flPutDown(e){const d=flPut;if(!d)return false;if(d.go){if(flPutOn(e))return true;flPut=null;return false;}if(!e.isPrimary)return true;
-const [x,y]=flPutXY(e),on=flPutOn(e);d.pid=e.pointerId;d.ox=on?d.x-x:0;d.oy=on?d.y-y:0;
+const [x,y]=flPutXY(e),on=flPutOn(e);
+if(d.more&&!on&&(x<FL_ZONE.x0-16||x>FL_ZONE.x1+16||y<FL_ZONE.y0-24||y>FL_ZONE.y1+12)){flPutStop();return false;}d.pid=e.pointerId;d.ox=on?d.x-x:0;d.oy=on?d.y-y:0;
 if(!on)flPutMove(e);try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 cvs.addEventListener('pointermove',e=>{if(flPut&&!flPut.go&&flPut.pid===e.pointerId)flPutMove(e);});
 ['pointerup','pointercancel'].forEach(n=>cvs.addEventListener(n,e=>{if(flPut&&flPut.pid===e.pointerId)flPut.pid=undefined;}));
@@ -97,13 +103,14 @@ const goal=clamp((FL_ZONE.y0+FL_ZONE.y1)/2+OY-H*.46,0,Math.max(0,TH-H));browseY=
 const flSide=q=>[av.x<q.x?-14:14,av.x<q.x?14:-14].find(a=>!blocked(q.x+a,q.y+1)&&!isWater(q.x+a,q.y+1));
 function flSow(){const d=flPut,m=flMine(),{k,x,y}=d;d.go=true;d.idle=0;tapInView();buzz('drop');
 const side=flSide(d);
-gGo(x+(side||0),y+(side?1:5),()=>{const w=wallet(),f=floraBy(k);if(flPut===d)flPut=null;if(visiting||m.p.length>=FL_MAX||w.n<f.seed||!flHave(f,m)||!flFree(x,y,m))return;if(f.wild)m.s[k]--;else{w.n-=f.seed;saveWallet();}
+gGo(x+(side||0),y+(side?1:5),()=>{const w=wallet(),f=floraBy(k),mine=flPut===d;if(mine)flPut=null;if(visiting||m.p.length>=FL_MAX||w.n<f.seed||!flHave(f,m)||!flFree(x,y,m,k))return;if(f.wild)m.s[k]--;else{w.n-=f.seed;saveWallet();}
 if(side)av.dir=-Math.sign(side);else av.back=true;const q={k,x,y,t:flNow(),b:0,w:0};m.p.push(q);flSave();sqHit('fl'+q.x+','+q.y,-1.2);
 for(let n=0;n<6;n++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
-vgSayAt(x,y-8,flName(k)+', grown in '+vgTime(f.ms));});}
+vgSayAt(x,y-8,flName(k)+', grown in '+vgTime(f.ms));
+if(f.small&&mine)flPutStart(k,[x+13,y]);});}
 
 function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go?0:2+(Math.sin(t*5)>0?1:0);
-return [{y:y-.1,d:()=>{g.globalAlpha=.25;ell(x,y+1,10,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,11,5,'#fffdf7');if(d.go)return;
+return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;
 g.save();g.translate(0,-up);drawPlant(flPutObj(d),t);g.restore();}}];}
 window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
 window.__flPut=()=>flPut&&{k:flPut.k,x:flPut.x,y:flPut.y,go:!!flPut.go};
@@ -116,7 +123,8 @@ for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q
 try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
 vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
 
-function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<flGap())return;
+
+function flWaterRest(skip,near){const m=flMine(),o=m.p[skip];let n=0;m.p.forEach((q,j)=>{if(j===skip||near&&!(o&&flSmall(q.k)&&Math.hypot(q.x-o.x,q.y-o.y)<34)||flProg(q)>=1||flNow()-q.w<flGap())return;
 const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();n++;sqHit('fl'+q.x+','+q.y,.7);
 for(let k=0;k<6;k++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});});
 if(n)flSave();return n;}
@@ -125,10 +133,10 @@ for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.ran
 
 
 function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
-if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);
+if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);
 if(own&&flDig&&flDig.t===q.t){const b=flDigAt();if(b)ACTB.push([b.x,b.y,'dig',t]);}}};}));}
-function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
-function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
+function floraAt(x,y){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if(Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}
+function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{if(flSmall(q.k))return false;const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 
 function flDigAt(){if(!flDig||visiting)return null;if(performance.now()-flDig.at>5000){flDig=null;return null;}
 const i=flMine().p.findIndex(q=>q.t===flDig.t);if(i<0)return null;const q=flMine().p[i];return {i,x:q.x,y:q.y-plantTop(flObj(q,i))-3};}
@@ -141,7 +149,7 @@ vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return
 if(flProg(q)>=1){
 const side=flSide(q);vgSayAt(q.x,q.y-24,flName(q.k));
 gGo(q.x+(side||0),q.y+(side?1:5),()=>{if(side)av.dir=-Math.sign(side);else av.back=true;sqHit('fl'+q.x+','+q.y,.7);flDig={t:q.t,at:performance.now()};});return true;}
-gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);if(toolOwn('can'))flWaterRest(i);});return true;}
+gGo(q.x,q.y+5,()=>{av.back=true;const s=flMine().p[i];flWater(i);if(toolOwn('can'))flWaterRest(i);else if(s&&flSmall(s.k))flWaterRest(i,true);});return true;}
 
 
 
@@ -163,7 +171,7 @@ function fwCan(q){if(!fwFriend())return false;const r=fwMine();return !!r&&!fwTo
 function fwWater(q){const r=fwMine();if(!r)return;
 if(fwToday(r,q)||flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered');return;}
 const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
-r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);hrtAdd(visiting.id,'water');
+r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-FL_MAX);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);hrtAdd(visiting.id,'water');
 sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
 try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
 if(first)earnCoins(FW_COINS,q.x,q.y-18);
@@ -197,9 +205,12 @@ const d=x.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;for(let i=0;i<w*h;i
 const o=document.createElement('canvas');o.width=Math.max(1,x1-x0+1);o.height=Math.max(1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);
 o.style.width=o.width*2+'px';o.style.height=o.height*2+'px';o.setAttribute('aria-hidden','true');return pxCanvas(o);}
 
+
+let flTab='small';
 function openFloraSeeds(){
-if(visiting||!home)return;const m=flMine(),coins=wallet().n,full=m.p.length>=FL_MAX,L=FLORA.filter(f=>flHave(f,m)).sort((a,c)=>(c.wild||0)-(a.wild||0)||a.ms-c.ms||a.seed-c.seed);
-vgSel=[];const box=vgTrayBox('Sow a plant',L.length);box.classList.add('fl');
+if(visiting||!home)return;const m=flMine(),coins=wallet().n,full=m.p.length>=FL_MAX,L=FLORA.filter(f=>flHave(f,m)&&(flTab==='small')===!!(f.small||f.wild)).sort((a,c)=>(c.wild||0)-(a.wild||0)||a.ms-c.ms||a.seed-c.seed);
+vgSel=[];const box=vgTrayBox('Sow a plant',L.length);box.classList.add('fl');box.classList.toggle('sm',flTab==='small');
+const tabs=pgEl('div','fltabs','');[['small','Small'],['big','Big']].forEach(([id,word])=>{const b=pgEl('button',flTab===id?'on':'',word);b.type='button';b.setAttribute('aria-pressed',String(flTab===id));b.onclick=()=>{if(flTab===id)return;flTab=id;try{Sfx.tick(.3);}catch(e){}openFloraSeeds();};tabs.append(b);});box.appendChild(tabs);
 if(full)box.appendChild(pgEl('span','vgfull','The meadow is full'));
 L.forEach(f=>{const b=vgTrayBtn(f.k,flIcon(f.k),f.ms,f.wild?'x'+m.s[f.k]:f.seed,!f.wild);b.disabled=full||coins<f.seed;b.classList.toggle('short',!full&&coins<f.seed);
 b.title=flName(f.k);b.setAttribute('aria-label',flName(f.k)+', '+(f.wild?m.s[f.k]+' from the forest':f.seed+' coins')+', grows in '+vgSeedTime(f.ms));
@@ -207,7 +218,7 @@ b.onclick=()=>{vgClose();flPutStart(f.k);};box.appendChild(b);});
 vgTrayShow([FL_ZONE.y0+20,FL_ZONE.y1]);}
 
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
-window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
+window.__flFreeAt=(x,y,k)=>flFree(x,y,flMine(),k);
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
 
 

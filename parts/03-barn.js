@@ -1,4 +1,4 @@
-/*440c480c39*/
+/*0e4c65d212*/
 
 
 
@@ -137,7 +137,7 @@ else{for(const [a,b2] of [[x+12,y-4],[x+18,y-4],[x+15,y-8]]){R(a,b2,6,5,'#3b2a22
 if(bnHas('saw'))bnDrawTool('saw',x-2,y-22,null);else bnDrawTool('saw',x-2,y-22,'#c99b5c');}
 
 R(RW/2-12,RH-2,24,6,mix('#b8e0a8','#1f5a2e',nt));R(RW/2-14,RH-3,2,7,'#3b2a22');R(RW/2+12,RH-3,2,7,'#3b2a22');
-const myLook=me().look,blink=(t%4)<.12,rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,list=[];
+const myLook=meLook(),blink=(t%4)<.12,rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,list=[];
 list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),myLook,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});
 inB.forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
 list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());

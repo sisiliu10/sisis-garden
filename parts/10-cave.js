@@ -1,4 +1,4 @@
-/*71bab72033*/
+/*5cb800c9dd*/
 
 
 
@@ -164,7 +164,7 @@ caveAll().forEach(st=>L.push({y:st.y+(st.act==='sit'||st.act==='sleep'?1:0),d:()
 function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<17||[[CV_HUT,-24,28],[CV_HUT2,-18,16],[CV_RACK,-16,16],...(smBuilt()?[]:[[CV_TOOLS,-7,8]]),[CV_BONES,-11,14]].some(([o,a,b])=>x>o.x+a&&x<o.x+b&&y>o.y-4&&y<o.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<10&&Math.abs(y-ly+1)<2);}
 
 let caveSays={};
-function caveFigAt(lx,ly){return caveAll().filter(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?18:28)&&ly<=st.y+3).sort((a,b)=>b.y-a.y)[0];}
+function caveFigAt(lx,ly){return caveAll().filter(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?18:28)&&ly<=st.y+3).map(st=>({st,d:Math.hypot(lx-st.x,ly-st.y+(st.F.kid?9:14))})).sort((a,b)=>a.d-b.d).map(q=>q.st)[0];}
 
 
 
@@ -195,6 +195,7 @@ window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)
 window.__caveMeat=(boar,rabbit)=>{const b=wdBag();b.m.boar=boar|0;b.m.rabbit=rabbit|0;wdSave();return b.m;};
 window.__caveRoast=()=>!!(caveRoast&&caveRoast.until>performance.now())&&caveRoast.k;
 window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
+window.__caveHits=()=>caveAll().every(st=>{const h=caveFigAt(st.x,st.y-(st.F.kid?9:14));return !!h&&h.F.k===st.F.k;});
 window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
 window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||92;av.y=y||204;av.target=null;wdCam=null;};
 window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r='';for(let x=8;x<WD_W-8;x+=st){let c=forestBlocked(x,y)?'#':'.';const tr=w.T.some(t=>Math.abs(t.x-x)<st/2+6&&t.y-y>-4&&t.y-y<30);if(c==='.'&&tr)c='t';r+=c;}out.push(r);}return out.join('\n');};

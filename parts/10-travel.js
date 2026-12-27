@@ -1,4 +1,4 @@
-/*129cb12953*/
+/*c31c31e141*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -76,7 +76,7 @@ if(camY<0||camY>max){camY=clamp(camY,0,max);camV=0;}
 
 
 let comeAt=0;
-function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null);}
+function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()&&!(av.hop&&av.hop.go)||tramp||mySeat!==null||wsSeat!==null);}
 function comeBusy(){return !!(travelBusy()||av.hop||av.water>0||knock||climb||hamOn||passOf||fireSeat!==null||pth||vgPull||bigDrag||decoDrag||vbDrag||document.querySelector('.modal.show'));}
 function outOfView(){const sy=av.y+OY-camY;return sy<H*.1||sy>H*.94;}
 

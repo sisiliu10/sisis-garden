@@ -61,8 +61,7 @@ such in the app. Account deletion: Help, Delete account."
 
 ## Review risks and what we did
 - 4.2 Minimum functionality / "just a website": it's a full game, not a web page; native haptics, offline screen, no browser
-  bars. If Apple still says 4.2, the next step is native push notifications ("a plant is thirsty"), which needs an APNs key
-  and a server sender: a new piece, ask Sisi first.
+  bars, notifications (since 1.0.2, below).
 - 4.8 Sign in with Apple: not needed while the app offers only the email code. If Google sign-in comes to the app, Apple
   sign-in has to come too.
 - 5.1.1(v) Account deletion: built (see above).
@@ -74,3 +73,31 @@ such in the app. Account deletion: Help, Delete account."
 - 3.1.1 In-app purchase: coins are play money only, nothing is sold. Stays that way unless Sisi decides otherwise.
 - Not tested in a real iOS web view yet (no Mac in the cloud): the email code itself is plain network calls, so it should
   work; Safari's speech recognition inside apps may not be offered, then the mic button simply stays hidden.
+
+## Notifications (Sisi, 27 Dec 2026: "ja pls enable"; first in 1.0.2, build 7)
+- Native: plugin `GardenPush` in `CapacitorView.swift` (no npm package), token from `AppDelegate`, entitlement
+  `aps-environment` (Xcode turns it into production on export). The App ID needs the Push Notifications capability.
+- Ripe crops: a local note scheduled when the app goes to the background (`12-push.js`), nothing leaves the phone.
+- Letters and pictures from friends: `agents` kind 'push-letter' sends through APNs, only for a fresh letter in the writer's
+  row, to someone who has the writer in `fr` and hasn't blocked them, once per letter. Tokens: `data/users/<uid>/push`.
+- Sisi once: developer.apple.com, Keys, +, "Apple Push Notifications service (APNs)", download the .p8; in Supabase, Edge
+  Functions, Secrets: `APNS_KEY` = the file's whole text, `APNS_KEY_ID` = the key's ID. Then redeploy `agents`.
+  Without them the app still asks and crop notes work; letters just aren't announced.
+
+## Game Center (Sisi, 27 Dec 2026: "Ja mach das"; first in 1.0.2, build 7)
+- Native: plugin `GameCenter` in `CapacitorView.swift`, entitlement `com.apple.developer.game-center`; the App ID needs
+  the Game Center capability and the app version Game Center switched on in App Store Connect.
+- Web: `12-gc.js`. Sign-in at the start, a new arcade best goes to its board (`arcRecord`), "Trophies" in the menu opens
+  Apple's screen. Sent ids are remembered on the device.
+- Leaderboards (classic, high score, best score kept, integer): `garden.lb.bee` Bee Flight, `garden.lb.rain` Rain Catch,
+  `garden.lb.hive` Honey Maze, `garden.lb.crush` Office Crush, `garden.lb.hang` Hangman (words in a row),
+  `garden.lb.quiz` Quiz Show, `garden.lb.level` Garden Level.
+- Achievements (one step each, 10 points, visible before earned):
+  `garden.ach.harvest` First Harvest: Harvest your first crop.
+  `garden.ach.golden` Golden Crop: Harvest a golden crop.
+  `garden.ach.fish` First Catch: Catch a fish at the pond.
+  `garden.ach.letter` Dear Friend: Send a friend a letter or a picture.
+  `garden.ach.heart` Best Friends: Reach five hearts with a friend.
+  `garden.ach.lv5` Green Thumb: Reach garden level 5.
+  `garden.ach.lv10` Garden Keeper: Reach garden level 10.
+  `garden.ach.lv14` Master Gardener: Reach garden level 14.

@@ -1,4 +1,4 @@
-/*3578c39ce7*/
+/*ac8b147aee*/
 
 
 
@@ -36,8 +36,8 @@ p(-4,-16,8,3,'#e8506c');p(-4,-14,8,1,'#ffd23f');p(-4,-13,1,2,'#ffd23f');p(3,-13,
 drawAvatar(X,x-dir,y-9,look,{sit:true,ride:true,shadow:false,blink:false,t});R(x-dir-2,y-13,4,2,'#e8506c');}
 
 function rdMe(t){const digging=rdF&&rdF.k==='sniff'&&rdF.ph==='dig';
-if(digging&&rdMochi()){rdNoseDraw(av.x,av.y,av.dir||1,me().look,t);return;}
-drawRider(av.x,av.y,av.dir||1,me().look,av.moving||digging,t,null,null,rdDuckOn);}
+if(digging&&rdMochi()){rdNoseDraw(av.x,av.y,av.dir||1,meLook(),t);return;}
+drawRider(av.x,av.y,av.dir||1,meLook(),av.moving||digging,t,null,null,rdDuckOn);}
 
 function rdWildTile(k,st,icon){const c=pctx,x=32,y=icon?k==='fern'?42:39:52;
 if(st<2){cR(c,x,y-4-st,1,4+st,'#2f7a3a');cR(c,x-2,y-5-st,2,2,'#4f9e43');cR(c,x+1,y-6-st,2,2,'#7dc46c');return;}

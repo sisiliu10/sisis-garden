@@ -1,4 +1,4 @@
-/*198d04388e*/
+/*f57f596928*/
 
 
 let winC=null,winT=0;
@@ -243,7 +243,12 @@ pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk,top),keep);
 }
 const CHEER_ARM=['.OO....','OaaO...','OaaO...','OaaO...','OadO...','.OadO..','.OadO..','.OadO..','..OadO.','..OadO.','..OadO.','...Oaaa','...Oaad','....OOO'];
 function drawAvatar(ctx,fx,fy,look,o){
+if(o.pk!==undefined&&!o.raw&&scene!=='garden'){
+const up=jumpUp(o.pk),sq=o.pk==='me'&&av.land>0?av.land/.14:0;
+if(up){if(o.shadow!==false){ctx.fillStyle='rgba(29,26,34,.22)';const w=up>16?6:8,X0=Math.round(fx)-w/2,Y0=Math.round(fy);ctx.fillRect(X0+1,Y0-1,w-2,1);ctx.fillRect(X0,Y0,w,1);ctx.fillRect(X0+1,Y0+1,w-2,1);}fy-=up;o=Object.assign({},o,{shadow:false,run:false,frame:1});}
+else if(sq){ctx.save();ctx.translate(fx,fy);ctx.scale(1+sq*.22,1-sq*.22);ctx.translate(-fx,-fy);potAvatar(ctx,fx,fy,look,o);ctx.restore();return;}}
 if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);
+if(look.chick)return chkDraw(ctx,fx,fy,o);
 if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
 const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
 const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
@@ -337,6 +342,7 @@ if(o.pour){r(16,16,2,1,'#52a3b4');r(18,17,1,1,'#52a3b4');}else{r(16,14,1,1,'#52a
 function drawPlantTile(p,t){
 X=pctx; pctx.clearRect(0,0,64,56);
 if(RD_WILD.includes(p.kind)){rdWildTile(p.kind,stageOf(p),p.id==='ic');X=g;return;}
+if(FS_ART[p.kind]){const s=stageOf(p);pctx.drawImage(fsSpr(p.kind,s<2?0:s<4?1:2),22,32);X=g;return;}
 const st=stageOf(p),w=shownWater(p),d=clamp((40-w)/40,0,1);
 const c={L:mix('#4f9e43','#c99b5c',d),LL:mix('#84bc52','#c99b5c',d),LD:mix('#2f7a3a','#8a5a36',d),
 fl:col=>mix(col,'#b5aa93',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};
@@ -725,7 +731,7 @@ R(BOARD.x0+1,BOARD.y-3,BOARD.x1-BOARD.x0-2,1,SNW.b);R(BOARD.x0+3,BOARD.y-3,8,1,S
 function drawSwimmer(x,y,look,o){
 const wl=Math.round(y-9+Math.sin(o.t*3)*0.6);
 g.save();g.beginPath();g.rect(x-20,wl-40,40,40);g.clip();
-drawAvatar(g,x,y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();
+drawAvatar(g,x,look.chick?wl+6:y+2,look,Object.assign({},o,{shadow:false,can:false}));g.restore();
 const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fc4ef');ell(Math.round(x),wl,7,1,'#4b9bd6');
 if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
