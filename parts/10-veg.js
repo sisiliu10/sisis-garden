@@ -1,4 +1,4 @@
-/*31df675ced*/
+/*5ad76b8004*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -900,7 +900,7 @@ window.__vgPull=()=>vgPull?{i:vgPull.i,ph:vgPull.ph,q:vgPullQ.slice()}:null;
 function vgLuck(){const r=Math.random();return r<.03?'gold':r<.11?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
 const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();
-m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();
+m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();gcAch('harvest');if(luck==='gold')gcAch('golden');gcLevel();
 const [cx,cy]=VPLOTS[i],ff=vgFlyFrom;vgFlyFrom=null;if(luck!=='gold')vgFly.push({c:q.c,n:luck==='big'?2:1,x:ff?ff.x:cx,y:ff?ff.y:cy,t:performance.now()+(ff?ff.d:0),d:ff?700:820,h:(ff?18:34)+Math.min(18,Math.abs(VCRATE.x-cx)/3)});sqHit('vg'+i,.8);if(!ff)for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
 
 const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
@@ -962,7 +962,7 @@ const put=(cx2,cy2,c)=>{if(pts){pts.forEach(([a,b])=>R(cx2+a,cy2+b,1,1,c));}else
 [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(fr?Math.max(0,v.ms-20e3):Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')]))}; vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
+if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(fr?Math.max(0,v.ms-20e3):Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')]))}; vgSave();pushAsk();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
 
 
 

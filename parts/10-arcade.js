@@ -1,4 +1,4 @@
-/*62b4ca8f1c*/
+/*5d076b39bb*/
 
 
 
@@ -51,6 +51,7 @@ if(score<=(m.best[k]||0))return false;
 m.best[k]=score;m.at[k]=Date.now();
 try{localStorage.setItem(arcKey(),JSON.stringify(m));}catch(e){}
 if(window.__arcade&&myId)window.__arcade.save(m);
+gcScore(k,score);
 return true;
 }
 

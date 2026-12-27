@@ -51,6 +51,7 @@ function arcRecord(k,score){
   m.best[k]=score;m.at[k]=Date.now();
   try{localStorage.setItem(arcKey(),JSON.stringify(m));}catch(e){}
   if(window.__arcade&&myId)window.__arcade.save(m);
+  gcScore(k,score);   /* Game Center in the iOS app (12-gc.js) */
   return true;
 }
 

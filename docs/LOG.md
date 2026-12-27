@@ -8,6 +8,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
 - Kiss = Lippen, Duel = Schere, Push = Boxhandschuh; Hug, Date, Splash und Chick bleiben, wie sie waren.
 
+## 27 Dec 2026, iOS app: notifications and Game Center (for 1.0.2)
+- Built: Sisi's "ja pls enable" and "Ja mach das". Plugins `GardenPush` and `GameCenter` in `CapacitorView.swift` (no npm package),
+  `12-push.js` (question at the first sowing or letter, local note for ripe crops, letter push through agents 'push-letter' and APNs),
+  `12-gc.js` (sign-in, seven leaderboards, eight achievements, Trophies in the menu). Web unchanged outside the app.
+- Needs: Sisi's APNs key as Supabase secrets (`APNS_KEY`, `APNS_KEY_ID`) and an agents redeploy for letter pushes; leaderboards and
+  achievements created in App Store Connect; build 7 as 1.0.2. Update 1.0.1 (Mochi icon, Game Mode) is waiting for review.
+
 ## 27 Dec 2026: Schere, Stein, Papier (live)
 - Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
 - Sticker "Duel" neben Hug und Kiss. Nimmt der andere an, geht für beide eine Karte auf: Preis, Namen, Zeitbalken, links die eigenen drei Hände, rechts Fragezeichen, in der Mitte zwei Arme in Haut- und Ärmelfarbe. Drei Punkte gewinnen.
