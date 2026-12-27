@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Gärtner-Modus, nichts mehr aus Versehen ausgraben
+- André (Wünsche 10:10 und 10:19): beim Ausgraben von Bäumen kann man dahinter nichts anklicken und gräbt aus Versehen etwas aus; dafür lieber ein Gärtnermodus zum Verschieben und Löschen. Sisi: "Pls fix".
+- "+ Add" -> "Gardener": ziehen verschiebt (jetzt auch Pflanzen), antippen zeigt einen Knopf ("Dig up" oder "Store"), "Undo" für jeden Schritt, "Done" beendet.
+- Sonst hebt oder gräbt ein Tipp nichts mehr aus. Pflanzen, die kein Wasser brauchen, lassen den Tipp durch zu dem, was dahinter steht.
+- Ersetzt Sisis Direkt-Antippen vom 13. Dez. Annahmen: kurz halten und ziehen geht auch ohne Modus weiter (außer bei Pflanzen); Ausgraben gibt keine Münzen zurück, wie bisher.
+
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
 - Dazu eine dreizehnte nach ihrem vierten Bild: die blaue Lilie (`bluelily`), sechs geschwungene Blätter, kräftig blaue Mitte. Annahme: 4 Münzen, 30 Minuten.
