@@ -2,12 +2,12 @@
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 /* tap a friend: a card of stickers, one word each (Sisi, 14 Dec 2026: sticker style everywhere, more to do with friends) */
-const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6',m:'#5a3420',s:'#9f9ca2',p:'#fffdf7',P:'#d9c4a3',c:'#9fc4ef'};
+const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6',m:'#5a3420'};
 const ACT_ART={
   hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
     P(4,4,2,1,'#ff8fa6');P(3,5,1,2,'#ff8fa6');P(11,6,2,2,'#c9384e');P(9,9,2,2,'#c9384e');}],
   kiss:['Kiss',P=>pxGrid(P,['...rrrr.rrrr...','..rllrrrrllrr..','.rlrrrrrrrrrrr.','rrrdddmmmdddrrr','.rrrrrrmrrrrrr.','..rrlllllrrrr..','...rrrrrrrdd...','.....ddddd.....'],0,3,ACT_PAL)],   /* lips after Sisi's picture (27 Dec 2026), so it never looks like Hug */
-  duel:['Rock Paper\nScissors',P=>pxGrid(P,['............ppppppp....w.......w','............ppppppPp...ww.....ww','..wgg.......ppppppPPp...ww...wg.','.wggggg.....pcccccccp....ww.wg..','wwgggggs....ppppppppp.....wwg...','wgggggggs...pcccccccp.....www...','ggggggggs...ppppppppp...bbb.bbb.','gggggggss...pccccpppp..bb.b.b.bb','.ggggsss....ppppppppp..bb.b.b.bb','..sssss.....ppppppppp...bbb.bbb.'],0,3,ACT_PAL),36],   /* the one wide sticker: stone, paper, scissors side by side (10-duel.js) */
+  duel:['Rock Paper Scissors',P=>{const s=me().look&&me().look.skin||'#f7d3b5';pxGrid(P,['.ss.....ss..','.sss...sss..','.sss...sss..','..sss.sss...','..sss.sss...','..sssssss...','.ssssssssss.','.sskkkkkksss','.sssssssskss','.ssskkkkkssd','..ssssssssd.','...sssssdd..','...wwwwww...','...bbbbbb...'],2,1,Object.assign({},ACT_PAL,{s,d:shade(s,-.16),k:shade(s,-.42)}));}],   /* the scissors hand, in your own skin colour (10-duel.js) */
   push:['Push',P=>pxGrid(P,['.....rrrrrr...','...rrrrrrrrr..','..rrllrrrrrrr.','..rllrrrrrrrr.','..rrrrrrrrrrr.','.kkkrrrrrrrrr.','rrrrkrrrrrrrd.','rlrrrkrrrrrrd.','rrrrrkrrrrrdd.','.rrrrrrrrrrd..','..rrrrrrrrdd..','...wwwwwwww...','...bbbbbbbb...','...wwwwwwgg...'],0,1,ACT_PAL)],
   balloon:['Splash',P=>{P(5,3,6,8,'#4fb3e8');P(4,4,8,6,'#4fb3e8');P(6,11,4,1,'#2f7fc0');P(7,12,2,2,'#2f7fc0');P(6,4,2,2,'#bfe9ff');P(10,6,1,4,'#2f7fc0');
     P(1,11,1,2,'#4fb3e8');P(14,10,1,2,'#4fb3e8');}],
@@ -18,7 +18,7 @@ const ACT_ART={
     P(6,2,1,3,'#fffdf7');P(9,1,1,3,'#fffdf7');P(7,4,1,1,'#efe6d4');}],
   pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6e7c8');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
     P(7,6,2,1,'#e6d0a8');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#c9384e');P(5,11,1,2,'#f2c94c');P(10,11,1,2,'#f2c94c');}]};
-['hug','kiss','duel','date','push','balloon','chick','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0].replace('\n',' '));
+['hug','kiss','date','push','balloon','chick','swing','pill','duel'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
   const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
   b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else if(k==='date'){const p=peerById(id);if(p&&p.u)dateAsk(p.u);}else goAct(k,id);});actMenu.appendChild(b);});
 function snowFight(){return scene==='garden'&&gsty().id==='gswinter';}
@@ -31,14 +31,17 @@ function actArt(){
       P(5,3,5,7,'#ffffff');P(3,6,2,3,'#ffffff');P(6,10,4,2,'#cfd6da');
     }:ACT_ART.balloon[1]);
   }
-  actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src){const A=ACT_ART[i.parentNode.dataset.k];i.src=hudSticker(A[1],A[2]);}});}   /* hudSticker lives in 12-polish.js, later in the file */
+  actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.src=hudSticker(ACT_ART[i.parentNode.dataset.k][1]);});}   /* hudSticker lives in 12-polish.js, later in the file */
 // report or block whoever you tapped (quieter than the play buttons)
 {const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
 [['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
+/* equal columns, full rows (Sisi, 27 Dec 2026: "alles besser alignen"): Rock Paper Scissors stands last and takes two places when one would stay empty */
+function actGrid(){const b=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden),d=b.find(x=>x.dataset.k==='duel'),n=b.length,cols=n<5?n:n===7||n===8||n>9?4:3,two=!!d&&(n+1)%cols===0,w=Math.min(76,Math.floor((innerWidth-28)/cols));
+  b.forEach(x=>{x.style.width=(x===d&&two?2:1)*w+'px';});actMenu.style.boxSizing='border-box';actMenu.style.maxWidth='none';actMenu.style.width=Math.max(cols*w,200)+16+'px';}
 function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
-  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='chick'?p.pt==='c':p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});{const n=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden).length;actMenu.style.maxWidth=n>4?Math.ceil(n/2)*68+36+'px':'';}actMenu.classList.add('show');   /* two even rows, nobody alone in the second */
+  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='chick'?p.pt==='c':p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actGrid();actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
