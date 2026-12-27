@@ -949,6 +949,24 @@
       try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- notifications in the iOS app (Sisi, 27 Dec 2026): this phone's device token in the player's private row
+     data/users/<uid>/push (t: at most 3 devices, s: which letter was last announced, kept by the agents function);
+     letter(): ask the agents function to tell the friend's phone (12-push.js) ---------- */
+  window.__push = {
+    async save(token) {
+      if (!uid || !/^[0-9a-f]{32,200}$/.test(String(token || ''))) return false;
+      try {
+        const d = await getDoc('data/users/' + uid + '/push'), o = d.exists ? (d.data() || {}) : {};
+        const t = (Array.isArray(o.t) ? o.t : []).filter(x => typeof x === 'string' && x !== token);
+        if (d.exists && Array.isArray(o.t) && o.t[o.t.length - 1] === token) return true;
+        await setDoc('data/users/' + uid + '/push', { t: t.concat(token).slice(-3), s: (o.s && typeof o.s === 'object') ? o.s : {}, at: Date.now() }); return true;
+      } catch (e) { return false; }
+    },
+    async letter(to) {
+      if (!uid || !to || !/^[\w-]{1,64}$/.test(to)) return null;
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'push-letter', to } }); return error ? null : (data || null); } catch (e) { return null; }
+    },
+  };
   /* ---------- "Ask for a letter" (Sisi, 25 Dec 2026): when you last asked a friend, only in your own row
      gardens/<you>/x/nud-<friend>; the robin in the friend's garden brings it (10-postbird.js) ---------- */
   const nudDoc = o => { o = o && typeof o === 'object' ? o : {}; return { n: String(o.n || '').slice(0, 14), at: Math.max(0, Math.min(4e12, Math.floor(+o.at || 0))) }; };
