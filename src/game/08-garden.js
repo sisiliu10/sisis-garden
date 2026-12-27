@@ -245,14 +245,14 @@ cvs.addEventListener('pointerdown',beginTravelTouch);
 /* the alpaca answers a tap only where it is in front (20 Dec 2026): it grazes in the plant meadow, and a friend or a plant
    standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
 function alpBehindTap(lx,ly){const pt=petHit(lx,ly);if(pt&&pt.y>=alp.y||petGiftAt(lx,ly))return true;const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
-  const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+  const i=floraTapAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
 function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
-  if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
+  if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraTapAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
 window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};   /* the tests: the alpaca stands still here */
 function gardenDown(e){
   if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
-  if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
+  if(arr){if(scene!=='garden'||visiting)gkStop();return;}   /* the gardener mode has its own touches (10-gardener.js) */
   if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* already on the way to the jetty */
     tapBuf={x:e.clientX,y:e.clientY,cam:camR,ry:RY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
@@ -285,13 +285,12 @@ function gardenDown(e){
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(benchTap(lx,ly))return;   /* sit down on a bench, in any garden (10-toys.js) */
-  if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(digTap(lx,ly))return;   /* the shovel's dig spot (03-barn.js) */
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
   if(rdPondTap(lx,ly))return;   /* the duckling on the pond (10-ride.js) */
-  if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
+  if(floraTap(lx,ly))return;   // a thirsty plant you sowed: water it; the others let the tap through
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){goBucket();return;}   /* Rain Catch (10-rain.js) */
