@@ -4,8 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu
+## 27 Dec 2026: Klee mit vier Blättern, Glockenblumen neu (live)
 - Sisi zu den Glockenblumen in der Samenkarte: "sieht komisch aus"; "will ein vierblättrigeres Kleeblatt". Der Klee hat jetzt vier getrennte Herzblätter. Glockenblumen und Mondpilze aus dem Wald sind im Garten im Stil der anderen kleinen gezeichnet, der Farn hat dort einen grünen statt fast schwarzen Rand (im Wald unverändert).
+
+## 27 Dec 2026, login link opens the app (for 1.0.2)
+- André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
+  (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
+  template change in Supabase (docs/APPSTORE.md) and build 7. Journey "login link".
 
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.
