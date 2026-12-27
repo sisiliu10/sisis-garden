@@ -2707,7 +2707,79 @@ def ask_letter(pw, chk, device):
         c.close()
 
 
+
+def push_notes(pw, chk, device):
+    """Notifications in the iOS app (Sisi, 27 Dec 2026): a fake GardenPush plugin stands in for the app's own."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("push")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};"
+        "window.__pn={ask:0,later:[],clear:0};window.Capacitor={isNativePlatform:()=>false,isPluginAvailable:k=>k==='GardenPush',Plugins:{GardenPush:{"
+        "state:()=>Promise.resolve({granted:false,ask:true}),ask:()=>{__pn.ask++;return Promise.resolve({granted:true,token:'ab12'.repeat(16)});},"
+        "later:o=>{__pn.later.push(o);return Promise.resolve();},clear:()=>{__pn.clear++;return Promise.resolve();}}}};" % me)
+    P = lambda: pg.evaluate("()=>window.__pn")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Pia")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__firstSet(9)")
+        chk("nothing is asked just for opening the game", P()["ask"] == 0, str(P()))
+        c.home(); pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
+        c.point(*spot(0)); wait_text_fn(pg, lambda: V()["open"], 6000)
+        c.press(pg.locator("#vegL button[data-k=pumpkin]")); pg.wait_for_timeout(1800)
+        chk("the first sowing asks once for notifications", P()["ask"] == 1, str(P()))
+        chk("the device token is kept in the player's private row", wait_text_fn(pg, lambda: pg.evaluate(
+            "(p)=>{const d=(window.__store||{})[p];return !!(d&&d.data&&(d.data.t||[]).includes('ab12'.repeat(16)));}", "data/users/%s/push" % me), 5000))
+        pg.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));}")
+        pg.wait_for_timeout(300)
+        L = P()["later"]
+        chk("leaving the app leaves one note for the ripe pumpkin", len(L) == 1 and L[0].get("id") == "crop" and L[0].get("body") == "Your pumpkin is ripe!" and L[0].get("in", 0) > 60, str(L))
+        pg.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));}")
+        pg.wait_for_timeout(300)
+        chk("back in the game the note is taken away", P()["clear"] >= 1, str(P()))
+        c.point(*spot(1)); wait_text_fn(pg, lambda: V()["open"], 6000)
+        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(1200)
+        chk("a second sowing doesn't ask again", P()["ask"] == 1, str(P()))
+    finally:
+        c.close()
+
+
+def game_center(pw, chk, device):
+    """Game Center in the iOS app (Sisi, 27 Dec 2026): a fake GameCenter plugin stands in for the app's own."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("gc")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};"
+        "window.__gk={auth:0,score:[],ach:[],show:0};window.Capacitor={isNativePlatform:()=>false,isPluginAvailable:k=>k==='GameCenter',Plugins:{GameCenter:{"
+        "auth:()=>{__gk.auth++;return Promise.resolve({ok:true});},score:o=>{__gk.score.push(o);return Promise.resolve({ok:true});},"
+        "achieve:o=>{__gk.ach.push(o.id);return Promise.resolve({ok:true});},show:()=>{__gk.show++;return Promise.resolve({ok:true});}}}};" % me)
+    G = lambda: pg.evaluate("()=>window.__gk")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Gus")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__firstSet(9)")
+        chk("Game Center signs in once at the start", wait_text_fn(pg, lambda: G()["auth"] == 1, 6000), str(G()))
+        chk("the garden level goes to its board", wait_text_fn(pg, lambda: any(o["id"] == "garden.lb.level" for o in G()["score"]), 4000), str(G()))
+        c.press(pg.locator("#bMenu")); pg.wait_for_timeout(300)
+        chk("the menu has Trophies beside Music and Help", seen(pg.get_by_role("button", name="Trophies")))
+        c.press(pg.get_by_role("button", name="Trophies")); pg.wait_for_timeout(300)
+        chk("Trophies opens Apple's Game Center screen", G()["show"] == 1 and pg.locator("#barM").is_hidden(), str(G()))
+        c.home(); pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
+        c.point(*spot(0)); wait_text_fn(pg, lambda: V()["open"], 6000)
+        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(800)
+        pg.evaluate("()=>{window.__vgSkip=1e8;}"); pg.wait_for_timeout(300)
+        c.point(*spot(0))
+        chk("the first harvest is an achievement", wait_text_fn(pg, lambda: "garden.ach.harvest" in G()["ach"], 6000), str(G()))
+        chk("an achievement is sent only once", G()["ach"].count("garden.ach.harvest") == 1, str(G()))
+    finally:
+        c.close()
+
 JOURNEYS = [
+    ("P game center", game_center, PHONE),
+    ("P push notes", push_notes, PHONE),
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
     ("D visitor read-only", visitor_read_only, DESKTOP),
