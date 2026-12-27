@@ -4,9 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 27 Dec 2026: Schönere Sticker auf der Karte eines Mitspielers
-- Sisi: "bitte schönere icons nehmen", "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss.
-- Alle Sticker neu gezeichnet, größer und schattiert wie die Samen-Sticker: Teddy mit Herz (Hug), Lippen (Kiss), Schere, Blatt und Stein (Duel), Milchshake mit zwei Strohhalmen (Date), Boxhandschuh (Push), Wasserballon (Splash), rundes Küken (Chick), dazu Schneeball, Swing und Ride (`tools/act_stickers.py`).
+## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
+- Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
+- Kiss = Lippen, Duel = Schere, Push = Boxhandschuh; Hug, Date, Splash und Chick bleiben, wie sie waren.
 
 ## 27 Dec 2026: Schere, Stein, Papier (live)
 - Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
@@ -24,6 +24,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "superpower dass man andere spieler in so ein Küken verwandeln kann wie bei panfu einbauen pls". In Panfu war das die Kraft von Level 22: für kurze Zeit ein kleines Küken.
 - Mitspieler antippen, "Chick": ein Fläschchen fliegt hinüber, Puff, und der andere ist 30 Sekunden ein Küken, an jedem Ort. Laufen, chatten, reiten, schwimmen und sitzen gehen weiter, der Name bleibt (`10-chick.js`).
 - Annahmen: kostenlos und ab Level 1, geht mit allen im selben Garten; wer schon ein Küken ist, kann nicht nochmal verwandelt werden; zurückverwandeln (Rache) geht.
+- Sisi, kurz nach dem Livegehen: "nur für 10 Sekunden ein Küken und dann wieder normale figur". Jetzt 10 statt 30 Sekunden (`CHK_MS`).
 
 ## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
 - Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".

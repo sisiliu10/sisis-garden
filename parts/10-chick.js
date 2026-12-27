@@ -1,9 +1,9 @@
-/*2da55a18b8*/
+/*d4d2671670*/
 
 
 
 
-const CHK_MS=30000;
+const CHK_MS=10000;
 const CHK_PAL={O:'#2a2430',y:'#ffd23f',l:'#f6ead2',m:'#f2d16b',d:'#f2a03a',b:'#d9483b',p:'#f4a7b9',w:'#ffffff'};
 
 const CHK_ART={
@@ -42,4 +42,5 @@ if(toMe){chkMe();buzz('double');}else if(toId&&ghosts[toId])ghosts[toId].chk=per
 }
 function chkFlask(x,y){R(x-1,y-5,3,1,'#2a2430');R(x-1,y-4,3,3,'#2a2430');R(x,y-4,1,3,'#eef3f2');R(x-2,y-1,5,1,'#2a2430');R(x-3,y,7,3,'#2a2430');R(x-2,y+3,5,1,'#2a2430');
 R(x-1,y-1,3,1,'#eef3f2');R(x-2,y,5,3,'#ffd23f');R(x-2,y,5,1,'#f6ead2');R(x+1,y+2,2,1,'#f2a03a');}
+function chkSticker(P){CHK_ART.f.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=row[i];if(c!=='.'&&(c!=='O'||(i===4||i===10)&&(j===6||j===7)))P(i,j-1,1,1,CHK_PAL[c]);}});}
 window.__chick=()=>({me:potK()==='c',left:potion&&potion.k==='c'?potion.until-Date.now():0,peers:livePeers().filter(p=>p.pt==='c').map(p=>p.id)});
