@@ -886,7 +886,7 @@
 
   /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
   // the letters from friends you opened, on any device (26 Dec 2026): ids end in a 13-digit time, the newest 120 stay
-  const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glw][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
+  const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glwh][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};
     const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -925,7 +925,8 @@
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
      gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
-    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
+    const hs = (Array.isArray(o.h) ? o.h : []).slice(-10).map(e => ({ y: Math.floor(+(e && e.y) || 0), at: Math.floor(+(e && e.at) || 0) })).filter(e => e.y > 0 && e.y < 4e12 && e.at > 0 && e.at < 4e12);   /* hearts for their letters */
+    return { n: String(o.n || '').slice(0, 14), h: hs, l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
       const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
@@ -936,7 +937,7 @@
       try {
         const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ltr-' + host).limit(200);
         if (error) return [];
-        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && d.l.length ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && (d.l.length || d.h.length) ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
       } catch (e) { return []; }
     },
     async mine(host) {

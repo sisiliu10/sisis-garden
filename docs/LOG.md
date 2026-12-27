@@ -4,10 +4,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026: Überall gleich laufen und springen
+## 26 Dec 2026: Überall gleich laufen und springen (live)
 - Sisi: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch springen können". Bisher sprang man nur auf dem Jahrmarkt, im Garten ging es nur mit Doppeltipp.
 - Jetzt überall dieselbe Regel wie auf dem Jahrmarkt: nah tippen = laufen, weit tippen = ein Sprung dorthin. Doppeltipp springt auch auf kurzem Weg, am Computer hüpft die Leertaste. Freunde sehen die Sprünge an jedem Ort.
 - Annahmen: Im Wald bleibt man auf Brücke und Weg, Anschleichen und Finger-ruhen-lassen bleiben Laufen; auf Mochi und dem Traktor ändert sich nichts.
+
+## 26 Dec 2026, nachts: Der Briefkasten sieht nach Post aus
+- Sisi: "Ideen wie man Mailbox schöner machen kann", "Zeig Vorschau", dann "Ja, mit Reply und Herz".
+- Statt der Karte geht der Briefkasten selbst groß auf: Umschläge mit dem Gesicht vom Absender als Briefmarke, neue mit rotem Herzsiegel. Ein Tipp bricht das Siegel, der Brief gleitet heraus. Darunter Reply und Love, Report hinter drei Punkten (`10-mail.js`).
+- Entschieden (Sisi): im eigenen Briefkasten darf man wieder antworten (war seit 16. Dez raus).
+- Annahmen: ein Herz pro Brief, es kommt beim Freund als kleiner Brief an und zählt nicht für Freundschaftsherzen; gelesene Briefe öffnen ohne Bewegung; Farben des Kastens folgen dem Gartenstil.
 
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".
