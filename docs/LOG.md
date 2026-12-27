@@ -4,12 +4,20 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 26 Dec 2026, nachts: Schere, Stein, Papier
-- Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen".
-- Neuer Sticker "Duel" auf der Karte neben Hug und Kiss. Man läuft hin, der andere nimmt an oder nicht, beide wählen, die Hände schütteln dreimal und gehen auf. Gleichstand = nochmal. Alle im Garten sehen zu.
-- Die Karte hat jetzt zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
-- Von Panfu belegt ist nur das Einladen, Annehmen und Gewinnen einer Runde; ein Bild war nicht zu finden, Aussehen und Ablauf der Hände sind unsere.
-- Annahmen: eine Runde entscheidet, keine Münzen, auch mit Fremden im selben Garten, nur im Garten (wie Hug und Kiss).
+<<<<<<< HEAD
+## 27 Dec 2026: Schere, Stein, Papier
+- Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
+- Sticker "Duel" neben Hug und Kiss. Nimmt der andere an, geht für beide eine Karte auf: Preis, Namen, Zeitbalken, links die eigenen drei Hände, rechts Fragezeichen, in der Mitte zwei Arme in Haut- und Ärmelfarbe. Drei Punkte gewinnen.
+- Die gewählte Hand wird erst verschickt, wenn beide gewählt haben. Der grüne Rahmen sagt nur, dass jemand fertig ist.
+- Die Sticker-Karte hat zwei gleich lange Reihen, wenn mehr als fünf Sticker darauf sind.
+- Annahmen: 15 Münzen für den Sieg (im Original 50), höchstens dreimal am Tag; 12 Sekunden zum Wählen, dann nimmt das Spiel irgendeine Hand; nur im Garten, auch mit Fremden.
+
+## 26 Dec 2026, nachts: Der Briefkasten sieht nach Post aus
+- Sisi: "Ideen wie man Mailbox schöner machen kann", "Zeig Vorschau", dann "Ja, mit Reply und Herz".
+- Statt der Karte geht der Briefkasten selbst groß auf: Umschläge mit dem Gesicht vom Absender als Briefmarke, neue mit rotem Herzsiegel. Ein Tipp bricht das Siegel, der Brief gleitet heraus. Darunter Reply und Love, Report hinter drei Punkten (`10-mail.js`).
+- Entschieden (Sisi): im eigenen Briefkasten darf man wieder antworten (war seit 16. Dez raus).
+- Annahmen: ein Herz pro Brief, es kommt beim Freund als kleiner Brief an und zählt nicht für Freundschaftsherzen; gelesene Briefe öffnen ohne Bewegung; Farben des Kastens folgen dem Gartenstil.
+>>>>>>> origin/main
 
 ## 26 Dec 2026: Mehr Pflanzen und zwölf kleine (live)
 - André (Wunsch 19:38): "Ich will mehr Pflanzen setzen können + mehr auch kleine Pflanzen etc. zur Auswahl". Sisi: "Das letzte pls".

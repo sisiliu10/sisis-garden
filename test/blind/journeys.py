@@ -2211,12 +2211,16 @@ def friend_gift(pw, chk, device):
         chk("tap: it goes in the crate, and only once", pg.evaluate("()=>window.__veg_state().crate.pumpkin") == 1 and not G(pg)["pend"], str(G(pg)))
         pg.wait_for_timeout(1500)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("the mailbox keeps a letter from André", seen(pg.locator("#mailM .mlt", has_text="André")))
+        chk("the mailbox keeps a letter from André", seen(pg.locator("#mailM .mlt .mt", has_text="André")))
     finally:
         c.close()
 
 
 # --- letters to friends (Sisi, 15 Dec 2026: "Freunden Briefe schreiben, die kommen in deren Briefkasten an") ---
+def open_letter(c, loc):
+    # the envelopes lie on each other: tap the strip that shows, with the name
+    b = loc.bounding_box(); c.point(b["x"] + b["width"] / 2, b["y"] + b["height"] - 24)
+
 def friend_letter(pw, chk, device):
     import json
     now = int(time.time() * 1000)
@@ -2260,12 +2264,23 @@ def friend_letter(pw, chk, device):
         chk("home: André's letters are found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2, 6000), str(L(pg)))
         chk("unread post: the envelope floats over the mailbox", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__mailNews()"), 6000))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new", has_text="André")))
-        c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
-        chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
-        chk("no Reply in your own mailbox", pg.locator("#mailM .ltrstk[aria-label=Reply]").count() == 0)
-        c.press(pg.locator("#mailM .mlback", has_text="All letters")); pg.wait_for_timeout(400)
-        c.press(pg.locator("#mailM .mlt", has_text="André").nth(1)); pg.wait_for_timeout(600)
+        chk("own mailbox: only letters to open, nothing to write", pg.locator("#mailM .mlw").count() == 0 and seen(pg.locator("#mailM .mlt.new .mt", has_text="André")))
+        open_letter(c, pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(200)
+        chk("a new letter: the seal breaks, the letter slides out", pg.locator("#mailM .mbstage").count() == 1)
+        chk("the letter reads what he wrote", wait_seen(pg, pg.locator("#mailM .mlv"), 6000) and "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
+        chk("Report waits behind the dots", not seen(pg.locator("#mailM .ltrrep")))
+        c.press(pg.locator("#mailM .mbmore")); chk("a tap on the dots shows Report", seen(pg.locator("#mailM .ltrrep")))
+        c.press(pg.locator("#mailM .mblove")); pg.wait_for_timeout(700)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI) or {}
+        chk("Love: one heart for this letter, only in her own row", [h["y"] for h in row.get("h", [])] == [now - 60000] and not row["l"], str(row)[:200])
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Reply]")); pg.wait_for_timeout(500)
+        chk("Reply opens the writing paper, to André", seen(pg.locator("#ltrTxt")) and "André" in pg.locator("#mailT").inner_text())
+        pg.fill("#ltrTxt", "Yes, at six!"); c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1000)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI) or {}
+        chk("the answer is in her row, the heart stays", row["l"][-1]["t"] == "Yes, at six!" and len(row["h"]) == 1, str(row)[:200])
+        c.press(pg.locator("#mailM .mx")); pg.wait_for_timeout(400)
+        chk("× leads back into the mailbox", seen(pg.locator("#mailM .mltl")))
+        open_letter(c, pg.locator("#mailM .mlt", has_text="André").nth(1)); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
         chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
         zk = "gardens/%s/x/zoo" % SISI
         zrow = lambda: pg.evaluate("(k)=>((window.__store[k]||{}).data)||null", zk)
@@ -2278,15 +2293,18 @@ def friend_letter(pw, chk, device):
     if not zoo: return
     day = time.strftime("%Y-%m-%d"); t0 = now - 5 * 3600000
     for l in zoo["m"]: l["r"] = 1
-    c = ctx({zk: zoo, "gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"g": "picnic", "t": "Sunday?", "at": now - 90000}, {"t": "Come fishing tonight?", "at": now - 60000}]},
+    c = ctx({zk: zoo, "gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "h": [{"y": now - 9000000, "at": now - 40000}], "l": [{"g": "picnic", "t": "Sunday?", "at": now - 90000}, {"t": "Come fishing tonight?", "at": now - 60000}]},
              "gardens/uid-andre/x/fw-%s" % SISI: {"d": day, "n": "André", "p": [{"t": t0, "b": 1000, "at": now - 50000}]}}); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
-        chk("another device: only the watering is new", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2 and pg.evaluate("()=>window.__mailNews()"), 9000))
+        chk("another device: the watering and his heart are new", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 2 and pg.evaluate("()=>window.__mailNews()"), 9000))
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("another device: the read letters stay read", pg.locator("#mailM .mlt").count() >= 3 and pg.locator("#mailM .mlt.new").count() == 1, str(pg.locator("#mailM .mlt.new").count()))
-        c.press(pg.locator("#mailM .mlt.new").first); pg.wait_for_timeout(500)
+        chk("another device: the read letters stay read", pg.locator("#mailM .mlt").count() >= 3 and pg.locator("#mailM .mlt.new").count() == 2, str(pg.locator("#mailM .mlt.new").count()))
+        open_letter(c, pg.locator("#mailM .mlt.new").first); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
+        chk("his heart says so", "loves your letter" in pg.locator("#mailM .mlv").inner_text())
+        c.press(pg.locator("#mailM .mx")); pg.wait_for_timeout(300)
+        open_letter(c, pg.locator("#mailM .mlt.new").first); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
         chk("all read: no envelope over the mailbox", not pg.evaluate("()=>window.__mailNews()"))
         pg.evaluate("([k,t,at])=>{window.__store[k].data.p.push({t:t,b:1000,at:at});}", ["gardens/uid-andre/x/fw-%s" % SISI, t0 + 5000, now + 1000])
         pg.evaluate("()=>window.__fwNow()"); pg.wait_for_timeout(800)
@@ -2451,7 +2469,7 @@ def duel(pw, chk, device, shot=lambda *a: None):
     D = lambda q: q.evaluate("()=>window.__duel()")
     ph = lambda q: (D(q)["me"] or {}).get("ph")
     until = lambda q, f, ms=8000: wait_text_fn(q, f, ms)
-    btn = lambda q, n: q.locator("#duM").get_by_role("button", name=n, exact=True)
+    btn = lambda q, n: q.locator("#duM" if n in ("Play", "Close") else "#duW").get_by_role("button", name=n, exact=True)
     try:
         A.goto(BASE + "?u=" + SISI); A.wait_for_function("()=>window.__duelAsk&&window.__firstSet")
         B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
@@ -2469,13 +2487,22 @@ def duel(pw, chk, device, shot=lambda *a: None):
         chk("both get the three hands", until(A, lambda: btn(A, "Rock").is_visible() and btn(B, "Rock").is_visible()), str([D(A), D(B)])); A.wait_for_timeout(300); shot(A, "play")
         btn(A, "Rock").click(); A.wait_for_timeout(900)
         chk("nobody sees a hand before both have chosen", D(B)["me"]["th"] == -1 and D(B)["n"][0]["vb"] == -1, str(D(B))); shot(B, "waits")
+        chk("he only sees that she is ready, not what she took", B.evaluate("()=>{const p=window.__duelPeer();return p[4]===1&&p[5]===-1;}"))
         btn(B, "Rock").click()
         chk("the same twice: it opens and they choose again", until(A, lambda: (D(A)["me"] or {}).get("r") == 1 and (D(B)["me"] or {}).get("r") == 1), str([D(A), D(B)]))
         chk("the hands are back", until(A, lambda: btn(A, "Paper").is_visible() and btn(B, "Rock").is_visible()))
         btn(B, "Rock").click(); btn(A, "Paper").click()
         chk("both see paper against rock", until(A, lambda: [(D(q)["me"] or {}).get(k) for q, k in ((A, "me"), (A, "th"), (B, "me"), (B, "th"))] == [1, 0, 0, 1]), str([D(A), D(B)]))
         A.wait_for_timeout(700); shot(A, "shake"); A.wait_for_timeout(1000); shot(A, "open"); A.wait_for_timeout(500); shot(B, "end")
-        chk("then it is over for both", until(A, lambda: not D(A)["me"] and not D(B)["me"] and not D(A)["n"] and not D(B)["n"]), str([D(A), D(B)]))
+        chk("one point for her", [(D(A)["me"] or {}).get(k) for k in "ab"] == [1, 0] and [(D(B)["me"] or {}).get(k) for k in "ab"] == [0, 1], str([D(A), D(B)]))
+        for n in (2, 3):
+            chk(f"round for point {n}", until(A, lambda: btn(A, "Scissors").is_enabled() and btn(B, "Paper").is_enabled() and not D(A)["me"]["show"] and not D(B)["me"]["show"]))
+            btn(A, "Scissors").click(); btn(B, "Paper").click()
+            chk(f"point {n}", until(A, lambda: D(A)["me"]["a"] == n and D(B)["me"]["b"] == n), str([D(A), D(B)]))
+        A.wait_for_timeout(600); shot(A, "won"); shot(B, "lost")
+        chk("three points: she has won, on both screens", A.locator(".duprize").inner_text() == "You win!" and B.locator(".duprize").inner_text().endswith("wins!"))
+        chk("then it is over for both", until(A, lambda: not D(A)["me"] and not D(B)["me"] and not D(A)["n"] and not D(B)["n"], 12000), str([D(A), D(B)]))
+        chk("the prize is hers: 15 coins, nothing for him", until(A, lambda: "95" in A.locator("#coins").inner_text()) and "0" == B.locator("#coins").inner_text().strip(), A.locator("#coins").inner_text() + "/" + B.locator("#coins").inner_text())
         chk("and the buttons are back", A.evaluate("()=>!document.body.classList.contains('dueling')"))
         A.evaluate("()=>window.__duelAsk()"); until(B, lambda: btn(B, "Play").is_visible(), 12000); btn(B, "Play").click(); until(A, lambda: ph(A) == "play"); B.close()
         chk("the other one leaves: it ends", until(A, lambda: not D(A)["me"], 12000), str(D(A)))

@@ -1,4 +1,4 @@
-/*f9649af4de*/
+/*04dceacd10*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -509,7 +509,7 @@ r(23,3,6,1,'#8a5a36');r(25,2,2,1,'#dab78c');
 
 
 
-const MX_CLOSE={dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+const MX_CLOSE={mailM:()=>mailBack(),dvM:()=>dvClose(),coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
 wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 
 const MX_NOTAP=new Set(['dvM','arcM','coM','quizM','c4M','creator','eggM']);
