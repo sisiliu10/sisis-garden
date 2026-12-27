@@ -3,7 +3,7 @@
    flask at them, a puff, and for CHK_MS they are a small yellow chick, wherever they go. They keep walking, chatting, riding; the name stays.
    It is one more magic potion (10-potion.js), letter 'c', only that somebody else gives it to you: the one who is hit takes it on themselves
    and everyone sees it from presence `pt`. Seats, Mochi, the tractor and the water draw a plain look, so the look carries `chick` there. */
-const CHK_MS=30000;
+const CHK_MS=10000;
 const CHK_PAL={O:'#2a2430',y:'#ffd23f',l:'#f6ead2',m:'#f2d16b',d:'#f2a03a',b:'#d9483b',p:'#f4a7b9',w:'#ffffff'};
 /* front, back, side (looking right); without the feet, those are drawn for themselves so they can step */
 const CHK_ART={
