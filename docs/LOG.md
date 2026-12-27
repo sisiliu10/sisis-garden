@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Schönere Sticker auf der Karte eines Mitspielers
+- Sisi: "bitte schönere icons nehmen", "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss.
+- Alle Sticker neu gezeichnet, größer und schattiert wie die Samen-Sticker: Teddy mit Herz (Hug), Lippen (Kiss), Schere, Blatt und Stein (Duel), Milchshake mit zwei Strohhalmen (Date), Boxhandschuh (Push), Wasserballon (Splash), rundes Küken (Chick), dazu Schneeball, Swing und Ride (`tools/act_stickers.py`).
+
 ## 27 Dec 2026: Schere, Stein, Papier (live)
 - Sisi: "Will andere zum Duell herausfordern, Schere Stein Papier, wie bei panfu, da bei hug und kiss einsetzen"; dann zwei Bilder vom Original: "soll so aussehen im spiel ungefähr bei uns", "der andere kann nicht sehen was man ausgewählt hat".
 - Sticker "Duel" neben Hug und Kiss. Nimmt der andere an, geht für beide eine Karte auf: Preis, Namen, Zeitbalken, links die eigenen drei Hände, rechts Fragezeichen, in der Mitte zwei Arme in Haut- und Ärmelfarbe. Drei Punkte gewinnen.
