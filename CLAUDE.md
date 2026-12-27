@@ -283,6 +283,7 @@ login: Supabase. Email: Resend.
   box per digit (3 + 3), the code goes in as soon as it is complete. Every message on the login card is short standalone
   phrases, one per line, never wrapped (`gSay(...lines)`; `fitLines` shrinks a whole pixel only if needed, 320 px fits):
   "New code sent!" / "Use the latest code.", "Check your spam folder." / "Resend code in 58s", footer "Change email".
+  The email's link (Sisi, 27 Dec 2026: in the app it opened the browser): the Supabase templates point at `https://garden.sisi-liu.de/?token_hash={{ .TokenHash }}&type=email` (`signup` in "Confirm sign up"); `bridge.js` signs in from it and cleans the address; the iOS app (1.0.2 on) opens such links itself (Universal Link: `.well-known/apple-app-site-association`, only links with `token_hash`; `GardenBridgeViewController.open`). Journey "login link".
 - Saving: Supabase docs, `gardens/<uid>/...` public-readable, `data/users/<uid>/...` private; row level security allows
   writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties from the browser: Supabase, Open Library (book titles and authors only), Open-Meteo (Munich weather).

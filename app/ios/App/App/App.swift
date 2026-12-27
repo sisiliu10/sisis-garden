@@ -14,6 +14,7 @@ struct CapacitorApp: App {
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     SceneDelegateProxy.shared.handle(userActivity: activity)
+                    if let url = activity.webpageURL { GardenBridgeViewController.open(url) }
                 }
         }
     }
