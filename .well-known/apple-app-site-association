@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["842Y7ZRF3X.de.sisiliu.garden"],
+        "components": [
+          { "/": "/*", "?": { "token_hash": "?*" }, "comment": "only the login link from the email opens the app" }
+        ]
+      }
+    ]
+  }
+}
