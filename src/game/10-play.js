@@ -12,16 +12,16 @@ const ACT_ART={
     P(13,4,3,1,'#5b9bd5');P(14,7,2,1,'#5b9bd5');P(13,10,3,1,'#5b9bd5');}],
   balloon:['Splash',P=>{P(5,3,6,8,'#4fb3e8');P(4,4,8,6,'#4fb3e8');P(6,11,4,1,'#2f7fc0');P(7,12,2,2,'#2f7fc0');P(6,4,2,2,'#bfe9ff');P(10,6,1,4,'#2f7fc0');
     P(1,11,1,2,'#4fb3e8');P(14,10,1,2,'#4fb3e8');}],
-  chick:['Chick',P=>chkSticker(P)],   /* 10-chick.js */
+  magic:['Magic',P=>magicSticker(P)],   /* turn them into an animal (10-chick.js) */
   swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c9925e');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#5b9bd5');P(15,8,1,3,'#5b9bd5');}],
   date:['Date',P=>{P(3,7,9,6,'#fffdf7');P(4,13,7,1,'#e6d0a8');P(12,8,2,1,'#fffdf7');P(13,9,1,2,'#fffdf7');P(12,11,2,1,'#fffdf7');P(3,7,9,1,'#c98a4a');
     P(5,9,2,1,'#e8506c');P(8,9,2,1,'#e8506c');P(5,10,5,1,'#e8506c');P(6,11,3,1,'#e8506c');P(5,9,1,1,'#ff8fa6');P(2,14,12,1,'#d9c4a3');
     P(6,2,1,3,'#fffdf7');P(9,1,1,3,'#fffdf7');P(7,4,1,1,'#efe6d4');}],
   pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6e7c8');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
     P(7,6,2,1,'#e6d0a8');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#c9384e');P(5,11,1,2,'#f2c94c');P(10,11,1,2,'#f2c94c');}]};
-['hug','kiss','duel','date','push','balloon','chick','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+['hug','kiss','duel','date','push','balloon','magic','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
   const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
-  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else if(k==='date'){const p=peerById(id);if(p&&p.u)dateAsk(p.u);}else goAct(k,id);});actMenu.appendChild(b);});
+  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;if(k==='magic'){try{Sfx.click();}catch(x){}magicOpen(id,...actAt);return;}closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else if(k==='date'){const p=peerById(id);if(p&&p.u)dateAsk(p.u);}else goAct(k,id);});actMenu.appendChild(b);});
 function snowFight(){return scene==='garden'&&gsty().id==='gswinter';}
 function actArt(){
   const b=actMenu.querySelector('[data-k="balloon"]'),snow=snowFight(),label=snow?'Snowball':ACT_ART.balloon[0];
@@ -37,20 +37,22 @@ function actArt(){
 {const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
 [['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
+let actAt=[0,0];
 function closeActMenu(){actMenu.classList.remove('show');}
-function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
-  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='chick'?p.pt==='c':p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});{const n=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden).length;actMenu.style.maxWidth=n>5?Math.ceil(n/2)*68+16+'px':'';}actMenu.classList.add('show');   /* two even rows, nobody alone in the second */
-  const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
+function openActMenu(p,cx,cy){magicShut();actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
+  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='magic'?!!magicBy(p.pt):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});{const n=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden).length;actMenu.style.maxWidth=n>5?Math.ceil(n/2)*68+16+'px':'';}actMenu.classList.add('show');   /* two even rows, nobody alone in the second */
+  actPlace(cx,cy);}
+function actPlace(cx,cy){actAt=[cx,cy];const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
 let pendAct=null,actFromId=null;
 window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__hug=()=>actFx('hug',av.x,av.y,av.x+9,av.y,false,true,null);   /* the tests */
 function fireAct(k,id){const q=peerById(id);if(!q)return;if(k==='duel'){duAsk(id);return;}if(k==='hug'||k==='kiss')hrtAdd(q.u,k);   /* friendship hearts (10-hearts.js) */
   actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};if(k==='balloon')myAct.snow=snowFight();setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
-  av.back=k==='balloon'||k==='chick'?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
+  av.back=k==='balloon'||magicAct(k)?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
 function goAct(k,id){const p=peerById(id);if(!p)return;if(av.swim||av.jump||knock)return;
-  if(mySeat!==null&&k!=='balloon'&&k!=='chick')standUp();
-  if(k==='balloon'||k==='chick'){fireAct(k,id);return;}
+  if(mySeat!==null&&k!=='balloon'&&!magicAct(k))standUp();
+  if(k==='balloon'||magicAct(k)){fireAct(k,id);return;}
   pendAct={k,id,t0:performance.now(),aim:0};}
 function tickPendAct(){
   const P=pendAct;if(!P)return;const q=peerById(P.id),now=performance.now();
@@ -65,7 +67,7 @@ function tickPendAct(){
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
   const now=performance.now();
-  if(k==='chick'){chkThrow(ax,ay,bx,by,toMe,toId);return;}   /* 10-chick.js */
+  if(magicAct(k)){chkThrow(magicAct(k),ax,ay,bx,by,toMe,toId);return;}   /* 10-chick.js */
   if(k==='hug'&&(fromMe||toMe))buzzBeat('heart');
   else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
@@ -147,7 +149,7 @@ function processActs(){
   const mine=myPeer(),now=Date.now();
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
-    if(!['hug','kiss','push','balloon','chick','swing','fling'].includes(a.k))continue;
+    if(!['hug','kiss','push','balloon','swing','fling'].includes(a.k)&&!magicAct(a.k))continue;
     const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
