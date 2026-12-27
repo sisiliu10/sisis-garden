@@ -2537,10 +2537,10 @@ def chick(pw, chk, device):
         a.press(btn)
         chk("the friend is a chick, on both screens", wait_text_fn(A, lambda: K(B)["me"] and len(K(A)["peers"]) == 1, 5000), str([K(A), K(B)]))
         chk("you are not", not K(A)["me"])
-        chk("only for a short time", 20000 < K(B)["left"] <= 30000, str(K(B)))
+        chk("only for a short time", 4000 < K(B)["left"] <= 10000, str(K(B)))
         A.wait_for_timeout(600); tap()
         chk("a chick can't be turned again", wait_seen(A, A.locator("#actMenu .amc", has_text="Hug"), 4000) and not seen(btn))
-        chk("half a minute later they are themselves again", wait_text_fn(A, lambda: not K(B)["me"] and not K(A)["peers"], 34000), str([K(A), K(B)]))
+        chk("ten seconds later they are themselves again", wait_text_fn(A, lambda: not K(B)["me"] and not K(A)["peers"], 14000), str([K(A), K(B)]))
     finally:
         a.close()
 
