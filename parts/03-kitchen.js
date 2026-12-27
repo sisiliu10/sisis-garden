@@ -1,4 +1,4 @@
-/*54bcd8b4a4*/
+/*e582e9adac*/
 
 
 
@@ -47,7 +47,7 @@ kGo(clamp(lx,9,RW-9),clamp(ly,WALL+11,RH-4));
 }
 function kitchenUpdate(dt,t){
 if(av.x<-3){leaveKitchen();return;}
-if(kSeat!==null){if(av.moving||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
+if(kSeat!==null){if(av.moving||av.hop||av.target&&!av.target.onArrive)kStand();else{const [x,y]=KCHAIR[kSeat];av.x=x;av.y=y;}}
 houseNear=null;let bd=1e9;
 for(const o of KOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<26&&d<bd){bd=d;houseNear=o;}}
 if(houseNear)setPrompt(houseNear.label,'E');else setPrompt(null);

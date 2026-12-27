@@ -94,7 +94,7 @@ function livePeers(){
       if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}   // flung off the seesaw: played here, in step
     dvRead(out[out.length-1],q);duRead(out[out.length-1],q);
     trApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'?q.tf:0);
-    hopApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'&&!q.cr?q.hp:0);
+    hopApply(out[out.length-1],p.peer,(scene==='garden'?q.s==='g'&&!q.cr:scene==='house'?q.s==='h'&&(q.hr||0)===hroom:q.s===({island:'i',thought:'t',group:'r'})[scene])?q.hp:0);
   }
   return out;
 }

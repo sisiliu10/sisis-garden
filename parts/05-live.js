@@ -1,4 +1,4 @@
-/*dd200298bb*/
+/*73f80d1f91*/
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
 
@@ -94,7 +94,7 @@ out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4||q.hr===5||q.hr===6||q.hr==
 if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}
 dvRead(out[out.length-1],q);duRead(out[out.length-1],q);
 trApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'?q.tf:0);
-hopApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'&&!q.cr?q.hp:0);
+hopApply(out[out.length-1],p.peer,(scene==='garden'?q.s==='g'&&!q.cr:scene==='house'?q.s==='h'&&(q.hr||0)===hroom:q.s===({island:'i',thought:'t',group:'r'})[scene])?q.hp:0);
 }
 return out;
 }
