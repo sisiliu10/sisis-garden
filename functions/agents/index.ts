@@ -17,6 +17,11 @@
 // row only that player can read (data/users/<uid>/npc/ida), never sensitive things. 40 lines per player a day, 400 a day
 // and 4000 a month for everyone. Since 9 Dec 2026 Ida runs on Claude Sonnet 5.5 (secret IDA_MODEL overrides), with one retry
 // when an answer fails; Sonnet costs a few times Haiku per line, the same caps hold the bill.
+// Notifications (kind 'push-letter', Sisi, 27 Dec 2026: "ja pls enable"): after a player wrote a letter or picture, the
+// friend's iPhone app gets "<name> wrote you a letter" through Apple's push service (APNs). Sent only when the letter is
+// really in the writer's row, the friend has the writer in their friends and hasn't blocked them, once per letter. Apple
+// gets the device token and that one line, nothing else. Needs the secrets APNS_KEY (the .p8 file's text) and
+// APNS_KEY_ID; without them nothing is sent. Device tokens live in the player's private row data/users/<uid>/push.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import * as NM from './npc-mem.ts';
 
@@ -265,6 +270,39 @@ function idaRead(txt: string): any {
   return { reply: field('reply'), mood: field('mood'), notes: field('notes'), regard: reg ? Number(reg[1]) : undefined };
 }
 
+/* ---- Apple push (APNs): a token-based JWT (ES256), kept for 40 minutes as Apple asks ---- */
+const APNS_KEY = Deno.env.get('APNS_KEY'), APNS_KEY_ID = Deno.env.get('APNS_KEY_ID');
+const APNS_TEAM = Deno.env.get('APNS_TEAM') || '842Y7ZRF3X', APNS_TOPIC = Deno.env.get('APNS_TOPIC') || 'de.sisiliu.garden';
+let apnsJwt = { t: '', at: 0 };
+const b64u = (b: Uint8Array | string) => btoa(typeof b === 'string' ? b : String.fromCharCode(...b)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+async function apnsToken(): Promise<string | null> {
+  if (!APNS_KEY || !APNS_KEY_ID) return null;
+  if (apnsJwt.t && Date.now() - apnsJwt.at < 40 * 60e3) return apnsJwt.t;
+  const pem = APNS_KEY.replace(/-----[^-]+-----/g, '').replace(/\\n|\s+/g, '');
+  const der = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const head = b64u(JSON.stringify({ alg: 'ES256', kid: APNS_KEY_ID })), claim = b64u(JSON.stringify({ iss: APNS_TEAM, iat: Math.floor(Date.now() / 1000) }));
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head + '.' + claim)));
+  apnsJwt = { t: head + '.' + claim + '.' + b64u(sig), at: Date.now() };
+  return apnsJwt.t;
+}
+/* one alert to one device; 'gone' when Apple says the token is dead. App Store and TestFlight builds use the
+   production host, a build straight from Xcode the sandbox one, so a token the one doesn't know is tried on the other. */
+async function apnsSend(token: string, title: string, body: string, thread: string): Promise<'ok' | 'gone' | 'fail'> {
+  const jwt = await apnsToken(); if (!jwt) return 'fail';
+  const payload = JSON.stringify({ aps: { alert: { title, body }, sound: 'default', 'thread-id': thread } });
+  for (const host of ['api.push.apple.com', 'api.sandbox.push.apple.com']) {
+    try {
+      const r = await fetch('https://' + host + '/3/device/' + token, { method: 'POST', body: payload, headers: { authorization: 'bearer ' + jwt, 'apns-topic': APNS_TOPIC, 'apns-push-type': 'alert', 'apns-priority': '10' } });
+      if (r.ok) return 'ok';
+      const why = String((await r.json().catch(() => ({})))?.reason || '');
+      if (why === 'BadDeviceToken') continue;
+      return r.status === 410 || why === 'Unregistered' ? 'gone' : 'fail';
+    } catch { return 'fail'; }
+  }
+  return 'gone';
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return out({ error: 'method' }, 405);
@@ -398,6 +436,33 @@ Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|
     if (kept.added || kept.forgot) console.log('npc kept', kept.added, kept.forgot);
     const face = ['happy', 'warm', 'neutral', 'cool', 'laugh', 'think'].includes(j?.mood) ? j.mood : 'warm';
     return out({ reply, mood: face, ...(row ? npcView(row) : { stage }) });
+  }
+
+  if (body?.kind === 'push-letter') {
+    const to = s(body.to, 64);
+    if (!/^[\w-]{1,64}$/.test(to) || to === user.id) return out({ error: 'bad' });
+    if (!APNS_KEY || !APNS_KEY_ID) return out({ ok: false, off: true });
+    const [{ data: lr }, { data: tg }, { data: bl }, { data: pr }] = await Promise.all([
+      admin.from('docs').select('data').eq('path', 'gardens/' + user.id + '/x/ltr-' + to).maybeSingle(),
+      admin.from('docs').select('data').eq('path', 'gardens/' + to).maybeSingle(),
+      admin.from('docs').select('data').eq('path', 'data/users/' + to + '/block').maybeSingle(),
+      admin.from('docs').select('data,updated_at').eq('path', 'data/users/' + to + '/push').maybeSingle(),
+    ]);
+    const last = (Array.isArray(lr?.data?.l) ? lr.data.l : []).reduce((m: number, e: any) => Math.max(m, Math.floor(+e?.at || 0)), 0);
+    if (!last || Math.abs(Date.now() - last) > 10 * 60e3) return out({ ok: false, why: 'old' });
+    if (!(Array.isArray(tg?.data?.fr) ? tg.data.fr : []).includes(user.id)) return out({ ok: false, why: 'friend' });
+    if ((Array.isArray(bl?.data?.list) ? bl.data.list : []).some((b: any) => b?.u === user.id)) return out({ ok: false, why: 'blocked' });
+    const p = pr?.data || {}, toks: string[] = (Array.isArray(p.t) ? p.t : []).filter((t: any) => typeof t === 'string' && /^[0-9a-f]{32,200}$/.test(t)).slice(-3);
+    if (!toks.length || p.off) return out({ ok: false, why: 'none' });
+    const sent = (p.s && typeof p.s === 'object') ? p.s : {};
+    if (+sent[user.id] >= last) return out({ ok: true, again: true });
+    const name = s(lr?.data?.n, 14).replace(/[\u0000-\u001f]/g, ' ').trim() || 'A friend';
+    const res = await Promise.all(toks.map(t => apnsSend(t, "Sisi's Garden", name + ' wrote you a letter \u{1F48C}', 'ltr-' + user.id)));
+    const keep = toks.filter((_, i) => res[i] !== 'gone');
+    const s2: Record<string, number> = { ...sent, [user.id]: last };
+    for (const k of Object.keys(s2).sort((a, b) => s2[a] - s2[b]).slice(0, Math.max(0, Object.keys(s2).length - 200))) delete s2[k];
+    await admin.from('docs').update({ data: { ...p, t: keep, s: s2 }, updated_at: new Date().toISOString() }).eq('path', 'data/users/' + to + '/push');
+    return out({ ok: res.includes('ok') });
   }
 
   if (body?.kind === 'delete-me') {

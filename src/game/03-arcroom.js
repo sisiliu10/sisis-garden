@@ -30,19 +30,16 @@ const AOBJ=[
 ];
 // (café and treehouse) walk there; when something stands in the way, go round it with one stop in between
 function roomGo(blocked,stops,tx,ty,cb){
+  if(jumpWay(tx,ty,cb))return;
   const clear=(ax,ay,bx,by)=>{for(let i=1;i<=24;i++){const k=i/24;if(blocked(ax+(bx-ax)*k,ay+(by-ay)*k))return false;}return true;};
   if(!clear(av.x,av.y,tx,ty))for(const [wx,wy] of [[av.x,stops[0][1]],...stops])
     if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
   av.target={x:tx,y:ty,onArrive:cb};
 }
 /* on your way: a hop straight there, however far, in a third of a second; from out of view you come in at the picture's edge */
-let arHop=null;
-function aGo(x,y,cb){const d=Math.hypot(x-av.x,y-av.y);av.target=null;av.run=false;
-  arHop={fx:av.x,fy:clamp(av.y,-RY-6,H-RY+30),x,y,cb,k:0,h:d<6?0:clamp(d*.22,8,26),d:d<6?.01:clamp(.18+d/900,.2,.36)};if(d>=6)try{Sfx.hop(.3);}catch(e){}}
-function arHopTick(dt){const J=arHop;if(!J)return;J.k=Math.min(1,J.k+dt/J.d);av.x=J.fx+(J.x-J.fx)*J.k;av.y=J.fy+(J.y-J.fy)*J.k;av.vx=av.vy=0;av.moving=false;
-  if(J.k>=1){arHop=null;if(J.cb)J.cb();}}
-const arUp=()=>arHop?Math.round(Math.sin(Math.PI*arHop.k)*arHop.h):0;
-function enterArcade(){hroom=2;kSeat=null;napping=false;deskSit=false;aSeat=null;arHop=null;arLook=null;arCam=null;av.x=RW/2;av.y=52;av.back=false;av.target=null;lastPres='';camR=-1;setPrompt(null);try{Sfx.door(.4);}catch(e){}}
+function aGo(x,y,cb){const d=Math.hypot(x-av.x,y-av.y);av.y=clamp(av.y,-RY-6,H-RY+30);av.run=false;av.hop=null;
+  if(d<6){av.x=x;av.y=y;}else jumpTo(x,y);av.target={x,y,onArrive:cb,w:1,j:1};}
+function enterArcade(){hroom=2;kSeat=null;napping=false;deskSit=false;aSeat=null;arLook=null;arCam=null;av.x=RW/2;av.y=52;av.back=false;av.target=null;lastPres='';camR=-1;setPrompt(null);try{Sfx.door(.4);}catch(e){}}
 function arcadePointer(lx,ly){
   arLook=RY;   // the picture stays where you look
   for(const o of AOBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -70,13 +67,12 @@ function aSit(){
 }
 function aStand(){if(aSeat===null)return;av.x=AR_SEATS[aSeat][0];av.y=AR_BENCH.y+8;aSeat=null;lastPres='';}
 function arcadeUpdate(dt,t){
-  arHopTick(dt);
   if((aSeat!==null||inBooth)&&(av.moving||av.target))aLeave();
   if(av.moving&&!av.target)arLook=null;   // walking with the keys: the view comes along again
   // on a phone a machine's name stands under it and a tap opens it: a prompt only when someone is playing there
   houseNear=null;let bd=1e9;
   for(const o of AOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
-  if(houseNear&&houseNear.k!=='exit'&&!arHop&&(cafeDesk()||!houseNear.g||arLive(houseNear.g)))setPrompt(houseNear.label,'E');else setPrompt(null);
+  if(houseNear&&houseNear.k!=='exit'&&!av.hop&&(cafeDesk()||!houseNear.g||arLive(houseNear.g)))setPrompt(houseNear.label,'E');else setPrompt(null);
 }
 
 
@@ -172,8 +168,8 @@ function renderArcade(t){
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
   if(inBooth){}   // in the photo booth: behind the curtain, only the shoes show
-  else if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
-  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-arUp(),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+  else if(aSeat!==null)list.push(sitter(aSeat,meLook(),blink));
+  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),meLook(),{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inA.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.bo)return;
     if(p.as&&p.as-1!==aSeat)list.push(sitter(p.as-1,p.look,bl));
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
@@ -182,6 +178,6 @@ function renderArcade(t){
   g.restore();
 }
 window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:AR_M.map(m=>m.k),seat:aSeat}:null;   // automated checks
-window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;arHop=null;arLook=null;};   // tests: stand somewhere at the fair (the view follows you where the hall is taller than the screen)
+window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;av.hop=null;arLook=null;};   // tests: stand somewhere at the fair (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
 window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{bench:[AR_BENCH.x,AR_BENCH.y-8],booth:[BOOTH.x,BOOTH.y-30],floor:[71,AR_ROW0+24]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};

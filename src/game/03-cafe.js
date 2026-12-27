@@ -107,6 +107,7 @@ function cafeBlocked(x,y){
 // a real path on a 4 px grid (the room has corners), straightened, like in the arcade hall
 const CF_STOPS=[[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH+14],[214,284],[214,208],[126,206],[CF_DX,CF_TB-6],[10,CFH+14],[100,CFH+14],[40,280]];
 function cGo(tx,ty,cb){
+  if((av.y<CFH-4)===(ty<CFH-4)&&jumpWay(tx,ty,cb))return;   /* in and out only through the door */
   const C=4,x0=-18,y0=82,nx=Math.ceil((CFW+12)/C)+1,ny=Math.ceil((CF_TB-y0)/C)+1,blk=cafeBlocked;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   const ok=(x,y)=>!blk(x,y)&&!blk(x-2,y)&&!blk(x+2,y)&&!blk(x,y-2)&&!blk(x,y+2);
@@ -194,7 +195,7 @@ function cafeUpdate(dt,t){
   cfSteam+=dt;dateTick(dt);cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat===17)cfLieT+=dt;
   if(cSeat!==null&&cSeat!==17&&!cfSeatAsked&&!cfHeld&&!cfOrd){cfSitT+=dt;if(cfSitT>4){cfSeatAsked=true;cfIda('Comfy? Tap your seat and I\'ll bring you something.',5500);}}else if(cSeat===null)cfSitT=0;
-  if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
+  if(cSeat!==null){if(av.moving||av.hop||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
   {const nk=houseNear&&cSeat===null&&idaP.hidden&&houseNear.k!=='exit'&&houseNear.k!=='ida'?houseNear.k:null;if(nk&&nk!==cfNearWas)cfSparkOn(houseNear,true);cfNearWas=nk;}   // walking up to something: one small twinkle
@@ -871,7 +872,7 @@ function renderCafe(t){CF_INK=cfTh().ink;
       // front of the stool (further away, so the column covers them) to the foot ring; the hips rest on the cushion, whose round
       // rim shows on both sides and below; no lap (it is in front of the body, out of sight)
       const lc=legColor(look),fr=y-6,hip=y-19;
-      [[-4],[3]].forEach(([dx])=>{R(x+dx,y-15,3,fr-y+15,CF_INK);R(x+dx+1,y-15,1,fr-y+14,shade(lc,-.18));R(x+dx,fr-1,3,2,CF_INK);});   // calves and heels on the ring
+      if(!look.chick)[[-4],[3]].forEach(([dx])=>{R(x+dx,y-15,3,fr-y+15,CF_INK);R(x+dx+1,y-15,1,fr-y+14,shade(lc,-.18));R(x+dx,fr-1,3,2,CF_INK);});   // calves and heels on the ring
       cf3Stool(x-1,y);
       g.save();g.beginPath();g.rect(x-24,hip-46,48,46);g.clip();drawAvatar(g,x,hip+5,look,{shadow:false,t,blink:bl,back:true});g.restore();
       return;}
@@ -887,18 +888,19 @@ function renderCafe(t){CF_INK=cfTh().ink;
     // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
     // feet stand on the floor in front of the chair
     const top=k==='chair'||k==='bistro'||k==='gbench'?y-10:61,lapC=look.bottom==='swim'?look.skin:look.bottomColor;
+    if(look.chick){if(k==='chair')cf3SeatFront(x,y);else if(k==='bistro')drawBistroFront(x,y);else if(k==='gbench')cf3GBenchFront(x,y);else drawBenchFront(x);drawAvatar(g,x,top+6,look,{sit:true,t,blink:bl});return;}   /* a chick sits on the seat, no legs hanging down (10-chick.js) */
     g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,top+6,i);   // hips on the seat
     if(k==='chair')cf3SeatFront(x,y);else if(k==='bistro')drawBistroFront(x,y);else if(k==='gbench')cf3GBenchFront(x,y);else drawBenchFront(x);
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
     R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
-  if(cSeat!==null){const st=sitter(cSeat,me().look,cSeat===17&&cfLieT>5?true:blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];if(k!=='stool'&&k!=='back')cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
+  if(cSeat!==null){const st=sitter(cSeat,meLook(),cSeat===17&&cfLieT>5?true:blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];if(k!=='stool'&&k!=='back')cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-    list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
+    list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back&&myPot()!=='c')cfHeldDraw(Math.round(av.x),Math.round(av.y)-jumpUp('me'),t,false);}});}
   const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null,cuE=p=>{const id=p.id+':'+p.cu,now=performance.now();if(!cfPeerAt[id])cfPeerAt[id]=now;return (now-cfPeerAt[id])/1000;};
   inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){const sv=sitter(p.cs-1,p.look,bl),d=sv.d,k=cuK(p);
       if(k)sv.d=()=>{d();const [x,y,kk]=CF_SEATS[p.cs-1];if(kk!=='back'&&kk!=='stool')cfHand(k,x,kk==='bench'?67:y-4,t+p.x,true,cuE(p));};list.push(sv);return;}if(p.cs)return;
-    list.push({y:p.y,d:()=>{drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t});const k=cuK(p);if(k&&!p.back)cfHand(k,Math.round(p.x),Math.round(p.y),t,false,cuE(p));}});});
+    list.push({y:p.y,d:()=>{drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t});const k=cuK(p);if(k&&!p.back&&p.pt!=='c')cfHand(k,Math.round(p.x),Math.round(p.y)-jumpUp(p.id),t,false,cuE(p));}});});
   town.forEach(st=>{if(st.seat!==undefined){const h=townHeld(st.R.k),sv=sitter(st.seat,st.R.look,((t+st.x)%4)<.12,!h);
       if(h){const d=sv.d;sv.d=()=>{d();const [x,y,kk]=CF_SEATS[st.seat];if(kk!=='back'&&kk!=='stool'&&kk!=='couch')cfHand(h,x,kk==='bench'?67:y-4,t+st.x,true);};}list.push(sv);}else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   if(ist.sit!==undefined){const sv=sitter(ist.sit,CF_LOOK,iblink),d=sv.d;sv.d=()=>{d();const [x,y]=CF_SEATS[ist.sit];cfHand('flat white',x,y-4,t,true);};list.push(sv);}   // Ida on her break, a cup in her hands
@@ -1158,7 +1160,8 @@ function idaListen(){if(idaBusy||idaRec||!IdaSR)return;idaHush();let r;try{r=new
     const v=idaHeard.trim();idaHeard='';if(v){idaIn.value='';idaSend(v,false);}};
   try{r.start();}catch(e){idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute('aria-pressed','false');}}
 window.__idaListen=()=>{idaListen();return !!idaRec;};
-idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();const v=idaIn.value;idaIn.value='';idaSend(v,false);};
+idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();if(idaBusy)return;   /* she is still thinking: your next line stays in the field (27 Dec 2026: it was lost) */
+  const v=idaIn.value;idaIn.value='';idaSend(v,false);};
 idaIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeIda();}});
 idaP.addEventListener('keydown',e=>{if(e.key==='Escape'&&idaP.dataset.view!=='talk'){e.preventDefault();idaView('talk');}});
 // her voice (Sisi, 7 Dec 2026): what she says is read out by ElevenLabs in a warm voice, through our edge function with
@@ -1452,7 +1455,7 @@ function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30
 window.__cafeBox=()=>{const x0=112,x1=144,y=CFH-15;cafeFocus((x0+x1)/2,y+20);return [(RX+x0)*S,(RY+y-12)*S,(RX+x1)*S,(RY+y)*S];};   /* tests: the big flower box on the front wall right of the parasol, in screen pixels */
 window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
 window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
-window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;if(av.target&&!av.target.onArrive&&cSeat===null){av.x=av.target.x;av.y=av.target.y;av.target=null;av.moving=false;}cfCam=null;roomOrigin();   // tests: the view rests before a spot is read (it glided on while you still walked in)
+window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;if(av.target&&!av.target.onArrive&&cSeat===null){av.x=av.target.x;av.y=av.target.y;av.target=null;av.hop=null;av.moving=false;}cfCam=null;roomOrigin();   // tests: the view rests before a spot is read (it glided on while you still walked in)
   const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
 let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;cfSeatAsked=false;cfSitT=0;}cfWas=on;},300);

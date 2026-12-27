@@ -1,4 +1,4 @@
-/*382004e7c4*/
+/*9ea2219947*/
 
 
 
@@ -51,7 +51,7 @@ roomGo(treeBlocked,[[106,120],[60,120],[150,120],[106,170]],clamp(lx,9,RW-9),cla
 }
 function treeUpdate(dt,t){
 if(av.y>RH+1){exitTree();return;}
-if(tLie){if(av.moving||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
+if(tLie){if(av.moving||av.hop||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
 houseNear=null;let bd=1e9;
 for(const o of TH_OBJ){if(o.shelf)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
 thWig=Math.max(0,thWig-dt);
@@ -125,7 +125,7 @@ roomOrigin();g.save();g.translate(RX,RY);
 R(-4,-4,RW+8,RH+8,'#6b4430');
 drawTreeRoom(t,nt);
 const blink=(t%4)<.12,list=[{y:TH_MAT[3],d:drawMattress},{y:TH_BEAN.y,d:drawBeanbag}];
-if(tLie)list.push({y:TH_MAT[3]+.2,d:()=>drawLying(g,TH_LIE[0],TH_LIE[1],me().look,tLieT>6||blink,t)});
+if(tLie)list.push({y:TH_MAT[3]+.2,d:()=>drawLying(g,TH_LIE[0],TH_LIE[1],meLook(),tLieT>6||blink,t)});
 else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
 inT.forEach(p=>list.push(p.tn?{y:TH_MAT[3]+.1,d:()=>drawLying(g,TH_LIE[0]+(tLie?10:0),TH_LIE[1]+(tLie?8:0),p.look,true,t)}:{y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
 list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());

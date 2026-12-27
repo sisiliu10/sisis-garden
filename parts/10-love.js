@@ -1,4 +1,4 @@
-/*f8f4ec4fa4*/
+/*3b384652a5*/
 
 
 
@@ -94,15 +94,16 @@ function kissPlay(){const c=crCtx();if(!c)return;loveHeard++;kissSound(c,c.desti
 let loveHeard=0;
 
 
-const TEASE=[[784,.17],[659,.17],[880,.13],[784,.15],[659,.36]];
+
+const TEASE=[[784,.15],[659,.15],[880,.12],[784,.14],[659,.3]];
 function teaseSound(c,out,t){
-let a=t;TEASE.forEach(([f,d],i)=>{const o=c.createOscillator(),v=c.createOscillator(),vd=c.createGain(),e=c.createGain(),last=i===TEASE.length-1;
-o.type='sawtooth';o.frequency.setValueAtTime(f*.94,a);o.frequency.exponentialRampToValueAtTime(f,a+.035);if(last)o.frequency.exponentialRampToValueAtTime(f*.9,a+d);
-v.frequency.value=last?8:6;vd.gain.value=last?16:5;v.connect(vd);vd.connect(o.frequency);
-e.gain.setValueAtTime(.0001,a);e.gain.exponentialRampToValueAtTime(.12,a+.03);e.gain.setValueAtTime(.12,a+d*.6);e.gain.exponentialRampToValueAtTime(.0004,a+d*.97);
-[[420,1150,3,1],[1500,2300,6,.7]].forEach(([f1,f2,q,g])=>{const b=c.createBiquadFilter(),bg=c.createGain();b.type='bandpass';b.Q.value=q;bg.gain.value=g;
-b.frequency.setValueAtTime(f1,a);b.frequency.exponentialRampToValueAtTime(f2,a+.06);o.connect(b);b.connect(bg);bg.connect(e);});
-e.connect(out);o.start(a);v.start(a);o.stop(a+d);v.stop(a+d);a+=d;});
+let a=t;TEASE.forEach(([f,d],i)=>{const last=i===TEASE.length-1;
+[[2,last?.38:d*.94,.075,.025],[4,last?.3:d*.8,.007,.03]].forEach(([m,L,vol,att],k)=>{const o=c.createOscillator(),e=c.createGain(),h=f*m;
+o.frequency.setValueAtTime(h*.9,a);o.frequency.exponentialRampToValueAtTime(h,a+Math.min(.04,L*.4));
+if(last&&!k){o.frequency.exponentialRampToValueAtTime(h*.8,a+L);const v=c.createOscillator(),vd=c.createGain();v.frequency.value=7;vd.gain.setValueAtTime(0,a);vd.gain.linearRampToValueAtTime(22,a+L*.5);v.connect(vd);vd.connect(o.frequency);v.start(a);v.stop(a+L);}
+e.gain.setValueAtTime(.0001,a);e.gain.exponentialRampToValueAtTime(vol,a+att);if(!k)e.gain.setValueAtTime(vol,a+L*.55);e.gain.exponentialRampToValueAtTime(.0004,a+L);
+o.connect(e);e.connect(out);o.start(a);o.stop(a+L+.01);});
+a+=d;});
 }
 let teased=0,teaseT=-9;
 function teasePlay(){const c=crCtx();if(!c||c.currentTime-teaseT<1.3)return;teaseT=c.currentTime;teased++;teaseSound(c,c.destination,c.currentTime+.22);}
