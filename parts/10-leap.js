@@ -1,4 +1,4 @@
-/*2fbaa80e2f*/
+/*e893c35ea0*/
 
 
 
@@ -14,6 +14,33 @@ function leapTo(x,y,cb){
 const d=Math.hypot(x-av.x,y-av.y);startHop(x,y);leapPushT=0;
 if(av.hop)Object.assign(av.hop,{leap:true,h:16+d*.16,d:.42+d/320});
 av.target={x,y,onArrive:cb,w:1};}
+
+
+
+
+
+
+const JUMP_FAR=70;
+const jumpPlace=()=>scene+(scene==='house'?hroom:'');
+const jumpOk=()=>!(riding||drive||av.swim||av.jump||av.hop||passOf||av.water>0||voy||wdSteerOn||wdSw||slide||fling||knock||climb);
+function jumpTo(x,y){const d=Math.hypot(x-av.x,y-av.y);startHop(x,y,{go:1,leap:true,h:clamp(d*.2,9,28),d:clamp(.2+d/800,.26,.5)});}
+function jumpCheck(){const q=av.target;if(!q||q.j||!jumpOk())return;q.j=1;
+const dbl=av.dbl,run=av.run;av.dbl=false;const L=Math.hypot(q.x-av.x,q.y-av.y);
+if(q.wk||L<(dbl?14:JUMP_FAR)||scene==='garden'&&isWater(q.x,q.y))return;
+
+for(let r=L;r>L*.5;r-=2){const x=av.x+(q.x-av.x)*r/L,y=av.y+(q.y-av.y)*r/L;
+if(!blocked(x,y)&&!(scene==='garden'&&isWater(x,y))){jumpTo(x,y);q.w=1;av.target=q;av.run=run;return;}}}
+function jumpWay(x,y,cb){if(Math.hypot(x-av.x,y-av.y)<JUMP_FAR||!jumpOk()||!(scene!=='garden'||leapOk())||blocked(x,y))return false;
+const was=av.target;av.target={x,y,onArrive:cb,w:1};jumpCheck();if(av.hop)return true;av.target=was;return false;}
+
+const jumpSits=()=>scene==='house'&&(napping||deskSit||tLie||inBooth||cSeat!==null||kSeat!==null||aSeat!==null)||scene==='garden'&&comeBusy();
+function jumpKey(){if(!jumpOk()||jumpSits())return;
+const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=scene==='house'&&hroom===0?rmKeys(dx,dy):[dx,dy],l=Math.hypot(...u)||1;
+let x=av.x,y=av.y;if(dx||dy)for(const r of [32,24,16,8]){const a=av.x+u[0]/l*r,b=av.y+u[1]/l*r;if(!blocked(a,b)&&!(scene==='garden'&&isWater(a,b))){x=a;y=b;break;}}
+startHop(x,y,{go:1,leap:true,h:14,d:.36});}
+
+function jumpUp(id){const J=id==='me'?av.hop:hopGh[id];if(!J||scene==='garden')return 0;
+const k=id==='me'?J.t:(performance.now()-J.at)/J.d;return k>0&&k<1?Math.round(Math.sin(Math.PI*k)*J.h):0;}
 
 function hedgeSpot(x,max){for(let i=0;i<=max;i++)for(const s of i?[1,-1]:[1]){const a=Math.round(x)+i*s;if(leapFree(a,HEDGE.top)&&leapFree(a,HEDGE.bot))return a;}return null;}
 function hedgeWay(tx,ty,cb){
@@ -75,12 +102,14 @@ try{Sfx.sit(.45);}catch(e){}for(const x of [DOCK.x0-1,DOCK.x1+1])spawn({kind:'ri
 function hopShadow(x,y,lift,h,big){g.globalAlpha=.22*(1-lift/(h+20));ell(x,y,Math.max(3,(big?11:7)-lift*.12),2,'#1d1a22');g.globalAlpha=1;}
 
 let hopN=0,hopLast=null;const hopGh={};
-function hopSend(){const J=hopLast;return J&&scene==='garden'&&performance.now()-J.at<J.d*1000+500?[J.n,Math.round(J.fx),Math.round(J.fy),Math.round(J.tx),Math.round(J.ty),Math.round(J.h),Math.round(J.d*1000)]:0;}
+function hopSend(){const J=hopLast;return J&&J.in===jumpPlace()&&performance.now()-J.at<J.d*1000+500?[J.n,Math.round(J.fx),Math.round(J.fy),Math.round(J.tx),Math.round(J.ty),Math.round(J.h),Math.round(J.d*1000)]:0;}
 function hopApply(o,id,q){const now=performance.now();
 if(Array.isArray(q)&&q.length===7&&q.every(v=>Number.isFinite(v))&&(!hopGh[id]||hopGh[id].n!==q[0])){const X1=v=>clamp(v,-OX,CW+OX),Y1=v=>clamp(v,0,WORLD_H+30);
 hopGh[id]={n:q[0],fx:X1(q[1]),fy:Y1(q[2]),tx:X1(q[3]),ty:Y1(q[4]),h:clamp(q[5],0,40),d:clamp(q[6],200,1200),at:now};}
 const F=hopGh[id];if(!F)return;const k=(now-F.at)/F.d;
-if(k>=1){if(!F.down){F.down=true;for(let i=0;i<5;i++)spawn({kind:'puff',x:F.tx+(Math.random()*12-6),y:F.ty-1,vy:-4,life:.4});}if(!q)delete hopGh[id];return;}
+if(k>=1){if(!F.down){F.down=true;if(scene==='garden')for(let i=0;i<5;i++)spawn({kind:'puff',x:F.tx+(Math.random()*12-6),y:F.ty-1,vy:-4,life:.4});}if(!q)delete hopGh[id];return;}
+if(scene!=='garden'){o.x=F.fx+(F.tx-F.fx)*k;o.y=F.fy+(F.ty-F.fy)*k;o.moving=false;o.back=F.ty<F.fy-Math.abs(F.tx-F.fx);return;}
 const y=F.fy+(F.ty-F.fy)*k,lift=Math.sin(Math.PI*k)*F.h;
 o.x=F.fx+(F.tx-F.fx)*k;o.y=y-lift;o.moving=!!o.ride;o.fi=0;o.back=F.ty<F.fy-Math.abs(F.tx-F.fx);o.hop={k,y,lift,h:F.h};}
-window.__leap=()=>({on:!!(av.hop&&av.hop.leap),dock:onDock(av.x,av.y),n:hopN,x:av.x,y:av.y,ride:!!riding,go:!!av.target});window.__leapPeer=()=>livePeers().map(p=>p.hop?Math.round(p.hop.lift):0);
+window.__leap=()=>({on:!!(av.hop&&av.hop.leap),up:jumpUp('me'),at:jumpPlace(),go1:!!(av.hop&&av.hop.go),dock:onDock(av.x,av.y),n:hopN,x:av.x,y:av.y,ride:!!riding,go:!!av.target});window.__leapPeer=()=>livePeers().map(p=>p.hop?Math.round(p.hop.lift):0);
+window.__placeAt=(x,y)=>[(RX+x)*S,(RY+y)*S];window.__placePut=(x,y)=>{av.x=x;av.y=y;av.target=null;av.hop=null;};window.__rmSpot=(u,v)=>rmXY(u,v);

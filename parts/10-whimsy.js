@@ -1,4 +1,4 @@
-/*bd8ab7fcb6*/
+/*6d9c5b0b1f*/
 
 
 
@@ -17,6 +17,7 @@ rigPlan=rigPlanMake();try{
 if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
 gGo1(tx,ty,cb);}finally{rigPlan=null;}}
 function gGo1(tx,ty,cb){
+if(jumpWay(tx,ty,cb))return;
 const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
 const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
 

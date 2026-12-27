@@ -1,4 +1,4 @@
-/*2771f922b3*/
+/*4137fff36a*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -60,9 +60,9 @@ uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();pai
 requestAnimationFrame(frame);
 }
 function isWater(x,y){if(poolIce())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
-function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
-av.hop=hopLast={n:hopN=hopN%999+1,at:performance.now(),t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
-for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
+function startHop(tx,ty,o){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4&&!o)return;
+av.hop=hopLast=Object.assign({n:hopN=hopN%999+1,at:performance.now(),t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420),in:jumpPlace()},o);av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
+if(scene==='garden')for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop(o?.3:1);}catch(e){}}
 function startJump(tx,ty,high){av.jump={t:0,fx:av.x,fy:av.y,tx:clamp(tx,POOL.x0+8,POOL.x1-8),ty:clamp(ty,POOL.y0+9,POOL.y1-5),h:high?22:10,d:high?.75:.45};av.target=null;av.run=false;}
 function splash(x,y,n,vol,big){Sfx.splash(big===undefined?n>=20:big,vol===undefined?(n<10?.35:1):vol);for(let i=0;i<n;i++)spawn({kind:'splash',x:x+(Math.random()*10-5),y:y-2,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,floor:y,life:.8});}
 function update(dt,t){
@@ -70,9 +70,9 @@ if(voy){updateVoyage(dt);if(scene==='island'||scene==='thought')islandSparkTick(
 toysTick(dt);
 zooTick(dt);iceSim();
 
-if(av.hop&&(scene!=='garden'||av.jump||riding&&!av.hop.leap||slide))av.hop=null;
+if(av.hop&&(av.hop.in!==jumpPlace()||av.jump||riding&&!av.hop.leap||slide))av.hop=null;
 if(av.hop){const J=av.hop;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
-if(k>=1){if(J.leap)leapLand();av.hop=null;av.land=.14;for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
+if(k>=1){if(J.leap&&!J.go)leapLand();av.hop=null;av.land=.14;if(scene==='garden')for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
 updateCat(dt);return updateRest(dt,t);}
 if(pendSlide&&!slide){const [bx,by]=slBase();if(Math.hypot(av.x-bx,av.y-by)<8){pendSlide=false;av.target=null;slide={ph:'climb',t:0};}else if(!av.target)pendSlide=false;}
 if(slide&&scene==='garden'){updateSlide(dt);updateCat(dt);return updateRest(dt,t);}
@@ -90,7 +90,7 @@ if(av.land>0)av.land=Math.max(0,av.land-dt);
 if(av.jump&&scene==='garden'){const J=av.jump;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
 if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,undefined,riding||undefined);}
 updateCat(dt);return updateRest(dt,t);}
-leapCheck();
+leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
 {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
