@@ -141,7 +141,7 @@ def sow_and_water(pw, chk, device):
         pg.wait_for_timeout(400); c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000)
         chk("the tray remembers its tab", seen(pg.locator("#vegL button[data-k=toadstool]")) and not pg.locator("#vegL button[data-k=daisy]").count())
         c.press(c.btn("Small")); pg.wait_for_timeout(300)
-        chk("twelve little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 12 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
+        chk("thirteen little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 13 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
         coins = F()["coins"]
         c.press(pg.locator("#vegL button[data-k=daisy]")); pg.wait_for_timeout(1200)
         c.point(*pg.evaluate("()=>window.__garden(60,290)")); pg.wait_for_timeout(300)
