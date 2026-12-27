@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Sonne und goldener Abend im Wald (live, Sisi: "Live")
+- Sisi: "überlege wie man wald noch bisschen nicer machen kann". Nachts hatte er Stimmung, am Tag war alles gleich hell. Jetzt liegt Schatten unter den Kronen, Lichtung, Camp und Ufer liegen in der Sonne, Strahlen fallen durch die Bäume. Morgens und abends wird es golden und geht in die Nacht über.
+- Dabei behoben: In der Dämmerung lag ein grauer Schleier über dem Wald, weil Schwarz beim Bauen auf einen Palettenton gerückt wurde.
+- Gemessen (6x gebremst): am Tag etwa 40-47 statt 25-40 ms pro Bild, nachts wie bisher etwa 55.
+- Weitere Ideen, nicht gebaut: Farne und Vögel reagieren auf dich, kleiner Wasserfall als Quelle, scheues Reh in der Dämmerung.
+- Annahme: Es scheint auch dann die Sonne, wenn es in München regnet; der Wald zeigt kein Regenwetter.
+
 ## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
 - Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
 - Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
