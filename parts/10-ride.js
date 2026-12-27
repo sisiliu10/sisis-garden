@@ -1,4 +1,4 @@
-/*ac8b147aee*/
+/*f5f49e53d2*/
 
 
 
@@ -39,15 +39,20 @@ function rdMe(t){const digging=rdF&&rdF.k==='sniff'&&rdF.ph==='dig';
 if(digging&&rdMochi()){rdNoseDraw(av.x,av.y,av.dir||1,meLook(),t);return;}
 drawRider(av.x,av.y,av.dir||1,meLook(),av.moving||digging,t,null,null,rdDuckOn);}
 
-function rdWildTile(k,st,icon){const c=pctx,x=32,y=icon?k==='fern'?42:39:52;
+let rdFernC=[];
+function rdFern(){const a=wdSpr('fern',0,1,1,0);if(rdFernC[0]===a)return rdFernC[1];const cv=document.createElement('canvas');cv.width=a.width;cv.height=a.height;const c=cv.getContext('2d');c.drawImage(a,0,0);
+const im=c.getImageData(0,0,cv.width,cv.height),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i+3]&&d[i]+d[i+1]+d[i+2]<120){d[i]=31;d[i+1]=90;d[i+2]=46;}
+c.putImageData(im,0,0);rdFernC=[a,cv];return cv;}
+
+function rdWildTile(st,icon){const c=pctx,x=32,y=icon?42:52;
 if(st<2){cR(c,x,y-4-st,1,4+st,'#2f7a3a');cR(c,x-2,y-5-st,2,2,'#4f9e43');cR(c,x+1,y-6-st,2,2,'#7dc46c');return;}
-const cv=wdSpr(k,0,1,k==='fern'?1:0,0),w=cv.width,h=cv.height,q=st===2?.5:st===3?.75:1;
+const cv=rdFern(),w=cv.width,h=cv.height,q=st===2?.5:st===3?.75:1;
 if(q===1){c.drawImage(cv,x-(w>>1),y-h+1);return;}
 const cut=Math.round(h*q),side=Math.round(w*(1-q)/2);c.drawImage(cv,side,0,w-2*side,cut,x-(w>>1)+side,y-cut+1,w-2*side,cut);}
 
 
 let rdGlow=[];
-function rdGlowDraw(){if(!rdGlow.length)return;const who=[av,alp].concat(livePeers().filter(p=>p.scene==='garden')),cv=wdSpr('glow',0,1,0,0);
+function rdGlowDraw(){if(!rdGlow.length)return;const who=[av,alp].concat(livePeers().filter(p=>p.scene==='garden')),cv=fsSpr('glow',2);
 g.save();g.translate(VX,OY-camR);rdGlow.forEach(([x,y])=>{if(who.some(p=>Math.abs(p.x-x)<18&&p.y>y&&p.y-y<40))return;
 ell(x,y,11,4,'#4796a8');ell(x,y,7,2,'#52a3b4');g.drawImage(cv,x-(cv.width>>1),y-cv.height+1);});g.restore();rdGlow=[];}
 

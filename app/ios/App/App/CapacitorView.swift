@@ -14,7 +14,25 @@ public struct CapacitorView: UIViewControllerRepresentable {
 
 /* Registers the app's own plugins (no extra package needed). */
 class GardenBridgeViewController: CAPBridgeViewController {
+    /* the login link from the email (Universal Link, Sisi 27 Dec 2026: it opened the browser): the page itself
+       finishes the sign-in from ?token_hash=... (bridge.js). Only links to the game's own site. */
+    static weak var current: GardenBridgeViewController?
+    static var waiting: URL?
+    static func open(_ url: URL) {
+        guard url.host == "garden.sisi-liu.de", var c = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
+        var q = c.queryItems ?? []
+        if !q.contains(where: { $0.name == "app" }) { q.append(URLQueryItem(name: "app", value: "ios")) }
+        c.queryItems = q
+        guard let to = c.url else { return }
+        if let vc = current, let wv = vc.webView { wv.load(URLRequest(url: to)) } else { waiting = to }
+    }
+
     override func capacitorDidLoad() {
+        GardenBridgeViewController.current = self
+        if let to = GardenBridgeViewController.waiting {
+            GardenBridgeViewController.waiting = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.webView?.load(URLRequest(url: to)) }
+        }
         bridge?.registerPluginInstance(AppleLoginPlugin())
         bridge?.registerPluginInstance(GardenPushPlugin())
         bridge?.registerPluginInstance(GameCenterPlugin())

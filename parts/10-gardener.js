@@ -1,4 +1,4 @@
-/*cf4019aee2*/
+/*1eb26da7b3*/
 
 
 
@@ -25,7 +25,7 @@ if(b>=0)L.push([-1,{k:'bed',id:b}]);
 return L.length?L.sort((a,c)=>c[0]-a[0])[0][1]:null;}
 const gkFl=T=>flMine().p.findIndex(q=>q.t===T.t);
 
-function gkBox(T){if(T.k==='fl'){const i=gkFl(T),q=flMine().p[i];if(!q)return null;const h=plantTop(flObj(q,i))+3;return [q.x,q.y+2,flSmall(q.k)?14:h>45?30:20,h];}
+function gkBox(T){if(T.k==='fl'){const i=gkFl(T),q=flMine().p[i];if(!q)return null;const h=plantTop(flObj(q,i))+3;return [q.x,q.y+2,flSmall(q.k)?14:h>45?38:20,h];}
 if(T.k==='deco'){const p=decoSpots(T.h.id)[T.h.i];return p&&[p[0],p[1]+1,T.h.id==='bench'?28:22,OWN_H[T.h.id]];}
 if(T.k==='bed'){const b=VBEDS[T.id];return b&&[(b.x0+b.x1)/2,b.y1+1,b.x1-b.x0,b.y1-b.y0];}
 if(T.k==='pet'||T.id!=='abed'&&!BIG_FIX[T.id])return ownBox(T.id);
