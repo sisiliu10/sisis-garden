@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Entenspiel schwieriger, mit Federgeräusch
+- Sisi: "das spiel bei panfu wirkt irgendwie schwieriger", "bei uns wirkt es, als ob jede Distanz zwischen den einzelnen Stufen klappen würde", "außerdem mag ich das bounce Geräusch da".
+- Im Original nachgemessen: der Vogel schafft gut eine Zahl am Turm, unsere Ente schaffte mehr als anderthalb. Jetzt klettert sie höchstens 38 statt 48 (`DV_REACH`), und man fliegt weit über ihre Reichweite hinaus (`dvPeak`): oben am höchsten Punkt werfen ist zu hoch, man muss den Moment treffen.
+- Jede Landung auf dem Trampolin klingt nach Federn (`Sfx.boing`), selbst erzeugt, bei hohen Sprüngen tiefer und länger.
+- Annahme: wie im Original braucht man ungefähr neun gut gesetzte Pfeile von zwölf.
+
 ## 26 Dec 2026, nachts: Der Briefkasten sieht nach Post aus
 - Sisi: "Ideen wie man Mailbox schöner machen kann", "Zeig Vorschau", dann "Ja, mit Reply und Herz".
 - Statt der Karte geht der Briefkasten selbst groß auf: Umschläge mit dem Gesicht vom Absender als Briefmarke, neue mit rotem Herzsiegel. Ein Tipp bricht das Siegel, der Brief gleitet heraus. Darunter Reply und Love, Report hinter drei Punkten (`10-mail.js`).
