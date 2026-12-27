@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",533],["03-cottage.js",1356],["03-roomview.js",1914],["03-room.js",1980],["03-kitchen.js",2439],["03-arcart.js",2629],["03-arcroom.js",2643],["03-treehouse.js",2826],["03-forest-ground.js",2966],["03-forest.js",3061],["03-cafe.js",4003],["03-cafe-art.js",5485],["03-cafe-yard.js",5986],["03-focus.js",6273],["04-quiz.js",6524],["04-quiz-art.js",7163],["04-games.js",7256],["04-party.js",7457],["04-hang.js",7579],["04-hang-art.js",7736],["04-slf.js",7888],["04-doodles.js",7989],["04-draw.js",8099],["05-live.js",8411],["06-ui.js",8523],["07-world.js",8794],["07-worldmap.js",9110],["07-thought.js",9376],["07-thought2.js",9895],["07-voyage.js",10244],["07-group.js",10290],["08-garden.js",10465],["08-friendbook.js",11163],["08-ideas.js",11433],["09-cuelume.js",11519],["09-sound.js",13571],["10-play.js",13912],["10-love.js",14599],["10-fish.js",14674],["10-leap.js",15098],["10-dogsheet.js",15213],["10-shiba.js",15215],["10-coins.js",15274],["10-catart.js",16113],["10-paths.js",16259],["10-dig.js",16485],["10-potion.js",16567],["10-chick.js",16841],["10-car.js",16887],["10-toys.js",17259],["10-zoo.js",17455],["10-whimsy.js",17795],["10-veg.js",18161],["10-field.js",19303],["10-gift.js",19429],["10-hearts.js",19474],["10-letter.js",19540],["10-mail.js",19711],["10-postbird.js",19840],["10-nye.js",19948],["10-travel.js",19981],["10-flora-small.js",20185],["10-flora.js",20227],["10-lawn.js",20463],["10-alpaca.js",20611],["10-pets-art.js",20900],["10-pets.js",20914],["10-ride.js",21076],["03-barn.js",21248],["10-folk.js",21462],["10-town.js",21503],["10-serve.js",21642],["10-dive.js",21928],["10-burger.js",22230],["10-house.js",23727],["10-style.js",24049],["10-safari.js",25643],["10-cave.js",25938],["10-smith.js",26181],["10-arcade.js",26321],["10-bee.js",26510],["10-bee2.js",26715],["10-rain.js",26850],["10-crush.js",27000],["10-twofold.js",27286],["10-claw.js",27589],["10-booth.js",27791],["10-coop.js",27939],["10-egg.js",28508],["10-hive.js",28620],["11-sfx.js",28882],["12-compost-chat.js",29193],["12-chatview.js",29357],["12-safety.js",29424],["12-pinboard.js",29514],["12-records.js",29593],["12-polish.js",29637],["12-likes.js",29809],["12-levels.js",29859],["12-juice.js",29991],["12-portal.js",30212],["12-where.js",30301],["12-bars.js",30365],["12-first.js",30384],["13-loop.js",30508]],"gl":3,"b":2901};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",533],["03-cottage.js",1356],["03-roomview.js",1914],["03-room.js",1980],["03-kitchen.js",2439],["03-arcart.js",2629],["03-arcroom.js",2643],["03-treehouse.js",2826],["03-forest-ground.js",2966],["03-forest.js",3061],["03-cafe.js",4003],["03-cafe-art.js",5485],["03-cafe-yard.js",5986],["03-focus.js",6273],["04-quiz.js",6524],["04-quiz-art.js",7163],["04-games.js",7256],["04-party.js",7457],["04-hang.js",7579],["04-hang-art.js",7736],["04-slf.js",7888],["04-doodles.js",7989],["04-draw.js",8099],["05-live.js",8411],["06-ui.js",8524],["07-world.js",8795],["07-worldmap.js",9111],["07-thought.js",9377],["07-thought2.js",9896],["07-voyage.js",10245],["07-group.js",10291],["08-garden.js",10466],["08-friendbook.js",11164],["08-ideas.js",11434],["09-cuelume.js",11520],["09-sound.js",13572],["10-play.js",13913],["10-love.js",14601],["10-duel.js",14676],["10-fish.js",14868],["10-leap.js",15292],["10-dogsheet.js",15407],["10-shiba.js",15409],["10-coins.js",15468],["10-catart.js",16307],["10-paths.js",16453],["10-dig.js",16679],["10-potion.js",16761],["10-chick.js",17035],["10-car.js",17081],["10-toys.js",17453],["10-zoo.js",17649],["10-whimsy.js",17989],["10-veg.js",18355],["10-field.js",19497],["10-gift.js",19623],["10-hearts.js",19668],["10-letter.js",19734],["10-mail.js",19905],["10-postbird.js",20034],["10-nye.js",20142],["10-travel.js",20175],["10-flora-small.js",20379],["10-flora.js",20421],["10-lawn.js",20657],["10-alpaca.js",20805],["10-pets-art.js",21094],["10-pets.js",21108],["10-ride.js",21270],["03-barn.js",21442],["10-folk.js",21656],["10-town.js",21697],["10-serve.js",21836],["10-dive.js",22122],["10-burger.js",22424],["10-house.js",23921],["10-style.js",24243],["10-safari.js",25837],["10-cave.js",26132],["10-smith.js",26375],["10-arcade.js",26515],["10-bee.js",26704],["10-bee2.js",26909],["10-rain.js",27044],["10-crush.js",27194],["10-twofold.js",27480],["10-claw.js",27783],["10-booth.js",27985],["10-coop.js",28133],["10-egg.js",28702],["10-hive.js",28814],["11-sfx.js",29076],["12-compost-chat.js",29387],["12-chatview.js",29551],["12-safety.js",29618],["12-pinboard.js",29708],["12-records.js",29787],["12-polish.js",29831],["12-likes.js",30003],["12-levels.js",30053],["12-juice.js",30185],["12-portal.js",30406],["12-where.js",30495],["12-bars.js",30559],["12-first.js",30578],["13-loop.js",30702]],"gl":3,"b":2919};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798362387',
+release: 'garden@1798362683',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798362387'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798362683'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798362387" as="script">
+<link rel="preload" href="config.js?v=1798362683" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2491,6 +2491,24 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}
+
+#duM{position:fixed;left:0;right:0;bottom:calc(max(var(--sab,0px),env(safe-area-inset-bottom)) + 10px);z-index:7;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;margin:0 auto;padding:8px 40px 8px;display:flex;justify-content:center;gap:4px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+#duM[hidden]{display:none}
+#duM .acell{width:84px;gap:4px;padding:2px 0;opacity:1}
+#duM .duwho{cursor:default}#duM .duwho img{width:52px;height:52px;margin:1px 0}
+#duM .duwho b{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#duM .mx{position:absolute;top:8px;right:8px;margin:0;float:none}
+#duW{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:var(--sat,0px) 0 var(--sab,0px);touch-action:none}
+#duW[hidden]{display:none}
+#duW .dubox{position:relative;box-sizing:content-box;flex:none;width:calc(var(--q)*176 - 6px);height:calc(var(--q)*154);background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);color:var(--ink);font:600 calc(var(--q)*7)/calc(var(--q)*10) PxNum,'Pixelify Sans',sans-serif}
+#duW canvas{position:absolute;left:-3px;top:-3px;width:calc(var(--q)*176);height:calc(var(--q)*154);image-rendering:pixelated}
+#duW .dubox>b{position:absolute;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#duW .duprize{left:calc(var(--q)*26);right:calc(var(--q)*26);top:calc(var(--q)*7);font-family:PxNum,'Pixelify Sans',sans-serif;font-size:calc(var(--q)*8)}
+#duW .duname{top:calc(var(--q)*25 + 1px);width:calc(var(--q)*62)}#duW .duname.l{left:calc(var(--q)*9)}#duW .duname.r{right:calc(var(--q)*9)}
+#duW .dupts{left:calc(var(--q)*74);right:calc(var(--q)*74);top:calc(var(--q)*135)}
+#duW .duh{position:absolute;left:0;width:calc(var(--q)*30);height:calc(var(--q)*27);padding:0;background:none;border:0;cursor:pointer}#duW .duh:disabled{cursor:default}
+#duW .mx{position:absolute;top:calc(var(--q)*2);right:calc(var(--q)*2);margin:0;float:none;z-index:1}
+body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2529,7 +2547,7 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 /* the game comes in parts, one per file of src/game (build.py), each kept by the browser until its content changes: after an
    update only the changed parts are downloaded (25 Dec 2026). A part starts with its own mark; the wrong mark means the
    site is being updated right now: ask again. After six tries take what is there, it is better than no garden. */
-window.__game=(()=>{const L=[["01-core.js","f8344e2184"],["02-draw.js","8123bfd509"],["03-cottage.js","64e41768c5"],["03-roomview.js","8a96b8dfb2"],["03-room.js","17eab06a17"],["03-kitchen.js","544150d41a"],["03-arcart.js","49e2e44620"],["03-arcroom.js","4d3f0d13ea"],["03-treehouse.js","9ea2219947"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","496104e53e"],["03-cafe.js","4b52de55b0"],["03-cafe-art.js","3e80ad1541"],["03-cafe-yard.js","5fa52b2ed1"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","ad9c83782f"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","aa124e826c"],["06-ui.js","d2fb7c86e0"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","564fe2e643"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","f3e3ba60f5"],["08-friendbook.js","80e70d6ee1"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","30462d1b0a"],["10-love.js","f1551b6a8f"],["10-fish.js","81575a2208"],["10-leap.js","e893c35ea0"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","a62920d69b"],["10-coins.js","33b3cc1775"],["10-catart.js","4746e03e2d"],["10-paths.js","178db8d874"],["10-dig.js","36ea1c7a1a"],["10-potion.js","e6e2e323f3"],["10-chick.js","a67ab7062c"],["10-car.js","d37f55d3b4"],["10-toys.js","f2eeae2232"],["10-zoo.js","1eafb70a40"],["10-whimsy.js","66c07d2a5e"],["10-veg.js","31df675ced"],["10-field.js","959ce98070"],["10-gift.js","1062358aff"],["10-hearts.js","352b4543a4"],["10-letter.js","6b53c20a12"],["10-mail.js","c4a84d153c"],["10-postbird.js","82b1c76fcb"],["10-nye.js","68ef01438e"],["10-travel.js","c31c31e141"],["10-flora-small.js","ee8c780c7f"],["10-flora.js","ffe0597b1e"],["10-lawn.js","6481604e9a"],["10-alpaca.js","400bdaf4b3"],["10-pets-art.js","0ca80e9ca7"],["10-pets.js","649e749b11"],["10-ride.js","ac8b147aee"],["03-barn.js","0e4c65d212"],["10-folk.js","f1548420bb"],["10-town.js","9e8e734ba2"],["10-serve.js","086827b149"],["10-dive.js","d4bbb3cf06"],["10-burger.js","8a963fbc98"],["10-house.js","a0c115f1a8"],["10-style.js","132cc41c8b"],["10-safari.js","b254baf1bf"],["10-cave.js","5cb800c9dd"],["10-smith.js","ab9d83895a"],["10-arcade.js","62b4ca8f1c"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","824b6074a2"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","37299ad095"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","badab3b9d8"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","19eab68d64"],["12-likes.js","1f795d806a"],["12-levels.js","3d7eef3b03"],["12-juice.js","0f0c0780ce"],["12-portal.js","cd4c2b0cad"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-first.js","54d29efe0a"],["13-loop.js","afd2f7f1c6"]];
+window.__game=(()=>{const L=[["01-core.js","f8344e2184"],["02-draw.js","8123bfd509"],["03-cottage.js","64e41768c5"],["03-roomview.js","8a96b8dfb2"],["03-room.js","17eab06a17"],["03-kitchen.js","544150d41a"],["03-arcart.js","49e2e44620"],["03-arcroom.js","4d3f0d13ea"],["03-treehouse.js","9ea2219947"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","496104e53e"],["03-cafe.js","4b52de55b0"],["03-cafe-art.js","3e80ad1541"],["03-cafe-yard.js","5fa52b2ed1"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","ad9c83782f"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","41625fa5c5"],["06-ui.js","d2fb7c86e0"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","564fe2e643"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","f3e3ba60f5"],["08-friendbook.js","80e70d6ee1"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","62c8d4a4bd"],["10-love.js","f1551b6a8f"],["10-duel.js","00146e84c7"],["10-fish.js","81575a2208"],["10-leap.js","e893c35ea0"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","a62920d69b"],["10-coins.js","33b3cc1775"],["10-catart.js","4746e03e2d"],["10-paths.js","178db8d874"],["10-dig.js","36ea1c7a1a"],["10-potion.js","e6e2e323f3"],["10-chick.js","a67ab7062c"],["10-car.js","d37f55d3b4"],["10-toys.js","f2eeae2232"],["10-zoo.js","1eafb70a40"],["10-whimsy.js","66c07d2a5e"],["10-veg.js","31df675ced"],["10-field.js","959ce98070"],["10-gift.js","1062358aff"],["10-hearts.js","352b4543a4"],["10-letter.js","6b53c20a12"],["10-mail.js","c4a84d153c"],["10-postbird.js","82b1c76fcb"],["10-nye.js","68ef01438e"],["10-travel.js","c31c31e141"],["10-flora-small.js","ee8c780c7f"],["10-flora.js","ffe0597b1e"],["10-lawn.js","6481604e9a"],["10-alpaca.js","400bdaf4b3"],["10-pets-art.js","0ca80e9ca7"],["10-pets.js","649e749b11"],["10-ride.js","ac8b147aee"],["03-barn.js","0e4c65d212"],["10-folk.js","f1548420bb"],["10-town.js","9e8e734ba2"],["10-serve.js","086827b149"],["10-dive.js","d4bbb3cf06"],["10-burger.js","8a963fbc98"],["10-house.js","a0c115f1a8"],["10-style.js","132cc41c8b"],["10-safari.js","b254baf1bf"],["10-cave.js","5cb800c9dd"],["10-smith.js","ab9d83895a"],["10-arcade.js","62b4ca8f1c"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","824b6074a2"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","37299ad095"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","99548aa608"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","19eab68d64"],["12-likes.js","1f795d806a"],["12-levels.js","3d7eef3b03"],["12-juice.js","0f0c0780ce"],["12-portal.js","cd4c2b0cad"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-first.js","54d29efe0a"],["13-loop.js","f62dced39e"]];
   const get=async([f,h])=>{let old=null;
     for(let n=0;n<6;n++){
       if(n)await new Promise(r=>setTimeout(r,500*n));
@@ -2896,7 +2914,7 @@ window.__game=(()=>{const L=[["01-core.js","f8344e2184"],["02-draw.js","8123bfd5
 #gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
 .gaLogo{line-height:1}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798362387"></script>
+<script src="config.js?v=1798362683"></script>
 <script>
 
 
@@ -3072,7 +3090,7 @@ try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '27.12. 10:06';
+const BUILD = '27.12. 10:11';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -4120,7 +4138,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 27.12. 10:06';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 27.12. 10:11';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

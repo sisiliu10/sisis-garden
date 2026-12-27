@@ -2472,6 +2472,53 @@ def hug_kiss(pw, chk, device):
         a.close()
 
 
+# --- rock, paper, scissors (Sisi, 26 Dec 2026) ---
+def duel(pw, chk, device, shot=lambda *a: None):
+    a = Ctx(pw, device); A = a.pg
+    D = lambda q: q.evaluate("()=>window.__duel()")
+    ph = lambda q: (D(q)["me"] or {}).get("ph")
+    until = lambda q, f, ms=8000: wait_text_fn(q, f, ms)
+    btn = lambda q, n: q.locator("#duM" if n in ("Play", "Close") else "#duW").get_by_role("button", name=n, exact=True)
+    try:
+        A.goto(BASE + "?u=" + SISI); A.wait_for_function("()=>window.__duelAsk&&window.__firstSet")
+        B = a.context.new_page(); B.goto(BASE + "?u=uid-andre&g=" + SISI)
+        B.get_by_placeholder("Your name").fill("Andre"); B.get_by_role("button", name="Boy", exact=True).click(); B.get_by_role("button", name="Into the garden").click()
+        for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
+        A.wait_for_timeout(1500)
+        A.evaluate("()=>window.__actMenu(innerWidth/2,innerHeight/2)"); A.wait_for_timeout(200); shot(A, "menu")
+        chk("Duel stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Duel", exact=True).is_visible())
+        A.mouse.click(5, 300)
+        chk("Andre is there", until(A, lambda: A.evaluate("()=>window.__duelAsk()")))
+        chk("he is asked", until(B, lambda: btn(B, "Play").is_visible(), 12000), str([D(A), D(B)])); B.wait_for_timeout(400); shot(A, "ask"); shot(B, "asked")
+        btn(B, "Close").click()
+        chk("no is no: both are free again", until(A, lambda: not D(A)["me"] and not D(B)["me"]), str([D(A), D(B)]))
+        A.evaluate("()=>window.__duelAsk()"); until(B, lambda: btn(B, "Play").is_visible(), 12000); btn(B, "Play").click()
+        chk("both get the three hands", until(A, lambda: btn(A, "Rock").is_visible() and btn(B, "Rock").is_visible()), str([D(A), D(B)])); A.wait_for_timeout(300); shot(A, "play")
+        btn(A, "Rock").click(); A.wait_for_timeout(900)
+        chk("nobody sees a hand before both have chosen", D(B)["me"]["th"] == -1 and D(B)["n"][0]["vb"] == -1, str(D(B))); shot(B, "waits")
+        chk("he only sees that she is ready, not what she took", B.evaluate("()=>{const p=window.__duelPeer();return p[4]===1&&p[5]===-1;}"))
+        btn(B, "Rock").click()
+        chk("the same twice: it opens and they choose again", until(A, lambda: (D(A)["me"] or {}).get("r") == 1 and (D(B)["me"] or {}).get("r") == 1), str([D(A), D(B)]))
+        chk("the hands are back", until(A, lambda: btn(A, "Paper").is_visible() and btn(B, "Rock").is_visible()))
+        btn(B, "Rock").click(); btn(A, "Paper").click()
+        chk("both see paper against rock", until(A, lambda: [(D(q)["me"] or {}).get(k) for q, k in ((A, "me"), (A, "th"), (B, "me"), (B, "th"))] == [1, 0, 0, 1]), str([D(A), D(B)]))
+        A.wait_for_timeout(700); shot(A, "shake"); A.wait_for_timeout(1000); shot(A, "open"); A.wait_for_timeout(500); shot(B, "end")
+        chk("one point for her", [(D(A)["me"] or {}).get(k) for k in "ab"] == [1, 0] and [(D(B)["me"] or {}).get(k) for k in "ab"] == [0, 1], str([D(A), D(B)]))
+        for n in (2, 3):
+            chk(f"round for point {n}", until(A, lambda: btn(A, "Scissors").is_enabled() and btn(B, "Paper").is_enabled() and not D(A)["me"]["show"] and not D(B)["me"]["show"]))
+            btn(A, "Scissors").click(); btn(B, "Paper").click()
+            chk(f"point {n}", until(A, lambda: D(A)["me"]["a"] == n and D(B)["me"]["b"] == n), str([D(A), D(B)]))
+        A.wait_for_timeout(600); shot(A, "won"); shot(B, "lost")
+        chk("three points: she has won, on both screens", A.locator(".duprize").inner_text() == "You win!" and B.locator(".duprize").inner_text().endswith("wins!"))
+        chk("then it is over for both", until(A, lambda: not D(A)["me"] and not D(B)["me"] and not D(A)["n"] and not D(B)["n"], 12000), str([D(A), D(B)]))
+        chk("the prize is hers: 15 coins, nothing for him", until(A, lambda: "95" in A.locator("#coins").inner_text()) and "0" == B.locator("#coins").inner_text().strip(), A.locator("#coins").inner_text() + "/" + B.locator("#coins").inner_text())
+        chk("and the buttons are back", A.evaluate("()=>!document.body.classList.contains('dueling')"))
+        A.evaluate("()=>window.__duelAsk()"); until(B, lambda: btn(B, "Play").is_visible(), 12000); btn(B, "Play").click(); until(A, lambda: ph(A) == "play"); B.close()
+        chk("the other one leaves: it ends", until(A, lambda: not D(A)["me"], 12000), str(D(A)))
+    finally:
+        a.close()
+
+
 # --- turning somebody into a chick (Sisi, 27 Dec 2026, like in Panfu) ---
 def chick(pw, chk, device):
     a = Ctx(pw, device); A = a.pg
@@ -2684,6 +2731,8 @@ JOURNEYS = [
     ("P chick", chick, PHONE),
     ("D hug and kiss", hug_kiss, DESKTOP),
     ("P hug and kiss", hug_kiss, PHONE),
+    ("D duel", duel, DESKTOP),
+    ("P duel", duel, PHONE),
     ("D ask letter", ask_letter, DESKTOP),
     ("P ask letter", ask_letter, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
