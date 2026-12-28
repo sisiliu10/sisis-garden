@@ -5806,3 +5806,59 @@ def jump_everywhere(pw, chk, device):
 
 
 JOURNEYS += [("D jump everywhere", jump_everywhere, DESKTOP), ("P jump everywhere", jump_everywhere, PHONE)]
+
+
+# ---------- the bakehouse on the farm (27 Dec 2026): build it with sticks and stones, bake, collect the neighbours' recipes ----------
+def bakehouse(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    B = lambda: pg.evaluate("()=>window.__bake()")
+    crate = lambda: pg.evaluate("()=>window.__veg_state().crate")
+    row = lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/(?!b813)[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data.bk||{}:{}}")
+    near = lambda: (pg.evaluate("()=>{const b=window.__bake().at;window.__avAt(b[0]-30,b[1]+22);window.__area('farm')}"), pg.wait_for_timeout(1200))
+    tap = lambda: c.point(*pg.evaluate("()=>window.__bakeSpot()"))
+    tray = lambda k: pg.locator(f"#vegM .vegs[data-k='{k}']")
+    away = lambda: (pg.evaluate("()=>document.querySelector('#vegX').click()"), pg.wait_for_timeout(300))
+    try:
+        c.enter(visit=False); pg.evaluate("()=>window.__vgXP(0)"); pg.wait_for_timeout(500)
+        chk("a new gardener has no building site yet", not B()["on"], str(B()))
+        at = B()["at"]; free = lambda x, y: pg.evaluate("a=>window.__flFreeAt(...a)", [x, y])
+        chk("its place is kept free of plants", not free(at[0], at[1] - 8) and not free(at[0] + 20, at[1] - 50))
+        pg.evaluate("a=>window.__flAdd('toadstool',a[0],a[1]-8)", at)   # one that was sown there before the bakehouse came
+        pg.evaluate("()=>window.__vgXP(400)"); near()
+        chk("from level 3 it lies on the farm", B()["on"] and B()["stage"] == 0, str(B()))
+        chk("not on a plant that grows there", wait_text_fn(pg, lambda: B()["at"] != at, 6000), str(B()))
+        pg.evaluate("()=>window.__flDrop(window.__flora_state().n-1)")
+        pg.evaluate("()=>window.__smithSet({st:0,sn:0})"); tap(); pg.wait_for_timeout(1800)
+        chk("with nothing in the basket nothing is built", B()["w"] + B()["s"] == 0 and not B()["open"], str(B()))
+        pg.evaluate("()=>window.__smithSet({st:10,sn:9})"); near(); tap()
+        chk("eight sticks and eight stones: the oven stands, the rest stays yours", wait_text_fn(pg, lambda: B()["stage"] == 1, 5000) and pg.evaluate("()=>[window.__smith().st,window.__smith().sn]") == [2, 1], str(B()))
+        pg.wait_for_timeout(4000); pg.evaluate("()=>window.__smithSet({st:0,sn:0})")
+        pg.evaluate("()=>{window.__vegFill({potato:4,corn:2});document.querySelector('#vegX').click()}"); near(); tap()
+        chk("a tap on the oven opens the recipes", wait_text_fn(pg, lambda: B()["open"], 5000), str(B()))
+        chk("only the first recipe is yours", tray("bread").is_enabled() and pg.locator("#vegM .vegs.locked").count() == 5)
+        bb = pg.locator("#vegM .vegp").bounding_box(); spot = pg.evaluate("()=>window.__bakeSpot()")
+        chk("the oven stays in sight over the tray", bb["y"] > spot[1], f"{bb} {spot}")
+        c.press(tray("bread"))
+        chk("three potatoes go in and it bakes", wait_text_fn(pg, lambda: B()["k"] == "bread" and crate().get("potato") == 1, 3000), str(crate()))
+        tap(); pg.wait_for_timeout(1500)
+        chk("while it bakes nothing else goes in", not B()["open"] and B()["k"] == "bread" and not crate().get("bread"), str(B()))
+        chk("it is saved", wait_text_fn(pg, lambda: row().get("k") == "bread" and row().get("w") == 8, 5000), str(row()))
+        pg.evaluate("()=>{window.__vgSkip=(window.__vgSkip||0)+11*60e3}"); tap()
+        chk("ten minutes later a tap takes the bread out", wait_text_fn(pg, lambda: crate().get("bread") == 1 and not B()["k"], 5000), str(crate()))
+        pg.evaluate("()=>window.__smithSet({st:12,sn:12})"); near(); tap()
+        chk("twelve and twelve more: the bakehouse", wait_text_fn(pg, lambda: B()["stage"] == 2, 5000), str(B()))
+        pg.wait_for_timeout(4000)
+        chk("a neighbour waits at the counter", wait_text_fn(pg, lambda: B()["guest"], 3000) and B()["wish"] == "bread", str(B()))
+        n0 = pg.evaluate("()=>window.__veg_state().coins"); near(); tap()
+        chk("they get the bread, pay, and their recipe is yours", wait_text_fn(pg, lambda: len(B()["rec"]) == 2 and not crate().get("bread"), 6000) and pg.evaluate("()=>window.__veg_state().coins") == n0 + 48, str(B()))
+        chk("the new recipe is shown", wait_text_fn(pg, lambda: pg.locator("#upwow.show").count() == 1, 4000))
+        chk("one guest a day", B()["guest"] is None, str(B()))
+        pg.wait_for_timeout(4000)
+        pg.evaluate("()=>{window.__vegFill({bread:1});document.querySelector('#vegX').click()}"); pg.evaluate("()=>window.__idaDish()")
+        chk("Ida takes a bread too and gives her strawberry cake", "strawc" in B()["rec"], str(B()))
+        chk("saved", wait_text_fn(pg, lambda: row().get("w") == 20 and row().get("r", 0) >= 33, 5000), str(row()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D bakehouse", bakehouse, DESKTOP), ("P bakehouse", bakehouse, PHONE)]
