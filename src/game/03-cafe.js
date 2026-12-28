@@ -123,7 +123,7 @@ function cfFindsTop(t){   /* a heart of steam from the machine */
   if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=CF_MACH+14,y=88-Math.round(p*14);X.globalAlpha=.9*(1-p);
     [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(x+a,y+b,1,1,'#ffffff'));X.globalAlpha=1;}}
 function cafePointer(lx,ly){
-  if(talOn()){talClose();return;}   /* a tap beside the paper: the talk waits where it is (10-talk.js) */
+  if(talOn()){talBeside();return;}   /* a tap beside the paper: on to the next line, or with A B C open the talk waits where it is (10-talk.js) */
   if(shfTap(lx,ly))return;   /* the board with the shifts, and everything while one runs (10-shift.js) */
   if(cafeFindAt(lx,ly))return;   // a little thing to discover
   if(cfHeldK()){   // holding a treat: tap someone to give it to them
