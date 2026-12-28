@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Das Zimmer bekommt Möbel mit Charakter
+- Sisi: "Was würdest du noch verbessern an dem Cottage Room?", fünf Vorschläge, "setzt es um". Alle fünf gebaut (`03-room-shapes.js`).
+- Bett, Sofa, Schrank, Nachttisch, Stehlampe und Teppich in je sechs Formen, in allen Farben; ein Look zieht die passenden an. Das Zimmer steht auf einer Wiese unter dem Himmel der Uhrzeit. Bett in der Ecke, Mitte frei. Auf Sofa und Sitzsack sitzt man, Mochi schläft auf dem Teppich, die Ernte liegt im Regal, über dem Bett hängt ein Bild mit dem liebsten Freund.
+- Annahmen: Formen kosten nichts, wie Farben. Selbst verschobene Möbel bleiben, wo sie stehen, alles andere bekommt den neuen Platz. Liegt nichts in der Kiste, zeigt das Regal Sorten, die zum Gartenlevel passen.
+
 ## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.
