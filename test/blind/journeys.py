@@ -149,6 +149,18 @@ def sow_and_water(pw, chk, device):
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointermove", x + dx / 2, y); fire("pointermove", x + dx, y); fire("pointerup", x + dx, y); pg.wait_for_timeout(300)
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
+        # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
+        pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
+        n = F()["n"]; at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); x, y = at(150, 296)
+        fire("pointerdown", x + 20, y); fire("pointermove", x + 24, y + 5); pg.wait_for_timeout(600)
+        for k in range(1, 7): fire("pointermove", x + 24 + k * 5, y + 5 - k * 3); pg.wait_for_timeout(30)
+        last = F()["plants"][-1]; fy = at(0, last["y"])[1]
+        chk("a sprout is caught beside it too, and hangs above the finger", mode() is not None and last["x"] > 155 and y - 13 - fy > 20, "%s finger %s foot %s" % (last, y - 13, fy))
+        fire("pointerup", x + 54, y - 13); pg.wait_for_timeout(200); before = F()["plants"]
+        x, y = at(62, 309); fire("pointerdown", x, y); fire("pointermove", x + 10, y - 50); fire("pointermove", x + 12, y - 70); fire("pointerup", x + 12, y - 70); pg.wait_for_timeout(200); after = F()["plants"]
+        moved = [p for p, o in zip(after, before) if (p["x"], p["y"]) != (o["x"], o["y"])]; was = [o for p, o in zip(after, before) if (p["x"], p["y"]) != (o["x"], o["y"])]
+        chk("in a dense patch the one under the finger moves, no other", len(moved) == 1 and (was[0]["x"], was[0]["y"]) == (62, 311), "%s %s" % (was, moved))
+        c.press(c.btn("Done")); pg.evaluate("n=>{while(--n)window.__flDrop(n)}", n); pg.wait_for_timeout(300)
         c.press(pg.locator("#bAdd")); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(300)
         chk("in the gardener mode a tap only picks it", F()["n"] == 1 and seen(c.btn("Dig up")))

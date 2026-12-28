@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Kleine Samen lassen sich leicht verschieben (live, Sisi: "Ok")
+- Sisi mit Bild von drei frischen Keimlingen: "Nicht so einfach diese kleinen Samen zu verschieben grade". Ein Keimling ist auf dem Handy nur ein paar Pixel groß und verschwindet unter dem Finger.
+- Der Finger muss nur noch in die Nähe (`floraGrab`, das Nächste zählt), beim Halten wird der Keimling zur ausgewachsenen Blume und schwebt über dem Finger. Halten dauert etwas kürzer (0,45 s), ein leichtes Wackeln bricht es nicht mehr ab, am Bildrand wandert die Ansicht mit.
+
 ## 28 Dec 2026: Das Freundebuch ist ein richtiges Album (Sisi: "Ja, alles")
 - Sisi: "how could you make it look nicer and like go there more often", "how could I make invite friends more appealing". Sie hat die Entwürfe gesehen und alles gewählt.
 - Freunde sind Fotos an dem Ort, an dem sie gerade sind. Jeder hat eine Seite mit Lieblingsblume, Tier und "You are", dazu "Together" mit ersten Malen, Briefen und Bildern. Jeden Tag eine Frage zum Antippen; die Antworten der Freunde öffnen sich erst nach der eigenen.
