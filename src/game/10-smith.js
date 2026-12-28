@@ -136,5 +136,6 @@ function smithBlocked(x,y){const q=SM_AT;if(x>q.x-28&&x<q.x+28&&y>q.y-(smBuilt()
   return smBuilt()&&(Math.abs(x-SM_ANV.x)<10&&y>SM_ANV.y-6&&y<SM_ANV.y+2||Math.abs(x-SM_RACK.x)<10&&y>SM_RACK.y-4&&y<SM_RACK.y+2);}
 // tests and screenshots
 window.__smith=()=>{const b=wdBag();return {st:b.st,sn:b.sn,ss:b.ss,sg:b.sg,fs:b.fs,fd:b.fd,built:smBuilt(),forge:smForge?smForge.n:null,finds:smFinds.map(f=>({k:f.k,x:f.x,y:f.y}))};};
+window.__smithAway=()=>{smFinds=[];smFindT=1e9;};   /* no sticks or stones lying about (a tap on one walks there) */
 window.__smithSet=o=>{Object.assign(wdBag(),o);wdSave();return window.__smith();};
 window.__smithSpot=()=>[(RX+SM_AT.x)*S,(RY+SM_AT.y-12)*S];
