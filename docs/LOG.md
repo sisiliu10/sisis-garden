@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Kleine Samen lassen sich leicht verschieben
+- Sisi mit Bild von drei frischen Keimlingen: "Nicht so einfach diese kleinen Samen zu verschieben grade". Ein Keimling ist auf dem Handy nur ein paar Pixel groß und verschwindet unter dem Finger.
+- Der Finger muss nur noch in die Nähe (`floraGrab`, das Nächste zählt), beim Halten wird der Keimling zur ausgewachsenen Blume und schwebt über dem Finger. Halten dauert etwas kürzer (0,45 s), ein leichtes Wackeln bricht es nicht mehr ab, am Bildrand wandert die Ansicht mit.
+
 ## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
