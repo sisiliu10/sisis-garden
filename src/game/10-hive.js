@@ -4,6 +4,12 @@
    a flowering one. The big flowers give nectar: for a few seconds the wasps are dizzy, a touch sends them home. In every garden a
    little bee is lost; found, it flies along behind you, and when a wasp gets you, one of them startles instead of a heart
    going. Each garden looks different, the wasps get more and quicker. Uses the painting helpers of 10-bee.js. */
+/* pixel numbers (3 x 5) */
+const HV_DIG=['111101101101111','010110010010111','111001111100111','111001011001111','101101111001001','111100111001111',
+  '111100111101111','111001010010010','111101111101111','111101111001111'];
+function hvNum(s,x,y,k,c){let cx=x;for(const ch of String(s)){if(ch===':'){AR(cx,y+k,k,k,c);AR(cx,y+3*k,k,k,c);cx+=2*k;continue;}
+  const d=HV_DIG[+ch];if(d)for(let q=0;q<15;q++)if(d[q]==='1')AR(cx+(q%3)*k,y+Math.floor(q/3)*k,k,k,c);cx+=4*k;}}
+const hvNumW=(s,k)=>[...String(s)].reduce((w,ch)=>w+(ch===':'?2:4)*k,0)-k;
 const HV_LATE=12,HV_EARLY=5;   // how many pixels after or before a corner a turn still counts
 const HV_T=16;   // one step; paths are 22 wide, hedges 10, so two steps are always 32
 const HV_KEY={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d'};let hvHeld=[];   // direction keys that are down, the newest first
@@ -238,7 +244,7 @@ const HIVE={
     if(!(this.safe>0&&Math.floor(T*12)%2))this.flip(beeSprite[tilt+1][wing],bx,by-15+bob,b.face<0,13);
     if(play&&!this.steered&&!hurt){const k=Math.floor(T*2.5)%2*2;HV_WAYS.forEach(([dx,dy])=>{if(!this.open(b.c+dx,b.r+dy))return;const x=bx+dx*(20+k),y=by+dy*(20+k);   // first steps: arrows where the ways are
       [[BEE_INK,1],['#fffdf7',0]].forEach(([c,o])=>{for(let i=0;i<4;i++){const l=i*2+1+o*2,z=2-i;if(dx)beeR(g,x+dx*z-o,y-(l-1)/2,1+o*2,l,c);else beeR(g,x-(l-1)/2,y+dy*z-o,l,1+o*2,c);}});});}
-    this.nums.forEach(q=>{const s=String(q.n),x=Math.round(q.x-tfTextW(s,2)/2),y=Math.round(q.y)-10;for(const [a,b2] of [[-1,0],[1,0],[0,-1],[0,1],[1,1],[-1,1],[1,-1],[-1,-1]])tfText(s,x+a,y+b2,2,BEE_INK);tfText(s,x,y,2,'#ffd23f');});
+    this.nums.forEach(q=>{const s=String(q.n),x=Math.round(q.x-hvNumW(s,2)/2),y=Math.round(q.y)-10;for(const [a,b2] of [[-1,0],[1,0],[0,-1],[0,1],[1,1],[-1,1],[1,-1],[-1,-1]])hvNum(s,x+a,y+b2,2,BEE_INK);hvNum(s,x,y,2,'#ffd23f');});
     this.glow(T);g.restore();
     const hy=Math.round(this.sat+30/(arcCv.getBoundingClientRect().height/this.H||2))-6;if(play)for(let i=0;i<3;i++)g.drawImage(hvHeart[i<this.lives?0:1],6+i*14,hy);
   },

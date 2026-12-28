@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Hangman und Twofold raus (Sisi: "Remove hangman game", "Twofold game raus")
+- Das Gänseblümchen mit Gesicht steht nicht mehr im Garten, auf dem Cafétisch von Twofold steht jetzt ein Gänseblümchen in einer kleinen Vase. Beide sind aus der Spieleliste (jetzt 11 Spiele). Gespeicherte Bestwerte bleiben unberührt. Der Code liegt in git.
+
 ## 28 Dec 2026, night: Leon's face
 - Sisi: "His face looks bad". The long hair hung like two boards beside a narrow face. New: round face, ears, short tousled hair, thicker brows, nose without orange; the small figure has the short hair too, so both match.
 

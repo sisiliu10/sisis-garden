@@ -351,44 +351,6 @@
   /* every party game its own little world */
   .gpnl .c4logo{color:#fff6e0;text-shadow:2px 2px 0 rgba(0,0,0,.35)}.gpnl .c4logo span{color:#f2c94c}
   .gpnl .qtop .btn{background:#fff;color:var(--ink)}
-  /* Hangman: the scene fills the screen (04-hang.js, 04-hang-art.js), the word and the keys lie on the meadow at the bottom */
-  #hangM,html.edge #hangM{padding:0}
-  .hgame{position:relative;width:100%;height:100%;overflow:hidden;background:#84bc52;color:var(--ink);--hgo:-3px 0px 0 var(--ink),3px 0px 0 var(--ink),0px -3px 0 var(--ink),0px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0px 5px 0 var(--ink),-2px 4px 0 var(--ink),2px 4px 0 var(--ink);--hgs:-2px 0px 0 var(--ink),2px 0px 0 var(--ink),0px -2px 0 var(--ink),0px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink),0px 3px 0 var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
-  .hgcv{position:absolute;left:0;top:0;image-rendering:pixelated}
-  .hgame .hgx{float:none;position:absolute;z-index:3;right:12px;top:calc(var(--sat,0px) + 10px);width:44px;height:44px;margin:0;font-size:22px}
-  .hgcat{position:absolute;left:64px;right:64px;top:calc(var(--sat,0px) + 18px);text-align:center;font-size:22px;line-height:28px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs);pointer-events:none}
-  .hgcat.title{left:0;right:0;top:calc(var(--sat,0px) + 9vh);font-size:clamp(40px,min(14vw,9vh),84px);line-height:1;font-weight:700;color:#ffd23f;text-shadow:var(--hgo)}
-  .hgrun{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 50px);text-align:center;font-size:30px;line-height:36px;font-weight:700;color:#ffd23f;text-shadow:var(--hgo);pointer-events:none}
-  .hgnames span{position:absolute;padding:0 5px;white-space:nowrap;font-size:14px;line-height:20px;font-weight:600;background:#fffdf7;pointer-events:none}
-  .hgnames b{color:#c96f6f}
-  .hgbee{position:absolute;width:60px;height:60px;padding:0;border:0;background:none;cursor:pointer;outline-offset:-4px}
-  .hgtip{position:absolute;width:68px;text-align:center;font-size:14px;line-height:24px;font-weight:600;background:#fffdf7;clip-path:var(--sf-small-clip);pointer-events:none}
-  .hglow{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 14px);padding:0 6px;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
-  .hgword{display:flex;justify-content:center;gap:4px;width:100%;max-width:calc(var(--n)*50px);min-height:44px}
-  .hgword span{flex:1 1 0;min-width:0;max-width:46px;height:44px;display:flex;align-items:center;justify-content:center;font-size:min(26px,calc(110vw/var(--n)));line-height:1;font-weight:700;background:#f6ead2;box-shadow:inset 0 -4px 0 #d9c4a3;clip-path:var(--sf-small-clip)}
-  .hgword span.on{background:#fffdf7;animation:hgpop .28s steps(5)}
-  .hgword span.miss{color:#e8506c}
-  .hgword span.won{background:#ffd23f;box-shadow:inset 0 -4px 0 #dfa868;animation:hgwon .5s steps(8) both}
-  @keyframes hgpop{0%{transform:translateY(10px)}50%{transform:translateY(-8px)}100%{transform:none}}
-  @keyframes hgwon{0%{transform:none}45%{transform:translateY(-14px)}100%{transform:none}}
-  .hgbox{position:relative;width:100%;max-width:620px;display:grid}
-  .hgbox>*{grid-area:1/1}
-  .hgkeys{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.hgkeys.off{visibility:hidden;pointer-events:none}
-  .hgrow{display:flex;gap:4px;justify-content:center}
-  .hgkey{flex:0 1 58px;min-width:0;height:52px;padding:0 0 3px;border:0;font:700 22px/1 PxNum,"Pixelify Sans",sans-serif;color:var(--ink);background:#fffdf7;box-shadow:inset 0 -5px 0 #d9c4a3;clip-path:var(--sf-small-clip);cursor:pointer;touch-action:manipulation}
-  .hgkey:active:not([disabled]){transform:translateY(2px);box-shadow:inset 0 -2px 0 #d9c4a3}
-  .hgkey[disabled]{cursor:default}.hgkey.hit{background:#f4a7b9;box-shadow:inset 0 -5px 0 #b97a8c}.hgkey.miss{background:#4a7a32;color:#82b05a;box-shadow:none}
-  .hgcard{align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto;animation:hgpop .28s steps(5)}.hgcard[hidden]{display:none}
-  .hgbig{font-size:36px;line-height:40px;font-weight:700;color:#fffdf7;text-shadow:var(--hgo)}
-  .hgsay{font-size:18px;line-height:24px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs)}
-  .hgbest{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:18px;line-height:24px;font-weight:600;color:#fffdf7;text-shadow:var(--hgs)}.hgbest b{color:#ffd23f}
-  .hgame .hggo{min-width:180px;padding:10px 18px 12px;font-size:24px;line-height:30px;font-weight:700;background:#ffd23f;color:var(--ink)}
-  .hgame .hggo:hover{background:#f2d16b}
-  .hgalt{border:0;background:none;padding:6px 10px;font:600 17px/22px PxNum,"Pixelify Sans",sans-serif;color:#fffdf7;text-shadow:var(--hgs);cursor:pointer}
-  .hgown{display:flex;gap:8px;align-items:center}.hgown .inp{width:180px;height:50px;font-size:20px;border:3px solid var(--ink);background:#fffdf7}.hgame .hgown .hggo{min-width:84px}
-  @media (max-height:700px){.hgkey{height:44px;font-size:20px}.hglow{gap:10px}.hgrun{top:calc(var(--sat,0px) + 44px)}}
-  @media (max-height:500px){.hgkey{height:32px;font-size:17px;box-shadow:inset 0 -3px 0 #d9c4a3}.hgword span{height:32px;font-size:20px}.hgword{min-height:32px}.hglow{gap:6px;bottom:calc(var(--sab,0px) + 6px)}.hgkeys{gap:3px}.hgrun{left:12px;right:auto;top:calc(var(--sat,0px) + 12px)}.hgbig{font-size:24px;line-height:26px}.hgcard{gap:4px}.hgame .hggo{padding:3px 14px 5px;font-size:20px}}
-  @media (prefers-reduced-motion:reduce){.hgword span.on,.hgword span.won,.hgcard{animation:none}}
   /* Stadt Land Fluss: a squared notepad with a spiral and a red margin */
   .gpnl.t-slf{background:#fffdf7;background-image:linear-gradient(90deg,transparent 30px,#f2a3a3 30px 32px,transparent 32px),linear-gradient(#d6e4f5 1px,transparent 1px),linear-gradient(90deg,#d6e4f5 1px,transparent 1px);background-size:100% 100%,16px 16px,16px 16px;color:#25407a;padding-top:22px;position:relative}
   .gpnl.t-slf::before{content:'';position:absolute;left:10px;right:10px;top:6px;height:10px;background:radial-gradient(circle at 50% 50%,#8a8fa0 3px,transparent 4px) 0 0/18px 10px repeat-x}
