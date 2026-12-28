@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Platz für 150 Pflanzen
+- André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
+- Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.
+
 ## 28 Dec 2026: Eine Blume gedrückt halten und umpflanzen (live, Sisi: "Ja, live")
 - André im Spiel: "Wie pflanze ich meine Blume um??". Der Gärtnermodus lag nur hinter "+ Add". Sisi zum Vorschlag: "Ja".
 - Hält man eine eigene Pflanze gut eine halbe Sekunde, geht der Gärtnermodus auf, die Pflanze ist gewählt und lässt sich gleich weiterziehen. Undo und Done wie immer. Ein Tipp gräbt weiter nichts aus, ein Wisch schaut sich nur um.
