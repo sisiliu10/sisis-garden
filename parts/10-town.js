@@ -1,4 +1,4 @@
-/*c70a3ff0c7*/
+/*36b2981963*/
 
 
 
@@ -52,13 +52,14 @@ g.save();g.beginPath();g.rect(x-12,y-5,24,8);g.clip();drawAvatar(g,x,y,st.R.look
 g.save();g.beginPath();g.rect(x-12,y-44,24,39);g.clip();drawAvatar(g,x,y+4,st.R.look,Object.assign({},o,{shadow:false}));g.restore();}
 else drawAvatar(g,x,y,st.R.look,o);
 if(st.R.k==='marta'&&!st.back){R(x-3,y-13,7,8,'#fffdf7');R(x-3,y-13,7,1,'#f6ead2');R(x-1,y-10,3,2,'#f6ead2');R(x-4,y-14,1,2,'#f6ead2');R(x+3,y-14,1,2,'#f6ead2');R(x+2,y-8,1,1,'#f6ead2');}
-townProps(Object.assign({},st,{y:st.R.k==='pia'?y+4:y}),t);}
+townProps(Object.assign({},st,{y:st.R.k==='pia'?y+4:y}),t);{const L=bqOf(st.R.k);if(L.length&&!st.back)bqMini(Math.round(x)+8,Math.round(y)-4,L);}}
 
 let townSays={};
 function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}
 function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
 function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
+if(bqTown(st))return true;
 if(place==='forest'&&townBerryTap(st))return true;
 if(place==='cafe'&&townPiaTart(st))return true;
 const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;

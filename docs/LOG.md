@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Blumensträuße (wartet auf Sisis "live")
+- Sisi: "What if everything is full already?", zum Vorschlag "Ja, bauen". Kleine Blumen pflücken, zum Strauß binden, verschenken; ihr Platz auf der Wiese ist danach frei.
+- Tulpe unten, dritter Reiter "Bouquet": 3 bis 6 reife kleine Blumen antippen, "Tie". Der Strauß liegt in der Hand (Freunde sehen ihn) und geht an Freunde, Ida, die vier Bewohner oder in die neue Vase im Zimmer. Ein normaler Tipp pflückt nie etwas.
+- Die Frage "Still working on ...?" ist raus (sie gehörte zu den alten Projekten).
+- Annahmen: 10 Münzen pro Strauß von Ida und Bewohnern, je einmal am Tag; an Freunde zählt er zu den drei Briefen am Tag; ein Strauß auf einmal; große Pflanzen bleiben stehen.
+
 ## 28 Dec 2026: Platz für 150 Pflanzen (live)
 - André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
 - Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.

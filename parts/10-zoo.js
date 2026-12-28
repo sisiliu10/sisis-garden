@@ -1,4 +1,4 @@
-/*1eafb70a40*/
+/*21d8310821*/
 
 
 
@@ -289,7 +289,7 @@ return dd<=0?'this '+part:dd===1?'yesterday '+part:'on '+wd+' '+part;
 function mailDate(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const dd=Math.round((a-new Date(d).setHours(0,0,0,0))/864e5);
 return dd<=0?'Today':dd===1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function mailTitle(L){
-if(L.k==='f'&&L.f==='letter')return L.y?L.n+' said yes!':'From '+L.n;
+if(L.k==='f'&&L.f==='letter')return L.y?L.n+' said yes!':(L.bq?'Flowers from ':'From ')+L.n;
 if(L.f==='heart')return L.n+' loves your letter';
 if(L.k==='f')return L.f==='gift'?L.n+' sent you '+(vegBy(L.veg)?'a '+vegBy(L.veg).n.toLowerCase():'a gift'):L.n+' watered your plants';
 if(L.k==='h')return 'Welcome to your mailbox';
@@ -298,7 +298,7 @@ const ks=[...new Set(L.l.map(e=>e[0]))];
 return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.drw&&!L.g?[cleanText(L.txt)]:[];
+if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.drw&&!L.bq&&!L.g?[cleanText(L.txt)]:[];
 if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too.'];
 if(L.k==='w'){const x=L.x||{},P=[];
 P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
@@ -318,7 +318,7 @@ function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e
 (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',by:r.by,n:r.n||'A friend',veg:r.k});});
 (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+(Date.parse(r.d)||at),t:at,k:'f',f:'water',by:r.by,n:r.n||'A friend'});});
 const lold=Date.now()-60*864e5;
-(typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,drw:e.d,g:e.g,y:e.y,by:e.by});});
+(typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,drw:e.d,bq:e.b,g:e.g,y:e.y,by:e.by});});
 (typeof ltrHearts!=='undefined'?ltrHearts:[]).forEach(e=>{if(e.at>old)out.push({i:'fh'+e.by+e.at,t:e.at,k:'f',f:'heart',by:e.by,n:e.n||'A friend'});});
 return out;}
 const mailFrRead=m=>zooState().rd.includes(m.i);

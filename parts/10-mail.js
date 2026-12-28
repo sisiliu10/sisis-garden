@@ -1,4 +1,4 @@
-/*3525a6c3cf*/
+/*af6ea627bf*/
 
 
 
@@ -31,6 +31,7 @@ const mbLook=id=>{const g=id&&gardensList.find(x=>x.id===id);return g&&g.data&&g
 
 function mbKind(P,f,a,b){
 if(f==='water'){P(a+3,b,1,2,'#4b9bd6');P(a+2,b+2,3,1,'#4b9bd6');P(a+1,b+3,5,3,'#4b9bd6');P(a+2,b+6,3,1,'#4b9bd6');P(a+2,b+3,1,2,'#fffdf7');}
+else if(f==='flowers'){P(a+2,b,3,7,'#e8506c');P(a,b+2,7,3,'#e8506c');P(a+1,b+1,5,5,'#e8506c');P(a+2,b+2,3,3,'#ffd23f');}
 else if(f==='gift'){P(a,b+2,8,6,'#c99b5c');P(a,b+2,8,1,'#f2d16b');P(a+3,b+2,2,6,'#d9483b');P(a+2,b,1,2,'#d9483b');P(a+5,b,1,2,'#d9483b');}}
 const mbTint=m=>m.k==='h'?'mint':m.f==='water'?'sky':m.f==='heart'?'rose':['rose','mint'][mbHash(m.by)%2];
 function mbBody(P,a,b,t){const[C,L,D]=mbCol[t],W=MB_EW,H=MB_EH;P(a+1,b,W-2,H,'#2a2430');P(a,b+1,W,H-2,'#2a2430');P(a+1,b+1,W-2,H-2,C);P(a+1,b+H-3,W-2,2,D);}
@@ -46,7 +47,7 @@ function mbEnv(m,nw,top){const up=!nw&&top?MB_UP:0,c=mbCv(MB_EW,MB_EH+up),P=mbPe
 if(up){mbFlap(P,0,up,1-up,t);P(14,5,58,up,'#2a2430');P(15,6,56,up,'#fffdf7');P(21,11,30,1,'#d9c4a3');P(21,15,42,1,'#d9c4a3');}
 mbBody(P,0,up,t);if(!up)mbFlap(P,0,0,27,t);if(nw&&top)mbSeal(P,43,27,0);
 mbStamp(c,5,H-21,m.k==='h'?null:mbLook(m.by));
-mbKind(P,m.f,17,H-12);if(nw&&!top)mbHeart(P,MB_EW-14,H-15,'#d9483b','#fffdf7');return c;}
+mbKind(P,m.bq?'flowers':m.f,17,H-12);if(nw&&!top)mbHeart(P,MB_EW-14,H-15,'#d9483b','#fffdf7');return c;}
 
 let mbM=null;function mbFit(el,text,max,big,small){mbM=mbM||document.createElement('canvas').getContext('2d');let s=big;for(;s>small;s--){mbM.font=s+'px '+MB_FN;if(mbM.measureText(text).width<=max)break;}el.style.fontSize=s+'px';}
 
@@ -111,19 +112,20 @@ P(2,2,8,6,'#e8506c');P(3,8,6,1,'#c96f6f');P(2,0,2,2,'#e8506c');P(5,0,2,2,'#e8506
 function mbLetter(body,L){mbSize();mbMode('paper');const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
 const v=el('div','mlv'),hd=el('div','mbhd'),who=el('div'),face=mbCv(17,17),name=L.k==='h'?'Welcome':L.n,isL=L.k==='f'&&L.f==='letter';mbStamp(face,0,0,L.k==='h'?null:mbLook(L.by));
 who.append(el('div','mh',name),el('div','md',mailDate(L.t)));hd.append(face,who);v.appendChild(hd);
-const words=isL&&!L.pic&&!L.drw&&!L.g,tx=el('div','mbtx');
+const words=isL&&!L.pic&&!L.drw&&!L.bq&&!L.g,tx=el('div','mbtx');
 if(words){const s=cleanText(L.txt);if(s.length>70)tx.classList.add('long');tx.append(el('p','','Dear '+((me()&&me().name)||'friend')+','),el('p','',s));}
 else if(L.k==='h'){tx.classList.add('long');mailParas(L).forEach(p=>tx.appendChild(el('p','',p)));}
 else if(L.k==='f'&&!isL)tx.append(el('p','',mailTitle(L)+'.'));
 else tx.classList.add('pic');
-if(L.drw)tx.appendChild(ltrSketch(L.drw));else if(L.pic)tx.appendChild(ltrPicCanvas(L.pic));
+if(L.drw)tx.appendChild(ltrSketch(L.drw));else if(L.bq)tx.appendChild(bqCv(L.bq,mbQ+1));else if(L.pic)tx.appendChild(ltrPicCanvas(L.pic));
 if(L.g&&L.y)tx.appendChild(ltrCoupon(L.g,'said yes!',''));else if(L.g){tx.appendChild(ltrCoupon(L.g,'for you',L.txt));ltrMine(L.by);}
 v.appendChild(tx);const sg=el('div','mbsg');sg.append(el('span','',isL?L.n:''),mbTulip());v.appendChild(sg);
 if(isL){const ft=el('div','ltrfoot mbft'),mo=el('button','mbmore'),rp=el('button','mlback ltrrep','Report'),row=el('div','mbrow');mo.type=rp.type='button';mo.setAttribute('aria-label','More');mo.append(el('i'),el('i'),el('i'));
 rp.hidden=true;mo.onclick=()=>{rp.hidden=!rp.hidden;};
-rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic||L.drw?'(a picture)':L.txt,g:L.pic||L.drw?'picture':'letter'});};
+rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.bq?'(flowers)':L.pic||L.drw?'(a picture)':L.txt,g:L.pic||L.drw?'picture':'letter'});};
 if(ltrCan(L.by)){
 if(L.g&&!L.y){if(ltrSaidYes(L.by,L.t))row.appendChild(el('span','ltryes','You said yes'));else row.appendChild(ltrStk('Yes!',()=>ltrYes(L),'',LTR_V_STK));}
+if(L.bq){const same=bqVase().join()===L.bq.join(),b=ltrStk('Vase',()=>{if(b.disabled)return;b.disabled=true;b.classList.add('pop');bqToVase(L.bq);},'mbvase',BQ_VASE_STK);b.disabled=same;row.appendChild(b);}
 row.appendChild(ltrStk('Reply',()=>{ltrWrite(L.by,'l');ltrTo.back=L.i;},'',MB_PEN));
 const on=ltrLoved(L.by,L.t),b=ltrStk('Love',()=>mbLoveTap(L,b),'mblove',mbLove(on));b.setAttribute('aria-pressed',on);row.appendChild(b);
 if(!on)ltrMine(L.by).ready.then(()=>{if(ltrLoved(L.by,L.t))mbLoved(b);});}

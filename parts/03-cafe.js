@@ -1,4 +1,4 @@
-/*0e0b9d63e7*/
+/*b8d0b58a5e*/
 
 
 
@@ -129,6 +129,7 @@ if(cfHeldK()){
 const st=townAt('cafe',lx,ly);if(st){townGive(st,cfHeld.k);cfHeld=null;cfIdaSay=null;return;}
 const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&lx>=q.x-8&&lx<=q.x+8&&ly>=(q.cs?q.y-40:q.y-30)&&ly<=q.y+2);
 if(p){cafeGiftTo(p);return;}}
+if(bqMine().length){const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&ltrCan(q.u)&&Math.abs(lx-q.x)<=8&&ly>=q.y-(q.cs?40:30)&&ly<=q.y+2);if(p){bqSend(p.u).then(ok=>{if(ok)cfSparkOn({box:[p.x-6,p.y-34,p.x+6,p.y-6]});});return;}}
 if(townTap('cafe',lx,ly))return;
 if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){{openCafeMenu();cfSeatAsked=true;}return;}cafeStand();}
 let hit=null,hd=1e9;for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){const d=Math.hypot(lx-(b[0]+b[2])/2,ly-(b[1]+b[3])/2)-(o.k==='ida'?6:0);if(d<hd){hd=d;hit=o;}}}
@@ -512,6 +513,7 @@ idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
 async function openIda(pre){
 if(!(scene==='house'&&hroom===5))return;
 if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}
+if(!idaAwayNow()&&idaTalkNow()!=='none'&&bqIda())return;
 if(!idaAwayNow()&&idaTalkNow()!=='none'&&idaDishTake())return;
 
 {const tk=idaTalkNow();if(tk==='none'){idaNoteSay();return;}

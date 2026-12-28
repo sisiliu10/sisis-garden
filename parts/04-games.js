@@ -1,4 +1,4 @@
-/*9407f9a19c*/const askM=document.getElementById('askM');
+/*b095b90204*/const askM=document.getElementById('askM');
 
 
 
@@ -159,42 +159,6 @@ if(st.ph==='end'&&role){if(isHost)add('Again',()=>{c4Reset();renderC4();},1);els
 }
 }
 setInterval(c4Tick,200);
-
-
-
-const stillM=document.getElementById('stillM');let stillP=null,stillArmed=false,stillDone=false;
-function lastTouch(p){const lg=(home&&home.logs&&home.logs[p.id])||[];return Math.max(p.t||0,p.last||0,lg.length?num(lg[lg.length-1].t,0):0);}
-function stillCandidate(){
-if(!home||visiting||scene!=='garden'||home.askDay===ofToday())return null;
-const now=Date.now(),ask=home.ask||{};
-return home.projects.filter(p=>now-lastTouch(p)>14*864e5&&(ask[p.id]||0)<now).sort((a,b)=>lastTouch(a)-lastTouch(b))[0]||null;
-}
-function stillAsk(p){
-stillP=p;stillArmed=false;
-const days=Math.floor((Date.now()-lastTouch(p))/864e5);
-document.getElementById('stillT').textContent=`Still working on ${p.code}?`;
-document.getElementById('stillS').textContent=[p.name&&p.name!==p.code?p.name:'',`Not watered for ${days} days.`].filter(Boolean).join('. ').replace('..','.');
-document.getElementById('stillNoS').textContent='Goes on the compost and stays visible there';
-home.askDay=ofToday();persist();
-stillM.classList.add('show');setTimeout(()=>document.getElementById('stillYes').focus(),30);
-}
-function stillClose(){stillM.classList.remove('show');stillP=null;}
-document.getElementById('stillYes').onclick=()=>{const p=stillP;if(!p)return;home.ask[p.id]=Date.now()+3*864e5;persist();stillClose();
-const [x,y]=posOf(p);av.target={x,y:y+10};};
-document.getElementById('stillLater').onclick=()=>{const p=stillP;if(!p)return;home.ask[p.id]=Date.now()+14*864e5;persist();stillClose();toast(`Okay, ${p.code} takes a break. I’ll ask again in two weeks.`,4000);};
-document.getElementById('stillNo').onclick=()=>{const p=stillP;if(!p)return;
-if(!stillArmed){stillArmed=true;document.getElementById('stillNoS').textContent='Tap again to compost';return;}
-{const c=JSON.parse(JSON.stringify(p));c.ct=Date.now();c.note=home.notes[p.id]||'';c.lg=(home.logs&&home.logs[p.id])||[];delete c.pos;
-home.compost=[c].concat(home.compost||[]).slice(0,30);compostFx(p.code);}
-home.projects=home.projects.filter(x=>x!==p);delete home.notes[p.id];if(home.logs)delete home.logs[p.id];delete home.ask[p.id];
-if(active===p)closePanel();
-persist();rebuildLabels();refreshChrome();stillClose();};
-(()=>{const c=document.getElementById('stillGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#6f9f4a';c.fillRect(0,4,160,1);
-for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#7dc46c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}})();pxCanvas(document.getElementById('stillGrass'),{tile:true});
-setInterval(()=>{
-if(stillDone||document.querySelector('.modal.show')||creator.classList.contains('show')||!document.getElementById('loading').hidden)return;
-const p=stillCandidate();if(p){stillDone=true;setTimeout(()=>{if(!document.querySelector('.modal.show')&&stillCandidate()===p)stillAsk(p);else stillDone=false;},2500);}
-},4000);
 document.getElementById('askNo').onclick=()=>askM.classList.remove('show');
 (()=>{const c=document.getElementById('askGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#6f9f4a';c.fillRect(0,4,160,1);
 for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#7dc46c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}

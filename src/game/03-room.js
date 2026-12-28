@@ -61,10 +61,11 @@ const RM_IT={
   plant:{n:'Plant',w:11,d:11,c:'pink',at:[96,17,0]},shelf:{n:'Bookshelf',w:30,d:11,c:'cream',at:[1,36,1]},desk:{n:'Desk',w:38,d:18,c:'cream',at:[1,68,1]},rec:{n:'Records',w:20,d:15,c:'oak',at:[86,36,0]},
   sofa:{n:'Sofa',w:38,d:18,c:'pink',at:[36,37,0],s:1},ctab:{n:'Table',w:18,d:14,c:'cream',at:[58,90,0],s:1},pshelf:{n:'Plants',w:28,d:11,c:'cream',at:[92,54,1],s:1},lamp:{n:'Lamp',w:8,d:8,c:'sun',at:[15,38,0],s:1},
   tank:{n:'Fish tank',w:22,d:12,c:'cream',at:[24,95,0],s:1},bean:{n:'Beanbag',w:16,d:16,c:'mint',at:[72,24,0],s:1},teddy:{n:'Teddy',w:11,d:11,c:'oak',at:[60,16,0],s:1},
+  vase:{n:'Vase',w:11,d:11,c:'mint',at:[90,68,0]},   /* only with flowers in it (10-bouquet.js) */
   rug:{n:'Rug',w:48,d:36,c:'lilac',at:[36,50,0]},
   win:{n:'Window',wall:1,w:40,h:40,c:'pink',at:[8,42,0]},pin:{n:'Pinboard',wall:1,w:28,h:20,at:[72,56,1]},photo:{n:'Picture',wall:1,w:28,h:24,at:[4,51,1]},poster:{n:'Poster',wall:1,w:20,h:24,at:[52,50,0],s:1}};
 const RM_IDS=Object.keys(RM_IT),RM_STAND=RM_IDS.filter(id=>!RM_IT[id].wall&&id!=='rug');
-const rmHere=id=>!RM_IT[id].s||hereOwns(id)||!!rmTry&&rmTry.id===id;
+const rmHere=id=>id==='vase'?bqVase().length>0:!RM_IT[id].s||hereOwns(id)||!!rmTry&&rmTry.id===id;
 /* the field as it is saved; only what was really changed is in it (bridge.js keeps the same shape) */
 function cleanRm(o){const r={};if(!o||typeof o!=='object')return r;const k8=x=>/^[a-z]{2,8}$/.test(x);
   ['w','f'].forEach(k=>{if(typeof o[k]==='string'&&k8(o[k]))r[k]=o[k];});
@@ -106,6 +107,9 @@ const RM_DRAW={
   sofa(L,C){L.legs(1,1,36,15,3,RM_COL.walnut);L.box(0,0,3,38,6,19,C);L.box(0,6,3,5,11,12,C);L.box(5,6,3,28,11,8,C);L.front(19,4,1,7,C[0],17);L.box(8,7,11,9,4,8,[C[1],C[2],C[3]]);L.box(33,6,3,5,11,12,C);},
   ctab(L,C){L.legs(1,1,16,12,7,C);L.box(0,0,7,18,14,2,C);L.box(3,3,9,8,6,2,RM_COL.blue);L.box(4,4,11,7,5,2,RM_COL.red);L.box(13,6,9,3,3,4,RM_WH3);},
   plant(L,C){L.box(0,0,0,11,11,10,C);L.front(0,8,11,2,C[2],11);L.top(1,1,10,9,9,'#6b4430');rmLeaf(L.at(5,5,19),8);rmLeaf(L.at(2,8,25),5);rmLeaf(L.at(8,3,28),6);},
+  vase(L,C){L.legs(1,1,9,9,7,RM_CR);L.box(0,0,7,11,11,2,RM_CR);const [x,y]=L.at(5,5,9),F=bqVase();bqBlooms(x,y+8,F);
+    [3,4,5,6,6,6,6,5,5,4].forEach((w,j)=>{const b=y-12+j;R(x-w,b,2*w+1,1,C[1]);R(x-w,b,2,1,C[3]);R(x+w-1,b,2,1,C[0]);});R(x-4,y-13,9,1,C[2]);
+    (BQ_AT[F.length]||[]).forEach(([a,b],i)=>bqBloom(F[i],x+a,y+8+b));},
   lamp(L,C){L.box(0,0,0,8,8,2,RM_CR);L.box(3,3,2,2,2,34,RM_CR);L.box(-1,-1,34,10,10,10,C);},
   rec(L,C){L.box(0,0,0,20,15,16,C);L.front(10,2,1,12,C[0]);L.front(7,8,1,2,'#f6ead2');L.front(13,8,1,2,'#f6ead2');L.box(2,2,16,16,11,3,['#b5aa93','#d9c4a3','#f6ead2']);const [x,y]=L.at(9,7,19);ell(x,y,7,3,'#2a2430');ell(x,y,2,1,recCol());},
   pshelf(L,C){L.box(0,0,0,2,11,34,C);const pot=(a,z,k)=>L.box(a,3,z,5,5,4,RM_COL[k]);
@@ -120,7 +124,7 @@ const RM_DRAW={
 const RM_SX=64,RM_SY=84,rmSprites={};
 let rmBookN=0,rmBookM=null;
 function rmSprite(id,r,extra){let k=id+r+(id==='stool'?rmColKey('desk')==='pink'?'sun':'pink':rmColKey(id))+(extra||'');
-  if(id==='shelf'){const m=shelfBooks();if(m!==rmBookM){rmBookM=m;rmBookN++;}k+=rmBookN+rmCrops().join();}k+=rmShape(id);if(id==='rec')k+=recCol();
+  if(id==='shelf'){const m=shelfBooks();if(m!==rmBookM){rmBookM=m;rmBookN++;}k+=rmBookN+rmCrops().join();}k+=rmShape(id);if(id==='rec')k+=recCol();if(id==='vase')k+=bqVase().join();
   if(rmSprites[k])return rmSprites[k];
   const it=RM_IT[id]||{d:12},C=id==='stool'?RM_COL[rmColKey('desk')==='pink'?'sun':'pink']:RM_COL[rmColKey(id)],a=rmCv(128,146),x=a.getContext('2d',{willReadFrequently:true});rmInto(x,RM_SX,RM_SY,()=>(rmShape(id)?RM_SHAPE[id][rmShape(id)]:RM_DRAW[id]).call(RM_DRAW,rmPen(r,it.d),C,extra));
   const lk=rmColKey(id==='stool'?'desk':id),line=lk==='night'&&id!=='bed'&&id!=='stool'?'#7a90c2':lk==='walnut'?'#2a2430':'#8a5a36',sil=c=>{const m=rmCv(128,146),z=m.getContext('2d');z.drawImage(a,0,0);z.globalCompositeOperation='source-in';z.fillStyle=c;z.fillRect(0,0,128,146);return m;};

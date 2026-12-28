@@ -1,4 +1,4 @@
-/*1062358aff*/
+/*1fa58906f4*/
 
 
 
@@ -18,6 +18,7 @@ function giftOpen(){const id=visiting.id;if(!ltrCan(id))return;
 giftCard.textContent='';
 const add=(word,art,m)=>{const i=document.createElement('img');i.alt='';i.src=hudSticker(art);giftCard.appendChild(giftCell(word,i,()=>{giftClose();ltrWrite(id,m);}));};
 add('Letter',LTR_STK);add('Picture',LTR_PIC_STK,'p');
+if(bqMine().length)giftCard.appendChild(giftCell('Flowers',Object.assign(document.createElement('img'),{alt:'',src:hudSticker(BQ_STK)}),()=>{giftClose();bqPost(id);}));
 giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 
 function giftLook(){

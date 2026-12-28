@@ -2263,6 +2263,77 @@ def open_letter(c, loc):
     # the envelopes lie on each other: tap the strip that shows, with the name
     b = loc.bounding_box(); c.point(b["x"] + b["width"] / 2, b["y"] + b["height"] - 24)
 
+def bouquet(pw, chk, device):
+    # bouquets (Sisi, 28 Dec 2026, "Ja, bauen"): only the tulip's third tab picks; the places are free again; one goes to a friend, one to Ida, one into the vase
+    import json
+    now = int(time.time() * 1000); K = ["tulips", "daisy", "bluelily", "minirose", "daff", "poppy"]; B = ["tulips", "daisy", "daisy"]
+    def ctx(row, store=None):
+        c = Ctx(pw, device)
+        c.context.add_init_script("localStorage.setItem('garden-hour','14');if(!localStorage.getItem('bqt')){localStorage.setItem('bqt','1');localStorage.setItem('garden-flora-%s',%s);}" % (SISI, json.dumps(json.dumps(row))))
+        if store: c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in store.items()) + "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        return c
+    Q = lambda pg: pg.evaluate("()=>window.__bq()")
+    N = lambda pg: pg.evaluate("()=>window.__flora_state().n")
+    c = ctx({"p": [{"k": K[i % 6], "x": 40 + (i % 4) * 13, "y": 300 + i // 4 * 14, "t": now - 864 * 10 ** 5 + i, "b": 0, "w": 0} for i in range(8)] + [{"k": "cactus", "x": 170, "y": 300, "t": now - 864 * 10 ** 5 + 50}], "v": 999}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow');}"); pg.wait_for_timeout(1200)
+        chk("no question about old projects", pg.locator("#stillM").count() == 0)
+        c.point(*pg.evaluate("()=>window.__bqSpot(0)")); pg.wait_for_timeout(500)
+        chk("an ordinary tap picks nothing", N(pg) == 9 and not Q(pg)["on"])
+        c.press(c.btn("Plant")); pg.wait_for_timeout(500); c.press(c.btn("Bouquet")); pg.wait_for_timeout(700)
+        chk("the tab starts picking: eight little flowers, not the cactus", Q(pg)["on"] and Q(pg)["can"] == 8 and seen(pg.locator("#bqBar")), str(Q(pg)))
+        chk("nothing to tie yet", pg.locator("#bqBar [aria-label=Tie]").is_disabled())
+        for i in range(4): c.point(*pg.evaluate("()=>window.__bqSpot(0)")); pg.wait_for_timeout(200)
+        chk("four picked, none gone for good", Q(pg)["n"] == 4 and N(pg) == 9, str(Q(pg)))
+        c.press(pg.locator("#bqBar [aria-label=Undo]")); pg.wait_for_timeout(200)
+        chk("Undo puts one back", Q(pg)["n"] == 3 and Q(pg)["can"] == 5)
+        c.press(pg.locator("#bqBar [aria-label=Close]")); pg.wait_for_timeout(300)
+        chk("the x brings all back", not Q(pg)["on"] and N(pg) == 9 and Q(pg)["can"] == 8 and Q(pg)["bq"] == [])
+        c.press(c.btn("Plant")); pg.wait_for_timeout(500); c.press(c.btn("Bouquet")); pg.wait_for_timeout(700)
+        for i in range(3): c.point(*pg.evaluate("()=>window.__bqSpot(0)")); pg.wait_for_timeout(200)
+        c.press(pg.locator("#bqBar [aria-label=Tie]")); pg.wait_for_timeout(800)
+        chk("tied: you carry three, their places are free", len(Q(pg)["bq"]) == 3 and N(pg) == 6, str(Q(pg)))
+        chk("where it can go", all(seen(pg.locator(".bqgo [aria-label='%s']" % w)) for w in ("Friends", "Café", "Room")))
+        c.press(pg.locator(".bqgo [aria-label=Room]")); pg.wait_for_timeout(1500)
+        chk("into the vase in the room", len(Q(pg)["vs"]) == 3 and Q(pg)["bq"] == [] and pg.evaluate("()=>window.__sceneNow()") == "house", str(Q(pg)))
+        row = pg.evaluate("s=>(window.__store['gardens/'+s+'/x/flora']||{}).data", SISI)
+        chk("saved with the plants", row and len(row.get("vs", [])) == 3 and "bq" not in row and len(row["p"]) == 6, str(row)[:300])
+    finally: c.close()
+    # to a friend, at their mailbox
+    c = ctx({"p": [], "v": 999, "bq": B}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(700)
+        c.press(pg.locator("#giftCard .amc[aria-label=Flowers]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("s=>(window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data", SISI)
+        chk("the flowers lie in her own letters to André, her hand is empty", row and row["l"][-1].get("b") == B and Q(pg)["bq"] == [], str(row))
+        chk("the paper says it was sent", seen(pg.locator("#mailM .ltrdone .bqcv")))
+    finally: c.close()
+    # to Ida, once a day
+    c = ctx({"p": [], "v": 999, "bq": B}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__scene('cafe');window.__townAt(16);}"); pg.wait_for_timeout(1500)
+        coins = pg.evaluate("()=>window.__flora_state().coins")
+        c.point(*pg.evaluate("()=>{const n=window.__idaNow();return window.__room(n.x,n.y-14)}")); wait_text_fn(pg, lambda: Q(pg)["bq"] == [], 6000)
+        chk("Ida takes them and pays ten", Q(pg)["bq"] == [] and pg.evaluate("()=>window.__flora_state().coins") == coins + 10, str(Q(pg)))
+    finally: c.close()
+    # from a friend: they open in the mailbox and go into the vase
+    c = ctx({"p": [], "v": 999}, {"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"b": B, "at": now + 1000}, {"b": ["cactus", "x", "y"], "at": now}]}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
+        chk("only real flowers arrive", wait_text_fn(pg, lambda: len(pg.evaluate("()=>window.__ltrDbg().all")) == 1, 8000)); pg.wait_for_timeout(600)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        b = pg.locator("#mailM .mlt[aria-label^='Flowers from André']").bounding_box(); c.point(b["x"] + b["width"] / 2, b["y"] + b["height"] - 12)
+        pg.locator("#mailM .mbvase").wait_for(state="visible", timeout=6000); pg.wait_for_timeout(2200); c.press(pg.locator("#mailM .mbvase")); pg.wait_for_timeout(400)
+        chk("André's flowers stand in her vase", Q(pg)["vs"] == B, str(Q(pg)))
+    finally: c.close()
+
+
 def friend_letter(pw, chk, device):
     import json
     now = int(time.time() * 1000)
@@ -2885,6 +2956,8 @@ JOURNEYS = [
     ("P friend gift", friend_gift, PHONE),
     ("D friend letter", friend_letter, DESKTOP),
     ("P friend letter", friend_letter, PHONE),
+    ("D bouquet", bouquet, DESKTOP),
+    ("P bouquet", bouquet, PHONE),
     ("D find player", find_player, DESKTOP),
     ("P find player", find_player, PHONE),
     ("P window typing", window_typing, PHONE),

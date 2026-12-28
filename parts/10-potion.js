@@ -1,4 +1,4 @@
-/*a426851749*/
+/*b4d3d2fad3*/
 
 
 
@@ -142,7 +142,7 @@ const p0=potTrailAt(s.tr,now-60);if(p0&&Math.abs(p0.x-X0)>Math.abs(p0.y-Y0)&&Mat
 [[-21,7,'#f6ead2'],[-15,10,'#ffd23f'],[-9,6,'#f6ead2']].forEach(([yy,len,col],i)=>{ctx.fillStyle=col;const x0=d<0?X0-9-len-((i+ph)%2)*2:X0+9+((i+ph)%2)*2;ctx.fillRect(x0,Y0+yy,len,1);});}
 }
 s.tr=s.tr.filter(p=>now-p.t<200);
-drawAvatar(ctx,fx,fy,look,Object.assign(base,{raw:true}));
+drawAvatar(ctx,fx,fy,look,Object.assign(base,{raw:true}));if(!k)bqHand(id,X0,Y0,s,Object.assign({ctx},o));
 if(k==='f')potSparks(ctx,X0,Y0,t,mv);
 }
 

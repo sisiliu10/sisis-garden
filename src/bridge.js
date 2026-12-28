@@ -809,13 +809,15 @@
      public so visitors see your plants ---------- */
   const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow',
     'daisy', 'clover', 'dandy', 'crocus', 'lily', 'mushy', 'poppy', 'tulips', 'daff', 'forget', 'bluelily', 'succ', 'minirose', 'cactus'];
+  const BQ_KINDS = ['daisy', 'dandy', 'lily', 'poppy', 'tulips', 'daff', 'forget', 'bluelily', 'minirose', 'bell'];
+  const bqDoc = a => Array.isArray(a) && a.length >= 3 && a.length <= 6 && a.every(k => BQ_KINDS.includes(k)) ? a.slice() : null;
   const floraDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 150)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(1010, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
     const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
     const s = {}; ['bell', 'fern', 'glow'].forEach(k => { const c = n(o.s && o.s[k], 99); if (c) s[k] = c; });   // wild plants from the forest, not sown yet; d: until when the duckling stays
-    return { p, v: n(o.v, 1e9), g, s, d: n(o.d, 4e12) };
+    return Object.assign({ p, v: n(o.v, 1e9), g, s, d: n(o.d, 4e12) }, bqDoc(o.bq) && { bq: bqDoc(o.bq) }, bqDoc(o.vs) && { vs: bqDoc(o.vs) });   // the bouquet you carry, the one in the vase (10-bouquet.js)
   };
   window.__flora = {
     async load(id) {
@@ -940,7 +942,8 @@
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
       const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
-      return o; }).filter(e => (e.t || e.p || e.d || e.g) && e.at) }; };
+      const b = bqDoc(e && e.b); if (b) { o.b = b; o.t = ''; }   // flowers
+      return o; }).filter(e => (e.t || e.p || e.d || e.g || e.b) && e.at) }; };
   window.__letter = {
     async list(host) {
       if (!host || !/^[\w-]{1,64}$/.test(host)) return [];

@@ -1,4 +1,4 @@
-/*021c12cb4a*/
+/*bc613b124a*/
 
 
 
@@ -25,7 +25,7 @@ const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.
 .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
 const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
 const s={};FLORA.forEach(f=>{const c=f.wild&&n(o.s&&o.s[f.k],99);if(c)s[f.k]=c;});
-return {p,v:n(o.v,1e9),g,s,d:n(o.d,4e12)};}
+return {p,v:n(o.v,1e9),g,s,d:n(o.d,4e12),bq:bqClean(o.bq),vs:bqClean(o.vs)};}
 let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0;
 const flKey=()=>'garden-flora-'+(myId||'me');
 function flMine(){
@@ -152,7 +152,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 
-function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90)return;
+function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90||bqHid(q))return;
+if(bqM&&bqCan(q)&&(t*1.6+i*.37)%1<.3)o.pos={x:q.x,y:q.y-1};
 sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
 if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}
 function floraAt(x,y,ok){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if((!ok||ok(q))&&Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}
@@ -223,10 +224,12 @@ o.style.width=o.width*2+'px';o.style.height=o.height*2+'px';o.setAttribute('aria
 
 
 let flTab='small';
+function flTabs(on){const tabs=pgEl('div','fltabs','');[['small','Small'],['big','Big'],['bq','Bouquet']].forEach(([id,word])=>{const b=pgEl('button',on===id?'on':'',word);b.type='button';b.setAttribute('aria-pressed',String(on===id));
+b.onclick=()=>{if(on===id)return;try{Sfx.tick(.3);}catch(e){}if(id==='bq'){bqOpen();return;}flTab=id;openFloraSeeds();};tabs.append(b);});return tabs;}
 function openFloraSeeds(){
 if(visiting||!home)return;const m=flMine(),coins=wallet().n,full=m.p.length>=FL_MAX,L=FLORA.filter(f=>flHave(f,m)&&(flTab==='small')===!!(f.small||f.wild)).sort((a,c)=>(c.wild||0)-(a.wild||0)||a.ms-c.ms||a.seed-c.seed);
 vgSel=[];const box=vgTrayBox('Sow a plant',L.length);box.classList.add('fl');box.classList.toggle('sm',flTab==='small');
-const tabs=pgEl('div','fltabs','');[['small','Small'],['big','Big']].forEach(([id,word])=>{const b=pgEl('button',flTab===id?'on':'',word);b.type='button';b.setAttribute('aria-pressed',String(flTab===id));b.onclick=()=>{if(flTab===id)return;flTab=id;try{Sfx.tick(.3);}catch(e){}openFloraSeeds();};tabs.append(b);});box.appendChild(tabs);
+box.appendChild(flTabs(flTab));
 if(full)box.appendChild(pgEl('span','vgfull','The garden is full'));
 L.forEach(f=>{const b=vgTrayBtn(f.k,flIcon(f.k),f.ms,f.wild?'x'+m.s[f.k]:f.seed,!f.wild);b.disabled=full||coins<f.seed;b.classList.toggle('short',!full&&coins<f.seed);
 b.title=flName(f.k);b.setAttribute('aria-label',flName(f.k)+', '+(f.wild?m.s[f.k]+' from the forest':f.seed+' coins')+', grows in '+vgSeedTime(f.ms));
@@ -249,7 +252,7 @@ P(4,12,8,1,'#a06c48');P(3,13,10,1,'#8a5a36');P(2,14,12,1,'#8a5a36');P(5,13,2,1,'
 P(7,6,2,6,'#2f7a3a');P(3,7,1,2,'#4f9e43');P(4,8,1,2,'#4f9e43');P(5,9,2,2,'#3c8a3a');P(12,6,1,2,'#4f9e43');P(11,7,1,2,'#4f9e43');P(9,8,2,2,'#3c8a3a');
 P(5,1,6,4,'#e8506c');P(5,0,1,1,'#e8506c');P(7,0,2,1,'#e8506c');P(10,0,1,1,'#e8506c');P(6,5,4,1,'#e8506c');P(10,2,1,3,'#e8506c');P(6,1,1,3,'#f4a7b9');};
 
-function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!moving||riding&&!flPut;rdBtnTick();if(flBtn.hidden!==h)flBtn.hidden=h;
+function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!bqM||!!moving||riding&&!flPut;rdBtnTick();if(flBtn.hidden!==h)flBtn.hidden=h;
 const x=!!flPut&&!flPut.go;if(flBtn.classList.contains('put')!==x){flBtn.classList.toggle('put',x);flBtn.title=x?'Put it back':'Plant';flBtn.setAttribute('aria-label',flBtn.title);}
-flPutTick();flOkTick();}
+flPutTick();flOkTick();bqTick();}
 const FL_X_ART=P=>{for(let i=0;i<9;i++){P(3+i,3+i,3,2,'#fffdf7');P(11-i,3+i,3,2,'#fffdf7');}};

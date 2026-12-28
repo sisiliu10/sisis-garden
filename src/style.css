@@ -241,7 +241,6 @@
   .askp p{font-size:16px;margin-top:6px}
   .gpick{margin-top:10px}
   .stillsub{margin:6px 0 0;color:#6d6472;font-size:15px;line-height:1.4}
-  #stillGrass{display:block;width:calc(100% + 36px);margin:14px -18px 0;height:12px;image-rendering:pixelated}
   .gopt{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px dashed rgba(42,36,48,.25);padding:12px 2px;cursor:pointer;font:inherit;color:var(--ink)}
   .gopt:hover .gn,.gopt:focus-visible .gn{color:#e8506c}
   .gopt .gn{display:block;font-size:20px;font-weight:700}
@@ -2449,6 +2448,18 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .fltabs{grid-column:1/-1;display:flex;justify-content:center;gap:8px}
 .fltabs button{min-width:92px;height:34px;padding:0 12px 3px;border:0;font:600 17px/1 'Pixelify Sans',sans-serif;color:var(--ink);background:#f6ead2;clip-path:var(--sf-small-clip);cursor:pointer}
 .fltabs button.on{background:#ffd23f}
+.bqgo{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px}
+.bqgo .acell{width:76px;gap:2px;padding:4px 0}
+.bqgo .acell b{font:600 15px/18px 'Pixelify Sans',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.bqgo .bqcv{margin-right:6px}
+#bqBar{position:fixed;left:0;right:0;bottom:calc(max(var(--sab,0px),env(safe-area-inset-bottom)) + 10px);z-index:40;width:min(100% - 16px,340px);margin:0 auto}
+#bqBar[hidden]{display:none}
+.bqP{position:relative;display:flex;align-items:center;justify-content:space-around;padding:10px 12px;color:var(--ink);background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+.bqP .acell{width:76px;gap:2px}
+.bqP .mx{position:absolute;top:6px;right:6px;margin:0;float:none}
+.bqP .acell:disabled{opacity:.35;cursor:default}
+#mailM .bqcv{display:block;margin:0 auto}
+.ltrstk.mbvase:disabled{opacity:.45;cursor:default}
 .vgtray.many{grid-template-columns:repeat(6,minmax(0,1fr))}
 .vegl.vgtray.bk{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vgtray .bkneed{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
