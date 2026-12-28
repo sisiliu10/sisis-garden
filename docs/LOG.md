@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026, night: Leon's face
+- Sisi: "His face looks bad". The long hair hung like two boards beside a narrow face. New: round face, ears, short tousled hair, thicker brows, nose without orange; the small figure has the short hair too, so both match.
+
 ## 28 Dec 2026: Jedes Spiel an seinem Platz, keine Arcade mehr (Sisi: "Ja, so bauen")
 - Die Arcade als Ort ist weg. Garten: Staffelei (Doodle Guess), Bienenstock (Bee Flight, Honey Maze), Gänseblümchen mit Gesicht (Hangman), Ei im Nest. Café: Quiz Show, Four in a Row und Twofold auf den Tischen. Wald: Regenbogen (Sun & Rain) und Kamera (Fotobox). Cottage: Herz über dem Computer (Office Crush).
 - Auf der Karte öffnet der Controller eine Liste mit allen 13 Spielen. Ein grünes Licht heißt: ein Freund spielt oder wartet.

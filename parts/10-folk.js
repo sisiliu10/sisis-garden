@@ -1,4 +1,4 @@
-/*f1548420bb*/
+/*a4e47713da*/
 
 
 
@@ -27,7 +27,7 @@ day:[[7,9,'cafe',[1,0],["Hot chocolate! With the foam!","Marta says I can help h
 [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
 [13,15,'cafe',[1,0],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
 [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
-{k:'leon',n:'Leon',look:{skin:'#eab892',hair:'long',hairColor:'#c99b5c',top:'#7dc46c',shirt:'tee',bottom:'pants',bottomColor:'#2d2d35',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
+{k:'leon',n:'Leon',look:{skin:'#eab892',hair:'short',hairColor:'#a06c48',top:'#7dc46c',shirt:'tee',bottom:'pants',bottomColor:'#2d2d35',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
 day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
 [12,14,'cafe',[4,3],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
 [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
