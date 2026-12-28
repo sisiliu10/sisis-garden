@@ -1,4 +1,4 @@
-/*8192cf0565*/
+/*b489b0514e*/
 
 
 
@@ -14,7 +14,7 @@ bunny:{z:[34,96,232,330],sp:32,nap:.15,g:'seed',n:1,d:3},
 lamb:{z:[142,212,270,334],sp:13,nap:.25,g:'wool',n:3,d:3},
 hog:{z:[16,60,176,222],sp:12,nap:.1,g:'berry',n:2,d:1}};
 const petDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)+(window.__petSkip||0);};
-function cleanPg(o){const r={};if(o&&typeof o==='object')Object.keys(PETS).forEach(k=>{const v=Math.floor(+o[k]);if(v>0&&v<1e5)r[k]=v;});return r;}
+function cleanPg(o){const r={};if(o&&typeof o==='object')Object.keys(PETS).concat('pool').forEach(k=>{const v=Math.floor(+o[k]);if(v>0&&v<1e5)r[k]=v;});return r;}
 const petsOut=()=>{const own=visiting?(hereW(),visOwn[String(visiting.id||'')]||[]):wallet().own;return own.filter(id=>PETS[id]&&hereOwns(id)).slice(-PET_MAX);};
 
 function petRoom(id){if(!PETS[id])return;const w=wallet(),out=w.own.filter(x=>PETS[x]&&x!==id&&hereOwns(x));if(out.length<PET_MAX)return;

@@ -255,6 +255,7 @@ function svPoolCv(){const w=POOL.x1-POOL.x0,h=POOL.y1-POOL.y0,W3=svWater(),M=svM
   for(const [x,y,s] of [[10,24,5],[w+14,h+25,1],[26,h+25,3]])svPut(svS('r'+s,()=>svRockCv(20,12,s)),x,y);
   }finally{X=old;}return c;}
 function svPool(t){const P=POOL,B=BOARD,w=P.x1-P.x0,h=P.y1-P.y0;X.drawImage(svS('pool',svPoolCv),P.x0-14,P.y0-13);
+  poolAlgae(poolGreen(),(P.x0+P.x1)>>1,(P.y0+P.y1)>>1,(u,v)=>(.96-Math.pow(Math.pow(Math.abs(u)/(w/2),3.2)+Math.pow(Math.abs(v)/(h/2),3.2),1/3.2))*3);
   for(let i=0;i<7;i++){const k=Math.sin(t*.9+i*1.9);if(k<.1)continue;const n=k>.7?8:4,x=P.x0+7+svHash(i,3)*(w-22),y=P.y0+6+svHash(i,8)*(h-12);R(Math.round(x+Math.sin(t*.5+i)*2),Math.round(y),n,1,i%3?'#f7d3b5':'#fffdf7');}
   R(B.x0,B.y-2,B.x1-B.x0,4,'#4a3830');R(B.x0,B.y-3,B.x1-B.x0,3,'#c69f72');R(B.x0,B.y-3,B.x1-B.x0,1,'#f6ead2');for(let x=B.x0+4;x<B.x1;x+=5)R(x,B.y-3,1,3,'#8a5a36');R(B.x1-4,B.y+1,2,5,'#6b4430');}   /* a plank to jump from */
 
