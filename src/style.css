@@ -2496,6 +2496,7 @@ body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 #talP.ready .tala button:not(.off),.tala button.on{visibility:visible}
 .tala button:hover:not(:disabled),.tala button:focus-visible{background:#fffdf7;outline:none}
 .tala button.on{order:-1;background:var(--tc)}.tala button.on i{background:#fffdf7}
+.tala .talo{min-height:44px;background:#fffdf7;font-size:16px}.tala .talo canvas{flex:none;width:27px!important;height:21px!important;margin:0 2px 0 1px}.tala .talo[hidden]{display:none}
 .talb.pop{animation:talpop .3s steps(4)}.talh.pop{animation:talpop .3s steps(4) 2}
 @keyframes talpop{40%{transform:translateY(-9px)}}
 .talf{position:absolute;top:44px;animation:talfly 1.1s steps(11) forwards;pointer-events:none!important}

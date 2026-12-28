@@ -1837,7 +1837,7 @@ def cafe(pw, chk, device):
         c.menu(); c.press(pg.locator(".wml", has_text="Café Puck"))
         chk("Map -> Café Puck takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
         pg.wait_for_timeout(1500)
-        c.point(*spot("ida"))
+        pg.evaluate("()=>window.__talkDone('ida')"); c.point(*spot("ida"))
         chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
         chk("she greets you first", wait_text_fn(pg, lambda: any(l["who"] == "ida" for l in C()["log"]), 6000), str(C()))
         evs = pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc-event')")
@@ -2184,7 +2184,7 @@ def talk(pw, chk, device):
     # talking in the café with answers A, B, C (Sisi, 28 Dec 2026): Otto's story, his reactions, what he remembers
     c = Ctx(pw, device); pg = c.pg
     T = lambda: pg.evaluate("()=>window.__talk()")
-    box, btn = pg.locator("#talP .talq p"), pg.locator("#talP .tala button")
+    box, btn = pg.locator("#talP .talq p"), pg.locator("#talP .tala button:not(.talo)")
     def ready(ph):
         return wait_text_fn(pg, lambda: T()["ph"] == ph and T()["done"], 7000)
     def tap_otto():
@@ -2217,6 +2217,25 @@ def talk(pw, chk, device):
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
         pg.evaluate("()=>window.__talkSet('otto',{c:3,l:6,a:['BBB','AAA','AAC']})"); tap_otto(); ready("hi"); c.press(box)
         chk("he quotes what you answered in an earlier chapter", ready("ask") and "You owe me a coat" in T()["text"], str(T()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        # Marta, Pia, Leon and Ida have their own stories (28 Dec 2026)
+        for who, h in (("marta", 7.5), ("pia", 15.5), ("leon", 12.0)):
+            spot = None
+            for k in range(48):
+                spot = pg.evaluate("h=>{window.__townAt(h);return window.__townSpot('%s')}" % who, (h + k / 2) % 24)
+                if spot and pg.evaluate("()=>window.__talk('%s')" % who): break
+            chk("%s has a story with three answers" % who, bool(spot) and ready("ask") and T()["who"] == who and T()["ch"] == 0, str(T()))
+            if who == "pia":
+                step(2); step(2); step(2); ready("end"); c.press(box); pg.wait_for_timeout(200)
+                chk("a cheeky chapter with Pia is no gossip about Pia", pg.evaluate("()=>window.__talk().row.pia.c") == 1)
+            pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>window.__townAt(10.8)"); pg.wait_for_timeout(600)
+        c.point(*pg.evaluate("()=>window.__cafeSpot('ida')")); pg.wait_for_timeout(500); ready("ask")
+        own = pg.locator("#talP .talo")
+        chk("Ida tells about Puck, with a way to your own words", T()["who"] == "ida" and seen(own), str(T()))
+        r = own.bounding_box(); chk("Ida's answers fit too", r["y"] + r["height"] <= vp["height"], str(r))
+        c.press(own); pg.wait_for_timeout(700)
+        chk("your own words: her other paper opens", not T()["on"] and seen(pg.locator("#idaP")))
         pg.screenshot(path="/tmp/talk-%s.png" % ("phone" if c.mobile else "desk"))
     finally:
         c.close()
@@ -3169,7 +3188,7 @@ def first_round(pw, chk, device):
         chk("harvested: the radish is in the crate and the tip sends you to Ida", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1, 6000) and tip("Bring her one"), str(V()) + str(F()))
         pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)   # you come in over the terrace first
         pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.wait_for_timeout(300)   # she is behind the bar
-        ida = pg.evaluate("()=>window.__cafeSpot('ida')"); pg.wait_for_timeout(300); ida = pg.evaluate("()=>window.__cafeSpot('ida')"); c.point(*ida)
+        pg.evaluate("()=>window.__talkDone('ida')"); ida = pg.evaluate("()=>window.__cafeSpot('ida')"); pg.wait_for_timeout(300); ida = pg.evaluate("()=>window.__cafeSpot('ida')"); c.point(*ida)
         cf = lambda: pg.evaluate("()=>window.__cafe()")
         chk("walking up to Ida: she takes the radish, says your name, gives a coffee and 10 coins",
             wait_text_fn(pg, lambda: F()["step"] == 9, 15000) and V()["crate"].get("radish") is None and cf()["held"] == "cappuccino"
@@ -3697,7 +3716,7 @@ def ida_day(pw, chk, device):
         chk("her chair counts as taken", a["sit"] in taken, str(taken))
         a = I(15.5); chk("at half past three she is out for a walk: nobody behind the bar", a["away"] == "walk" and a["talk"] == "none", str(a))
         n0 = len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"])
-        c.point(*pg.evaluate("()=>window.__cafeSpot('ida')"))
+        pg.evaluate("()=>window.__talkDone('ida')"); c.point(*pg.evaluate("()=>window.__cafeSpot('ida')"))
         chk(("tap" if c.mobile else "click") + " the counter: her note says she is out walking, and no AI is asked",
             wait_text_fn(pg, lambda: "little walk" in (pg.evaluate("()=>document.body.innerText") or ""), 8000)
             and len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"]) == n0, str(C())[:200])

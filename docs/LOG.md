@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026, afternoon: Marta, Pia, Leon and Ida have their own stories too
+- Sisi's pick "Live, dann die anderen": after Otto the other four talk with answers A, B, C as well. Five chapters each plus six everyday talks from the garden, four big portraits with eight faces (`10-tales.js`, `10-talk.js`).
+- Stories: Marta gets strict little notes about her buns, Pia's frog finds a crown, a robin finishes Leon's song, Ida doesn't know who Puck was.
+- Ida: a tap starts her story, "Say it in your own words" goes to her typed talk as before (which also comes by itself once she has told everything for today). The bubble stands over her too.
+- Assumptions: up to three talks a day with each of the five; Pia never gossips about herself; portal build has no own-words button.
+- Next: more chapters before the five days are over, or talks written by the AI (a new kind in `functions/agents`, Sisi deploys).
+
 ## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
