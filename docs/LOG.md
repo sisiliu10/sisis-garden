@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Eine Blume gedrückt halten und umpflanzen (live, Sisi: "Ja, live")
+- André im Spiel: "Wie pflanze ich meine Blume um??". Der Gärtnermodus lag nur hinter "+ Add". Sisi zum Vorschlag: "Ja".
+- Hält man eine eigene Pflanze gut eine halbe Sekunde, geht der Gärtnermodus auf, die Pflanze ist gewählt und lässt sich gleich weiterziehen. Undo und Done wie immer. Ein Tipp gräbt weiter nichts aus, ein Wisch schaut sich nur um.
+- Annahme: etwas länger halten als bei Deko (`FL_HOLD` 550 ms), weil der Finger vor dem Wischen oft auf der Wiese ruht.
+
 ## 28 Dec 2026: sofort offline, wenn man die App verlässt
 - Sisi: "Ist es up to Date ob ich online / offline bin? Also 1 sek nachdem ich nicht mehr in der App bin". Vorher meldete sich das Spiel beim Wegwischen, Sperren oder Tabwechsel nicht ab, der Server merkte es erst später.
 - Jetzt meldet es sich beim Verstecken sofort ab und beim Zurückkommen wieder an (`signOff`), die Leitung bleibt offen. Das offene Freundebuch zeigt den Wechsel gleich.
