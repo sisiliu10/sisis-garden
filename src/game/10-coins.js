@@ -678,7 +678,7 @@ const BIG_FIX={
   abed:{a:()=>[ABED.x,ABED.y],s:(x,y)=>{ABED.x=x;ABED.y=y;},f:[-26,-9,26,6],on:()=>!!abedKind(),hit:(x,y)=>abedHit(x,y)},
   bake:{a:()=>[BH.x,BH.y],s:(x,y)=>{BH.x=x;BH.y=y;},f:[-28,-12,27,3],on:()=>bhOn(),busy:()=>!!bhGoing,hit:(x,y)=>bhHit(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
-  ...gpFix(),   /* the games' things: easel, beehive, daisy, egg (10-places.js) */
+  ...gpFix(),   /* the games' things: beehive, egg (10-places.js) */
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
   line:{a:()=>[CLN.x0,CLN.rows[0]],s:(x,y)=>{const dx=x-CLN.x0,dy=y-CLN.rows[0];CLN.x0+=dx;CLN.x1+=dx;CLN.bx+=dx;CLN.rows[0]+=dy;CLN.rows[1]+=dy;CLN.by+=dy;},
