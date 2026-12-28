@@ -30,14 +30,16 @@ const talOn=()=>!!tal;
 /* ---------- the paper ---------- */
 const talP=pgEl('div','');talP.id='talP';talP.hidden=true;talP.setAttribute('role','dialog');
 const talCv=document.createElement('canvas');talCv.width=56;talCv.height=TAL_H;talCv.className='talb';
-const talName=pgEl('div','taln'),talX=pgEl('button','talx'),talBox=pgEl('div','talq'),talText=pgEl('p',''),talMore=pgEl('i','talm'),talAs=pgEl('div','tala');
+const talName=pgEl('div','taln'),talX=pgEl('button','talx'),talBox=pgEl('div','talq'),talText=pgEl('p',''),talYou=pgEl('small','talyou'),talAs=pgEl('div','tala');
 talX.type='button';talX.setAttribute('aria-label','Close');talX.appendChild(idaArt('x'));talText.setAttribute('aria-live','polite');
-talName.append(pgEl('b',''),pgEl('span','talh'));talBox.append(talText,talMore,talX);
+talName.append(pgEl('b',''),pgEl('span','talh'));talBox.append(talYou,talText,talX);
 /* Ida also listens to your own words: from here on to her other paper (03-cafe.js) */
 const talOwn=pgEl('button','talo');talOwn.type='button';talOwn.append(pxArt(['.kkkkkkk.','kwwwwwwwk','kwkwkwkwk','kwwwwwwwk','.kkwkkkk.','..kwk....','..kk.....'],{k:'#2a2430',w:'#fffdf7'}),pgEl('span','','Say it in your own words'));talOwn.onclick=()=>{talClose();idaOwnWords=true;openIda();};
 talP.append(talCv,talName,talBox,talAs);document.body.appendChild(talP);
 const talBtns=[0,1,2].map(i=>{const b=pgEl('button','');b.type='button';b.append(pgEl('i','','ABC'[i]),pgEl('span',''));b.onclick=()=>talPick(i);talAs.appendChild(b);return b;});
 talAs.appendChild(talOwn);
+/* the one way on while nothing is asked: where the first answer stood, near the thumb */
+const talNextB=pgEl('button','talnx');talNextB.type='button';talNextB.append(pgEl('span',''),pxArt(['k...','kk..','kkk.','kkkk','kkk.','kk..','k...'],{k:'#2a2430'}));talNextB.onclick=()=>talGo();talAs.appendChild(talNextB);
 talX.onclick=e=>{e.stopPropagation();talClose();};
 talP.addEventListener('click',e=>{if(performance.now()-tal?.at<350)e.stopPropagation();},true);   /* the tap that opened it is not an answer */
 talBox.onclick=talCv.onclick=()=>talGo();
@@ -49,12 +51,14 @@ function talStart(k){if(tal||scene!=='house'||hroom!==5||shfOn())return false;co
   return true;}
 /* it was left in the middle: the same place again */
 function talAgain(){if(tal.ph==='ask')talAsk();else talSay(tal.full,tal.m);}
+function talBeside(){if(tal&&tal.ph!=='ask')talGo();else talClose();}
 function talClose(){if(!tal)return;tal=null;talP.hidden=true;document.body.classList.remove('talon');if(document.activeElement)document.activeElement.blur();}
 function talSay(t,m){tal.full=t;tal.m=m;tal.t0=performance.now();tal.done=false;
   talText.textContent='';talText.append(pgEl('span',''),pgEl('span','talg',t));   /* the rest of the line is there but unseen, so nothing jumps */
   talOwn.classList.toggle('off',tal.ph!=='ask');
-  if(tal.ph!=='ask')talBtns.forEach((b,i)=>{b.className=tal.ph==='re'&&tal.ans[tal.i]==='ABC'[i]?'on':'off';b.disabled=true;});
-  talP.classList.remove('ready');talMore.hidden=true;}
+  const ask=tal.ph==='ask',re=tal.ph==='re';talYou.hidden=!re;if(re)talYou.textContent='You: '+tal.talk.steps[tal.i].a['ABC'.indexOf(tal.ans[tal.i])][0];
+  if(!ask)talBtns.forEach(b=>{b.className='off';b.disabled=true;});talNextB.hidden=ask;talNextB.firstChild.textContent=tal.ph==='end'||re&&tal.i===tal.talk.steps.length-1&&!tal.talk.end?'Bye!':'Next';
+  talP.classList.remove('ready');}
 const talLine=q=>typeof q==='function'?q(tal.f||{}):q;
 function talAsk(){const s=tal.talk.steps[tal.i];tal.ph='ask';let q=s.q;
   if(Array.isArray(q)){const a=(talRow(tal.k).a[s.by[0]]||'A')[s.by[1]];q=q['ABC'.indexOf(a)]||q[0];}
@@ -80,7 +84,7 @@ function talHeartsShow(pop){const n=talHearts(tal.k),b=talName.lastChild;b.textC
 function talHeart(on){return pxArt(['.kk.kk.','krrkrrk','krwrrrk','krrrrrk','.krrrk.','..krk..','...k...'],{k:'#2a2430',r:on?'#e8506c':'#e2d4bc',w:on?'#f4a7b9':'#e2d4bc'});}
 function talFly(n){for(let i=0;i<n;i++){const s=pgEl('div','talf');s.appendChild(talHeart(true));s.style.left=104+i*30+'px';s.style.animationDelay=i*.14+'s';talP.appendChild(s);setTimeout(()=>s.remove(),1300);}}
 /* ---------- letter by letter, and the face ---------- */
-function talEnd(){if(!tal||tal.done)return;tal.done=true;talText.firstChild.textContent=tal.full;talText.lastChild.textContent='';talP.classList.add('ready');talMore.hidden=tal.ph==='ask';}
+function talEnd(){if(!tal||tal.done)return;tal.done=true;talText.firstChild.textContent=tal.full;talText.lastChild.textContent='';talP.classList.add('ready');}
 setInterval(()=>{if(!tal||talP.hidden)return;if(scene!=='house'||hroom!==5){talClose();return;}const now=performance.now();
   if(!tal.done){const n=Math.floor((now-tal.t0)/26);if(n>=tal.full.length)talEnd();else if(talText.firstChild.textContent.length!==n){talText.firstChild.textContent=tal.full.slice(0,n);talText.lastChild.textContent=tal.full.slice(n);}}
   const x=talCv.getContext('2d');x.clearRect(0,0,56,TAL_H);talBust(x,tal.k,tal.m,!tal.done&&Math.floor(now/110)%2===0,(now/1000)%4.1<.14);},50);
@@ -121,14 +125,14 @@ const TAL_ART={
     for(let i=0;i<30;i++)p.r(13+i,11+[0,1,2,1][i%4],1,2,w);
     p.r(11,16,34,5,r);p.r(10,17,36,3,r);p.r(11,20,34,1,rs);for(let i=0;i<8;i++)p.r(14+i*4,17,1,3,rs);
     p.ell(28,4,5,4,w);p.arc(28,4,5,4,ws);p.r(25,2,2,1,'#fffdf7');},
-  leon(p){const e='#f2cfae',es='#d9a27a',h='#c98a4a',hs='#a0642f',hl='#e6b06c',c='#58a84a',cs='#3f7d3a',cl='#7cc46a',b='#e8506c',bs='#b03f4a',bl='#f4a7b9',g='#a06a40',gs='#7a4a2a';
-    p.poly([[40,62],[46,62],[51,24],[47,24]],gs);p.poly([[45,24],[46,11],[53,12],[52,25]],g);p.r(47,13,1,10,'#c98a4a');for(const y of [13,17,21]){p.r(44,y,2,2,'#f7efdc');p.r(53,y,2,2,'#f7efdc');}   /* his guitar on his back */
-    p.ell(27,61,20,19,c);p.arc(27,61,20,19,cs);p.r(9,53,2,5,cl);
-    p.r(17,28,21,18,hs);p.ell(14,33,5.5,15,h);p.ell(41,33,5.5,15,hs);p.r(11,25,1,15,hl);p.r(12,38,1,6,hl);p.r(16,36,1,10,hs);     /* long hair, also behind the neck */
-    p.r(23,37,9,7,es);p.r(24,41,7,3,e);p.poly([[21,44],[27,50],[34,44],[31,43],[24,43]],e);p.poly([[36,45],[40,47],[18,62],[13,62]],gs);   /* open collar, the strap */
-    p.ell(27.5,25,13.5,14.4,e);p.ell(27.5,22,12.6,9,e);p.arc(27.5,25,13.5,14.4,es);
-    p.poly([[13,30],[13,15],[42,15],[42,30],[40,22],[36,18],[31,17],[25,20],[19,21],[16,25]],h);p.r(18,18,5,1,hl);
-    p.ell(27,9,15,8.6,b);p.arc(27,9,15,8.6,bs);p.r(17,4,6,1,bl);p.r(15,6,3,1,bl);p.r(12,12,31,5,b);p.r(11,13,33,3,b);p.r(12,16,31,1,bs);for(let i=0;i<8;i++)p.r(14+i*4,13,1,3,bs);p.r(12,12,31,1,bl);},   /* the beanie */
+  leon(p){const e='#f2cfae',es='#d9a27a',h='#c98a4a',hs='#a06a40',hl='#e6b06c',c='#58a84a',cs='#3f7d3a',cl='#7cc46a',b='#e8506c',bs='#b03f4a',bl='#f4a7b9',w0='#f7efdc';
+    p.ell(13,30,4,12,h);p.ell(14,39,5,5,h);p.ell(43,30,4,12,h);p.ell(43,39,5,5,h);p.r(16,28,24,14,hs);p.ell(45,31,2,10,hs);p.ell(45,40,3,4,hs);p.r(10,24,1,12,hl);p.r(11,37,1,4,hl);   /* wavy hair down to the shoulders */
+    p.ell(28,61,22,18,c);p.arc(28,61,22,18,cs);p.r(8,53,2,5,cl);
+    p.poly([[21,43],[35,43],[36,62],[20,62]],w0);p.poly([[17,43],[22,42],[25,62],[16,62]],cs);p.poly([[39,43],[34,42],[31,62],[40,62]],cs);p.poly([[15,44],[20,43],[22,62],[13,62]],c);p.poly([[41,44],[36,43],[34,62],[43,62]],c);
+    p.r(23,37,10,8,es);p.r(24,41,8,4,e);p.ell(28,45,5,2,e);                                                                 /* a green cardigan over a cream shirt */
+    p.ell(28,25,14,14.4,e);p.ell(28,29,12,10.6,e);p.arc(28,25,14,14.4,es);
+    p.poly([[13,28],[13,14],[43,14],[43,28],[41,22],[38,19],[33,18],[29,21],[23,18],[19,21],[16,24]],h);p.r(17,18,5,1,hl);p.r(37,18,4,1,hs);
+    p.ell(29,9.5,15,8,b);p.arc(29,9.5,15,8,bs);p.r(19,4,6,1,bl);p.r(17,6,3,1,bl);p.ell(28,14,16.5,3,b);p.r(13,16,31,1,bs);for(let i=0;i<8;i++)p.r(14+i*4,13,1,3,bs);p.r(14,12,20,1,bl);},   /* the beanie */
   ida(p){const e='#eab892',es='#cf9670',h='#b9b4c4',hs='#938ea6',hl='#dcd8e4',c='#6f8f4a',cs='#56703a',cl='#8fb060',a='#fffdf7',as='#e2d4bc';
     p.ell(28,60,21,19,c);p.arc(28,60,21,19,cs);p.r(9,51,2,6,cl);p.poly([[18,52],[38,52],[40,62],[16,62]],'#f4ead8');p.r(18,52,20,1,as);p.poly([[17,43],[20,42],[21,52],[18,52]],'#f4ead8');p.poly([[36,42],[39,43],[38,52],[35,52]],as);   /* green dress, cream apron */
     p.r(23,37,10,7,es);p.r(24,41,8,3,e);
@@ -158,7 +162,7 @@ const TAL_FACE={
     p.ell(28,27,3.4,3,n);p.r(26,25,2,1,'#f0b088');p.r(27,29,4,1,ns);},
   marta(p,m,talk,bl){talLook(p,m,talk,bl,{L:21,R:35,y:23,br:'#7a4a2a',sh:'#d9a27a',ch:'#f4a7b9',iris:'#7a4a2a',lash:1,mx:28,my:33});p.r(27,29,3,1,'#e0906a');},
   pia(p,m,talk,bl){talLook(p,m,talk,bl,{L:20,R:35,y:25,br:'#1d1a22',sh:'#6b4030',ch:'#c8604c',iris:'#5c3620',mx:28,my:35,gap:1});p.r(27,31,2,1,'#6b4030');},
-  leon(p,m,talk,bl){talLook(p,m,talk,bl,{L:21,R:34,y:23,br:'#a0642f',sh:'#d9a27a',ch:'#f4a7b9',iris:'#3f7d3a',mx:27,my:34});p.r(27,29,2,1,'#e0906a');},
+  leon(p,m,talk,bl){talLook(p,m,talk,bl,{L:21,R:35,y:23,br:'#7a4a2a',sh:'#d9a27a',ch:'#f4a7b9',iris:'#3f7d3a',mx:28,my:33});p.r(27,29,3,1,'#e0906a');},
   ida(p,m,talk,bl){talLook(p,m,talk,bl,{L:21,R:35,y:23,br:'#938ea6',sh:'#cf9670',ch:'#ee8a86',iris:'#56703a',mx:28,my:33});p.r(27,29,3,1,'#cf9670');}
 };
 /* one eye, 4 x 5: x = its middle, y = its top; a glint above, a little of the iris below; wide = white all round */

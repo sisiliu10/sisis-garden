@@ -2221,7 +2221,7 @@ def talk(pw, chk, device):
     # talking in the café with answers A, B, C (Sisi, 28 Dec 2026): Otto's story, his reactions, what he remembers
     c = Ctx(pw, device); pg = c.pg
     T = lambda: pg.evaluate("()=>window.__talk()")
-    box, btn = pg.locator("#talP .talq p"), pg.locator("#talP .tala button:not(.talo)")
+    box, btn = pg.locator("#talP .talq p"), pg.locator("#talP .tala button:not(.talo):not(.talnx)")
     def ready(ph):
         return wait_text_fn(pg, lambda: T()["ph"] == ph and T()["done"], 7000)
     def tap_otto():
@@ -2236,7 +2236,9 @@ def talk(pw, chk, device):
         chk("a tap on Otto opens his talk with three answers", ready("ask") and T()["ch"] == 0 and btn.count() == 3 and all(seen(btn.nth(i)) for i in range(3)), str(T()))
         r = btn.nth(2).bounding_box(); vp = pg.viewport_size
         chk("everything fits on the screen", r["y"] + r["height"] <= vp["height"] and pg.locator("#talP .talb").bounding_box()["y"] > 0, str(r))
-        ok, t = step(2); chk("a cheeky answer: he is startled", ok and t["face"] == "s", str(t))
+        nx = pg.locator("#talP .talnx"); ready("ask"); c.press(btn.nth(2)); ok = ready("re"); t = T(); chk("a cheeky answer: he is startled", ok and t["face"] == "s", str(t))
+        chk("your answer stands as a quiet line, one button goes on", seen(nx) and "Next" in nx.inner_text() and pg.locator("#talP .talyou").inner_text().startswith("You: ") and not any(btn.nth(i).is_visible() for i in range(3)))
+        c.press(nx); pg.wait_for_timeout(200); chk("Next leads to the next question", T()["ph"] == "ask" and T()["i"] == 1, str(T()))
         c.press(pg.locator("#talP .talx")); pg.wait_for_timeout(300); shut = not T()["on"]; tap_otto()
         chk("the x closes it, the talk waits where it was", shut and T()["i"] == 1, str(T()))
         step(1); ok, t = step(2)

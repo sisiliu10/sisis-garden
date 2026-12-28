@@ -2319,19 +2319,20 @@ body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 .taln{position:absolute;left:180px;top:139px;display:flex;align-items:center;gap:10px;height:38px;box-sizing:border-box;padding:0 12px 3px;background:var(--tc);border:3px solid transparent;border-image:var(--sf-small) 3 3 4 3/9px 9px 12px 9px stretch;clip-path:var(--sf-tile-clip)}
 .taln b{font-size:20px;line-height:22px;font-weight:700}
 .talh{display:flex;gap:2px}.talh canvas{display:block;width:14px!important;height:14px!important}
-.talq{position:relative;min-height:84px;box-sizing:border-box;padding:17px 44px 17px 17px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);cursor:pointer}
+.talq{position:relative;min-height:111px;box-sizing:border-box;padding:17px 44px 17px 17px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);cursor:pointer}
 .talq p{margin:0;text-align:left;font-size:18px;line-height:24px;font-weight:500;text-wrap:pretty}
 .talg{visibility:hidden}
 .talx{position:absolute;right:4px;top:4px;width:40px;height:40px;padding:0;border:0;background:none;box-shadow:none;min-width:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.talm{position:absolute;right:18px;bottom:16px;width:12px;height:9px;background:#2a2430;clip-path:polygon(0 0,100% 0,100% 33%,75% 33%,75% 67%,58% 67%,58% 100%,42% 100%,42% 67%,25% 67%,25% 33%,0 33%);animation:talm 1s steps(2) infinite}
-.talm[hidden]{display:none}
-@keyframes talm{50%{transform:translateY(3px)}}
+.talyou{display:block;margin:-3px 0 5px;font:500 15px/18px "Pixelify Sans",sans-serif;color:#8a5a36;text-align:left}.talyou[hidden]{display:none}
+@keyframes talm{50%{transform:translateX(3px)}}
 .tala{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .tala button{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:4px 14px 8px 8px;text-align:left;font:500 17px/21px "Pixelify Sans",sans-serif;color:#2a2430;background:#f6ead2;box-shadow:none;border:3px solid transparent;border-image:var(--sf-small) 3 3 4 3/9px 9px 12px 9px stretch;clip-path:var(--sf-tile-clip);cursor:pointer;opacity:1;visibility:hidden}
 .tala button i{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:400 16px/16px Silkscreen,"Pixelify Sans",sans-serif;box-sizing:border-box;padding:0 0 2px 2px;background:var(--tc);clip-path:var(--sf-small-clip)}
-#talP.ready .tala button:not(.off),.tala button.on{visibility:visible}
+#talP.ready .tala button:not(.off){visibility:visible}
+
 .tala button:hover:not(:disabled),.tala button:focus-visible{background:#fffdf7;outline:none}
-.tala button.on{order:-1;background:var(--tc)}.tala button.on i{background:#fffdf7}
+.tala .talnx{order:-1;justify-content:center;background:var(--tc);font-size:19px;font-weight:700}.tala .talnx[hidden]{display:none}
+.tala .talnx canvas{width:12px!important;height:21px!important;margin-top:2px;animation:talm 1s steps(2) infinite}
 .tala .talo{min-height:44px;background:#fffdf7;font-size:16px}.tala .talo canvas{flex:none;width:27px!important;height:21px!important;margin:0 2px 0 1px}.tala .talo[hidden]{display:none}
 .talb.pop{animation:talpop .3s steps(4)}.talh.pop{animation:talpop .3s steps(4) 2}
 @keyframes talpop{40%{transform:translateY(-9px)}}
@@ -2339,7 +2340,7 @@ body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 @keyframes talfly{from{transform:none}80%{opacity:1}to{transform:translateY(-60px);opacity:0}}
 #talP::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(20,34,34,.42);pointer-events:none}   /* the café steps back, whoever speaks stands out */
 body.talon #chatbar,body.talon #chatBtn,body.talon #chatWin,body.talon #barB{display:none!important}
-@media (prefers-reduced-motion:reduce){.talm,.talb.pop,.talh.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.talnx canvas,.talb.pop,.talh.pop{animation:none}}
 
 /* ---- the friend book (10-book.js, Sisi, 28 Dec 2026): a rose-coloured pixel book; --q = one art pixel, everything sits on that grid ---- */
 #gardens{--q:3px;--br:#5a3420;--mu:#8a5a36;--pap:#fffdf7;--line:#caa476;--blue:#1f3fa8;padding-top:calc(var(--sat,0px) + 58px);padding-left:0;padding-right:0}
