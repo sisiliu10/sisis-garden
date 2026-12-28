@@ -9,7 +9,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Stories: Marta gets strict little notes about her buns, Pia's frog finds a crown, a robin finishes Leon's song, Ida doesn't know who Puck was.
 - Ida: a tap starts her story, "Say it in your own words" goes to her typed talk as before (which also comes by itself once she has told everything for today). The bubble stands over her too.
 - Assumptions: up to three talks a day with each of the five; Pia never gossips about herself; portal build has no own-words button.
+- Sisi, 17:20: "Ja aber überlege ob ästhetisch", so before going live: portraits redrawn (chest and shoulders instead of cut-off heads, bigger eyes with colour, no specks), the café goes darker behind whoever speaks, A B C in the readable small font.
 - Next: more chapters before the five days are over, or talks written by the AI (a new kind in `functions/agents`, Sisi deploys).
+## 28 Dec 2026: Das Freundebuch ist ein richtiges Album (Sisi: "Ja, alles")
+- Sisi: "how could you make it look nicer and like go there more often", "how could I make invite friends more appealing". Sie hat die Entwürfe gesehen und alles gewählt.
+- Freunde sind Fotos an dem Ort, an dem sie gerade sind. Jeder hat eine Seite mit Lieblingsblume, Tier und "You are", dazu "Together" mit ersten Malen, Briefen und Bildern. Jeden Tag eine Frage zum Antippen; die Antworten der Freunde öffnen sich erst nach der eigenen.
+- Einladen: der leere Rahmen "Who's missing?" führt zur Karte "Sisi saved you a flower bed". Der Link hat ein Vorschaubild, wer ihm folgt, sieht zuerst die Karte, dann die Anmeldung.
+- Annahmen: keine Münzen; erste Male zählen ab jetzt und nur für einen selbst; Antworten und "You are" sind so öffentlich wie die Herzen; Brief und Bild gibt es jetzt auch auf der Freundesseite. Die Suche steckt hinter der Lupe.
+- Technik: alle Regeln des alten Buchs in `style.css` sind raus (18 KB). Der Zurück-Pfeil bleibt beim Scrollen im Bild.
 
 ## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
