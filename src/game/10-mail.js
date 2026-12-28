@@ -32,16 +32,21 @@ const mbLook=id=>{const g=id&&gardensList.find(x=>x.id===id);return g&&g.data&&g
 function mbKind(P,f,a,b){
   if(f==='water'){P(a+3,b,1,2,'#4b9bd6');P(a+2,b+2,3,1,'#4b9bd6');P(a+1,b+3,5,3,'#4b9bd6');P(a+2,b+6,3,1,'#4b9bd6');P(a+2,b+3,1,2,'#fffdf7');}
   else if(f==='gift'){P(a,b+2,8,6,'#c99b5c');P(a,b+2,8,1,'#f2d16b');P(a+3,b+2,2,6,'#d9483b');P(a+2,b,1,2,'#d9483b');P(a+5,b,1,2,'#d9483b');}}
-const mbTint=m=>m.k==='h'?'mint':m.f==='water'?'sky':m.f==='heart'?'rose':['cream','rose','mint'][mbHash(m.by)%3];
+const mbTint=m=>m.k==='h'?'mint':m.f==='water'?'sky':m.f==='heart'?'rose':['rose','mint'][mbHash(m.by)%2];
 function mbBody(P,a,b,t){const[C,L,D]=mbCol[t],W=MB_EW,H=MB_EH;P(a+1,b,W-2,H,'#2a2430');P(a,b+1,W,H-2,'#2a2430');P(a+1,b+1,W-2,H-2,C);P(a+1,b+H-3,W-2,2,D);}
 /* the flap: h rows down (shut) or up (open, its inside shows) */
 function mbFlap(P,a,b,h,t){const[C,L,D]=mbCol[t],n=Math.abs(h),s=h<0?-1:1,m=a+43;let pw=42;
   for(let k=0;k<=n;k++){const w=Math.max(1,Math.round(42*(1-k/Math.max(1,n)))),y=b+s*k;P(m-w,y,2*w,1,h<0?D:L);P(m-pw-1,y,pw-w+2,1,'#2a2430');P(m+w-1,y,pw-w+2,1,'#2a2430');pw=w;}
   if(h>0)P(a+1,b,MB_EW-2,1,'#2a2430');}
 function mbFolds(P,a,b,t){const D=mbCol[t][2];for(let k=0;k<22;k++){const w=Math.round(k*42/30);P(a+1+w,b+MB_EH-4-k,2,1,D);P(a+MB_EW-3-w,b+MB_EH-4-k,2,1,D);}}
-function mbEnv(m,nw,top){const c=mbCv(MB_EW,MB_EH),P=mbPen(c),t=mbTint(m);mbBody(P,0,0,t);mbFlap(P,0,0,27,t);if(nw&&top)mbSeal(P,43,27,0);
-  mbStamp(c,5,MB_EH-21,m.k==='h'?null:mbLook(m.by));
-  if(nw&&!top)mbHeart(P,MB_EW-14,MB_EH-15,'#d9483b','#fffdf7');else if(!nw||top)mbKind(P,m.f,MB_EW-14,MB_EH-16);return c;}
+/* new: coloured, shut, a red heart. Opened (Sisi, 28 Dec 2026: "besserer Überblick, welche Briefe ich schon geöffnet habe"): plain cream paper,
+   faded ink and the day instead of the heart; the one on top stands open (MB_UP rows more) with its sheet peeking out */
+const MB_UP=20;
+function mbEnv(m,nw,top){const up=!nw&&top?MB_UP:0,c=mbCv(MB_EW,MB_EH+up),P=mbPen(c),t=nw?mbTint(m):'cream',H=MB_EH+up;
+  if(up){mbFlap(P,0,up,1-up,t);P(14,5,58,up,'#2a2430');P(15,6,56,up,'#fffdf7');P(21,11,30,1,'#d9c4a3');P(21,15,42,1,'#d9c4a3');}
+  mbBody(P,0,up,t);if(!up)mbFlap(P,0,0,27,t);if(nw&&top)mbSeal(P,43,27,0);
+  mbStamp(c,5,H-21,m.k==='h'?null:mbLook(m.by));
+  mbKind(P,m.f,17,H-12);if(nw&&!top)mbHeart(P,MB_EW-14,H-15,'#d9483b','#fffdf7');return c;}
 /* a name or line in ink, as big as fits (never cut off) */
 let mbM=null;function mbFit(el,text,max,big,small){mbM=mbM||document.createElement('canvas').getContext('2d');let s=big;for(;s>small;s--){mbM.font=s+'px '+MB_FN;if(mbM.measureText(text).width<=max)break;}el.style.fontSize=s+'px';}
 /* the mailbox itself, open, seen from the front */
@@ -59,9 +64,10 @@ const mbMode=k=>{const p=mailM.querySelector('.mailp');p.classList.toggle('mbox'
 function mbList(body,L){mbSize();mbMode('box');const nw=m=>m.k==='f'?!mailFrRead(m):!m.r,box=document.createElement('div');box.className='mbbox';box.appendChild(mbBox(L.some(nw)));
   const list=document.createElement('div');list.className='mltl';
   if(!L.length){const p=document.createElement('p');p.className='mbnone';p.textContent='No letters yet.';list.appendChild(p);}
-  L.forEach((m,i)=>{const n=nw(m),b=document.createElement('button'),t=document.createElement('span'),name=m.k==='h'?'Welcome':m.n;b.type='button';b.className='mlt'+(n?' new':'');b.style.zIndex=L.length-i;
-    b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(n?', new':''));t.className='mt';t.textContent=name;mbFit(t,name,44*mbQ,8*mbQ,3*mbQ);
-    b.append(mbEnv(m,n,!i),t);b.onclick=()=>{mbScroll=list.scrollTop;const r=b.getBoundingClientRect(),sh=body.querySelector('.mbbox');mailOpenI=m.i;
+  L=L.filter(nw).concat(L.filter(m=>!nw(m)));   /* new ones on top */
+  L.forEach((m,i)=>{const n=nw(m),b=document.createElement('button'),t=document.createElement('span'),name=m.k==='h'?'Welcome':m.n;b.type='button';b.className='mlt'+(n?' new':' read')+(!n&&!i?' up':'');b.style.zIndex=L.length-i;
+    b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(n?', new':''));t.className='mt';t.textContent=name;mbFit(t,name,(n?44:30)*mbQ,8*mbQ,3*mbQ);
+    b.append(mbEnv(m,n,!i),t);if(!n){const d=document.createElement('span');d.className='mbday';d.textContent=mailDate(m.t).replace(/^[A-Z][a-z]{2},? (?=\d)/,'');b.appendChild(d);}b.onclick=()=>{mbScroll=list.scrollTop;const r=b.getBoundingClientRect(),sh=body.querySelector('.mbbox');mailOpenI=m.i;
       if(!n||matchMedia('(prefers-reduced-motion: reduce)').matches){try{Sfx.paper();}catch(e){}renderMail();}else mbFly(m,r,name,t.style.fontSize,sh);};
     list.appendChild(b);});
   box.appendChild(list);body.appendChild(box);list.scrollTop=mbScroll;}

@@ -930,6 +930,7 @@ function daWater(t){
   disc(x+5,y-7,5,'#f6ead2');
   gardenLight(x+5,y-7,10,9);
   for(let i=0;i<9;i++)R(x+Math.round(Math.sin(i+t*2)*3)+i%4,y-8+i*2,9-i%5,1,i%3?'#d9c4a3':'#4796a8');
+  poolAlgae(poolGreen(),Math.round(x),Math.round(y),(u,v)=>(1-Math.hypot(u/27,v/16))*2.5);
   gsLotus(x-13,y+4);gsLotus(x+16,y+7);if(fairy){gardenPetal(x-22,y+15,'#fe98c5');fairyCap(x-27,y-13,6,6,'#ca5198');gsLotus(x-5,y+10);}else daRose(x-22,y+15);
   for(let i=0;i<5;i++){R(BOARD.x0+4*i,BOARD.y-3,4,6,'#5a3420');R(BOARD.x0+4*i,BOARD.y-3,3,5,'#c69f72');}
 }
@@ -1305,7 +1306,7 @@ function zhPool(P,t){
   const x=P.x0+28,y=P.y0+18;
   // The south bank tapers before the wall at the default pool position.
   const south=P.y1>=380;
-  daTile(south?'zhJadeSouth':'zhJade',x-46,y-42,92,76,()=>{
+  daTile((south?'zhJadeSouth':'zhJade')+(poolGreen()||''),x-46,y-42,92,76,()=>{
     const row=i=>42+(south&&i>0?Math.round(i*.61):i);
     const r=rng(184),a=46,b=42;
     for(let i=-25;i<=25;i++){
@@ -1317,6 +1318,7 @@ function zhPool(P,t){
       const v=Math.floor(r()*40)-20;
       R(a+Math.floor((r()-.5)*60*Math.sqrt(1-v*v/490))-2,row(v),2+i%6,1,i%3?'#7bcec6':'#348d9f'); /*palette:off*/
     }
+    poolAlgae(poolGreen(),a,b,(u,v)=>(1-Math.hypot(u/37,v/(south&&v>0?14:23)))*1.7);
     for(let i=-32;i<=32;i++){
       const v=b-27+Math.round(14*i*i/1024);
       R(a+i,v+6,1,7,'rgba(12,65,84,.34)');

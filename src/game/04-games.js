@@ -63,7 +63,8 @@ function c4Tick(){
   const H=c4H;
   if(H){
     const now=Date.now(), ps=c4Peers();
-    if(H.p2&&!H.bot&&!ps.some(p=>p.peer===H.p2[0])){H.p2=null;if(H.ph==='play'){H.ph='wait';}}
+    if(H.p2&&!H.bot&&ps.some(p=>p.peer===H.p2[0]))H.at2=now;   /* a quick look at another app and back doesn't end the game */
+    if(H.p2&&!H.bot&&now-(H.at2||0)>20000){H.p2=null;if(H.ph==='play'){H.ph='wait';}}
     if(H.ph==='wait'&&!H.p2){const j=ps.find(p=>p.presence.c4j&&p.presence.c4j.id===H.id);
       if(j){H.p2=[j.peer,str(j.presence.n,14)||'Friend'];H.bot=false;c4Reset(true);}}
     if(H.ph==='play'&&H.t===2&&H.p2&&!H.bot){const p=ps.find(x=>x.peer===H.p2[0]);const m=p&&p.presence.c4m;
