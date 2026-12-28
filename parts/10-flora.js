@@ -1,4 +1,4 @@
-/*c2e62b2288*/
+/*69103d544b*/
 
 
 
@@ -54,7 +54,7 @@ const flHave=(f,m)=>!f.wild||(m.s[f.k]||0)>0;
 const flTall=k=>plantTop(flPutObj({k,x:0,y:0}));
 let flSandM={a:null,s:null},flKeepM={t:-1e9,L:[]};
 const flSand=(x,y)=>{const a=pthHere();if(flSandM.a!==a)flSandM={a,s:new Set(a)};return flSandM.s.has(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C)));};
-function flKeep(){const n=performance.now();if(n-flKeepM.t>200)flKeepM={t:n,L:BIG_IDS.filter(id=>id==='arch'?hereOwns(id):!rigOut(id)&&!(id==='line'&&lineOff())).map(id=>{const [x,y]=bigAnchor(id),f=BIG_FOOT[id];return [x+f[0]-4,y+f[1]-2,x+f[2]+4,y+f[3]+3];})};return flKeepM.L;}
+function flKeep(){const n=performance.now();if(n-flKeepM.t>200)flKeepM={t:n,L:[bhPlot(BH.x,BH.y)].concat(BIG_IDS.filter(id=>id==='arch'?hereOwns(id):id!=='bake'&&!rigOut(id)&&!(id==='line'&&lineOff())).map(id=>{const [x,y]=bigAnchor(id),f=BIG_FOOT[id];return [x+f[0]-4,y+f[1]-2,x+f[2]+4,y+f[3]+3];}))};return flKeepM.L;}
 function flFarmFree(x,y,k){const n=Math.min(vgBeds(),VBEDS.length-1),up=Math.max(18,flTall(k)+4);let end=gsty().id==='gsgoth'?WORLD_H:DOCK.y0;
 for(let i=0;i<=n;i++){const b=VBEDS[i];if(x>b.x0-12&&x<b.x1+12&&y>b.y0-20&&y<b.y1+up)return false;end=Math.max(end,b.y1+24);}
 return !(Math.abs(x-120)<15&&y>394&&y<end);}
@@ -131,6 +131,7 @@ if(f.small&&mine)flPutStart(k,[x+13,y]);});}
 function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go?0:2+(Math.sin(t*5)>0?1:0);
 return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;
 g.save();g.translate(0,-up);drawPlant(flPutObj(d),t);g.restore();}}];}
+window.__flAdd=(k,x,y)=>{flMine().p.push({k,x,y,t:flNow(),b:0,w:0});flSave();};
 window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
 window.__flPut=()=>flPut&&{k:flPut.k,x:flPut.x,y:flPut.y,go:!!flPut.go};
 const flGap=()=>!visiting&&toolLv('can')>=3?FL_WATER_GAP/2:FL_WATER_GAP;

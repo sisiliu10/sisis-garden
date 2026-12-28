@@ -175,7 +175,7 @@ function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
   const gs={};Object.keys(o.gs&&typeof o.gs==='object'?o.gs:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))gs[k]=n(o.gs[k],4e12);});   /* friends' gifts taken up to (10-gift.js) */
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7),gs};}   // x: garden experience
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7),gs,bk:bhClean(o.bk)};}   // x: garden experience
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMeLoaded=false,vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
@@ -1103,7 +1103,7 @@ function openVegCrate(hop){
   if(!(vgM.classList.contains('show')&&box.classList.contains('vgstand')))vgStandK=[];
   VEG.forEach(v=>{if(b[v.k]&&!vgStandK.includes(v.k))vgStandK.push(v.k);});
   const F=vgStandFit(vgStandK.length),u=F.u;p.classList.remove('wide');
-  vgM.querySelector('#vegT').textContent=visiting?'Their harvest':'Your harvest';box.textContent='';box.className='vegl vgstand';p.style.setProperty('--vu',u+'px');
+  vgM.querySelector('#vegT').textContent=visiting?'Their stand':'Your stand';box.textContent='';box.className='vegl vgstand';p.style.setProperty('--vu',u+'px');
   box.style.width=(F.W+6)*u+'px';box.style.height=F.H*u+'px';box.append(vgStandBack(F));
   const at=(e,x,y,w,h)=>{e.style.left=x*u+'px';e.style.top=y*u+'px';e.style.width=w*u+'px';e.style.height=h*u+'px';return e;};
   let all=0,cnt=0;const x0=8+Math.floor((F.W-10-F.c*F.cell)/2);
