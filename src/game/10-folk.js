@@ -27,7 +27,7 @@ const FOLK=[
         [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
         [13,15,'cafe',[1,0],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
         [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
-  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
+  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'short',hairColor:'#a06a40',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
    day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
         [12,14,'cafe',[4,3],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
         [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],

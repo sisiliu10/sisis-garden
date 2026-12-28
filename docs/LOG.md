@@ -4,6 +4,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026, night: Leon's face
+- Sisi: "His face looks bad". The long hair hung like two boards beside a narrow face. New: round face, ears, short tousled hair, thicker brows, nose without orange; the small figure has the short hair too, so both match.
+
 ## 28 Dec 2026, evening: clear way on in the café talks, Leon redrawn
 - Sisi with a screenshot: "Not very clear where to continue", "Leon looks weird here". Cause: your own green answer looked like the button and did nothing, the real way on was a tiny arrow. Now: "You: ..." as a small line, one button "Next" ("Bye!" at the end).
 - Leon: the guitar neck looked like a paw on his hair, so it is gone; shorter hair, cardigan over a cream shirt.
