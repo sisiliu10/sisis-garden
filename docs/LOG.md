@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Vor dem Entenspiel wird gefragt
+- Sisi: "Bei duck dive bitte vorher so eine frage, ob man das Mini Game spielen möchte. Und nur wenn man auf die Ente klickt. Soll reinspringen etc nicht beeinträchtigt im spielfluss".
+- Ein Tipp auf die Ente zeigt unter dem Pool "Play Duck Dive?" mit einem Knopf, erst der startet das Spiel. Ein Tipp daneben schließt die Frage, und man springt oder läuft wie sonst.
+- Nur noch die Ente selbst zählt; vorher war rund ein Drittel vom Wasser die Spielfläche. Die Blase beim Danebenstehen ist weg.
+- Annahme: Spielt ein Freund schon, zeigt die Blase über der Ente das weiter an, die Frage nennt dann den Namen.
+
 ## 26 Dec 2026, late evening: a smooch for the kiss
 - Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
 - A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.

@@ -73,14 +73,26 @@ function dvIdleDuck(t){if(!dvBare())return;const x=POOL.x0+14,y=POOL.y1-10-(pool
   R(x,y,6,3,'#ffd23f');R(x+5,y-2,3,3,'#ffd23f');R(x+8,y-1,2,1,'#f2a03a');R(x+6,y-2,1,1,'#2a2430');}
 
 /* ---------- in the garden: the duck opens the window ---------- */
-/* the duck and the bubble above it, with room for a finger */
-const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-1)<14&&ly>y-17&&ly<y+9;};
+/* only the duck itself with a little room for a finger, the rest of the pool is for jumping in (Sisi, 28 Dec 2026) */
+const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-1)<10&&ly>y-8&&ly<y+7;};
 /* from anywhere in the garden, whatever you are doing (Sisi, 26 Dec 2026): not in mid-air, on someone's back or while you arrange things */
 const dvCan=()=>!(av.jump||av.hop||knock||fling||slide||passOf||arr||climb);
 /* a friend in this garden who plays and has nobody yet */
 const dvHost=()=>livePeers().find(p=>p.scene==='garden'&&p.dv&&!p.dv[6]);
-function dvTap(lx,ly){if(moving||!dvNear(lx,ly)||!dvCan()||peerAt(lx,ly))return false;dvOpen();return true;}   /* gardenDown: true = the tap was for the game */
-function dvItems(t){if(!dvOn()&&dvCan()&&!moving){const [x,y]=dvIdleAt();if(Math.hypot(av.x-x,av.y-y)<(dvHost()?170:62))ACTB.push([x+3,y-3,'dive',t]);}return [];}
+/* a friend's open round shows a bubble over the duck, the only time there is one; it can be tapped too */
+const dvCall=()=>{const [x,y]=dvIdleAt();return !!dvHost()&&Math.hypot(av.x-x,av.y-y)<170;};
+const dvCallHit=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-3)<8&&ly>y-18&&ly<=y-3&&dvCall();};
+function dvTap(lx,ly){if(moving||!(dvNear(lx,ly)||dvCallHit(lx,ly))||!dvCan()||peerAt(lx,ly))return false;dvAsk();return true;}   /* gardenDown: true = the tap was for the game */
+/* the question before the game (Sisi, 28 Dec 2026). It stops nothing: a tap beside closes it and still does what it always does */
+let dvAskEl=null;
+const dvAsking=()=>!!dvAskEl&&dvAskEl.isConnected&&giftCard.classList.contains('show');
+function dvAsk(){const h=dvHost(),c=document.createElement('canvas');c.width=c.height=24;c.style.width=c.style.height='48px';c.getContext('2d').drawImage(dvDuckCv(0,poolIce(),1),0,0);
+  dvAskEl=document.createElement('div');dvAskEl.className='gto';dvAskEl.textContent='Play Duck Dive'+(h&&h.name?' with '+h.name:'')+'?';
+  giftCard.textContent='';giftCard.append(dvAskEl,giftCell('Play',c,()=>{giftClose();if(scene==='garden'&&!moving&&dvCan())dvOpen();}));giftCard.classList.add('show');dvAskPut();dvSnd('quack',.3);buzz('tap');}
+/* it stands under the pool, so the water stays free */
+function dvAskPut(){const [sx,sy]=window.__garden(dvIdleAt()[0]+1,POOL.y1+10),up=window.__garden(0,POOL.y0-10)[1],w=giftCard.offsetWidth,h=giftCard.offsetHeight;
+  giftCard.style.left=Math.round(clamp(sx-w/2,6,innerWidth-w-6))+'px';giftCard.style.top=Math.round(sy+h+90<innerHeight?sy:Math.max(6,up-h))+'px';}
+function dvItems(t){if(dvAsking())dvAskPut();if(!dvOn()&&dvCan()&&!moving&&dvCall()){const [x,y]=dvIdleAt();ACTB.push([x+3,y-3,'dive',t]);}return [];}
 
 /* ---------- the window ---------- */
 const dvM=document.getElementById('dvM'),dvCan0=document.getElementById('dvCv'),dvG=dvCan0.getContext('2d'),dvTitle=document.getElementById('dvT'),dvEndEl=document.getElementById('dvEnd'),dvPts=document.getElementById('dvPts'),dvAgain=document.getElementById('dvAgain'),dvSeeds=document.getElementById('dvBar');
@@ -299,4 +311,5 @@ addEventListener('keydown',e=>{if(!dvOn())return;const k=e.key.toLowerCase();
 window.__dive=()=>dvOn()&&dv?{own:dv.own,ph:dv.ph,n:dv.n,dh:dv.dh,H:dv.H,lv:dv.lv,st:dv.st.slice(),win:dv.win,tn:dv.tn,mate:!!dv.mate,mine:dvMyTurn(),mark:dvMark(),stuck:dvStuck(),peak:Math.round(dvBn.pk),busy:!!(dvFly.length||dv.hop),leaps:dvLeap,pay:dv.pay}:null;
 window.__diveLv=n=>{dvLv=n;dvStart();};
 window.__diveSpot=()=>{const [x,y]=dvIdleAt();return window.__garden(x,y-1);};
+window.__diveAsk=()=>dvAsking()?dvAskEl.textContent:'';
 window.__diveMood=n=>{dvMood=n;dvLeap=0;};
