@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Claw Machine raus (Sisi: "Claw machine spiel raus")
+- Der Greifautomat steht nicht mehr in der Arcade. Gewonnene Plüschtiere bleiben gespeichert und stehen weiter auf dem Regal im Baumhaus; die blassen Umrisse der fehlenden sind weg, ohne Plüschtier gibt es kein Regal. Der Code bleibt (`CLAW_OFF`).
+- Entwurf, noch nicht gebaut: Arcade als Ort auflösen, jedes Spiel an seinen Platz in Garten, Café, Wald und Cottage, dazu eine Spieleliste auf der Karte. Wartet auf Sisi.
+
 ## 28 Dec 2026: Schnellerer Anfang (Sisi: "Live")
 - Sisis "ja" zum schnelleren Anfang. Level 2 kommt jetzt bei 30 Punkten (vorher 120, also rund 15 statt 60 Radieschen), Level 3 bei 150 (360), Level 4 bei 500 (800), Level 5 bei 1200 (1500). Ab Level 6 bleibt alles gleich, niemand verliert ein Level.
 - Wer neu ist, sieht zuerst Haus, Brunnen und Mochi. Ein Tipp auf den Hinweis führt den Weg hinunter zum Beet. Vorher hätte derselbe Tipp von oben aus gesät, ohne dass man es sieht.

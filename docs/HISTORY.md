@@ -383,3 +383,6 @@ harvest said who it was for. Sisi saw it on her phone and wanted it "komplett ra
 ## Moving things before the gardener mode (13 to 27 Dec 2026)
 A tap straight on a small decoration picked it up (`arrQuickTap`), the next tap set it down; bought big things lifted at once when dragged; a bar on top said what to do ("Tap where the flamingo should go."). A tap on a grown plant walked you over and showed a shovel bubble for 5 s (`flDig`) that dug it up. André kept picking up and digging up by accident.
 - Until 28 Dec 2026 the login had no passwords (Sisi, 6 Dec 2026: "make sign up easier, no password"); since then a password is a second way in.
+
+## Claw machine (out since 28 Dec 2026)
+- Claw machine (`10-claw.js`, Sisi 25 Dec 2026: "auch auf ganzen display stretchen"): `full:true` like Bee Flight; you stand at the glass of the machine from the hall (pink and yellow awning, lilac wall, pink counter with the buttons). Your collection stands on the shelf (soft shapes = not won yet), no list. The heap (`heap`) is round things that push each other and rest (`awake`); lamps on the rail = seconds left; the dotted line turns gold right above a plush. Odds and price (5) as before. Won = card, missed = only the button (`data-st=miss`). Journey "claw machine".

@@ -189,14 +189,17 @@ const CLAW={
 };
 
 /* ---------- into the arcade ---------- */
+/* out of the game (Sisi, 28 Dec 2026: "Claw machine spiel raus"): no machine in the arcade, not in the games list; code and won plushies stay */
+const CLAW_OFF=true;
 ARC.claw={n:'Claw Machine',s:'Win a plush'};
 ARC_GAMES.claw=CLAW;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:'Grab a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
+if(!CLAW_OFF)GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:'Grab a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
 GART.claw=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#3a1f5a');r(0,3,48,2,'#5a5a76');r(22,2,6,3,'#8a8aa8');r(24,5,1,8,'#cfd6da');
   r(22,13,5,2,'#cfd6da');r(21,15,1,3,'#cfd6da');r(27,15,1,3,'#cfd6da');r(0,26,48,4,'#2a1640');r(2,14,11,16,'#0a0816');r(3,15,9,2,'#ff5fa8');
   plushDraw(r,'bunny',22,27);plushDraw(r,'frog',37,27);};
 
 // automated checks
+window.__plushGive=k=>plushWin(k);
 window.__claw=()=>({open:arcK==='claw',st:arcState,ph:CLAW.ph,cx:Math.round(CLAW.cx||0),w:CLAW.W,left:CLAW.left,win:CLAW.win,coins:wallet().n,mine:plushMine().c,awake:CLAW.awake>0,pile:CLAW.pile.map(p=>[p.k,Math.round(p.x),Math.round(p.y)])});
 window.__clawBtn=k=>{const b=CLAW.keys().find(b=>b.k===k),r=arcCv.getBoundingClientRect(),q=r.width/CLAW.W;return [r.left+(b.x+b.w/2)*q,r.top+(b.y+11)*q];};
 window.__clawWin=k=>{CLAW.held={k,x:0,y:0};CLAW.slipAt=null;CLAW.ph='up';};   // this one hangs in the claw and won't slip
