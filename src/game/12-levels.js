@@ -66,7 +66,7 @@ const visitingCar=()=>typeof drive!=='undefined'&&!!drive;
    Put them down (Sisi, 28 Dec 2026: "Der Igel sollte abgelegt werden können, der hinter einem her läuft"): in your own garden a tap
    on one, or holding and dragging it, and it stays there, also while you are away; a tap on it and it comes along again.
    Places in the coins row `fp` {hedge:[x,y], bunny:[x,y]}; friends with you see it at once from presence `lf`. Pictures: minihog, minibun (tools/pet_sprites.py) */
-const LV_PET={hedge:{lv:5,back:15,art:'minihog',sp:80},bunny:{lv:9,back:31,art:'minibun',sp:110}};
+const LV_PET={hedge:{lv:5,back:18,art:'minihog',sp:80},bunny:{lv:9,back:35,art:'minibun',sp:110}};
 function cleanFp(o){const r={};if(o&&typeof o==='object')Object.keys(LV_PET).forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-OX+12,CW+OX-12)),Math.round(clamp(+p[1],166,WORLD_H-10))];});return r;}
 const lvFpSend=()=>{const f=wallet().fp;return f&&Object.keys(f).length?f:null;};
 /* the ones that sit in this garden: yours, or the host's (live when they are here) */

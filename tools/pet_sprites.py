@@ -217,16 +217,16 @@ www'''
 
 # ---------- cat ----------
 KI=dict(W,b='f2a03a',s='cf7652')
-KI_HEAD='''.b...........b.
-bpb.........bpb
-bppbbbbsbbbbppb
-bpbbsbbsbbsbbpb
+KI_HEAD='''..b.........b..
+.bpb.......bpb.
+.bppbbbsbbbppb.
+.bpbsbbsbbsbpb.
 bbbbsbbsbbsbbbb
 bbbbbbbbbbbbbbb
 sbbbEbbbbbEbbbs
 bbbbKbwwwbKbbbb
-sbppwwwrwwwppbs
-.bbwwwCwCwwwbb.
+bbppwwwrwwwppbb
+.bbwwwwwwwwwbb.
 ..swwwwwwwwws..
 ....ccccccc....'''
 def cat(F,pal=None,line='6b4430',inner='8a5a36'):
@@ -277,16 +277,6 @@ www'''
 
 # ---------- bunny ----------
 BU=dict(W,l='fde4d0',b='f7d3b5',s='e9b9a9',d='cf9670')
-BU_HEAD='''...lllbbbb...
-..llllbbbbbb.
-.lllbbbbbbbbb
-.bbbbbbbbbbbb
-.bbbEbbbbEbbb
-.bbbKbwwbKbbs
-.bppwwrrwwpps
-.bbbwwwwwwbbs
-..ssbwwwwbss.
-....sccccs...'''
 BU_EAR='''.bb.
 bbbb
 bppb
@@ -297,55 +287,45 @@ bpps
 bpps'''
 def bunny(F):
   s=Hand(BU,'6e4632','cf9670')
-  y=1 if F==1 else 0
+  HD='''....lllbbb....
+..llllbbbbbb..
+.lllbbbbbbbbb.
+.lbbbbbbbbbbb.
+bbbbbbbbbbbbbb
+bbbEbbbbbbEbbb
+bbbKbwrrwbKbbb
+bpppwwwwwwpppb
+.bbbwwwwwwbbb.
+..ssbwwwwbss..'''
   if F==3:
-    s.put(1,17,'''.ww
-www
-wwc
-.c.''')
-    s.put(3,14,'''....lllbbb....
-..lllllbbbbbb.
-.lllbbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-sbbbbbbbbbbbbs
-.ssssssssssss.''')
-    s.put(3,11,'''..bbbb
-bbpppp
-bppppb
-.bbbb.''')
-    s.put(12,20,'wwww')
-    s.put(8,10,shut(BU_HEAD)); return s.o
+    s.put(0,17,'.ww\nwww\nwwc\n.c.')
+    s.put(2,14,'''....lllbbbbb....
+..lllllbbbbbbb..
+.lllbbbbbbbbbbb.
+.lbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbs
+.ssssssssssssss.''')
+    s.put(3,11,'..bbbb\nbbpppb\nbppppb\n.bbbb.').put(8,10,shut(HD)).put(12,20,'wwww'); return s.o
   h=F in(1,2)
-  s.put(0,14 if h else 15,'''.ww
-www
-wwc
-.c.''')
-  s.put(2,11,'''.....lllbbbb..
-...lllllbbbbb.
-..llllbbbbbbbb
-.llllbbbbbbbbb
-.lbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-sbbbbbbbbbbbbs
-.sbbbbbbbbbbs.''')
-  s.put(11,14,'''wwwww
-wwwww
-wwwww
-wwwww
-.wwwc
-..cc.''',edge=False)
-  s.put(3,14,'''..bbb.
-.bbbbb
-bbbbbb
-bbbbbs
-.bbbs.''','-')
-  s.put(3-h,19,'wwwwww\n.wwwwc').put(12+h,18,'www\nwww\nwwc','-')
-  s.put(10-(F==1),0,BU_EAR).put(15,0,BU_EAR)
-  s.put(7,6,BU_HEAD)
-  return s.o
+  s.put(1,17-h,'.ww\nwww\nwwc\n.c.')
+  s.put(4,14,'''..bbbbbbbb..
+.lbbbbbbbbb.
+.lbbbbbbbbb.
+lbbbbbbbbbbb
+bbbbbbbbbbbb
+bbbbbbbbbbbb
+bbbbbbbbbbbb
+.ssbbbbbbss.''').put(7,14,'''wwwwww
+wwwwww
+wwwwww
+wwwwww
+wwwwww
+.wwww.''',edge=False)
+  s.put(4-(F==1),19,'.ww.\nwwww\nwwww','cf9670').put(12+(F==2),19,'.ww.\nwwww\nwwww','cf9670')
+  s.put(4,0,BU_EAR).put(12,0,BU_EAR)
+  s.put(3,6,HD); return s.o
 
 # ---------- chick ----------
 CH=dict(W,l='f2d16b',m='f2d16b',o='f2a03a')
@@ -369,47 +349,43 @@ def chick(F):
 
 # ---------- hedgehog ----------
 HO=dict(W,a='a06c48',b='8a5a36',l='caa476',s='6b4430',f='f6ead2',g='dab78c',e='cf9670')
-HO_BACK='''......b..b......
-...b.bab.ba.b...
-...baaaabaabbb..
-.baaaaaaaabbbbb.
-..aaaaaaabbbbbbb
-baaaaaabbbbbbbb.
-.aaaaabbbbbbbbbb
-baaabbbbbbbbbbbb
-.aabbbbbbbbbbbb.
-bbbbbbbbbbbbbbb.
-.sbbbbbbbbbbbs..
-.ssbbbbbbbbbs...
-...ssssssss.....'''
-SPINES=((5,2),(9,2),(3,5),(7,5),(5,8),(2,9))
-def spines(rows,skip=0):   # short strokes, all leaning the same way
-  R=[list(r) for r in rows.split()]
-  for x,y in SPINES:
-    if y+1<len(R)-1:
-      for a,b in((x,y),(x-1,y+1)):
-        if R[b][a] in 'abs': R[b][a]='l'
-  return [''.join(r) for r in R]
+HO_BACK='''......aa..aa......
+....aaaaaaaaaa....
+..aaaaaaaaaaabb...
+..aalaaalaaabbbb..
+.aalaaalaaabbbbbb.
+.aaaaaaaaaabbbbbbb
+aaaaalaaalabbbbbbb
+aaaalaaalabblbbbbb
+.aaaaaaaabblbbbbbs
+aaalaaalabbbbbbbbs
+aalaaablabblbbbbss
+.aaaabbbbblbbbbbs.
+.sbbbbbbbbbbbbss..
+..ssbbbbbbbbsss...
+....ssssssss......'''
 def hog(F):
   s=Hand(HO,'3b2a22','6b4430')
-  if F==3:   # rolled up, only the face looks out
-    R=HO_BACK.split(); s.put(1,3,spines('\n'.join(R[:9]+R[10:])))
-    s.put(9,9,'''.ffff..
-ffffff.
-fkkffnf
-ppfffff
-.ggggg.'''); return s.o
-  for i,x in enumerate((5,13)): s.put(x,14-(F==i+1),'ggg\nggg','-')
-  s.put(1,0,spines(HO_BACK))
-  s.put(10,6,'''..ffff...
-.ffffff..
+  if F==3:
+    s.put(1,2,HO_BACK); s.put(10,10,'''...ffff..
+.fffffff.
 ffffffff.
-ffEfffEff
-ffKfffKfg
-ppffnnfpp
-.gfffffg.
-..ggggg..''')
-  s.put(9,5,'ee\nee').put(16,5,'ee\nee')
+ffkkfffff
+fppfffffg
+.gffffgg.
+..gggg...''').put(19,13,'n\nn','-'); return s.o
+  for i,x in enumerate((5,13)): s.put(x,15-(F==i+1),'ggg\nggg','-')
+  s.put(1,0,HO_BACK)
+  s.put(11,5,'''...ffff...
+.ffffff...
+.ffffff...
+.fffEfff..
+ffffKfffff
+fppfffffff
+.gfffffff.
+..gffggg..
+...ggg....''')
+  s.put(21,8,'n\nn','-').put(11,4,'eee\neee\n.e.')
   return s.o
 
 def grey(F): return cat(F,dict(W,b='cfd6da',s='9f9ca2',C='9f9ca2'),'4a3830','9f9ca2')   # the garden's own cat, a silver tabby
@@ -444,54 +420,64 @@ yyooyyy.
   s.put(9,4,'o','-')
   return s.o
 # ---------- the two little ones that come with your garden level (src/game/12-levels.js) ----------
+MH_BACK='''....aa..aa....
+..aaaaaaaab...
+.aaalaaalabb..
+.aalaaalaabbb.
+aaaaaaaaaabbbb
+aalaaalaabbbbb
+.laaalaablbbbb
+aaaaaaabblbbbs
+abblbbblbbbbs.
+.sblbbbbbbss..
+..ssssssss....'''
 def minihog(F):
-  s=Hand(HO,'3b2a22','6b4430'); up=F!=3
-  if up:
-    for i,x in enumerate((3,8)): s.put(x,10-(F==i+1),'gg\ngg','-')
-  s.put(1,0 if up else 2,'''...b..b....
-.b.abab.b..
-..baaabbb..
-.baaalbbbb.
-baalabbbbbb
-.albbblbbbb
-bbbblbbbbb.
-.bbbbbbbbb.
-.sbbbbbbbb.
-..sssssss..''')
-  s.put(7,4 if up else 7,'''.ffff.
-ffffff
-fEffEf
-fKffKf
-pfnnfp
-.gggg.''' if up else '''.fffff
-fkkfnf
-ppffff
-.ggggg''').put(7,3 if up else 6,'ee')
+  s=Hand(HO,'3b2a22','6b4430')
+  if F==3:   # rolled up, the snout tucked in
+    s.put(1,2,MH_BACK); s.put(8,8,'''..fff..
+.fffff.
+fkkffff
+fppfffg
+.ggggg.''','6b4430').put(15,10,'n\nn','-'); return s.o
+  for i,x in enumerate((4,10)): s.put(x,11-(F==i+1),'gg\ngg','-')
+  s.put(1,0,MH_BACK)
+  s.put(9,4,'''..fff...
+.fffff..
+.ffEff..
+fffKffff
+fppfffff
+.gfffgg.
+..ggg...''')
+  s.put(17,7,'n\nn','-').put(9,3,'ee\nee')
   return s.o
 SB=dict(W,s='d9c4a3')
 def minibun(F):
   s=Hand(SB,'6e4632','d9c4a3')
-  H='''.wwwwww.
-wwwwwwww
-wwEwwEww
-wwKwwKww
-wppwrwpp
-.cwwwwc.'''
-  if F==3:   # a flat loaf, ears laid back
-    s.put(0,10,'''..wwwwwwww
-.wwwwwwwww
+  HD='''..wwwww..
+.wwwwwww.
+wwwwwwwww
+wwEwwwEww
+wwKwrwKww
+wppwwwppw
+.cwwwwwc.'''
+  if F==3:
+    s.put(0,11,'ww\nwc'); s.put(2,9,'''..wwwwww..
+.wwwwwwww.
+wwwwwwwwww
 wwwwwwwwww
 .cccccccc.''')
-    s.put(1,7,'.www\nwppw').put(5,7,shut(H)); return s.o
-  s.put(0,8,'''...wwwwww.
-..wwwwwww.
-wwwwwwwww.
-wwwccwwww.
-.wwwwcwww.''')
-  s.put(2-(F==1),12,'wwww','-').put(7,12,'ww','-')
-  s.put(5,0,'ww\npw\npw\npw').put(8,0,'ww\npw\npw\npw')
-  s.put(4,4,H)
-  return s.o
+    s.put(1,7,'.www\nwppw\n.ww.').put(5,6,shut(HD)); return s.o
+  s.put(1,13-(F>0),'ww\nwc')
+  s.put(2,10,'''..wwwww..
+.wwwwwww.
+.wwwwwww.
+wwwwwwwww
+wwwcwcwww
+wwwcwcwww''')
+  if F==1: s.put(1,15,'w','-')
+  if F==2: s.put(11,15,'w','-')
+  s.put(3,0,'www\nwpw\nwpw\nwpw\nwpw').put(7,0,'www\nwpw\nwpw\nwpw\nwpw')
+  s.put(2,4,HD); return s.o
 ALL=[puppy,cat,bunny,hen,chick,lamb,hog,grey,duck,baby,minihog,minibun]
 ONE=(duck,baby)   # one picture is enough
 ID=dict(cat='kitty')

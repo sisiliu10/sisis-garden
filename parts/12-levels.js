@@ -1,4 +1,4 @@
-/*82a83a8f39*/
+/*5fa3a877b8*/
 
 
 
@@ -66,7 +66,7 @@ const visitingCar=()=>typeof drive!=='undefined'&&!!drive;
 
 
 
-const LV_PET={hedge:{lv:5,back:15,art:'minihog',sp:80},bunny:{lv:9,back:31,art:'minibun',sp:110}};
+const LV_PET={hedge:{lv:5,back:18,art:'minihog',sp:80},bunny:{lv:9,back:35,art:'minibun',sp:110}};
 function cleanFp(o){const r={};if(o&&typeof o==='object')Object.keys(LV_PET).forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-OX+12,CW+OX-12)),Math.round(clamp(+p[1],166,WORLD_H-10))];});return r;}
 const lvFpSend=()=>{const f=wallet().fp;return f&&Object.keys(f).length?f:null;};
 
