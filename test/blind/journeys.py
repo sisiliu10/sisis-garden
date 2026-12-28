@@ -337,7 +337,7 @@ def menu_and_cottage(pw, chk, device):
         chk("map: 'Arcade' leads into the arcade hall", got)
         cabs = (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", [])
         chk("Arcade has Quiz Show and Four in a Row", "quiz" in cabs and "c4" in cabs, str(cabs))
-        chk("Arcade has Office Crush", "crush" in cabs)
+        chk("Arcade has Office Crush, no claw machine", "crush" in cabs and "claw" not in cabs, str(cabs))
         chk("Arcade has Sun & Rain", "coop" in cabs)
         opened = False
         if got:
@@ -1177,10 +1177,12 @@ def whimsy(pw, chk, device):
         if up:
             chk("the treehouse has its own tune (wind chimes)", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__music().tune") == "tree", 6000), str(pg.evaluate("()=>window.__music()")))
             # the plushie shelf above the mattress: a tap makes them wiggle; on a computer the card says how many you have
+            # (the claw machine is out: plushies won before stay on it, without any there is no shelf)
+            pg.evaluate("()=>{window.__plushGive('frog');window.__plushGive('bunny');}"); pg.wait_for_timeout(200)
             if not c.mobile:
                 pg.mouse.move(*pg.evaluate("()=>window.__treeSpot('shelf')")); pg.wait_for_timeout(500)
                 tag = pg.locator(".hovtag")
-                chk("point at the shelf: a card says how many plushies you have", seen(tag) and re.search(r"Plushies \d of 8", tag.inner_text()) is not None,
+                chk("point at the shelf: a card says how many plushies you have", seen(tag) and re.search(r"\d+ plushies", tag.inner_text()) is not None,
                     tag.inner_text() if seen(tag) else "")
             c.point(*pg.evaluate("()=>window.__treeSpot('shelf')")); pg.wait_for_timeout(150)
             chk(("tap" if c.mobile else "click") + " the plushie shelf: the plushies wiggle", pg.evaluate("()=>window.__treeWig()") > 0)
@@ -1665,7 +1667,7 @@ def arcade_hall(pw, chk, device):
         chk("Map -> Arcade", goto_arcade(c))
         v = pg.evaluate("()=>window.__arcView()")
         nm = pg.locator(".arnames span")
-        chk("every machine has its name under it, all eleven on the screen at once", nm.count() == 12 and all(seen(nm.nth(i)) for i in range(11)), str(nm.all_inner_texts()))
+        chk("every machine has its name under it, all ten on the screen at once", nm.count() == 11 and all(seen(nm.nth(i)) for i in range(10)), str(nm.all_inner_texts()))
         if c.mobile: chk("on a phone the fair fills the screen down to the buttons at the bottom", v["bottom"] >= .75 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
@@ -3130,8 +3132,8 @@ JOURNEYS = [
     ("P bee two", bee_two, PHONE),
     ("D rain catch", rain_catch, DESKTOP),
     ("P rain catch", rain_catch, PHONE),
-    ("D claw machine", claw_machine, DESKTOP),
-    ("P claw machine", claw_machine, PHONE),
+    # ("D claw machine", claw_machine, DESKTOP),   # out of the game (Sisi, 28 Dec 2026)
+    # ("P claw machine", claw_machine, PHONE),
     ("D office crush", office_crush, DESKTOP),
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
