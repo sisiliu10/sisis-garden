@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: sofort offline, wenn man die App verlässt
+- Sisi: "Ist es up to Date ob ich online / offline bin? Also 1 sek nachdem ich nicht mehr in der App bin". Vorher meldete sich das Spiel beim Wegwischen, Sperren oder Tabwechsel nicht ab, der Server merkte es erst später.
+- Jetzt meldet es sich beim Verstecken sofort ab und beim Zurückkommen wieder an (`signOff`), die Leitung bleibt offen. Das offene Freundebuch zeigt den Wechsel gleich.
+- Annahmen: gilt auch für einen anderen Tab am Computer. Vier gewinnt wartet 20 s auf den anderen, damit ein kurzer Blick in eine andere App das Spiel nicht beendet.
+
 ## 28 Dec 2026: Vor dem Entenspiel wird gefragt
 - Sisi: "Bei duck dive bitte vorher so eine frage, ob man das Mini Game spielen möchte. Und nur wenn man auf die Ente klickt. Soll reinspringen etc nicht beeinträchtigt im spielfluss".
 - Ein Tipp auf die Ente zeigt unter dem Pool "Wanna play?" (Sisis Worte, immer gleich, ob grün oder nicht) mit einem Knopf, erst der startet das Spiel. Ein Tipp daneben schließt die Frage, und man springt oder läuft wie sonst.
