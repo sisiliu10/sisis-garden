@@ -2314,7 +2314,9 @@ def friend_letter(pw, chk, device):
         chk("the answer is in her row, the heart stays", row["l"][-1]["t"] == "Yes, at six!" and len(row["h"]) == 1, str(row)[:200])
         c.press(pg.locator("#mailM .mx")); pg.wait_for_timeout(400)
         chk("× leads back into the mailbox", seen(pg.locator("#mailM .mltl")))
-        open_letter(c, pg.locator("#mailM .mlt", has_text="André").nth(1)); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
+        order = pg.evaluate("()=>[...document.querySelectorAll('#mailM .mlt')].map(b=>b.classList.contains('new'))")
+        chk("new letters lie on top, the opened one below with its day", order == sorted(order, reverse=True) and False in order and "Today" in pg.locator("#mailM .mlt.read", has_text="André").first.inner_text(), str(order))
+        open_letter(c, pg.locator("#mailM .mlt.new", has_text="André").first); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
         chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
         zk = "gardens/%s/x/zoo" % SISI
         zrow = lambda: pg.evaluate("(k)=>((window.__store[k]||{}).data)||null", zk)
