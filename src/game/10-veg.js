@@ -1138,6 +1138,5 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
   if(kind==='water'){I(6,2,1,1,'#5b9bd5');I(5,3,3,2,'#5b9bd5');I(4,5,5,3,'#5b9bd5');I(5,8,3,1,'#3f6fae');I(5,5,1,2,'#9fd4e8');}
   else if(kind==='dive'){I(3,2,7,1,'#7fb2e8');I(9,2,1,1,'#e8506c');I(3,3,2,7,'#8fa0d6');I(3,5,2,1,'#5c9a3c');I(3,7,2,1,'#5c9a3c');I(6,8,4,2,'#4b9bd6');I(7,8,2,1,'#9fc4ef');}   /* a springboard over water (10-dive.js) */
-  else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c9925e');I(4,6,5,1,'#6d7a8a');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9fb0bd');}   /* a little shovel */
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c9925e');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#e6d0a8');I(6,6,1,1,'#e6d0a8');I(8,6,1,1,'#e6d0a8');}}

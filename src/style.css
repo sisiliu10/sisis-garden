@@ -1758,21 +1758,18 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 @media (min-width:600px){.vegp.wide{width:min(560px,100%)}.vegl.packets{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:360px){.vegl.packets{gap:8px 4px}.vegl.packets .vgnm{font-size:13px}}
 
-/* moving bought things (10-coins.js): one dark bar at the bottom, like the first round's tips */
-#arrBar{position:fixed;left:0;right:0;margin:0 auto;top:calc(58px + env(safe-area-inset-top));z-index:40;width:min(360px,calc(100% - 24px));box-sizing:border-box;
-  padding:14px 16px 14px;font-family:'Pixelify Sans',system-ui,sans-serif;color:#4a2e20;text-align:center;
-  background-color:#fdf6e8;border:3px solid #4a2e20;box-shadow:inset 0 0 0 3px #fbf1dc,inset 0 0 0 5px #e8c9d0,4px 4px 0 rgba(74,46,32,.28);
-  background-image:linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae);
-  background-size:6px 6px;background-repeat:no-repeat;background-position:7px 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px)}
-#arrBar .arrl{margin:0 0 10px;font-size:15px;line-height:20px}
-#arrBar .arrb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#arrBar .btn{font-size:14px;padding:6px 14px}
-#arrBar .btn.dark{background:#6b4430;border-color:#4a2e20;color:#fffdf7}
-#arrBar .btn:not(.dark){background:#fffdf7;color:#4a2e20;border-color:#4a2e20}
-body.arranging #chatBar,body.arranging .frtip{display:none}
-/* stored things (10-coins.js): sticker, name and count, in "+ Add" and in the Move bar */
-#arrBar .arrs,#aStored .arrs{margin:0 0 4px;font-size:13px;line-height:16px;text-align:center;opacity:.6}
-#arrBar .stRow{margin-bottom:12px}
+/* the gardener mode (10-gardener.js): Undo and Done near the thumb, the stored things on paper below them */
+body.gardening :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox,.frtip){display:none!important}
+#gkBar{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(100% - 20px,430px);margin:0 auto;pointer-events:none}
+#gkBar[hidden]{display:none}
+.gkT{display:flex;justify-content:space-between}
+.gkP{margin-top:8px;padding:8px 6px 6px;overflow-x:auto;pointer-events:auto;color:var(--ink);background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+.gkP .stRow{flex-wrap:nowrap;justify-content:flex-start;gap:4px;width:max-content;margin:0 auto}
+.gkP .stT b{font-size:14px;white-space:nowrap}
+.gkP .stT canvas{width:64px!important;height:52px!important;object-fit:contain}
+.gkP .stT{width:88px}
+/* stored things (10-coins.js): sticker, name and count, in "+ Add" and in the gardener mode */
+#aStored .arrs{margin:0 0 4px;font-size:13px;line-height:16px;text-align:center;opacity:.6}
 #aStored{margin-top:6px;padding-top:12px;border-top:2px dashed #e6d0a8}
 .stRow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px}
 .stT{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0;margin:0;cursor:pointer;color:inherit;font:inherit}
@@ -1937,34 +1934,34 @@ body.binOn #prompt{visibility:hidden}
 @keyframes binPop{0%{transform:translateY(24px)}100%{transform:none}}
 @keyframes binGulp{0%{transform:scale(1.2,.8)}50%{transform:scale(.9,1.12)}100%{transform:none}}
 
-/* ---- the room's bar: Walls, Floor, Things, Colours (03-room.js, Sisi 25 Dec 2026) ---- */
-#rmBar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:7;box-sizing:border-box;width:min(366px,calc(100% - 20px));padding:6px 10px 12px;font-family:'Pixelify Sans',monospace;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+/* ---- decorating the room: one tray, always the same height, so the arrows stay under your finger (03-room.js, Sisi 27 Dec 2026) ---- */
+#rmBar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:7;box-sizing:border-box;width:min(380px,calc(100% - 16px));padding:4px 6px 12px;font-family:'Pixelify Sans',monospace;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
 #rmBar[hidden]{display:none}
-@media (min-width:1180px){#rmBar{margin:auto 0!important;top:0;bottom:0;margin:auto 0;height:fit-content}}
-.rmt{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.rmt button{min-height:44px;padding:0 4px;border:0;background:none;font:500 18px/24px 'Pixelify Sans',monospace;color:#8a5a36;cursor:pointer}
-.rmt .on{color:#2a2430;box-shadow:inset 0 -9px 0 #fffdf7,inset 0 -12px 0 #f4a7b9}
-.rmt .rmx{width:40px;font-size:30px;color:#2a2430}
-.rmg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 0;height:146px;align-content:center}
-.rmg[data-k=Things]{grid-template-columns:repeat(5,1fr)}.rmg[data-k=Colours]{grid-template-columns:repeat(6,1fr)}
-.rmc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;height:68px;padding:0 0 4px;border:0;background:none;color:inherit;font:500 14px/16px 'Pixelify Sans',monospace;cursor:pointer}
-.rmc canvas,.rmc img{image-rendering:pixelated;transition:transform .12s steps(2)}
+@media (min-width:1180px){#rmBar{margin:auto 0!important;top:0;bottom:0;height:fit-content}}
+.rmh{display:flex;align-items:center;justify-content:center}
+.rmh b{flex:none;width:136px;text-align:center;font:600 21px/24px 'Pixelify Sans',monospace;white-space:nowrap}
+.rmh button,.rmh span{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:52px;padding:0;border:0;background:none;cursor:pointer}
+.rmh .rmo:first-child{margin-right:auto}.rmh .rmo:last-child{margin-left:auto}
+.rmh img{width:36px;height:36px}
+#rmBar :is(canvas,img){display:block;image-rendering:pixelated}
+.rmg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;height:270px;align-content:space-evenly}
+.rmc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:86px;padding:2px 0;border:0;background:none;color:inherit;font:500 15px/18px 'Pixelify Sans',monospace;cursor:pointer}
+.rmc.on{background:#b8e0a8;clip-path:var(--sf-small-clip)}
 .rmc img{width:54px;height:54px}
-.rmg[data-k=Walls] canvas{width:52px;height:56px}.rmg[data-k=Floor] canvas{width:84px;height:52px;margin-bottom:8px}
-.rmg:not([data-k=Things]) .on :is(canvas,img){transform:translateY(-4px)}
-.rmg:not([data-k=Things]) .on{box-shadow:inset 0 -3px 0 #f4a7b9}
-.rmg[data-k=Things] .on .rmw{box-shadow:0 3px 0 #f4a7b9}
 .rmc:active{transform:translateY(1px)}
-.rmp{display:flex;align-items:center;gap:3px;font-style:normal}
-.rmn{grid-column:1/-1;margin:0;text-align:center;font-size:18px}
+.rml{grid-template-columns:repeat(3,1fr)}.rml .rmc{min-height:132px}.rml img{margin:30px 0}
+.rmp{display:flex;align-items:center;gap:4px;font:700 15px/18px PxNum,'Pixelify Sans',monospace;white-space:nowrap}.rmp.short{color:#c96f6f}
+@media (max-height:779px) and (max-width:1179px){.rmg{height:156px}.rmc{min-height:74px}.rmg.six{grid-template-columns:repeat(6,1fr)}.rmg.six img{width:36px;height:36px}
+  .rml{display:flex;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rml::-webkit-scrollbar{display:none}.rml .rmc{flex:none;width:118px;min-height:140px}}
 body.rmon :is(#barB,.chatbar,#chatWin,#prompt){display:none!important}
 body.binOn #rmBar{visibility:hidden}
-/* the picked piece's own buttons, right beside it */
-#rmAsk{position:fixed;z-index:7;display:flex;gap:2px;padding:0 4px 4px;font:500 15px/18px 'Pixelify Sans',monospace;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
-#rmAsk[hidden],body:not(.rmon) #rmAsk{display:none}
-#rmAsk button{display:flex;flex-direction:column;align-items:center;min-width:56px;min-height:58px;padding:0 4px;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
-#rmAsk img{width:36px;height:36px;image-rendering:pixelated}
-#rmAsk button:active{transform:translateY(1px)}
+/* gardener mode: the picked thing's own button, right beside it */
+#gkAsk{position:fixed;z-index:7;display:flex;gap:2px;padding:0 4px 4px;font:500 15px/18px 'Pixelify Sans',monospace;color:#2a2430;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
+#gkAsk[hidden]{display:none}
+#gkAsk button{display:flex;flex-direction:column;align-items:center;min-width:56px;min-height:58px;padding:0 4px;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#gkAsk img{width:36px;height:36px;image-rendering:pixelated}
+#gkAsk{padding-top:4px}
+#gkAsk button:active{transform:translateY(1px)}
 /* the room's furniture on stickers keeps its own size */
 .stT canvas.rmst{width:auto;height:auto;max-width:64px;max-height:56px;margin:auto 0 0}
 .stFly.rmst{width:auto!important;height:auto!important}
@@ -2078,10 +2075,10 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 body.digging :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox){display:none!important}
 body.digging #pthBar{top:auto;bottom:calc(114px + env(safe-area-inset-bottom))}
 body.digging #pthBar .pthT{width:min(100% - 20px,430px);justify-content:space-between}
-body.digging #pthBar .acell{width:auto;height:44px;box-sizing:border-box;flex-direction:row;gap:6px;padding:0 10px 2px 8px;background:#fffdf7;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip)}
-body.digging #pthBar .acell img{width:36px;height:36px;margin:-4px 0}
-body.digging #pthBar .acell b{color:var(--ink);text-shadow:none}
-body.digging #pthBar .acell.off{visibility:hidden}
+:is(body.digging #pthBar,body.gardening .gkT) .acell{pointer-events:auto;width:auto;height:44px;box-sizing:border-box;flex-direction:row;gap:6px;padding:0 10px 2px 8px;background:#fffdf7;border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip)}
+:is(body.digging #pthBar,body.gardening .gkT) .acell img{width:36px;height:36px;margin:-4px 0}
+:is(body.digging #pthBar,body.gardening .gkT) .acell b{color:var(--ink);text-shadow:none}
+:is(body.digging #pthBar,body.gardening .gkT) .acell.off{visibility:hidden}
 #pthPal{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(100% - 20px,430px);height:96px;box-sizing:border-box;margin:0 auto;padding:8px 4px 6px;display:flex;justify-content:space-between;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip)}
 #pthPal[hidden]{display:none}
 #pthPal .acell{flex:1 1 0;min-width:0;gap:2px;padding:0;justify-content:flex-end}

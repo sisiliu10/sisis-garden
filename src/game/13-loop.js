@@ -12,8 +12,8 @@ document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefaul
   sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
   logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
 /* a spot in a place, in CSS px on the page (without the slide while you type, `chatShift`) */
-/* up = game pixels above that spot (a head, a bubble): never part of y, the living room can be turned */
-function scrXY(sc,x,y,up){if(sc==='house')[x,y]=rmEye(x,y);y-=up||0;return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
+/* up = game pixels above that spot (a head, a bubble) */
+function scrXY(sc,x,y,up){y-=up||0;return sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];}
 function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
@@ -94,7 +94,6 @@ function update(dt,t){
   {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}   // no nearer for a while: something is in the way, stop shuffling in front of it
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
-  if((dx||dy)&&scene==='house'&&hroom===0)[dx,dy]=rmKeys(dx,dy);
   if(av.water>0){dx=dy=0;}
   else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}}/* at the end of the way: stand still (waypoints keep the pace) */else{dx=tx/dd;dy=ty/dd;}}
   const len=Math.hypot(dx,dy); av.moving=false;
@@ -461,8 +460,12 @@ function maybeAutoVisit(){
 
 // phone browsers paint the strip under the status bar and around the toolbar themselves: give them the colour
 // the game shows at its top and bottom edge, so there is no blue band above the sky or under the grass
-const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='';
+/* reading pixels back from the canvas stalls a phone's graphics chip (27 Dec 2026), so it reads only when the view could have
+   changed: another place, the view moved, a new size, or a minute later (dusk, weather) */
+const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='',edgeView='',edgeN=0;window.__edgeView=()=>[edgeView,edgeN];   /* tests */
 function edgeTint(){
+  const v=[scene,hroom,camR,RX,RY,OY,VX,W,H,cvs.width,cvs.height,Math.floor(Date.now()/60000)].join();if(v!==edgeView){edgeView=v;edgeN=0;}
+  if(++edgeN>4)return;   /* a few reads after each change (about 2 s), so a fade or a banner has passed */
   try{const a=g.getImageData(0,0,1,1).data,b=g.getImageData(0,Math.max(0,cvs.height-1),1,1).data;
     const hex=d=>'#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''),top=hex(a),bot=hex(b),k=top+bot;
     if(k===edgeKey)return;edgeKey=k;

@@ -1,4 +1,4 @@
-/*e1d1f89037*/
+/*c03aee31fe*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -246,14 +246,14 @@ cvs.addEventListener('pointerdown',beginTravelTouch);
 
 
 function alpBehindTap(lx,ly){const pt=petHit(lx,ly);if(pt&&pt.y>=alp.y||petGiftAt(lx,ly))return true;const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
-const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+const i=floraTapAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
 function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
-if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
+if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraTapAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
 window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};
 function gardenDown(e){
 if(voy||pth)return;
 if(!lvGestBox.hidden){lvGestHide();return;}
-if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}
+if(arr){if(scene!=='garden'||visiting)gkStop();return;}
 if(tapBusy()){if(av.hop&&onPondTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
 tapBuf={x:e.clientX,y:e.clientY,cam:camR,ry:RY,at:performance.now(),where:placeKey()};return;}
 pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
@@ -287,7 +287,6 @@ if(!moving&&tracTap(lx,ly))return;
 if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;
 if(!moving&&bhTap(lx,ly))return;
 if(benchTap(lx,ly))return;
-if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;
 if(whimTap(lx,ly))return;
 if(zooTapAt(lx,ly))return;
 if(digTap(lx,ly))return;

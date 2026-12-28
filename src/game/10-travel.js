@@ -47,7 +47,7 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  scrollFlingTick();ownTick();comeAlongTick();
+  gkTick();scrollFlingTick();ownTick();comeAlongTick();
   if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
@@ -107,13 +107,11 @@ function inCafeScroll(){return scene==='house'&&hroom===5;}
 function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof inBooth==='undefined'||!inBooth);}
 function inForestScroll(){return scene==='house'&&hroom===4&&!wdSw;}
 function scrollWhere(){return inCafeScroll()?'cafe':inForestScroll()?'forest':inArcSwipe()?'arc':scene;}
-function inRoomScroll(){return scene==='house'&&hroom===0;}
-function scrollGetY(){if(inRoomScroll())return -(rmCam||0);if(inArcSwipe())return -(arCam||0);if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function scrollGetY(){if(inArcSwipe())return -(arCam||0);if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
     const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
   if(inForestScroll()){if(!wdCam)return false;const c=clamp(y,...wdCamSpan());wdCam.y=c;wdBrowse=true;camTap=false;return c===y;}
-  if(inRoomScroll())return rmScrollTo(y);
   if(inArcSwipe())return arScrollTo(y);
   if(scene!=='garden')return false;
   const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
@@ -132,6 +130,7 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}   /* choosing a spot for a plant (10-flora.js) */
+  if(arr&&scene==='garden'&&!visiting){gkDown(e);return;}   /* the gardener mode (10-gardener.js) */
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (03-room.js) */
   if(scene==='house'&&hroom===4){   /* the forest: a tap acts on letting go, a quick swipe up or down looks around, a resting finger steers (wdSteerTick, 03-forest.js) */
@@ -154,12 +153,9 @@ function beginTravelTouch(e){
     /* holding it opens nothing any more (Sisi, 23 Dec 2026: "man kann nur auf ihm reiten", no extra card) */
     return;
   }
-  const onPet=!flung&&petHold(e);   /* hold an animal to carry it (10-pets.js) */
-  if(!onPet){
-  if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
-  if(bigDragDown(e)){travelTouch=null;return;}
-  vbDown(e);if(!vbDrag)pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
-  }
+  /* hold a thing of yours to lift and drag it; a tap stays a tap, a swipe scrolls (10-coins.js). A touch that stops the glide grabs nothing */
+  const hx=e.clientX/S-VX,hy=e.clientY/S+camR-OY,onPet=!flung&&!arr&&petHold(e,petHit(hx,hy));   /* 10-pets.js */
+  if(!onPet&&!flung&&!pbHit(hx,hy)&&!peerAt(hx,hy)&&!decoDragDown(e,arrDecoAt(hx,hy))&&!bigDragDown(e,bigHits(hx,hy)[0])&&!vbDown(e))pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
   {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(onPet){}else if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
@@ -192,6 +188,7 @@ cvs.addEventListener('pointerup',e=>{
   if(p.pick)return;
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
+  if(p.gk!==undefined){gkTap(p.gk);return;}
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
   if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
   if(scene==='garden')tapInView();

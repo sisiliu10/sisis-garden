@@ -1,4 +1,4 @@
-/*c31c31e141*/
+/*cc8b2fd5ed*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -47,7 +47,7 @@ if(scene==='garden')focusArea(key);
 }
 
 function travelTick(){
-scrollFlingTick();ownTick();comeAlongTick();
+gkTick();scrollFlingTick();ownTick();comeAlongTick();
 if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
 const area=outdoorArea(av.y);
 if(!visiting&&area!==lastOutdoor){
@@ -107,13 +107,11 @@ function inCafeScroll(){return scene==='house'&&hroom===5;}
 function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof inBooth==='undefined'||!inBooth);}
 function inForestScroll(){return scene==='house'&&hroom===4&&!wdSw;}
 function scrollWhere(){return inCafeScroll()?'cafe':inForestScroll()?'forest':inArcSwipe()?'arc':scene;}
-function inRoomScroll(){return scene==='house'&&hroom===0;}
-function scrollGetY(){if(inRoomScroll())return -(rmCam||0);if(inArcSwipe())return -(arCam||0);if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function scrollGetY(){if(inArcSwipe())return -(arCam||0);if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){
 if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
 const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
 if(inForestScroll()){if(!wdCam)return false;const c=clamp(y,...wdCamSpan());wdCam.y=c;wdBrowse=true;camTap=false;return c===y;}
-if(inRoomScroll())return rmScrollTo(y);
 if(inArcSwipe())return arScrollTo(y);
 if(scene!=='garden')return false;
 const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
@@ -132,6 +130,7 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
 alpTools.hidden=true;
 if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}
+if(arr&&scene==='garden'&&!visiting){gkDown(e);return;}
 const flung=scrollStop();
 if(scene==='house'&&hfDragDown(e))return;
 if(scene==='house'&&hroom===4){
@@ -154,12 +153,9 @@ try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 
 return;
 }
-const onPet=!flung&&petHold(e);
-if(!onPet){
-if(!flung&&!pbHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&decoDragDown(e)){travelTouch=null;return;}
-if(bigDragDown(e)){travelTouch=null;return;}
-vbDown(e);if(!vbDrag)pthHoldDown(e);
-}
+
+const hx=e.clientX/S-VX,hy=e.clientY/S+camR-OY,onPet=!flung&&!arr&&petHold(e,petHit(hx,hy));
+if(!onPet&&!flung&&!pbHit(hx,hy)&&!peerAt(hx,hy)&&!decoDragDown(e,arrDecoAt(hx,hy))&&!bigDragDown(e,bigHits(hx,hy)[0])&&!vbDown(e))pthHoldDown(e);
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
 {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(onPet){}else if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}
@@ -192,6 +188,7 @@ if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSe
 if(p.pick)return;
 if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
 if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
+if(p.gk!==undefined){gkTap(p.gk);return;}
 if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
 if(inCafeScroll())camTap=true;
 if(scene==='garden')tapInView();

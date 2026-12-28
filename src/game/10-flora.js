@@ -26,7 +26,7 @@ function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
   const s={};FLORA.forEach(f=>{const c=f.wild&&n(o.s&&o.s[f.k],99);if(c)s[f.k]=c;});   // wild plants you haven't sown yet; d: until when the duckling stays
   return {p,v:n(o.v,1e9),g,s,d:n(o.d,4e12)};}
-let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0,flDig=null;   /* flDig: the grown plant you stand at, its shovel bubble is up for a few seconds */
+let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0;
 const flKey=()=>'garden-flora-'+(myId||'me');
 function flMine(){
   if(!flMe){try{flMe=flClean(JSON.parse(localStorage.getItem(flKey())));}catch(e){flMe=flClean(null);}
@@ -84,7 +84,7 @@ const flAim=()=>{const y=av.y+OY-camY;return [av.x+(av.x<120?28:-28),y>H*.12&&y<
 function flPutStart(k,at){const f=floraBy(k),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||wallet().n<f.seed||!flHave(f,m))return false;
   const s=flNear(m,...(at||flAim()),k);
   if(!s){vgSayAt(av.x,av.y-20,'No free spot left here');return false;}
-  flPut={k,x:s[0],y:s[1],more:!!at,look:true};flDig=null;scrollFling=null;try{Sfx.lift();}catch(e){}buzz('tap');return true;}
+  flPut={k,x:s[0],y:s[1],more:!!at,look:true};scrollFling=null;try{Sfx.lift();}catch(e){}buzz('tap');return true;}
 function flPutStop(){if(!flPut)return;flPut=null;try{Sfx.tick(.3);}catch(e){}}
 const flPutXY=e=>[e.clientX/S-VX,e.clientY/S+camR-OY];
 const flPutObj=d=>flObj({k:d.k,x:d.x,y:d.y,t:0,b:0,w:0},'put');
@@ -148,27 +148,22 @@ function flWaterRest(skip,near){const m=flMine(),o=m.p[skip];let n=0;m.p.forEach
   const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();n++;sqHit('fl'+q.x+','+q.y,.7);
   for(let k=0;k<6;k++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});});
   if(n)flSave();return n;}
-function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSave();flDig=null;
+function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSave();
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
 function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
-  if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);
-  if(own&&flDig&&flDig.t===q.t){const b=flDigAt();if(b)ACTB.push([b.x,b.y,'dig',t]);}}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
-function floraAt(x,y){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if(Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}   /* the one in front */
+  if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
+function floraAt(x,y,ok){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if((!ok||ok(q))&&Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}   /* the one in front */
+/* only a thirsty plant takes a tap; every other one lets it through to what stands behind (André, 27 Dec 2026: "dahinter nichts mehr anklicken") */
+const flWants=q=>flProg(q)<1&&(visiting?fwCan(q):flNow()-q.w>=flGap());
+const floraTapAt=(x,y)=>floraAt(x,y,flWants);
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{if(flSmall(q.k))return false;const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
-/* the shovel bubble over the grown plant you walked to: 5 seconds, own garden only */
-function flDigAt(){if(!flDig||visiting)return null;if(performance.now()-flDig.at>5000){flDig=null;return null;}
-  const i=flMine().p.findIndex(q=>q.t===flDig.t);if(i<0)return null;const q=flMine().p[i];return {i,x:q.x,y:q.y-plantTop(flObj(q,i))-3};}
-function flDigTap(x,y){const b=flDigAt();if(!b||Math.abs(x-b.x)>10||y<b.y-17||y>b.y+1)return false;flPullUp(b.i);return true;}
-window.__flDig=()=>{const b=flDigAt();return b?window.__garden(b.x,b.y-7):null;};
+/* digging up and moving plants is the gardener mode's (10-gardener.js) */
 function floraTap(x,y){
-  if(scene!=='garden')return false;if(flDigTap(x,y))return true;const i=floraAt(x,y);if(i<0)return false;const q=flHere().p[i];
-  if(visiting){if(fwFriend()&&flProg(q)<1){gGo(q.x,q.y+5,()=>{av.back=true;fwWater(q);});return true;}
-    vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
-  if(flProg(q)>=1){   /* grown: you walk over and it nods; only its shovel bubble takes it out (Sisi, 24 Dec 2026: two taps used to pull it up, plants vanished) */
-    const side=flSide(q);vgSayAt(q.x,q.y-24,flName(q.k));
-    gGo(q.x+(side||0),q.y+(side?1:5),()=>{if(side)av.dir=-Math.sign(side);else av.back=true;sqHit('fl'+q.x+','+q.y,.7);flDig={t:q.t,at:performance.now()};});return true;}
+  if(scene!=='garden')return false;const i=floraTapAt(x,y);
+  if(i<0){const j=floraAt(x,y);if(j>=0){const q=flHere().p[j];sqHit('fl'+q.x+','+q.y,.4);}return false;}   /* it only nods */
+  const q=flHere().p[i];if(visiting){gGo(q.x,q.y+5,()=>{av.back=true;fwWater(q);});return true;}
   gGo(q.x,q.y+5,()=>{av.back=true;const s=flMine().p[i];flWater(i);if(toolOwn('can'))flWaterRest(i);else if(s&&flSmall(s.k))flWaterRest(i,true);});return true;}
 
 /* ---- watering a friend's plants (Sisi, 14 Dec 2026: "viel mit Freunden interagieren", visitors may water now) ----
