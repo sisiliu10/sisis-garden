@@ -2492,6 +2492,7 @@ def hug_kiss(pw, chk, device):
             chk(f"{k}: André is there", wait_text_fn(A, lambda: A.evaluate("(k)=>window.__loveDo(k)", k), 8000))
             both = lambda: all((l or {}).get("k") == k and l["on"] for l in (L(A), L(B)))
             chk(f"{k}: the two of them really do it, on both screens", wait_text_fn(A, both, 6000), str([L(A), L(B)]))
+            chk(f"{k}: " + ("a smooch on both screens" if k == "kiss" else "no smooch"), [q.evaluate("()=>window.__kisses()") for q in (A, B)] == [int(k == "kiss")] * 2, str([q.evaluate("()=>[window.__kisses(),window.__music().sound]") for q in (A, B)]))
             chk(f"{k}: then they stand as before", wait_text_fn(A, lambda: not L(A) and not L(B), 6000), str([L(A), L(B)]))
     finally:
         a.close()
@@ -2511,7 +2512,7 @@ def duel(pw, chk, device, shot=lambda *a: None):
         for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
         A.wait_for_timeout(1500)
         A.evaluate("()=>window.__actMenu(innerWidth/2,innerHeight/2)"); A.wait_for_timeout(200); shot(A, "menu")
-        chk("Duel stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Duel", exact=True).is_visible())
+        chk("Rock Paper Scissors stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Rock Paper Scissors", exact=True).is_visible())
         A.mouse.click(5, 300)
         chk("Andre is there", until(A, lambda: A.evaluate("()=>window.__duelAsk()")))
         chk("he is asked", until(B, lambda: btn(B, "Play").is_visible(), 12000), str([D(A), D(B)])); B.wait_for_timeout(400); shot(A, "ask"); shot(B, "asked")

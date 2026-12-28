@@ -2,26 +2,22 @@
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 /* tap a friend: a card of stickers, one word each (Sisi, 14 Dec 2026: sticker style everywhere, more to do with friends) */
+const ACT_PAL={r:'#e8506c',l:'#f4a7b9',d:'#d9483b',k:'#2a2430',w:'#eef3f2',g:'#cfd6da',b:'#4b9bd6',m:'#5a3420'};
 const ACT_ART={
   hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
     P(4,4,2,1,'#ff8fa6');P(3,5,1,2,'#ff8fa6');P(11,6,2,2,'#c9384e');P(9,9,2,2,'#c9384e');}],
-  kiss:['Kiss',P=>{P(3,6,4,2,'#e8506c');P(9,6,4,2,'#e8506c');P(2,8,12,2,'#e8506c');P(3,10,10,2,'#c9384e');P(5,12,6,1,'#c9384e');P(3,9,10,1,'#9a2a3e');P(4,7,2,1,'#ff8fa6');
-    P(12,1,1,1,'#ff8fa6');P(14,1,1,1,'#ff8fa6');P(12,2,3,1,'#ff8fa6');P(13,3,1,1,'#ff8fa6');}],
-  duel:['Duel',P=>duPaint(P,2,me().look)],   /* rock, paper, scissors (10-duel.js) */
-  push:['Push',P=>{P(3,5,6,5,'#eef2f6');P(5,3,4,2,'#eef2f6');P(8,4,4,6,'#eef2f6');P(2,7,1,2,'#eef2f6');P(3,9,9,1,'#cfd6da');
-    P(13,4,3,1,'#5b9bd5');P(14,7,2,1,'#5b9bd5');P(13,10,3,1,'#5b9bd5');}],
+  kiss:['Kiss',P=>pxGrid(P,['...rrrr.rrrr...','..rllrrrrllrr..','.rlrrrrrrrrrrr.','rrrdddmmmdddrrr','.rrrrrrmrrrrrr.','..rrlllllrrrr..','...rrrrrrrdd...','.....ddddd.....'],0,3,ACT_PAL)],   /* lips after Sisi's picture (27 Dec 2026), so it never looks like Hug */
+  duel:['Rock Paper Scissors',P=>{const s=me().look&&me().look.skin||'#f7d3b5';pxGrid(P,['.ss.....ss..','.sss...sss..','.sss...sss..','..sss.sss...','..sss.sss...','..sssssss...','.ssssssssss.','.sskkkkkksss','.sssssssskss','.ssskkkkkssd','..ssssssssd.','...sssssdd..','...wwwwww...','...bbbbbb...'],2,1,Object.assign({},ACT_PAL,{s,d:shade(s,-.16),k:shade(s,-.42)}));}],   /* the scissors hand, in your own skin colour (10-duel.js) */
+  push:['Push',P=>pxGrid(P,['.....rrrrrr...','...rrrrrrrrr..','..rrllrrrrrrr.','..rllrrrrrrrr.','..rrrrrrrrrrr.','.kkkrrrrrrrrr.','rrrrkrrrrrrrd.','rlrrrkrrrrrrd.','rrrrrkrrrrrdd.','.rrrrrrrrrrd..','..rrrrrrrrdd..','...wwwwwwww...','...bbbbbbbb...','...wwwwwwgg...'],0,1,ACT_PAL)],
   balloon:['Splash',P=>{P(5,3,6,8,'#4fb3e8');P(4,4,8,6,'#4fb3e8');P(6,11,4,1,'#2f7fc0');P(7,12,2,2,'#2f7fc0');P(6,4,2,2,'#bfe9ff');P(10,6,1,4,'#2f7fc0');
     P(1,11,1,2,'#4fb3e8');P(14,10,1,2,'#4fb3e8');}],
   magic:['Magic',P=>magicSticker(P)],   /* turn them into an animal (10-chick.js) */
   swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c9925e');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#5b9bd5');P(15,8,1,3,'#5b9bd5');}],
-  date:['Date',P=>{P(3,7,9,6,'#fffdf7');P(4,13,7,1,'#e6d0a8');P(12,8,2,1,'#fffdf7');P(13,9,1,2,'#fffdf7');P(12,11,2,1,'#fffdf7');P(3,7,9,1,'#c98a4a');
-    P(5,9,2,1,'#e8506c');P(8,9,2,1,'#e8506c');P(5,10,5,1,'#e8506c');P(6,11,3,1,'#e8506c');P(5,9,1,1,'#ff8fa6');P(2,14,12,1,'#d9c4a3');
-    P(6,2,1,3,'#fffdf7');P(9,1,1,3,'#fffdf7');P(7,4,1,1,'#efe6d4');}],
   pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6e7c8');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
     P(7,6,2,1,'#e6d0a8');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#c9384e');P(5,11,1,2,'#f2c94c');P(10,11,1,2,'#f2c94c');}]};
-['hug','kiss','duel','date','push','balloon','magic','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+['hug','kiss','push','balloon','magic','swing','pill','duel'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
   const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
-  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;if(k==='magic'){try{Sfx.click();}catch(x){}magicOpen(id,...actAt);return;}closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else if(k==='date'){const p=peerById(id);if(p&&p.u)dateAsk(p.u);}else goAct(k,id);});actMenu.appendChild(b);});
+  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;if(k==='magic'){try{Sfx.click();}catch(x){}magicOpen(id,...actAt);return;}closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
 function snowFight(){return scene==='garden'&&gsty().id==='gswinter';}
 function actArt(){
   const b=actMenu.querySelector('[data-k="balloon"]'),snow=snowFight(),label=snow?'Snowball':ACT_ART.balloon[0];
@@ -39,8 +35,11 @@ function actArt(){
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 let actAt=[0,0];
 function closeActMenu(){actMenu.classList.remove('show');}
+/* equal columns, full rows (Sisi, 27 Dec 2026: "alles besser alignen"): Rock Paper Scissors stands last and takes two places when one would stay empty */
+function actGrid(){const b=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden),d=b.find(x=>x.dataset.k==='duel'),n=b.length,cols=n<5?n:n===7||n===8||n>9?4:3,two=!!d&&(n+1)%cols===0,w=Math.min(76,Math.floor((innerWidth-28)/cols));
+  b.forEach(x=>{x.style.width=(x===d&&two?2:1)*w+'px';});actMenu.style.boxSizing='border-box';actMenu.style.maxWidth='none';actMenu.style.width=Math.max(cols*w,200)+16+'px';}
 function openActMenu(p,cx,cy){magicShut();actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
-  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='magic'?!!magicBy(p.pt):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});{const n=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden).length;actMenu.style.maxWidth=n>5?Math.ceil(n/2)*68+16+'px':'';}actMenu.classList.add('show');   /* two even rows, nobody alone in the second */
+  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='magic'?!!magicBy(p.pt):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actGrid();actMenu.classList.add('show');
   actPlace(cx,cy);}
 function actPlace(cx,cy){actAt=[cx,cy];const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
@@ -82,7 +81,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
     splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
   if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);else if(toId&&fromMe&&scene==='garden'){const P=flingPath(bx,by,ax);P.n=-1;ghFlStart(toId,P,true);}return;}
-  if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))setTimeout(()=>{try{crSfx.smack(true);}catch(e){}},500);
+  if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))try{kissPlay();}catch(e){}
     loveStart(k,fromMe?null:actFromId||undefined,toMe?null:toId||undefined,ax,ay,bx,by);}   /* 10-love.js */
   else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
     if(toMe)startKnock(ax,ay);}

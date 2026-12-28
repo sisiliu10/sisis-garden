@@ -9,6 +9,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.
 - Annahmen: Küken Level 3, Frosch 5, Schaf 7 (dazwischen liegen die Gartenstile). Wer noch unter Level 3 ist, hat das Küken erst wieder ab Level 3.
 
+## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
+- Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
+- "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon", dann "bitte simpler", "soll eine Hand darstellen": eine schlichte Scheren-Hand in der eigenen Hautfarbe.
+- "Alles besser alignen": gleich breite Spalten, volle Reihen, Rock Paper Scissors steht zuletzt (`actGrid`).
+- Kiss = Lippen, Push = Boxhandschuh; Hug, Splash und Chick bleiben, wie sie waren.
+- "Don't put date there": kein Date-Sticker mehr auf der Karte, zum Date lädt man im Freundebuch ein ("Ask on a date").
+
+## 26 Dec 2026, late evening: a smooch for the kiss
+- Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
+- A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
+
 ## 27 Dec 2026, Session 13:13: zwei rote Tests, Katalog am Rechner, weniger Arbeit pro Bild
 - Rückblick: Auf main waren nach den Merges vom Vormittag zwei Journeys rot. "game center": der Test legte sein Ersatz-Plugin unter `window.__gk` ab, den Namen nimmt seit heute der Gärtner-Modus für seine Test-Hooks (jetzt `__gcFake`). "bench": Ziehen ohne Halten ist seit dem Gärtner-Modus ein Wischen; der Test hält jetzt kurz. Beides Tests, kein Fehler im Spiel.
 - Katalog am Rechner: Die letzte Seite des Garden-Buchs (Mochis Betten) stand allein als schmale Seite, das Buch schrumpfte. Jetzt geht die Wiese daneben auf einer leeren Seite weiter, das Buch bleibt gleich breit. Nur draußen (Wiese, Teich); ein Buch mit einer einzigen Seite drinnen (Outfit) bleibt eine Seite, ein leerer Laden sah unfertig aus.
