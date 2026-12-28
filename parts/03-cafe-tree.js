@@ -1,4 +1,4 @@
-/*6722172c9c*/
+/*8dcba326fd*/
 
 
 
@@ -144,9 +144,7 @@ const CF_CAT_ART=['..k..k............','.kOkkOk..kkkkkk...','.kOOOOk.kOOoOOOkk.'
 const CF_CAT_PAL={k:'#2a2430',O:'#f2a03a',o:'#cf7652',L:'#dfa868',p:'#e8506c'};
 function cfSteamAt(x,y,t,s){for(let k=0;k<2;k++){const p=(t*.45+s*.37+k*.5)%1;X.globalAlpha=.5*(1-p);R(x+Math.round(Math.sin(p*5+s+k*2)),y-Math.round(p*6),1,3,'#ffffff');}X.globalAlpha=1;}
 
-function ctOnTable(k,x,y,t){const c=y-17;if(k==='TA'){ctCup(x+4,c,'#fffdf7');cfSteamAt(x+6,c-4,t,3);cfJar();}
-else if(k==='TC'){ctCup(x-10,c-1,'#a8e0da');ctSlice(x+6,c+3,'choc');}
-else if(k==='T2'){ctCup(x-10,c,'#d9483b');ctCroi(x+2,c+3);cfSteamAt(x-8,c-4,t,7);}
+function ctOnTable(k,x,y,t){const c=y-17;if(GP_TABLE[k])gpOnTable(k,x,c,t);
 else{R(x-2,c-7,3,8,CF_INK);R(x-1,c-6,1,6,'#cfd6da');ctIt(x-1,c-10,()=>{R(x-2,c-12,3,3,'#e8506c');R(x-1,c-9,1,2,'#3c8a3a');});R(x-1,c-12,1,1,'#c96f6f');R(x+4,c-6,3,7,CF_INK);R(x+5,c-5,1,5,'#fffdf7');const f=Math.floor(t*5)%3;R(x+5,c-8-(f===1?1:0),1,2,'#f2a03a');R(x+5,c-7,1,1,'#f6ead2');ctCup(x-14,c,'#f4a7b9');ctCup(x+10,c,'#f4a7b9');}}
 
 function cfLegs(x,y,top,look){const lapC=look.bottom==='swim'?look.skin:look.bottomColor,lc=legColor(look),h=y-2-(top+4);
@@ -180,7 +178,7 @@ const over=()=>{ctNoteBits(t,ist);};
 CF_SEATS.forEach(([x,y,k],i)=>{if(k==='gone'||sat.has(i))return;list.push({y,d:()=>k==='stool'?ctStool()(x,y):k==='swing'?ctSwing(t):ctStump()(x,y)});});
 [['TA',CF_TA,'#d9483b'],['T2',CF_T2,'#f2a03a'],['TC',CF_TC,'#f2a03a'],['LO',CF_LOVE,'#d9483b']].forEach(([k,[x,y],c])=>list.push({y:y+1.5,d:()=>{ctTable(c)(x,y);if(!shfOn())ctOnTable(k,x,y,t);if(k==='TC')drawCafeFinds(t,'coin');}}));
 list.push({y:57,d:()=>{const x=CF_DX+87;ctSpr('btab',26,22,13,18,()=>{ctIt(0,-7,()=>{ell(0,-11,8,2,'#fffdf7');R(-1,-9,3,9,'#8a5a36');});ctCup(-3,-14,'#4b9bd6');})(x,62);}},{y:64,d:ctRail},
-{y:CF_GER[1],d:()=>ctGerald()(...CF_GER)},{y:CF_CAT[1],d:()=>ctCat(...CF_CAT,t)},{y:CF_SIGN[1],d:()=>ctExit()(...CF_SIGN)},{y:CF_PLAN[1],d:()=>shfBoard(t)});
+{y:CF_GER[1],d:()=>ctGerald()(...CF_GER)},{y:CF_JAR[1],d:cfJar},{y:CF_CAT[1],d:()=>ctCat(...CF_CAT,t)},{y:CF_SIGN[1],d:()=>ctExit()(...CF_SIGN)},{y:CF_PLAN[1],d:()=>shfBoard(t)});
 const seated=(i,look,bl,sp,after)=>list.push({y:CF_SEATS[i][1]+.2,d:()=>{const up=i===cSeat&&look===mineLook?cfClimbAt():null;if(up){if(CF_SEATS[i][2]!=='swing')ctStump()(CF_SEATS[i][0],CF_SEATS[i][1]);else ctSwing(t);drawAvatar(g,up[0],up[1],look,{shadow:false,t,blink:bl,frame:1});return;}cfSitDraw(i,look,t,bl,sp);after&&CF_SEATS[i][2]!=='stool'&&after(CF_SEATS[i][0],cfHandY(i));}});
 const mineLook=meLook();
 if(cSeat!==null)seated(cSeat,mineLook,blink,false,(x,y)=>cfHeldDraw(x,y,t,true));

@@ -31,7 +31,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('garden', [PROJ], 2.0),
     ('cottage', ["goScene('house')"], 1.5),
     ('kitchen', ["goScene('house')", "enterKitchen()"], 1.5),
-    ('arcade', ["goScene('house')", "enterArcade()"], 1.5),
+    ('games', ["openWorldMap()", "gpList()"], 1.0),
     ('treehouse', ["enterTree()"], 1.5),
     ('forest', ["goScene('forest')"], 2.0),
     ('cafe', ["goScene('cafe')"], 2.0),

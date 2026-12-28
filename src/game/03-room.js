@@ -226,6 +226,7 @@ function rmHov(){const id=rmHit(hovMX/S-RX,hovMY/S-RY),o=id&&rmHobj(id);return o
 function rmOut(){rmGo(RM_CX,194,()=>{av.target={x:RM_CX,y:209};});}   /* over the door mat and down the step */
 function rmPointer(lx,ly){
   if(rmBarOn){rmTapDeco(lx,ly);return;}
+  if(gpHeartTap(lx,ly))return;   /* Office Crush (10-places.js) */
   if(bowlAt(lx,ly)){rmGo(BOWL.x-10,BOWL.y+2,fillBowl);return;}
   if(shibaAt(lx,ly)){rmGo(shiba.x+(av.x<shiba.x?-14:14),shiba.y+1,petShiba);return;}
   if(rmMochiAt(lx,ly)&&!livePeers().some(p=>p.scene==='house'&&!p.hr&&Math.hypot(p.x-lx,p.y-12-ly)<12)){rmMochiPet();return;}
@@ -310,6 +311,7 @@ function renderRoom(t){
   const list=RM_STAND.filter(id=>L[id]).map(id=>{const p=D&&D.id===id?D.p:L[id];return {b:rmBody(id,p),d:()=>{if(D&&D.id===id&&binEl.classList.contains('hot'))return;rmPiece(id,p,t,D&&D.id===id?3:0);}};});
   rmSort(list.concat(rmPeople(t))).forEach(o=>o.d());
   if(nt>0){g.globalCompositeOperation='multiply';g.drawImage(rmLight(nt,base),-14,-8);g.globalCompositeOperation='source-over';}
+  gpHeart(t);   /* Office Crush (10-places.js) */
   rmPluses();
   if(napping&&napT>0){g.globalAlpha=napT*.3;R(-RX-4,-RY-4,W+8,H+8,'#1d1932');g.globalAlpha=1;}
   parts.forEach(q=>{if(q.kind==='z'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=1-q.age/q.life;R(x,y,3,1,'#ffffff');R(x+1,y+1,1,1,'#ffffff');R(x,y+2,3,1,'#ffffff');g.globalAlpha=1;}});

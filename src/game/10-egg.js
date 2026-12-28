@@ -103,10 +103,5 @@ addEventListener('resize',()=>{if(eggM.classList.contains('show'))eggFit();});
 addEventListener('pagehide',()=>{if(eggMine!==eggSaved)eggSave();});
 window.__eggLeft=()=>eggLeft();   // automated checks only
 
-/* ---------- into the arcade ---------- */
+/* ---------- into the list of games ---------- */
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')+1),0,{k:'egg',n:'The Egg',s:'Tap it open',open:()=>openEgg(),live:()=>''});
-// the card in the arcade menu: night blue, the counter, an egg with a crack in its nest
-GART.egg=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1f2a44');r(8,2,32,6,'#121a2e');
-  for(let i=0;i<7;i++)r(10+i*4,4,3,2,'#7cf08a');r(14,25,20,4,'#8a5a2c');r(13,24,22,2,'#b07a3e');
-  [[22,10,4],[20,11,8],[19,12,10],[18,13,12],[18,14,12],[18,15,12],[18,16,12],[18,17,12],[18,18,12],[19,19,10],[19,20,10],[20,21,8],[21,22,6],[22,23,4]].forEach(([x,y,w])=>r(x,y,w,1,'#f3ece0'));
-  r(26,12,4,8,'#e2d6c4');r(21,13,1,3,'#ffffff');r(23,15,1,1,'#5a4630');r(24,16,1,1,'#5a4630');r(23,17,1,1,'#5a4630');r(24,18,1,1,'#5a4630');};

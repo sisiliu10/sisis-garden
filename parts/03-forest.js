@@ -1,4 +1,4 @@
-/*623a9f5cae*/
+/*31b8ae89f8*/
 
 
 
@@ -150,7 +150,7 @@ if(y>WD_H-3)return Math.abs(x-wdPathX(y))>10;
 if(x<14||x>WD_W-14||y<108)return true;
 if(y>WD_H-24&&Math.abs(x-wdPathX(y))>13)return true;
 if(wdWater(x,y))return true;
-if(caveBlocked(x,y)||smithBlocked(x,y))return true;
+if(caveBlocked(x,y)||smithBlocked(x,y)||gpWoodBlocked(x,y))return true;
 const w=wdWorld();return !!w.G[(y>>1)*w.GW+(x>>1)];
 }
 const WD_OBJ=[
@@ -318,7 +318,7 @@ if(rdTap(lx,ly))return;
 if(elfTap(lx,ly))return;
 const fd=smFindAt(lx,ly);if(fd){wdGo(fd.x,fd.y);return;}
 if(townTap('forest',lx,ly))return;
-for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
+for(const o of WD_OBJ){const b=o.box;if(o.hit?o.hit(lx,ly):lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
 if(o.vine){wdSwingGo();return;}
 if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
 if(o.smith){if(caveTap(lx,ly))return;smGo();return;}
@@ -899,6 +899,7 @@ townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));
 smithItems(t).forEach(o=>list.push(o));
 caveItems(t,nb).forEach(o=>list.push(o));
 rdItems(t).forEach(o=>list.push(o));
+gpWoodItems().forEach(o=>list.push(o));
 elfItems(t,nb).forEach(o=>list.push(o));
 wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
 

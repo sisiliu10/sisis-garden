@@ -3,6 +3,9 @@
 The full `CLAUDE.md` as it stood on 13 Dec 2026, before it was cut down to the rules that hold today (Sisi: sessions were slow).
 How places looked step by step, and why, lives here. `CLAUDE.md` wins where the two differ.
 
+## The arcade hall, until 28 Dec 2026 (the games stand in garden, café, forest and cottage now, `10-places.js`; code in git at 2e7d205)
+- Arcade (`03-arcroom.js`, a little fair at sunset, Sisi's pick 25 Dec 2026): all games at a glance, three columns (`AR_ORD`), the middle one lower (`AR_DOWN`, Sisi's pick "Versetzt"; no stripes, no lights over every row), each right in the grass of a light meadow with a few flowers at its foot (Sisi's pick "Blumen", no sand, no patches), each machine a little sculpture after her own picture (sheet in `03-arcart.js`, her colours, not Garden 72; `arCut` gives them their dark glass and one outline), its name small under it (`.arnames`). You arrive on top (bench, popcorn, EXIT signpost, photo booth; no sofa, no plant: Sisi), the games go on below. Nobody walks to a game (Sisi: "avatar has to walk for so long"): a tap hops you there (`aGo`, a third of a second) and it opens; swipe or mouse wheel looks around (`arLook`). New game: key in `AR_ORD` plus a picture in `AR_ART`; a full grid grows a row (`ARH`), two in the last row stand left and right, one alone in the middle. Sky, tent and meadow are painted once (`arBack`), the wheel turns (`arWheel`). A name hides while someone stands on it. She keeps the different machines (one plain shape for all was turned down).
+
 ## Café Puck as a house and the window Serve, until 28 Dec 2026 (replaced by the oak, `03-cafe-tree.js`, and the shifts, `10-shift.js`)
 - Café Puck (named by Sisi 12 Dec 2026; the code keeps cf/ida names, the cake keeps key "mukatz au chocolat"),
   `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
