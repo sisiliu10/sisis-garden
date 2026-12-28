@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
+- Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
+- Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".
+- Beeren, Ei, Wolle und Holz sind neu gezeichnet, so groß und fein wie das Gemüse (`tools/veg_stickers.py`); vorher waren sie gröber.
+- Annahmen: keine Namen unter den Sachen (wie bei den Samen), der Satz "Tap one to sell it." ist weg; Ausverkauftes lässt seinen Platz leer, damit beim schnellen Tippen nichts verrutscht.
+
 ## 28 Dec 2026: Das Zimmer bekommt Möbel mit Charakter
 - Sisi: "Was würdest du noch verbessern an dem Cottage Room?", fünf Vorschläge, "setzt es um". Alle fünf gebaut (`03-room-shapes.js`).
 - Bett, Sofa, Schrank, Nachttisch, Stehlampe und Teppich in je sechs Formen, in allen Farben; ein Look zieht die passenden an. Das Zimmer steht auf einer Wiese unter dem Himmel der Uhrzeit. Bett in der Ecke, Mitte frei. Auf Sofa und Sitzsack sitzt man, Mochi schläft auf dem Teppich, die Ernte liegt im Regal, über dem Bett hängt ein Bild mit dem liebsten Freund.
