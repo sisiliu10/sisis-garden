@@ -1,4 +1,4 @@
-/*5bc2ea700b*/
+/*d7bdb36d8a*/
 
 
 
@@ -288,12 +288,6 @@ arcText(pr?'PRACTICE ROUND':'STREAK '+st+(st===1?' DAY':' DAYS'),ARC_W/2,115,pr?
 ARC.two={n:'Twofold',s:'One number puzzle a day'};
 ARC_GAMES.two=TWOFOLD;
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'Merge to one',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
-
-GART.two=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#221a42');r(5,3,38,25,'#2a2430');r(6,4,36,23,'#17132e');
-const tile=(x,y,c,d)=>{r(x+1,y+1,10,10,'#1d1924');r(x,y,10,10,'#2a2430');r(x+1,y+1,8,8,c);r(x+1,y+1,8,1,mix(c,'#ffffff',.5));
-const g=TF_DIG[d];for(let q=0;q<15;q++)if(g[q]==='1')r(x+4+(q%3),y+3+Math.floor(q/3),1,1,'#2a2430');};
-tile(8,5,TF_COL[2],4);tile(19,5,TF_COL[2],4);tile(30,5,TF_COL[3],8);tile(8,16,TF_COL[1],2);tile(19,16,TF_COL[4],1);tile(30,16,TF_COL[1],2);
-r(17,9,2,1,'#8fd17c');r(18,8,1,3,'#8fd17c');};
 
 
 window.__tf=()=>{const G=TWOFOLD;return G.P?{st:arcState,open:arcK==='two',left:tfLeft(G.b),cells:G.P.R*G.P.C,R:G.P.R,C:G.P.C,t:Math.round(G.t*10)/10,won:G.won!==null,

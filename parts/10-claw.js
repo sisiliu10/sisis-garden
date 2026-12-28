@@ -1,4 +1,4 @@
-/*0e82bcf897*/
+/*26415a6ff0*/
 
 
 
@@ -194,9 +194,6 @@ const CLAW_OFF=true;
 ARC.claw={n:'Claw Machine',s:'Win a plush'};
 ARC_GAMES.claw=CLAW;
 if(!CLAW_OFF)GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:'Grab a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
-GART.claw=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#221a42');r(0,3,48,2,'#2f7590');r(22,2,6,3,'#7a90c2');r(24,5,1,8,'#cfd6da');
-r(22,13,5,2,'#cfd6da');r(21,15,1,3,'#cfd6da');r(27,15,1,3,'#cfd6da');r(0,26,48,4,'#221a42');r(2,14,11,16,'#1d1924');r(3,15,9,2,'#ff5fa8');
-plushDraw(r,'bunny',22,27);plushDraw(r,'frog',37,27);};
 
 
 window.__plushGive=k=>plushWin(k);

@@ -30,7 +30,7 @@ function gkBox(T){if(T.k==='fl'){const i=gkFl(T),q=flMine().p[i];if(!q)return nu
   if(T.k==='deco'){const p=decoSpots(T.h.id)[T.h.i];return p&&[p[0],p[1]+1,T.h.id==='bench'?28:22,OWN_H[T.h.id]];}
   if(T.k==='bed'){const b=VBEDS[T.id];return b&&[(b.x0+b.x1)/2,b.y1+1,b.x1-b.x0,b.y1-b.y0];}
   if(T.k==='pet'||T.id!=='abed'&&!BIG_FIX[T.id])return ownBox(T.id);
-  const f=BIG_FOOT[T.id],a=bigAnchor(T.id),up={slide:44,ws:18,mail:24,comp:24,line:f[3]-f[1]+4,pool:f[3]-f[1],tractor:28,scare:26,hive:26,ggnome:24,bake:bhStage(bhHere())>1?68:40}[T.id]||22;
+  const f=BIG_FOOT[T.id],a=bigAnchor(T.id),up={slide:44,ws:18,mail:24,comp:24,line:f[3]-f[1]+4,pool:f[3]-f[1],tractor:28,scare:26,hive:26,ggnome:24,bake:bhStage(bhHere())>1?68:40}[T.id]||GP_SPOT[T.id]&&GP_SPOT[T.id].h||22;
   return [a[0]+(f[0]+f[2])/2,a[1]+f[3],f[2]-f[0],up];}
 /* every touch while the mode is on */
 function gkDown(e){if(!e.isPrimary)return;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY,flung=scrollStop(),T=flung?null:gkAt(x,y);

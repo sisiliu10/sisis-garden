@@ -281,7 +281,7 @@ function coEndOnline(tell){
   if(coHostId&&room)room.presence({co:null}).catch(()=>{});coHostId=null;
 }
 // someone at my place is waiting for a partner
-function coOffers(){try{return roomPeers().filter(p=>!p.isMe&&p.presence&&p.presence.co&&p.presence.co.ph==='wait'&&/^[\w-]{4,40}$/.test(p.presence.co.id||'')).map(p=>({id:p.presence.co.id,n:str(p.presence.co.n,14)||'Friend'}));}catch(e){return [];}}
+function coOffers(){try{return playPeers().filter(p=>!p.isMe&&p.presence&&p.presence.co&&p.presence.co.ph==='wait'&&/^[\w-]{4,40}$/.test(p.presence.co.id||'')).map(p=>({id:p.presence.co.id,n:str(p.presence.co.n,14)||'Friend'}));}catch(e){return [];}}
 function coHost(lv){
   if(!window.__co||!room){coSay('No connection right now',4);return;}
   coEndOnline(false);coPend=lv;coHostId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -481,7 +481,7 @@ function coShowOv(k){
     const r1=row('comodes'),offers=SOLO?[]:coOffers(),tile=(n,txt,fn,cls)=>{const b=coBtn('',fn,'cotile '+(cls||''),txt);b.append(coPic(coPair(n),2),coEl('',txt));r1.appendChild(b);};
     tile(1,'Alone',()=>coLocal('solo'),offers.length?'':'cogo');tile(2,'Two here',()=>coLocal('local'));
     if(offers.length)tile(3,'Join '+offers[0].n,()=>coJoin(offers[0]),'cogo');else if(!SOLO)tile(3,'Online',()=>coHost(id));
-  }else if(k==='wait'){coOv.append(coEl('coh','Waiting for a friend'),coEl('cop2','They tap Sun & Rain in this arcade, then Join.'));row().appendChild(coBtn('Back',()=>{coEndOnline(false);coMenu();}));}
+  }else if(k==='wait'){coOv.append(coEl('coh','Waiting for a friend'),coEl('cop2','They open Sun & Rain too, then Join.'));row().appendChild(coBtn('Back',()=>{coEndOnline(false);coMenu();}));}
   else if(k==='join'){coOv.append(coEl('coh','Saying hello'),coEl('cop2',coPartner||'your friend'));}
   else if(k==='win'&&co&&co.res){const R3=co.res,s=coEl('costars');
     [true,R3.got===R3.all,R3.star].forEach((on,i)=>{const p=coPic(on?(i===2?coStarCv[0]:coGold):coStarOff,4);p.style.animationDelay=i*.22+'s';s.appendChild(p);if(on&&i)setTimeout(()=>{if(co&&co.ph==='win'){co.row=i*3;coSfx('gem','sun');}},i*220);});coOv.appendChild(s);
@@ -558,12 +558,6 @@ window.__coopPut=(k,c,r)=>{const q=co.ch[k];q.x=c*CO_T;q.y=(r+1)*CO_T-CO_CH;q.vx
   if(!co&&coOv.dataset.k==='menu'&&now-coWaitT>1500){coWaitT=now;const sig=coOffers().map(o=>o.id).join();if(sig!==coOv._sig){coOv._sig=sig;coShowOv('menu');}}
 })(performance.now());
 
-/* ---------- into the arcade menu ---------- */
+/* ---------- into the list of games ---------- */
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'coop',n:'Sun & Rain',s:'Jump together',open:()=>openCoop(),
   live:()=>{const o=coOffers();return o.length?o[0].n+' is waiting for a partner':'';}});
-GART.coop=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
-  r(0,0,48,30,'#2c2233');for(let y=0;y<30;y+=6)for(let x=(y/6%2)*7-7;x<48;x+=14)r(x,y,13,5,'#33283c');
-  r(0,24,48,6,'#6e4d33');r(0,24,48,2,'#5aa84a');r(0,24,48,1,'#7cc85e');r(20,25,8,2,'#3f9fe0');r(20,25,3,1,'#a8dcfa');
-  r(31,14,12,2,'#8a5a36');r(31,14,12,1,'#c99260');r(34,15,2,1,'#b35ad6');r(39,15,2,1,'#b35ad6');
-  const spr=(k,x,y,f)=>CO_SPR[k].forEach((row,j)=>[...row].forEach((ch,i)=>{const c=CO_PAL[k][ch];if(c)r(x+(f<0?10-i:i),y+j,1,1,c);}));
-  spr('sun',7,12,1);spr('rain',32,2,-1);r(24,6,3,1,'#ffc93a');r(23,7,5,2,'#ffc93a');r(25,9,1,1,'#e08a14');};

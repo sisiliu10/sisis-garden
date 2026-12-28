@@ -7,13 +7,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 28 Dec 2026, night: Leon's face
 - Sisi: "His face looks bad". The long hair hung like two boards beside a narrow face. New: round face, ears, short tousled hair, thicker brows, nose without orange; the small figure has the short hair too, so both match.
 
+## 28 Dec 2026: Jedes Spiel an seinem Platz, keine Arcade mehr (Sisi: "Ja, so bauen")
+- Die Arcade als Ort ist weg. Garten: Staffelei (Doodle Guess), Bienenstock (Bee Flight, Honey Maze), Gänseblümchen mit Gesicht (Hangman), Ei im Nest. Café: Quiz Show, Four in a Row und Twofold auf den Tischen. Wald: Regenbogen (Sun & Rain) und Kamera (Fotobox). Cottage: Herz über dem Computer (Office Crush).
+- Auf der Karte öffnet der Controller eine Liste mit allen 13 Spielen. Ein grünes Licht heißt: ein Freund spielt oder wartet.
+- Die vier Dinge im Garten suchen sich selbst einen freien Platz und lassen sich verschieben. Freunde finden sich jetzt auch aus verschiedenen Gärten zum Mitspielen.
+- Annahmen: Rain Catch und Duck Dive stehen auch in der Liste; ist im Garten kein Platz frei, fehlt das Ding dort und das Spiel geht über die Liste.
+
 ## 28 Dec 2026, evening: clear way on in the café talks, Leon redrawn
 - Sisi with a screenshot: "Not very clear where to continue", "Leon looks weird here". Cause: your own green answer looked like the button and did nothing, the real way on was a tiny arrow. Now: "You: ..." as a small line, one button "Next" ("Bye!" at the end).
 - Leon: the guitar neck looked like a paw on his hair, so it is gone; shorter hair, cardigan over a cream shirt.
 
 ## 28 Dec 2026: Claw Machine raus (Sisi: "Claw machine spiel raus")
 - Der Greifautomat steht nicht mehr in der Arcade. Gewonnene Plüschtiere bleiben gespeichert und stehen weiter auf dem Regal im Baumhaus; die blassen Umrisse der fehlenden sind weg, ohne Plüschtier gibt es kein Regal. Der Code bleibt (`CLAW_OFF`).
-- Entwurf, noch nicht gebaut: Arcade als Ort auflösen, jedes Spiel an seinen Platz in Garten, Café, Wald und Cottage, dazu eine Spieleliste auf der Karte. Wartet auf Sisi.
 
 ## 28 Dec 2026: Schnellerer Anfang (Sisi: "Live")
 - Sisis "ja" zum schnelleren Anfang. Level 2 kommt jetzt bei 30 Punkten (vorher 120, also rund 15 statt 60 Radieschen), Level 3 bei 150 (360), Level 4 bei 500 (800), Level 5 bei 1200 (1500). Ab Level 6 bleibt alles gleich, niemand verliert ein Level.

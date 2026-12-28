@@ -280,7 +280,7 @@
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
   const pingFns = [], docFns = [], invFns = [];
-  const INV_PLACE = /^(arc(:bee)?|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: the arcade (or straight to Bee Flight there), the island, a garden (its café or forest, or a date in its café)
+  const INV_PLACE = /^(arc:bee|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: a round of Bee Flight, the island, a garden (its café or forest, or a date in its café)
   let docTimer = null, away = document.hidden;   // away: the game isn't on the screen, so nobody sees me as online
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -321,7 +321,7 @@
     const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: now })];
     for (const u in best) { const { k, m, full } = best[u]; let p;
       if (full) { const lv = live[k]; p = lv && lv.at > (m.at || 0) ? Object.assign({}, m.p || {}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {}); }
-      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null }; // elsewhere in the game: only where they are
+      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null, co: m.co || null, bf: m.bf || null }; // elsewhere in the game: only where they are
       out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: now })); }
     for (const k in live) if (!rs[k] && now - live[k].at > 10000) delete live[k];
     snap = Object.freeze(out);
@@ -329,13 +329,13 @@
   function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
 
   // ---- lobby: who is online, and where ----
-  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart() }; }
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart(), co: mine.co && mine.co.ph === 'wait' ? mine.co : null, bf: mine.bf || null };   /* co, bf: I wait for somebody to play Sun & Rain or Bee Flight with */ }
   // which part of a garden I am in (café, forest, cottage), so a friend elsewhere sees where I am (12-where.js, 25 Dec 2026)
   function lobbyPart() { return mine.s !== 'h' || !/^g-/.test(mine.g || '') ? null : mine.hr === 5 ? 'c' : mine.hr === 4 ? 'f' : 'h'; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk || away) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]);   /* the score itself only when the round is over */
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0], m.co, m.bf]);   /* the score itself only when the round is over */
     if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }

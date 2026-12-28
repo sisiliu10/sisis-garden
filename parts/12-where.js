@@ -1,11 +1,11 @@
-/*ecf386f119*/
+/*3e43a9a8d8*/
 
 
 
 
 
 
-const WH_MAX=3,WH_WORD={cafe:'Café',forest:'Forest',arcade:'Arcade',house:'Cottage'};
+const WH_MAX=3,WH_WORD={cafe:'Café',forest:'Forest',house:'Cottage'};
 const whBox=document.createElement('div');whBox.id='whBox';whBox.setAttribute('role','group');whBox.setAttribute('aria-label','Where your friends are');document.body.appendChild(whBox);
 const whEdge=document.createElement('div');whEdge.id='whEdge';document.body.appendChild(whEdge);
 let whFar=[],whFarT=0,whGlide=null;
@@ -25,13 +25,12 @@ if(SOLO||!started||!room)return [];const mine=gardenKey(),out=[],ids=myFr();if(!
 const by={};allPeers().forEach(p=>{const u=!p.isMe&&peerUid(p);if(u&&ids.includes(u))by[u]=p;});
 Object.keys(by).forEach(u=>{const gd=gardensList.find(x=>x.id===u);if(!gd||!isFriend(gd)||isBlocked(u))return;
 const p=by[u],q=p.presence||{},f={id:u,peer:p.peer,name:cleanText(str(gd.data.name,14))||'Friend',look:gd.data.look,k:'',g:''};
-if(q.g==='arc')f.k='arcade';
-else{const o=[u,myId,visiting&&visiting.id].concat(gardensList.map(x=>x.id)).find(i=>i&&keyOf(i)===q.g);if(!o)return;f.g=o;
+{const o=[u,myId,visiting&&visiting.id].concat(gardensList.map(x=>x.id)).find(i=>i&&keyOf(i)===q.g);if(!o)return;f.g=o;
 f.k=q.s===undefined?({c:'cafe',f:'forest',h:'house'}[q.w]||'garden'):q.s==='h'?(q.hr===5?'cafe':q.hr===4?'forest':'house'):'garden';}
 f.here=!!mine&&q.g===mine&&typeof q.x==='number'&&(scene==='house'?q.s==='h'&&(q.hr||0)===hroom:scene==='garden'&&q.s==='g');out.push(f);});
 return out.sort((a,b)=>a.id<b.id?-1:1);}
 function whWord(f){return WH_WORD[f.k]||(f.g===myId?'My garden':f.g===f.id?'At home':'Visiting');}
-function whPlace(f){return f.k==='arcade'?'arc':'g:'+f.g+(f.k==='garden'?'':':'+f.k);}
+function whPlace(f){return 'g:'+f.g+(f.k==='garden'?'':':'+f.k);}
 function whGo(f){try{Sfx.pop();}catch(e){}invGo(whPlace(f));}
 function whFarRender(L){
 const far=L.filter(f=>!f.here).slice(0,WH_MAX),sig=JSON.stringify(far.map(f=>[f.id,whWord(f),whPlace(f),f.look]));whFar=far;

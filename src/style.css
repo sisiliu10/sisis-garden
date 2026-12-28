@@ -245,28 +245,12 @@
   .gopt:hover .gn,.gopt:focus-visible .gn{color:#e8506c}
   .gopt .gn{display:block;font-size:20px;font-weight:700}
   .gopt .gs{display:block;font-size:14px;color:#6d6472;margin-top:2px}
-  .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin-top:12px}
-  .mcard{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;background:#fffdf7;border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.35);cursor:pointer;font:inherit;color:var(--ink);overflow:hidden;min-width:0}
-  .mcard canvas{display:block;width:100%;height:auto;aspect-ratio:48/30;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
-  .mcard .gtx{display:block;padding:7px 9px 9px}
-  .mcard .gn{display:block;font-size:16px;font-weight:700;line-height:1.15}
-  .mcard .gs{display:block;font-size:12.5px;color:#6d6472;margin-top:3px;line-height:1.25}
-  .mcard:hover,.mcard:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(42,36,48,.35)}
-  .mcard:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.35)}
-  .mcard.live .gs{color:#2f8a3a;font-weight:700}
-  .mcard.live::after{content:'';position:absolute;top:7px;right:7px;width:8px;height:8px;background:#7cf08a;box-shadow:0 0 0 2px var(--ink);animation:glive 1s steps(2) infinite}
-  @keyframes glive{50%{background:#2f8a3a}}
-  @media (min-width:640px){#askM .askp{width:min(560px,100%)}}
-  .gcards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   /* every game gets the same tile; phones: one per row (small picture left, name right) so names are never cut */
-  @media (max-width:480px){.gcards{grid-template-columns:1fr!important;gap:8px}.gcards .mcard{flex-direction:row;align-items:center}.gcards .mcard canvas{width:34%;flex:none;border-bottom:0;border-right:3px solid var(--ink)}.gcards .mcard .gtx{padding:6px 12px}}
-  @media (prefers-reduced-motion:reduce){.mcard.live::after{animation:none}}
   .gclose{display:block;margin:12px auto 10px;background:none;border:0;font:inherit;font-size:15px;color:#6d6472;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px}
   .c4c.drop{animation:c4drop .32s cubic-bezier(.4,0,1,1)}
   @keyframes c4drop{from{transform:translateY(calc(var(--r)*-112%))}to{transform:none}}
   @media (max-width:360px){.c4p{padding:10px 8px}.c4c{margin:1.5px}}
   @media (max-height:500px){.c4p{padding:6px 12px}.c4p .qtop .btn{padding:2px 8px}.c4logo{font-size:16px}.c4who{margin-top:2px;font-size:13px}.c4b{width:calc(min(100%,420px,calc((100vh - 128px)*7/6)) - 18px);width:calc(min(100%,420px,calc((100dvh - 128px)*7/6)) - 18px)}.c4st{margin-top:2px;min-height:20px;font-size:15px}.c4b{margin-top:4px}.c4row{margin-top:4px}}
-  #askGrass{display:block;width:calc(100% + 36px);margin:14px -18px 0;height:auto;image-rendering:pixelated}
   .qtop{display:flex;align-items:center;gap:10px}
   .qinfo{flex:1;font-family:Silkscreen,monospace;font-size:var(--sk11,11px);color:#c9b8f0;text-align:right}
   #qClose{padding:2px 10px;font-size:18px}
@@ -1231,9 +1215,27 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .mx[hidden]{display:none}
 /* pointing at something with a mouse: a small card above it (whole-pixel positions, set from the game) */
 /* hover labels: small and quiet (Sisi, 8 Dec 2026: the labels were too big for the world and covered details) */
+/* all games at a glance (10-places.js): the controller on the map opens it; four wide on a phone, the places side by side on a computer */
+#wmGames{position:absolute;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
+#wmGames canvas,#gpM canvas{display:block;image-rendering:pixelated}
+#gpM .gpp{position:relative;box-sizing:border-box;width:min(362px,100%);max-height:100%;overflow:auto;padding:12px 9px 16px}
+#gpM h2{margin:0;text-align:center;font-size:26px;line-height:28px;font-weight:600}
+#gpM .mx{position:absolute;top:8px;right:8px;margin:0;float:none}
+#giftCard .gpq~.amc{width:88px}#giftCard .gpq~.amc b{white-space:nowrap}
+#gpM .gps{display:flex;flex-wrap:wrap}
+#gpM section{width:calc(25%*min(4,var(--n)))}
+#gpM h3{margin:10px 0 0;padding:0 5px;font-size:16px;line-height:20px;font-weight:600;color:#a06c48;white-space:nowrap}
+#gpM .gpr{display:flex;flex-wrap:wrap}
+#gpM .gpb{position:relative;width:calc(100%/min(4,var(--n)));display:flex;flex-direction:column;align-items:center;margin:0;padding:4px 0 2px;border:0;background:none;box-shadow:none;font:inherit;color:#2a2430;cursor:pointer}
+#gpM .gpb span{font-size:13px;line-height:16px;white-space:nowrap}
+#gpM .gpb:hover canvas,#gpM .gpb:focus-visible canvas{translate:0 -2px}
+#gpM .gpb:active canvas{translate:0 2px}
+#gpM .gpb.live::after{content:"";position:absolute;right:8px;top:6px;width:8px;height:8px;background:#7dc46c;outline:2px solid #2a2430}
+@media (max-width:359px){#gpM .gpb span{font-size:11px}}
+@media (min-width:760px){#gpM .gpp{width:712px;padding:16px 20px 22px}#gpM section{width:calc(12.5%*var(--n))}#gpM .gpb{width:calc(100%/var(--n))}#gpM section:first-child{margin-right:8%}}
 .hovtag{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;padding:2px 6px;background:#fffdf7;border:2px solid #2a2430;box-shadow:2px 2px 0 #2a2430;color:#2a2430;font-size:12px;line-height:1.2;white-space:nowrap}
 .hovtag[hidden]{display:none}
-.hovtag canvas{width:96px;height:60px;flex:none;image-rendering:pixelated;border:2px solid #2a2430}
+.hovtag canvas{flex:none;image-rendering:pixelated}
 .hovtag.big{padding:6px 12px 6px 6px}
 .hovt{display:flex;flex-direction:column;gap:2px}
 .hovt b{font-size:12px}.hovt span{font-size:11px;color:#6a5f7a}.hovt em{font-style:normal;font-size:11px;color:#2f8a4a}
@@ -2065,12 +2067,7 @@ body.chatKb #whBox,body:has(#creator.show) :is(#whBox,#whEdge),body:has(.modal.s
 #wdBag .wbc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;height:43px}
 #wdBag .wbi{display:block;margin:auto 0;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #2a2430) drop-shadow(-2px 0 0 #2a2430) drop-shadow(0 2px 0 #2a2430) drop-shadow(0 -2px 0 #2a2430)}
 #wdBag .wbc.out .wbi{opacity:.5}
-/* the arcade's names under the machines and on its sign (Sisi, 24 Dec 2026: titles, but calm) */
-.arnames{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.arnames[hidden]{display:none}
-.arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#4a3830}
 #c{-webkit-tap-highlight-color:transparent}   /* no blue flash over the whole picture on a tap */
-.arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #6e4632}
 /* Doodle Guess on the whole screen (Sisi, 25 Dec 2026): a meadow to every edge, the sheet as big as fits; places come from dLay() */
 #drawM{padding:0;background:#9fc4ef;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--ol:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430,-2px -2px #2a2430}
 #drawM .gpnl{position:absolute;inset:0;width:100%;height:100%;max-height:none;padding:0;border:0;box-shadow:none;background:none;overflow:hidden;color:#2a2430}

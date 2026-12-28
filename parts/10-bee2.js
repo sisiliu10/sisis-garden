@@ -1,4 +1,4 @@
-/*9e808088ce*/
+/*ec31dec9ce*/
 
 
 
@@ -13,7 +13,7 @@ const bdName=()=>str(me().name||'',14)||'Me',bdRoomH=()=>BEE.gy()-BEE.sat-BEE_CR
 
 
 function bdPres(v){if(!room)return;try{const p=room.presence({bf:v});if(p&&p.catch)p.catch(()=>{});}catch(e){}}
-function bdOffers(){try{return roomPeers().filter(p=>!p.isMe&&p.presence&&p.presence.bf&&/^[\w-]{4,40}$/.test(p.presence.bf.id||'')).map(p=>({id:p.presence.bf.id,n:str(p.presence.bf.n,14)||'Friend'}));}catch(e){return [];}}
+function bdOffers(){try{return playPeers().filter(p=>!p.isMe&&p.presence&&p.presence.bf&&/^[\w-]{4,40}$/.test(p.presence.bf.id||'')).map(p=>({id:p.presence.bf.id,n:str(p.presence.bf.n,14)||'Friend'}));}catch(e){return [];}}
 function bdLeave(tell){
 if(bdLink){const l=bdLink;if(tell)l.send({t:'bye'});setTimeout(()=>l.close(),300);}
 if(bdId)bdPres(null);bdLink=null;bdId=null;bdRole=bdWho=bdWait='';}
