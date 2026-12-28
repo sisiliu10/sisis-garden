@@ -1,4 +1,4 @@
-/*e8e1dcd6ca*/
+/*ff8e848814*/
 
 
 const SHOP=[
@@ -346,7 +346,7 @@ const cv=document.createElement('canvas');const SZ={car:[64,36],lant:[32,28],tre
 try{
 if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}
 else if(it.pot)potBottle(8,2,it.pot);
-else if(it.g==='Animals'){petDraw(it.id,it.id==='hen'?12:16,24,1,0);if(it.id==='hen')petDraw('chick',26,24,1,0);}
+else if(it.g==='Animals'){petDraw(it.id,it.id==='hen'?10:16,24,1,0);if(it.id==='hen')petDraw('chick',26,24,1,0);}
 else if(it.g==='Alpaca')c.drawImage(slpPic(it.id,'e'),-5,abedH(it.id)-47);
 else if(it.id==='bench')drawBench(16,23);
 else if(it.id==='lant'){drawLantern(9,27,0,false);drawLantern(22,27,0,false);}

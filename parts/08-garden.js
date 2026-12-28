@@ -1,4 +1,4 @@
-/*c03aee31fe*/
+/*9475aa32fa*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -12,31 +12,16 @@ function updateCat(dt){
 if(!hasCat()) return;
 const dx=av.x-cat.x,dy=av.y-cat.y,d=Math.hypot(dx,dy);
 if(d>110){cat.x=av.x-12;cat.y=av.y+2;return;}
-if(d>16){const sp=Math.min(75,35+d*1.2)*dt,nx=cat.x+dx/d*sp,ny=cat.y+dy/d*sp;
+if(d>23){const sp=Math.min(75,35+d*1.2)*dt,nx=cat.x+dx/d*sp,ny=cat.y+dy/d*sp;
 let mv=false;if(!blocked(nx,cat.y)){cat.x=nx;mv=true;}if(!blocked(cat.x,ny)){cat.y=ny;mv=true;}
 cat.moving=mv;if(Math.abs(dx)>2)cat.face=dx>0?1:-1;cat.sit=0;}
-else{cat.moving=false;cat.sit+=dt;}
-cat.purr=(!av.moving&&d<22&&cat.sit>2.5)?1:0;
+else{cat.moving=false;cat.sit+=dt;if(Math.abs(dx)>3)cat.face=dx>0?1:-1;}
+cat.purr=(!av.moving&&d<26&&cat.sit>2.5)?1:0;
 }
+
 function drawCat(t){
-const x=Math.round(cat.x),y=Math.round(cat.y),B='#9f9ca2',D='#2f7590',L='#cfd6da',P='#f4a7b9',E='#7dc46c';
-R(x-5,y,10,1,'rgba(40,80,40,.25)');R(x-4,y+1,8,1,'rgba(40,80,40,.25)');
-if(cat.moving){
-const f=cat.face,ox=x-6,oy=y-8,fr=Math.floor(t*10)%2;
-const r=(a,b,w,h,c)=>R(f>0?ox+a:ox+(12-a-w),oy+b,w,h,c);
-r(1,3,8,4,B);r(4,3,1,2,D);r(6,3,1,2,D);r(8,1,4,4,B);r(8,0,1,1,B);r(11,0,1,1,B);r(10,2,1,1,E);r(11,3,1,1,P);
-r(0,1,1,3,B);r(1,3,1,1,B);
-if(fr){r(2,7,1,1,D);r(7,7,1,1,D);}else{r(3,7,1,1,D);r(6,7,1,1,D);}
-return;
-}
-const ox=x-5,oy=y-10,bl=(t%3.7)<.12,sw=Math.sin(t*2.5)>0;
-R(ox+1,oy,2,2,B);R(ox+7,oy,2,2,B);R(ox+2,oy+1,1,1,P);R(ox+7,oy+1,1,1,P);
-R(ox+1,oy+2,8,5,B);R(ox,oy+3,10,3,B);R(ox+4,oy+2,2,1,D);R(ox+3,oy+3,1,1,D);R(ox+6,oy+3,1,1,D);
-if(bl||cat.purr){R(ox+2,oy+4,2,1,D);R(ox+6,oy+4,2,1,D);}else{R(ox+2,oy+4,2,1,E);R(ox+6,oy+4,2,1,E);}
-R(ox+4,oy+5,2,1,P);
-R(ox+2,oy+7,6,3,B);R(ox+1,oy+8,8,2,B);R(ox+4,oy+7,2,2,L);R(ox+2,oy+10,2,1,L);R(ox+6,oy+10,2,1,L);
-R(ox+9,oy+7,1,3,B);if(sw)R(ox+10,oy+5,1,3,D);else R(ox+10,oy+8,2,1,D);
-if(cat.purr){const hy=oy-5+(Math.sin(t*3)>0?0:-1);[[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(ox+3+a,hy+b,1,1,'#e8506c'));}
+petDraw('grey',cat.x,cat.y,cat.face,cat.moving?Math.floor(t*8)%2+1:cat.purr?3:0,(t%3.7)<.12,0);
+if(cat.purr){const x=Math.round(cat.x)-2,y=Math.round(cat.y)-23+(Math.sin(t*3)>0?0:-1);['.r.r.','rrrrr','.rrr.','..r..'].forEach((q,b)=>[...q].forEach((c,a)=>{if(c==='r')R(x+a,y+b,1,1,'#f4a7b9');}));}
 }
 
 

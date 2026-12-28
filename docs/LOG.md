@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Die kleinen Tiere sind neu gezeichnet
+- Sisi: "also make the small animals look better", "I look at every pixel". Hund, Katze, Hase, Küken und Igel sind Pixel für Pixel von Hand gezeichnet, dazu die graue Gartenkatze und die Enten auf dem selbst gegrabenen Teich.
+- Schlafende Tiere liegen jetzt wirklich: Katze und Hund rollen sich ein, der Hase legt die Ohren an. Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
+- Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
+
 ## 28 Dec 2026: Platz für 150 Pflanzen (live)
 - André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
 - Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.
