@@ -193,6 +193,11 @@ def sow_and_water(pw, chk, device):
         chk("it grows on the lawn below the beds", wait_text_fn(pg, lambda: any(q["y"] == 860 and q["x"] == 175 for q in F()["plants"]), 9000), str(F()))
         free = lambda *a: pg.evaluate("a=>window.__flFreeAt(...a)", list(a))
         chk("not in a bed, the next lot, the pond, the hedge, on the sand or the way to the jetty", not any([free(60, 730), free(175, 735), free(120, 560), free(60, 410), free(80, 692), free(120, 480)]))
+        # "schon wieder alles voll" (André, 28 Dec 2026)
+        full = pg.evaluate("()=>window.__flFill(150,['daisy','tulips','sunflower','poppy','tea'])")
+        chk("room for 150 plants, down to the farm", full["n"] == 150 and full["low"] > 850, str(full))
+        back = pg.evaluate("()=>new Promise(r=>setTimeout(()=>window.__flora.load().then(d=>r({n:d.p.length,low:Math.max(...d.p.map(q=>q.y))})),2500))")
+        chk("they are all saved, each where it stands", back["n"] == 150 and back["low"] == full["low"], str(back))
     finally:
         c.close()
 

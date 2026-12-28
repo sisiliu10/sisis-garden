@@ -8,6 +8,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
 - Annahmen: zu den Schichten dazu statt ersetzen, keine Münzen, zwei Alltagsgespräche am Tag, keine KI. Offen: die anderen Bewohner und KI-Gespräche als Nachschub.
+## 28 Dec 2026: Der Einkaufswagen in der Leiste ist aus Holz (live)
+- Sisi: "think about whether the blue cart looks good in the nav bar". Das Blau mit weißem Gestell sah nach Supermarkt aus. Aus drei Holz-Varianten nahm sie dieselbe Form in Holz mit gelben Rädern.
+
+## 28 Dec 2026: Platz für 150 Pflanzen (live)
+- André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
+- Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.
 
 ## 28 Dec 2026: Café Puck wohnt jetzt in einer alten Eiche, mit eigenen Schichten (Sisi: "Live")
 - Sisi: "cafe puck complete redesign pls", "Soll vom vibe zum Rest passen", "Man sollte da auch selber eigene Schichten übernehmen", "whimsical". Nach acht Entwurfsrunden hat sie "Baum Café" gewählt.

@@ -108,11 +108,11 @@ const HUD_ART={
   chatBtn:P=>{   // a speech bubble with three dots
     P(1,2,14,9,'#b7a6ef');P(2,1,12,1,'#b7a6ef');P(2,11,12,1,'#b7a6ef');P(3,12,3,2,'#b7a6ef');P(3,14,1,1,'#b7a6ef');
     P(2,2,10,1,'#d8ceff');P(4,6,2,2,'#fffdf7');P(7,6,2,2,'#fffdf7');P(10,6,2,2,'#fffdf7');P(13,4,1,6,'#9a82d8');},
-  bShop:P=>{   /* a plain blue shopping cart, no pattern (Sisi, 26 Dec 2026: the market stall was "nicht so ganz klar"; blue so it doesn't clash with the red tulip beside it) */
-    const w='#fffdf7',b='#4b9bd6',l='#9fc4ef',d='#2f7590';
-    P(0,1,2,1,w);P(1,2,2,1,w);P(2,3,1,3,w);P(3,6,1,3,w);P(4,9,1,2,w);P(4,11,10,1,w);
-    P(3,3,13,1,l);P(3,4,12,2,b);P(4,6,10,3,b);P(15,4,1,2,d);P(14,6,1,3,d);P(4,9,10,1,d);
-    P(4,13,2,2,w);P(11,13,2,2,w);},
+  bShop:P=>{   /* a plain shopping cart in wood with yellow wheels (Sisi, 28 Dec 2026, her pick: the blue one looked like a supermarket; no red, the tulip is beside it) */
+    const f='#9a6a3e',b='#c9925e',l='#e8c08a',y='#f2c94c';
+    P(0,1,2,1,f);P(1,2,2,1,f);P(2,3,1,3,f);P(3,6,1,3,f);P(4,9,1,2,f);P(4,11,10,1,f);
+    P(3,3,13,1,l);P(3,4,12,2,b);P(4,6,10,3,b);P(15,4,1,2,f);P(14,6,1,3,f);P(4,9,10,1,f);
+    P(4,13,2,2,y);P(11,13,2,2,y);},
   bMenu:P=>{for(const y of [2,7,12]){P(1,y,14,3,'#fffdf7');P(1,y+2,14,1,'#e6d0a8');}},   /* three bars; a gear read as a blue flower */
   /* sits on the menu button's corner while the music is off, else nobody sees it from outside (Sisi, 25 Dec 2026) */
   menuMute:P=>{const c='#8f919e';P(4,10,4,3,c);P(5,9,3,1,c);P(7,3,1,7,c);P(8,3,2,3,c);P(10,4,1,4,c);P(5,10,1,1,'#fffdf7');P(8,3,1,1,'#c9cbd4');},
