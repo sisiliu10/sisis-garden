@@ -71,7 +71,11 @@ const VEG_STK={
   corn:[["...........aba..........","...........aba..........","..........baba..........",".........bccccb.........","........bcccccdb........","....e...bccffccb...gg...","...ehe.bcccfccdib.gjjg..","...ehe.bcffcccidb.gjg...","...ehjebcfccciddbghjg...","...ekljbcfccciiighhmg...","...ekljjcccccidihhhmg...","...eklljjcciiiihhhhmg...","...ekkljjccicidhhhmmg...","...ekkljjjiiiihhhhmmg...","...ekkkljjcicihhhhmmg...","....ekkljjiiidhhhmmg....","....ekklljjichhhhmmg....",".....ekkljjidhhhmmg.....",".....ekklhjdchhhmmg.....","......eklljddhhhmg......",".......ekljeghhmg.......",".......ekljeghhmg.......","........eehe.gjg........","..........e...g........."],{"a":"#3b2a22","b":"#8a5a36","c":"#ffd23f","d":"#dfa868","e":"#1f5a2e","f":"#f6ead2","g":"#10241a","h":"#5c9a3c","i":"#f2d16b","j":"#3c8a3a","k":"#8fd17c","l":"#b8e0a8","m":"#2f7a3a"}],
   aubergine:[[".......a................","......aba...............","......abbacc............","......cabdddc...........",".....cdddbddc...........","......cdddddc...........","......cddddddc..........","......cddddddcee........",".....effddfgggffe.......",".....eggggggghfffe......","......eggggggiiiffe.....","......ehhhhiiiiffffe....","......efhhiffffffffe....","......efffiffffffggge...",".....effffffgggggggge...",".....egggggggggggghhe...",".....egggggggggggghe....","......ehgggggggggghe....","......ehggggggghhhe.....",".......ehhhhhhhhhhe.....","........ehhhhhhhhe......",".........ehhhhhee.......","..........eeeee.........","........................"],{"a":"#3b2a22","b":"#8a5a36","c":"#1f5a2e","d":"#5c9a3c","e":"#17132e","f":"#b97a8c","g":"#6a3aa0","h":"#221a42","i":"#c9a6e8"}],
   melon:[["........................","............aa..........","...........abba.........","...........aba..........",".......cddcabaccc.......","......ceffeeefeeec......","....cceeeffeeefeeecd....","...ceefeggffgeefeeefd...","...ceefgggffeeefehhfd...","..dfeegfggeffeeefhhfid..",".cefeggfeeeffehhfhhhifc.",".cefeggfeeeffhhhfhhhifc.",".cefeeefeeeffhhhfhhhifc.",".ceefeeefehhfhhhfhhhifc.",".cefeeefhhhffhhhfhhfifc.",".cefeehfhhhffhhhffffifc.","..dfehhfhhhffhhhifffid..","...chhhfhhhffhffifffc...","...chfihhhffhffifffid...","....cdiffhfifffiffcd....","......cffiifffiffc......",".......ccddcccdcc.......","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#1f5a2e","d":"#10241a","e":"#8fd17c","f":"#3c8a3a","g":"#b8e0a8","h":"#5c9a3c","i":"#2f7a3a"}],
-  sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}]
+  sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}],
+  berry:[["........................","........................",".............aaaaa......","............abbbcca.....","...........abbbcda......","..........edccddda......",".........edeaddaa.......","........edde.ede........","........ede...ede.......","......fede....fedef.....","....ffggdef..fgggggf....","...fgghhgggffghhhggif...","..fggjhgggifghjgggiikf..","..fghgggiffffffgiiiikf..","..fggggifggggggfiiiikf..","..fggiifgghhgggifiikkf..","..fgiiifghjggiiifkkkf...","...fkifgggggiiiikfkf....","....fffggggiiiiikff.....","......ffgiiiiikkf.......",".......fiiiiikkkf.......","........fkkkkkkf........",".........ffffff.........","........................"],{"a":"#1f5a2e","b":"#8fd17c","c":"#5c9a3c","d":"#3c8a3a","e":"#10241a","f":"#6b4430","g":"#e8506c","h":"#f4a7b9","i":"#d9483b","j":"#ffffff","k":"#c96f6f"}],
+  egg:[["........................","........................","........................","........................","..........aaaa..........",".........abbbba.........","........abbbbbba........",".......abbbbbbbba.......",".......abbcbbbbda.......","......abbcbbbbddda......","......abbcbbbdddda......",".....abbbbbddddddda.....",".....abbbbdddddddda.....",".....abbbddddddddda.....","....abbbdddddddddeea....",".....abdddddddddeea.....",".....addddddddeeeea.....",".....adddddddeeeeea.....","......adddddeeeeea......","......addddeeeeeea......",".......aadeeeeeaa.......",".........aaaaaa.........","........................","........................"],{"a":"#8a5a36","b":"#fffdf7","c":"#ffffff","d":"#f6ead2","e":"#dab78c"}],
+  wool:[["........................","........................","........................",".............aaaa.......","......aaaaa.abbbba......",".....abbbbbabbccbba.....","....abccbbbbccbbddea....","....abcbbddbcbbdddea....","...abbbbddbbbbddddea....","..aabbbdbbbccbbbdbbbaa..",".abbccbbbceebbbddccbbda.",".abccbbbcebbedddecbbdea.",".abbbbdbcbbbeddddbbddda.",".abbdddbbbdeddddeddddea.",".abdddbbbddddddeeeddeea.",".adddbbeddeddeeeeedeeea.","..aabccbeeddeeeebdeeaa..","...abcbbddeeeebbddda....","...abbbddddebbddddea....","...abdddddeebddddeea....","....aeddeeeaddddeeea....",".....aeeeea.aaeeeaa.....","......aaaa....aaa.......","........................"],{"a":"#8a5a36","b":"#fffdf7","c":"#ffffff","d":"#f6ead2","e":"#d9c4a3"}],
+  wood:[["........................","........................",".........aaaaaa.........","........abbccbba........",".......abcddddcca.......","......abcddeeddcca......","......abddeddeddca......","......acdedbbdedca......","......acdedbbdedca......","......abddeddeddca......",".....aabcddeeddccaa.....","...aabbbaaddddaabbbaa...","..abbccccbaccabccccbba..","..acdddddccaabcdddddca..",".abddeeeedccbcdeeeeddca.",".acdedddeddabddedddedca.",".acdedbbdedabdedbbdedca.",".acdedddeddabddedddedca.",".abddeeeedccbcdeeeeddca.","..acdddddccaabcdddddca..","...acccccca..acccccca...","....aaaaaa....aaaaaa....","........................","........................"],{"a":"#3b2a22","b":"#8a5a36","c":"#6b4430","d":"#c99b5c","e":"#dfa868"}]
 };
 function vegSticker(k,zz){const st=VEG_STK[k];return vegStickerOf(st||VEG_ART[k]||[[''],{}],zz||(st?2:3));}
 function vegStickerOf(st,z){
@@ -1050,28 +1054,75 @@ function vgTrayCam(dt){
 addEventListener('resize',()=>{vgTrayV=null;});
 cvs.addEventListener('pointerdown',e=>{if(!vgTrayOn())return;const i=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);vgClose();
   if(i<0||!vgOwnedPlot(i)){e.stopImmediatePropagation();e.preventDefault();}},true);
-/* the crate (Sisi, 14 Dec 2026: "present the vegetables more nicely, not like this"): no list, the same die-cut stickers as
-   the seed catalogue, a little ink tag with how many, the name, and under it what all of that kind bring today; tap one to
-   sell that kind. A yellow "Sell everything" under them. Only the × closes. */
-function openVegCrate(){
-  const here={b:vgCrateB()},box=vgM.querySelector('#vegL'),have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();
-  vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl packets pantry';box.style.setProperty('--n',Math.max(1,Math.min(have.length,3)));box.style.setProperty('--nw',Math.max(1,Math.min(have.length,4)));
-  vgM.querySelector('.vegp').classList.toggle('wide',have.length>2);
-  let all=0;
-  have.forEach(v=>{const n=here.b[v.k],b=document.createElement(visiting?'div':'button');b.className='vegs';b.dataset.k=v.k;
-    const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
-    const cnt=document.createElement('i');cnt.className='vgcnt';cnt.textContent='×'+n;win.append(cnt);
-    if(visiting){b.append(win,pgEl('b','vgnm',v.n));b.setAttribute('aria-label',n+' '+v.n);box.appendChild(b);return;}
-    let sum=0;for(let k=0;k<n;k++)sum+=vgPrice(v.k,(so.c[v.k]||0)+k);all+=sum;
-    const one=vgPrice(v.k,so.c[v.k]||0);   /* a tap sells ONE (Sisi, 15 Dec 2026: not all of a kind at once) */
-    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(one)));
-    b.type='button';b.setAttribute('aria-label','Sell 1 '+v.n+' for '+one+' coins');b.title=one+' each';
-    b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,1);openVegCrate();};box.appendChild(b);});
-  if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
-    const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
-    b.onclick=()=>{have.forEach(v=>{const n=here.b[v.k];if(n>0)vgSellAll(v.k,n);});openVegCrate();};box.appendChild(b);}
-  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Tap one to sell it.'):'Nothing in here yet.';
+/* the crate's card (Sisi, 28 Dec 2026: "Das nicer gestalten", "sieht etwas langweilig aus", and "vegetables" is not all that lies in it):
+   a little market stand, no white paper. A striped awning, under it shelves of light wood; every kind lies there as a heap that grows
+   with how many you have, the number beside it, the price on a paper tag at the shelf's front. A tap sells ONE (Sisi, 15 Dec 2026),
+   the gold board at the bottom everything. What is sold out leaves its place empty until you close the stand, so nothing jumps under
+   the finger. Drawn in one pixel size, 3 CSS px, 2 when many kinds have to fit (vgStandFit). */
+let vgStandK=[];   /* the kinds on the shelves, in their places */
+const VS_TOP=34,VS_ROW=50,VS_FOOT=26,VS_WALL=36;   /* art pixels: awning and name, a shelf, the foot; the wall of a shelf (the rest is its front) */
+const VS_HEAP=[[[0,0]],[[-6,0],[6,0]],[[0,-7],[-6,0],[6,0]],[[-5,-7],[5,-7],[-7,0],[0,0],[7,0]]];   /* where the pieces of a heap lie, the back ones first */
+function vgStandFit(n){const w=Math.min(innerWidth-12,620),h=(innerHeight-SAT-SAB)*.94;let f=null;
+  for(const u of [3,2])for(let c=Math.max(1,Math.min(3,n));c<=6;c++){const cell=Math.min(46,Math.floor((w/u-16)/Math.max(3,c)));if(cell<36||c>Math.max(3,n))break;
+    const r=Math.max(1,Math.ceil(n/c));f={u,c,r,cell,W:cell*Math.max(3,c)+10,H:VS_TOP+r*VS_ROW+VS_FOOT};if(f.H*u<=h)return f;}
+  return f;}
+function vgStandCv(w,h,u){const c=document.createElement('canvas');c.width=w;c.height=h;c.style.width=w*u+'px';c.style.height=h*u+'px';c.setAttribute('aria-hidden','true');
+  const x=c.getContext('2d');return [c,(a,b,d,e,col)=>{x.fillStyle=col;x.fillRect(a,b,d,e);}];}
+/* behind the goods: the inside of the stand */
+function vgStandBack(F){const [c,P]=vgStandCv(F.W+6,F.H,F.u),L=3,W=F.W;
+  P(L,12,W,F.H-13,'#5a3420');P(L+4,12,W-8,F.H-16,'#f6ead2');
+  for(let x=L+15;x<L+W-6;x+=14)P(x,12,1,F.H-20,'#efe0c2');
+  P(L+4,12,W-8,5,'#d9c4a3');
+  for(let r=0;r<F.r;r++){const y=VS_TOP+r*VS_ROW+VS_WALL;P(L+4,y-4,W-8,4,'#d9c4a3');if(r)P(L+4,y-VS_WALL,W-8,3,'#d9c4a3');}
+  return c;}
+/* before the goods: posts, the shelves' fronts, the foot, the awning */
+function vgStandFront(F){const [c,P]=vgStandCv(F.W+6,F.H,F.u),L=3,W=F.W,K='#5a3420';
+  const board=(y,h,seed)=>{P(L,y,W,h,K);P(L+1,y+1,W-2,h-2,'#c99b5c');P(L+1,y+1,W-2,1,'#f2d16b');P(L+1,y+2,W-2,1,'#dfa868');P(L+1,y+h-3,W-2,2,'#a06c48');
+    for(let k=0;k<Math.round(W/34);k++){const a=(seed*37+k*41)%(W-20);P(L+6+a,y+5+(seed+k)%3*2,6+(k*3+seed)%5,1,'#bc966c');}};
+  for(const x of [L,L+W-5]){P(x,12,5,F.H-13,K);P(x+1,12,3,F.H-14,'#c99b5c');P(x+1,12,1,F.H-14,'#dfa868');P(x+3,12,1,F.H-14,'#a06c48');}
+  for(let r=0;r<F.r;r++){const y=VS_TOP+r*VS_ROW+VS_WALL;board(y,VS_ROW-VS_WALL,r+1);for(const x of [L+2,L+W-3])P(x,y+6,1,2,K);}
+  board(F.H-VS_FOOT,VS_FOOT-3,7);P(L+3,F.H-3,7,3,K);P(L+W-10,F.H-3,7,3,K);
+  /* the awning: stripes of 9, each ends in a round lobe */
+  const n=Math.floor((W+6)/9)|1,sw=(W+6)/n,snow=gsVisualWinter(winterOn(),gsty());
+  for(let i=0;i<n;i++){const a=Math.round(i*sw),b=Math.round((i+1)*sw),pink=i%2===0,m=pink?'#e8506c':'#fffdf7',l=pink?'#f4a7b9':'#ffffff',d=pink?'#c96f6f':'#e6d0a8';
+    P(a,2,b-a,13,K);P(a+1,15,b-a-2,1,K);
+    P(a+(i?0:1),2,b-a-(i?0:1)-(i===n-1?1:0),9,m);P(a+(i?0:1),2,b-a-(i?0:1)-(i===n-1?1:0),1,l);P(a,10,b-a,1,d);
+    P(a+1,11,b-a-2,3,m);P(a+2,14,b-a-4,1,d);}
+  P(1,1,W+4,1,K);P(0,2,1,9,K);P(W+5,2,1,9,K);
+  if(snow){P(2,0,W+2,1,'#ffffff');P(1,1,W+4,2,'#ffffff');let s=5;for(let x=1;x<W+5;){const k=3+(s=(s*7+3)%11)%6,h=s%3;if(h)P(x,3,Math.min(k,W+5-x),h,'#ffffff');P(x,3+h,Math.min(k,W+5-x),1,'#cfd6da');x+=k;}}
+  return c;}
+/* a heap of one kind, standing on the bottom of its own canvas */
+const vgBig=([rows,pal])=>[rows.flatMap(r=>{const w=[...r].map(ch=>ch+ch).join('');return [w,w];}),pal];   /* a cooked dish only has a small picture */
+function vgHeap(k,n,F){const [c,P]=vgStandCv(F.cell,VS_WALL+3,F.u),[rows,pal]=VEG_STK[k]||vgBig(VEG_ART[k]),A=VS_HEAP[n>3?3:n-1];
+  let x0=99,x1=0,y1=0;rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch]){x0=Math.min(x0,x);x1=Math.max(x1,x);y1=y;}}));
+  const ox=Math.floor(F.cell/2)-Math.round((x0+x1)/2),oy=VS_WALL+2-y1;
+  A.forEach(([dx,dy])=>rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])P(x+ox+dx,y+oy+dy,1,1,pal[ch]);})));
+  return c;}
+function openVegCrate(hop){
+  const b=vgCrateB(),box=vgM.querySelector('#vegL'),so=visiting?null:vgSold(),p=vgM.querySelector('.vegp');
+  if(!(vgM.classList.contains('show')&&box.classList.contains('vgstand')))vgStandK=[];
+  VEG.forEach(v=>{if(b[v.k]&&!vgStandK.includes(v.k))vgStandK.push(v.k);});
+  const F=vgStandFit(vgStandK.length),u=F.u;p.classList.remove('wide');
+  vgM.querySelector('#vegT').textContent=visiting?'Their harvest':'Your harvest';box.textContent='';box.className='vegl vgstand';p.style.setProperty('--vu',u+'px');
+  box.style.width=(F.W+6)*u+'px';box.style.height=F.H*u+'px';box.append(vgStandBack(F));
+  const at=(e,x,y,w,h)=>{e.style.left=x*u+'px';e.style.top=y*u+'px';e.style.width=w*u+'px';e.style.height=h*u+'px';return e;};
+  let all=0,cnt=0;const x0=8+Math.floor((F.W-10-F.c*F.cell)/2);
+  vgStandK.forEach((k,i)=>{const v=vegBy(k),n=b[k]||0;if(!n)return;const e=document.createElement(visiting?'div':'button');e.className='vgst';e.dataset.k=k;
+    const row=Math.floor(i/F.c),inRow=Math.min(F.c,vgStandK.length-row*F.c),off=F.r>1?0:Math.floor((F.c-inRow)*F.cell/2);
+    at(e,x0+off+i%F.c*F.cell,VS_TOP+row*VS_ROW,F.cell,VS_ROW);
+    const h=vgHeap(k,n,F);h.className='vgheap'+(hop===k?' hop':'');e.append(h,pgEl('span','vgcnt','×'+n));
+    if(visiting)e.setAttribute('aria-label',n+' '+v.n);
+    else{let sum=0;for(let j=0;j<n;j++)sum+=vgPrice(k,(so.c[k]||0)+j);all+=sum;cnt+=n;
+      const one=vgPrice(k,so.c[k]||0),pr=document.createElement('span'),ci=document.createElement('i');ci.className='ci';pr.className='vgtag';pr.append(ci,pgEl('span','vn',String(one)));e.append(pr);
+      e.type='button';e.title=v.n;e.setAttribute('aria-label','Sell 1 '+v.n+' for '+one+' coins');e.onclick=()=>{vgSellAll(k,1);openVegCrate(k);};}
+    box.appendChild(e);});
+  const fr=vgStandFront(F);fr.className='vgfront';box.append(fr);
+  if(cnt>1){const e=document.createElement('button');e.type='button';e.className='vgall';e.setAttribute('aria-label','Sell everything for '+all+' coins');const w=Math.min(F.W-14,Math.ceil(236/u));at(e,3+Math.floor((F.W-w)/2),F.H-VS_FOOT+3,w,VS_FOOT-9);
+    const ci=document.createElement('i');ci.className='ci';e.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
+    e.onclick=()=>{vgStandK.forEach(k=>{const n=vgCrateB()[k];if(n>0)vgSellAll(k,n);});openVegCrate();};box.appendChild(e);}
+  vgM.querySelector('#vegN').textContent=vgStandK.length?'':'Nothing in here yet.';
   vgM.classList.add('show');}
+addEventListener('resize',()=>{if(vgM.classList.contains('show')&&vgM.querySelector('#vegL').classList.contains('vgstand'))openVegCrate();});
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
 function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent='Garden bed '+(k+1)+' of '+VBEDS.length;box.textContent='';box.className='vegl seeds';

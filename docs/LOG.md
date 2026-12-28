@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand
+- Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
+- Jetzt "Your harvest": gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".
+- Beeren, Ei, Wolle und Holz sind neu gezeichnet, so groß und fein wie das Gemüse (`tools/veg_stickers.py`); vorher waren sie gröber.
+- Annahmen: keine Namen unter den Sachen (wie bei den Samen), der Satz "Tap one to sell it." ist weg; Ausverkauftes lässt seinen Platz leer, damit beim schnellen Tippen nichts verrutscht.
+
 ## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.

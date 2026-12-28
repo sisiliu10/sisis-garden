@@ -3189,8 +3189,8 @@ def veg(pw, chk, device):
         c.point(*spot(1)); pg.wait_for_timeout(1200)
         chk("an empty plot of the host's offers no seeds", not V()["open"] and tag("An empty plot"))
         c.point(*spot("crate"))
-        chk("the host's crate shows what they harvested", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Their vegetables"))
-            and "×3" in pg.locator("#vegL").inner_text() and "Carrot" in pg.locator("#vegL").inner_text())
+        chk("the host's crate shows what they harvested", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Their harvest"))
+            and "×3" in pg.locator("#vegL").inner_text() and pg.locator('#vegL [data-k=carrot][aria-label="3 Carrot"]').count() == 1)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("a visitor writes nothing to anyone's patch", vegw() == [], str(vegw()))
 
@@ -3219,7 +3219,7 @@ def veg(pw, chk, device):
         chk("no text in the garden (Sisi, 15 Dec 2026): the harvest line +1 Radish is kept but never shown", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000) and not pg.locator(".vgsay").is_visible())
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
         c.point(*spot("crate"))
-        chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
+        chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your harvest")) and pg.locator('#vegL [data-k=radish][aria-label*="Radish"]').count() == 1)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
         chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 36 and saved.get("n") == 1, str(saved))
@@ -3244,7 +3244,7 @@ def veg(pw, chk, device):
         pg.evaluate("()=>window.__forestBerries(12)")
         chk("the forest's berries show in your crate", V()["shown"].get("berry") == 12, str(V()))
         c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
-        chk("the crate card lists them as Berries ×12", pg.locator("#vegL [data-k=berry]").count() == 1 and "×12" in pg.locator("#vegL [data-k=berry]").inner_text() and "Berries" in pg.locator("#vegL [data-k=berry]").inner_text(), pg.locator("#vegL").inner_text())   # the count sits on the sticker (14 Dec 2026)
+        chk("the crate card lists them as Berries ×12", pg.locator("#vegL [data-k=berry]").count() == 1 and "×12" in pg.locator("#vegL [data-k=berry]").inner_text() and "Berries" in pg.locator("#vegL [data-k=berry]").get_attribute("aria-label"), pg.locator("#vegL").inner_text())   # the count sits on the sticker (14 Dec 2026)
         before = V()["coins"]
         for _ in range(12):
             if pg.locator("#vegL button[data-k=berry]").count() == 0: break
@@ -4482,7 +4482,7 @@ def barn_tools(pw, chk, device):
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         chk("with the wheelbarrow + Add offers Sell vegetables", seen(c.btn("Sell vegetables")))
         c.press(c.btn("Sell vegetables")); pg.wait_for_timeout(400)
-        chk("and it opens the crate", seen(pg.get_by_text("Your vegetables")))
+        chk("and it opens the crate", seen(pg.get_by_text("Your harvest")))
         chk("the firewood is in the crate to sell", seen(pg.locator("#vegL [data-k=wood]")))
         pg.evaluate("()=>window.__toolGive('shovel')")
         chk("with the shovel a dig spot turns up in the meadow", B()["dig"] is not None, str(B()))

@@ -1794,13 +1794,33 @@ body.gardening :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox,.frtip){dis
 .lvway canvas{justify-self:center}
 .lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
 
-/* the crate as a shelf of stickers (Sisi, 14 Dec 2026): how many on a small ink tag at the sticker's corner */
+/* a shelf of stickers: the house and cooking cards (10-house.js) */
 .vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
 .vegl.pantry .vgwin{position:relative}
-.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal}
-.vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#5a5560;text-align:center}
+/* the crate's card is a little market stand (Sisi, 28 Dec 2026; drawn in 10-veg.js, --vu = one art pixel) */
+#vegM:has(.vgstand){padding:0}
+#vegM .vegp:has(.vgstand){max-height:96vh;width:auto;max-width:none;padding:0;margin:0;border:0;border-image:none;background:none;clip-path:none;overflow:hidden auto;scrollbar-width:none;position:relative}
+.vegp:has(.vgstand)>.askt{position:absolute;left:0;right:0;top:calc(17*var(--vu));height:calc(18*var(--vu));margin:0;padding:0;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--ink);line-height:1;pointer-events:none}
+#vegM .vegp:has(.vgstand) .mx{position:absolute;top:calc(26*var(--vu) - 17px);right:calc(9*var(--vu));margin:0;z-index:5}
+.vegl.vgstand{display:block;position:relative;margin:0;padding:0;max-height:none;overflow:hidden}
+.vegl.vgstand canvas{display:block;image-rendering:pixelated}
+.vegl.vgstand>canvas{position:absolute;left:0;top:0;pointer-events:none}
+.vgst{position:absolute;display:block;padding:0;margin:0;border:0;background:none;color:var(--ink);font:inherit}
+button.vgst{cursor:pointer}
+.vgst .vgheap{position:absolute;left:0;top:0}
+button.vgst:hover .vgheap,button.vgst:focus-visible .vgheap{transform:translateY(calc(-1*var(--vu)))}
+button.vgst:focus-visible{outline:none}
+button.vgst:focus-visible .vgtag{background:#ffe27a}
+.vgst .vgheap.hop{animation:stHop .36s steps(4) 1}
+.vgst .vgcnt{position:absolute;right:calc(2*var(--vu));top:calc(3*var(--vu));z-index:2;font:700 16px/18px PxNum,'Pixelify Sans',sans-serif}
+.vegl.vgstand>canvas.vgfront{z-index:1}
+.vgst .vgtag{position:absolute;z-index:2;left:50%;top:calc(38*var(--vu));height:calc(9*var(--vu));width:calc(22*var(--vu));margin-left:calc(-11*var(--vu));display:flex;align-items:center;justify-content:center;gap:5px;background:#fffdf7;box-shadow:inset 0 calc(-1*var(--vu)) 0 #e6d0a8;font:700 16px/18px PxNum,'Pixelify Sans',sans-serif}
+.vegl.vgstand>.vgall{position:absolute;white-space:nowrap;z-index:3;margin:0;padding:0;border:0;gap:8px;font-size:18px;background:#ffd23f;box-shadow:inset 0 var(--vu) 0 #fff1c2,inset 0 calc(-2*var(--vu)) 0 #f2a03a;clip-path:polygon(var(--vu) 0,calc(100% - var(--vu)) 0,calc(100% - var(--vu)) var(--vu),100% var(--vu),100% calc(100% - var(--vu)),calc(100% - var(--vu)) calc(100% - var(--vu)),calc(100% - var(--vu)) 100%,var(--vu) 100%,var(--vu) calc(100% - var(--vu)),0 calc(100% - var(--vu)),0 var(--vu),var(--vu) var(--vu))}
+.vegl.vgstand>.vgall:active{transform:translateY(var(--vu));box-shadow:inset 0 var(--vu) 0 #fff1c2}
+.vegl.vgstand~.vegn{position:absolute;left:0;right:0;top:calc(46*var(--vu));margin:0;color:#5a3420;text-align:center;font-size:15px;z-index:3}
+@media (prefers-reduced-motion:reduce){.vgst .vgheap.hop{animation:none}}
 
 /* the mailbox (10-mail.js, Sisi 26 Dec 2026): the open mailbox itself instead of a card, envelopes in it; --mq = one art pixel */
 #mailM{--mq:3px}
