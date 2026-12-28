@@ -2203,7 +2203,22 @@ body:has(#barM:not([hidden])) .toast{top:calc(var(--topz) + 122px)}   /* "Music 
 @media (min-width:561px) and (max-width:1100px){body:not(.chatOn) .chatbar{display:none}}
 @media (min-width:1101px){#chatWin{bottom:80px}}
 body.binOn #barB{visibility:hidden}
-@media (max-width:370px){#barT{gap:10px}#lvl .lvb{width:calc(12*var(--u))}.hud.r,.frw{gap:12px}}
+/* garden days (12-days.js): the week's flower beside the coins, a small sign with the days in a row, its paper under it */
+#dyB{position:relative;flex:none;width:var(--topz);height:var(--topz);margin:0;padding:0;border:0;background:none;cursor:pointer}
+#dyB[hidden],#dyP[hidden]{display:none}
+#dyB i{position:absolute;inset:0;background:no-repeat center/100% 100%;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.22))}
+#dyB b{position:absolute;right:calc(-3*var(--u));bottom:calc(-2*var(--u));min-width:calc(7*var(--u));height:calc(7*var(--u));padding:0 2px;box-sizing:border-box;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:11px;font-weight:600;line-height:calc(7*var(--u));text-align:center;
+  box-shadow:0 calc(-1*var(--u)) 0 #2a2430,0 var(--u) 0 #2a2430,var(--u) 0 0 #2a2430,calc(-1*var(--u)) 0 0 #2a2430}
+#dyP{position:fixed;z-index:7;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:min(330px,calc(100vw - 20px));padding:12px 16px 12px 12px;background:#fffdf7;color:#2a2430;cursor:pointer;font-family:PxNum,"Pixelify Sans",sans-serif;box-shadow:0 -2px 0 #2a2430,0 2px 0 #2a2430,2px 0 0 #2a2430,-2px 0 0 #2a2430,4px 4px 0 0 rgba(42,36,48,.25)}
+#dyP::before{content:"";position:absolute;width:12px;height:8px;top:-8px;left:var(--ax,20px);transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 0h6v2h-1v1h-1v1h-2v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fffdf7' d='M1 0h4v2h-1v1h-2v-1h-1z'/%3E%3C/svg%3E") 0 0/12px 8px no-repeat}
+#dyP canvas{flex:none;width:78px;height:78px;image-rendering:pixelated}
+#dyP .dyt{display:flex;flex-direction:column;gap:6px}
+#dyP b{font-size:17px;line-height:20px;font-weight:600}
+@media (max-width:370px){#dyP{gap:10px;padding:12px 10px}#dyP b{font-size:15px}}
+#dyP span{font-size:15px;line-height:19px;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){#dyB.pop,#dyP canvas.pop{animation:dyPop .45s steps(6)}}
+@keyframes dyPop{0%{transform:scale(1)}35%{transform:scale(1.18)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (max-width:370px){#barT{gap:10px}#lvl .lvb{width:calc(8*var(--u))}.hud.r,.frw{gap:12px}}
 /* where your friends are (12-where.js): a sign under the Friends button for somebody in another place, a sticker at the edge for somebody out of the picture */
 #whBox{position:fixed;right:12px;top:calc(var(--topz) + 27px);z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:calc(9*var(--u))}
 #whBox .whc{position:relative;box-sizing:border-box;height:calc(12*var(--u));margin:0;padding:0 calc(4*var(--u)) 0 calc(12*var(--u));border:0;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;line-height:calc(12*var(--u));white-space:nowrap;cursor:pointer;
