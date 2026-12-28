@@ -53,7 +53,7 @@ function shfTick(dt){if(!shf){if(cSeat===null&&!av.hop&&!av.target&&av.y<150)caf
       if(who.length&&seat.length){const R=who[Math.floor(Math.random()*who.length)],s=seat[Math.floor(Math.random()*seat.length)],p=1-shf.left/SHF_TIME;let w=Math.floor(Math.random()*4);if(w===shf.lastW)w=(w+1)%4;shf.lastW=w;
         shf.g.push({id:++shf.id,who:R.k,seat:s,w,st:'come',t0:now,walk:tLen(tCafePath(s))/SHF_SP,pat:24-8*p});shf.next=1.1+Math.random()*1.2;}else shf.next=.5;}
     if(shf.left<=0){shfFinish(shf.count);return;}
-  }else{const r=shfRound();if(!r||r.n!==shf.n){shf.lost+=dt;if(shf.lost>3)shfStop();return;}shf.lost=0;shf.last=r.count;if(r.left<=0){shfFinish(r.count);return;}}
+  }else{const r=shfRound();if(!r||r.n!==shf.n){if(!shf.lost)shf.lost=performance.now();else if(performance.now()-shf.lost>3000)shfStop();return;}shf.lost=0;shf.last=r.count;if(r.left<=0){shfFinish(r.count);return;}}
   if(shf.q.length&&!av.target&&!av.hop)shfDo(shf.q.shift());}
 /* a guest got what they wished for */
 function shfServed(id){const g=shf&&shf.g&&shf.g.find(q=>q.id===id);if(!g||g.st!=='wait')return false;g.st='eat';g.t0=shfNow();g.walk=tLen(tCafePath(g.seat))/SHF_SP;shf.count++;return true;}

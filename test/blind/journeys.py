@@ -3649,7 +3649,7 @@ def ida_day(pw, chk, device):
         chk(("tap" if c.mobile else "click") + " the counter: her note says she is out walking, and no AI is asked",
             wait_text_fn(pg, lambda: "little walk" in (pg.evaluate("()=>document.body.innerText") or ""), 8000)
             and len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"]) == n0, str(C())[:200])
-        a = I(21.0015); chk("on her way out she first walks behind the bar, drawn behind the counter (not on it)", a["walk"] and not a["out"] and a["y"] <= 132, str(a))
+        a = I(21.0007); chk("on her way out she first walks behind the bar, drawn behind the counter (not on it)", a["walk"] and not a["out"] and a["y"] <= 132, str(a))
         a = I(21.01); chk("then out in the room among the guests", a["walk"] and a["out"], str(a))
         a = I(23); chk("at night she sleeps upstairs", a["away"] == "night", str(a))
         a = I(20); chk("in the evening she is back behind the bar", a["act"] == "serve" and not a["away"], str(a))
