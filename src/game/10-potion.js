@@ -12,7 +12,7 @@ const POTS={
   f:{n:'Lightning potion',c:'#f2c94c',spd:[2,1.6]},
   h:{n:'Horse potion',c:'#9a6ad6',spd:[1.6,1.25]},
   w:{n:'Wing potion',c:'#6fbbe8',spd:[1.3,1.15]},
-  c:{n:'Chick',c:'#ffd23f',spd:[1,1]},   /* somebody turned you into a chick (10-chick.js), not for sale */
+  c:{n:'Chick',c:'#ffd23f',spd:[1,1]},r:{n:'Frog',c:'#4f9e43',spd:[1,1]},s:{n:'Sheep',c:'#cfd6da',spd:[1,1]},   /* somebody turned you into one (10-chick.js), not for sale */
 };
 let potion=null,potDrink=null,potKey='';   // potion: {k, until: Date.now() ms}; potDrink: {k, t0} while the bottle is at your lips
 function potStoreKey(){return 'garden-potion-'+(myId||'me');}
@@ -27,7 +27,7 @@ function myPot(){return potK();}
 // a little faster while the potion lasts (on foot only: swimming, the alpaca and the car keep their own speed)
 function potSpd(run){const k=potHere(potK());return k?POTS[k].spd[run?1:0]:1;}
 // how much higher the name tag and the chat bubble go
-function potLift(k){k=potHere(k);return k==='g'?26:k==='h'?15:k==='w'?9:k==='m'?3:k==='c'?-9:0;}
+function potLift(k){k=potHere(k);return k==='g'?26:k==='h'?15:k==='w'?9:k==='m'?3:magicBy(k)?magicBy(k).lift:0;}
 
 /* ---------- buying and drinking ---------- */
 function drinkPotion(k){
@@ -116,7 +116,7 @@ function potAvatar(ctx,fx,fy,look,o){
   const base=Object.assign({},o);delete base.pk;delete base.pot;
   if(k==='m'){base.pot='m';base.can=false;look=Object.assign({},look,{coat:'none'});}
   if(sip){base.sip=true;base.can=false;}
-  if(k==='c')chkWalk(ctx,fx,fy,s,dx,dy,mv,o);   /* a chick (10-chick.js) */
+  if(magicBy(k))chkWalk(ctx,k,fx,fy,s,dx,dy,mv,o);   /* a chick, frog or sheep (10-chick.js) */
   else if(k==='g'){   // twice as tall: the whole avatar, every pixel doubled (whole-number scale keeps it sharp)
     const cv=potSprite(look,base,o.shadow!==false);ctx.drawImage(cv,0,0,56,56,X0-56,Y0-92,112,112);
   }else if(k==='w'){   // hovering, wings flapping; the shadow stays on the ground

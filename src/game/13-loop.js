@@ -314,7 +314,7 @@ function render(t){
     else if(q.kind==='pop'){const k=Math.max(0,1.6*(q.age/q.life)-.6);RD(x,y,1,1,'#4fb3e8',k);RD(x-1,y+1,3,2,'#4fb3e8',k);RD(x,y+3,1,1,'#2f78b8',k);RD(x-1,y+1,1,1,'#bfe9ff',k);}
     else if(q.kind==='cloth'){const k=q.age/q.life;if(k<.6||(k<.9&&Math.floor(q.age*16)%2))g.drawImage(q.img,x,y);}   // blinks out instead of fading
     else if(q.kind==='powder'){const d=q.age<q.life*.5?2:1;R(x,y,d,d,q.vx<0?'#ffffff':'#eef3f2');}
-    else if(q.kind==='balloon'&&q.flask)chkFlask(x,y);
+    else if(q.kind==='balloon'&&q.flask)chkFlask(x,y,q.flask);
     else if(q.kind==='balloon'&&q.snow){ell(x,y,3,3,'#7a90c2');ell(x,y-1,3,2,'#eef3f2');R(x-2,y-2,3,2,'#ffffff');R(x+1,y,2,2,'#9fc4ef');}
     else if(q.kind==='balloon'){R(x-2,y-2,4,4,'#4fb3e8');R(x-1,y-3,2,1,'#4fb3e8');R(x-3,y-1,1,2,'#4fb3e8');R(x+2,y-1,1,2,'#2f7fc0');R(x-1,y+2,2,1,'#2f7fc0');R(x-1,y-2,1,1,'#bfe9ff');R(x,y+3,1,1,'#2a2430');}
     else if(q.kind==='heart'){const k=Math.max(0,2*(q.age/q.life)-1);[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#ffb3c4',k);}

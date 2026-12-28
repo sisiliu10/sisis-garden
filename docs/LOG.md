@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
+- Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
+- Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.
+- Annahmen: Küken Level 3, Frosch 5, Schaf 7 (dazwischen liegen die Gartenstile). Wer noch unter Level 3 ist, hat das Küken erst wieder ab Level 3.
+
 ## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
 - Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
 - "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon", dann "bitte simpler", "soll eine Hand darstellen": eine schlichte Scheren-Hand in der eigenen Hautfarbe.

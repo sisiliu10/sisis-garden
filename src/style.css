@@ -1911,6 +1911,8 @@ button.bnup .bnlvw{margin-right:6px}
 
 /* tap a friend: stickers, one word each (10-play.js) */
 #actMenu .amc{width:76px;gap:3px;padding:2px 0}#actMenu .amc img{width:40px;height:40px}#actMenu .amc b{font-size:13px;line-height:16px}
+/* Magic: the card turns to its second page, the animals (magicOpen, 10-chick.js) */
+#actMenu .mgrow{display:flex}#actMenu.mag{max-width:none!important;width:auto!important}#actMenu.mag>:not(.mgrow){display:none}#actMenu .mgc.lock b{color:#9f9ca2}
 #actMenu .btn.quiet{background:none;border:0;box-shadow:none;padding:4px 8px 2px;font-size:12px;color:#8b8490}
 
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
