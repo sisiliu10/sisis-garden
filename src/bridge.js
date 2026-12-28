@@ -1131,7 +1131,7 @@
       doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
       // the room (03-room.js cleanRm): walls, floor, a colour and a place per piece
       const rm = o.rm && typeof o.rm === 'object' ? o.rm : {}, kv = (m, f) => { const r = {}; if (m && typeof m === 'object') Object.keys(m).filter(k8).slice(0, 30).forEach(k => { const v = f(m[k]); if (v) r[k] = v; }); return r; };
-      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(260, Math.round(+v))))) };
+      doc.rm = { c: kv(rm.c, v => k8(String(v)) && String(v)), s: kv(rm.s, v => k8(String(v)) && String(v)), p: kv(rm.p, p => Array.isArray(p) && p.length === 3 && p.every(v => Number.isFinite(+v)) && p.map(v => Math.max(0, Math.min(260, Math.round(+v))))) };
       if (rm.z) doc.rm.z = rm.z === 3 ? 3 : 1;   // 3 = places of the corner room (27 Dec 2026)
       ['w', 'f'].forEach(k => { if (k8(String(rm[k] || ''))) doc.rm[k] = String(rm[k]); });
       doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);

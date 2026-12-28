@@ -4,10 +4,21 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 28 Dec 2026: Garten-Tage, eine Blume als Streak
+## 28 Dec 2026: Garten-Tage, eine Blume als Streak (live, Sisi: "Yes")
 - Sisi: "Bau einen Streak ein. Sowas wie: Du warst so viele Tage im Garten. Aber in more whimsical tone".
 - Oben neben den Münzen steht eine Blume: jeder Tag gibt ein Blütenblatt, nach sieben Tagen ist sie voll, die nächste Woche hat eine andere Farbe. Beim ersten Blick am Tag klappt darunter ein kleines Papier auf ("12 garden days in a row", dazu ein verspielter Satz) und geht von selbst wieder; ein Tipp auf die Blume zeigt es noch einmal.
 - Annahmen: keine Münzen dafür; nach einer Pause beginnt die Reihe neu, alle Tage zusammen bleiben gezählt. Gezählt wird ab heute, frühere Tage sind nirgends gespeichert.
+
+## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
+- Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
+- Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".
+- Beeren, Ei, Wolle und Holz sind neu gezeichnet, so groß und fein wie das Gemüse (`tools/veg_stickers.py`); vorher waren sie gröber.
+- Annahmen: keine Namen unter den Sachen (wie bei den Samen), der Satz "Tap one to sell it." ist weg; Ausverkauftes lässt seinen Platz leer, damit beim schnellen Tippen nichts verrutscht.
+
+## 28 Dec 2026: Das Zimmer bekommt Möbel mit Charakter
+- Sisi: "Was würdest du noch verbessern an dem Cottage Room?", fünf Vorschläge, "setzt es um". Alle fünf gebaut (`03-room-shapes.js`).
+- Bett, Sofa, Schrank, Nachttisch, Stehlampe und Teppich in je sechs Formen, in allen Farben; ein Look zieht die passenden an. Das Zimmer steht auf einer Wiese unter dem Himmel der Uhrzeit. Bett in der Ecke, Mitte frei. Auf Sofa und Sitzsack sitzt man, Mochi schläft auf dem Teppich, die Ernte liegt im Regal, über dem Bett hängt ein Bild mit dem liebsten Freund.
+- Annahmen: Formen kosten nichts, wie Farben. Selbst verschobene Möbel bleiben, wo sie stehen, alles andere bekommt den neuen Platz. Liegt nichts in der Kiste, zeigt das Regal Sorten, die zum Gartenlevel passen.
 
 ## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
