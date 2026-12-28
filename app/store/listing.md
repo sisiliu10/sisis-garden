@@ -1,9 +1,9 @@
 # Sisi's Garden: App Store entry (copy and paste)
 
-Everything below goes into App Store Connect, app "Sisi's Garden", version 1.0. English (U.S.).
+Everything below goes into App Store Connect, app "Sisi's Garden", version 1.0. English (U.S.). Text updated 28 Dec 2026 (Sisi's "Yes"), goes in with 1.0.2.
 
 ## 1. App Information (left: "App Information")
-- **Subtitle:** A cosy pixel garden with friends
+- **Subtitle:** Cozy pixel garden with friends
 - **Category:** Games. Subcategories: Simulation, Casual
 - **Content Rights:** "No, it does not contain, show, or access third-party content"
 - **Age Rating:** click "Set Up Age Ratings" and answer (see 4.)
@@ -16,15 +16,17 @@ Everything below goes into App Store Connect, app "Sisi's Garden", version 1.0. 
 
   Grow a little pixel garden that keeps growing while you're away.
 
-  Sow flowers, plant vegetables and pull them up when they're ripe. Sell your harvest at the crate, fish at the pond and look after Mochi, your alpaca: feed, brush, play and put her to bed.
+  Sow flowers, grow vegetables and harvest them when they're ripe. Ride Mochi the alpaca, drive your tractor over the fields and give your garden a new style as you level up: fairy, tropical, winter and more.
 
-  Walk into the forest with its stream, giant trees and a camp of friendly cave people. Visit Café Puck, order from the menu and chat with Ida, who runs it.
+  Decorate your cottage, adopt a puppy, a cat or a hen that lays eggs, and dig ponds and paths with your shovel.
 
-  Visit your friends' gardens, water their thirsty plants, leave gifts, letters and drawings in their mailbox, and meet them live.
+  Walk into the forest with its stream, giant trees and a camp of friendly cave people. Have a coffee at Café Puck and chat with Ida, who runs it.
+
+  Visit your friends' gardens, water their plants, write them letters and drawings, play mini games together and meet them live.
 
   No ads. Just a calm little garden that is yours.
 
-- **Keywords:** garden,pixel,cozy,farm,friends,alpaca,cafe,plants,relax,cute
+- **Keywords:** cozy,farm,farming,friends,alpaca,cafe,pets,decorate,relax,cute,cottage,simulator,flowers
 - **Support URL:** https://garden.sisi-liu.de/privacy.html
 - **Marketing URL:** https://garden.sisi-liu.de
 - **Copyright:** 2026 Sisi Liu
