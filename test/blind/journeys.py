@@ -2179,6 +2179,49 @@ def friend_water(pw, chk, device):
         c.close()
 
 
+def talk(pw, chk, device):
+    import json
+    # talking in the café with answers A, B, C (Sisi, 28 Dec 2026): Otto's story, his reactions, what he remembers
+    c = Ctx(pw, device); pg = c.pg
+    T = lambda: pg.evaluate("()=>window.__talk()")
+    box, btn = pg.locator("#talP .talq p"), pg.locator("#talP .tala button")
+    def ready(ph):
+        return wait_text_fn(pg, lambda: T()["ph"] == ph and T()["done"], 7000)
+    def tap_otto():
+        pg.evaluate("()=>window.__townSpot('otto')"); pg.wait_for_timeout(700); c.point(*pg.evaluate("()=>window.__townSpot('otto')")); pg.wait_for_timeout(500)
+    def step(i):
+        """choose answer i, read the reaction, go on"""
+        a = ready("ask"); c.press(btn.nth(i)); b = ready("re"); t = T(); c.press(box); pg.wait_for_timeout(150); return (a and b, t)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_function("()=>window.__talk&&window.__townAt"); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__townAt(10.8);window.__scene('cafe')}"); pg.wait_for_timeout(1500)
+        tap_otto()
+        chk("a tap on Otto opens his talk with three answers", ready("ask") and T()["ch"] == 0 and btn.count() == 3 and all(seen(btn.nth(i)) for i in range(3)), str(T()))
+        r = btn.nth(2).bounding_box(); vp = pg.viewport_size
+        chk("everything fits on the screen", r["y"] + r["height"] <= vp["height"] and pg.locator("#talP .talb").bounding_box()["y"] > 0, str(r))
+        ok, t = step(2); chk("a cheeky answer: he is startled", ok and t["face"] == "s", str(t))
+        c.press(pg.locator("#talP .talx")); pg.wait_for_timeout(300); shut = not T()["on"]; tap_otto()
+        chk("the x closes it, the talk waits where it was", shut and T()["i"] == 1, str(T()))
+        step(1); ok, t = step(2)
+        chk("at the end an open question", ready("end") and "gave it to somebody" in T()["text"], str(T()))
+        c.press(box); pg.wait_for_timeout(300); row = T()["row"]["otto"]
+        chk("he remembers your answers", not T()["on"] and row["a"] == ["CBC"] and row["c"] == 1 and row["l"] == 0, str(row))
+        tap_otto(); chk("the same day: small talk, not the next chapter", ready("ask") and T()["ch"] == -1, str(T()))
+        step(0); chk("after it he is done", wait_text_fn(pg, lambda: not T()["on"], 3000))
+        pg.evaluate("()=>{const r=window.__talk().row.otto;window.__talkSet('otto',{d:r.d-1})}"); pg.wait_for_timeout(1200)
+        key = "data/users/%s/garden" % SISI; saved = pg.evaluate("k=>JSON.stringify(window.__store[k].data)", key)   # what the server has, for the next start
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v[%s]={path:%s,data:%s};Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (json.dumps(key), json.dumps(key), saved))
+        pg.reload(); pg.wait_for_function("()=>window.__talk&&window.__townAt"); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__townAt(10.8);window.__scene('cafe')}"); pg.wait_for_timeout(1500); tap_otto()
+        chk("the next day the story goes on, and he is still a little cross", ready("hi") and T()["ch"] == 1 and T()["face"] == "m" and "comedian" in T()["text"], str(T()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>window.__talkSet('otto',{c:3,l:6,a:['BBB','AAA','AAC']})"); tap_otto(); ready("hi"); c.press(box)
+        chk("he quotes what you answered in an earlier chapter", ready("ask") and "You owe me a coat" in T()["text"], str(T()))
+        pg.screenshot(path="/tmp/talk-%s.png" % ("phone" if c.mobile else "desk"))
+    finally:
+        c.close()
+
+
 def shift(pw, chk, device):
     # your own shift in the tree café (28 Dec 2026): the board, the counter, the guests' wishes, the pay; a friend helps
     c = Ctx(pw, device); a = c.pg
@@ -2198,6 +2241,8 @@ def shift(pw, chk, device):
         c.point(*at("board"))
         chk("a tap on the board takes a place: the shift runs, Ida has her break", wait_text_fn(a, lambda: Q()["me"] and Q()["on"], 8000), str(Q()))
         chk("a guest gets what they wish for from the counter", serve_one(a), str(Q()))
+        st = a.evaluate("()=>window.__shiftStand()")
+        chk("behind the counter no cake hides you, at any of the four tiles", st["at"] == sorted(st["at"]) and all(abs(x - k) >= 15 for x in st["at"] for k in st["cakes"]), str(st))
         n = Q()["count"]; g = next((g for g in Q()["guests"] if g["st"] == "wait"), None)
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
         if seen(b.locator("#nm")): b.fill("#nm", "André"); b.click('#wBody button[aria-label="Boy"]'); b.click("#done"); b.wait_for_timeout(700)
@@ -3048,6 +3093,8 @@ JOURNEYS = [
     ("D cafe", cafe, DESKTOP),
     ("D shift", shift, DESKTOP),
     ("P shift", shift, PHONE),
+    ("D talk", talk, DESKTOP),
+    ("P talk", talk, PHONE),
     ("P cafe", cafe, PHONE),
     ("D winter", winter, DESKTOP),
     ("P winter", winter, PHONE),
@@ -5980,6 +6027,7 @@ def jump_everywhere(pw, chk, device):
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [20, 262], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
             if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
+            if scene == "forest": pg.evaluate("()=>window.__smithAway()")   # a stick lying under the tap point takes the tap (28 Dec 2026)
             place(name, "p=>window.__placePut(...p)", a, far, close)
             pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
     finally:

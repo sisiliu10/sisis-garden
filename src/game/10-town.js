@@ -61,7 +61,7 @@ function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
   if(bqTown(st))return true;   // the bouquet in your hand (10-bouquet.js)
   if(place==='forest'&&townBerryTap(st))return true;   // berries in your bag: you bring them a handful
-  if(place==='cafe'&&townPiaTart(st))return true;   // Marta got your berries through Pia
+  if(place==='cafe'&&(townPiaTart(st)||talPia(st.R.k)||!st.walk&&talStart(st.R.k)))return true;   // Marta got your berries through Pia; Pia heard about your cheek; a talk with A, B or C (10-talk.js)
   const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
   // the first tap of a visit after you gave them something: they remember it
   if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}

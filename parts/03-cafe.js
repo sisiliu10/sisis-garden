@@ -1,4 +1,4 @@
-/*b8d0b58a5e*/
+/*5a511720c2*/
 
 
 
@@ -123,6 +123,7 @@ function cfFindsTop(t){
 if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=CF_MACH+14,y=88-Math.round(p*14);X.globalAlpha=.9*(1-p);
 [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(x+a,y+b,1,1,'#ffffff'));X.globalAlpha=1;}}
 function cafePointer(lx,ly){
+if(talOn()){talClose();return;}
 if(shfTap(lx,ly))return;
 if(cafeFindAt(lx,ly))return;
 if(cfHeldK()){

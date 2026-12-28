@@ -255,6 +255,10 @@ Names in older entries below are history.
 - **Status:** shipped 13 Dec. Vera: ship (round 1).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Shift (28 Dec): the mint tea tile (a tall green glass) reads as a jar of pickles at phone size; a cup with a tea bag tag would
+  read as tea. Sisi's art from this morning: show before/after. Impact 1, effort 1, needs Sisi.
+- Shift (28 Dec): the taken things float on a little board above your head (`shfApron`); fine, but on a phone it touches the
+  shelf above. Watch in play. Impact 1, effort 1, no.
 - Room at night (26 Dec): the stepped light by the bed comes from the nightstand, where no lamp stands (a yellow drawer); a
   small lamp on it, or the light from the ceiling lamp only. Sisi's room from this morning: show before/after. Impact 1, effort 1, needs Sisi.
 - Forest speed (27 Dec, measured): still the slowest place on a slowed phone (day and night: full-screen light maps). Next
@@ -416,6 +420,25 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (28. Dez, Session 13:13)
+- **Plan (2 lines):** full suite on main after this morning's merges first (one red: a test set-up). Then one small finished
+  step from playing: in the new shift you stood behind a cake at two of the four tiles; stand between the cakes. Risk: none in the
+  look of the café (counter, tiles, cakes stay); the stand spots move a little away from the outer tiles.
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty). Places 15-28 Dec: garden 64, café 22, arcade 16,
+  forest 15, cottage 15, visits 10, kitchen 2, island 1, desk 1, photo booth 1, treehouse 0. Votes: pets 1. Ideas 0. Sentry 7 days:
+  only the Office Crush error fixed 26 Dec.
+- **Shipped:** in a café shift you now see yourself whole at every tile: the four places behind the counter lie between the two cakes
+  (before, at the cappuccino and the croissant only your hair showed behind a cake). The red "jump everywhere" journey was a stick of
+  the smithy lying under the test's tap point: the test clears them first.
+- **Found while playing (phone + desktop, December):** the tree café, the market stand, the garden-days paper and the map look right.
+  In the shift the tea glass tile reads as a green jar (backlog). A new player's farm is still mostly empty lawn under one bed (backlog).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload before 31 Dec (tree café with shifts, market stand, garden days, fireworks on New Year's Eve).
+- **Question for Sisi (one, still open from yesterday):** two weeks of place counts: garden 64, café 22, arcade 16, forest 15,
+  cottage 15; kitchen 2, island 1, desk 1, photo booth 1; treehouse 0. (a) leave every place where it is; (b) take treehouse,
+  photo booth and focus desk out of sight like the island and the kitchen (code and data stay); (c) (b) and also the
+  thought-experiment island for good.
 
 ### Heute (27. Dez, Session 13:13)
 - **Plan (2 lines):** main was red after this morning's merges ("game center", "bench"): fix first. Then one small finished

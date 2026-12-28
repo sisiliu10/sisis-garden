@@ -1,4 +1,4 @@
-/*36b2981963*/
+/*990a9987fe*/
 
 
 
@@ -61,7 +61,7 @@ function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
 if(bqTown(st))return true;
 if(place==='forest'&&townBerryTap(st))return true;
-if(place==='cafe'&&townPiaTart(st))return true;
+if(place==='cafe'&&(townPiaTart(st)||talPia(st.R.k)||!st.walk&&talStart(st.R.k)))return true;
 const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
 
 if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}

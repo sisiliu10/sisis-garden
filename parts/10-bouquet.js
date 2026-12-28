@@ -1,4 +1,4 @@
-/*6556846dbf*/
+/*4f83cd83da*/
 
 
 
@@ -106,7 +106,8 @@ const bqOf=k=>{const m=townMem(k);return m.fd===townDayKey()?bqClean(m.fk):[];};
 
 function bqIda(){const L=bqMine();if(!L.length||visiting&&!myId||bqOf('ida').length)return false;const m=townMem('ida');m.fd=townDayKey();m.fk=L.slice();townMemSave();bqGone();
 const nm=townNm();earnCoins(BQ_PAY);try{Sfx.yay();}catch(e){}buzz('win');cfIda('Oh, flowers'+(nm?', '+nm:'')+'! They stand right here, where I can see them all day.',6000);npcEvent('ida','gift',{item:'flowers'});return true;}
-function bqCounter(){const L=bqOf('ida');if(L.length)bqMini(CF_DX-9,CT_B-34-CT_OY,L,true);}
+function bqCounter(){const L=bqOf('ida');if(L.length&&!shfOn())bqMini
+(CF_DX-9,CT_B-34-CT_OY,L,true);}
 
 window.__bq=()=>({on:!!bqM,n:bqM?bqM.L.length:0,bq:bqMine().slice(),vs:bqVase().slice(),can:visiting?0:flMine().p.filter(bqCan).length});
 window.__bqSpot=i=>{const q=flMine().p.filter(bqCan)[i||0];return q&&window.__garden(q.x,q.y-8);};

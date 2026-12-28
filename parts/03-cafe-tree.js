@@ -1,9 +1,10 @@
-/*2c1b4c13b3*/
+/*6722172c9c*/
 
 
 
 
 
+const CT_CAKES=[-48,28];
 const CT_OY=152,CT_Y0=-190,CT_Y1=600,CT_B=314;
 const CT_LAMPS=[[-68,166,190],[-38,170,182],[36,170,183],[58,164,192],[-114,170,214],[116,160,180],[-150,150,196],[152,150,200]];
 let ctBaseC=null,ctTmp=null,ctNm=null;
@@ -87,7 +88,7 @@ ctIt(86,218,()=>{R(58,215,58,4,'#c99b5c');R(58,219,58,3,'#8a5a36');});for(let i=
 function ctCounterP(){const fl=CT_B-32;X.globalAlpha=.3;R(-56,CT_B-2,92,4,'#10241a');X.globalAlpha=1;
 ctIt(-11,fl+10,()=>{R(-54,fl,86,28,'#a06c48');R(-58,fl-4,94,7,'#dfa868');R(-60,fl-3,98,5,'#dfa868');});R(-58,fl-4,94,1,'#f7d3b5');R(-54,fl+3,86,2,'#6b4430');for(let i=0;i<11;i++)R(-50+i*8,fl+5,1,23,'#8a5a36');R(-54,fl+24,86,4,'#8a5a36');
 for(let i=0;i<8;i++)R(-52+(i*37)%80,CT_B-6-(i%2)*2,5,2,i%2?'#5f9a50':'#82b05a');
-ctCake(-48,fl-3,true);ctCake(28,fl-3,false);}
+ctCake(CT_CAKES[0],fl-3,true);ctCake(CT_CAKES[1],fl-3,false);}
 function ctCrown(hw,wn){const r=rng(12),SN=['#cfd6da','#eef3f2','#fffdf7'];
 const pad=(a,y,rx,ry,P)=>{if(Math.abs(a)-rx>hw)return;if(!wn){wdPad(X,a,y,rx,ry,P||PAD_PALS.oak[0],r);return;}
 
@@ -196,7 +197,7 @@ if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);
 ctLay(B.crown,B.hw);ctOwl();CT_LAMPS.forEach(([a,y0,y])=>R(CF_DX+a,y0-CT_OY,1,y-y0,'#3b2a22'));if(nt<=.05)ctLampsDraw(nt);
 ctNight(t,nt);ctOwlEyes(t,nt);if(nt>.05)ctLampsDraw(nt);cfFindsTop(t);
 if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
-shfTop(t);drawCfSparks();dateDraw();
+shfTop(t);talMarks(t);drawCfSparks();dateDraw();
 g.restore();}
 function ctNoteBits(t,ist){bqCounter();if(!ist.out){if(ist.bake)idaTray(t);if(ist.wipe==='bar')idaCloth(ist,t);}else if(ist.away&&!shfOn())idaNote(t);}
 window.__cafeSky=()=>({hidden:true,top:-RY-1});

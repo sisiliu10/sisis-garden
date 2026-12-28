@@ -84,13 +84,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A host that calls optional hooks (`arcG.up&&arcG.up()`) breaks when a game stores a flag under a hook's name (26 Dec, Sentry:
   Office Crush's `this.up` = upright threw on every finger lift). Name state after grepping the host's hooks
   (`grep -oh "arcG\.[a-z]*"`), and the host checks `typeof ...==='function'`. A journey that collects `pageerror` catches it.
-- Round things: `cf3Oval` (03-cafe-art.js), never two `ell` calls offset by a pixel (lumpy, uneven outline). Small props:
-  `cf3Spr` letter rows, outline every piece, own material's darker step for shade. Sisi calls flat filled rectangles "not finished".
+- Round things: one oval helper per place (forest `wdPad`, café `ct*`), never two `ell` calls offset by a pixel (lumpy outline). Small props: letter rows, outline every piece, the material's darker step for shade. Sisi calls flat filled rectangles "not finished".
 - `earnCoins` outside the garden shows a centred "+n" pop that lands on speech bubbles: where someone speaks as they pay
   (camp, elves) add to `wallet()` + `saveWallet()` and bump `coinBtn` instead (21 Dec).
 - `visiting` is set in the forest and café when you came from someone else's garden (new players start in Sisi's): your own
   bag, wallet and crate never depend on it there. Test fixtures (`c.enter()`) arrive as visitors too (21 Dec).
-- Big static scenes: draw the still parts once into a canvas (and tinted night copies), only moving things per frame.
 
 ## Speed (25 Dec: the café ran at ~30 fps on a slowed phone, everything else at 60)
 - Once a week, and after anything that draws every frame: `python3 test/perf.py` (4x slowed phone; 8 for headroom), before and
@@ -148,6 +146,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Something that moves (fireworks, a burst, a hop) is judged on a strip of frames, never one still: `python3 test/frames.py`
   (26 Dec: one still of the fireworks read as dotted wreaths; the strip showed rays that open and fall). Effects drawn after the
   night (to shine) sit in front of everything: keep them off tall things (the treehouse's crown reaches into the sky).
+- Play a new feature with YOUR figure in every spot it sends you to (each tile, seat, stand), and crop your face: Sisi's
+  tree café put the shift's stand spots behind the cakes on the counter at two of four tiles (28 Dec). Things painted into a
+  once-drawn front layer (`B.front`) cover whoever stands behind them; derive stand spots from the props' constants, not by hand.
+- Random pick-ups (smithy sticks, coins) land under a journey's tap point now and then, and a tap on them walks there: a journey
+  that taps open ground clears them first (`__smithAway`, `__noGroundCoins`; 28 Dec, "jump everywhere").
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
 - A small canvas drawn 1:1 (the world map's `wmCv`): read its pixels with `getImageData`, no screenshot.
