@@ -257,8 +257,13 @@ Names in older entries below are history.
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
 - Room at night (26 Dec): the stepped light by the bed comes from the nightstand, where no lamp stands (a yellow drawer); a
   small lamp on it, or the light from the ceiling lamp only. Sisi's room from this morning: show before/after. Impact 1, effort 1, needs Sisi.
-- Catalogue on a computer (26 Dec): the Alpaca chapter shows one narrow page at 1460x890 (CLAUDE.md: computer two). Check
-  whether small chapters are meant to stand alone. Impact 1, effort 1, no.
+- Forest speed (27 Dec, measured): still the slowest place on a slowed phone (day and night: full-screen light maps). Next
+  smallest steps: the Neanderthals' figures from cached pictures per pose (`caveFig` lays every pixel each frame), and
+  `wdOutline` runs every frame at the forest's entrance although nothing covers you there. Impact 2, effort 1-2, no.
+- Outfit book on a computer (27 Dec): one page of four hats stands alone, narrower than the other books. Fill it (more hats)
+  or leave it. Impact 1, effort 1, needs Sisi (content).
+- Gardener mode (27 Dec): only a "Done" sticker, nothing says what the mode does for a first-time user. Watch whether
+  André finds it; a one-word sticker ("Gardener") beside Done would do. Impact 1, effort 1, no.
 - Likes and views of your own garden have had no place since the islands map went (26 Dec). Impact 1, effort 1, needs Sisi.
 - Fireworks (26 Dec): a soft pop now and then, and the burst lighting the lawn a moment (`nightLight`). Only if Sisi likes the
   quiet version on 31 Dec. Impact 1, effort 1, needs Sisi.
@@ -267,8 +272,6 @@ Names in older entries below are history.
   changes the café often: the cache key must include `cfTh()` and winter. Impact 2, effort 2, no.
 - Post robin (25 Dec, Sisi's pick of five): no dark ink outline, unlike every other sprite. Show her before/after with an
   outline. Impact 1, effort 1, needs Sisi.
-- `edgeTint` reads two pixels of the main canvas every 0.5 s (a GPU readback on phones): take the colours from the scene
-  instead, or read only when the scene or camera changes. Impact 1, effort 1, no.
 - Vegetable garden (Vera's walk, 11 Dec, the new lower garden): (1) crops hug the top of each plot and leave the lower half
   bare, beds read top-heavy; a growing plot should show a sprout (partly the screenshot's set-up: check in play first);
   (2) the pond in December: open blue water, pink lilies in bloom, green cattails (winter variant: ice rim, no blossoms,
@@ -416,6 +419,28 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (27. Dez, Session 13:13)
+- **Plan (2 lines):** main was red after this morning's merges ("game center", "bench"): fix first. Then one small finished
+  step: the catalogue's lone last page on a computer, plus less work per frame (forest camp, edge colour). Risk: the camp must
+  look exactly the same: checked pixel for pixel.
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty since). Places 14-27 Dec: garden 69, café 27,
+  arcade 18, forest 17, cottage 16, visits 10, island 2, kitchen 2, desk 1, photo booth 1. Votes: pets 1. Ideas 0. Sentry 7 days:
+  only the Office Crush error fixed yesterday.
+- **Shipped:** on a computer the Garden catalogue's last page (Mochi's beds) no longer stands alone as a narrow page: the meadow
+  goes on beside it and the book keeps its width. The forest's camp (tents, rack, tools, bones, logs) is drawn once instead of
+  every frame, and the game no longer reads pixels back from its picture twice a second (it stalls a phone's graphics chip):
+  a little less work on phones, the same picture. The lobby no longer reports itself more often than needed. Two journeys red on
+  main ("game center", "bench") were test set-ups that clashed with the gardener mode: fixed.
+- **Found while playing (phone + desktop, December):** all places load; this morning's gardener mode, "Kleine Welt" room with
+  its tray, forest daylight, small plants and duel show as described. Gardener mode says nothing but "Done" (backlog). On a
+  computer the Outfit book is one narrow page (backlog, content). The forest stays the slowest place on a slowed phone.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload before 31 Dec (today's gardener mode, room, forest light, small plants; fireworks on New Year's Eve).
+- **Question for Sisi (one, still open):** two weeks of place counts: garden 69, café 27, arcade 18, forest 17, cottage 16;
+  island 2, kitchen 2, desk 1, photo booth 1; treehouse 0. (a) leave every place where it is; (b) take treehouse, kitchen,
+  photo booth and focus desk out of sight like the island (code and data stay); (c) (b) and also the thought-experiment
+  island for good.
 
 ### Heute (26. Dez, Session 13:13)
 - **Plan (2 lines):** real bugs first (Sentry: Office Crush threw on every finger lift; a grey square under the room's

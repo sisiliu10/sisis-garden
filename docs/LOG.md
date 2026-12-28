@@ -4,10 +4,38 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf
+## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.
 - Annahmen: Küken Level 3, Frosch 5, Schaf 7 (dazwischen liegen die Gartenstile). Wer noch unter Level 3 ist, hat das Küken erst wieder ab Level 3.
+
+## 27 Dec 2026, Session 13:13: zwei rote Tests, Katalog am Rechner, weniger Arbeit pro Bild
+- Rückblick: Auf main waren nach den Merges vom Vormittag zwei Journeys rot. "game center": der Test legte sein Ersatz-Plugin unter `window.__gk` ab, den Namen nimmt seit heute der Gärtner-Modus für seine Test-Hooks (jetzt `__gcFake`). "bench": Ziehen ohne Halten ist seit dem Gärtner-Modus ein Wischen; der Test hält jetzt kurz. Beides Tests, kein Fehler im Spiel.
+- Katalog am Rechner: Die letzte Seite des Garden-Buchs (Mochis Betten) stand allein als schmale Seite, das Buch schrumpfte. Jetzt geht die Wiese daneben auf einer leeren Seite weiter, das Buch bleibt gleich breit. Nur draußen (Wiese, Teich); ein Buch mit einer einzigen Seite drinnen (Outfit) bleibt eine Seite, ein leerer Laden sah unfertig aus.
+- Weniger Arbeit pro Bild: Zelte, Trockengestell, Werkzeug, Knochen und Holzklötze im Lager der Neandertaler wurden jedes Bild Pixel für Pixel gezeichnet, jetzt einmal als Bildchen (Pixel für Pixel gleich, geprüft). Die Randfarbe für die Browserleiste liest nicht mehr zweimal pro Sekunde Pixel aus dem Bild zurück (bremst auf Handys die Grafik), nur noch nach einer Änderung der Ansicht und einmal pro Minute.
+- Gemessen (6x gebremst, Zeit im eigenen `frame()`): Wald vorher 22/18/17 ms, nachher 13/19/14 ms. Die Messung schwankt auf der Cloud-Maschine stark, also: etwas weniger, keine große Zahl. Der Wald bleibt der langsamste Ort (am Tag wie in der Nacht ganzflächige Lichtkarten).
+- Dabei behoben: Die Lobby meldete sich öfter als nötig, weil `if (sig === lobSent) return;` hinter einem `//`-Kommentar stand (seit dem 14. Dez offen).
+- Werkzeug: `test/perf.py` lief nicht mehr (die Seite ist seit dem 25. Dez in Teile zerlegt), jetzt mit `dist/whole.html` und einer ruhigeren Zahl `js`. `test/probe.py` macht mit `SHOT=<ordner>` auch Bilder.
+- Spieler-Signale: keine neuen Spieler seit 20. Dez. Orte 14.-27. Dez: Garten 69, Café 27, Spielhalle 18, Wald 17, Haus 16, Besuche 10, Insel 2, Küche 2, Schreibtisch 1, Fotobox 1. Stimmen: Tiere 1. Sentry 7 Tage: nur der schon behobene Office-Crush-Fehler.
+
+## 27 Dec 2026: Sonne und goldener Abend im Wald (live, Sisi: "Live")
+- Sisi: "überlege wie man wald noch bisschen nicer machen kann". Nachts hatte er Stimmung, am Tag war alles gleich hell. Jetzt liegt Schatten unter den Kronen, Lichtung, Camp und Ufer liegen in der Sonne, Strahlen fallen durch die Bäume. Morgens und abends wird es golden und geht in die Nacht über.
+- Dabei behoben: In der Dämmerung lag ein grauer Schleier über dem Wald, weil Schwarz beim Bauen auf einen Palettenton gerückt wurde.
+- Gemessen (6x gebremst): am Tag etwa 40-47 statt 25-40 ms pro Bild, nachts wie bisher etwa 55.
+- Weitere Ideen, nicht gebaut: Farne und Vögel reagieren auf dich, kleiner Wasserfall als Quelle, scheues Reh in der Dämmerung.
+- Annahme: Es scheint auch dann die Sonne, wenn es in München regnet; der Wald zeigt kein Regenwetter.
+
+## 27 Dec 2026: Gärtner-Modus, nichts mehr aus Versehen ausgraben (live)
+- André (Wünsche 10:10 und 10:19): beim Ausgraben von Bäumen kann man dahinter nichts anklicken und gräbt aus Versehen etwas aus; dafür lieber ein Gärtnermodus zum Verschieben und Löschen. Sisi: "Pls fix".
+- "+ Add" -> "Gardener": ziehen verschiebt (jetzt auch Pflanzen), antippen zeigt einen Knopf ("Dig up" oder "Store"), "Undo" für jeden Schritt, "Done" beendet.
+- Sonst hebt oder gräbt ein Tipp nichts mehr aus. Pflanzen, die kein Wasser brauchen, lassen den Tipp durch zu dem, was dahinter steht.
+- Ersetzt Sisis Direkt-Antippen vom 13. Dez. Annahmen: kurz halten und ziehen geht auch ohne Modus weiter (außer bei Pflanzen); Ausgraben gibt keine Münzen zurück, wie bisher.
+
+## 27 Dec 2026: Kleine Welt zurück, Einrichten ohne Gefriemel
+- Sisi: "Wie am Anfang", dann "überlege wie der Spieler einfacher sein zimmer individualisieren kann und es nicht so friemelig ist auf handy display"; ihre Wahl: "Ja, mit der Kleinen Welt". Das schräge Eckzimmer vom 25. Dezember ist wieder da, das Zimmer von vorn (samt `03-roomview.js`) liegt in git.
+- Neu: eine Karte unten zeigt immer das, was man antippt. Ganze Looks mit einem Tipp (fünf, dazu "Surprise" und Undo), Wand, Boden, jedes Möbel in allen Farben, freie Plätze mit Plus. Pfeile gehen zum nächsten Möbel. Das Zimmer rutscht hoch und bleibt ganz zu sehen.
+- Möbel direkt ziehen geht auch ohne Farbrolle ("direkt mit drag & drop").
+- Annahmen: Unbekanntes aus dem Laden steht erst zur Probe da, der zweite Tipp kauft. Plätze aus dem Zimmer von vorn passen hier nicht und fallen weg, Farben, Wand und Boden bleiben. Abends warmes statt blaues Licht. Am Rechner ist das Zimmer größer.
 
 ## 27 Dec 2026: Pflanzen im ganzen Garten (live)
 - André (Wunsch 00:09): "Ich will auch in den anderen Bereich Sachen pflanzen können etc. nicht nur oben". Sisi: "Pls fix".
