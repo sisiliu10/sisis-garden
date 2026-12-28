@@ -138,6 +138,13 @@ def shut(rows,one=False):   # asleep: the lower half of each eye becomes a lid, 
       if c=='E': r[i]=R[j-1][i]
     for n,i in enumerate(K): r[i]='k'; r[i+(-1 if one or n==0 else 1)]='k'
   return '\n'.join(''.join(r) for r in R)
+def lids(rows):   # closed eyes as small smiles: k.k over .k.
+  R=[list(r) for r in rows.split()]
+  P=[(i,j) for j,r in enumerate(R) for i,c in enumerate(r) if c=='E']
+  for i,j in P:
+    R[j][i]=R[j-1][i]; R[j+1][i]='k'
+    for a in(-1,1): R[j][i+a]='k'; 
+  return '\n'.join(map(''.join,R))
 W={'w':'fffdf7','c':'f6ead2','C':'d9c4a3','p':'f4a7b9','r':'e8506c','R':'d9483b','y':'ffd23f','k':'6e4632','n':INK}
 
 # ---------- puppy ----------
@@ -175,21 +182,22 @@ PU_TAIL='''.ww.
 def puppy(F):
   s=Hand(PU,'6b4430','8a5a36')
   if F==3:
-    s.put(1,11,'''.....bbbbb....
-...bbbbbbbbbb.
-..bbbbbbbbbbbb
-.bbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-sbbbbbbbbbbbbb
-.sssssssssssss''')
-    s.put(3,16,'''...bbbb
-.bbbbbb
-wwbbbbs
-.wwsss.''',line='6b4430')
-    s.put(12,17,'''wwwww
-cwwwc''')
-    s.put(8,7,shut(PU_HEAD).replace('rr','ww')).put(6,8,PU_EARL).put(20,8,PU_EARR); return s.o
+    s.put(0,11,'.ww\nwwb\n.bb')
+    s.put(2,6,'''.....bbbbbbb....
+...bbbbbbbbbbb..
+..bbbbbbbbbbbbb.
+.bbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbb
+.bbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+sbbbbbbbbbbbbbbb
+.sssssssssssssss''')
+    s.put(3,13,'..bbb.\n.bbbbb\nbbbbbb\n.wwwww')
+    s.put(12,15,'wwww\nwwww','-').put(17,15,'wwww\nwwww','-')
+    s.put(9,4,lids(PU_HEAD).replace('rr','ww')).put(7,5,PU_EARL).put(21,5,PU_EARR)
+    return s.o
   a=0 if F==0 else 1 if F==1 else -1
   s.put(1,8,PU_TAIL)
   far='''sss
@@ -231,18 +239,24 @@ bbppwwwrwwwppbb
 ....ccccccc....'''
 def cat(F,pal=None,line='6b4430',inner='8a5a36'):
   s=Hand(pal or KI,line,inner)
-  if F==3:
-    s.put(1,11,'''....bbbsbb....
-..bbbsbbsbbbbb
-.bbsbbsbbbbbbb
-.bbbsbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-bbbbbbbbbbbbbb
-.sssssssssssss''')
-    s.put(8,5,shut(KI_HEAD))
-    s.put(4,17,'''bbbsbbsbbww
-bbbsbbsbwww''',line=line); return s.o
+  if F==3:   # curled up behind its tail
+    s.put(1,6,'''......bbbbb.....
+....bbsbbsbbb...
+...bbbsbbsbbbb..
+..bbbbsbbsbbbbb.
+.bbbbbbbbbbbbbb.
+bsbbbbbbbbbbbbbb
+bbsbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbb...
+.sssssssssss....''')
+    s.put(9,4,lids(KI_HEAD))
+    s.put(2,15,'''.bbsbbsbbww
+bbbsbbsbbwww
+sbbsbbsbbww.''')
+    return s.o
   a=0 if F==0 else 1 if F==1 else -1
   s.put(1,5,'''.ww.
 wwb.
@@ -297,17 +311,29 @@ bbbKbwrrwbKbbb
 bpppwwwwwwpppb
 .bbbwwwwwwbbb.
 ..ssbwwwwbss..'''
-  if F==3:
-    s.put(0,17,'.ww\nwww\nwwc\n.c.')
-    s.put(2,14,'''....lllbbbbb....
-..lllllbbbbbbb..
-.lllbbbbbbbbbbb.
-.lbbbbbbbbbbbbbb
+  if F==3:   # a loaf: sunk down on its paws, ears a little lower
+    HD='''....lllbbb....
+..llllbbbbbb..
+.lllbbbbbbbbb.
+.lbbbbbbbbbbb.
+bbbbbbbbbbbbbb
+bbbEbbbbbbEbbb
+bbbKbwrrwbKbbb
+bpppwwwwwwpppb
+.bbbwwwwwwbbb.
+..ssbwwwwbss..'''
+    s.put(0,13,'.ww\nwww\nwwc')
+    s.put(2,11,'''..bbbbbbbbbbbb..
+.bbbbbbbbbbbbbb.
 bbbbbbbbbbbbbbbb
 bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbs
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
 .ssssssssssssss.''')
-    s.put(3,11,'..bbbb\nbbpppb\nbppppb\n.bbbb.').put(8,10,shut(HD)).put(12,20,'wwww'); return s.o
+    s.put(3,0,'..bb.\n.bbbb\n.bppb\nbbppb\nbppb.\nbppb.').put(12,0,'.bb..\nbbbb.\nbppb.\nbppbb\n.bppb\n.bppb')
+    s.put(3,5,lids(HD))
+    s.put(6,16,'.www\nwwww','cf9670').put(10,16,'www.\nwwww','cf9670')
+    return s.o
   h=F in(1,2)
   s.put(1,17-h,'.ww\nwww\nwwc\n.c.')
   s.put(4,14,'''..bbbbbbbb..
@@ -366,14 +392,19 @@ aalaaablabblbbbbss
 ....ssssssss......'''
 def hog(F):
   s=Hand(HO,'3b2a22','6b4430')
-  if F==3:
-    s.put(1,2,HO_BACK); s.put(10,10,'''...ffff..
-.fffffff.
-ffffffff.
-ffkkfffff
-fppfffffg
-.gffffgg.
-..gggg...''').put(19,13,'n\nn','-'); return s.o
+  if F==3:   # as it stands, only the feet tucked in
+    s.put(1,0,HO_BACK)
+    s.put(11,6,lids('''...ffff...
+.ffffff...
+.ffffff...
+.fffEfff..
+ffffKfffff
+fppfffffff
+.gfffffff.
+..gffggg..'''))
+    s.put(21,10,'n\nn','-').put(11,5,'eee\neee\n.e.')
+    s.put(13,14,'ggg','-')
+    return s.o
   for i,x in enumerate((5,13)): s.put(x,15-(F==i+1),'ggg\nggg','-')
   s.put(1,0,HO_BACK)
   s.put(11,5,'''...ffff...
@@ -433,12 +464,15 @@ abblbbblbbbbs.
 ..ssssssss....'''
 def minihog(F):
   s=Hand(HO,'3b2a22','6b4430')
-  if F==3:   # rolled up, the snout tucked in
-    s.put(1,2,MH_BACK); s.put(8,8,'''..fff..
-.fffff.
-fkkffff
-fppfffg
-.ggggg.''','6b4430').put(15,10,'n\nn','-'); return s.o
+  if F==3:
+    s.put(1,0,MH_BACK)
+    s.put(9,4,lids('''..fff...
+.fffff..
+.ffEff..
+fffKffff
+fppfffff
+.gfffgg.'''))
+    s.put(17,7,'n\nn','-').put(9,3,'ee\nee'); return s.o
   for i,x in enumerate((4,10)): s.put(x,11-(F==i+1),'gg\ngg','-')
   s.put(1,0,MH_BACK)
   s.put(9,4,'''..fff...
@@ -461,12 +495,20 @@ wwKwrwKww
 wppwwwppw
 .cwwwwwc.'''
   if F==3:
-    s.put(0,11,'ww\nwc'); s.put(2,9,'''..wwwwww..
-.wwwwwwww.
-wwwwwwwwww
-wwwwwwwwww
-.cccccccc.''')
-    s.put(1,7,'.www\nwppw\n.ww.').put(5,6,shut(HD)); return s.o
+    s.put(0,10,'ww\nwc')
+    s.put(1,8,'''..wwwwwww..
+.wwwwwwwww.
+wwwwwwwwwww
+wwwwcwcwwww''')
+    s.put(3,0,'www\nwpw\nwpw\nwpw').put(7,0,'www\nwpw\nwpw\nwpw')
+    s.put(2,3,shut('''..wwwww..
+.wwwwwww.
+wwwwwwwww
+wwEwwwEww
+wwKwrwKww
+wppwwwppw
+.cwwwwwc.'''))
+    return s.o
   s.put(1,13-(F>0),'ww\nwc')
   s.put(2,10,'''..wwwww..
 .wwwwwww.

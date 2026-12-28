@@ -10,6 +10,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 28 Dec 2026: Igel, Hasen und Katzen noch einmal schöner (Sisi: "Bitte schöner")
 - Igel von der Seite: spitze Schnauze, runder Rücken mit ruhigen Stacheln statt abstehender Einzelpixel. Hasen sitzen aufrecht und schauen dich an, mit Bauch, Pfoten und Puschelschwanz. Katzen haben einen runderen Kopf ohne traurigen Mund. Die kleinen Begleiter sehen aus wie die großen.
+- Sisi: "Im schlafen weird". Neue Schlafposen: der Hase sitzt eingesunken auf seinen Pfoten und bleibt klar ein Hase, der Igel zeigt sein Gesicht, Katze und Hund haben einen runden Rücken; geschlossene Augen als kleine Bögen.
 
 ## 28 Dec 2026: Die kleinen Tiere sind neu gezeichnet
 - Sisi: "also make the small animals look better", "I look at every pixel". Hund, Katze, Hase, Küken und Igel sind Pixel für Pixel von Hand gezeichnet, dazu die graue Gartenkatze und die Enten auf dem selbst gegrabenen Teich.
