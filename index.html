@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",536],["03-cottage.js",1360],["03-room-shapes.js",1920],["03-room.js",2103],["03-kitchen.js",2584],["03-arcart.js",2774],["03-arcroom.js",2788],["03-treehouse.js",2971],["03-forest-ground.js",3111],["03-forest.js",3206],["03-cafe.js",4169],["03-cafe-tree.js",5050],["03-focus.js",5253],["04-quiz.js",5504],["04-quiz-art.js",6143],["04-games.js",6236],["04-party.js",6402],["04-hang.js",6524],["04-hang-art.js",6681],["04-slf.js",6833],["04-doodles.js",6934],["04-draw.js",7044],["05-live.js",7356],["06-ui.js",7469],["07-world.js",7739],["07-worldmap.js",8055],["07-thought.js",8311],["07-thought2.js",8830],["07-voyage.js",9179],["07-group.js",9225],["08-garden.js",9400],["08-friendbook.js",10096],["08-ideas.js",10209],["09-cuelume.js",10295],["09-sound.js",12347],["10-play.js",12688],["10-love.js",13379],["10-duel.js",13477],["10-fish.js",13669],["10-leap.js",14093],["10-dogsheet.js",14208],["10-shiba.js",14210],["10-coins.js",14269],["10-catart.js",15083],["10-paths.js",15229],["10-dig.js",15455],["10-potion.js",15537],["10-chick.js",15811],["10-car.js",15892],["10-toys.js",16264],["10-zoo.js",16460],["10-whimsy.js",16800],["10-veg.js",17166],["10-field.js",18360],["10-gift.js",18486],["10-hearts.js",18532],["10-letter.js",18598],["10-mail.js",18769],["10-postbird.js",18906],["10-book-art.js",19014],["10-book.js",19081],["10-nye.js",19297],["10-travel.js",19330],["10-flora-small.js",19535],["10-bouquet.js",19609],["10-flora.js",19722],["10-lawn.js",19986],["10-alpaca.js",20134],["10-pets-art.js",20423],["10-pets.js",20437],["10-gardener.js",20597],["10-ride.js",20700],["03-barn.js",20877],["10-folk.js",21091],["10-town.js",21132],["10-shift.js",21270],["10-tales.js",21412],["10-dive.js",21538],["10-burger.js",21880],["10-house.js",23377],["10-style.js",23700],["10-safari.js",25296],["10-cave.js",25592],["10-smith.js",25843],["10-bake-art.js",25984],["10-bake.js",25986],["10-arcade.js",26141],["10-bee.js",26331],["10-bee2.js",26536],["10-rain.js",26671],["10-crush.js",26821],["10-twofold.js",27107],["10-claw.js",27410],["10-booth.js",27612],["10-coop.js",27760],["10-egg.js",28329],["10-hive.js",28441],["11-sfx.js",28703],["12-compost-chat.js",29021],["12-chatview.js",29185],["12-safety.js",29252],["12-pinboard.js",29342],["12-records.js",29421],["12-polish.js",29465],["12-likes.js",29637],["12-levels.js",29687],["12-juice.js",29823],["12-portal.js",30044],["12-where.js",30133],["12-bars.js",30197],["12-days.js",30216],["10-talk.js",30280],["12-first.js",30410],["12-push.js",30537],["12-gc.js",30570],["13-loop.js",30605]],"gl":3,"b":2890};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",536],["03-cottage.js",1360],["03-room-shapes.js",1920],["03-room.js",2103],["03-kitchen.js",2584],["03-arcart.js",2774],["03-arcroom.js",2788],["03-treehouse.js",2971],["03-forest-ground.js",3111],["03-forest.js",3206],["03-cafe.js",4169],["03-cafe-tree.js",5052],["03-focus.js",5255],["04-quiz.js",5506],["04-quiz-art.js",6145],["04-games.js",6238],["04-party.js",6404],["04-hang.js",6526],["04-hang-art.js",6683],["04-slf.js",6835],["04-doodles.js",6936],["04-draw.js",7046],["05-live.js",7358],["06-ui.js",7471],["07-world.js",7741],["07-worldmap.js",8057],["07-thought.js",8313],["07-thought2.js",8832],["07-voyage.js",9181],["07-group.js",9227],["08-garden.js",9402],["08-friendbook.js",10098],["08-ideas.js",10211],["09-cuelume.js",10297],["09-sound.js",12349],["10-play.js",12690],["10-love.js",13381],["10-duel.js",13479],["10-fish.js",13671],["10-leap.js",14095],["10-dogsheet.js",14210],["10-shiba.js",14212],["10-coins.js",14271],["10-catart.js",15085],["10-paths.js",15231],["10-dig.js",15457],["10-potion.js",15539],["10-chick.js",15813],["10-car.js",15894],["10-toys.js",16266],["10-zoo.js",16462],["10-whimsy.js",16802],["10-veg.js",17168],["10-field.js",18362],["10-gift.js",18488],["10-hearts.js",18534],["10-letter.js",18600],["10-mail.js",18771],["10-postbird.js",18908],["10-book-art.js",19016],["10-book.js",19083],["10-nye.js",19299],["10-travel.js",19332],["10-flora-small.js",19537],["10-bouquet.js",19611],["10-flora.js",19724],["10-lawn.js",19988],["10-alpaca.js",20136],["10-pets-art.js",20425],["10-pets.js",20439],["10-gardener.js",20599],["10-ride.js",20702],["03-barn.js",20879],["10-folk.js",21093],["10-town.js",21134],["10-shift.js",21272],["10-tales.js",21414],["10-dive.js",21932],["10-burger.js",22274],["10-house.js",23771],["10-style.js",24094],["10-safari.js",25690],["10-cave.js",25986],["10-smith.js",26237],["10-bake-art.js",26378],["10-bake.js",26380],["10-arcade.js",26535],["10-bee.js",26725],["10-bee2.js",26930],["10-rain.js",27065],["10-crush.js",27215],["10-twofold.js",27501],["10-claw.js",27804],["10-booth.js",28006],["10-coop.js",28154],["10-egg.js",28723],["10-hive.js",28835],["11-sfx.js",29097],["12-compost-chat.js",29415],["12-chatview.js",29579],["12-safety.js",29646],["12-pinboard.js",29736],["12-records.js",29815],["12-polish.js",29859],["12-likes.js",30031],["12-levels.js",30081],["12-juice.js",30217],["12-portal.js",30438],["12-where.js",30527],["12-bars.js",30591],["12-days.js",30610],["10-talk.js",30674],["12-first.js",30878],["12-push.js",31005],["12-gc.js",31038],["13-loop.js",31073]],"gl":3,"b":2899};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798475027',
+release: 'garden@1798475734',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798475027'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798475734'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798475027" as="script">
+<link rel="preload" href="config.js?v=1798475734" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1982,6 +1982,9 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #help .acct,#help .hblk,#help .pfoot{position:relative;z-index:1}
 #help .acct,#help .hblk{color:#f6ead2;border-color:transparent}
 #help .hblk .btn{color:#2a2430}
+#help .pwset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#help .pwset[hidden]{display:none}
+#help .pwset .inp{flex:1 1 150px;min-width:0;height:44px;box-sizing:border-box;margin:0;font-size:17px}#help .pwset .btn{height:44px;padding:0 18px;background:#ffd23f;color:#2a2430;font-size:16px}
+#help .pwsay{flex:1 0 100%;font-size:14px;line-height:20px}
 #help .pfoot .btn,#help .pfoot .btn:not(.dark):hover{background:#1f5a2e;color:#f6ead2}
 @media (min-width:560px){.wscene{height:372px}}
 @media (min-width:560px) and (max-height:860px){.wscene{height:248px}}
@@ -2386,11 +2389,11 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 
 
-#talP{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;width:min(480px,calc(100% - 20px));z-index:40;box-sizing:border-box;padding-top:135px;font-family:"Pixelify Sans",sans-serif;color:#2a2430;pointer-events:none;-webkit-user-select:none;user-select:none}
+#talP{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;width:min(480px,calc(100% - 20px));z-index:40;box-sizing:border-box;padding-top:171px;font-family:"Pixelify Sans",sans-serif;color:#2a2430;pointer-events:none;-webkit-user-select:none;user-select:none}
 #talP[hidden]{display:none}
 #talP>*{pointer-events:auto}
-.talb{position:absolute;left:6px;top:0;width:168px;height:150px;cursor:pointer}
-.taln{position:absolute;left:180px;top:103px;z-index:1;display:flex;align-items:center;gap:10px;height:38px;box-sizing:border-box;padding:0 12px 3px;background:var(--tc);border:3px solid transparent;border-image:var(--sf-small) 3 3 4 3/9px 9px 12px 9px stretch;clip-path:var(--sf-tile-clip)}
+.talb{position:absolute;left:6px;top:0;width:168px;height:186px;cursor:pointer}
+.taln{position:absolute;left:180px;top:139px;display:flex;align-items:center;gap:10px;height:38px;box-sizing:border-box;padding:0 12px 3px;background:var(--tc);border:3px solid transparent;border-image:var(--sf-small) 3 3 4 3/9px 9px 12px 9px stretch;clip-path:var(--sf-tile-clip)}
 .taln b{font-size:20px;line-height:22px;font-weight:700}
 .talh{display:flex;gap:2px}.talh canvas{display:block;width:14px!important;height:14px!important}
 .talq{position:relative;min-height:84px;box-sizing:border-box;padding:17px 44px 17px 17px;background:#fffdf7;border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);cursor:pointer}
@@ -2402,14 +2405,16 @@ body.dueling :is(#barB,.chatbar,#chatWin,#prompt){visibility:hidden}
 @keyframes talm{50%{transform:translateY(3px)}}
 .tala{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .tala button{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:4px 14px 8px 8px;text-align:left;font:500 17px/21px "Pixelify Sans",sans-serif;color:#2a2430;background:#f6ead2;box-shadow:none;border:3px solid transparent;border-image:var(--sf-small) 3 3 4 3/9px 9px 12px 9px stretch;clip-path:var(--sf-tile-clip);cursor:pointer;opacity:1;visibility:hidden}
-.tala button i{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:18px;background:var(--tc);clip-path:var(--sf-small-clip)}
+.tala button i{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:400 16px/16px Silkscreen,"Pixelify Sans",sans-serif;box-sizing:border-box;padding:0 0 2px 2px;background:var(--tc);clip-path:var(--sf-small-clip)}
 #talP.ready .tala button:not(.off),.tala button.on{visibility:visible}
 .tala button:hover:not(:disabled),.tala button:focus-visible{background:#fffdf7;outline:none}
 .tala button.on{order:-1;background:var(--tc)}.tala button.on i{background:#fffdf7}
+.tala .talo{min-height:44px;background:#fffdf7;font-size:16px}.tala .talo canvas{flex:none;width:27px!important;height:21px!important;margin:0 2px 0 1px}.tala .talo[hidden]{display:none}
 .talb.pop{animation:talpop .3s steps(4)}.talh.pop{animation:talpop .3s steps(4) 2}
 @keyframes talpop{40%{transform:translateY(-9px)}}
 .talf{position:absolute;top:44px;animation:talfly 1.1s steps(11) forwards;pointer-events:none!important}
 @keyframes talfly{from{transform:none}80%{opacity:1}to{transform:translateY(-60px);opacity:0}}
+#talP::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(20,34,34,.42);pointer-events:none}   
 body.talon #chatbar,body.talon #chatBtn,body.talon #chatWin,body.talon #barB{display:none!important}
 @media (prefers-reduced-motion:reduce){.talm,.talb.pop,.talh.pop{animation:none}}
 
@@ -2531,7 +2536,7 @@ body.talon #chatbar,body.talon #chatBtn,body.talon #chatWin,body.talon #barB{dis
 /* the game comes in parts, one per file of src/game (build.py), each kept by the browser until its content changes: after an
    update only the changed parts are downloaded (25 Dec 2026). A part starts with its own mark; the wrong mark means the
    site is being updated right now: ask again. After six tries take what is there, it is better than no garden. */
-window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01c1"],["03-cottage.js","041378106d"],["03-room-shapes.js","e53e862e02"],["03-room.js","95818f7626"],["03-kitchen.js","544150d41a"],["03-arcart.js","49e2e44620"],["03-arcroom.js","4d3f0d13ea"],["03-treehouse.js","9ea2219947"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","623a9f5cae"],["03-cafe.js","5a511720c2"],["03-cafe-tree.js","6722172c9c"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","b095b90204"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","a7a7823218"],["06-ui.js","f252a95e6a"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","469d2b8090"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","4842de0580"],["08-friendbook.js","683c9966a4"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","7141fd7b48"],["10-love.js","977bb31c7c"],["10-duel.js","95af54b0f5"],["10-fish.js","bf14769f82"],["10-leap.js","20a7c5b9e5"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","5b5358d14f"],["10-coins.js","dcd45a0a7d"],["10-catart.js","4746e03e2d"],["10-paths.js","5559f4ed9e"],["10-dig.js","36ea1c7a1a"],["10-potion.js","b4d3d2fad3"],["10-chick.js","39b19cfe31"],["10-car.js","d37f55d3b4"],["10-toys.js","f2eeae2232"],["10-zoo.js","21d8310821"],["10-whimsy.js","66c07d2a5e"],["10-veg.js","2699c62ad5"],["10-field.js","959ce98070"],["10-gift.js","1fa58906f4"],["10-hearts.js","a94d23b277"],["10-letter.js","8e456a2b62"],["10-mail.js","7896c58191"],["10-postbird.js","82b1c76fcb"],["10-book-art.js","17014ca131"],["10-book.js","6f97e7531c"],["10-nye.js","68ef01438e"],["10-travel.js","0f7370f311"],["10-flora-small.js","5ff5fe4e19"],["10-bouquet.js","4f83cd83da"],["10-flora.js","831b3f2407"],["10-lawn.js","6481604e9a"],["10-alpaca.js","400bdaf4b3"],["10-pets-art.js","a560987a15"],["10-pets.js","b489b0514e"],["10-gardener.js","e871bc7d27"],["10-ride.js","f5f49e53d2"],["03-barn.js","0e4c65d212"],["10-folk.js","f1548420bb"],["10-town.js","990a9987fe"],["10-shift.js","581388a7f8"],["10-tales.js","b113be3193"],["10-dive.js","4b73863a97"],["10-burger.js","8a963fbc98"],["10-house.js","7b275b62c0"],["10-style.js","c7d4d82597"],["10-safari.js","089eb15bf8"],["10-cave.js","34910fafce"],["10-smith.js","a08e9fd29d"],["10-bake-art.js","1d4b6d4e71"],["10-bake.js","de35aad7a2"],["10-arcade.js","5d076b39bb"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","824b6074a2"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","388391fd07"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","99548aa608"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","c14508641f"],["12-likes.js","1f795d806a"],["12-levels.js","75bcdc8982"],["12-juice.js","e19f48c21c"],["12-portal.js","8899c249d1"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-days.js","43fc9e4f00"],["10-talk.js","9a25fed428"],["12-first.js","91f6cdbefd"],["12-push.js","3eadbfd663"],["12-gc.js","cf436a552c"],["13-loop.js","4d004e39eb"]];
+window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01c1"],["03-cottage.js","041378106d"],["03-room-shapes.js","e53e862e02"],["03-room.js","95818f7626"],["03-kitchen.js","544150d41a"],["03-arcart.js","49e2e44620"],["03-arcroom.js","4d3f0d13ea"],["03-treehouse.js","9ea2219947"],["03-forest-ground.js","cace3aeed4"],["03-forest.js","623a9f5cae"],["03-cafe.js","e5bf3c63ff"],["03-cafe-tree.js","6722172c9c"],["03-focus.js","9633764fac"],["04-quiz.js","f9838bdfbe"],["04-quiz-art.js","0d691f6d28"],["04-games.js","b095b90204"],["04-party.js","fa8dc9c434"],["04-hang.js","c88197a156"],["04-hang-art.js","18041d0dfd"],["04-slf.js","7b0c0e0c4c"],["04-doodles.js","8a0324f531"],["04-draw.js","35abc4f422"],["05-live.js","a7a7823218"],["06-ui.js","f252a95e6a"],["07-world.js","c9dd1b46d3"],["07-worldmap.js","469d2b8090"],["07-thought.js","d60ec0be69"],["07-thought2.js","69a596c9a0"],["07-voyage.js","589a95fa8b"],["07-group.js","46159fcdf3"],["08-garden.js","4842de0580"],["08-friendbook.js","683c9966a4"],["08-ideas.js","7f6be608e0"],["09-cuelume.js","07419808ca"],["09-sound.js","7212f86650"],["10-play.js","7141fd7b48"],["10-love.js","977bb31c7c"],["10-duel.js","95af54b0f5"],["10-fish.js","bf14769f82"],["10-leap.js","20a7c5b9e5"],["10-dogsheet.js","14e84f6f1f"],["10-shiba.js","5b5358d14f"],["10-coins.js","dcd45a0a7d"],["10-catart.js","4746e03e2d"],["10-paths.js","5559f4ed9e"],["10-dig.js","36ea1c7a1a"],["10-potion.js","b4d3d2fad3"],["10-chick.js","39b19cfe31"],["10-car.js","d37f55d3b4"],["10-toys.js","f2eeae2232"],["10-zoo.js","21d8310821"],["10-whimsy.js","66c07d2a5e"],["10-veg.js","2699c62ad5"],["10-field.js","959ce98070"],["10-gift.js","1fa58906f4"],["10-hearts.js","a94d23b277"],["10-letter.js","8e456a2b62"],["10-mail.js","7896c58191"],["10-postbird.js","82b1c76fcb"],["10-book-art.js","17014ca131"],["10-book.js","6f97e7531c"],["10-nye.js","68ef01438e"],["10-travel.js","0f7370f311"],["10-flora-small.js","5ff5fe4e19"],["10-bouquet.js","4f83cd83da"],["10-flora.js","831b3f2407"],["10-lawn.js","6481604e9a"],["10-alpaca.js","400bdaf4b3"],["10-pets-art.js","a560987a15"],["10-pets.js","b489b0514e"],["10-gardener.js","e871bc7d27"],["10-ride.js","f5f49e53d2"],["03-barn.js","0e4c65d212"],["10-folk.js","f1548420bb"],["10-town.js","990a9987fe"],["10-shift.js","581388a7f8"],["10-tales.js","0822dfc155"],["10-dive.js","4b73863a97"],["10-burger.js","8a963fbc98"],["10-house.js","7b275b62c0"],["10-style.js","c7d4d82597"],["10-safari.js","089eb15bf8"],["10-cave.js","34910fafce"],["10-smith.js","a08e9fd29d"],["10-bake-art.js","1d4b6d4e71"],["10-bake.js","de35aad7a2"],["10-arcade.js","5d076b39bb"],["10-bee.js","3aa6abddf0"],["10-bee2.js","9e808088ce"],["10-rain.js","33b2d4cb85"],["10-crush.js","824b6074a2"],["10-twofold.js","5bc2ea700b"],["10-claw.js","048b338414"],["10-booth.js","0c782ad1fe"],["10-coop.js","7eecd3346c"],["10-egg.js","9d59d91835"],["10-hive.js","3f580a1e8c"],["11-sfx.js","388391fd07"],["12-compost-chat.js","44ad6b458a"],["12-chatview.js","99548aa608"],["12-safety.js","efaa86f43e"],["12-pinboard.js","84414de424"],["12-records.js","54e40af1b2"],["12-polish.js","c14508641f"],["12-likes.js","1f795d806a"],["12-levels.js","75bcdc8982"],["12-juice.js","e19f48c21c"],["12-portal.js","8899c249d1"],["12-where.js","ecf386f119"],["12-bars.js","291a92d8a7"],["12-days.js","43fc9e4f00"],["10-talk.js","d16b41b778"],["12-first.js","91f6cdbefd"],["12-push.js","3eadbfd663"],["12-gc.js","cf436a552c"],["13-loop.js","4d004e39eb"]];
   const get=async([f,h])=>{let old=null;
     for(let n=0;n<6;n++){
       if(n)await new Promise(r=>setTimeout(r,500*n));
@@ -2822,7 +2827,7 @@ window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01
 </div>
 
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><div class="genv" aria-hidden="true"></div><div class="gh">You’ve got mail!</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
-<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
+<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><input id="gPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" maxlength="72" hidden><button id="gBtn" class="btn dark" type="submit">Email me a code</button><a id="gPwL" href="#">Use a password</a></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
 <form id="gCode" hidden autocomplete="off"><div class="gboxes" id="gBoxes"><input id="gTok" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="The 6-digit code from the email" required><span class="gbx"></span><span class="gbx"></span><span class="gbx mid"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span></div><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><p class="gnote"><span class="gl" id="gNoteT">Check your spam folder.</span><span class="gl"><a id="gResend" href="#">Resend code</a></span></p><a id="gBack" href="#">Change email</a></form></div></div>
 <style>#gate.inv .gcard{display:none}#gInv{position:relative;box-sizing:border-box;width:267px;padding:9px;background:#fffdf7;box-shadow:0 -3px 0 #2a2430,0 3px 0 #2a2430,-3px 0 0 #2a2430,3px 0 0 #2a2430,3px 9px 0 #4f9e43;text-align:center}#gInv img{display:block;width:249px;height:222px;image-rendering:pixelated}#gInv p{margin:8px 0 6px;font:24px/40px Ink,cursive;color:#1f3fa8}#gInv .gl{display:block;white-space:nowrap}#gInv .btn{font:700 20px/24px 'Pixelify Sans',sans-serif;margin:0 0 9px;padding:9px 26px 11px;background:#4f9e43;color:#fffdf7;cursor:pointer}
@@ -2878,14 +2883,18 @@ window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01
 .gcard.code .gnote{margin-top:-4px}
 /* the sign-in buttons are one set (Sisi, 25 Dec 2026: "Continue with apple besser alignen"): field and buttons the same height, the game's
    stepped corners on every button, "or" with the same air above and below, wherever Apple stands (below on the web, on top in the app) */
-#gEmail,#gBtn,#gBtn.galt,#gAlt .galt{box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;line-height:20px}
+#gEmail,#gPw,#gBtn,#gBtn.galt,#gAlt .galt{box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;line-height:20px}
 #gBtn,#gAlt .galt{clip-path:var(--sf-small-clip);box-shadow:none}
 #gBtn.galt,#gAlt .galt:not(.gapple){border-color:transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM1 1h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM3 0h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 0h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM5 1h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E") 3 3 4 3/6px 6px 8px 6px stretch}
 #gAlt .galt:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 #gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
-.gaLogo{line-height:1}</style>
+.gaLogo{line-height:1}
+/* signing in with a password (Sisi, 28 Dec 2026): the same field as the email, one quiet link under the button */
+#gPw{font:inherit;font-family:"Pixelify Sans",sans-serif;font-size:17px;border:2px solid #2a2430;background:#ffffff;color:#2a2430;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none}
+#gPw:focus{border-color:#4b9bd6}#gPw[hidden],#gEmail[hidden]{display:none}
+#gate #gPwL{align-self:center;margin:2px 0 0;padding:4px 8px;font-size:14px;line-height:18px;color:#4a3830;text-decoration:underline}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798475027"></script>
+<script src="config.js?v=1798475734"></script>
 <script>
 
 
@@ -3071,7 +3080,7 @@ c.append(im, t, b); gate.classList.add('inv'); gate.appendChild(c);
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '28.12. 17:23';
+const BUILD = '28.12. 17:35';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -4185,7 +4194,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 28.12. 17:23';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 28.12. 17:35';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -4194,9 +4203,25 @@ out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('g
 setTimeout(() => location.reload(), 250); };
 const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
 box.appendChild(out);
+box.appendChild(passButton(info));
 box.appendChild(deleteButton());
 if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }
 if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+}
+
+
+function passButton(info) {
+const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Password';
+const f = document.createElement('form'); f.className = 'pwset'; f.hidden = true;
+const u = document.createElement('input'); u.type = 'email'; u.autocomplete = 'username'; u.value = sbUserEmail; u.hidden = true;
+const i = document.createElement('input'); i.type = 'password'; i.className = 'inp'; i.autocomplete = 'new-password'; i.maxLength = 72; i.required = true; i.placeholder = 'New password'; i.setAttribute('aria-label', 'New password');
+const s = document.createElement('button'); s.type = 'submit'; s.className = 'btn dark'; s.textContent = 'Save';
+const m = document.createElement('div'); m.className = 'pwsay'; m.setAttribute('aria-live', 'polite');
+f.append(u, i, s, m); info.appendChild(f);
+b.onclick = () => { f.hidden = !f.hidden; i.value = ''; m.textContent = 'At least 8 characters.'; if (!f.hidden) i.focus(); };
+f.onsubmit = async e => { e.preventDefault(); if (s.disabled) return; s.disabled = true; m.textContent = 'Saving\u2026'; const bad = await pwSave(i.value); s.disabled = false;
+m.textContent = bad ? bad.join(' ') : 'Password saved.'; if (bad) { try { window.__uiErr && window.__uiErr(); } catch (e) {} } else { i.value = ''; i.blur(); } };
+return b;
 }
 
 
@@ -4260,13 +4285,62 @@ gForm.addEventListener('submit', async e => {
 e.preventDefault();
 const email = gEmail.value.trim(); if (!email) return;
 try { clearTimeout(alpT); alpHop(2); } catch (e) {}
-await codeFlow(email);
+if (gMode === 'pw') await pwIn(email); else if (gMode === 'new') await pwNew(); else await codeFlow(email);
 });
+
+
+
+const gPw = $('gPw'), gPwL = $('gPwL'); let gMode = '', pwWant = false, pwSess = null;
+function gModeSet(m) {
+gMode = m; gPw.hidden = !m; gPw.required = !!m; gPw.value = ''; gEmail.hidden = m === 'new';
+gPw.autocomplete = m === 'new' ? 'new-password' : 'current-password'; gPw.placeholder = m === 'new' ? 'New password' : 'Password'; gPw.setAttribute('aria-label', gPw.placeholder);
+gBtn.textContent = m === 'new' ? 'Save password' : m ? 'Enter the garden' : 'Email me a code';
+gPwL.textContent = m === 'new' ? 'Not now' : m ? 'No password? Get a code' : 'Use a password';
+}
+const gOops = (...l) => { gSay(...l); try { window.__uiErr && window.__uiErr(); } catch (e) {} };
+gPwL.addEventListener('click', async e => {
+e.preventDefault(); if (gBtn.disabled) return;
+if (gMode === 'new') { pwDone(); return; }
+if (!gMode) { pwWant = false; gModeSet('pw'); gSay('Welcome back!', 'Email and password.'); (gEmail.value.trim() ? gPw : gEmail).focus(); return; }
+pwWant = true; gModeSet(''); const email = gEmail.value.trim();
+if (email && gEmail.checkValidity()) await codeFlow(email); else { gSay('Enter your email.', 'I\u2019ll send you a code.'); gEmail.focus(); }
+});
+async function pwIn(email) {
+gBusy(true); gSay('Checking\u2026');
+let r; try { r = await sb.auth.signInWithPassword({ email, password: gPw.value }); } catch (e) { r = { error: e }; }
+gBusy(false); const er = r.error;
+if (er) {
+if (er.status === 429 || /rate|too many/i.test(er.message || '')) gOops('Too many tries.', 'Wait a minute.');
+else if (er.status === 400 || er.code === 'invalid_credentials') { gPw.value = ''; gOops('That didn\u2019t match.', 'Try again or get a code.'); }
+else { console.warn('[garden] password', er.code || er.message); gOops('That didn\u2019t work.', 'Try again in a minute.'); }
+return;
+}
+clearPending(); if (r.data && r.data.session) { sbUserEmail = r.data.session.user.email || ''; launch(r.data.session); }
+}
+
+async function pwSave(pw) {
+if (pw.length < 8) return ['Too short.', 'At least 8 characters.'];
+let er; try { er = (await sb.auth.updateUser({ password: pw })).error; } catch (e) { er = e; }
+if (!er || er.code === 'same_password') return '';
+console.warn('[garden] set password', er.code || er.message);
+if (er.code === 'weak_password') return ['Too easy to guess.', 'Try a longer one.'];
+if (er.code === 'reauthentication_needed' || er.code === 'session_expired') return ['Sign out first.', 'Then come in with a code.'];
+return ['That didn\u2019t work.', 'Try again in a minute.'];
+}
+function pwAsk(session) {
+pwSess = session; gate.hidden = false; gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); $('gAlt').hidden = true; $('gCount').hidden = true;
+gForm.hidden = false; gEmail.value = codeEmail; gModeSet('new'); gSay('Choose a password.', 'At least 8 characters.'); setTimeout(() => { try { gPw.focus(); } catch (e) {} }, 50);
+}
+function pwDone() { const s = pwSess; pwSess = null; pwWant = false; if (s) launch(s); }
+async function pwNew() {
+gBusy(true); gSay('Saving\u2026'); const bad = await pwSave(gPw.value); gBusy(false);
+if (bad) gOops(...bad); else pwDone();
+}
 
 const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
 const PEND = 'garden-pending';
-function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now() })); } catch (e) {} }
-function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.t < 3600000 ? p.email : ''; } catch (e) { return ''; } }
+function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now(), pw: pwWant ? 1 : 0 })); } catch (e) {} }
+function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); if (!p || !p.email || Date.now() - p.t >= 3600000) return ''; pwWant = !!p.pw; return p.email; } catch (e) { return ''; } }
 function clearPending() { try { localStorage.removeItem(PEND); } catch (e) {} }
 let codeEmail = '';
 const gResend = $('gResend'); let resendT = 0;
@@ -4307,7 +4381,7 @@ else gSay('I sent a login code to', gChip(email));
 tickResend();
 gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
 }
-gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
+gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); pwWant = false; gModeSet(''); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
 
 
 const CODE_LEN = 6;
@@ -4399,7 +4473,7 @@ if (error) { const r2 = await sb.auth.verifyOtp({ email: codeEmail, token, type:
 gTokBtn.disabled = false;
 if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gSay(...(/rate|too many/i.test(error.message || '') || error.status === 429 ? ['Too many tries.', 'Wait a minute.'] : ['That code didn\u2019t work.', 'Check it or resend.'])); return; }
 clearPending();
-if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
+if (data && data.session) { sbUserEmail = data.session.user.email || ''; if (pwWant) pwAsk(data.session); else launch(data.session); }
 });
 
 
@@ -4475,7 +4549,7 @@ const ownTicket = !!handoffIn && standalone() && getTicket() === handoffIn;
 const forApp = session => !!handoffIn && !!session && !ownTicket;
 if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; if (!pwWant) launch(session); } });
 
 
 

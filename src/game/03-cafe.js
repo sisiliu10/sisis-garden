@@ -231,7 +231,7 @@ function idaRetState(){const P=idaRet.P;let len=0;for(let i=1;i<P.length;i++)len
   const d=(Date.now()/1000-idaRet.t0)*IDA_SP;if(d>=len)return null;const p=idaAlong(P,d),x=Math.round(p.x),y=Math.round(p.y);
   return {x,y,out:idaOutAt(x,y),walk:true,back:p.dy<-.5};}
 function idaState(){{const q=shfIda();if(q)return q;}
-  if(!idaP.hidden||idaBusy){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null,sit:c.sit,away:c.away};idaRet=null;}return idaHold;}
+  if(!idaP.hidden||idaBusy||tal&&tal.k==='ida'){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null,sit:c.sit,away:c.away};idaRet=null;}return idaHold;}
   if(idaHold){if(idaHold.out&&idaHold.sit===undefined&&!idaHold.away&&idaNow().a.act==='serve'){const {x,y}=idaHold;let k=0,bd=1e9;IDA_TRIPS.forEach((T,i)=>{const d=Math.hypot(T.to[0]-x,T.to[1]-y);if(d<bd){bd=d;k=i;}});   // back the way she came
     idaRet={t0:Date.now()/1000,P:[[x,y],...IDA_TRIPS[k].via.slice().reverse(),...IDA_HEAD.slice().reverse()]};idaSkip=true;}idaHold=null;}
   if(idaRet){const r=idaRetState();if(r)return r;idaRet=null;}
@@ -511,6 +511,7 @@ async function idaSend(line,hello){
 function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');   // her story: the panel takes its full shape at once, not 150 ms later under your finger
   idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.querySelector('#idaAbout').hidden=k!=='about';idaP.querySelector('#idaHowV').hidden=k!=='how';
   idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
+let idaOwnWords=false;
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
   if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}
@@ -519,6 +520,7 @@ async function openIda(pre){
   // her day decides: away, a note; busy (baking, on her way), a short line; otherwise a real conversation
   {const tk=idaTalkNow();if(tk==='none'){idaNoteSay();return;}
    if(tk==='brief'){const L=idaNow().a.say||['Back in a moment, dear!'];cfIda(L[Math.floor(townNow()/37)%L.length],4500);return;}}
+  if(!pre&&!idaOwnWords&&talStart('ida'))return;idaOwnWords=false;   /* her story with answers A, B, C comes first (10-talk.js); from there one tap to your own words */
   idaP.hidden=false;idaOpenAt=performance.now();document.body.classList.add('idaon');setPrompt(null);idaFit();
   if(pre&&!idaIn.value)idaIn.value=pre;
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}
