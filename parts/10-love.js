@@ -1,4 +1,4 @@
-/*89f10ea2d3*/
+/*977bb31c7c*/
 
 
 
@@ -8,6 +8,7 @@
 const LOVE_D={hug:2.7,kiss:2.3},LOVE_HAT=8;
 let loveNow=[];
 function loveStart(k,a,b,ax,ay,bx,by){
+if((a===null)!==(b===null))fbkMoment(peerUid(peerById(a===null?b:a)),k);
 loveNow=loveNow.filter(L=>![L.a,L.b].some(w=>w===a||w===b));
 loveNow.push({k,a,b,d:ax<=bx?1:-1,t0:performance.now(),ax,ay,bx,by,on:false,off:false});
 }
