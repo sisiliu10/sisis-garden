@@ -2079,6 +2079,9 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #help .acct,#help .hblk,#help .pfoot{position:relative;z-index:1}
 #help .acct,#help .hblk{color:#f6ead2;border-color:transparent}
 #help .hblk .btn{color:#2a2430}
+#help .pwset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#help .pwset[hidden]{display:none}
+#help .pwset .inp{flex:1 1 150px;min-width:0;height:44px;box-sizing:border-box;margin:0;font-size:17px}#help .pwset .btn{height:44px;padding:0 18px;background:#ffd23f;color:#2a2430;font-size:16px}
+#help .pwsay{flex:1 0 100%;font-size:14px;line-height:20px}
 #help .pfoot .btn,#help .pfoot .btn:not(.dark):hover{background:#1f5a2e;color:#f6ead2}
 @media (min-width:560px){.wscene{height:372px}}
 @media (min-width:560px) and (max-height:860px){.wscene{height:248px}}

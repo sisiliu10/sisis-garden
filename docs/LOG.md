@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Mit Passwort anmelden (wartet auf Sisis "live")
+- Sisi: "Man sollte sich auch mit Passwort anmelden können". Unter dem Knopf steht "Use a password": Email und Passwort. Code und Apple bleiben.
+- Noch keins oder vergessen: "No password? Get a code", nach dem Code wählt man ein Passwort und ist im Garten. Wer schon drin ist: Help, "Password".
+- Annahmen: mindestens 8 Zeichen; neue Spieler brauchen weiter einmal einen Code, so ist die Adresse sicher ihre. Privacy-Seite angepasst.
+
 ## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
