@@ -8,6 +8,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
 - Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.
 
+## 28 Dec 2026: Im Bett liegt man jetzt wirklich
+- Sisi: "Figur sieht im Bett weird aus". Bisher stand der Kopf aufrecht auf dem Kissen, mit Mütze und ohne Körper.
+- Jetzt liegt der Kopf schräg auf dem Kissen (`rmSleepHead`, jede Frisur, Mütze und Brille ab), die Decke reicht bis zum Kinn und wölbt sich über dem Körper, der leise atmet (`rmDuvet`, geht mit jeder Bettform und jedem Muster, auch zu zweit).
+
 ## 28 Dec 2026: Eine Blume gedrückt halten und umpflanzen (live, Sisi: "Ja, live")
 - André im Spiel: "Wie pflanze ich meine Blume um??". Der Gärtnermodus lag nur hinter "+ Add". Sisi zum Vorschlag: "Ja".
 - Hält man eine eigene Pflanze gut eine halbe Sekunde, geht der Gärtnermodus auf, die Pflanze ist gewählt und lässt sich gleich weiterziehen. Undo und Done wie immer. Ein Tipp gräbt weiter nichts aus, ein Wisch schaut sich nur um.
