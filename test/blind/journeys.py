@@ -2731,7 +2731,7 @@ def chick(pw, chk, device, shot=lambda *a: None):
         chk("a tap on one opens the level card, nobody is turned", wait_seen(A, A.locator(".lvlist [data-k=pchick]"), 4000) and not K(B)["me"])
         chk("the level card shows the three powers", all(A.locator(f".lvrow[aria-label='Level {l}'] [data-k={k}]").count() == 1 for l, k in ((3, "pchick"), (5, "pfrog"), (7, "psheep")))); shot(A, "levels")
         A.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
-        A.evaluate("()=>window.__vgXP(400)"); wait_text_fn(A, up, 6000); a.press(btn); A.wait_for_timeout(150)
+        A.evaluate("()=>window.__vgXP(200)"); wait_text_fn(A, up, 6000); a.press(btn); A.wait_for_timeout(150)
         chk("level 3: the chick is yours", words() == ["Chick", "Level 5", "Level 7"], str(words())); shot(A, "level 3")
         a.press(A.locator("#actMenu .mgc").first)
         chk("the friend is a chick, on both screens", wait_text_fn(A, lambda: K(B)["k"] == "c" and len(K(A)["peers"]) == 1, 5000), str([K(A), K(B)]))
@@ -3235,8 +3235,12 @@ def first_round(pw, chk, device):
         pg.evaluate("()=>window.__noGroundCoins()")
         pg.wait_for_timeout(1200)
         coins = V()["coins"]
-        # home opens on the farm (14 Dec 2026), on a computer too: the tip sits over an empty plot, in view
-        chk("at home the tip sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2 and not F()["edge"], str(F()))
+        # a brand-new gardener starts by the house, fountain and Mochi (28 Dec 2026); a tap on the tip at the edge walks down to the farm
+        chk("the first look is the house and the fountain, the tip at the edge leads down to the farm", tip("down the path") and F()["step"] == 2 and F()["edge"]
+            and pg.evaluate("()=>window.__cam()")["top"] < 200, str(F()) + str(pg.evaluate("()=>window.__cam()")))
+        c.press(pg.locator(".frtip .frt"))
+        wait_text_fn(pg, lambda: not F()["edge"], 12000); pg.wait_for_timeout(1500)
+        chk("a tap on it walks you down, nothing is sown out of sight; there it sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and not F()["edge"], str(F()))
         tb = pg.locator(".frtip").bounding_box()
         under = [k for k in ("crate",) if (lambda p: tb and tb["x"] <= p[0] <= tb["x"] + tb["width"] and tb["y"] <= p[1] <= tb["y"] + tb["height"])(spot(k))]
         chk("the sow tip leaves the crate above the bed in view", not under, str(under) + str(tb))
@@ -4175,7 +4179,7 @@ def garden_level(pw, chk, device):
         chk("the seed tray opens, no level bar in it (Sisi, 26 Dec 2026)", wait_seen(pg, pg.locator("#vegL.vgtray"), 6000) and pg.locator("#vegL .vglv").count() == 0)
         chk("peas are locked until level 2", pg.locator("#vegL button[data-k=pea]").count() == 0 and pg.locator("#vegL .locked[data-k=pea]").count() == 1)
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
-        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(115)}"); pg.wait_for_timeout(400)
+        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(25)}"); pg.wait_for_timeout(400)
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
         chk("a harvest lifts the garden to level 2", wait_text_fn(pg, lambda: L()["l"] == 2, 8000), str(L()))
         chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.classList.contains('vgsay')||!e.hidden?e.textContent:'').join('|')"), 6000))
@@ -4823,7 +4827,7 @@ def garden_style(pw, chk, device):
         chk("a tap on a locked style shows it in your garden, with its level, but it isn't yours", G() == "gscot" and sky() != before and W() == "" and pg.locator(".gslv").inner_text().strip() == "Level 2", G() + "/" + W())
         c.press(pg.locator(".gslv")); pg.wait_for_timeout(1300)
         chk("a tap on the level: your own garden is back and the rows show what every level opens", G() == "" and sky() == before and pg.locator(".lvlist .lvsty").count() == 7 and pg.locator(".lvrow:not(.got) [data-k=gscot]").count() == 1)
-        pg.evaluate("()=>{window.__vgXP(130);window.__gstyle.card()}"); pg.wait_for_timeout(400)
+        pg.evaluate("()=>{window.__vgXP(40);window.__gstyle.card()}"); pg.wait_for_timeout(400)
         chk("level 2 opens the Fairy Garden, the next one stays locked", pg.locator("#gsM [data-k=gscot].locked").count() == 0 and pg.locator("#gsM .locked").count() == 6)
         c.press(pg.locator("#gsM [data-k=gscot]")); pg.wait_for_timeout(900)
         chk("one tap wears it, no coins", W() == "gscot" and V()["coins"] == 2000, W() + " " + str(V()["coins"]))
@@ -6067,7 +6071,7 @@ def bakehouse(pw, chk, device):
         at = B()["at"]; free = lambda x, y: pg.evaluate("a=>window.__flFreeAt(...a)", [x, y])
         chk("its place is kept free of plants", not free(at[0], at[1] - 8) and not free(at[0] + 20, at[1] - 50))
         pg.evaluate("a=>window.__flAdd('toadstool',a[0],a[1]-8)", at)   # one that was sown there before the bakehouse came
-        pg.evaluate("()=>window.__vgXP(400)"); near()
+        pg.evaluate("()=>window.__vgXP(200)"); near()
         chk("from level 3 it lies on the farm", B()["on"] and B()["stage"] == 0, str(B()))
         chk("not on a plant that grows there", wait_text_fn(pg, lambda: B()["at"] != at, 6000), str(B()))
         pg.evaluate("()=>window.__flDrop(window.__flora_state().n-1)")

@@ -1,4 +1,4 @@
-/*7631eefcb7*/
+/*4842de0580*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -607,7 +607,7 @@ if(crNew&&!m.look.g){wTab='look';buildCreator();const w=document.getElementById(
 m.name=typed||m.name||'Me';crNew=false;
 const wasCreated=!!(home&&home.created);
 if(home) home.created=true;
-if(home&&!wasCreated&&!home.fr1)home.fr1=1;
+if(home&&!wasCreated&&!home.fr1){home.fr1=1;firstLook();}
 const first=!!home&&!wasCreated&&!homeHintSeen()&&!home.fr1;
 creator.classList.remove('show'); persist(); refreshLabels(); refreshChrome();
 if(first)setTimeout(showHomeHint,900);

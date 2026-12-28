@@ -10,6 +10,8 @@ function returnOutdoors(){
   if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
   focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
 }
+/* a brand-new gardener first sees the house, the fountain and Mochi (28 Dec 2026), later on home opens on the farm as always */
+function firstLook(){if(visiting||scene!=='garden')return;focusArea('garden');lastOutdoor='farm';try{localStorage.removeItem(travelKey());}catch(e){}}
 function focusArea(key){
   browseY=null;travelTouch=null;
   const [x,y]=outdoorStops[key];

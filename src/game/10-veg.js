@@ -920,7 +920,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
 let vgLast=null;
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
    at least 2). Each level opens one new seed. Kept in the veg row (x). */
-const VG_LV=[0,120,360,800,1500,2600,4000,6000,8800,12400,16800,21800,27400,33800];   /* Sisi 14 Dec 2026: Münz-Rechnung, level 10 after about 12 days; 11 to 14 since 25 Dec 2026, so a garden style comes only every second level ("sollte etwas besonderes sein") */
+const VG_LV=[0,30,150,500,1200,2600,4000,6000,8800,12400,16800,21800,27400,33800];   /* Sisi 14 Dec 2026: Münz-Rechnung, level 10 after about 12 days; 28 Dec 2026, a faster start: levels 2 to 5 come sooner (were 120, 360, 800, 1500); 11 to 14 since 25 Dec 2026, so a garden style comes only every second level ("sollte etwas besonderes sein") */
 const vgXP=()=>vgHere().x||0;
 function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
 function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}

@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Schnellerer Anfang (Sisi: "Live")
+- Sisis "ja" zum schnelleren Anfang. Level 2 kommt jetzt bei 30 Punkten (vorher 120, also rund 15 statt 60 Radieschen), Level 3 bei 150 (360), Level 4 bei 500 (800), Level 5 bei 1200 (1500). Ab Level 6 bleibt alles gleich, niemand verliert ein Level.
+- Wer neu ist, sieht zuerst Haus, Brunnen und Mochi. Ein Tipp auf den Hinweis führt den Weg hinunter zum Beet. Vorher hätte derselbe Tipp von oben aus gesät, ohne dass man es sieht.
+- Offen: ein sichtbarer Wunsch am Tag am Gartentor (dritter Punkt des Vorschlags).
+
 ## 28 Dec 2026: Blumensträuße (Sisi: "Live")
 - Sisi: "What if everything is full already?", zum Vorschlag "Ja, bauen". Kleine Blumen pflücken, zum Strauß binden, verschenken; ihr Platz auf der Wiese ist danach frei.
 - Tulpe unten, dritter Reiter "Bouquet": 3 bis 6 reife kleine Blumen antippen, "Tie". Der Strauß liegt in der Hand (Freunde sehen ihn) und geht an Freunde, Ida, die vier Bewohner oder in die neue Vase im Zimmer. Ein normaler Tipp pflückt nie etwas.
