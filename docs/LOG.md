@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026, afternoon: Marta, Pia, Leon and Ida have their own stories too
+- Sisi's pick "Live, dann die anderen": after Otto the other four talk with answers A, B, C as well. Five chapters each plus six everyday talks from the garden, four big portraits with eight faces (`10-tales.js`, `10-talk.js`).
+- Stories: Marta gets strict little notes about her buns, Pia's frog finds a crown, a robin finishes Leon's song, Ida doesn't know who Puck was.
+- Ida: a tap starts her story, "Say it in your own words" goes to her typed talk as before (which also comes by itself once she has told everything for today). The bubble stands over her too.
+- Assumptions: up to three talks a day with each of the five; Pia never gossips about herself; portal build has no own-words button.
+- Sisi, 17:20: "Ja aber überlege ob ästhetisch", so before going live: portraits redrawn (chest and shoulders instead of cut-off heads, bigger eyes with colour, no specks), the café goes darker behind whoever speaks, A B C in the readable small font.
+- Next: more chapters before the five days are over, or talks written by the AI (a new kind in `functions/agents`, Sisi deploys).
 ## 28 Dec 2026: Mit Passwort anmelden (live)
 - Sisi: "Man sollte sich auch mit Passwort anmelden können". Unter dem Knopf steht "Use a password": Email und Passwort. Code und Apple bleiben.
 - Noch keins oder vergessen: "No password? Get a code", nach dem Code wählt man ein Passwort und ist im Garten. Wer schon drin ist: Help, "Password".
