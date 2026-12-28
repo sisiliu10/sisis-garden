@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 26 Dec 2026, late evening: a smooch for the kiss
+- Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
+- A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
+
 ## 27 Dec 2026, Session 13:13: zwei rote Tests, Katalog am Rechner, weniger Arbeit pro Bild
 - Rückblick: Auf main waren nach den Merges vom Vormittag zwei Journeys rot. "game center": der Test legte sein Ersatz-Plugin unter `window.__gk` ab, den Namen nimmt seit heute der Gärtner-Modus für seine Test-Hooks (jetzt `__gcFake`). "bench": Ziehen ohne Halten ist seit dem Gärtner-Modus ein Wischen; der Test hält jetzt kurz. Beides Tests, kein Fehler im Spiel.
 - Katalog am Rechner: Die letzte Seite des Garden-Buchs (Mochis Betten) stand allein als schmale Seite, das Buch schrumpfte. Jetzt geht die Wiese daneben auf einer leeren Seite weiter, das Buch bleibt gleich breit. Nur draußen (Wiese, Teich); ein Buch mit einer einzigen Seite drinnen (Outfit) bleibt eine Seite, ein leerer Laden sah unfertig aus.
