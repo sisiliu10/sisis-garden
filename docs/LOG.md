@@ -13,6 +13,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Schlafende Tiere liegen jetzt wirklich: Katze und Hund rollen sich ein, der Hase legt die Ohren an. Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
 - Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
 
+
+## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
+- Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
+- Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
+- Annahmen: zu den Schichten dazu statt ersetzen, keine Münzen, zwei Alltagsgespräche am Tag, keine KI. Offen: die anderen Bewohner und KI-Gespräche als Nachschub.
 ## 28 Dec 2026, Session 13:13: In der Schicht sieht man sich wieder ganz
 - Rückblick: volle Suite auf main nach den Merges vom Vormittag, eine Rote: "jump everywhere" im Wald. Kein Fehler im Spiel: ein zufällig gelegter Stock der Schmiede lag unter dem Tipp-Punkt des Tests, und ein Tipp auf einen Stock läuft (richtig) zum Stock. Der Test räumt die Funde jetzt vorher weg (`__smithAway`).
 - Beim Spielen gefunden (Sisis neue Schicht im Baum-Café): bei Cappuccino und Croissant stand man genau hinter dem Schokoladen- bzw. dem weißen Kuchen auf der Theke, vom eigenen Gesicht sah man nur den Haarrand. Jetzt stehen die vier Plätze hinter der Theke zwischen den beiden Kuchen (`shfStand` aus `CT_CAKES`), man sieht sich an jeder Kachel ganz, mit Schürze. Theke, Kacheln und Kuchen sind unverändert. Neue Prüfung in "shift".

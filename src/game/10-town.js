@@ -60,7 +60,7 @@ function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.lengt
 function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
   if(place==='forest'&&townBerryTap(st))return true;   // berries in your bag: you bring them a handful
-  if(place==='cafe'&&townPiaTart(st))return true;   // Marta got your berries through Pia
+  if(place==='cafe'&&(townPiaTart(st)||talPia(st.R.k)||!st.walk&&talStart(st.R.k)))return true;   // Marta got your berries through Pia; Pia heard about your cheek; a talk with A, B or C (10-talk.js)
   const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
   // the first tap of a visit after you gave them something: they remember it
   if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}
