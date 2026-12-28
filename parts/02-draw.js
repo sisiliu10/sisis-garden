@@ -1,4 +1,4 @@
-/*03ea3c9d55*/
+/*921cde01c1*/
 
 
 let winC=null,winT=0;
@@ -248,7 +248,7 @@ const up=jumpUp(o.pk),sq=o.pk==='me'&&av.land>0?av.land/.14:0;
 if(up){if(o.shadow!==false){ctx.fillStyle='rgba(29,26,34,.22)';const w=up>16?6:8,X0=Math.round(fx)-w/2,Y0=Math.round(fy);ctx.fillRect(X0+1,Y0-1,w-2,1);ctx.fillRect(X0,Y0,w,1);ctx.fillRect(X0+1,Y0+1,w-2,1);}fy-=up;o=Object.assign({},o,{shadow:false,run:false,frame:1});}
 else if(sq){ctx.save();ctx.translate(fx,fy);ctx.scale(1+sq*.22,1-sq*.22);ctx.translate(-fx,-fy);potAvatar(ctx,fx,fy,look,o);ctx.restore();return;}}
 if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);
-if(look.chick)return chkDraw(ctx,fx,fy,o);
+if(look.chick)return chkDraw(ctx,look.chick,fx,fy,o);
 if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
 const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
 const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
@@ -661,6 +661,7 @@ if(poolIce()){drawPoolIce(t);return;}
 const PD=gsty().pond,NE=gsty().deck==='neon';
 R(x0,y0,x1-x0,y1-y0,NE?'#2f7590':PD?'#52a3b4':'#4b9bd6');R(x0,y0,x1-x0,3,NE?'#221a42':PD?'#4796a8':'#7a90c2');
 for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,NE?'#4796a8':PD?'#7fb2e8':'#7fb2e8');
+poolAlgae(poolGreen(),(x0+x1)>>1,(y0+y1)>>1,(u,v)=>Math.min(x1-x0-1-Math.abs(2*u),v+15,18-v,8)/8);
 if(PD){for(const [lx,ly] of [[x0+9,y0+9],[x1-14,y1-9],[x0+30,y1-7],[x1-9,y0+8]]){ell(lx,ly,4,2,'#4f9e43');ell(lx-1,ly-1,3,1,'#84bc52');R(lx+1,ly-1,2,1,'#52a3b4');}
 if(gsty().lotus){gsLotus(x0+30,y1-7);gsLotus(x1-9,y0+8);}
 else if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
@@ -672,7 +673,7 @@ if(gsty().deck==='stone')gsStoneEdge(POOL,gsty().id!=='gszh'&&winterOn());
 
 const b=Math.sin(t*2)>0?0:1;
 const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-if(!NE&&!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');} /*palette:off*/
+if(!NE&&!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,poolGreen()>1?'#5f9a50':'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');} /*palette:off*/
 if(NE){
 for(let i=0;i<3;i++){const a=x0+6+i*15;R(a,y0+3,6,19,'#123b54');R(a+2,y0+3,2,19,'#47bfd4');R(a-1,y0+20,8,4,'#0b2f48');R(a+1,y0+21,4,1,'#60ffff');} /*palette:off*/
 R(x0+3,y1-5,x1-x0-6,2,'#69faff'); /*palette:off*/

@@ -2512,7 +2512,7 @@ def duel(pw, chk, device, shot=lambda *a: None):
         for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
         A.wait_for_timeout(1500)
         A.evaluate("()=>window.__actMenu(innerWidth/2,innerHeight/2)"); A.wait_for_timeout(200); shot(A, "menu")
-        chk("Duel stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Duel", exact=True).is_visible())
+        chk("Rock Paper Scissors stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Rock Paper Scissors", exact=True).is_visible())
         A.mouse.click(5, 300)
         chk("Andre is there", until(A, lambda: A.evaluate("()=>window.__duelAsk()")))
         chk("he is asked", until(B, lambda: btn(B, "Play").is_visible(), 12000), str([D(A), D(B)])); B.wait_for_timeout(400); shot(A, "ask"); shot(B, "asked")
@@ -2545,8 +2545,8 @@ def duel(pw, chk, device, shot=lambda *a: None):
         a.close()
 
 
-# --- turning somebody into a chick (Sisi, 27 Dec 2026, like in Panfu) ---
-def chick(pw, chk, device):
+# --- Magic: turning somebody into a chick, frog or sheep, opened by the garden level (Sisi, 27 Dec 2026, like in Panfu) ---
+def chick(pw, chk, device, shot=lambda *a: None):
     a = Ctx(pw, device); A = a.pg
     K = lambda q: q.evaluate("()=>window.__chick()")
     try:
@@ -2555,18 +2555,37 @@ def chick(pw, chk, device):
         B.get_by_placeholder("Your name").fill("Andre"); a.press(B.get_by_role("button", name="Boy", exact=True)); a.press(B.get_by_role("button", name="Into the garden"))
         for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
         A.wait_for_timeout(1500)   # the garden first puts you on the farm
+        A.evaluate("()=>window.__vgXP(0)")
         A.evaluate("()=>window.__avAt(150,490)"); B.evaluate("()=>window.__avAt(195,490)"); A.wait_for_timeout(2000)
         tap = lambda: a.point(*A.evaluate("()=>window.__garden(195,480)"))
-        btn = A.locator("#actMenu .amc", has_text="Chick")
+        btn = A.locator("#actMenu .amc[data-k=magic]")
         up = lambda: seen(btn) or (tap(), A.wait_for_timeout(400), seen(btn))[2]   # the view may still be gliding there
-        chk("tap a friend: the card has Chick", wait_text_fn(A, up, 6000))
-        a.press(btn)
-        chk("the friend is a chick, on both screens", wait_text_fn(A, lambda: K(B)["me"] and len(K(A)["peers"]) == 1, 5000), str([K(A), K(B)]))
+        words = lambda: [t.strip() for t in A.locator("#actMenu .mgc b").all_inner_texts()]
+        chk("tap a friend: the card has Magic", wait_text_fn(A, up, 6000)); shot(A, "card")
+        a.press(btn); A.wait_for_timeout(150)
+        chk("level 1: three animals to look forward to, each with its level", words() == ["Level 3", "Level 5", "Level 7"], str(words())); shot(A, "locked")
+        a.press(A.locator("#actMenu .mgc").first)
+        chk("a tap on one opens the level card, nobody is turned", wait_seen(A, A.locator(".lvlist [data-k=pchick]"), 4000) and not K(B)["me"])
+        chk("the level card shows the three powers", all(A.locator(f".lvrow[aria-label='Level {l}'] [data-k={k}]").count() == 1 for l, k in ((3, "pchick"), (5, "pfrog"), (7, "psheep")))); shot(A, "levels")
+        A.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
+        A.evaluate("()=>window.__vgXP(400)"); wait_text_fn(A, up, 6000); a.press(btn); A.wait_for_timeout(150)
+        chk("level 3: the chick is yours", words() == ["Chick", "Level 5", "Level 7"], str(words())); shot(A, "level 3")
+        a.press(A.locator("#actMenu .mgc").first)
+        chk("the friend is a chick, on both screens", wait_text_fn(A, lambda: K(B)["k"] == "c" and len(K(A)["peers"]) == 1, 5000), str([K(A), K(B)]))
         chk("you are not", not K(A)["me"])
         chk("only for a short time", 4000 < K(B)["left"] <= 10000, str(K(B)))
         A.wait_for_timeout(600); tap()
         chk("a chick can't be turned again", wait_seen(A, A.locator("#actMenu .amc", has_text="Hug"), 4000) and not seen(btn))
         chk("ten seconds later they are themselves again", wait_text_fn(A, lambda: not K(B)["me"] and not K(A)["peers"], 14000), str([K(A), K(B)]))
+        A.evaluate("()=>window.__vgXP(4100)")
+        for i, (n, l) in enumerate((("Frog", "r"), ("Sheep", "s"))):
+            A.mouse.click(5, 300); A.wait_for_timeout(200); A.evaluate("()=>window.__avAt(150,490)"); A.wait_for_timeout(500)
+            wait_text_fn(A, up, 6000); a.press(btn); A.wait_for_timeout(150)
+            if not i: chk("level 7: all three", words() == ["Chick", "Frog", "Sheep"], str(words())); shot(A, "level 7")
+            a.press(A.locator("#actMenu .mgc", has_text=n))
+            chk("a " + n.lower() + ", on both screens", wait_text_fn(A, lambda: K(B)["k"] == l and any(p.endswith(":" + l) for p in K(A)["peers"]), 5000), str([K(A), K(B)]))
+            A.wait_for_timeout(700); shot(A, n); shot(B, n + " self")
+            if not i: wait_text_fn(A, lambda: not K(B)["me"] and not K(A)["peers"], 14000)
     finally:
         a.close()
 
@@ -5647,7 +5666,31 @@ def pool_dive_two(pw, chk, device):
         c.close()
 
 
-JOURNEYS += [("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]
+def pool_green(pw, chk, device):
+    # Sisi (28 Dec 2026): the pool turns green when nobody looks after it, the mini game cleans it
+    c = Ctx(pw, device, temp=8); pg = c.pg
+    care = lambda d=None: pg.evaluate("d=>window.__poolCare(d===null?undefined:d)", d)
+    D = lambda: pg.evaluate("()=>window.__dive()") or {}
+    def play():
+        c.point(*pg.evaluate("()=>window.__diveSpot()")); b = pg.locator("#giftCard").get_by_role("button", name="Play"); wait_text_fn(pg, lambda: b.is_visible(), 2000)
+        q = pg.evaluate("()=>window.__diveAsk()"); c.press(b); wait_text_fn(pg, lambda: D().get("ph") == "up", 5000); return q
+    try:
+        c.enter(); c.home(); pg.evaluate("()=>{window.__noGroundCoins();window.__avAt(118,330)}"); pg.wait_for_timeout(1200)
+        chk("a new pool is clean and its days start to count", care()["green"] == 0 and care()["day"] > 20000, str(care()))
+        chk("day by day it gets greener", [care(d)["green"] for d in (0, 1, 2, 3, 4, 5, 30)] == [0, 0, 1, 2, 2, 3, 3])
+        q = play(); chk("the question says that the game cleans it", q == "Clean the pool with Duck Dive?", q)
+        chk("the water in the game is green too", care()["game"] == 3)
+        for _ in range(12):
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+41}", timeout=9000, polling=8); c.point(200, 300); pg.wait_for_timeout(420)
+        chk("a round without a dive makes it a step cleaner", wait_text_fn(pg, lambda: D().get("ph") == "end", 9000) and care()["green"] == 2, str(care()))
+        c.press(pg.locator("#dvX")); pg.wait_for_timeout(300); play(); dive_play(pg, lambda: c.point(200, 300))
+        chk("a dive makes it clean", wait_text_fn(pg, lambda: D().get("ph") == "end" and D()["win"] >= 0 and care()["green"] == 0 and care()["game"] == 0, 9000), f"{D()} {care()}")
+        chk("and it is saved", wait_text_fn(pg, lambda: pg.evaluate("n=>Object.keys(window.__store).some(k=>/x\\/coins$/.test(k)&&(window.__store[k].data.pg||{}).pool===n)", care()["day"]), 5000))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P pool green", pool_green, PHONE), ("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]
 
 
 def smithy(pw, chk, device):
