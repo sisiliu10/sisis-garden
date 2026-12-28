@@ -289,7 +289,7 @@ function rmPiece(id,p,t,up){const s=rmSprite(id,p[2],id==='ward'&&!visiting&&cre
   if(id==='rec'&&typeof Lofi!=='undefined'&&Lofi.on){const [a,b]=p[2]?rmXY(p[0]+7,p[1]+9):rmXY(p[0]+9,p[1]+7);R(Math.round(a+Math.cos(t*6)*5),Math.round(b-19+Math.sin(t*6)*2),1,1,'#fffdf7');
     for(let i=0;i<2;i++){const k=(t*.5+i/2)%1;if(k>.85)continue;const nx=Math.round(a-3+i*8+Math.sin(k*6+i)*2),ny=Math.round(b-28-k*16);R(nx,ny,1,3,'#2a2430');R(nx-2,ny+2,2,2,'#2a2430');R(nx,ny,2,1,'#2a2430');}}
   if((id==='sofa'||id==='bean')&&!up)rmSitDraw(id,t);
-  if(id==='bed'&&!up){const L=bedSleepers();L.forEach((z,i)=>{const [a,b]=rmPillow(i,L.length);g.save();g.beginPath();g.rect(a-14,b-26,28,30);g.clip();drawAvatar(g,z.x,z.y,z.look,{frame:0,back:false,blink:true,t:0,shadow:false});g.restore();});}}
+  if(id==='bed'&&!up)rmSleepDraw(p,t);}
 function renderRoom(t){
   setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:z.y-6}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-14}):p.rs&&rmSeatXY(p.rs-1)?Object.assign({},p,{x:rmSeatXY(p.rs-1)[0],y:rmSeatXY(p.rs-1)[1]}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   const nt=skyState().night,D=hfDrag&&hfDrag.moved?hfDrag:null,{L}=rmLay();
