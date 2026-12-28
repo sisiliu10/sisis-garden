@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Eine Blume gedrückt halten und umpflanzen
+- André im Spiel: "Wie pflanze ich meine Blume um??". Der Gärtnermodus lag nur hinter "+ Add". Sisi zum Vorschlag: "Ja".
+- Hält man eine eigene Pflanze gut eine halbe Sekunde, geht der Gärtnermodus auf, die Pflanze ist gewählt und lässt sich gleich weiterziehen. Undo und Done wie immer. Ein Tipp gräbt weiter nichts aus, ein Wisch schaut sich nur um.
+- Annahme: etwas länger halten als bei Deko (`FL_HOLD` 550 ms), weil der Finger vor dem Wischen oft auf der Wiese ruht.
+
 ## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
 - Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
 - Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".

@@ -1,4 +1,4 @@
-/*7020f3501d*/
+/*67f26d05b1*/
 
 
 
@@ -41,14 +41,18 @@ try{cvs.setPointerCapture(e.pointerId);}catch(er){}}
 function gkTap(T){if(!arr)return;arr.sel=T&&!gkSame(T,arr.sel)?T:null;if(arr.sel){buzz('tap');try{Sfx.click();}catch(e){}
 const q=T.k==='fl'&&flMine().p[gkFl(T)];if(q)sqHit('fl'+q.x+','+q.y,.5);}}
 
-function flDragDown(e,T){const q=flMine().p[gkFl(T)];if(!q)return false;
-const d=flDrag={pid:e.pointerId,id:T.t,q,now:true,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
-d.lift=()=>dragLift(d);dragHold(d,e,0);return true;}
-cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId||!dragGo(d,e))return;const m=flMine(),q=d.q,x=q.x,y=q.y;
+const FL_HOLD=550;
+function flDragDown(e,T,now=true){const q=flMine().p[gkFl(T)];if(!q||!e.isPrimary)return false;
+const d=flDrag={pid:e.pointerId,id:T.t,q,now,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
+d.lift=()=>{if(flDrag!==d)return;if(!now){if(!flMine().p.includes(q)){flDrag=null;return;}gkStart();if(!arr){flDrag=null;return;}sqHit('fl'+q.x+','+q.y,1);}dragLift(d);};
+dragHold(d,e,FL_HOLD);return true;}
+const flHoldDown=(e,x,y)=>{const T=arrCanStart()&&gkAt(x,y);return !!T&&T.k==='fl'&&flDragDown(e,T,false);};
+cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId)return;const go=dragGo(d,e);if(go===null)flDrag=null;if(!go||!d.on)return;
+if(!d.mv&&Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return;d.mv=true;const m=flMine(),q=d.q,x=q.x,y=q.y;
 q.x=q.y=-9999;const s=flNear(m,e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];
 if(Math.hypot(q.x-(d.lx||d.x0),q.y-(d.ly||d.y0))>=10){d.lx=q.x;d.ly=q.y;try{Sfx.tick(.2);}catch(er){}}});
-function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;const q=d.q;
-if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.on){gkTap({k:'fl',t:q.t});return;}
+function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;clearTimeout(d.tm);const q=d.q;
+if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.mv){gkTap({k:'fl',t:q.t});return;}
 flSave();try{Sfx.drop();}catch(er){}buzz('drop');sqHit('fl'+q.x+','+q.y,1);for(let k=0;k<4;k++)spawn({kind:'puff',x:q.x+(Math.random()*12-6),y:q.y,vy:-5,life:.4});
 for(let r=4;blocked(av.x,av.y)&&r<40;r+=4){if(!blocked(av.x,av.y+r))av.y+=r;else if(!blocked(av.x,av.y-r))av.y-=r;}}
 cvs.addEventListener('pointerup',e=>flDragEnd(e));cvs.addEventListener('pointercancel',e=>flDragEnd(e,true));

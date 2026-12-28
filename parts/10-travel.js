@@ -1,4 +1,4 @@
-/*cc8b2fd5ed*/
+/*1587da4f9b*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -155,7 +155,7 @@ return;
 }
 
 const hx=e.clientX/S-VX,hy=e.clientY/S+camR-OY,onPet=!flung&&!arr&&petHold(e,petHit(hx,hy));
-if(!onPet&&!flung&&!pbHit(hx,hy)&&!peerAt(hx,hy)&&!decoDragDown(e,arrDecoAt(hx,hy))&&!bigDragDown(e,bigHits(hx,hy)[0])&&!vbDown(e))pthHoldDown(e);
+if(!onPet&&!flung&&!pbHit(hx,hy)&&!peerAt(hx,hy)&&!flHoldDown(e,hx,hy)&&!decoDragDown(e,arrDecoAt(hx,hy))&&!bigDragDown(e,bigHits(hx,hy)[0])&&!vbDown(e))pthHoldDown(e);
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
 {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(onPet){}else if(!flung&&vgSelOk(vi))travelTouch.vg=vi;else if(!flung&&!visiting&&!moving&&vgRipeAt(vi))travelTouch.rip=[e.clientX,e.clientY];}
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}
