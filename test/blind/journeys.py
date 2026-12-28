@@ -149,6 +149,18 @@ def sow_and_water(pw, chk, device):
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointermove", x + dx / 2, y); fire("pointermove", x + dx, y); fire("pointerup", x + dx, y); pg.wait_for_timeout(300)
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
+        # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
+        pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
+        n = F()["n"]; at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); x, y = at(150, 296)
+        fire("pointerdown", x + 20, y); fire("pointermove", x + 24, y + 5); pg.wait_for_timeout(600)
+        for k in range(1, 7): fire("pointermove", x + 24 + k * 5, y + 5 - k * 3); pg.wait_for_timeout(30)
+        last = F()["plants"][-1]; fy = at(0, last["y"])[1]
+        chk("a sprout is caught beside it too, and hangs above the finger", mode() is not None and last["x"] > 155 and y - 13 - fy > 20, "%s finger %s foot %s" % (last, y - 13, fy))
+        fire("pointerup", x + 54, y - 13); pg.wait_for_timeout(200); before = F()["plants"]
+        x, y = at(62, 309); fire("pointerdown", x, y); fire("pointermove", x + 10, y - 50); fire("pointermove", x + 12, y - 70); fire("pointerup", x + 12, y - 70); pg.wait_for_timeout(200); after = F()["plants"]
+        moved = [p for p, o in zip(after, before) if (p["x"], p["y"]) != (o["x"], o["y"])]; was = [o for p, o in zip(after, before) if (p["x"], p["y"]) != (o["x"], o["y"])]
+        chk("in a dense patch the one under the finger moves, no other", len(moved) == 1 and (was[0]["x"], was[0]["y"]) == (62, 311), "%s %s" % (was, moved))
+        c.press(c.btn("Done")); pg.evaluate("n=>{while(--n)window.__flDrop(n)}", n); pg.wait_for_timeout(300)
         c.press(pg.locator("#bAdd")); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(300)
         chk("in the gardener mode a tap only picks it", F()["n"] == 1 and seen(c.btn("Dig up")))
@@ -601,6 +613,7 @@ def window_typing(pw, chk, device):
         def down():
             pg.evaluate("()=>{window.__kb=0;document.activeElement.blur();}"); pg.wait_for_timeout(300)
         c.press(c.btn("Friends")); pg.wait_for_timeout(700)
+        w0 = pg.locator("#gardens .panel").bounding_box(); c.press(c.btn("Search")); pg.wait_for_timeout(200)
         a = up("search", pg.locator("#gFind"), "#gardens .panel")
         pg.keyboard.type("andre"); pg.wait_for_timeout(600)
         r = pg.locator("#fbPrev .fprow").first.bounding_box()
@@ -608,7 +621,7 @@ def window_typing(pw, chk, device):
         chk("search: the field doesn't move while you type", abs(pg.evaluate("()=>document.activeElement.getBoundingClientRect().top") - a["ft"]) < 1)
         down()
         w = pg.locator("#gardens .panel").bounding_box()
-        chk("keyboard gone: the window is back in the middle", abs(w["y"] + w["height"] / 2 - pg.evaluate("innerHeight/2")) < 12 and pg.locator(".kbWin").count() == 0, str(w))
+        chk("keyboard gone: the book is back where it was", abs(w["y"] - w0["y"]) < 1 and abs(w["height"] - w0["height"]) < 1 and pg.locator(".kbWin").count() == 0, str(w))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         c.press(c.btn("Help")); pg.wait_for_timeout(700)
         up("wish", pg.locator("#ideaIn"), "#help .panel"); down()
@@ -2526,11 +2539,11 @@ def friend_online(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
         c.press(c.btn("Friends")); pg.wait_for_timeout(900)
-        him = pg.locator("#glist .apol", has_text="André")
+        him = pg.locator("#glist .fkph", has_text="André")
         chk("under a friend's name: when he was last online", him.locator(".pst").inner_text() == "3 days ago", him.inner_text())
         chk("the line isn't cut off", him.evaluate("e=>e.querySelector('.pst').getBoundingClientRect().width<=e.getBoundingClientRect().width+1"))
         c.press(him); pg.wait_for_timeout(700)
-        t = pg.locator("#fbPageBox .tix", has_text=re.compile("last online", re.I))
+        t = pg.locator("#fbPageBox .fkfacts span", has_text=re.compile("last online", re.I))
         chk("his page says it too", t.count() == 1 and "3 days ago" in t.inner_text())
     finally:
         c.close()
@@ -2546,15 +2559,15 @@ def friend_leaves(pw, chk, device):
         b.evaluate("s=>window.__invite.befriend(s)", SISI); a.evaluate("()=>window.__invite.befriend('uid-andre')")
         a.bring_to_front(); a.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
         c.press(c.btn("Friends")); a.wait_for_timeout(700)
-        st = lambda: a.evaluate("()=>{const e=[...document.querySelectorAll('#glist .apol')].find(x=>x.textContent.includes('André'));const p=e&&e.querySelector('.pst');return p?p.textContent:'';}")
-        chk("he is in the game: online", wait_text_fn(a, lambda: st() == "online", 6000), st())
+        st = lambda: a.evaluate("()=>{const e=[...document.querySelectorAll('#glist .fkph')].find(x=>x.textContent.includes('André'));const p=e&&e.querySelector('.pst');return p?p.textContent:'';}")
+        chk("he is in the game: online", wait_text_fn(a, lambda: st() in ("online", "in the garden"), 6000), st())
         hide = "h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'));}"
         b.evaluate(hide, True)
         chk("he leaves the app: a second later he isn't online any more", wait_text_fn(a, lambda: st() == "just now", 1500), st())
         a.wait_for_timeout(3500)
         chk("and it stays that way while he is away", st() == "just now", st())
         b.evaluate(hide, False)
-        chk("he comes back: online again", wait_text_fn(a, lambda: st() == "online", 3000), st())
+        chk("he comes back: online again", wait_text_fn(a, lambda: st() in ("online", "in the garden"), 3000), st())
     finally:
         c.close()
 
@@ -2572,8 +2585,9 @@ def find_player(pw, chk, device):
         pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
         c.press(c.btn("Friends")); pg.wait_for_timeout(700)
         names = lambda: pg.locator("#fbPrev .fpgo b").all_inner_texts()
-        field = pg.get_by_label("Find a player")
-        chk("a search field right in the friend book", seen(field))
+        field = pg.locator("#gFind")
+        c.press(c.btn("Search")); pg.wait_for_timeout(200)
+        chk("the magnifier opens a search field right in the friend book", seen(field))
         chk("nobody unknown is listed without a search", pg.locator("#gardens").get_by_text("Focus", exact=True).count() == 0)
         c.press(field); pg.keyboard.type("nico")
         chk("a name finds everyone who has it, the exact one first", wait_text_fn(pg, lambda: names() == ["Nico", "Nicole"], 4000), str(names()))
@@ -2592,7 +2606,7 @@ def find_player(pw, chk, device):
         field.fill("zzzz")
         chk("an unknown name says so", wait_text_fn(pg, lambda: "Nobody found." in pg.locator("#fbPrev").inner_text(), 4000))
         c.press(c.btn("Clear")); pg.wait_for_timeout(300)
-        chk("clear brings the friends back", seen(pg.locator("#glist .apol", has_text="André")) and field.input_value() == "")
+        chk("clear brings the friends back", seen(pg.locator("#glist .fkph", has_text="André")) and field.input_value() == "")
     finally:
         c.close()
 
@@ -2843,15 +2857,15 @@ def ask_letter(pw, chk, device):
     try:
         def page():
             c.press(c.btn("Friends")); pg.wait_for_timeout(900)
-            c.press(pg.locator("#glist .apol", has_text="André")); pg.wait_for_timeout(700)
+            c.press(pg.locator("#glist .fkph", has_text="André")); pg.wait_for_timeout(700)
         page()
-        b = pg.locator("#fbPageBox .fbtn", has_text="Ask for a letter")
+        b = pg.locator("#fbPageBox .fkact[aria-label='Ask for a letter']")
         chk("André's page: Ask for a letter", b.count() == 1)
         c.press(b); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/nud-uid-andre']||{}).data)||null", SISI)
         chk("it is kept in her own row", row is not None and row["n"] == "Sisi" and row["at"] >= now, str(row))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(400); page()
-        d = pg.locator("#fbPageBox .fbtn", has_text="Robin sent")
+        d = pg.locator("#fbPageBox .fkact[aria-label='Robin sent']")
         chk("once a day: the button rests", d.count() == 1 and d.is_disabled())
     finally:
         c.close()
@@ -6091,3 +6105,75 @@ def bakehouse(pw, chk, device):
 
 
 JOURNEYS += [("D bakehouse", bakehouse, DESKTOP), ("P bakehouse", bakehouse, PHONE)]
+
+
+# --- the friend book: photos, a page per friend, the question of the day, the two of you, the invitation (Sisi, 28 Dec 2026: "Ja, alles") ---
+def friend_book(pw, chk, device):
+    import json
+    c = Ctx(pw, device); pg = c.pg; now = int(time.time() * 1000)
+    row = lambda k: pg.evaluate("k=>(window.__store[k]||{}).data||null", k)
+    mine, priv = "gardens/%s/x/book" % SISI, "data/users/%s/book" % SISI
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){const n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);"
+        "v['gardens/uid-andre'].data.fr=['%s'];v['gardens/uid-andre'].data.fb={flower:'tulips',pet:'kitty'};v['gardens/%s'].data.fr=['uid-andre'];"
+        "v['gardens/uid-andre/x/book']={path:'gardens/uid-andre/x/book',data:{a:{[d]:(d%%30)*10+1},l:{'%s':'funny'}}};"
+        "v['gardens/uid-andre/x/ltr-%s']={path:'gardens/uid-andre/x/ltr-%s',data:{n:'André',h:[],l:[{t:'See you at the pool',at:%d}]}};"
+        "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (SISI, SISI, SISI, SISI, SISI, now - 86400000))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        chk("a small sign on Friends until today's question is answered", wait_text_fn(pg, lambda: pg.locator("#bGardens.ask").count() == 1, 9000))
+        c.press(c.btn("Friends")); pg.wait_for_timeout(900)
+        w = pg.locator("#gardens .falb").bounding_box(); vw = pg.evaluate("[innerWidth,innerHeight]")
+        chk("the whole book is on the screen", w["x"] >= 0 and w["x"] + w["width"] <= vw[0] and w["y"] + w["height"] <= vw[1], str(w))
+        chk("André is a photo with his name", seen(pg.locator("#glist .fkph", has_text="André").locator("canvas").first))
+        c.press(pg.locator(".fkask")); pg.wait_for_timeout(500)
+        chk("his answer is in a closed envelope", pg.locator(".fkenv").count() == 1 and pg.locator(".fkgot").count() == 0)
+        c.press(pg.locator(".fktiles button").nth(1)); pg.wait_for_timeout(900)
+        chk("one tap answers, the envelope opens: the same", pg.locator(".fkgot.same").count() == 1 and pg.locator(".fkenv").count() == 0)
+        chk("saved in her own row", wait_text_fn(pg, lambda: len((row(mine) or {}).get("a", {})) == 1, 4000), str(row(mine)))
+        chk("no second answer, the sign is gone", pg.locator(".fktiles button:not(:disabled)").count() == 0 and pg.locator("#bGardens.ask").count() == 0)
+        if c.mobile: c.press(pg.locator(".fbback")); pg.wait_for_timeout(300)
+        c.press(pg.locator("#glist .fkph", has_text="André")); pg.wait_for_timeout(500)
+        chk("his page shows his flower and animal", [x.strip() for x in pg.locator(".fkpick .fkv").all_inner_texts()][:2] == ["Tulip", "Cat"])
+        c.press(pg.locator("button.fkpick")); pg.wait_for_timeout(300); c.press(pg.locator(".fktray button", has_text="sunny")); pg.wait_for_timeout(800)
+        chk("what she says he is: one tap, saved beside the answer", wait_text_fn(pg, lambda: (row(mine) or {}).get("l") == {"uid-andre": "sunny"} and len(row(mine)["a"]) == 1, 4000), str(row(mine)))
+        pg.evaluate("()=>window.__fbk.moment('uid-andre','hug')")
+        chk("a first hug is kept in her private row only", wait_text_fn(pg, lambda: "hug" in ((row(priv) or {}).get("m") or {}).get("uid-andre", {}), 5000) and "m" not in row(mine), str(row(priv)))
+        t1 = row(priv)["m"]["uid-andre"]["hug"]; pg.evaluate("()=>window.__fbk.moment('uid-andre','hug')"); pg.evaluate("()=>window.__fbk.moment('uid-stranger','hug')"); pg.wait_for_timeout(1800)
+        chk("the first time stays the first time, strangers don't count", row(priv)["m"] == {"uid-andre": {"hug": t1}}, str(row(priv)))
+        c.press(pg.locator(".fkturn")); pg.wait_for_timeout(1000)
+        tx = pg.locator("#fbPageBox").inner_text()
+        chk("Together: the letter, the hug and the same answer", all(x in tx for x in ("See you at the pool", "First hug", "Both: ")), tx)
+        c.press(pg.locator(".fkpap.ltr")); pg.wait_for_timeout(300); big = pg.locator(".fkover").count(); c.press(pg.locator(".fkover")); pg.wait_for_timeout(300)
+        chk("a letter comes closer and goes back", big == 1 and pg.locator(".fkover").count() == 0)
+        c.press(pg.locator(".fbback")); pg.wait_for_timeout(300)
+        if c.mobile: c.press(pg.locator(".fbback")); pg.wait_for_timeout(300)
+        c.press(pg.locator(".fkme")); pg.wait_for_timeout(400)
+        chk("my page: what he says about her", "funny" in pg.locator(".fksaid").inner_text())
+        c.press(pg.locator("button.fkpick").first); pg.wait_for_timeout(300); c.press(pg.locator(".fktray button", has_text="Rose")); pg.wait_for_timeout(300)
+        pg.fill("#fbPageBox input[name=motto]", "In the pond"); sv = pg.locator("#fbPageBox .fkform button"); sv.scroll_into_view_if_needed(); pg.wait_for_timeout(200); c.press(sv); pg.wait_for_timeout(300)
+        chk("flower and status are saved", wait_text_fn(pg, lambda: (row("gardens/" + SISI).get("fb") or {}) .get("flower") == "minirose" and row("gardens/" + SISI)["fb"].get("motto") == "In the pond", 6000), str(row("gardens/" + SISI).get("fb")) + pg.locator("#fbPageBox .fkerr").inner_text())
+        if c.mobile: c.press(pg.locator(".fbback")); pg.wait_for_timeout(300)
+        pg.locator(".fkmiss").scroll_into_view_if_needed(); pg.wait_for_timeout(200); c.press(pg.locator(".fkmiss")); pg.wait_for_timeout(400)
+        chk("the empty frame: the invitation", "saved you" in pg.locator(".fkcard").inner_text() and pg.locator(".fkact").count() == 2)
+        u = pg.evaluate("()=>window.__fbk.link()")
+        chk("its link carries only garden and name", re.search(r"/invite/\?g=" + SISI + "&n=Sisi$", u) is not None, u)
+    finally:
+        c.close()
+    # who follows the link and has no account sees the card first; a name full of code stays text
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "invite/?u=out&g=" + SISI + "&n=Sisi%3Cimg%20src%3Dx%3E"); pg.wait_for_timeout(2500)
+        t = pg.locator("#gInv p").inner_text()
+        chk("the invitation comes before the login", "saved you" in t and t.startswith("Sisi") and not seen(pg.locator("#gEmail")), t)
+        chk("the link's name is only text", pg.locator("#gInv p img").count() == 0 and "<" not in t, t)
+        c.press(pg.get_by_role("button", name="Come in")); pg.wait_for_timeout(300)
+        chk("one tap further: the login", seen(pg.locator("#gEmail")) and pg.locator("#gInv").count() == 0)
+        chk("and the invite is remembered", pg.evaluate("()=>localStorage.getItem('garden-invite')") == SISI)
+        pg.goto(BASE + "?u=out"); pg.evaluate("()=>localStorage.clear()"); pg.goto(BASE + "?u=out"); pg.wait_for_timeout(2000)
+        chk("without an invite only the login", seen(pg.locator("#gEmail")) and pg.locator("#gInv").count() == 0)
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D friend book", friend_book, DESKTOP), ("P friend book", friend_book, PHONE)]

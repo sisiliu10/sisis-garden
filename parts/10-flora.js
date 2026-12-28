@@ -1,4 +1,4 @@
-/*bc613b124a*/
+/*831b3f2407*/
 
 
 
@@ -131,7 +131,7 @@ if(f.small&&mine)flPutStart(k,[x+13,y]);});}
 function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go?0:2+(Math.sin(t*5)>0?1:0);
 return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;
 g.save();g.translate(0,-up);drawPlant(flPutObj(d),t);g.restore();}}];}
-window.__flAdd=(k,x,y)=>{flMine().p.push({k,x,y,t:flNow(),b:0,w:0});flSave();};
+window.__flAdd=(k,x,y)=>{flMine().p.push({k,x,y,t:flNow()-flMine().p.length,b:0,w:0});flSave();};
 window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
 window.__flPut=()=>flPut&&{k:flPut.k,x:flPut.x,y:flPut.y,go:!!flPut.go};
 const flGap=()=>!visiting&&toolLv('can')>=3?FL_WATER_GAP/2:FL_WATER_GAP;
@@ -152,11 +152,17 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 
-function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90||bqHid(q))return;
+function floraItems(t){const own=!visiting,held=flDrag&&flDrag.on&&flDrag.q;return flPutItems(t).concat(flHere().p.map((q,i)=>{if(q===held)return {y:q.y,d:()=>{g.save();g.translate(0,-2-(Math.sin(t*5)>0?1:0));drawPlant(flPutObj(q),t);g.restore();}};
+const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90||bqHid(q))return;
 if(bqM&&bqCan(q)&&(t*1.6+i*.37)%1<.3)o.pos={x:q.x,y:q.y-1};
 sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
 if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}
 function floraAt(x,y,ok){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if((!ok||ok(q))&&Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}
+
+
+const FL_REACH=20;
+function floraGrab(x,y,far){let hit=-1,best=far?FL_REACH/S:0;flHere().p.forEach((q,i)=>{const w=flSmall(q.k)?5:8,d=Math.hypot(Math.max(0,Math.abs(x-q.x)-w),Math.max(0,q.y-plantTop(flObj(q,i))-y,y-q.y-1));
+if(d<best||d===best&&(hit<0||q.y>=flHere().p[hit].y)){best=d;hit=i;}});return hit;}
 
 const flWants=q=>flProg(q)<1&&(visiting?fwCan(q):flNow()-q.w>=flGap());
 const floraTapAt=(x,y)=>floraAt(x,y,flWants);
