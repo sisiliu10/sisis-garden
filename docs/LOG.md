@@ -9,6 +9,18 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Jetzt meldet es sich beim Verstecken sofort ab und beim Zurückkommen wieder an (`signOff`), die Leitung bleibt offen. Das offene Freundebuch zeigt den Wechsel gleich.
 - Annahmen: gilt auch für einen anderen Tab am Computer. Vier gewinnt wartet 20 s auf den anderen, damit ein kurzer Blick in eine andere App das Spiel nicht beendet.
 
+## 28 Dec 2026: Vor dem Entenspiel wird gefragt
+- Sisi: "Bei duck dive bitte vorher so eine frage, ob man das Mini Game spielen möchte. Und nur wenn man auf die Ente klickt. Soll reinspringen etc nicht beeinträchtigt im spielfluss".
+- Ein Tipp auf die Ente zeigt unter dem Pool "Wanna play?" (Sisis Worte, immer gleich, ob grün oder nicht) mit einem Knopf, erst der startet das Spiel. Ein Tipp daneben schließt die Frage, und man springt oder läuft wie sonst.
+- Nur noch die Ente selbst zählt; vorher war rund ein Drittel vom Wasser die Spielfläche. Die Blase beim Danebenstehen ist weg.
+- Sisi: "Der Pool soll grün werden wenn man ihn nicht oft genug pflegt. Pflegen durch das Mini Game pls". Nach zwei Tagen wachsen Algen vom Rand her, nach drei ist er halb grün, nach fünf ganz. Ein Sprung der Ente macht ihn sauber, eine Runde ohne Sprung eine Stufe besser. Das Wasser im Spiel ist genauso grün und wird mit dem Platscher blau.
+- Annahmen: zwei, drei, fünf Tage; heute fangen alle sauber an; gilt in jedem Stil, unter Eis sieht man nichts; Freunde sehen das Grün, sauber wird der Pool nur, wenn der Besitzer mitspielt. Man kann immer baden.
+- Annahme: Spielt ein Freund schon, zeigt die Blase über der Ente das weiter an, die Frage nennt dann den Namen.
+
+## 28 Dec 2026: opened letters look opened (live, Sisi: "Ya")
+- Sisi: "Besserer überblick welche Briefe ich schon geöffnet habe bitte" (all of André's envelopes looked the same). New letters lie on top, coloured, with the red heart; opened ones below them, cream with brown ink and the day they came. With nothing new, the top envelope stands open with its sheet peeking out.
+- Assumed: new before opened is better than purely by time. Friends' letters are pink or mint, cream now always means opened.
+
 ## 28 Dec 2026: Garten-Tage, eine Blume als Streak (live, Sisi: "Yes")
 - Sisi: "Bau einen Streak ein. Sowas wie: Du warst so viele Tage im Garten. Aber in more whimsical tone".
 - Oben neben den Münzen steht eine Blume: jeder Tag gibt ein Blütenblatt, nach sieben Tagen ist sie voll, die nächste Woche hat eine andere Farbe. Beim ersten Blick am Tag klappt darunter ein kleines Papier auf ("12 garden days in a row", dazu ein verspielter Satz) und geht von selbst wieder; ein Tipp auf die Blume zeigt es noch einmal.

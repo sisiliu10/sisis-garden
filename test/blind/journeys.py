@@ -2314,7 +2314,9 @@ def friend_letter(pw, chk, device):
         chk("the answer is in her row, the heart stays", row["l"][-1]["t"] == "Yes, at six!" and len(row["h"]) == 1, str(row)[:200])
         c.press(pg.locator("#mailM .mx")); pg.wait_for_timeout(400)
         chk("× leads back into the mailbox", seen(pg.locator("#mailM .mltl")))
-        open_letter(c, pg.locator("#mailM .mlt", has_text="André").nth(1)); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
+        order = pg.evaluate("()=>[...document.querySelectorAll('#mailM .mlt')].map(b=>b.classList.contains('new'))")
+        chk("new letters lie on top, the opened one below with its day", order == sorted(order, reverse=True) and False in order and "Today" in pg.locator("#mailM .mlt.read", has_text="André").first.inner_text(), str(order))
+        open_letter(c, pg.locator("#mailM .mlt.new", has_text="André").first); wait_seen(pg, pg.locator("#mailM .mlv"), 6000)
         chk("a voucher sent before still opens, with its Yes!", "Sunday?" in pg.locator("#mailM .ltrcp").inner_text() and seen(pg.locator("#mailM .ltrstk[aria-label='Yes!']")))
         zk = "gardens/%s/x/zoo" % SISI
         zrow = lambda: pg.evaluate("(k)=>((window.__store[k]||{}).data)||null", zk)
@@ -5642,7 +5644,10 @@ def pool_dive(pw, chk, device):
         c.enter(); c.home(); pg.evaluate("()=>{window.__noGroundCoins();window.__avAt(118,330)}"); pg.wait_for_timeout(1200)
         n0 = coins()
         c.point(*pg.evaluate("()=>window.__diveSpot()"))
-        chk("a tap on the pool's duck opens the window", wait_text_fn(pg, lambda: ph() == "up", 5000) and pg.locator("#dvM").is_visible(), str(D()))
+        play = lambda p: p.locator("#giftCard").get_by_role("button", name="Play")
+        chk("a tap on the pool's duck asks first", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__diveAsk()") == "Wanna play?", 3000) and D() is None)
+        c.press(play(pg))
+        chk("and Play opens the window", wait_text_fn(pg, lambda: ph() == "up", 5000) and pg.locator("#dvM").is_visible(), str(D()))
         box = pg.locator("#dvCv").bounding_box(); vw = pg.evaluate("()=>[innerWidth,innerHeight]")
         chk("it fills the whole screen", box["x"] <= 0 and box["y"] <= 0 and box["width"] >= vw[0] and box["height"] >= vw[1], str(box))
         chk("twelve arrows are there", pg.get_by_label("12 arrows left").is_visible())
@@ -5667,12 +5672,20 @@ def pool_dive(pw, chk, device):
         sc = pg.evaluate("()=>(__garden(10,0)[0]-__garden(0,0)[0])/10")
         def opens(dx=0, dy=0):
             q = pg.evaluate("()=>window.__diveSpot()"); c.point(q[0] + dx * sc, q[1] + dy * sc)
-            ok = wait_text_fn(pg, lambda: ph() == "up", 2500)
+            if not wait_text_fn(pg, lambda: play(pg).is_visible(), 1500): return False
+            c.press(play(pg)); ok = wait_text_fn(pg, lambda: ph() == "up", 2500)
             if ok: c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
             return ok
-        chk("a tap on the bubble above the duck opens it too", opens(3, -13))
-        pg.evaluate("()=>window.__avAt(60,230)"); pg.wait_for_timeout(1200)
-        chk("and the duck from far away, without a bubble", opens())
+        # Sisi (28 Dec 2026): only the duck itself, jumping in must not be disturbed
+        for dx, dy in ((3, -13), (15, 0), (22, -10)):
+            pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
+            pg.evaluate("()=>window.__diveSpot()"); chk(f"a tap in the water beside the duck asks nothing {dx},{dy}", not opens(dx, dy) and D() is None)
+        pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
+        c.point(*pg.evaluate("()=>window.__diveSpot()")); wait_text_fn(pg, lambda: play(pg).is_visible(), 2000)
+        q = pg.evaluate("()=>window.__diveSpot()"); c.point(q[0] + 20 * sc, q[1] - 8 * sc)
+        chk("a tap beside closes the question and you jump into the pool", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__pool().swim"), 6000) and not play(pg).is_visible() and D() is None, str(pg.evaluate("()=>window.__pool()")))
+        pg.evaluate("()=>{window.__poolPut(60,270);window.__avAt(60,270)}"); pg.wait_for_timeout(1200)
+        chk("and the duck from far away", opens())
         q = pg.evaluate("()=>window.__big.screen('pool')"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300)
         pg.mouse.move(q[0] - 60 * sc, q[1], steps=5); pg.mouse.move(q[0] - 126 * sc, q[1], steps=5); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("and with the pool on the other side of the garden", pg.evaluate("()=>window.__big.at('pool')[0]") < -100 and opens())
@@ -5690,9 +5703,11 @@ def pool_dive_two(pw, chk, device):
             b.get_by_placeholder("Your name").fill("André"); b.get_by_role("button", name="Boy").click(); b.get_by_role("button", name="Into the garden").click()
             b.wait_for_timeout(800); b.evaluate("s=>{window.__firstSet&&window.__firstSet(9)}", SISI)
         a.bring_to_front(); a.evaluate("()=>window.__avAt(118,330)"); a.wait_for_timeout(1000)
-        a.mouse.click(*a.evaluate("()=>window.__diveSpot()")); wait_text_fn(a, lambda: D(a).get("ph") == "up", 5000)
+        a.mouse.click(*a.evaluate("()=>window.__diveSpot()")); a.locator("#giftCard").get_by_role("button", name="Play").click(); wait_text_fn(a, lambda: D(a).get("ph") == "up", 5000)
         b.bring_to_front(); b.evaluate("()=>window.__avAt(100,340)"); b.wait_for_timeout(1500)
-        b.mouse.click(*b.evaluate("()=>window.__diveSpot()"))
+        b.mouse.click(*b.evaluate("()=>window.__diveSpot()")); b.wait_for_timeout(400)
+        chk("the question says who is playing", b.evaluate("()=>window.__diveAsk()").startswith("Wanna play with "), b.evaluate("()=>window.__diveAsk()"))
+        b.locator("#giftCard").get_by_role("button", name="Play").click()
         chk("the friend taps the duck too and they play together", wait_text_fn(b, lambda: not D(b).get("own", True) and D(b).get("mate") and D(a).get("mate"), 12000), f"{D(a)} {D(b)}")
         chk("only one of the two may throw", D(a).get("mine") != D(b).get("mine"), f"{D(a)} {D(b)}")
         used = {"a": 0, "b": 0}
@@ -5715,7 +5730,31 @@ def pool_dive_two(pw, chk, device):
         c.close()
 
 
-JOURNEYS += [("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]
+def pool_green(pw, chk, device):
+    # Sisi (28 Dec 2026): the pool turns green when nobody looks after it, the mini game cleans it
+    c = Ctx(pw, device, temp=8); pg = c.pg
+    care = lambda d=None: pg.evaluate("d=>window.__poolCare(d===null?undefined:d)", d)
+    D = lambda: pg.evaluate("()=>window.__dive()") or {}
+    def play():
+        c.point(*pg.evaluate("()=>window.__diveSpot()")); b = pg.locator("#giftCard").get_by_role("button", name="Play"); wait_text_fn(pg, lambda: b.is_visible(), 2000)
+        q = pg.evaluate("()=>window.__diveAsk()"); c.press(b); wait_text_fn(pg, lambda: D().get("ph") == "up", 5000); return q
+    try:
+        c.enter(); c.home(); pg.evaluate("()=>{window.__noGroundCoins();window.__avAt(118,330)}"); pg.wait_for_timeout(1200)
+        chk("a new pool is clean and its days start to count", care()["green"] == 0 and care()["day"] > 20000, str(care()))
+        chk("day by day it gets greener", [care(d)["green"] for d in (0, 1, 2, 3, 4, 5, 30)] == [0, 0, 1, 2, 2, 3, 3])
+        q = play(); chk("the question is the same, green or not", q == "Wanna play?", q)
+        chk("the water in the game is green too", care()["game"] == 3)
+        for _ in range(12):
+            pg.wait_for_function("()=>{const d=__dive();return !d||d.ph!=='up'||!d.busy&&d.mark>d.dh+41}", timeout=9000, polling=8); c.point(200, 300); pg.wait_for_timeout(420)
+        chk("a round without a dive makes it a step cleaner", wait_text_fn(pg, lambda: D().get("ph") == "end", 9000) and care()["green"] == 2, str(care()))
+        c.press(pg.locator("#dvX")); pg.wait_for_timeout(300); play(); dive_play(pg, lambda: c.point(200, 300))
+        chk("a dive makes it clean", wait_text_fn(pg, lambda: D().get("ph") == "end" and D()["win"] >= 0 and care()["green"] == 0 and care()["game"] == 0, 9000), f"{D()} {care()}")
+        chk("and it is saved", wait_text_fn(pg, lambda: pg.evaluate("n=>Object.keys(window.__store).some(k=>/x\\/coins$/.test(k)&&(window.__store[k].data.pg||{}).pool===n)", care()["day"]), 5000))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P pool green", pool_green, PHONE), ("D pool dive", pool_dive, DESKTOP), ("P pool dive", pool_dive, PHONE), ("D pool dive two", pool_dive_two, DESKTOP)]
 
 
 def smithy(pw, chk, device):
