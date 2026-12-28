@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
+- Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
+- Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
+- Annahmen: zu den Schichten dazu statt ersetzen, keine Münzen, zwei Alltagsgespräche am Tag, keine KI. Offen: die anderen Bewohner und KI-Gespräche als Nachschub.
+
 ## 28 Dec 2026: Café Puck wohnt jetzt in einer alten Eiche, mit eigenen Schichten (Sisi: "Live")
 - Sisi: "cafe puck complete redesign pls", "Soll vom vibe zum Rest passen", "Man sollte da auch selber eigene Schichten übernehmen", "whimsical". Nach acht Entwurfsrunden hat sie "Baum Café" gewählt.
 - Die Bar steckt im Stamm, darüber wacht eine Eule. Rechts ein Balkon für zwei (man hüpft über Pilzstufen hoch), links eine Schaukel, Fliegenpilze als Tische, Baumstümpfe als Hocker. Abends leuchten Eichellampen, im Dezember liegt Schnee auf der Krone. Die Karte zeigt das Café als kleine Eiche.
