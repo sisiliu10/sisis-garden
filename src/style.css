@@ -1975,6 +1975,9 @@ body.binOn #prompt{visibility:hidden}
 .rmp{display:flex;align-items:center;gap:4px;font:700 15px/18px PxNum,'Pixelify Sans',monospace;white-space:nowrap}.rmp.short{color:#c96f6f}
 @media (max-height:779px) and (max-width:1179px){.rmg{height:156px}.rmc{min-height:74px}.rmg.six{grid-template-columns:repeat(6,1fr)}.rmg.six img{width:36px;height:36px}
   .rml{display:flex;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rml::-webkit-scrollbar{display:none}.rml .rmc{flex:none;width:118px;min-height:140px}}
+/* a piece with shapes: the shapes, under them the colours */
+.rms{display:flex;flex-direction:column;justify-content:space-between}.rmsh{display:grid;grid-template-columns:repeat(3,1fr)}.rmsh .rmc{height:90px;min-height:0}.rmsc{display:grid;grid-template-columns:repeat(6,1fr)}.rmsc .rmc{height:42px;min-height:0;padding:0}.rmsc .rmc img{width:36px;height:36px}
+@media (max-height:779px) and (max-width:1179px){.rmsh{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rmsh::-webkit-scrollbar{display:none}.rmsh .rmc{flex:none;width:82px;height:84px}.rmsc .rmc{height:35px}}
 body.rmon :is(#barB,.chatbar,#chatWin,#prompt){display:none!important}
 body.binOn #rmBar{visibility:hidden}
 /* gardener mode: the picked thing's own button, right beside it */

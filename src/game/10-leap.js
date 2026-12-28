@@ -33,7 +33,7 @@ function jumpCheck(){const q=av.target;if(!q||q.j||!jumpOk())return;q.j=1;
 function jumpWay(x,y,cb){if(Math.hypot(x-av.x,y-av.y)<JUMP_FAR||!jumpOk()||!(scene!=='garden'||leapOk())||blocked(x,y))return false;   /* a solid end: the path knows from which side */
   const was=av.target;av.target={x,y,onArrive:cb,w:1};jumpCheck();if(av.hop)return true;av.target=was;return false;}
 /* space: a little jump, on the spot or the way the arrow keys point */
-const jumpSits=()=>scene==='house'&&(napping||deskSit||tLie||inBooth||cSeat!==null||kSeat!==null||aSeat!==null)||scene==='garden'&&comeBusy();
+const jumpSits=()=>scene==='house'&&(napping||deskSit||rmSeatOn()||tLie||inBooth||cSeat!==null||kSeat!==null||aSeat!==null)||scene==='garden'&&comeBusy();
 function jumpKey(){if(!jumpOk()||jumpSits())return;
   const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),u=[dx,dy],l=Math.hypot(...u)||1;
   let x=av.x,y=av.y;if(dx||dy)for(const r of [32,24,16,8]){const a=av.x+u[0]/l*r,b=av.y+u[1]/l*r;if(!blocked(a,b)&&!(scene==='garden'&&isWater(a,b))){x=a;y=b;break;}}
