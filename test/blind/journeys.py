@@ -2162,50 +2162,41 @@ def friend_water(pw, chk, device):
         c.close()
 
 
-def serve(pw, chk, device):
-    # Serve: the sticker over Ida's machine opens a 60-second rush; build the shown drink, tap the person, reach the goal for coins
-    c = Ctx(pw, device); pg = c.pg
-    S_ = lambda: pg.evaluate("()=>window.__serve()")
-    act = lambda x, y: pg.evaluate(f"()=>window.__serveAct({x},{y})")
+def shift(pw, chk, device):
+    # your own shift in the tree café (28 Dec 2026): the board, the counter, the guests' wishes, the pay; a friend helps
+    c = Ctx(pw, device); a = c.pg
+    Q = lambda p=None: (p or a).evaluate("()=>window.__shift()")
+    at = lambda k, p=None: (p or a).evaluate("k=>window.__shiftAt(k)", k)
+    def serve_one(p):
+        """take what somebody waits for, bring it over"""
+        w = wait_text_fn(p, lambda: any(g["st"] == "wait" for g in Q(p)["guests"]), 9000)
+        g = [g for g in Q(p)["guests"] if g["st"] == "wait"][-1]; n = Q(p)["count"]
+        c2 = lambda k: (p.touchscreen.tap(*at(k, p)) if c.mobile else p.mouse.click(*at(k, p)))
+        c2(g["w"]); took = wait_text_fn(p, lambda: g["w"] in (Q(p)["tray"] or []), 5000)
+        c2({"id": g["id"]}); ok = wait_text_fn(p, lambda: Q(p)["count"] > n, 6000)
+        return w and took and ok
     try:
-        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)")
-        c.menu(); c.press(pg.locator(".wml", has_text="Café Puck")); pg.wait_for_timeout(1500)
-        x, y = pg.evaluate("()=>window.__servePin()"); c.point(x, y)
-        chk("the Serve sticker over the machine opens the game", wait_text_fn(pg, lambda: (S_() or {}).get("mode") == "start", 3000), str(S_()))
-        act(97, 200)
-        chk("Start begins a 60 second round and people come to the counter",
-            wait_text_fn(pg, lambda: (S_() or {}).get("mode") == "play" and any(S_()["cust"]), 4000), str(S_()))
-        s = S_(); cu = [q for q in s["cust"] if q][0]; i = s["cust"].index(cu)
-        J = {'c': 0, 'm': 1, 'b': 2, 'k': 3}; T = {'s': 0, 'w': 1, 't': 2}
-        if cu.get("c"):
-            act(126, 226 if cu["c"] == "s" else 244)
-            chk("tapping the cake stand puts the wanted slice on the tray", (S_()["tray"][0] or {}).get("c") == cu["c"], str(S_()))
-        else:
-            for ch in cu["l"]: act(6 + J[ch] * 47 + 20, 300); pg.wait_for_timeout(80)
-            if cu["t"]: act(6 + T[cu["t"]] * 47 + 20, 370)
-            chk("tapping the jars builds the drink in the cup on the tray", (S_()["tray"][0] or {}).get("l") == cu["l"], str(S_()))
-        pg.evaluate(f"()=>window.__serveDrag(0,{[32, 97, 162][i]},160)")
-        chk("dragging the drink to the person serves it and leaves coins on the counter", wait_text_fn(pg, lambda: S_()["tips"][i] > 0 and S_()["score"] == 0, 1500), str(S_()))
-        act([32, 97, 162][i], 205)
-        chk("tapping the coins collects them", wait_text_fn(pg, lambda: S_()["score"] > 0 and S_()["tips"][i] == 0, 1500), str(S_()))
-        act(126, 244); act(6 + 20, 300)
-        chk("a slice of cake takes no coffee", (S_()["tray"][0] or {}).get("l") == "", str(S_()))
-        act(168, 360)
-        chk("the bin takes a wrong cup", S_()["tray"] == [None, None], str(S_()))
-        coins = pg.evaluate("()=>window.__cafe().coins")
-        pg.evaluate("()=>window.__serveScore(40)"); pg.evaluate("()=>window.__serveEnd()")
-        chk("reaching the goal pays 15 coins", wait_text_fn(pg, lambda: S_()["mode"] == "end" and S_()["paid"] and pg.evaluate("()=>window.__cafe().coins") == coins + 15, 2000), str(S_()))
-        pg.wait_for_timeout(600); act(65, 255)
-        chk("Again starts a new round", wait_text_fn(pg, lambda: S_()["mode"] == "play" and S_()["score"] == 0, 1500), str(S_()))
-        pg.keyboard.press("Escape")
-        chk("Escape closes it, back in the café", wait_text_fn(pg, lambda: S_() is None, 1500) and pg.evaluate("()=>window.__cafe().room"), str(S_()))
-        # 16 Dec 2026: scrolled down to the terrace on a tall phone, "Serve" peeked out between the Friends and Add stickers
-        pg.evaluate("()=>window.__cafeGo(80,352)"); pg.wait_for_timeout(700)
-        clash = pg.evaluate("()=>{const b=window.__servePin(),h=[...document.querySelectorAll('.hud.r .btn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());"
-                            "return !window.__servePinHid()&&h.some(q=>q.left<b[0]+30&&q.right>b[0]-30&&q.bottom+4>b[1]-30);}")
-        chk("on the terrace the Serve sticker never sits under the top buttons", not clash)
-        pg.evaluate("()=>window.__cafeGo(116,110)"); pg.wait_for_timeout(700)
-        chk("back by the bar the Serve sticker is there again", not pg.evaluate("()=>window.__servePinHid()"))
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        a.evaluate("()=>{window.__townAt(9.5);window.__scene('cafe')}"); a.wait_for_timeout(1500)
+        c.point(*at("board"))
+        chk("a tap on the board takes a place: the shift runs, Ida has her break", wait_text_fn(a, lambda: Q()["me"] and Q()["on"], 8000), str(Q()))
+        chk("a guest gets what they wish for from the counter", serve_one(a), str(Q()))
+        n = Q()["count"]; g = next((g for g in Q()["guests"] if g["st"] == "wait"), None)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
+        if seen(b.locator("#nm")): b.fill("#nm", "André"); b.click('#wBody button[aria-label="Boy"]'); b.click("#done"); b.wait_for_timeout(700)
+        b.evaluate("()=>{window.__townAt(9.5);window.__scene('cafe')}"); b.wait_for_timeout(1800)
+        chk("a friend sees the same round", Q(b)["on"] and not Q(b)["me"], str(Q(b)))
+        a.evaluate("()=>window.__shiftSet({left:60})")
+        (b.touchscreen.tap if c.mobile else b.mouse.click)(*at("board", b))
+        chk("and takes the second place", wait_text_fn(b, lambda: Q(b)["me"] and Q(b)["crew"] == 2, 8000), str(Q(b)))
+        chk("what the friend serves counts for both", serve_one(b), str((Q(), Q(b))))
+        b.screenshot(path="/tmp/shift-%s.png" % ("phone" if c.mobile else "desk"))
+        a.bring_to_front(); coins = a.evaluate("()=>window.__cafe().coins"); a.evaluate("()=>window.__shiftSet({count:12,left:1.5})")
+        chk("the goal pays 15 coins", wait_text_fn(a, lambda: (Q()["end"] or {}).get("pay") == 15 and a.evaluate("()=>window.__cafe().coins") == coins + 15, 5000), str(Q()))
+        chk("the shift is over, you stand in the clearing", not Q()["me"] and a.evaluate("()=>window.__cafe().y") >= 168, str(a.evaluate("()=>window.__cafe()")))
+        chk("the friend's shift ends with it", wait_text_fn(b, lambda: not Q(b)["me"], 6000), str(Q(b)))
+        a.evaluate("()=>window.__cafeSpot('exit')"); a.wait_for_timeout(500); c.point(*at("board")); wait_text_fn(a, lambda: Q()["me"], 8000)
+        c.point(*at("board")); chk("a second tap on the board ends it early", wait_text_fn(a, lambda: not Q()["me"], 4000), str(Q()))
     finally:
         c.close()
 
@@ -2965,8 +2956,8 @@ JOURNEYS = [
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
-    ("D serve", serve, DESKTOP),
-    ("P serve", serve, PHONE),
+    ("D shift", shift, DESKTOP),
+    ("P shift", shift, PHONE),
     ("P cafe", cafe, PHONE),
     ("D winter", winter, DESKTOP),
     ("P winter", winter, PHONE),
@@ -3404,7 +3395,7 @@ def cafe_seats(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); pg.evaluate("()=>window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
-        for i, where in ((0, "the top left table"), (9, "the top right table"), (7, "the table for two"), (4, "the bottom left table"), (15, "a bar stool")):
+        for i, where in ((0, "the top left table"), (9, "the top right table"), (7, "the table for two"), (4, "the bottom left table"), (15, "a toadstool at the bar"), (13, "the swing"), (12, "the balcony")):
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i))
             chk("you walk to %s and sit down" % where, wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().seat") == i, 9000), str(pg.evaluate("()=>window.__cafe()")))
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
@@ -3646,8 +3637,8 @@ def ida_day(pw, chk, device):
         chk(("tap" if c.mobile else "click") + " the counter: her note says she is out walking, and no AI is asked",
             wait_text_fn(pg, lambda: "little walk" in (pg.evaluate("()=>document.body.innerText") or ""), 8000)
             and len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"]) == n0, str(C())[:200])
-        a = I(21.003); chk("on her way out she first walks behind the bar, drawn behind the counter (not on it)", a["walk"] and not a["out"] and a["y"] <= 93, str(a))
-        a = I(21.02); chk("then out in the room among the guests", a["walk"] and a["out"], str(a))
+        a = I(21.0015); chk("on her way out she first walks behind the bar, drawn behind the counter (not on it)", a["walk"] and not a["out"] and a["y"] <= 132, str(a))
+        a = I(21.01); chk("then out in the room among the guests", a["walk"] and a["out"], str(a))
         a = I(23); chk("at night she sleeps upstairs", a["away"] == "night", str(a))
         a = I(20); chk("in the evening she is back behind the bar", a["act"] == "serve" and not a["away"], str(a))
     finally:
@@ -4895,8 +4886,7 @@ JOURNEYS += [("P swipe along", swipe_along, PHONE)]
 
 
 def cafe_winter(pw, chk, device):
-    """December at Café Puck (18 Dec 2026): no blossoms in the flower boxes in the snow, an evergreen cushion with snow
-    on it instead; the rest of the year they bloom."""
+    """December at Café Puck (18 Dec 2026): no flowers in the clearing, snow on the great oak's crown; the rest of the year they bloom."""
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
@@ -4906,19 +4896,20 @@ def cafe_winter(pw, chk, device):
             pg.evaluate("()=>window.__cafeBox()"); pg.wait_for_timeout(900)
             x0, y0, x1, y1 = pg.evaluate("()=>window.__cafeBox()")
             clip = dict(x=int(x0), y=int(y0), width=int(x1 - x0), height=int(y1 - y0))
-            res[season] = (color_share(pg, clip, [(255, 210, 63), (244, 167, 185)]), color_share(pg, clip, [(255, 255, 255)], tol=4))
+            u0, v0, u1, v1 = pg.evaluate("()=>window.__cafeBox('crown')")
+            crown = dict(x=int(u0), y=int(v0), width=int(u1 - u0), height=int(v1 - v0))
+            res[season] = (color_share(pg, clip, [(255, 210, 63), (232, 144, 154)]), color_share(pg, crown, [(255, 253, 247)], tol=4))
         finally:
             c.close()
-    chk("the rest of the year the front flower box blooms (yellow and pink)", res["none"][0] > 0.002, str(res))
-    chk("in December no blossoms in it, snow lies on the greenery instead", res["winter"][0] < 0.0005 and res["winter"][1] > 0.02, str(res))
+    chk("the rest of the year the clearing blooms, no snow on the crown", res["none"][0] > 0.002 and res["none"][1] < 0.01, str(res))
+    chk("in December no flowers, snow lies on the crown", res["winter"][0] < 0.0005 and res["winter"][1] > 0.02, str(res))
 
 
 JOURNEYS += [("D cafe winter", cafe_winter, DESKTOP), ("P cafe winter", cafe_winter, PHONE)]
 
 
 def map_winter(pw, chk, device):
-    """The world map in December (19 Dec 2026): snow on the mountains, the café's roof, the firs; no flowers in the café's
-    window boxes. The rest of the year as before. Read straight from the map's canvas (one canvas pixel = one map pixel)."""
+    """The world map in December (19 Dec 2026): snow on the mountains, the café's oak, the firs. The rest of the year as before. Read straight from the map's canvas (one canvas pixel = one map pixel)."""
     res = {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
@@ -4930,16 +4921,15 @@ def map_winter(pw, chk, device):
             res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d'),A=JSON.parse(document.getElementById('wmCv').dataset.at);
               const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
               const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
-              /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
-              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.roof[0]-20,A.roof[1]-1)),fir:(()=>{const d=x.getImageData(A.forest[0]-42,A.forest[1]-76,84,40).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(...A.box)};}""")
+              /* mountain side below the summer snow line, the café oak's crown, a fir's top tier */
+              return {mtn:snow(p(A.peak[0]-4,A.peak[1])),roof:snow(p(A.roof[0]-20,A.roof[1]-1)),fir:(()=>{const d=x.getImageData(A.forest[0]-42,A.forest[1]-76,84,40).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})()};}""")
         finally:
             c.close()
     s, w = res["none"], res["winter"]
-    purple = lambda q: q[0] > 220 and q[1] < 200   # a pink or yellow flower, not a leaf
-    chk("the rest of the year: grey rock below the peaks, no snow on the café, flowers in its window box",
-        not s["mtn"] and not s["roof"] and purple(s["box"]), str(s))
-    chk("in December: snow further down the mountains and on the café's roof", w["mtn"] and w["roof"], str(w))
-    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > s["fir"] + 20 and not purple(w["box"]), str(w))
+    chk("the rest of the year: grey rock below the peaks, no snow on the café's oak",
+        not s["mtn"] and not s["roof"], str(s))
+    chk("in December: snow further down the mountains and on the café's oak", w["mtn"] and w["roof"], str(w))
+    chk("in December: snow on the firs of the forest", w["fir"] > s["fir"] + 20, str(w))
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
@@ -5897,7 +5887,7 @@ def jump_everywhere(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins();window.__forestCalm(true)}")
         av = "p=>window.__avAt(...p)"
         place("garden", av, [120, 385], [190, 300], [146, 385])
-        for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [48, 296], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
+        for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [20, 262], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
             if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
             place(name, "p=>window.__placePut(...p)", a, far, close)

@@ -267,9 +267,6 @@ Names in older entries below are history.
 - Likes and views of your own garden have had no place since the islands map went (26 Dec). Impact 1, effort 1, needs Sisi.
 - Fireworks (26 Dec): a soft pop now and then, and the burst lighting the lawn a moment (`nightLight`). Only if Sisi likes the
   quiet version on 31 Dec. Impact 1, effort 1, needs Sisi.
-- Café speed, step 2 (25 Dec): still parts of the room (bar, windows, chairs, wall tops, flower boxes) are drawn again every
-  frame; one cached layer per theme and season, like the forest's, would bring the café to 60 fps on a 4x slowed phone. Sisi
-  changes the café often: the cache key must include `cfTh()` and winter. Impact 2, effort 2, no.
 - Post robin (25 Dec, Sisi's pick of five): no dark ink outline, unlike every other sprite. Show her before/after with an
   outline. Impact 1, effort 1, needs Sisi.
 - Vegetable garden (Vera's walk, 11 Dec, the new lower garden): (1) crops hug the top of each plot and leave the lower half

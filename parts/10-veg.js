@@ -1,4 +1,4 @@
-/*2f4964ae8b*/
+/*5441273c91*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -221,6 +221,7 @@ K.forEach(([a,b,c])=>{if(b<=Math.round(r*.15))disc(x+a-Math.round(c*.3),y+b-Math
 K.forEach(([a,b,c])=>{if(b<0&&c>4)R(x+a-Math.round(c*.5),y+b-Math.round(c*.7),Math.max(2,Math.round(c*.35)),1,hi);});
 if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,'#d9483b');R(fx,fy,1,1,'#f4a7b9');}
 if(win)L.forEach(([a,b,c])=>{if(b<0)snowCap(x+a,y+b,c);});}
+function cyShadow(x,y,rx,ry,a){X.globalAlpha=a||.22;ell(x,y,rx,ry,'#1f5a2e');X.globalAlpha=1;}
 function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2,r,2,.2);
 disc(x-Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x+Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x,y-1,r+1,ol);
 disc(x-Math.round(r*.4),y+1,Math.round(r*.7),'#4a7a32');disc(x+Math.round(r*.4),y+1,Math.round(r*.7),'#4a7a32');disc(x,y-1,r,'#4a7a32');

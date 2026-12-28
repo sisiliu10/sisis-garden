@@ -1,4 +1,4 @@
-/*739cff5746*/
+/*38a75fe90c*/
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
 
@@ -40,7 +40,7 @@ st.dv=dvSend();st.dj=dvSendJ();
 st.du=duSend();
 st.pt=potK()||null;
 {const l=vgLvMine().l;st.lv=l>1?l:null;st.gs=lvGest?lvGest.k:null;}
-if(scene==='house'&&hroom===5){st.cu=cfHeldIdx()||null;st.gf=cfGiftOut();}
+if(scene==='house'&&hroom===5){st.cu=cfHeldIdx()||null;st.gf=cfGiftOut();st.sf=shfSend();}
 st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
 st.rb=pbSend();
 const k=JSON.stringify(st); if(k===lastPres&&now-lastPresT<2500) return;
@@ -93,7 +93,7 @@ out.push({rs:Number.isInteger(q.rs)&&q.rs>=1&&q.rs<=RM_SEATS.length&&q.s==='h'&&
 {const o=out[out.length-1];o.lv=Number.isInteger(q.lv)&&q.lv>=2&&q.lv<=VG_LV.length?q.lv:0;o.gs=(q.gs===1||q.gs===2)&&q.s==='g'?q.gs:0;}
 {const fg=q.s==='g'&&Array.isArray(q.fg)&&q.fg.length===6&&q.fg.every(v=>typeof v==='number'&&Number.isFinite(v))?[q.fg[0],clamp(q.fg[1],-OX,CW+OX),clamp(q.fg[2],0,WORLD_H+30),clamp(q.fg[3],-OX,CW+OX),clamp(q.fg[4],0,WORLD_H+30),q.fg[5]>0?1:-1]:null;
 if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}
-dvRead(out[out.length-1],q);duRead(out[out.length-1],q);
+dvRead(out[out.length-1],q);duRead(out[out.length-1],q);shfRead(out[out.length-1],q);
 trApply(out[out.length-1],p.peer,scene==='garden'&&q.s==='g'?q.tf:0);
 hopApply(out[out.length-1],p.peer,(scene==='garden'?q.s==='g'&&!q.cr:scene==='house'?q.s==='h'&&(q.hr||0)===hroom:q.s===({island:'i',thought:'t',group:'r'})[scene])?q.hp:0);
 }

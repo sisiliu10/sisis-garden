@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Café Puck wohnt jetzt in einer alten Eiche, mit eigenen Schichten (Sisi: "Live")
+- Sisi: "cafe puck complete redesign pls", "Soll vom vibe zum Rest passen", "Man sollte da auch selber eigene Schichten übernehmen", "whimsical". Nach acht Entwurfsrunden hat sie "Baum Café" gewählt.
+- Die Bar steckt im Stamm, darüber wacht eine Eule. Rechts ein Balkon für zwei (man hüpft über Pilzstufen hoch), links eine Schaukel, Fliegenpilze als Tische, Baumstümpfe als Hocker. Abends leuchten Eichellampen, im Dezember liegt Schnee auf der Krone. Die Karte zeigt das Café als kleine Eiche.
+- Schichten: ein Tipp auf die Tafel, man steht mit Schürze hinter der Theke, Ida macht Pause auf dem Balkon. Die Bewohner wünschen sich etwas in einer Blase, man bringt es ihnen. Bis zu drei Leute zusammen. Das Fenster "Serve" ist dafür weg.
+- Technik: Hintergrund, Theke und Krone werden einmal pro Breite und Jahreszeit gemalt, ein Bild kostet so viel wie vorher. Sitzplatznummern sind geblieben.
+- Annahmen: 70 Sekunden, 12 Gäste als Ziel, 15 Münzen wie bei Serve, höchstens dreimal am Tag. Endet die Schicht dessen, der angefangen hat, ist sie für alle vorbei. Terrasse, Garten ums Café und Kreidetafel sind raus.
+
 ## 28 Dec 2026: sofort offline, wenn man die App verlässt
 - Sisi: "Ist es up to Date ob ich online / offline bin? Also 1 sek nachdem ich nicht mehr in der App bin". Vorher meldete sich das Spiel beim Wegwischen, Sperren oder Tabwechsel nicht ab, der Server merkte es erst später.
 - Jetzt meldet es sich beim Verstecken sofort ab und beim Zurückkommen wieder an (`signOff`), die Leitung bleibt offen. Das offene Freundebuch zeigt den Wechsel gleich.

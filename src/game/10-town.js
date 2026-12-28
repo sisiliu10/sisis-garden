@@ -8,12 +8,9 @@ const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
 const TOWN=FOLK.filter(f=>f.k!=='ida');   // who they are lives in 10-folk.js
 let townOff=0;   // the tests move the town clock with this
 const townNow=()=>Date.now()/1000+townOff;
-// the way in: over the terrace and through the door, then round the long table to the seat
-function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14],[CF_RUG[0],CFH-20]];   // up the terrace, through the door, to the middle aisle
-  if(spot==='stage')return P.concat([CF_STAGE]);   // Leon plays on the rug in the middle
-  const [,,,sx,sy]=CF_SEATS[spot];
-  if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];   // the terrace: no need to go in
-  return P.concat([[CF_RUG[0],sy],[sx,sy]]);}   /* up the aisle between the tables, then across to the chair (15 Dec 2026) */
+/* the way in: up the path, then across to the seat (the bar's stools and the climb to balcony and swing: up to where you'd stand) */
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12]];if(spot==='stage')return P.concat([[CF_DX,200],CF_STAGE]);
+  const [x,y,k,sx,sy]=CF_SEATS[spot];return k==='stump'?P.concat([[CF_DX,sy],[sx,sy],[x,y]]):P.concat([[CF_DX,sy+6],[sx,sy+2]]);}
 const TF_FISH=[157,448],TF_PLAY=[110,640],TF_GUITAR=[158,214],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[100,628]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
 function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10]],up=[...WD_TRAIL1,...WD_TRAIL2];   /* along the trail and over the bridge */
   if(spot==='fish')return P.concat(up.slice(0,8),[TF_FISH]);if(spot==='guitar')return P.concat(up,[TF_GUITAR]);
@@ -36,8 +33,9 @@ function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now
     const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
   return null;}
 // everyone in one place: the café seats go to whoever came first, so two residents never share a chair
-function townIn(place){const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}   // Ida's break chair
-  livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
+function townIn(place){if(place==='cafe'&&shfOn())return shfTown();   /* a shift runs: they are its guests (10-shift.js) */
+  const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}   // Ida's break chair
+  livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);}});if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);}
   const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
 function townSeats(){const t=new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));try{const s0=idaState();if(s0.sit!==undefined)t.add(s0.sit);}catch(e){}return t;}   // Ida's break chair is taken too
 // what they carry: Leon his guitar, Otto his rod, Pia her basket
@@ -120,15 +118,15 @@ function townPiaTart(st){if(st.R.k!=='marta')return false;const p=townMem('pia')
   townSay('marta','Pia brought me\nyour berries'+(nm?', '+nm:'')+'!\nThey\u2019re in my tart.',5600);townSays.marta.n=0;try{Sfx.paper(.3);}catch(e){}return true;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
-function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
+function townBubbles(items,place){if(place==='cafe'&&shfOn())return;const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
     if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=place==='forest'&&slot%2&&townBerryOk(st.R.k)?TOWN_BERRY_ASK[st.R.k]:townLine(st,slot);   // now and then, by themselves
     if(t)items.push({id:'res-'+st.R.k,x:st.x,y:townHeadY(st),t,lift:7});});}   // just above their name tag (Sisi, 9 Dec 2026: the bubble was far above a seated resident)
 // where a resident's figure stands for bubbles and names: seated ones are drawn where they sit (at the long table and the booth
 // a pixel lower, on a chair or a stool a little lower still), never higher than standing
-function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='long'?1:k==='stool'?-15:k==='back'?-6:-4);}
+function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='stool'?-15:k==='swing'?3:-4);}
 // names only when you come near, or while they speak (Sisi, 8 Dec 2026: labels quieter, NPC names on approach)
-function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
+function townTags(place){if(place==='cafe'&&shfOn())return [];const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
   .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:townHeadY(st)}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__cafeTaken=()=>[...townSeats()];   // tests: which café seats count as taken (residents, Ida's break chair)
