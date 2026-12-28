@@ -325,7 +325,8 @@
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]);   /* the score itself only when the round is over */
+    if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
     lobSent = sig; lobT = performance.now(); const c = lob;

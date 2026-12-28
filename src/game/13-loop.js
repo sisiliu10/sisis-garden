@@ -459,8 +459,12 @@ function maybeAutoVisit(){
 
 // phone browsers paint the strip under the status bar and around the toolbar themselves: give them the colour
 // the game shows at its top and bottom edge, so there is no blue band above the sky or under the grass
-const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='';
+/* reading pixels back from the canvas stalls a phone's graphics chip (27 Dec 2026), so it reads only when the view could have
+   changed: another place, the view moved, a new size, or a minute later (dusk, weather) */
+const themeMeta=document.querySelector('meta[name="theme-color"]');let edgeKey='',edgeView='',edgeN=0;window.__edgeView=()=>[edgeView,edgeN];   /* tests */
 function edgeTint(){
+  const v=[scene,hroom,camR,RX,RY,OY,VX,W,H,cvs.width,cvs.height,Math.floor(Date.now()/60000)].join();if(v!==edgeView){edgeView=v;edgeN=0;}
+  if(++edgeN>4)return;   /* a few reads after each change (about 2 s), so a fade or a banner has passed */
   try{const a=g.getImageData(0,0,1,1).data,b=g.getImageData(0,Math.max(0,cvs.height-1),1,1).data;
     const hex=d=>'#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''),top=hex(a),bot=hex(b),k=top+bot;
     if(k===edgeKey)return;edgeKey=k;

@@ -1,8 +1,9 @@
 """Frame times per place on a slowed-down phone, so a slow place shows up as a number, not a feeling (25 Dec 2026: the café
 ran at half the garden's frame rate; it drew a whole sky behind its own wall, and a tip re-laid ~90 pictures every frame).
 usage: python3 test/perf.py [throttle]          (default 4: a mid phone; 8 shows headroom where 4 already hits 60 fps)
-       INDEX=/tmp/before.html python3 test/perf.py    the same for another build (git show origin/main:index.html > /tmp/before.html)
-Prints mean / median / 90th percentile frame time in ms and how many of 240 frames took over 20 ms, per place.
+       INDEX=/tmp/before.html python3 test/perf.py    the same for another build (a dist/whole.html built from that commit)
+Prints mean / median / 90th percentile frame time in ms, how many of 240 frames took over 20 ms, and js = ms spent in the
+game's own frame() (steadier than frame times, which snap to 16.7 ms steps), per place.
 Same set-up as test/probe.py (mock Supabase, fixture); a returning player (first round done). Run it twice: numbers wobble ~10 %."""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -11,7 +12,8 @@ THR = float(sys.argv[1]) if len(sys.argv) > 1 else 4
 TMP = '/tmp/garden-perf-page'; os.makedirs(TMP, exist_ok=True)
 MOCK = open(R + '/test/mock-supabase.js').read()
 CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
-h = open(os.environ.get('INDEX') or R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+open(TMP + '/config.js', 'w').write(CFG)   # the page loads it from its own folder (file://, no route)
+h = open(os.environ.get('INDEX') or R + '/dist/whole.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
 open(TMP + '/index.html', 'w').write(h.replace(a, "window.__t={ev:(s)=>eval(s)};" + a))
 if not os.path.exists(TMP + '/fonts'): os.symlink(R + '/fonts', TMP + '/fonts')
 FIX = json.load(open(R + '/test/fixture.json'))
@@ -29,11 +31,13 @@ async def main():
         await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
         await pg.add_init_script(f"window.__session={{user:{{id:'uid-perf',email:'p@x'}}}};window.__store={json.dumps(FIX)};localStorage.setItem('garden-hour','14');")
         cdp = await c.new_cdp_session(pg); await cdp.send('Emulation.setCPUThrottlingRate', {'rate': THR})
-        await pg.goto('file://' + TMP + '/index.html'); await asyncio.sleep(4)
+        await pg.goto('file://' + TMP + '/index.html'); await pg.wait_for_function('()=>window.__t', timeout=30000); await asyncio.sleep(3)
         try: await pg.fill('#nm', 'Perf', timeout=4000); await pg.click('#wBody button[aria-label="Girl"]', timeout=2000); await pg.click('#done'); await asyncio.sleep(1.5)
         except Exception: pass
         for name, js in PLACES:
             await pg.evaluate("(c)=>__t.ev(c)", js); await asyncio.sleep(2.5)
-            print(f"{name:7s} x{THR:g}: {await pg.evaluate(MEASURE)}", flush=True)
+            await pg.evaluate("()=>__t.ev('if(!window.__fw){window.__fw={n:0,t:0};const f0=frame;frame=function(n){const a=performance.now();f0(n);__fw.t+=performance.now()-a;__fw.n++;};}__fw.n=0;__fw.t=0;')")
+            m = await pg.evaluate(MEASURE); js = await pg.evaluate("()=>__fw.t/Math.max(1,__fw.n)")
+            print(f"{name:7s} x{THR:g}: {m}  js {js:.1f}", flush=True)   # js = ms inside the game's own frame() (steadier than frame times)
         await b.close()
 asyncio.run(main())

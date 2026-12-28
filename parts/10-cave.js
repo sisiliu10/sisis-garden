@@ -1,4 +1,4 @@
-/*5cb800c9dd*/
+/*34910fafce*/
 
 
 
@@ -158,8 +158,16 @@ function caveBones(){const {x,y}=CV_BONES,K='#2a2430',B='#f6ead2',S='#d9c4a3';X.
 R(x-9,y-8,9,7,K);R(x-10,y-6,11,4,K);R(x-8,y-7,7,5,B);R(x-9,y-5,9,2,B);R(x-8,y-3,7,1,S);R(x-7,y-5,2,2,K);R(x-3,y-5,2,2,K);R(x-6,y-2,5,2,K);R(x-5,y-2,3,1,S);R(x-11,y-4,2,3,B);R(x+1,y-4,2,3,B);
 [0,4,8].forEach((d,i)=>{for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a-1,y-j-1,3,2,K);}for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a,y-j-1,1,1,j%3?B:S);}});}
 function caveLogDraw(i){const [x,y]=CV_LOGS[i];X.globalAlpha=.22;ell(x,y+1,11,2,'#10241a');X.globalAlpha=1;R(x-9,y-5,19,6,'#2a2430');R(x-8,y-4,17,4,'#8a5a36');R(x-8,y-4,17,1,'#bc966c');R(x-8,y-1,17,1,'#5a3420');R(x-4,y-3,4,1,'#6b4430');R(x+7,y-4,3,4,'#dab78c');R(x+8,y-3,1,2,'#a06c48');}
-function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t)},{y:CV_HUT.y,d:()=>caveTent(CV_HUT.x,CV_HUT.y,30)},{y:CV_HUT2.y,d:()=>caveTent(CV_HUT2.x,CV_HUT2.y,20,true)},{y:CV_RACK.y,d:caveRack},...(smBuilt()?[]:[{y:CV_TOOLS.y,d:caveTools}]),{y:CV_BONES.y,d:caveBones}];
-CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveLogDraw(i)}));
+
+
+const CV_MEMO={};
+function caveMemo(k,x0,y0,w,h,fn){let c=CV_MEMO[k];
+if(!c){c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d'),keep=X;cx.translate(-x0,-y0);X=cx;try{fn();}finally{X=keep;}CV_MEMO[k]=c;}
+X.drawImage(c,x0,y0);}
+function caveItems(t,nb){const M=(k,o,l,u,r,b,fn)=>()=>caveMemo(k,o.x-l,o.y-u,l+r,u+b,fn);
+const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t)},{y:CV_HUT.y,d:M('hut',CV_HUT,40,40,44,8,()=>caveTent(CV_HUT.x,CV_HUT.y,30))},{y:CV_HUT2.y,d:M('hut2',CV_HUT2,30,30,26,8,()=>caveTent(CV_HUT2.x,CV_HUT2.y,20,true))},
+{y:CV_RACK.y,d:M('rack',CV_RACK,22,32,24,6,caveRack)},...(smBuilt()?[]:[{y:CV_TOOLS.y,d:M('tools',CV_TOOLS,12,36,18,6,caveTools)}]),{y:CV_BONES.y,d:M('bones',CV_BONES,16,14,24,6,caveBones)}];
+CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveMemo('log'+i,l[0]-14,l[1]-9,28,14,()=>caveLogDraw(i))}));
 caveAll().forEach(st=>L.push({y:st.y+(st.act==='sit'||st.act==='sleep'?1:0),d:()=>caveFig(st,t,nb)}));return L;}
 function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<17||[[CV_HUT,-24,28],[CV_HUT2,-18,16],[CV_RACK,-16,16],...(smBuilt()?[]:[[CV_TOOLS,-7,8]]),[CV_BONES,-11,14]].some(([o,a,b])=>x>o.x+a&&x<o.x+b&&y>o.y-4&&y<o.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<10&&Math.abs(y-ly+1)<2);}
 

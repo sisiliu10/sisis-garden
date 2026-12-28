@@ -1,4 +1,4 @@
-/*649e749b11*/
+/*8192cf0565*/
 
 
 
@@ -134,22 +134,20 @@ const petAt=(x,y)=>Object.values(petSt).filter(P=>{const c=petCv(P.id,0);return 
 const petGiftAt=(x,y)=>Object.values(petSt).find(P=>P.g&&Math.abs(x-P.g.x)<9&&y>P.g.y-13&&y<P.g.y+5)||null;
 
 function petHit(x,y){const P=petAt(x,y);if(!P)return null;const p=peerAt(x,y);if(p&&p.y>=P.y)return null;if(alpHit(x,y)&&alp.y>P.y)return null;
-const i=floraAt(x,y);if(i>=0&&flHere().p[i].y>P.y)return null;return P;}
+const i=floraTapAt(x,y);if(i>=0&&flHere().p[i].y>P.y)return null;return P;}
 function petTap(x,y){if(scene!=='garden')return false;const G=petGiftAt(x,y);
 if(G&&!visiting){av.run=false;if(Math.hypot(av.x-G.g.x,av.y-G.g.y)<9)petTake(G,PETS[G.id]);else gGo(G.g.x,G.g.y);return true;}
 const P=petHit(x,y);if(!P)return false;if(!P.sit)P.hop=.4;P.z=0;P.mv=false;P.next=performance.now()+3500;if(Math.abs(av.x-P.x)>3)P.dir=av.x>P.x?1:-1;
 spawn({kind:'heart',x:P.x,y:P.y-petCv(P.id,0).height-2,vy:-10,life:1});buzz('double');
 try{P.id==='puppy'?Sfx.woof():P.id==='bunny'||P.id==='hog'?Sfx.hop():Sfx.pet(P.id);}catch(e){}return true;}
 
-function petHold(e){if(visiting||!myId||!e.isPrimary||arr||moving)return false;const P=petHit(e.clientX/S-VX,e.clientY/S+camR-OY);if(!P)return false;
-const d=petDrag={pid:e.pointerId,id:P.id,cx:e.clientX,cy:e.clientY,on:false,ox:P.x-(e.clientX/S-VX),oy:P.y-(e.clientY/S+camR-OY),x0:P.x,y0:P.y};
-d.tm=setTimeout(()=>{if(petDrag!==d||scene!=='garden'||!petSt[d.id])return;d.on=true;petSt[d.id].sit=0;petSt[d.id].lay=petSt[d.id].out=false;travelTouch=null;browseY=null;av.target=null;const Q=petSt[d.id];Q.z=0;d.x0=Q.x;d.y0=Q.y;
-d.ox=Q.x-(d.cx/S-VX);d.oy=Q.y-(d.cy/S+camR-OY);buzzNow('tap');try{Sfx.lift();}catch(er){}},VB_HOLD);
-return true;}
-cvs.addEventListener('pointermove',e=>{const d=petDrag;if(!d||d.pid!==e.pointerId)return;
-if(!d.on){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)>8){clearTimeout(d.tm);petDrag=null;}return;}
+function petHold(e,P,now){if(visiting||!myId||!e.isPrimary||moving||!P)return false;
+const d=petDrag={pid:e.pointerId,id:P.id,now,cx:e.clientX,cy:e.clientY,on:false};
+d.lift=()=>{const Q=petSt[d.id];if(petDrag!==d||scene!=='garden'||!Q)return;dragLift(d);Q.sit=0;Q.lay=Q.out=false;Q.z=0;d.x0=Q.x;d.y0=Q.y;
+d.ox=Q.x-(d.cx/S-VX);d.oy=Q.y-(d.cy/S+camR-OY);};dragHold(d,e,VB_HOLD);return true;}
+cvs.addEventListener('pointermove',e=>{const d=petDrag;if(!d||d.pid!==e.pointerId)return;const go=dragGo(d,e);if(go===null)petDrag=null;if(!go||!d.on)return;
 const P=petSt[d.id];if(!P)return;binShow(true,e);P.x=clamp(e.clientX/S-VX+d.ox,-OX+12,CW+OX-12);P.y=clamp(e.clientY/S+camR-OY+d.oy,166,WORLD_H-10);if(P.kids)P.kids.forEach((c,i)=>{c.x=P.x+(i?13:-13);c.y=P.y+2;});});
-function petDrop(e,back){const d=petDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);petDrag=null;if(!d.on)return;const P=petSt[d.id],inBin=!back&&binOver(e);binShow(false);if(!P)return;
+function petDrop(e,back){const d=petDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);petDrag=null;if(!d.on){if(d.now&&!back)gkTap({k:'pet',id:d.id});return;}const P=petSt[d.id],inBin=!back&&binOver(e);binShow(false);if(!P)return;
 const w=wallet();if(inBin){w.off=w.off||{};w.off[d.id]=1;delete petSt[d.id];saveWallet();binStore(d.id);return;}
 let [x,y]=back?[d.x0,d.y0]:arrClear(P.x,P.y);
 for(let r=0;r<=80&&!petFree(x,y);r+=4)for(let k=0;k<12;k++){const u=P.x+Math.cos(k*Math.PI/6)*r,v=P.y+Math.sin(k*Math.PI/6)*r;if(petFree(u,v)&&!arrBad(u,v)){x=u;y=v;break;}}

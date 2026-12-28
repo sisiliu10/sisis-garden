@@ -812,7 +812,7 @@ let wdLm=null;
 function wdPool(c,x,y,rx,ry,from,to,n){for(let i=1;i<=n;i++){const k=1-(i-1)/n;pxEllPath(c,Math.round(x),Math.round(y),Math.max(1,Math.round(rx*k)),Math.max(1,Math.round(ry*k)));c.fillStyle=mix(from,to,Math.pow(i/n,1.25));c.fill();}}
 function wdLightMaps(nt){const q=Math.round(nt*8)/8;if(wdLm&&wdLm.q===q)return wdLm;   // baked once per step of dusk
   const mk=(w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;return o;},LW=WD_W+2*WD_MX,m=wdLm?wdLm.m:mk(LW,WD_H),a=wdLm?wdLm.a:mk(LW,WD_H),cm=m.getContext('2d'),ca=a.getContext('2d');
-  const M0=mix('#ffffff',WD_MOON,q),A0=mix('#000000',WD_MOONADD,q),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q),{x,y}=CV_FIRE;
+  const M0=mix('#ffffff',WD_MOON,q),A0=mix('#000000',WD_MOONADD,q),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q),{x,y}=CV_FIRE;   /*palette:off*/   /* black must stay black here, else dusk gets a grey veil */
   cm.globalCompositeOperation=ca.globalCompositeOperation='source-over';cm.fillStyle=M0;cm.setTransform(1,0,0,1,0,0);ca.setTransform(1,0,0,1,0,0);cm.fillRect(0,0,LW,WD_H);ca.fillStyle=A0;ca.fillRect(0,0,LW,WD_H);cm.translate(WD_MX,0);ca.translate(WD_MX,0);
   wdPool(cm,x,y-12,132,102,M0,to(WD_AMBER),20);wdPool(ca,x,y-6,108,78,A0,ad(WD_AMBERADD),16);
 cm.fillStyle=to('#46608a');wdStr().forEach(p=>{if(p.x<WD_SRC||p.x>WD_W+16)return;const n=p.hw-1;for(let j=-n;j<=n;j++){const k=Math.round(Math.sqrt(n*n-j*j));cm.fillRect(Math.round(p.x)-k,Math.round(p.y)+j,2*k+1,1);}});cm.fillStyle=M0;cm.fillRect(WD_BR.x-WD_BR.hw,WD_BR.y-WD_BR.l,2*WD_BR.hw,2*WD_BR.l);   /*palette:off*/   /* dark water, only the glints shine */
@@ -829,8 +829,8 @@ const wdFlyAt=([x,y,p,v],t)=>({x:Math.round(x+Math.sin(t*v+p)*14+Math.sin(t*v*2.
 let wdNm=null,wdNa=null;
 function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   if(!wdNm){wdNm=document.createElement('canvas');wdNa=document.createElement('canvas');}
-  const lay=(cv,base,src)=>{if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle=base;c.fillRect(0,0,W,H);c.translate(RX,RY);c.drawImage(src,-WD_MX,0);c.globalCompositeOperation='lighten';return c;};
-  const cm=lay(wdNm,L.M0,L.m),ca=lay(wdNa,L.A0,L.a),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q);
+  const lay=(cv,base,src)=>{if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle=base;c.fillRect(0,0,W,H);c.translate(RX,RY);c.drawImage(src,-WD_MX,0);c.globalCompositeOperation='lighten';return c;};   /*palette:off*/
+  const cm=lay(wdNm,L.M0,L.m),ca=lay(wdNa,L.A0,L.a),to=c=>mix('#ffffff',c,q),ad=c=>mix('#000000',c,q);   /*palette:off*/
   wdPool(cm,av.x,av.y-12,30,26,L.M0,to('#dce2f8'),7);   /*palette:off*/   // the moon finds you, so you never lose yourself
   elfAll().forEach(e=>wdPool(cm,e.x,e.y-8,12,12,L.M0,to('#a8c0c8'),4));   /*palette:off*/
   if(q>.4)WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on)wdPool(ca,p.x,p.y,6,6,L.A0,ad('#4a3c08'),3);});   /*palette:off*/
@@ -840,6 +840,27 @@ function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   g.save();g.translate(RX,RY);
   if(q>.4){WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on){R(p.x-1,p.y,3,1,'#c99b5c');R(p.x,p.y-1,1,3,'#c99b5c');R(p.x,p.y,1,1,'#ffd23f');}});
 const P=wdStr();for(let i=0;i<60;i++){const p=P[(i*61)%P.length],o=((i*17)%21/10-1)*(p.hw-4),x=Math.round(p.x+p.nx*o),y=Math.round(p.y+p.ny*o);if(x>WD_SRC+4&&x<WD_W-14&&!wdOnBridge(x,y,6)&&wdStreamD(x,y)<-4&&Math.sin(t*1.6+i*2.1)>.25)R(x-1,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
+  g.restore();}
+/* ---------- daylight (Sisi, 27 Dec 2026, "Live" to the picture): the same idea as at night. Shade lies under the crowns, the
+   clearing, the camp and the banks lie in the sun, a few beams come through; towards evening (and early in the morning)
+   it all turns gold, then it fades into the night's maps. One pair of maps, painted again per step of the hour. ---------- */
+const WD_SUN={sh:['#b6cfc8','#c4a3a4'],pool:['#fffdf0','#ffe6b8'],spot:['#fffbe0','#ffdf9c'],add:['#1c1604','#38200a'],beam:['#0b0903','#0d0702']};   /*palette:off*/   /* by day, in the evening */
+const WD_RAYS=[[146,392,24,88],[178,400,10,62],[34,520,30,108],[76,530,12,80],[60,168,22,70]];   // left edge, top, width, length
+const WD_SPOTS=(()=>{const r=rng(77),L=[];for(let i=0;i<60;i++)L.push([14+r()*(WD_W-28),230+r()*(WD_H-250),3+r()*6]);return L;})();   // sun between the leaves
+const WD_SUNNY=[[24,120,192,136],[142,288,70,86],[96,392,134,116],[22,509,192,170]];   // only here light is added (the pools and beams above), the rest would cost time for nothing
+let wdDm=null;
+function wdDayMaps(warm,day){const w=Math.round(warm*6)/6,d=Math.round(day*8)/8;if(wdDm&&wdDm.w===w&&wdDm.d===d)return wdDm;
+  const LW=WD_W+2*WD_MX,LH=WD_H+2*WD_M,mk=()=>{const o=document.createElement('canvas');o.width=LW;o.height=LH;return o;},m=wdDm?wdDm.m:mk(),a=wdDm?wdDm.a:mk(),cm=m.getContext('2d'),ca=a.getContext('2d');
+  const mul=k=>mix('#ffffff',mix(WD_SUN[k][0],WD_SUN[k][1],w),d),add=k=>mix('#000000',mix(WD_SUN[k][0],WD_SUN[k][1],w),d),M0=mul('sh'),A0='#000000',ML=mul('pool'),AL=add('add');   /*palette:off*/   /* black must stay black here, else dusk gets a grey veil */
+  [[cm,M0],[ca,A0]].forEach(([c,base])=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle=base;c.fillRect(0,0,LW,LH);c.translate(WD_MX,WD_M);c.globalCompositeOperation='lighten';});
+  [[WD_CLEAR.x,WD_CLEAR.y,112,66,12],[WD_MEAD.x,WD_MEAD.y,112,64,12],[150,452,52,60,9],[176,330,34,44,7]].forEach(([x,y,rx,ry,n])=>{wdPool(cm,x,y,rx,ry,M0,ML,n);wdPool(ca,x,y,rx*.85,ry*.85,A0,AL,n);});
+  WD_SPOTS.forEach(([x,y,r])=>wdPool(cm,x,y,r*1.5,r,M0,mul('spot'),2));
+  ca.globalCompositeOperation='lighter';ca.fillStyle=add('beam');
+  WD_RAYS.forEach(([bx,by,bw,l])=>{for(let i=0;i<5&&bw>i*4;i++)for(let j=i*5;j<l-i*9;j++)ca.fillRect(bx+Math.floor(j*.6)+i*2,by+j-(i*7)%5,bw-i*4,1);});
+  return wdDm={w,d,m,a};}
+function wdSunlight(t,nt,warm){if(nt>.93)return;const L=wdDayMaps(warm,1-nt);
+  g.save();g.translate(RX,RY);g.globalCompositeOperation='multiply';g.drawImage(L.m,-WD_MX,-WD_M);g.globalCompositeOperation='lighter';WD_SUNNY.forEach(([x,y,w,h])=>{if(y+RY<H&&y+h+RY>0)g.drawImage(L.a,x+WD_MX,y+WD_M,w,h,x,y,w,h);});g.globalCompositeOperation='source-over';
+  if(nt<.4)WD_RAYS.forEach(([x,y,w,l],i)=>{for(let k=0;k<3;k++){const u=(t*.035+k*.37+i*.21)%1,j=l*(.15+u*.6);if(Math.sin(t*.9+k*2+i)>-.4)R(Math.round(x+j*.6+w*(.25+.25*k)+Math.sin(t*.5+k*3+i)*3),Math.round(y+j),1,1,'#fff2a8');}});   // dust in the beams
   g.restore();}
 // where you are going: four little corners that breathe
 function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=null;return;}
@@ -857,7 +878,7 @@ function wdOutline(o,ride){if(av.kh>0||wdSw||av.hop)return;const w=wdWorld(),ax=
   T.forEach(q=>{const cv=wdSpr(q.k,q.h,q.s,q.p,0);C.drawImage(cv,q.x-((cv.width-1)>>1)-ox,q.y-cv.height+1-oy);});C.drawImage(wdLayers().fg,-WD_MX-ox,-WD_M-oy);
   B.globalCompositeOperation='destination-in';B.drawImage(C.canvas,0,0);g.drawImage(B.canvas,ox,oy);}
 function renderForest(t){
-  const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=0,sh=c=>c,w=wdWorld();
+  const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),{night:nt,warm}=skyState(),nb=0,sh=c=>c,w=wdWorld();
   roomOrigin();
   setTimeout(()=>placeTags(inF.concat(townTags('forest'),caveTags()),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   const L=wdLayers();
@@ -905,7 +926,7 @@ function renderForest(t){
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
   g.drawImage(L.fg,-WD_MX,-WD_M);rdOver();
   g.restore();
-  wdNight(t,nt);
+  wdSunlight(t,nt,warm);wdNight(t,nt);
   g.save();g.translate(RX,RY);if(outO)wdOutline(outO,riding);wdMarkDraw(t);if(!wdHush())smithTop();g.restore();
   if(winterOn())drawFlakes(t,2,.7,true);   // December: the same light snowfall as in the garden
 }

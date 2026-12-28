@@ -3,7 +3,7 @@ what it returns. Same set-up as test/shots.py (mock Supabase, fixture, fonts), n
 usage: python3 test/probe.py "<setup JS; JS; ...>" "<JS that returns something>"
   e.g. python3 test/probe.py "goScene('cafe');av.y=CFH+30;cfCam=null;roomOrigin()" \
        "JSON.stringify({pin:__servePin(),hud:[...document.querySelectorAll('.hud.r .btn')].map(e=>e.getBoundingClientRect().bottom)})"
-Setup steps are separated by ';;'. SIZES=390x844,1280x800 picks other sizes. (16 Dec 2026: found the Serve sticker under the HUD.)"""
+Setup steps are separated by ';;'. SIZES=390x844,1280x800 picks other sizes. SHOT=<dir> NAME=<x> also saves a screenshot per size. (16 Dec 2026: found the Serve sticker under the HUD.)"""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +41,7 @@ async def one(b, w, hh):
     try: out = await pg.evaluate("(c)=>__t.ev(c)", READ)
     except Exception as e: out = 'ERROR ' + str(e)[:200]
     print(f"{w}x{hh}: {out}" + (f"   errors: {errs}" if errs else ''))
+    if os.environ.get('SHOT'): os.makedirs(os.environ['SHOT'], exist_ok=True); await pg.screenshot(path=f"{os.environ['SHOT']}/{os.environ.get('NAME', 'probe')}_{w}x{hh}.png")
     await c.close()
 
 async def main():
