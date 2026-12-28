@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026, Session 13:13: In der Schicht sieht man sich wieder ganz
+- Rückblick: volle Suite auf main nach den Merges vom Vormittag, eine Rote: "jump everywhere" im Wald. Kein Fehler im Spiel: ein zufällig gelegter Stock der Schmiede lag unter dem Tipp-Punkt des Tests, und ein Tipp auf einen Stock läuft (richtig) zum Stock. Der Test räumt die Funde jetzt vorher weg (`__smithAway`).
+- Beim Spielen gefunden (Sisis neue Schicht im Baum-Café): bei Cappuccino und Croissant stand man genau hinter dem Schokoladen- bzw. dem weißen Kuchen auf der Theke, vom eigenen Gesicht sah man nur den Haarrand. Jetzt stehen die vier Plätze hinter der Theke zwischen den beiden Kuchen (`shfStand` aus `CT_CAKES`), man sieht sich an jeder Kachel ganz, mit Schürze. Theke, Kacheln und Kuchen sind unverändert. Neue Prüfung in "shift".
+- Angeschaut, sieht gut aus: Baum-Café auf Handy und Rechner, Marktstand, Papier der Garten-Tage, Orte auf der Karte.
+- Spieler-Signale: keine neuen Spieler seit 20. Dez. Orte 15.-28. Dez: Garten 64, Café 22, Spielhalle 16, Wald 15, Haus 15, Besuche 10, Küche 2, Insel 1, Schreibtisch 1, Fotobox 1 (Baumhaus 0). Stimmen: Tiere 1. Sentry 7 Tage: nur der behobene Office-Crush-Fehler.
+- Annahme: der erste Platz steht jetzt 14 px rechts von seiner Kachel, der letzte 11 px links; man lehnt sich hinüber, das liest sich besser als verdeckt zu sein.
+
 ## 28 Dec 2026: Der Einkaufswagen in der Leiste ist aus Holz (live)
 - Sisi: "think about whether the blue cart looks good in the nav bar". Das Blau mit weißem Gestell sah nach Supermarkt aus. Aus drei Holz-Varianten nahm sie dieselbe Form in Holz mit gelben Rädern.
 

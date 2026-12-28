@@ -1,4 +1,4 @@
-/*3b043937fc*/
+/*581388a7f8*/
 
 
 
@@ -14,7 +14,9 @@ function srvSnd(k,a){try{Sfx[k](a);}catch(e){}}
 function srvBuzz(k){try{buzz(k);}catch(e){}}
 
 const SHF_SEATS=[0,3,9,7,10,1,4,8],SHF_HELD=['cappuccino','mint tea','cheesecake','croissant'];
-const shfTile=i=>[60+i*23,133,21,20],shfStand=i=>[clamp(70+i*23,74,140),131];
+const shfTile=i=>[60+i*23,133,21,20];
+
+const shfStand=i=>{const a=CF_DX+CT_CAKES[0]+16,b=CF_DX+CT_CAKES[1]-16;return [Math.round(a+(b-a)*i/3),131];};
 function shfThing(i,x,y){if(i===0)ctCup(x-4,y+1,'#ffd23f');else if(i===1)ctTea(x-3,y+1);else if(i===2)ctSlice(x,y+5,'straw');else ctCroi(x-5,y+4);}
 let shf=null,shfSeen={},shfEndP=null,shfIdaT=null;
 const shfPeers=()=>livePeers().filter(p=>p.scene==='house'&&p.hr===5);
@@ -134,6 +136,7 @@ shfHearts=shfHearts.filter(h=>now-h.at<900);shfHearts.forEach(h=>ctHeart(h.x,h.y
 
 window.__shift=()=>{const r=shfRound();return {me:!!shf,host:!!(shf&&shf.host),on:shfOn(),left:r&&r.left,count:r?r.count:null,tray:shf?shf.tray.slice():null,crew:shfCrew().length+(shf?1:0),end:shfEndP&&{count:shfEndP.count,win:shfEndP.win,pay:shfEndP.pay},paid:srvPaidToday(),
 guests:r?r.g.map(g=>({id:g.id,who:g.who,seat:g.seat,w:g.w,st:g.st})):[]};};
+window.__shiftStand=()=>({at:[0,1,2,3].map(i=>shfStand(i)[0]),cakes:CT_CAKES.map(c=>CF_DX+c)});
 window.__shiftSet=o=>{if(shf&&shf.host)Object.assign(shf,o);};
 window.__shiftAt=k=>{const s=(x,y)=>{cafeFocus(x,y);return [(RX+x)*S,(RY+y)*S];};if(k==='board')return s(CF_PLAN[0],CF_PLAN[1]-20);if(typeof k==='number'){const [x,y,w,h]=shfTile(k);return s(x+w/2,y+h/2);}
 const r=shfRound(),q=r&&r.g.find(z=>z.id===k.id);return q?s(CF_SEATS[q.seat][0],CF_SEATS[q.seat][1]-18):null;};

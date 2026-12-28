@@ -2198,6 +2198,8 @@ def shift(pw, chk, device):
         c.point(*at("board"))
         chk("a tap on the board takes a place: the shift runs, Ida has her break", wait_text_fn(a, lambda: Q()["me"] and Q()["on"], 8000), str(Q()))
         chk("a guest gets what they wish for from the counter", serve_one(a), str(Q()))
+        st = a.evaluate("()=>window.__shiftStand()")
+        chk("behind the counter no cake hides you, at any of the four tiles", st["at"] == sorted(st["at"]) and all(abs(x - k) >= 15 for x in st["at"] for k in st["cakes"]), str(st))
         n = Q()["count"]; g = next((g for g in Q()["guests"] if g["st"] == "wait"), None)
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
         if seen(b.locator("#nm")): b.fill("#nm", "André"); b.click('#wBody button[aria-label="Boy"]'); b.click("#done"); b.wait_for_timeout(700)
@@ -5907,6 +5909,7 @@ def jump_everywhere(pw, chk, device):
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [20, 262], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
             if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
+            if scene == "forest": pg.evaluate("()=>window.__smithAway()")   # a stick lying under the tap point takes the tap (28 Dec 2026)
             place(name, "p=>window.__placePut(...p)", a, far, close)
             pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
     finally:
