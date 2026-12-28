@@ -5805,7 +5805,7 @@ def jump_everywhere(pw, chk, device):
         place("garden", av, [120, 385], [190, 300], [146, 385])
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [48, 296], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
-            if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([60, 90], [100, 30], [82, 88])]
+            if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
             place(name, "p=>window.__placePut(...p)", a, far, close)
             pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
     finally:
