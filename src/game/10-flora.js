@@ -17,7 +17,7 @@ const FLORA=[   // ms: time to grow on its own, seed: coins
 ];
 const floraBy=k=>FLORA.find(f=>f.k===k);
 const flSmall=k=>!!floraBy(k).small,flGapOf=(a,b)=>flSmall(a)?flSmall(b)?11:14:flSmall(b)?14:FL_GAP;   /* two little ones, a little and a big one, two big ones */
-const FL_MAX=40,FL_WATER_GAP=30*60e3,FL_GAP=22;   // plants at most (10 until 26 Dec 2026, André: "mehr Pflanzen setzen"), how often one can be watered, how far apart big ones stand
+const FL_MAX=150,FL_WATER_GAP=30*60e3,FL_GAP=22;   // plants at most (10 until 26 Dec 2026, then 40; André, 28 Dec 2026: "schon wieder alles voll"; the same number in bridge.js), how often one can be watered, how far apart big ones stand
 const FL_ZONE={x0:14,x1:226,y0:184,y1:WORLD_H-14};   // the whole garden, meadow to farm (André, 27 Dec 2026: "nicht nur oben"; until then only round the fountain)
 const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clock on
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
@@ -152,7 +152,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
+function floraItems(t){const own=!visiting;return flPutItems(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90)return;   /* out of the picture */
+    sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
   if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y,ok){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if((!ok||ok(q))&&Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}   /* the one in front */
 /* only a thirsty plant takes a tap; every other one lets it through to what stands behind (André, 27 Dec 2026: "dahinter nichts mehr anklicken") */
@@ -232,6 +233,9 @@ function openFloraSeeds(){
     b.onclick=()=>{vgClose();flPutStart(f.k);};box.appendChild(b);});
   {const y=clamp(flAim()[1],FL_ZONE.y0,FL_ZONE.y1);vgTrayShow([y-50,y+20]);}}
 // for the tests
+/* tests: a garden full of plants, only where they may really stand; how many, how low the lowest one */
+window.__flFill=(n,ks)=>{const m=flMine(),r=rng(7);for(let i=0;i<9000&&m.p.length<n;i++){const k=ks[m.p.length%ks.length],x=Math.round(FL_ZONE.x0+r()*(FL_ZONE.x1-FL_ZONE.x0)),y=Math.round(FL_ZONE.y0+r()*(FL_ZONE.y1-FL_ZONE.y0));
+  if(flFree(x,y,m,k))m.p.push({k,x,y,t:flNow()-9e8+i,b:0,w:0});}flSave();return {n:m.p.length,max:FL_MAX,low:Math.max(...m.p.map(q=>q.y))};};
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__flFreeAt=(x,y,k)=>flFree(x,y,flMine(),k);
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
