@@ -1,4 +1,4 @@
-/*9e8e734ba2*/
+/*c70a3ff0c7*/
 
 
 
@@ -9,11 +9,8 @@ const TOWN=FOLK.filter(f=>f.k!=='ida');
 let townOff=0;
 const townNow=()=>Date.now()/1000+townOff;
 
-function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14],[CF_RUG[0],CFH-20]];
-if(spot==='stage')return P.concat([CF_STAGE]);
-const [,,,sx,sy]=CF_SEATS[spot];
-if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];
-return P.concat([[CF_RUG[0],sy],[sx,sy]]);}
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12]];if(spot==='stage')return P.concat([[CF_DX,200],CF_STAGE]);
+const [x,y,k,sx,sy]=CF_SEATS[spot];return k==='stump'?P.concat([[CF_DX,sy],[sx,sy],[x,y]]):P.concat([[CF_DX,sy+6],[sx,sy+2]]);}
 const TF_FISH=[157,448],TF_PLAY=[110,640],TF_GUITAR=[158,214],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[100,628]];
 function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10]],up=[...WD_TRAIL1,...WD_TRAIL2];
 if(spot==='fish')return P.concat(up.slice(0,8),[TF_FISH]);if(spot==='guitar')return P.concat(up,[TF_GUITAR]);
@@ -36,8 +33,9 @@ if(spot==='play'){const a=(s-t0)*.9;return Object.assign(base,{x:Math.round(TF_P
 const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
 return null;}
 
-function townIn(place){const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}
-livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
+function townIn(place){if(place==='cafe'&&shfOn())return shfTown();
+const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}
+livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);}});if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);}
 const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
 function townSeats(){const t=new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));try{const s0=idaState();if(s0.sit!==undefined)t.add(s0.sit);}catch(e){}return t;}
 
@@ -120,15 +118,15 @@ m.pb=p.bd;townMemSave();const nm=townNm();
 townSay('marta','Pia brought me\nyour berries'+(nm?', '+nm:'')+'!\nThey\u2019re in my tart.',5600);townSays.marta.n=0;try{Sfx.paper(.3);}catch(e){}return true;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
-function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
+function townBubbles(items,place){if(place==='cafe'&&shfOn())return;const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
 list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
 if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=place==='forest'&&slot%2&&townBerryOk(st.R.k)?TOWN_BERRY_ASK[st.R.k]:townLine(st,slot);
 if(t)items.push({id:'res-'+st.R.k,x:st.x,y:townHeadY(st),t,lift:7});});}
 
 
-function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='long'?1:k==='stool'?-15:k==='back'?-6:-4);}
+function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='stool'?-15:k==='swing'?3:-4);}
 
-function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
+function townTags(place){if(place==='cafe'&&shfOn())return [];const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
 .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:townHeadY(st)}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__cafeTaken=()=>[...townSeats()];

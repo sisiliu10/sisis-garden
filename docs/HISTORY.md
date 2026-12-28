@@ -3,6 +3,32 @@
 The full `CLAUDE.md` as it stood on 13 Dec 2026, before it was cut down to the rules that hold today (Sisi: sessions were slow).
 How places looked step by step, and why, lives here. `CLAUDE.md` wins where the two differ.
 
+## Café Puck as a house and the window Serve, until 28 Dec 2026 (replaced by the oak, `03-cafe-tree.js`, and the shifts, `10-shift.js`)
+- Café Puck (named by Sisi 12 Dec 2026; the code keeps cf/ida names, the cake keeps key "mukatz au chocolat"),
+  `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
+  View (Sisi, 14 Dec 2026: no "box"): phone at the garden's scale, the view stays between the side walls (`CF_VIEW_IN`); above
+  the counter the wall goes on up (`cafeUpperWall`: beam, name, shelf, prints, pendant lamps) instead of roof and sky; a
+  computer the room goes on to the screen's edges (`cafeSideWalls`: plaster, sage panels, green boards, walnut floor, pots).
+  ONE simple room (Sisi, 15 Dec 2026: "simpler, mehr nach Referenz-Look"; CFW 232 x CFH 322): light honey planks (`cf4FloorTile`; Sisi 15 Dec 2026: no heavy dark brown, soft and cute, pastel rug, mint panels),
+  cream tiles behind the bar, four round tables round one round rug (`CF_TA` 0-1, `CF_TC` 3-4, `CF_LOVE` 7-8, `CF_T2` 9-10,
+  `CF_RUG`), big pots (`CF_POTS`, `cf4Pot`), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
+  stools 14-16). Booth, settee and long table are gone; their seat numbers stay as 'gone' (`CF_GONE`). The café cat. Under the name no shelf, two round framed prints (cup, cake) beside it; the name sits at the garden title's height (`cfTitleWy`). Rounded corners (`cfRR`) on panels, chalkboard, counter, Serve boxes (Sisi 15 Dec 2026: "weniger eckige Kanten"). Clean look (Sisi, 16 Dec 2026, cream and mint, same pixel size; she rejected finer pixels, `cfFine()` stays off): the big areas take their colours from `CF_THEMES.A` (`cfTh()`): plain walls and one plain mint band (no panels, no plaster texture), one seam per plank row, a rug of soft rings without dots, a light menu board, no little windows in the side walls. Only café things (no bookshelf, armchair, record player, wall clock). In front:
+  terrace and a little garden (`CF_TB`, seats 11-13, seat 13 the hidden 'gbench'); around it the yard (`CY`: herbs,
+  deckchairs, oak with swing, orchard with beehives, pond with duck, shed, a horizon), static parts cached (`cf3NatDraw`),
+  moving ones `cf3YardLife`, night lights `cf3YardLights`, winter variants. `CF_HB` / `cafeFoot()` set the scale; the
+  camera, scale and figure size never change for the yard. The whole room shows on laptop and phone; the view keeps you
+  in the middle and glides (`cfCam`, `cafeCamTick`, `cafeOrigin`; the offset rounded on its own so you never shake;
+  same in garden and forest). `body.incafe` turns the HUD into walnut signs. Prompts are speech bubbles on the object
+  (`promptPin`); key hints hidden on touch screens. One light logic (`cafeAmbient`). Every floor you see is walkable,
+  every seat sittable (`CF_SEATS`). Little finds (`CF_FINDS`): wordless until tapped, counted on the device; add new ones
+  there. Ida walks out to wipe a table (`idaState()`, by the clock). The café plays its own kissa-jazz trio. Tests reach
+  off-screen spots through `cafeFocus` (`__cafeSpot`, `__cafeFind`, `__townSpot`).
+- Serve (`10-serve.js`, Sisi 15 Dec 2026, after Panfu's ice-cream game, own art): a speech-bubble sticker "Serve" over
+  the machine opens its own canvas (195 px wide, whole-number scale): residents show a layered drink, you build it from jars
+  (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), or a cake slice from the stand (strawberry/chocolate, `srvCake`), drag the cup to the person (or tap cup, then person); they leave
+  coins on the counter you tap to collect (left-overs count at the end); pastel look (Sisi: "cuter", no dark wood); 60 s, goal 40 pays 15 coins, at most 3
+  paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
+
 ## The cottage room until 25 Dec 2026 (replaced by `03-room.js`)
 - Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
 - Furniture was draggable in a room seen from the front: bought pieces saved in `hp`, the cottage's own (`CB`) as offsets in `hb`.

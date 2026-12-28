@@ -465,7 +465,7 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
 function sceneBox(){if(scene==='house'&&hroom===0&&innerWidth>=1180)return {w:RW+180,h:RH+50,top:0,bot:0,desk:true};   /* your room on a computer: big, the tray beside it (03-room.js) */
   if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:realDpr()>=2?Math.min(ARH,384)+4:Math.min(ARH+4,Math.floor((innerHeight-104)/2)),top:40,bot:64};   /* at least twice as big, a low window scrolls */   // the arcade on a computer: four rows of games at a time sign included (Vera, 13 Dec 2026)
-  if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:300,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+  if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+120,h:376,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 /* the iOS app without bars (html.edge): what the Dynamic Island and the home bar cover, in CSS px (0 everywhere else) */
 let SAT=0,SAB=0;const edgeProbe=document.documentElement.classList.contains('edge')?document.createElement('div'):null;
 if(edgeProbe){edgeProbe.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:0;visibility:hidden;pointer-events:none;border-top:var(--sat) solid;border-bottom:var(--sab) solid';document.body.appendChild(edgeProbe);
@@ -495,7 +495,7 @@ function resize(){edgeRead();
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
-  if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}
+  if(SB.desk){k=Math.max(SB.cafe&&vw*dpr0>=SB.w*2?2:1,Math.floor(f+.02));pxExact=true;}
   /* the garden on a phone uses the plain fit (Sisi, 15 Dec 2026, after comparing three steps: "eine Stufe näher"; the step out from 14 Dec night is undone) */
   if(compactFarm())k=3;
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
