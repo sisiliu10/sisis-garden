@@ -10,6 +10,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Schichten: ein Tipp auf die Tafel, man steht mit Schürze hinter der Theke, Ida macht Pause auf dem Balkon. Die Bewohner wünschen sich etwas in einer Blase, man bringt es ihnen. Bis zu drei Leute zusammen. Das Fenster "Serve" ist dafür weg.
 - Technik: Hintergrund, Theke und Krone werden einmal pro Breite und Jahreszeit gemalt, ein Bild kostet so viel wie vorher. Sitzplatznummern sind geblieben.
 - Annahmen: 70 Sekunden, 12 Gäste als Ziel, 15 Münzen wie bei Serve, höchstens dreimal am Tag. Endet die Schicht dessen, der angefangen hat, ist sie für alle vorbei. Terrasse, Garten ums Café und Kreidetafel sind raus.
+## 28 Dec 2026: Im Bett liegt man jetzt wirklich
+- Sisi: "Figur sieht im Bett weird aus". Bisher stand der Kopf aufrecht auf dem Kissen, mit Mütze und ohne Körper.
+- Jetzt liegt der Kopf schräg auf dem Kissen (`rmSleepHead`, jede Frisur, Mütze und Brille ab), die Decke reicht bis zum Kinn und wölbt sich über dem Körper, der leise atmet (`rmDuvet`, geht mit jeder Bettform und jedem Muster, auch zu zweit).
+
+## 28 Dec 2026: Eine Blume gedrückt halten und umpflanzen (live, Sisi: "Ja, live")
+- André im Spiel: "Wie pflanze ich meine Blume um??". Der Gärtnermodus lag nur hinter "+ Add". Sisi zum Vorschlag: "Ja".
+- Hält man eine eigene Pflanze gut eine halbe Sekunde, geht der Gärtnermodus auf, die Pflanze ist gewählt und lässt sich gleich weiterziehen. Undo und Done wie immer. Ein Tipp gräbt weiter nichts aus, ein Wisch schaut sich nur um.
+- Annahme: etwas länger halten als bei Deko (`FL_HOLD` 550 ms), weil der Finger vor dem Wischen oft auf der Wiese ruht.
 
 ## 28 Dec 2026: sofort offline, wenn man die App verlässt
 - Sisi: "Ist es up to Date ob ich online / offline bin? Also 1 sek nachdem ich nicht mehr in der App bin". Vorher meldete sich das Spiel beim Wegwischen, Sperren oder Tabwechsel nicht ab, der Server merkte es erst später.

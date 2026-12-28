@@ -1,6 +1,6 @@
 /* ================= the gardener mode (André's wish, 27 Dec 2026: "ein Gärtnermodus, wo man Sachen verschieben / löschen kann, vs immer bei jedem Klick") =================
    "+ Add" -> "Gardener". Only here is anything dug up, and only here do plants move; an ordinary tap in the garden never picks up
-   or digs out. The bars are away. Drag a thing to move it; tap it and yellow corners show it is picked, with one button beside it:
+   or digs out. A plant held for a moment opens the mode too, picked and in your hand (Sisi, 28 Dec 2026: André didn't find it). The bars are away. Drag a thing to move it; tap it and yellow corners show it is picked, with one button beside it:
    "Dig up" for a plant, "Store" for a bought thing. A swipe looks around; big ground things (beds, pool...) are held or picked
    first, so a swipe over them scrolls. Undo takes back every step since you came in, Done (Escape) ends it.
    arr: {sel, undo:[snapshots], last}. A thing: {k:'fl',t} plant, {k:'deco',h}, {k:'pet',id}, {k:'big',id}, {k:'bed',id}. */
@@ -40,15 +40,19 @@ function gkDown(e){if(!e.isPrimary)return;const x=e.clientX/S-VX,y=e.clientY/S+c
   try{cvs.setPointerCapture(e.pointerId);}catch(er){}}
 function gkTap(T){if(!arr)return;arr.sel=T&&!gkSame(T,arr.sel)?T:null;if(arr.sel){buzz('tap');try{Sfx.click();}catch(e){}
   const q=T.k==='fl'&&flMine().p[gkFl(T)];if(q)sqHit('fl'+q.x+','+q.y,.5);}}
-/* a plant in your hand: it slides from free spot to free spot, like when you plant it */
-function flDragDown(e,T){const q=flMine().p[gkFl(T)];if(!q)return false;
-  const d=flDrag={pid:e.pointerId,id:T.t,q,now:true,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
-  d.lift=()=>dragLift(d);dragHold(d,e,0);return true;}
-cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId||!dragGo(d,e))return;const m=flMine(),q=d.q,x=q.x,y=q.y;
+/* a plant in your hand: it slides from free spot to free spot, like when you plant it. Outside the mode (now = false) it is held first */
+const FL_HOLD=550;   /* longer than VB_HOLD: a finger often rests on the meadow before it swipes */
+function flDragDown(e,T,now=true){const q=flMine().p[gkFl(T)];if(!q||!e.isPrimary)return false;
+  const d=flDrag={pid:e.pointerId,id:T.t,q,now,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
+  d.lift=()=>{if(flDrag!==d)return;if(!now){if(!flMine().p.includes(q)){flDrag=null;return;}gkStart();if(!arr){flDrag=null;return;}sqHit('fl'+q.x+','+q.y,1);}dragLift(d);};
+  dragHold(d,e,FL_HOLD);return true;}
+const flHoldDown=(e,x,y)=>{const T=arrCanStart()&&gkAt(x,y);return !!T&&T.k==='fl'&&flDragDown(e,T,false);};   /* the plant in front, held in the ordinary garden */
+cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId)return;const go=dragGo(d,e);if(go===null)flDrag=null;if(!go||!d.on)return;
+  if(!d.mv&&Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return;d.mv=true;const m=flMine(),q=d.q,x=q.x,y=q.y;
   q.x=q.y=-9999;const s=flNear(m,e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];   /* itself out of the way while we look */
   if(Math.hypot(q.x-(d.lx||d.x0),q.y-(d.ly||d.y0))>=10){d.lx=q.x;d.ly=q.y;try{Sfx.tick(.2);}catch(er){}}});
-function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;const q=d.q;
-  if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.on){gkTap({k:'fl',t:q.t});return;}
+function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;clearTimeout(d.tm);const q=d.q;
+  if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.mv){gkTap({k:'fl',t:q.t});return;}
   flSave();try{Sfx.drop();}catch(er){}buzz('drop');sqHit('fl'+q.x+','+q.y,1);for(let k=0;k<4;k++)spawn({kind:'puff',x:q.x+(Math.random()*12-6),y:q.y,vy:-5,life:.4});
   for(let r=4;blocked(av.x,av.y)&&r<40;r+=4){if(!blocked(av.x,av.y+r))av.y+=r;else if(!blocked(av.x,av.y-r))av.y-=r;}}
 cvs.addEventListener('pointerup',e=>flDragEnd(e));cvs.addEventListener('pointercancel',e=>flDragEnd(e,true));

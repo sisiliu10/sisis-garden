@@ -128,6 +128,33 @@ function rmSit(id){if(rmSeatOn()&&RM_SEATS[rmSeat][0]===id){rmSeat=null;lastPres
   rmSeat=s;napping=false;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.4);}catch(e){}buzz('tap');}
 function rmSitDraw(id,t){rmSitters().forEach(o=>{if(RM_SEATS[o.s][0]!==id)return;const q=rmSeatXY(o.s);if(q)drawAvatar(g,q[0],q[1],o.look,{sit:true,shadow:false,blink:((t+o.s)%4)<.12,t});});}
 
+/* ---------- asleep in the bed (Sisi, 28 Dec 2026: "Figur sieht im Bett weird aus", an upright head stood on the pillow): the head lies along the bed, seen from above,
+   crown to the headboard, hat and glasses off; under the blanket lies a body that breathes. One drawing for every look and every bed ---------- */
+function rmSleepHead(x,y,look,r){const m=r?1:-1,hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),sk=look.skin,sd=shade(sk,-.12),O='#2a2430',st=look.hair,p=(a,b,c)=>R(x+(m>0?a:-a),y+b,1,1,c),
+    blob=(f,c)=>{for(let b=-12;b<9;b++)for(let a=-16;a<14;a++)if(f(a,b))p(a,b,typeof c==='function'?c(a,b):c);},dsc=(a0,b0,q)=>(a,b)=>(a-a0)**2+((b-b0)*1.15)**2<=q*q;
+  const long=st==='long'||st==='bob',H=[dsc(0,0,7.3)];   /* everything that is hair or head, with one dark line round it */
+  if(long){H.push(dsc(-3,1,st==='long'?7.6:6.6));if(st==='long')H.push(dsc(-7,2,5),dsc(-3,-4,5));}
+  if(st==='bun')H.push(dsc(-8,-5,3.6));if(st==='pony'){H.push(dsc(-5,-6,3.2),dsc(-1,-8,2.6));}
+  const all=(a,b)=>H.some(f=>f(a,b));blob((a,b)=>!all(a,b)&&(all(a-1,b)||all(a+1,b)||all(a,b-1)||all(a,b+1)),O);
+  blob(all,(a,b)=>!all(a-1,b-1)||!all(a-2,b-1)?hl:!all(a,b+2)?hd:hc);
+  if(st==='bun')blob((a,b)=>dsc(-5,-3,2.2)(a,b)&&!dsc(-4,-2,2)(a,b),hd);if(st==='pony')p(-4,-5,'#e85a7a');
+  /* the face: s = how far from the crown to the chin, q = along the eyes */
+  blob((a,b)=>{const s=a*.8+b*.9,q=a*.5-b;return dsc(0,0,7.3)(a,b)&&s>(Math.abs(q)<4?-2.4:-1.4)&&dsc(1.6,1,6.6)(a,b);},(a,b)=>a*.8+b*.9>5.4?sd:sk);
+  [[-2,2],[-1,2],[0,1],[3,-1],[4,-1],[5,-2]].forEach(([a,b])=>p(a,b,O));   /* two closed eyes on the slant */
+  [[-1,4],[0,4],[6,0],[6,1]].forEach(([a,b])=>p(a,b,'#f5a0ac'));p(3,2,'#c75b6c');p(4,2,'#c75b6c');}
+const rmDuvets={};
+/* the blanket as a map of heights: every pixel of the flat one (pattern and all) is lifted by the body under it */
+function rmDuvet(r,L,br){const s=rmSprite('bed',r),k=[r,L.join(),br].join('|');let m=rmDuvets[k];if(m&&m.s===s)return m.cv;
+  const ht=(a,b)=>{let h=0;for(const a0 of L){const w=L.length>1?6.5:b<30?8:7,d=Math.abs(a-a0)/w;if(d>=1)continue;const e=b<18?0:b<21?5:b<30?5+br:b<39?4:b<44?4.6:b<48?(48-b)*1.1:0;h=Math.max(h,e*Math.sqrt(1-d*d));}return h;};
+  const W=s.cv.width,H=s.cv.height,D=s.cv.getContext('2d').getImageData(0,0,W,H).data,cv=rmCv(W,H),x=cv.getContext('2d'),at=(i,j)=>{const p=i+.5-RM_SX,q=(j+.5-RM_SY+16)*2,u=(q+p)/2,v=(q-p)/2;return r?[v,u]:[u,v];};
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const [a,b]=at(i,j);if(a<1||a>31||b<18||b>49)continue;const e=ht(a,b),h=Math.round(e);if(!h)continue;const o=(j*W+i)*4;if(!D[o+3])continue;
+    const c='#'+[0,1,2].map(n=>D[o+n].toString(16).padStart(2,'0')).join(''),g0=e-ht(...at(i-2,j-1)),g1=e-ht(...at(i+2,j+1)),lit=g0>1.1&&b>23;x.fillStyle=g1>1.1&&b<43?shade(c,-.12):lit?shade(c,.1):c;x.fillRect(i,j-h,1,h+1);}
+  rmDuvets[k]={s,cv};return cv;}
+function rmSleepDraw(p,t){const L=bedSleepers();if(!L.length)return;const A=L.map((z,i)=>16+(L.length>1?(i?8:-8):0)),[x,y]=rmSprAt(p);
+  L.forEach((z,i)=>{const b=11,[u,v]=p[2]?[p[0]+b,p[1]+A[i]]:[p[0]+A[i],p[1]+b],[hx,hy]=rmXY(u,v).map(Math.round);
+    if(z.look.chick)drawAvatar(g,hx,hy-12,z.look,{frame:0,blink:true,t:0,shadow:false});else rmSleepHead(hx,hy-19,z.look,p[2]);});
+  g.drawImage(rmDuvet(p[2],A,Math.sin(t*1.6)>0?.9:0),x,y);}
+
 /* ---------- your animal comes in and sleeps on the rug; a tap = a heart ---------- */
 let rmLoveT=-9;
 const rmMochi=()=>!!rmAt('rug')&&!riding&&!livePeers().some(p=>p.ride)&&!(hfDrag&&hfDrag.moved&&hfDrag.id==='rug');

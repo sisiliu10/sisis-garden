@@ -137,6 +137,18 @@ def sow_and_water(pw, chk, device):
         chk("a grown plant stays however often you tap it (Sisi, 24 Dec 2026)", F()["n"] == 1, str(F()))
         # André, 27 Dec 2026: nothing is dug up by an ordinary tap, only in the gardener mode
         chk("and no shovel, no button comes up", pg.evaluate("()=>window.__arr.state()") is None and not seen(c.btn("Dig up")))
+        # Sisi, 28 Dec 2026 (André didn't find how to move a flower): holding a plant opens the gardener mode with it in your hand
+        x, y = pg.evaluate("()=>window.__floraSpot(0)"); q = F()["plants"][0]; mode = lambda: pg.evaluate("()=>window.__arr.state()")
+        fire("pointerdown", x, y); pg.wait_for_timeout(100); fire("pointermove", x, y - 30); pg.wait_for_timeout(700); fire("pointerup", x, y - 30); pg.wait_for_timeout(300)
+        chk("a swipe that starts on a plant only moves the view", mode() is None and F()["plants"][0]["y"] == q["y"])
+        x, y = pg.evaluate("()=>window.__floraSpot(0)")
+        fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointerup", x, y); pg.wait_for_timeout(300)
+        chk("held, the gardener mode opens and the plant is picked", mode() is not None and seen(c.btn("Dig up")) and F()["n"] == 1 and F()["plants"][0]["x"] == q["x"])
+        c.press(c.btn("Done")); pg.wait_for_timeout(300); x, y = pg.evaluate("()=>window.__floraSpot(0)")
+        a, b = pg.evaluate("()=>window.__garden(24,0)"), pg.evaluate("()=>window.__garden(0,0)"); dx = a[0] - b[0]
+        fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointermove", x + dx / 2, y); fire("pointermove", x + dx, y); fire("pointerup", x + dx, y); pg.wait_for_timeout(300)
+        chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
+        c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
         c.press(pg.locator("#bAdd")); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(300)
         chk("in the gardener mode a tap only picks it", F()["n"] == 1 and seen(c.btn("Dig up")))
