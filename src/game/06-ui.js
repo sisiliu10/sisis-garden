@@ -251,12 +251,11 @@ const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
   if(scene==='house'&&hroom===0){if(rmBarOn)rmShut();else rmOpen();return;}   /* in your room: walls, floor, things, colours (03-room.js) */
-  document.getElementById('aArr').hidden=true;   /* no Move button (Sisi, 24 Dec 2026): things are dragged or tapped straight in the garden */
   storedMenu();
   addM.classList.add('show');
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
-document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');arrStart();};
+document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');gkStart();};
 /* no Plant in + Add (Sisi, 24 Dec 2026): it has its own button beside the map (10-flora.js) */
 /* no To-do in + Add (Sisi, 19 Dec 2026): to-dos are added by tapping the washing line */
 function addItem(bed){

@@ -1,4 +1,4 @@
-/*5ad76b8004*/
+/*1fc566f317*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -1082,6 +1082,7 @@ b.append(vegIcon('lettuce'),tx,pr);b.onclick=()=>{if(drive&&drive.tr){vgClose();
 vgM.querySelector('#vegN').textContent=wallet().n<c?'You need '+(c-wallet().n)+' more coins. Sell from the crate to save up.':'More beds, more harvest.';
 vgM.classList.add('show');}
 function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
+if(vbAuto.k===k){w.vb=w.vb||{};w.vb[k]=vbAuto.o.slice();}
 w.n-=c;saveWallet();m.n=k+1;vgSave();const P=vgBedRect(k);
 for(let n=0;n<14;n++)spawn({kind:'puff',x:P.x0+Math.random()*VBW,y:P.y0+Math.random()*VBH,vy:-6,life:.5});try{Sfx.grow();}catch(e){}
 vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');upWow('UPGRADE!',vegSticker('lettuce'),'Six more plots!');return true;}
@@ -1137,6 +1138,5 @@ R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);
 const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
 if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
 else if(kind==='dive'){I(3,2,7,1,'#7fb2e8');I(9,2,1,1,'#e8506c');I(3,3,2,7,'#8fa0d6');I(3,5,2,1,'#5c9a3c');I(3,7,2,1,'#5c9a3c');I(6,8,4,2,'#4b9bd6');I(7,8,2,1,'#9fc4ef');}
-else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c99b5c');I(4,6,5,1,'#9f9ca2');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9f9ca2');}
 else{
 I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c99b5c');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#d9c4a3');I(6,6,1,1,'#d9c4a3');I(8,6,1,1,'#d9c4a3');}}
