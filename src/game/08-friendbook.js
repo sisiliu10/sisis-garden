@@ -37,6 +37,15 @@ function deAgo(t,full){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<
   return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
 function fbStatusDe(gd,full){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t,full):''};}
 
+/* a friend comes or goes: the open book says so right away (Sisi, 28 Dec 2026: "1 sek nachdem ich nicht mehr in der App bin").
+   Not while you type in the book, a new picture of the page would throw your words away. */
+let fbOnWas=new Set();
+setInterval(()=>{if(!started||document.hidden)return;const on=onlineIds();let ch=false;
+  myFr().forEach(id=>{if(on.has(id)===fbOnWas.has(id))return;ch=true;if(!on.has(id)){const gd=gardensList.find(x=>x.id===id);if(gd)gd.data.seen=Date.now();}});
+  if(!ch)return;const a=document.activeElement;
+  if(gardensM.classList.contains('show')){if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&gardensM.contains(a))return;renderGardens(true);}
+  fbOnWas=on;},500);
+
 /* ---------- handmade pixel stickers ---------- */
 const FA={k:'#5a3a2e',w:'#fffaf0',r:'#ff6f91',R:'#d94a6c',p:'#ffb3c6',y:'#ffd966',Y:'#e8a93a',b:'#9cc9ff',B:'#5b8fd9',g:'#9cc97a',G:'#5e9a4a',o:'#ff9a3c',n:'#a0673e',e:'#2a1e1e',c:'#ffe8d6'};
 const STK={

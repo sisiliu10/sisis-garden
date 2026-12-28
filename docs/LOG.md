@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: sofort offline, wenn man die App verlässt
+- Sisi: "Ist es up to Date ob ich online / offline bin? Also 1 sek nachdem ich nicht mehr in der App bin". Vorher meldete sich das Spiel beim Wegwischen, Sperren oder Tabwechsel nicht ab, der Server merkte es erst später.
+- Jetzt meldet es sich beim Verstecken sofort ab und beim Zurückkommen wieder an (`signOff`), die Leitung bleibt offen. Das offene Freundebuch zeigt den Wechsel gleich.
+- Annahmen: gilt auch für einen anderen Tab am Computer. Vier gewinnt wartet 20 s auf den anderen, damit ein kurzer Blick in eine andere App das Spiel nicht beendet.
+
 ## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
 - Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
 - Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".

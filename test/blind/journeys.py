@@ -2410,6 +2410,29 @@ def friend_online(pw, chk, device):
         c.close()
 
 
+# --- leaving the app (swiped away, locked, another tab) makes you offline for friends at once, coming back online again (Sisi, 28 Dec 2026) ---
+def friend_leaves(pw, chk, device):
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(2500)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(2500)
+        b.get_by_role("button", name="Boy").first.click(); b.locator("#nm").fill("André"); b.locator("#done").click(); b.wait_for_timeout(600)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI); a.evaluate("()=>window.__invite.befriend('uid-andre')")
+        a.bring_to_front(); a.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        c.press(c.btn("Friends")); a.wait_for_timeout(700)
+        st = lambda: a.evaluate("()=>{const e=[...document.querySelectorAll('#glist .apol')].find(x=>x.textContent.includes('André'));const p=e&&e.querySelector('.pst');return p?p.textContent:'';}")
+        chk("he is in the game: online", wait_text_fn(a, lambda: st() == "online", 6000), st())
+        hide = "h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'));}"
+        b.evaluate(hide, True)
+        chk("he leaves the app: a second later he isn't online any more", wait_text_fn(a, lambda: st() == "just now", 1500), st())
+        a.wait_for_timeout(3500)
+        chk("and it stays that way while he is away", st() == "just now", st())
+        b.evaluate(hide, False)
+        chk("he comes back: online again", wait_text_fn(a, lambda: st() == "online", 3000), st())
+    finally:
+        c.close()
+
+
 # --- find any player by name or username, from the field on top of the friend book (Sisi, 25 Dec 2026) ---
 def find_player(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -2857,6 +2880,8 @@ JOURNEYS = [
     ("P window typing", window_typing, PHONE),
     ("D friend online", friend_online, DESKTOP),
     ("P friend online", friend_online, PHONE),
+    ("D friend leaves", friend_leaves, DESKTOP),
+    ("P friend leaves", friend_leaves, PHONE),
     ("D post robin", post_robin, DESKTOP),
     ("P post robin", post_robin, PHONE),
     ("D chick", chick, DESKTOP),

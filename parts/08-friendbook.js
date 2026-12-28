@@ -1,4 +1,4 @@
-/*80e70d6ee1*/
+/*6eb7db4c21*/
 
 
 
@@ -36,6 +36,15 @@ if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return 'today
 if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday'+(full?' '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'');if(d<30)return Math.max(2,Math.round(d))+' days ago';
 return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
 function fbStatusDe(gd,full){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t,full):''};}
+
+
+
+let fbOnWas=new Set();
+setInterval(()=>{if(!started||document.hidden)return;const on=onlineIds();let ch=false;
+myFr().forEach(id=>{if(on.has(id)===fbOnWas.has(id))return;ch=true;if(!on.has(id)){const gd=gardensList.find(x=>x.id===id);if(gd)gd.data.seen=Date.now();}});
+if(!ch)return;const a=document.activeElement;
+if(gardensM.classList.contains('show')){if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&gardensM.contains(a))return;renderGardens(true);}
+fbOnWas=on;},500);
 
 
 const FA={k:'#5a3420',w:'#fffdf7',r:'#e8506c',R:'#e8506c',p:'#f4a7b9',y:'#f2d16b',Y:'#f2a03a',b:'#9fc4ef',B:'#6fa6e3',g:'#8fd17c',G:'#5f9a50',o:'#f2a03a',n:'#a06c48',e:'#1d1a22',c:'#fde4d0'};
