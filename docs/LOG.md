@@ -9,6 +9,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Tulpe unten, dritter Reiter "Bouquet": 3 bis 6 reife kleine Blumen antippen, "Tie". Der Strauß liegt in der Hand (Freunde sehen ihn) und geht an Freunde, Ida, die vier Bewohner oder in die neue Vase im Zimmer. Ein normaler Tipp pflückt nie etwas.
 - Die Frage "Still working on ...?" ist raus (sie gehörte zu den alten Projekten).
 - Annahmen: 10 Münzen pro Strauß von Ida und Bewohnern, je einmal am Tag; an Freunde zählt er zu den drei Briefen am Tag; ein Strauß auf einmal; große Pflanzen bleiben stehen.
+## 28 Dec 2026: Der Einkaufswagen in der Leiste ist aus Holz (live)
+- Sisi: "think about whether the blue cart looks good in the nav bar". Das Blau mit weißem Gestell sah nach Supermarkt aus. Aus drei Holz-Varianten nahm sie dieselbe Form in Holz mit gelben Rädern.
 
 ## 28 Dec 2026: Platz für 150 Pflanzen (live)
 - André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
