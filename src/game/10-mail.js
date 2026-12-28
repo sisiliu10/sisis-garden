@@ -20,9 +20,9 @@ function mbSeal(P,cx,cy,br,fall){const rows=[3,5,6,7,7,7,7,7,7,6,5,3],jg=[0,1,0,
     if(j&&j<11)P(l+o+(s<0?1:0),y,r-l-1,1,j<3?'#e8506c':'#d9483b');}));
   if(!br){mbHeart(P,cx-4,cy-3,'#f4a7b9');P(cx-3,cy-2,1,1,'#fffdf7');}}
 /* the stamp: who wrote, their own face; the welcome letter a tulip */
-function mbStamp(c,a,b,look){const P=mbPen(c),n=17;P(a,b,n,n,'#fffdf7');
+function mbStamp(c,a,b,look,col){const P=mbPen(c),n=17;P(a,b,n,n,'#fffdf7');
   for(let i=1;i<n;i+=2){P(a+i,b,1,1,'#d9c4a3');P(a+i,b+n-1,1,1,'#d9c4a3');P(a,b+i,1,1,'#d9c4a3');P(a+n-1,b+i,1,1,'#d9c4a3');}
-  P(a+2,b+2,n-4,n-4,look?'#f4a7b9':'#b8e0a8');
+  P(a+2,b+2,n-4,n-4,look?col||'#f4a7b9':'#b8e0a8');
   if(!look){P(a+8,b+9,1,5,'#3c8a3a');P(a+6,b+10,1,2,'#4f9e43');P(a+7,b+11,1,2,'#4f9e43');P(a+10,b+10,1,2,'#4f9e43');P(a+9,b+11,1,2,'#4f9e43');P(a+6,b+5,5,3,'#e8506c');P(a+6,b+4,1,1,'#e8506c');P(a+8,b+4,1,1,'#e8506c');P(a+10,b+4,1,1,'#e8506c');P(a+7,b+8,3,1,'#c96f6f');return;}
   const v=document.createElement('canvas');v.width=20;v.height=34;const keep=X,x=v.getContext('2d',{willReadFrequently:true});try{X=x;drawAvatar(X,10,32,look,{shadow:false,t:0});}catch(e){}finally{X=keep;}
   const d=x.getImageData(0,0,20,34).data;let top=0;while(top<20&&!d.subarray(top*80,top*80+80).some((q,i)=>i%4===3&&q>40))top++;
