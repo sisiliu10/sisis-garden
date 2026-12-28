@@ -16,6 +16,9 @@ M={ # material: [highlight, light, base, shade, outline]
  'pur':   ['c9a6e8','b97a8c','6a3aa0','221a42','17132e'],
  'brn':   ['dfa868','8a5a36','6b4430','5a3420','3b2a22'],
  'wht':   ['ffffff','fffdf7','eef3f2','cfd6da','9f9ca2'],
+ 'egg':   ['ffffff','fffdf7','f6ead2','dab78c','8a5a36'],
+ 'wool':  ['ffffff','fffdf7','f6ead2','d9c4a3','8a5a36'],
+ 'log':   ['f6ead2','dfa868','c99b5c','8a5a36','3b2a22'],
  'seed':  ['f6ead2','f6ead2','ffd23f','f2d16b','dfa868'],
 }
 class C:
@@ -205,9 +208,47 @@ def sunflower():
   c.ell(12,9,4.2,4.2,'brn')
   for x,y in((11,8),(13,9),(12,10),(10,10),(14,7)):c.put(x,y,'brn',0 if x<12 else 3)
   return c
-ALL=dict(radish=radish,lettuce=lettuce,potato=potato,tomato=tomato,carrot=carrot,cabbage=cabbage,straw=straw,beet=beet,pumpkin=pumpkin,pea=pea,corn=corn,aubergine=aubergine,melon=melon,sunflower=sunflower)
+# not sown: from the forest, the hen, Mochi (and the barn's saw)
+def berry():
+  c=C()
+  for cx,cy in((7.5,14.5),(16.5,14),(12,18)):
+    c.ell(cx,cy,4.6,4.4,'red');c.put(int(cx-2),int(cy-2),'wht',0)
+    for x in range(int(cx-6),int(cx+6)):   # each berry keeps its own rim where they touch
+      for y in range(int(cy-6),int(cy+6)):
+        d=((x+.5-cx)/4.6)**2+((y+.5-cy)/4.4)**2
+        if 1<d<1.45 and 0<=y<N and c.g[y][x] and c.g[y][x][0]=='red': c.put(x,y,'red',4)
+  c.line(8,10,12,5,'dleaf',2);c.line(16,9,12,5,'dleaf',2);c.leaf(12,5.5,17.5,3.5,1.5,'leaf',vein=False)
+  return c
+def egg():
+  c=C();c.ell(12,14.5,6.5,7,'egg');c.ell(12,11.5,5,6.5,'egg')
+  for y in range(N):
+    for x in range(N):
+      if c.g[y][x]:
+        l=-((x+.5-12)*.6/7+(y+.5-13.5)*.8/8);c.g[y][x]=('egg',1 if l>.25 else 3 if l<-.5 else 2)
+  c.put(9,9,'egg',0);c.put(9,10,'egg',0);c.put(10,8,'egg',0)
+  return c
+def wool():
+  c=C()
+  for cx,cy in((8.5,8.5),(15,8),(5.5,13),(18.5,13),(8,18),(15.5,18)): c.ell(cx,cy,4,3.8,'wool')
+  c.ell(12,13,5.5,5,'wool')
+  for x,y in((9,11),(10,10),(11,10),(12,11),(12,12),(11,13),(15,14),(16,13),(17,14),(17,15),(7,15),(8,16),(9,16),(10,15)): c.put(x,y,'wool',3)
+  return c
+def wood():
+  c=C()
+  for cx,cy in((12,8),(6.8,16.5),(17.2,16.5)):
+    c.ell(cx,cy,5.2,5,'brn',shade=False);c.ell(cx,cy,4,3.9,'log',shade=False)
+    c.ell(cx-.3,cy-.3,2.8,2.7,'log',shade=False)
+    for y in range(N):
+      for x in range(N):
+        d=((x+.5-cx)**2+(y+.5-cy)**2)**.5
+        if 1.9<d<2.8: c.put(x,y,'log',1)
+        elif d<1: c.put(x,y,'log',3)
+        elif 4.6<d<=5.2 and (x+.5-cx)+(y+.5-cy)<0: c.put(x,y,'brn',1)
+        elif 5.2<d<6 and c.g[y][x] and c.g[y][x][0]=='brn': c.put(x,y,'brn',4)
+  return c
+ALL=dict(radish=radish,lettuce=lettuce,potato=potato,tomato=tomato,carrot=carrot,cabbage=cabbage,straw=straw,beet=beet,pumpkin=pumpkin,pea=pea,corn=corn,aubergine=aubergine,melon=melon,sunflower=sunflower,berry=berry,egg=egg,wool=wool,wood=wood)
 out={}
-sc=8;im=Image.new('RGB',(len(ALL)*(N+4)*sc//2*1,(N+4)*sc*2),'#fffdf7')
+sc=8;im=Image.new('RGB',(len(ALL)*(N+4)*sc//2*1,(N+4)*sc*3),'#fffdf7')
 for i,(k,f) in enumerate(ALL.items()):
   c=f();c.outline();rows,pal=c.rows();out[k]=[rows,pal]
   ox=(i%7)*(N+4)*sc;oy=(i//7)*(N+4)*sc
@@ -217,5 +258,5 @@ for i,(k,f) in enumerate(ALL.items()):
         col=pal[ch]
         for a in range(sc):
           for b in range(sc): im.putpixel((ox+x*sc+a+2*sc,oy+y*sc+b+2*sc),tuple(int(col[j:j+2],16) for j in (1,3,5)))
-im=im.crop((0,0,7*(N+4)*sc,2*(N+4)*sc));im.save('/home/claude/work/veg.png')
-json.dump(out,open('/home/claude/work/veg.json','w'))
+im=im.crop((0,0,7*(N+4)*sc,3*(N+4)*sc));W=sys.argv[1] if len(sys.argv)>1 else '.';im.save(W+'/veg.png')
+json.dump(out,open(W+'/veg.json','w'))

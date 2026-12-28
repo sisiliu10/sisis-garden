@@ -1,4 +1,4 @@
-/*c9f5d77893*/
+/*4b73863a97*/
 
 
 
@@ -108,7 +108,7 @@ function dvTap(lx,ly){if(moving||!(dvNear(lx,ly)||dvCallHit(lx,ly))||!dvCan()||p
 let dvAskEl=null;
 const dvAsking=()=>!!dvAskEl&&dvAskEl.isConnected&&giftCard.classList.contains('show');
 function dvAsk(){const h=dvHost(),c=document.createElement('canvas');c.width=c.height=24;c.style.width=c.style.height='48px';c.getContext('2d').drawImage(dvDuckCv(0,poolIce(),1),0,0);
-dvAskEl=document.createElement('div');dvAskEl.className='gto';dvAskEl.textContent=(!visiting&&poolGreen()?'Clean the pool with Duck Dive':'Play Duck Dive')+(h&&h.name?' with '+h.name:'')+'?';
+dvAskEl=document.createElement('div');dvAskEl.className='gto';dvAskEl.textContent='Wanna play'+(h&&h.name?' with '+h.name:'')+'?';
 giftCard.textContent='';giftCard.append(dvAskEl,giftCell('Play',c,()=>{giftClose();if(scene==='garden'&&!moving&&dvCan())dvOpen();}));giftCard.classList.add('show');dvAskPut();dvSnd('quack',.3);buzz('tap');}
 
 function dvAskPut(){const [sx,sy]=window.__garden(dvIdleAt()[0]+1,POOL.y1+10),up=window.__garden(0,POOL.y0-10)[1],w=giftCard.offsetWidth,h=giftCard.offsetHeight;

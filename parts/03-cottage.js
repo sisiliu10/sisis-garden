@@ -1,4 +1,4 @@
-/*4ac3b645c9*/
+/*041378106d*/
 
 const ISLE_OFF=true;
 const BURGER_OFF=true;
@@ -12,6 +12,7 @@ const HOBJ=[
 
 {pc:'desk',get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();}},
 {pc:'bed',get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;}},
+{pc:'sofa',get label(){return rmSeatOn()?'Get up':'Sit down';},act:()=>rmSit('sofa')},{pc:'bean',get label(){return rmSeatOn()?'Get up':'Sit down';},act:()=>rmSit('bean')},
 {pc:'shelf',label:'Open bookshelf',act:()=>openBooks()},
 {pc:'rec',get label(){return musicWanted?'Change the record':'Play a record';},sub:'Pick the music',act:()=>openRecords()},
 {pc:'ward',own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);}},
@@ -39,7 +40,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks();
 
 av.swim=false;av.jump=null;
 scene='house'; hroom=0; kSeat=null; try{Sfx.door();}catch(e){}
-av.x=RM_CX; av.y=194; rmGl=null; roomOrigin(); av.back=true; av.target=null; av.water=0; deskSit=false;
+av.x=RM_CX; av.y=194; rmGl=null; roomOrigin(); av.back=true; av.target=null; av.water=0; deskSit=false;rmSeat=null;
 closePanel(); editing=false;
 worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
 cat.x=RM_CX+12; cat.y=186;
@@ -77,13 +78,14 @@ if(av.y>206){exitHouse();return;}
 deskSpot();
 houseNear=null; let bd=1e9;
 const door=!napping&&av.y>188&&Math.abs(av.x-RM_CX)<18;
-if(!door)for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.pc==='pin'?14:22)&&d<bd){bd=d;houseNear=o;}}
+if(!door)for(const o of HOBJ){if(o.own&&visiting||!rmAt(o.pc))continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.pc==='pin'?14:22)&&d<bd){bd=d;houseNear=o;}}
 if(rmBarOn)setPrompt(null);
 else if(houseNear) setPrompt(houseNear.label,'E');
 else if(door) setPrompt('Go outside','↓');
 else setPrompt(null);
 if(napping&&(av.moving||av.target)){napping=false;napT=0;}
 if(deskSit&&(av.moving||av.target))standDesk();
+if(rmSeat!==null&&(av.moving||av.target||!rmAt(RM_SEATS[rmSeat][0]))){rmSeat=null;lastPres='';}
 if(napping){napT=Math.min(1,napT+dt); if(Math.random()<dt*1.6) {const [zx,zy]=rmPillow(0,1);spawn({kind:'z',x:zx+8+Math.random()*4,y:zy-14,vy:-9,life:1.6});}}
 parts.forEach(q=>{q.age+=dt;if(q.kind==='z'){q.y+=q.vy*dt;q.x+=Math.sin(q.age*4)*.3;}});
 parts=parts.filter(q=>q.age<q.life);
