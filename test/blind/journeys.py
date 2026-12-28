@@ -347,7 +347,7 @@ def menu_and_cottage(pw, chk, device):
         c.close()
 
 
-GAME_AT = {"draw": "garden", "hive": "garden", "bee": "garden", "hang": "garden", "egg": "garden", "quiz": "cafe", "c4": "cafe", "two": "cafe",
+GAME_AT = {"draw": "garden", "hive": "garden", "bee": "garden", "egg": "garden", "quiz": "cafe", "c4": "cafe",
            "coop": "forest", "booth": "forest", "crush": "house"}
 
 
@@ -1255,65 +1255,6 @@ def safety(pw, chk, device):
         c.close()
 
 
-# --- Twofold: the daily number puzzle on a café table (drag, tap, keys, undo, hint, solve, today's list) ----------
-def twofold(pw, chk, device):
-    c = Ctx(pw, device); pg = c.pg
-    T = lambda: pg.evaluate("()=>window.__tf()")
-    cell = lambda i: tuple(pg.evaluate(f"()=>window.__tfCell({i})"))
-    try:
-        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        open_game(c, "two")
-        opened = wait_text_fn(pg, lambda: (T() or {}).get("open") and seen(pg.locator("#arcM")), 9000)
-        chk(("tap" if c.mobile else "click") + " the number blocks on the café table: Twofold opens", opened)
-        if not opened: return
-        chk("the list beside it is today's, among friends", "Today" in pg.locator("#arcSub").inner_text())
-        go = pg.locator("#arcGo"); label = go.inner_text().strip()
-        chk("it starts with a Start button (or Play again when today's board is already solved)", label in ("Start", "Play again", "Go on"), label)
-        c.press(go); pg.wait_for_timeout(500)
-        st = T(); chk("Start shows a full board and the clock runs", st["st"] == "play" and st["left"] == st["cells"] and st["cells"] >= 9, str(st))
-        sol = pg.evaluate("()=>window.__tfSol()") or []
-        chk("today's board can be cleared", len(sol) == st["cells"] - 1, str(len(sol)))
-        if not sol: return
-        # the first move: drag the number onto its twin (mouse) or tap one and then the other (finger)
-        i, j = sol[0]
-        if c.mobile:
-            c.point(*cell(i)); pg.wait_for_timeout(150); c.point(*cell(j))
-        else:
-            x0, y0 = cell(i); x1, y1 = cell(j)
-            pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, steps=4); pg.mouse.move(x1, y1, steps=4); pg.mouse.up()
-        pg.wait_for_timeout(300); st = T()
-        chk(("tap a number, then its twin" if c.mobile else "drag a number onto its twin") + ": they add up into one", st["left"] == st["cells"] - 1 and st["b"][i] == 0, str(st["b"]))
-        c.point(*pg.evaluate("()=>window.__tfBtn('undo')")); pg.wait_for_timeout(300); st = T()
-        chk("Undo puts both numbers back", st["left"] == st["cells"] and st["undos"] == 1, str(st))
-        c.point(*pg.evaluate("()=>window.__tfBtn('hint')")); pg.wait_for_timeout(300)
-        chk("Hint counts as a hint", T()["hints"] == 1)
-        for n, (i, j) in enumerate(sol):
-            if not c.mobile and n == 1:
-                # with the keys: arrows move the frame, space picks the number up, an arrow drops it on its twin
-                C = T()["C"]
-                for _ in range(8):
-                    cur = T()["cur"]
-                    if cur == i: break
-                    k = "ArrowDown" if cur // C < i // C else "ArrowUp" if cur // C > i // C else "ArrowRight" if cur % C < i % C else "ArrowLeft"
-                    pg.keyboard.press(k); pg.wait_for_timeout(40)
-                pg.keyboard.press("Space"); pg.wait_for_timeout(60)
-                pg.keyboard.press("ArrowRight" if j == i + 1 else "ArrowLeft" if j == i - 1 else "ArrowDown" if j > i else "ArrowUp")
-                pg.wait_for_timeout(200)
-                chk("the keys work too (arrows, space, arrow)", T()["left"] == T()["cells"] - 2, str(T()["b"]))
-                continue
-            c.point(*cell(i)); pg.wait_for_timeout(120); c.point(*cell(j)); pg.wait_for_timeout(180)
-        done = wait_text_fn(pg, lambda: T()["st"] == "over", 6000)
-        chk("one number left: solved", done and T()["left"] == 1, str(T()))
-        msg = pg.locator("#arcMsg").inner_text()
-        chk("it says your time (or that it was a practice round)", re.search(r"Solved in \d+:\d\d|Practice round", msg) is not None, msg)
-        mine = T()["mine"]
-        chk("today's result is kept with a streak", bool(mine["d"]) and mine["s"] >= 1 and mine["t"] >= 1, str(mine))
-        chk("you are on today's list with your time", seen(pg.locator("#arcBoard li.me", has_text=re.compile(r"\d:\d\d"))))
-        chk("the button now says Play again", go.inner_text().strip() == "Play again")
-    finally:
-        c.close()
-
-
 # --- Honey Maze: the whole screen is a hedge maze, new every time (Sisi, 25 Dec 2026) ----------
 def honey_maze(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1343,57 +1284,6 @@ def honey_maze(pw, chk, device):
         chk("all pollen gathered: the next garden", wait_text_fn(pg, lambda: H()["lv"] == 2 and H()["dots"] > 20, 8000), str(H()))
         c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
         chk("the x closes it", not seen(pg.locator("#arcM")))
-    finally:
-        c.close()
-
-
-# --- Hangman: the flower fills the screen, words in a row, the bee, a friend guesses along ----------
-def hangman(pw, chk, device):
-    c = Ctx(pw, device); pg = c.pg
-    H = lambda p=None: (p or pg).evaluate("()=>window.__hang()")
-    def guess(c_, p, letter):
-        k = p.locator(".hgkey", has_text=re.compile("^" + letter + "$"))
-        if c.mobile and p is pg: c.press(k)
-        else: p.keyboard.press(letter.lower())
-        p.wait_for_timeout(220)
-    try:
-        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        open_game(c, "hang")
-        chk("the big daisy opens Hangman", wait_text_fn(pg, lambda: H()["open"], 12000) and wait_seen(pg, c.btn("Play"), 3000))
-        vw, vh = pg.viewport_size["width"], pg.viewport_size["height"]; bb = pg.locator(".hgcv").bounding_box()
-        chk("the picture reaches every edge of the screen", bb["x"] <= 0 and bb["y"] <= 0 and bb["width"] >= vw and bb["height"] >= vh, str(bb))
-        c.press(c.btn("Play")); wait_text_fn(pg, lambda: H()["w"], 3000); w = H()["w"]
-        chk("Play: a word with one tile per letter", pg.locator(".hgword span").count() == len(w))
-        keys = [pg.locator(".hgkey").nth(i).bounding_box() for i in range(26)]
-        chk("all 26 keys are on the screen and big enough to hit", all(k["x"] >= 0 and k["x"] + k["width"] <= vw and k["y"] + k["height"] <= vh and k["width"] >= 30 and k["height"] >= 40 for k in keys))
-        guess(c, pg, [x for x in "QXZJV" if x not in w][0])
-        chk("a wrong letter costs a petal", H()["left"] == 6, str(H()))
-        need = list(dict.fromkeys(w))
-        for k in need[:4]: guess(c, pg, k)
-        if len(need) > 4:
-            chk("four right letters in a row bring a bee", H()["bee"], str(H())); pg.wait_for_timeout(1000)
-            tiles = pg.locator(".hgword span.on"); n0 = tiles.count(); c.press(pg.get_by_label("The bee finds a letter"))
-            chk("tap the bee: it brings a letter", wait_text_fn(pg, lambda: tiles.count() > n0, 4000))
-        for k in need[4:]:
-            if not H()["solved"] and pg.locator(".hgkey", has_text=re.compile("^" + k + "$")).is_enabled(): guess(c, pg, k)
-        chk("the word is solved, it counts as a record", wait_text_fn(pg, lambda: H()["solved"] and H()["best"] >= 1, 3000), str(H()))
-        c.press(c.btn("Next word")); chk("the next word goes on in the same row, petals grow back", wait_text_fn(pg, lambda: H()["n"] == 1 and H()["left"] == 7, 3000), str(H()))
-        w = H()["w"]
-        for k in [x for x in "QXZJVKWYUBFG" if x not in w]:
-            if not H()["lost"]: guess(c, pg, k)
-        chk("the last petal: the round is over and the word shows", H()["lost"] and "".join(pg.locator(".hgword span").all_inner_texts()) == w, str(H()))
-        # a friend in the same garden: my own word, they guess
-        q = c.context.new_page(); q.goto(BASE + "?u=uid-andre&g=" + SISI); q.wait_for_timeout(3000); q.evaluate("()=>window.__openHang()")   # both in the same garden
-        pg.bring_to_front(); c.press(c.btn("A word for friends")); pg.get_by_label("Your own word").fill("Ofen"); c.press(c.btn("Go"))
-        chk("my own word reaches a friend, who sees only empty tiles", wait_text_fn(q, lambda: H(q)["w"] == "OFEN" and "".join(q.locator(".hgword span").all_inner_texts()).strip() == "", 5000), str(H(q)))
-        chk("I can't guess my own word", not seen(pg.locator(".hgkeys")))
-        q.bring_to_front()
-        for k in "OFEN": guess(c, q, k)
-        chk("the friend solves it and I see it too", wait_text_fn(pg, lambda: H()["solved"], 5000), str(H()))
-        chk("names stand under both of us", pg.locator(".hgnames span").count() == 2, pg.locator(".hgnames").inner_text())
-        if os.environ.get("HANG_SHOT"): pg.bring_to_front(); pg.wait_for_timeout(500); pg.screenshot(path=os.environ["HANG_SHOT"] + ("p" if c.mobile else "d") + ".png")
-        pg.bring_to_front(); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        chk("Escape closes the game", not H()["open"] and not seen(pg.locator("#hangM")))
     finally:
         c.close()
 
@@ -1652,14 +1542,14 @@ def games_places(pw, chk, device):
     G = lambda: pg.evaluate("()=>window.__games()")
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        chk("the hive, the easel, the daisy and the egg stand in the garden", len(G()["spots"]) == 4 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
+        chk("the hive, the easel and the egg stand in the garden", len(G()["spots"]) == 3 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
         c.menu(); chk("the map has no arcade any more", pg.locator(".wml", has_text="Arcade").count() == 0)
         c.press(pg.locator("#wmGames")); b = pg.locator("#gpM .gpb")
         vp = pg.viewport_size; bb = [b.nth(i).bounding_box() for i in range(b.count())]
-        chk("the controller on the map shows every game at once, with its name", b.count() == 13 and all(x["x"] >= 0 and x["x"] + x["width"] <= vp["width"] + 1 and x["y"] >= 0 and x["y"] + x["height"] <= vp["height"] for x in bb), str(b.all_inner_texts()))
+        chk("the controller on the map shows every game at once, with its name", b.count() == 11 and all(x["x"] >= 0 and x["x"] + x["width"] <= vp["width"] + 1 and x["y"] >= 0 and x["y"] + x["height"] <= vp["height"] for x in bb), str(b.all_inner_texts()))
         chk("one x closes it", pg.locator("#gpM button[aria-label=Close]").count() == 1)
-        c.press(b.filter(has_text="Hangman"))
-        chk("a tap on a game opens it", wait_text_fn(pg, lambda: G()["open"] == ["hangM"], 6000) and not G()["list"], str(G()))
+        c.press(b.filter(has_text="Doodle Guess"))
+        chk("a tap on a game opens it", wait_text_fn(pg, lambda: G()["open"] == ["drawM"], 6000) and not G()["list"], str(G()))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(500); open_game(c, "hive"); wait_text_fn(pg, lambda: G()["open"] == ["arcM"], 6000)
         chk("a tap on the hive asks which of its two games", G()["open"] == ["arcM"], str(G()))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
@@ -2127,7 +2017,7 @@ def music(pw, chk, device):
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
-        go("Garden"); pg.evaluate("()=>window.__openHang()"); chk("a game plays its chiptune", tune("arcade"), str(M()))
+        go("Garden"); pg.evaluate("()=>window.__doodleOpen()"); chk("a game plays its chiptune", tune("arcade"), str(M()))
         pg.keyboard.press("Escape"); chk("and the garden's tune comes back", tune("garden"), str(M()))
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
@@ -3104,8 +2994,6 @@ JOURNEYS = [
     ("D music", music, DESKTOP),
     ("P music", music, PHONE),
     # ("D kitchen", kitchen, DESKTOP),
-    ("D twofold", twofold, DESKTOP),
-    ("P twofold", twofold, PHONE),
     ("D games places", games_places, DESKTOP),
     ("P games places", games_places, PHONE),
     # ("D burgermeister", burgermeister, DESKTOP),   # Burgermeister out (BURGER_OFF, Sisi 24 Dec 2026)
@@ -3121,8 +3009,6 @@ JOURNEYS = [
     ("P office crush", office_crush, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
-    ("D hangman", hangman, DESKTOP),
-    ("P hangman", hangman, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     # ("P kitchen", kitchen, PHONE),

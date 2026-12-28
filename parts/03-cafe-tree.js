@@ -1,4 +1,4 @@
-/*8dcba326fd*/
+/*2dd0377a33*/
 
 
 
@@ -145,6 +145,7 @@ const CF_CAT_PAL={k:'#2a2430',O:'#f2a03a',o:'#cf7652',L:'#dfa868',p:'#e8506c'};
 function cfSteamAt(x,y,t,s){for(let k=0;k<2;k++){const p=(t*.45+s*.37+k*.5)%1;X.globalAlpha=.5*(1-p);R(x+Math.round(Math.sin(p*5+s+k*2)),y-Math.round(p*6),1,3,'#ffffff');}X.globalAlpha=1;}
 
 function ctOnTable(k,x,y,t){const c=y-17;if(GP_TABLE[k])gpOnTable(k,x,c,t);
+else if(k==='T2'){R(x-3,c-6,5,7,CF_INK);R(x-2,c-5,3,5,'#4b9bd6');ctIt(x-1,c-9,()=>{R(x-1,c-9,1,4,'#3c8a3a');R(x-3,c-13,5,3,'#fffdf7');R(x-2,c-14,3,5,'#fffdf7');R(x-1,c-12,1,1,'#ffd23f');});ctCup(x+8,c,'#f4a7b9');}
 else{R(x-2,c-7,3,8,CF_INK);R(x-1,c-6,1,6,'#cfd6da');ctIt(x-1,c-10,()=>{R(x-2,c-12,3,3,'#e8506c');R(x-1,c-9,1,2,'#3c8a3a');});R(x-1,c-12,1,1,'#c96f6f');R(x+4,c-6,3,7,CF_INK);R(x+5,c-5,1,5,'#fffdf7');const f=Math.floor(t*5)%3;R(x+5,c-8-(f===1?1:0),1,2,'#f2a03a');R(x+5,c-7,1,1,'#f6ead2');ctCup(x-14,c,'#f4a7b9');ctCup(x+10,c,'#f4a7b9');}}
 
 function cfLegs(x,y,top,look){const lapC=look.bottom==='swim'?look.skin:look.bottomColor,lc=legColor(look),h=y-2-(top+4);

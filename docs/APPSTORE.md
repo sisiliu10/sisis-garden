@@ -90,7 +90,7 @@ such in the app. Account deletion: Help, Delete account."
 - Web: `12-gc.js`. Sign-in at the start, a new arcade best goes to its board (`arcRecord`), "Trophies" in the menu opens
   Apple's screen. Sent ids are remembered on the device.
 - Leaderboards (classic, high score, best score kept, integer): `garden.lb.bee` Bee Flight, `garden.lb.rain` Rain Catch,
-  `garden.lb.hive` Honey Maze, `garden.lb.crush` Office Crush, `garden.lb.hang` Hangman (words in a row),
+  `garden.lb.hive` Honey Maze, `garden.lb.crush` Office Crush, `garden.lb.hang` Hangman (words in a row; the game is out since 28 Dec 2026, don't create it, or hide it),
   `garden.lb.quiz` Quiz Show, `garden.lb.level` Garden Level.
 - Achievements (one step each, 10 points, visible before earned):
   `garden.ach.harvest` First Harvest: Harvest your first crop.

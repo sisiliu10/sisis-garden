@@ -145,6 +145,7 @@ const CF_CAT_PAL={k:'#2a2430',O:'#f39a3a',o:'#c8651e',L:'#ffc27a',p:'#e8506c'};
 function cfSteamAt(x,y,t,s){for(let k=0;k<2;k++){const p=(t*.45+s*.37+k*.5)%1;X.globalAlpha=.5*(1-p);R(x+Math.round(Math.sin(p*5+s+k*2)),y-Math.round(p*6),1,3,'#ffffff');}X.globalAlpha=1;}
 /* what stands on the mushroom tables */
 function ctOnTable(k,x,y,t){const c=y-17;if(GP_TABLE[k])gpOnTable(k,x,c,t);   /* the games (10-places.js) */
+  else if(k==='T2'){R(x-3,c-6,5,7,CF_INK);R(x-2,c-5,3,5,'#4b9bd6');ctIt(x-1,c-9,()=>{R(x-1,c-9,1,4,'#3c8a3a');R(x-3,c-13,5,3,'#fffdf7');R(x-2,c-14,3,5,'#fffdf7');R(x-1,c-12,1,1,'#ffd23f');});ctCup(x+8,c,'#f4a7b9');}   /* a daisy in a little vase and a cup */
   else{R(x-2,c-7,3,8,CF_INK);R(x-1,c-6,1,6,'#cfe8f0');ctIt(x-1,c-10,()=>{R(x-2,c-12,3,3,'#e8506c');R(x-1,c-9,1,2,'#3c8a3a');});R(x-1,c-12,1,1,'#ff8a8a');R(x+4,c-6,3,7,CF_INK);R(x+5,c-5,1,5,'#fffdf7');const f=Math.floor(t*5)%3;R(x+5,c-8-(f===1?1:0),1,2,'#ffb347');R(x+5,c-7,1,1,'#fff3b0');ctCup(x-14,c,'#f4a7b9');ctCup(x+10,c,'#f4a7b9');}}   /* the table for two: a rose, a candle, two cups */
 /* ---------- the picture ---------- */
 function cfLegs(x,y,top,look){const lapC=look.bottom==='swim'?look.skin:look.bottomColor,lc=legColor(look),h=y-2-(top+4);

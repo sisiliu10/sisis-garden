@@ -1,8 +1,8 @@
 /* ================= the games, each where it belongs =================
    Sisi, 28 Dec 2026: no arcade as a place any more ("Ja", then "Ja, so bauen"). Every game is a thing that stands where it fits, a tap opens it:
-   garden: easel = Doodle Guess, beehive = Bee Flight and Honey Maze (it asks which), daisy with a face = Hangman, egg in a nest = The Egg,
+   garden: easel = Doodle Guess, beehive = Bee Flight and Honey Maze (it asks which), egg in a nest = The Egg,
            and as before the bucket = Rain Catch, the duck = Duck Dive
-   café: Quiz Show, Four in a Row and Twofold lie on the tables. Forest: the rainbow = Sun & Rain, the camera on legs = the photo booth.
+   café: Quiz Show and Four in a Row lie on the tables. Forest: the rainbow = Sun & Rain, the camera on legs = the photo booth.
    cottage: a heart over the computer = Office Crush.
    All of them at a glance: the controller on the map (`gpList`). A picture in the list is the thing itself, drawn once (GP_ART).
    A new game: a picture in GP_ART, a line in GP_LIST, and a place: GP_SPOT (garden), GP_TABLE (café) or an entry in WD_OBJ (forest). */
@@ -21,9 +21,6 @@ D.hive=(x,y)=>ctIt(x,y-14,()=>{box(x-13,y-4,27,3,WD);R(x-10,y-1,3,2,WD[0]);R(x+8
   [[4,3],[8,4],[10,5],[12,5],[12,5]].reduce((yy,[w,h])=>{for(let j=0;j<h;j++)for(let i=-w;i<=w;i++){if((j===0||j===h-1)&&Math.abs(i)===w)continue;const a=i/w;R(x+i,yy+j,1,1,j===h-1?ST[0]:a<-.25&&j===0?ST[3]:a>.55?ST[1]:ST[2]);}return yy+h;},y-26);
   ball(x,y-8,3,4,['#3b2a22','#3b2a22','#3b2a22','#3b2a22']);R(x-3,y-4,7,1,ST[3]);
   R(x+3,y-22,3,6,'#f2a03a');R(x+7,y-19,3,7,'#f2a03a');R(x+3,y-22,1,4,'#ffd23f');R(x+7,y-19,1,4,'#ffd23f');});
-D.hang=(x,y)=>ctIt(x,y-15,()=>{R(x-1,y-13,2,13,'#4f9e43');R(x,y-13,1,13,'#3c8a3a');ball(x-6,y-4,5,2,GR);ball(x+6,y-6,5,2,GR);
-  for(let i=0;i<8;i++){const a=i*Math.PI/4+.39;ball(Math.round(x+Math.cos(a)*8),Math.round(y-20+Math.sin(a)*8),4,4,WH);}
-  ball(x,y-20,6,6,YL);eyes(x-4,y-22,5);R(x-2,y-18,1,1,IN);R(x-1,y-17,3,1,IN);R(x+2,y-18,1,1,IN);R(x-5,y-19,1,1,'#e8506c');R(x+4,y-19,1,1,'#e8506c');});
 D.draw=(x,y)=>ctIt(x,y-15,()=>{for(let i=0;i<31;i++){const k=Math.round(i*.32);R(x-3-k,y-31+i,3,1,WD[2]);R(x-3-k,y-31+i,1,1,WD[3]);R(x+1+k,y-31+i,3,1,WD[1]);}
   box(x-12,y-28,25,19,WD);R(x-10,y-26,21,15,'#fffdf7');R(x-10,y-26,21,8,'#cfe8f0');ball(x+6,y-23,2,2,YL);
   R(x-10,y-15,21,4,'#7dc46c');R(x-10,y-15,21,1,'#b8e0a8');R(x-3,y-18,1,6,'#3c8a3a');R(x-5,y-14,2,1,'#3c8a3a');ball(x-3,y-20,3,3,RE);
@@ -43,8 +40,6 @@ D.quiz=(x,y)=>{ctIt(x-3,y-14,()=>{for(let j=0;j<22;j++){const o=Math.round(j*.2)
   ctIt(x+7,y-6,()=>{ball(x+7,y-3,8,8,YL,(i,j)=>j<=0);R(x+6,y-12,3,1,'#c98a2e');R(x+6,y-14,3,2,'#ffd23f');R(x-2,y-2,19,3,WD[1]);R(x-2,y-2,19,1,WD[3]);});};
 D.c4=(x,y)=>ctIt(x,y-14,()=>{R(x-14,y-5,4,5,BL[0]);R(x+11,y-5,4,5,BL[0]);R(x-15,y-1,7,1,BL[1]);R(x+9,y-1,7,1,BL[1]);box(x-13,y-25,27,22,[BL[0],BL[1],BL[3]]);
   ['....','..y.','.yr.'].forEach((l,j)=>[...l].forEach((q,i)=>{const a=x-9+i*6,b=y-21+j*7;ball(a,b+0,2,2,q==='.'?['#24476c','#24476c','#24476c','#24476c']:q==='y'?YL:RE);R(a-1,b+3,3,1,BL[2]);}));ball(x+3,y-29,3,3,RE);});
-D.two=(x,y)=>ctIt(x,y-14,()=>{const t=(a,b,T,n)=>{box(a,b,14,14,T);ctNum(n,a+5,b+4,'#fffdf7');};
-  t(x-14,y-14,['#3c8a3a','#4f9e43','#7dc46c'],'2');t(x+1,y-14,['#c98a2e','#f2a03a','#ffd23f'],'4');t(x-6,y-28,['#8a2f2a','#d9483b','#f09080'],'8');});
 D.coop=(x,y)=>ctIt(x,y-14,()=>{['#d9483b','#f2a03a','#ffd23f','#7dc46c','#4b9bd6','#7a5aa8'].forEach((c,i)=>{const r=15-i*1.5;for(let a=0;a<=180;a+=2){const q=a*Math.PI/180;R(Math.round(x+Math.cos(q)*r),Math.round(y-7-Math.sin(q)*(r+5)),2,2,c);}});
   for(const s of [-1,1]){ball(x+s*11-3,y-4,4,3,WH);ball(x+s*11+3,y-4,4,3,WH);ball(x+s*11,y-7,4,4,WH);R(x+s*11-6,y-2,13,2,WH[1]);}});
 D.booth=(x,y)=>ctIt(x,y-15,()=>{for(let i=0;i<15;i++){const k=Math.round(i*.55);R(x-1-k,y-15+i,3,1,WD[2]);R(x+k,y-15+i,3,1,WD[0]);}R(x,y-15,2,14,WD[1]);
@@ -75,7 +70,6 @@ const gpDotOn=(x,y)=>{R(x-1,y-1,5,5,'#2a2430');R(x,y,3,3,'#7dc46c');},gpDot=(k,x
 const GP_SPOT={
   gease:{k:['draw'],x:138,y:196,f:[-14,-4,14,2],h:32},
   ghive:{k:['bee','hive'],x:34,y:302,f:[-14,-5,14,2],h:28},
-  gdais:{k:['hang'],x:66,y:305,f:[-8,-4,8,2],h:30},
   gegg:{k:['egg'],x:196,y:312,f:[-15,-6,15,2],h:30}};
 Object.values(GP_SPOT).forEach(o=>{o.o=[0,0];o.hid=false;});
 const gpHits=(id,x,y)=>{const o=GP_SPOT[id];return !o.hid&&x>=o.x+o.f[0]-1&&x<=o.x+o.f[2]+1&&y>o.y-o.h&&y<o.y+3;};
@@ -108,17 +102,14 @@ function gpAskPut(o){const [sx,sy]=window.__garden(o.x,o.y+5),up=window.__garden
   giftCard.style.left=Math.round(clamp(sx-w/2,6,innerWidth-w-6))+'px';giftCard.style.top=Math.round(up-h>60?up-h:sy)+'px';}
 function gpAskTick(){if(gpAskOn&&gpAskOn.isConnected&&gpAskOn.at&&giftCard.classList.contains('show'))gpAskPut(gpAskOn.at);}
 
-/* ---------- in the café: a game on every table but the one with the candle ---------- */
-const GP_TABLE={TA:['quiz',CF_TA],TC:['c4',CF_TC],T2:['two',CF_T2]};
+/* ---------- in the café: a game on two of the four tables ---------- */
+const GP_TABLE={TA:['quiz',CF_TA],TC:['c4',CF_TC]};
 Object.values(GP_TABLE).forEach(([k,[x,y]])=>CF_OBJ.push({k:'g-'+k,g:k,x,y:y+13,get label(){return gpGame(k).n;},act:()=>gpOpen(k),box:[x-14,y-34,x+14,y-8]}));
 function gpOnTable(k,x,c,t){const box=GP_ART.box,ball=GP_ART.ball;
   if(k==='TA'){ctIt(x-6,c-3,()=>{R(x-14,c-7,8,10,'#7a5aa8');R(x-14,c-7,8,1,'#cfc4ff');box(x-10,c-9,10,12,['#b9c6d6','#dfe6ee','#fffdf7']);ctRows(x-7,c-8,['.##.','#..#','..#.','..#.','....','..#.'],{'#':'#d9483b'});});
     ctIt(x+7,c-1,()=>{R(x+2,c+1,11,2,'#8a5a36');ball(x+7,c,4,4,['#e0962e','#f2b63a','#ffd23f','#ffe6a8'],(i,j)=>j<=0);R(x+7,c-5,1,1,'#c98a2e');});}   /* question cards and the bell */
   else if(k==='TC')ctIt(x,c-4,()=>{R(x-9,c-10,19,13,'#4b7fc0');R(x-9,c-10,19,1,'#7fb2e8');R(x-11,c+2,23,2,'#2f5a86');   /* the blue board */
     ['.....','...y.','.ryr.'].forEach((l,j)=>[...l].forEach((q,i)=>R(x-7+i*3+(i>1?1:0),c-8+j*3,2,2,q==='.'?'#24476c':q==='y'?'#ffd23f':'#e8506c')));});
-  else{ctIt(x-2,c-3,()=>{const T=(a,b,T3,n)=>{box(a,b,8,8,T3);ctRows(a+3,b+2,n,{'#':'#fffdf7'});};   /* number blocks and a cup */
-      T(x-11,c-3,['#3c8a3a','#4f9e43','#7dc46c'],['##.','.#.','.##']);T(x-2,c-3,['#c98a2e','#f2a03a','#ffd23f'],['#.#','###','..#']);T(x-7,c-11,['#8a2f2a','#d9483b','#f09080'],['###','###','###']);});
-    ctCup(x+11,c,'#4b9bd6');cfSteamAt(x+13,c-4,t,7);}
   gpDot(GP_TABLE[k][0],x+15,c-12);}
 
 /* ---------- in the forest: a rainbow over the stream, a camera on three legs in the clearing ---------- */
@@ -141,7 +132,7 @@ function gpHeart(t){if(!gpHeartOn())return;const [x,y0]=gpHeartAt(),y=y0+(Math.s
 function gpHeartTap(lx,ly){if(!gpHeartOn())return false;const [x,y]=gpHeartAt();if(Math.abs(lx-x)>9||Math.abs(ly-y)>9)return false;deskSpot();rmGo(DESK.x,DESK.y,()=>{av.back=true;gpOpen('crush');});return true;}
 
 /* ---------- all games at a glance: the controller on the map ---------- */
-const GP_LIST=[['Garden',['bee','hive','hang','draw','egg','rain','dive']],['Café Puck',['quiz','c4','two']],['Cottage',['crush']],['Forest',['coop','booth']]];
+const GP_LIST=[['Garden',['bee','hive','draw','egg','rain','dive']],['Café Puck',['quiz','c4']],['Cottage',['crush']],['Forest',['coop','booth']]];
 /* these three belong to their place and are not in GAMES */
 const GP_MORE={rain:['Rain Catch',()=>openArcade('rain')],
   dive:['Duck Dive',()=>{if(scene!=='garden')goHome();setTimeout(()=>{if(scene==='garden'&&!moving&&dvCan())dvOpen();},scene==='garden'?0:700);}],
@@ -160,7 +151,7 @@ function gpList(){
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gpM.classList.contains('show')){e.stopImmediatePropagation();gpListClose();}},true);
 {const b=document.createElement('button');b.type='button';b.id='wmGames';b.setAttribute('aria-label','Games');b.append(ctOn(ctCanvas(36,28),18,13,()=>GP_ART.pad(0,0)));b.onclick=gpList;wmStage.append(b);}
 /* one of the games' windows is open: their own tune plays (placeMood) */
-const GP_WIN=['arcM','coM','hangM','drawM','quizM','c4M','eggM'].map(id=>document.getElementById(id)).filter(Boolean);
+const GP_WIN=['arcM','coM','drawM','quizM','c4M','eggM'].map(id=>document.getElementById(id)).filter(Boolean);
 const gpPlaying=()=>GP_WIN.some(m=>m.classList.contains('show'))&&!(arcM.classList.contains('show')&&arcK==='rain');
 
 /* tests: where a thing is on the screen, and what the garden's are doing */
