@@ -610,7 +610,7 @@ function arrDecoAt(x,y){let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id)
 /* a thing leaves the ground, whatever it is: no swipe, no walking, and the view stays where it is */
 function dragLift(d){clearTimeout(d.tm);d.on=true;travelTouch=null;browseY=camY;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(e){}}
 /* moved more than a tap: true = it is in your hand. Without `now` it has to be held first, moving before that is a swipe */
-function dragGo(d,e){if(d.on)return true;if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return false;clearTimeout(d.tm);return d.now?(d.lift(),true):null;}
+function dragGo(d,e){if(d.on)return true;if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=(d.slack||6))return false;clearTimeout(d.tm);return d.now?(d.lift(),true):null;}
 function dragHold(d,e,ms){if(d.now)try{cvs.setPointerCapture(e.pointerId);}catch(er){}else d.tm=setTimeout(d.lift,ms);}
 /* drag and drop (Sisi, 14 Dec 2026): hold a small decoration in your own garden and drag it (in the gardener mode at once);
    it follows your finger and lands where you let go (soft click per step, a thunk and a buzz on landing). */

@@ -1,4 +1,4 @@
-/*67f26d05b1*/
+/*e871bc7d27*/
 
 
 
@@ -16,11 +16,12 @@ function gkStop(){if(!arr)return;gkCheck();arr=null;gkBar.hidden=gkAsk.hidden=tr
 addEventListener('keydown',e=>{if(e.key==='Escape'&&arr&&!document.querySelector('.modal.show'))gkStop();});
 const gkSame=(a,b)=>!!a&&!!b&&a.k===b.k&&a.t===b.t&&a.id===b.id&&(!a.h||a.h.id===b.h.id&&(a.h.id==='lant'||a.h.i===b.h.i));
 
-function gkAt(x,y){const L=[],i=floraAt(x,y),h=arrDecoAt(x,y),P=petAt(x,y),b=vbAt(x,y);
+function gkAt(x,y){const L=[],i=floraGrab(x,y),h=arrDecoAt(x,y),P=petAt(x,y),b=vbAt(x,y);
 if(i>=0){const q=flMine().p[i];L.push([q.y,{k:'fl',t:q.t}]);}
 if(h)L.push([decoSpots(h.id)[h.i][1],{k:'deco',h}]);
 if(P)L.push([P.y,{k:'pet',id:P.id}]);
 bigHits(x,y).forEach(id=>L.push([id==='pool'?0:bigAnchor(id)[1],{k:'big',id}]));
+if(!L.length){const j=floraGrab(x,y,true);if(j>=0)return {k:'fl',t:flMine().p[j].t};}
 if(b>=0)L.push([-1,{k:'bed',id:b}]);
 return L.length?L.sort((a,c)=>c[0]-a[0])[0][1]:null;}
 const gkFl=T=>flMine().p.findIndex(q=>q.t===T.t);
@@ -41,16 +42,19 @@ try{cvs.setPointerCapture(e.pointerId);}catch(er){}}
 function gkTap(T){if(!arr)return;arr.sel=T&&!gkSame(T,arr.sel)?T:null;if(arr.sel){buzz('tap');try{Sfx.click();}catch(e){}
 const q=T.k==='fl'&&flMine().p[gkFl(T)];if(q)sqHit('fl'+q.x+','+q.y,.5);}}
 
-const FL_HOLD=550;
+const FL_HOLD=450;
+const FL_LIFT=30;
 function flDragDown(e,T,now=true){const q=flMine().p[gkFl(T)];if(!q||!e.isPrimary)return false;
-const d=flDrag={pid:e.pointerId,id:T.t,q,now,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
+const d=flDrag={pid:e.pointerId,id:T.t,q,now,slack:now?6:8,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
 d.lift=()=>{if(flDrag!==d)return;if(!now){if(!flMine().p.includes(q)){flDrag=null;return;}gkStart();if(!arr){flDrag=null;return;}sqHit('fl'+q.x+','+q.y,1);}dragLift(d);};
 dragHold(d,e,FL_HOLD);return true;}
 const flHoldDown=(e,x,y)=>{const T=arrCanStart()&&gkAt(x,y);return !!T&&T.k==='fl'&&flDragDown(e,T,false);};
 cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId)return;const go=dragGo(d,e);if(go===null)flDrag=null;if(!go||!d.on)return;
-if(!d.mv&&Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return;d.mv=true;const m=flMine(),q=d.q,x=q.x,y=q.y;
-q.x=q.y=-9999;const s=flNear(m,e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];
-if(Math.hypot(q.x-(d.lx||d.x0),q.y-(d.ly||d.y0))>=10){d.lx=q.x;d.ly=q.y;try{Sfx.tick(.2);}catch(er){}}});
+if(!d.mv&&Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return;
+if(!d.mv){d.mv=true;if(e.pointerType!=='mouse'&&plantTop(flObj(d.q,0))<24)d.oy=Math.min(d.oy,-FL_LIFT/S);}d.px=e.clientX;d.py=e.clientY;flDragMove(d);});
+function flDragMove(d){const m=flMine(),q=d.q,x=q.x,y=q.y;
+q.x=q.y=-9999;const s=flNear(m,d.px/S-VX+d.ox,d.py/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];
+if(Math.hypot(q.x-(d.lx||d.x0),q.y-(d.ly||d.y0))>=10){d.lx=q.x;d.ly=q.y;try{Sfx.tick(.2);}catch(er){}}}
 function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;clearTimeout(d.tm);const q=d.q;
 if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.mv){gkTap({k:'fl',t:q.t});return;}
 flSave();try{Sfx.drop();}catch(er){}buzz('drop');sqHit('fl'+q.x+','+q.y,1);for(let k=0;k<4;k++)spawn({kind:'puff',x:q.x+(Math.random()*12-6),y:q.y,vy:-5,life:.4});
@@ -83,6 +87,7 @@ btn('undo',gkUndo,!arr.undo.length);btn('done',()=>{buzz('tap');gkStop();});gkBa
 if(storedIds().length){const p=document.createElement('div');p.className='gkP';p.appendChild(storedTiles(gkOut));gkBar.appendChild(p);}}
 function gkTick(){if(!arr)return;if(scene!=='garden'||visiting||!home){gkStop();return;}
 const held=[decoDrag,bigDrag,vbDrag,petDrag,flDrag].some(d=>d&&d.on),now=performance.now();if(browseY===null)browseY=camY;
+if(flDrag&&flDrag.mv){const v=flDrag.py<SAT+90?-1:flDrag.py>innerHeight-SAB-90?1:0;if(v){scrollSetY(camY+v*3);flDragMove(flDrag);}}
 if(gkBar.hidden!==held)gkBar.hidden=held;if(!held&&now-gkLook>200){gkLook=now;gkCheck();}
 const T=arr.sel,b=T&&gkBox(T);if(T&&!b&&T.k!=='pet')arr.sel=null;
 if(b&&arr.glide){if(travelTouch)arr.glide=false;else{const goal=clamp(b[1]-b[3]/2+OY-H*.42,0,Math.max(0,TH-H)),d=goal-camY;scrollSetY(Math.abs(d)<1?goal:camY+d*.14);if(Math.abs(d)<1)arr.glide=false;}}
