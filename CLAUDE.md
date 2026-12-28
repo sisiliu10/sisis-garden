@@ -380,6 +380,7 @@ login: Supabase. Email: Resend.
   A friend's mailbox offers only "Letter" and "Picture" (Sisi, 25 Dec 2026: no crate gifts, no vouchers to send). Ones sent before still
   arrive and open (`10-gift.js`, `ltrCoupon`): a gift's parcel peeks out at home, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox look (`10-mail.js`, Sisi 26 Dec 2026, her yes to the picture): your own mailbox opens as the big mailbox itself (colours of the garden's style, flag up = unread), no card, no list, no "All letters": envelopes lying on each other, newest on top, the sender's face as a stamp, a red heart seal = new.
+  Opened ones (Sisi, 28 Dec 2026: "besserer Überblick") lie below the new ones, plain cream with brown ink and their day; with nothing new the top one stands open. Cream is only for opened, new ones are always coloured (`mbTint`).
   A tap on a new one breaks the seal and the letter slides out (`mbFly`, 2 s, a tap skips it, not with reduced motion); a read one opens at once. The letter = one lined sheet with a tulip, Reply and Love (allowed in your own mailbox again since that day), Report behind three dots. × leads back into the mailbox, a tap beside closes.
   Love = one heart per letter, kept beside your own letters (`h` in `gardens/<you>/x/ltr-<friend>`), arrives as "<name> loves your letter"; no coins, no hearts points. One art pixel = `mbQ` CSS px everywhere there.
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
