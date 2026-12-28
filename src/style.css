@@ -1794,13 +1794,33 @@ body.gardening :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox,.frtip){dis
 .lvway canvas{justify-self:center}
 .lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
 
-/* the crate as a shelf of stickers (Sisi, 14 Dec 2026): how many on a small ink tag at the sticker's corner */
+/* a shelf of stickers: the house and cooking cards (10-house.js) */
 .vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
 .vegl.pantry .vgwin{position:relative}
-.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal}
-.vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#5a5560;text-align:center}
+/* the crate's card is a little market stand (Sisi, 28 Dec 2026; drawn in 10-veg.js, --vu = one art pixel) */
+#vegM:has(.vgstand){padding:0}
+#vegM .vegp:has(.vgstand){max-height:96vh;width:auto;max-width:none;padding:0;margin:0;border:0;border-image:none;background:none;clip-path:none;overflow:hidden auto;scrollbar-width:none;position:relative}
+.vegp:has(.vgstand)>.askt{position:absolute;left:0;right:0;top:calc(17*var(--vu));height:calc(18*var(--vu));margin:0;padding:0;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--ink);line-height:1;pointer-events:none}
+#vegM .vegp:has(.vgstand) .mx{position:absolute;top:calc(26*var(--vu) - 17px);right:calc(9*var(--vu));margin:0;z-index:5}
+.vegl.vgstand{display:block;position:relative;margin:0;padding:0;max-height:none;overflow:hidden}
+.vegl.vgstand canvas{display:block;image-rendering:pixelated}
+.vegl.vgstand>canvas{position:absolute;left:0;top:0;pointer-events:none}
+.vgst{position:absolute;display:block;padding:0;margin:0;border:0;background:none;color:var(--ink);font:inherit}
+button.vgst{cursor:pointer}
+.vgst .vgheap{position:absolute;left:0;top:0}
+button.vgst:hover .vgheap,button.vgst:focus-visible .vgheap{transform:translateY(calc(-1*var(--vu)))}
+button.vgst:focus-visible{outline:none}
+button.vgst:focus-visible .vgtag{background:#ffe27a}
+.vgst .vgheap.hop{animation:stHop .36s steps(4) 1}
+.vgst .vgcnt{position:absolute;right:calc(2*var(--vu));top:calc(3*var(--vu));z-index:2;font:700 16px/18px PxNum,'Pixelify Sans',sans-serif}
+.vegl.vgstand>canvas.vgfront{z-index:1}
+.vgst .vgtag{position:absolute;z-index:2;left:50%;top:calc(38*var(--vu));height:calc(9*var(--vu));width:calc(22*var(--vu));margin-left:calc(-11*var(--vu));display:flex;align-items:center;justify-content:center;gap:5px;background:#fffdf7;box-shadow:inset 0 calc(-1*var(--vu)) 0 #e6d0a8;font:700 16px/18px PxNum,'Pixelify Sans',sans-serif}
+.vegl.vgstand>.vgall{position:absolute;white-space:nowrap;z-index:3;margin:0;padding:0;border:0;gap:8px;font-size:18px;background:#ffd23f;box-shadow:inset 0 var(--vu) 0 #fff1c2,inset 0 calc(-2*var(--vu)) 0 #f2a03a;clip-path:polygon(var(--vu) 0,calc(100% - var(--vu)) 0,calc(100% - var(--vu)) var(--vu),100% var(--vu),100% calc(100% - var(--vu)),calc(100% - var(--vu)) calc(100% - var(--vu)),calc(100% - var(--vu)) 100%,var(--vu) 100%,var(--vu) calc(100% - var(--vu)),0 calc(100% - var(--vu)),0 var(--vu),var(--vu) var(--vu))}
+.vegl.vgstand>.vgall:active{transform:translateY(var(--vu));box-shadow:inset 0 var(--vu) 0 #fff1c2}
+.vegl.vgstand~.vegn{position:absolute;left:0;right:0;top:calc(46*var(--vu));margin:0;color:#5a3420;text-align:center;font-size:15px;z-index:3}
+@media (prefers-reduced-motion:reduce){.vgst .vgheap.hop{animation:none}}
 
 /* the mailbox (10-mail.js, Sisi 26 Dec 2026): the open mailbox itself instead of a card, envelopes in it; --mq = one art pixel */
 #mailM{--mq:3px}
@@ -1958,6 +1978,9 @@ body.binOn #prompt{visibility:hidden}
 .rmp{display:flex;align-items:center;gap:4px;font:700 15px/18px PxNum,'Pixelify Sans',monospace;white-space:nowrap}.rmp.short{color:#c96f6f}
 @media (max-height:779px) and (max-width:1179px){.rmg{height:156px}.rmc{min-height:74px}.rmg.six{grid-template-columns:repeat(6,1fr)}.rmg.six img{width:36px;height:36px}
   .rml{display:flex;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rml::-webkit-scrollbar{display:none}.rml .rmc{flex:none;width:118px;min-height:140px}}
+/* a piece with shapes: the shapes, under them the colours */
+.rms{display:flex;flex-direction:column;justify-content:space-between}.rmsh{display:grid;grid-template-columns:repeat(3,1fr)}.rmsh .rmc{height:90px;min-height:0}.rmsc{display:grid;grid-template-columns:repeat(6,1fr)}.rmsc .rmc{height:42px;min-height:0;padding:0}.rmsc .rmc img{width:36px;height:36px}
+@media (max-height:779px) and (max-width:1179px){.rmsh{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rmsh::-webkit-scrollbar{display:none}.rmsh .rmc{flex:none;width:82px;height:84px}.rmsc .rmc{height:35px}}
 body.rmon :is(#barB,.chatbar,#chatWin,#prompt){display:none!important}
 body.binOn #rmBar{visibility:hidden}
 /* gardener mode: the picked thing's own button, right beside it */
@@ -2183,7 +2206,22 @@ body:has(#barM:not([hidden])) .toast{top:calc(var(--topz) + 122px)}   /* "Music 
 @media (min-width:561px) and (max-width:1100px){body:not(.chatOn) .chatbar{display:none}}
 @media (min-width:1101px){#chatWin{bottom:80px}}
 body.binOn #barB{visibility:hidden}
-@media (max-width:370px){#barT{gap:10px}#lvl .lvb{width:calc(12*var(--u))}.hud.r,.frw{gap:12px}}
+/* garden days (12-days.js): the week's flower beside the coins, a small sign with the days in a row, its paper under it */
+#dyB{position:relative;flex:none;width:var(--topz);height:var(--topz);margin:0;padding:0;border:0;background:none;cursor:pointer}
+#dyB[hidden],#dyP[hidden]{display:none}
+#dyB i{position:absolute;inset:0;background:no-repeat center/100% 100%;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.22))}
+#dyB b{position:absolute;right:calc(-3*var(--u));bottom:calc(-2*var(--u));min-width:calc(7*var(--u));height:calc(7*var(--u));padding:0 2px;box-sizing:border-box;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:11px;font-weight:600;line-height:calc(7*var(--u));text-align:center;
+  box-shadow:0 calc(-1*var(--u)) 0 #2a2430,0 var(--u) 0 #2a2430,var(--u) 0 0 #2a2430,calc(-1*var(--u)) 0 0 #2a2430}
+#dyP{position:fixed;z-index:7;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:min(330px,calc(100vw - 20px));padding:12px 16px 12px 12px;background:#fffdf7;color:#2a2430;cursor:pointer;font-family:PxNum,"Pixelify Sans",sans-serif;box-shadow:0 -2px 0 #2a2430,0 2px 0 #2a2430,2px 0 0 #2a2430,-2px 0 0 #2a2430,4px 4px 0 0 rgba(42,36,48,.25)}
+#dyP::before{content:"";position:absolute;width:12px;height:8px;top:-8px;left:var(--ax,20px);transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 0h6v2h-1v1h-1v1h-2v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fffdf7' d='M1 0h4v2h-1v1h-2v-1h-1z'/%3E%3C/svg%3E") 0 0/12px 8px no-repeat}
+#dyP canvas{flex:none;width:78px;height:78px;image-rendering:pixelated}
+#dyP .dyt{display:flex;flex-direction:column;gap:6px}
+#dyP b{font-size:17px;line-height:20px;font-weight:600}
+@media (max-width:370px){#dyP{gap:10px;padding:12px 10px}#dyP b{font-size:15px}}
+#dyP span{font-size:15px;line-height:19px;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){#dyB.pop,#dyP canvas.pop{animation:dyPop .45s steps(6)}}
+@keyframes dyPop{0%{transform:scale(1)}35%{transform:scale(1.18)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (max-width:370px){#barT{gap:10px}#lvl .lvb{width:calc(8*var(--u))}.hud.r,.frw{gap:12px}}
 /* where your friends are (12-where.js): a sign under the Friends button for somebody in another place, a sticker at the edge for somebody out of the picture */
 #whBox{position:fixed;right:12px;top:calc(var(--topz) + 27px);z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:calc(9*var(--u))}
 #whBox .whc{position:relative;box-sizing:border-box;height:calc(12*var(--u));margin:0;padding:0 calc(4*var(--u)) 0 calc(12*var(--u));border:0;background:#fffdf7;color:#2a2430;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;line-height:calc(12*var(--u));white-space:nowrap;cursor:pointer;
@@ -2413,6 +2451,9 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .fltabs button{min-width:92px;height:34px;padding:0 12px 3px;border:0;font:600 17px/1 'Pixelify Sans',sans-serif;color:var(--ink);background:#f6ead2;clip-path:var(--sf-small-clip);cursor:pointer}
 .fltabs button.on{background:#ffd23f}
 .vgtray.many{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vegl.vgtray.bk{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vgtray .bkneed{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
+.vgtray .bkneed>span{display:flex;align-items:center;gap:1px}.vgtray .bkneed .miss{opacity:.45}
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}

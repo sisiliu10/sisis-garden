@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
+    "10-bake": ["bakehouse"], "10-bake-art": ["bakehouse"],
     "10-pets": ["animals"], "11-sfx": ["animals"],
     "01-core": ["quiet frames"], "12-first": ["quiet frames", "first round"],
     "04-quiz": ["quiz show"], "04-draw": ["doodle guess", "doodle friends"], "04-doodles": ["doodle guess", "doodle friends"], "04-party": ["doodle guess", "doodle friends", "hangman"],
@@ -30,6 +31,7 @@ TOUCHES = {
     "08-garden": ["sow+water", "visitors", "alpaca ride"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "10-mail": ["friend letter", "friend gift", "visitors"], "10-letter": ["friend letter", "post robin"], "10-postbird": ["post robin", "ask letter"], "10-nye": ["new year"], "10-zoo": ["visitors", "friend letter"], "10-hearts": ["date", "friend hearts", "friend gift", "friend water"], "08-friendbook": ["visitors", "chat+panels", "invite", "date", "friend online", "find player", "ask letter"],
     "12-where": ["friend where", "map+island"],
     "12-chatview": ["chat typing", "window typing", "chat+panels", "swipe along"], "12-compost-chat": ["chat typing", "chat+panels"],
+    "12-days": ["garden days", "chat+panels", "first round"],
     "12-bars": ["chat+panels", "forest", "music", "sow+water", "visitors", "safety", "garden level", "portal"],
     "12-likes": ["likes", "map+island"],
     "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],

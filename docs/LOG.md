@@ -4,9 +4,25 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 28 Dec 2026: opened letters look opened
+## 28 Dec 2026: opened letters look opened (live, Sisi: "Ya")
 - Sisi: "Besserer überblick welche Briefe ich schon geöffnet habe bitte" (all of André's envelopes looked the same). New letters lie on top, coloured, with the red heart; opened ones below them, cream with brown ink and the day they came. With nothing new, the top envelope stands open with its sheet peeking out.
 - Assumed: new before opened is better than purely by time. Friends' letters are pink or mint, cream now always means opened.
+
+## 28 Dec 2026: Garten-Tage, eine Blume als Streak (live, Sisi: "Yes")
+- Sisi: "Bau einen Streak ein. Sowas wie: Du warst so viele Tage im Garten. Aber in more whimsical tone".
+- Oben neben den Münzen steht eine Blume: jeder Tag gibt ein Blütenblatt, nach sieben Tagen ist sie voll, die nächste Woche hat eine andere Farbe. Beim ersten Blick am Tag klappt darunter ein kleines Papier auf ("12 garden days in a row", dazu ein verspielter Satz) und geht von selbst wieder; ein Tipp auf die Blume zeigt es noch einmal.
+- Annahmen: keine Münzen dafür; nach einer Pause beginnt die Reihe neu, alle Tage zusammen bleiben gezählt. Gezählt wird ab heute, frühere Tage sind nirgends gespeichert.
+
+## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
+- Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
+- Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".
+- Beeren, Ei, Wolle und Holz sind neu gezeichnet, so groß und fein wie das Gemüse (`tools/veg_stickers.py`); vorher waren sie gröber.
+- Annahmen: keine Namen unter den Sachen (wie bei den Samen), der Satz "Tap one to sell it." ist weg; Ausverkauftes lässt seinen Platz leer, damit beim schnellen Tippen nichts verrutscht.
+
+## 28 Dec 2026: Das Zimmer bekommt Möbel mit Charakter
+- Sisi: "Was würdest du noch verbessern an dem Cottage Room?", fünf Vorschläge, "setzt es um". Alle fünf gebaut (`03-room-shapes.js`).
+- Bett, Sofa, Schrank, Nachttisch, Stehlampe und Teppich in je sechs Formen, in allen Farben; ein Look zieht die passenden an. Das Zimmer steht auf einer Wiese unter dem Himmel der Uhrzeit. Bett in der Ecke, Mitte frei. Auf Sofa und Sitzsack sitzt man, Mochi schläft auf dem Teppich, die Ernte liegt im Regal, über dem Bett hängt ein Bild mit dem liebsten Freund.
+- Annahmen: Formen kosten nichts, wie Farben. Selbst verschobene Möbel bleiben, wo sie stehen, alles andere bekommt den neuen Platz. Liegt nichts in der Kiste, zeigt das Regal Sorten, die zum Gartenlevel passen.
 
 ## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
@@ -66,6 +82,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - André: tapping the link in the login email in the app opened the browser. Now the page signs in from `?token_hash=`
   (`bridge.js`), the app opens such links itself (Associated Domains + `.well-known/apple-app-site-association`). Needs Sisi's
   template change in Supabase (docs/APPSTORE.md) and build 7. Journey "login link".
+
+## 27 Dec 2026: Das Backhaus (live seit 28 Dec)
+- Andrés Wunsch: "Man braucht mehr Arcs auf die man hinarbeitet eg neue Gebäude, neue Tiere, kochen, Handwerk etc." Vier Vorschläge mit Bild (Backhaus, Kuh großziehen, Werkstatt, Heißluftballon), Sisi wählte das Backhaus.
+- Auf der Farm in drei Schritten: Bauplatz, Ofen, Haus, gebaut aus Stöcken und Steinen vom Wald. Sechs Rezepte, eins hat man, die anderen schenken Pia, Otto, Leon, Marta und Ida.
+- Annahmen: ab Level 3; 8 und 8, dann 12 und 12; ein Gast am Tag, er zahlt den doppelten Preis; Backzeit 10 Minuten bis 4 Stunden; Karotten- und Erdbeerkuchen brauchen ein Ei vom Huhn.
+- Seit man überall pflanzen kann: der Platz vom Backhaus bleibt frei, und wo schon etwas wächst, weicht der Bauplatz aus.
+- Offen: die anderen drei Ziele.
 
 ## 27 Dec 2026: Die kleinen Pflanzen schöner, dazu eine blaue Lilie (live)
 - Sisi: "Make smaller plants prettier", dazu drei Beispielbilder, "Die sollen zum Garten passen". Alle zwölf neu gezeichnet: eine große Blüte statt vieler kleiner, Rand in der eigenen dunkleren Farbe statt Schwarz, Licht von links oben, zwei geschwungene Blätter. Die Bilder waren nur Stilvorlage, Farben aus der Palette des Gartens.

@@ -102,7 +102,7 @@ function applyShake(dt){if(shakeT<=0){if(cvs.style.transform)cvs.style.transform
   const k=Math.max(0,shakeT),s=Math.round(S*shakeA*Math.min(1,k*4));cvs.style.transform=k>0?`translate(${Math.round((Math.random()*2-1)*s)}px,${Math.round((Math.random()*2-1)*s)}px)`:'';}
 
 /* ---------- sparkles: now and then a twinkle over something you can use ---------- */
-function sparkleSpots(){if(scene==='house')return HOBJ.filter(o=>(!o.own||!visiting)&&o.box[2]>o.box[0]).map(o=>[RX+(o.box[0]+o.box[2])/2,RY+o.box[1]-2]);
+function sparkleSpots(){if(scene==='house')return HOBJ.filter(o=>(!o.own||!visiting)&&rmAt(o.pc)&&o.box[2]>o.box[0]).map(o=>[RX+(o.box[0]+o.box[2])/2,RY+o.box[1]-2]);
   if(scene==='thought'&&gxK&&GX[gxK]){try{return GX[gxK].things().filter(o=>o.k!=='↓'&&!/Zurück/.test(o.p)).map(o=>[gxOX+o.x,gxOY+o.y-(o.box?o.y-o.box[1]+2:22)]);}catch(e){return [];}}
   return [];}
 function drawSparkles(t){const sp=sparkleSpots();if(!sp.length||voy)return;const cyc=1.7,i=Math.floor(t/cyc)%sp.length,k=(t%cyc)/cyc;if(k>.6)return;

@@ -3191,8 +3191,8 @@ def veg(pw, chk, device):
         c.point(*spot(1)); pg.wait_for_timeout(1200)
         chk("an empty plot of the host's offers no seeds", not V()["open"] and tag("An empty plot"))
         c.point(*spot("crate"))
-        chk("the host's crate shows what they harvested", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Their vegetables"))
-            and "×3" in pg.locator("#vegL").inner_text() and "Carrot" in pg.locator("#vegL").inner_text())
+        chk("the host's crate shows what they harvested", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Their stand"))
+            and "×3" in pg.locator("#vegL").inner_text() and pg.locator('#vegL [data-k=carrot][aria-label="3 Carrot"]').count() == 1)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("a visitor writes nothing to anyone's patch", vegw() == [], str(vegw()))
 
@@ -3221,7 +3221,7 @@ def veg(pw, chk, device):
         chk("no text in the garden (Sisi, 15 Dec 2026): the harvest line +1 Radish is kept but never shown", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000) and not pg.locator(".vgsay").is_visible())
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
         c.point(*spot("crate"))
-        chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
+        chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your stand")) and pg.locator('#vegL [data-k=radish][aria-label*="Radish"]').count() == 1)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
         chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 36 and saved.get("n") == 1, str(saved))
@@ -3246,7 +3246,7 @@ def veg(pw, chk, device):
         pg.evaluate("()=>window.__forestBerries(12)")
         chk("the forest's berries show in your crate", V()["shown"].get("berry") == 12, str(V()))
         c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
-        chk("the crate card lists them as Berries ×12", pg.locator("#vegL [data-k=berry]").count() == 1 and "×12" in pg.locator("#vegL [data-k=berry]").inner_text() and "Berries" in pg.locator("#vegL [data-k=berry]").inner_text(), pg.locator("#vegL").inner_text())   # the count sits on the sticker (14 Dec 2026)
+        chk("the crate card lists them as Berries ×12", pg.locator("#vegL [data-k=berry]").count() == 1 and "×12" in pg.locator("#vegL [data-k=berry]").inner_text() and "Berries" in pg.locator("#vegL [data-k=berry]").get_attribute("aria-label"), pg.locator("#vegL").inner_text())   # the count sits on the sticker (14 Dec 2026)
         before = V()["coins"]
         for _ in range(12):
             if pg.locator("#vegL button[data-k=berry]").count() == 0: break
@@ -4023,6 +4023,34 @@ JOURNEYS += [
 ]
 
 
+# --- garden days (Sisi, 28 Dec 2026): a petal for every day you come, a small paper once a day, nothing lost after a break
+def garden_days(pw, chk, device):
+    c = Ctx(pw, device, frozen_clock=True); pg = c.pg
+    me = uid("dy"); D = lambda: pg.evaluate("()=>window.__days()")
+    def day(k):
+        pg.clock.set_fixed_time(c.t0 + datetime.timedelta(days=k)); pg.goto(BASE + "?u=" + me)
+        pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000)
+        return wait_text_fn(pg, lambda: D()["open"], 6000)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Dia")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(2500)
+        chk("day one: counted, the flower stands on top", D()["n"] == 1 and seen(pg.locator("#dyB")), str(D()))
+        chk("the first round goes first: no paper by itself", not D()["open"])
+        pg.evaluate("()=>window.__firstSet(9)"); pg.wait_for_timeout(1200)
+        c.press(pg.locator("#dyB")); chk("a tap on the flower shows the paper", D()["open"] and "first garden day" in D()["text"], str(D()))
+        c.press(pg.locator("#dyB")); chk("a second tap puts it away", not D()["open"])
+        up = day(1); chk("the next day: two in a row, the paper comes by itself", up and D()["n"] == 2 and "2 garden days in a row" in D()["text"], str(D()))
+        b = pg.locator("#dyP").bounding_box(); w = pg.viewport_size["width"]
+        chk("the paper is whole on the screen", b["x"] >= 0 and b["x"] + b["width"] <= w, str(b))
+        pg.goto(BASE + "?u=" + me); pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000); pg.wait_for_timeout(3500)
+        chk("the same day again: counted once, no second paper", D()["n"] == 2 and D()["t"] == 2 and not D()["open"], str(D()))
+        up = day(4); chk("after a break: a new row, all days remembered", up and D()["n"] == 1 and D()["t"] == 3 and "Welcome back" in D()["text"] and "3 days" in D()["text"], str(D()))
+        pg.evaluate("()=>window.__scene('forest')"); pg.wait_for_timeout(1500)
+        chk("the paper opens in the forest too", (c.press(pg.locator("#dyB")), pg.wait_for_timeout(1000), D()["open"])[2] or (c.press(pg.locator("#dyB")), D()["open"])[1])
+    finally:
+        c.close()
+
 # --- level rewards (Sisi, 14 Dec 2026): every level gives something, listed in the level card; tap yourself to wave or dance
 def level_rewards(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -4159,6 +4187,8 @@ def shovel(pw, chk, device):
 JOURNEYS += [("D shovel", shovel, DESKTOP), ("P shovel", shovel, PHONE)]
 
 JOURNEYS += [
+    ("D garden days", garden_days, DESKTOP),
+    ("P garden days", garden_days, PHONE),
     ("D level rewards", level_rewards, DESKTOP),
     ("P level rewards", level_rewards, PHONE),
 ]
@@ -4261,15 +4291,16 @@ def cottage_drag(pw, chk, device):
         B = bar.bounding_box(); V = pg.viewport_size; low = ev("window.__hf.floor(107,107)")
         chk("the paint roller opens the tray, the whole room stands beside it", say() == "Whole room" and B["x"] >= 0 and B["x"] + B["width"] <= V["width"] and B["y"] + B["height"] <= V["height"] and (low[1] <= B["y"] + 4 or low[0] < B["x"]), str((B, low)))
         tray("Forest"); r = rm()
-        chk("one tap on a look: walls, floor and colours together", r.get("w") == "forest" and r.get("f") == "walnut" and r["c"].get("bed") == "green" and r["c"].get("desk") == "oak", str(r))
+        chk("one tap on a look: walls, floor and colours together", r.get("w") == "forest" and r.get("f") == "walnut" and r["c"].get("bed") == "red" and r["c"].get("desk") == "oak" and r["s"].get("bed") == "forest", str(r))
         tray("Surprise"); r2 = rm(); chk("Surprise mixes another one", r2.get("w") != "forest" and len(r2.get("c", {})) > 8, str(r2))
         tray("Undo"); r = rm(); chk("Undo brings your own room back", not r.get("w") and not r.get("c") and r["p"].get("ctab") == s1, str(r))
         c.point(*ev("window.__hf.screen('bed')")); pg.wait_for_timeout(250)
-        chk("a tap on the bed shows it in all colours, nobody goes to sleep", say() == "Bed" and bar.locator(".rmc").count() == 12, say())
+        chk("a tap on the bed shows it in all colours, nobody goes to sleep", say() == "Bed" and bar.locator(".rmc").count() == 18, say())
         h0 = bar.bounding_box()["height"]; tray("Lilac"); chk("a tap on one paints it", rm()["c"] == {"bed": "lilac"}, str(rm()))
+        tray("Mushroom"); chk("and in its shapes (Sisi, 28 Dec 2026)", rm().get("s") == {"bed": "forest"} and rm()["c"] == {"bed": "lilac"} and abs(bar.bounding_box()["height"] - h0) < 2, str(rm()))
         t0 = at("bed")[2]; tray("Turn"); chk("Turn turns it on a free place", at("bed")[2] == 1 - t0 and free("bed"), str(at("bed"))); tray("Turn")
         tray("Next"); n1 = say(); tray("Back"); chk("the arrows go on and back, the tray keeps its height", n1 != "Bed" and say() == "Bed" and abs(bar.bounding_box()["height"] - h0) < 2, n1)
-        x, y = ev("window.__hf.floor(36,0)"); c.point(x, y - 78 * (x - ev("window.__hf.floor(0,0)")[0]) / 36); pg.wait_for_timeout(200); w = say(); tray("Stars")
+        x, y = ev("window.__hf.floor(90,0)"); c.point(x, y - 80 * (x - ev("window.__hf.floor(0,0)")[0]) / 90); pg.wait_for_timeout(200); w = say(); tray("Stars")
         ev("window.__hf.pick('floor')"); tray("Candy"); chk("walls and floor the same way", w == "Walls" and rm().get("w") == "stars" and rm().get("f") == "candy", w + str(rm()))
         ev("window.__hf.pick('bean')"); tray("Store"); chk("Store puts a bought thing away", pg.evaluate("()=>window.__arr.off().bean") == 1)
         # a free spot
@@ -4287,9 +4318,15 @@ def cottage_drag(pw, chk, device):
         chk("the bed lands on a free place", free("bed"), str(at("bed")))
         w0 = at("win"); drag("win", -8, 0); chk("the window moves along the wall", at("win") != w0, "%s %s" % (w0, at("win")))
         pg.wait_for_timeout(700); srv = pg.evaluate("(u)=>{const d=window.__store['gardens/'+u+'/x/coins'];return d&&d.data.rm}", me)
-        chk("walls, floor, colour and places reach the server", srv and srv.get("w") == "stars" and srv.get("f") == "candy" and srv["c"].get("bed") == "lilac" and srv.get("z") == 3 and srv["p"].get("ctab") == at("ctab"), str(srv))
+        chk("walls, floor, colour and places reach the server", srv and srv.get("w") == "stars" and srv.get("f") == "candy" and srv["c"].get("bed") == "lilac" and srv["s"].get("bed") == "forest" and srv.get("z") == 3 and srv["p"].get("ctab") == at("ctab"), str(srv))
         c.point(*ev("window.__hf.screen('bed')"))
         chk("tapping the moved bed takes you to a nap", wait_seen(pg, c.btn("Get up", exact=False), 8000))
+        # sitting on the sofa, and Mochi on the rug (Sisi, 28 Dec 2026)
+        c.point(*ev("window.__hf.screen('sofa')")); pg.wait_for_timeout(2500)
+        chk("a tap on the sofa sits you down on it", ev("window.__hf.seat()") in (0, 1), str(ev("window.__hf.seat()")))
+        c.point(*ev("window.__hf.floor(60,96)")); pg.wait_for_timeout(1500); chk("walking on gets you up", ev("window.__hf.seat()") is None)
+        ev("window.__hf.pick('look')"); m = ev("window.__hf.mochi()"); c.point(m[0], m[1]); pg.wait_for_timeout(200)
+        chk("a tap on your animal on the rug: a heart", ev("window.__hf.mochi()")[2] > m[2], str(m))
         if SHOT: pg.screenshot(path=SHOT)
     finally:
         c.close()
@@ -4302,9 +4339,9 @@ def cottage_drag(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__scene('house');}"); pg.wait_for_timeout(1500)
-        r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [43, 55, 0], str((r, at("sofa"))))
+        r = rm(); chk("visiting: the owner's walls, floor and colours", r.get("w") == "forest" and r.get("f") == "chess" and r["c"].get("sofa") == "sun" and at("sofa") == [36, 37, 0], str((r, at("sofa"))))
         chk("no paint roller on a visit", not seen(c.btn("Decorate")))
-        drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [43, 55, 0], str(at("sofa")))
+        drag("sofa", 12, 12); chk("dragging does nothing on a visit", at("sofa") == [36, 37, 0], str(at("sofa")))
     finally:
         c.close()
 
@@ -4484,7 +4521,7 @@ def barn_tools(pw, chk, device):
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         chk("with the wheelbarrow + Add offers Sell vegetables", seen(c.btn("Sell vegetables")))
         c.press(c.btn("Sell vegetables")); pg.wait_for_timeout(400)
-        chk("and it opens the crate", seen(pg.get_by_text("Your vegetables")))
+        chk("and it opens the crate", seen(pg.get_by_text("Your stand")))
         chk("the firewood is in the crate to sell", seen(pg.locator("#vegL [data-k=wood]")))
         pg.evaluate("()=>window.__toolGive('shovel')")
         chk("with the shovel a dig spot turns up in the meadow", B()["dig"] is not None, str(B()))
@@ -5800,7 +5837,7 @@ def jump_everywhere(pw, chk, device):
         place("garden", av, [120, 385], [190, 300], [146, 385])
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [48, 296], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
-            if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([60, 90], [100, 30], [82, 88])]
+            if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
             place(name, "p=>window.__placePut(...p)", a, far, close)
             pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
     finally:
@@ -5808,3 +5845,59 @@ def jump_everywhere(pw, chk, device):
 
 
 JOURNEYS += [("D jump everywhere", jump_everywhere, DESKTOP), ("P jump everywhere", jump_everywhere, PHONE)]
+
+
+# ---------- the bakehouse on the farm (27 Dec 2026): build it with sticks and stones, bake, collect the neighbours' recipes ----------
+def bakehouse(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    B = lambda: pg.evaluate("()=>window.__bake()")
+    crate = lambda: pg.evaluate("()=>window.__veg_state().crate")
+    row = lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/(?!b813)[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data.bk||{}:{}}")
+    near = lambda: (pg.evaluate("()=>{const b=window.__bake().at;window.__avAt(b[0]-30,b[1]+22);window.__area('farm')}"), pg.wait_for_timeout(1200))
+    tap = lambda: c.point(*pg.evaluate("()=>window.__bakeSpot()"))
+    tray = lambda k: pg.locator(f"#vegM .vegs[data-k='{k}']")
+    away = lambda: (pg.evaluate("()=>document.querySelector('#vegX').click()"), pg.wait_for_timeout(300))
+    try:
+        c.enter(visit=False); pg.evaluate("()=>window.__vgXP(0)"); pg.wait_for_timeout(500)
+        chk("a new gardener has no building site yet", not B()["on"], str(B()))
+        at = B()["at"]; free = lambda x, y: pg.evaluate("a=>window.__flFreeAt(...a)", [x, y])
+        chk("its place is kept free of plants", not free(at[0], at[1] - 8) and not free(at[0] + 20, at[1] - 50))
+        pg.evaluate("a=>window.__flAdd('toadstool',a[0],a[1]-8)", at)   # one that was sown there before the bakehouse came
+        pg.evaluate("()=>window.__vgXP(400)"); near()
+        chk("from level 3 it lies on the farm", B()["on"] and B()["stage"] == 0, str(B()))
+        chk("not on a plant that grows there", wait_text_fn(pg, lambda: B()["at"] != at, 6000), str(B()))
+        pg.evaluate("()=>window.__flDrop(window.__flora_state().n-1)")
+        pg.evaluate("()=>window.__smithSet({st:0,sn:0})"); tap(); pg.wait_for_timeout(1800)
+        chk("with nothing in the basket nothing is built", B()["w"] + B()["s"] == 0 and not B()["open"], str(B()))
+        pg.evaluate("()=>window.__smithSet({st:10,sn:9})"); near(); tap()
+        chk("eight sticks and eight stones: the oven stands, the rest stays yours", wait_text_fn(pg, lambda: B()["stage"] == 1, 5000) and pg.evaluate("()=>[window.__smith().st,window.__smith().sn]") == [2, 1], str(B()))
+        pg.wait_for_timeout(4000); pg.evaluate("()=>window.__smithSet({st:0,sn:0})")
+        pg.evaluate("()=>{window.__vegFill({potato:4,corn:2});document.querySelector('#vegX').click()}"); near(); tap()
+        chk("a tap on the oven opens the recipes", wait_text_fn(pg, lambda: B()["open"], 5000), str(B()))
+        chk("only the first recipe is yours", tray("bread").is_enabled() and pg.locator("#vegM .vegs.locked").count() == 5)
+        bb = pg.locator("#vegM .vegp").bounding_box(); spot = pg.evaluate("()=>window.__bakeSpot()")
+        chk("the oven stays in sight over the tray", bb["y"] > spot[1], f"{bb} {spot}")
+        c.press(tray("bread"))
+        chk("three potatoes go in and it bakes", wait_text_fn(pg, lambda: B()["k"] == "bread" and crate().get("potato") == 1, 3000), str(crate()))
+        tap(); pg.wait_for_timeout(1500)
+        chk("while it bakes nothing else goes in", not B()["open"] and B()["k"] == "bread" and not crate().get("bread"), str(B()))
+        chk("it is saved", wait_text_fn(pg, lambda: row().get("k") == "bread" and row().get("w") == 8, 5000), str(row()))
+        pg.evaluate("()=>{window.__vgSkip=(window.__vgSkip||0)+11*60e3}"); tap()
+        chk("ten minutes later a tap takes the bread out", wait_text_fn(pg, lambda: crate().get("bread") == 1 and not B()["k"], 5000), str(crate()))
+        pg.evaluate("()=>window.__smithSet({st:12,sn:12})"); near(); tap()
+        chk("twelve and twelve more: the bakehouse", wait_text_fn(pg, lambda: B()["stage"] == 2, 5000), str(B()))
+        pg.wait_for_timeout(4000)
+        chk("a neighbour waits at the counter", wait_text_fn(pg, lambda: B()["guest"], 3000) and B()["wish"] == "bread", str(B()))
+        n0 = pg.evaluate("()=>window.__veg_state().coins"); near(); tap()
+        chk("they get the bread, pay, and their recipe is yours", wait_text_fn(pg, lambda: len(B()["rec"]) == 2 and not crate().get("bread"), 6000) and pg.evaluate("()=>window.__veg_state().coins") == n0 + 48, str(B()))
+        chk("the new recipe is shown", wait_text_fn(pg, lambda: pg.locator("#upwow.show").count() == 1, 4000))
+        chk("one guest a day", B()["guest"] is None, str(B()))
+        pg.wait_for_timeout(4000)
+        pg.evaluate("()=>{window.__vegFill({bread:1});document.querySelector('#vegX').click()}"); pg.evaluate("()=>window.__idaDish()")
+        chk("Ida takes a bread too and gives her strawberry cake", "strawc" in B()["rec"], str(B()))
+        chk("saved", wait_text_fn(pg, lambda: row().get("w") == 20 and row().get("r", 0) >= 33, 5000), str(row()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D bakehouse", bakehouse, DESKTOP), ("P bakehouse", bakehouse, PHONE)]
