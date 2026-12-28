@@ -385,7 +385,7 @@ fppfffffff
 .gfffffff.
 ..gffggg..
 ...ggg....''')
-  s.put(21,8,'n\nn','-').put(11,4,'eee\neee\n.e.')
+  s.put(21,9,'n\nn','-').put(11,4,'eee\neee\n.e.')
   return s.o
 
 def grey(F): return cat(F,dict(W,b='cfd6da',s='9f9ca2',C='9f9ca2'),'4a3830','9f9ca2')   # the garden's own cat, a silver tabby
