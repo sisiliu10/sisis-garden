@@ -79,7 +79,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
     splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
   if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);else if(toId&&fromMe&&scene==='garden'){const P=flingPath(bx,by,ax);P.n=-1;ghFlStart(toId,P,true);}return;}
-  if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))setTimeout(()=>{try{crSfx.smack(true);}catch(e){}},500);
+  if(k==='hug'||k==='kiss'){if(k==='kiss'&&(fromMe||toMe))try{kissPlay();}catch(e){}
     loveStart(k,fromMe?null:actFromId||undefined,toMe?null:toId||undefined,ax,ay,bx,by);}   /* 10-love.js */
   else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
     if(toMe)startKnock(ax,ay);}
