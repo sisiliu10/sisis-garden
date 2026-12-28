@@ -2512,7 +2512,7 @@ def duel(pw, chk, device, shot=lambda *a: None):
         for q in (A, B): q.evaluate("()=>window.__firstSet(9)")
         A.wait_for_timeout(1500)
         A.evaluate("()=>window.__actMenu(innerWidth/2,innerHeight/2)"); A.wait_for_timeout(200); shot(A, "menu")
-        chk("Duel stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Duel", exact=True).is_visible())
+        chk("Rock Paper Scissors stands beside Hug and Kiss", A.locator("#actMenu").get_by_role("button", name="Rock Paper Scissors", exact=True).is_visible())
         A.mouse.click(5, 300)
         chk("Andre is there", until(A, lambda: A.evaluate("()=>window.__duelAsk()")))
         chk("he is asked", until(B, lambda: btn(B, "Play").is_visible(), 12000), str([D(A), D(B)])); B.wait_for_timeout(400); shot(A, "ask"); shot(B, "asked")

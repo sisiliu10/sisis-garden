@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
+- Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
+- "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon", dann "bitte simpler", "soll eine Hand darstellen": eine schlichte Scheren-Hand in der eigenen Hautfarbe.
+- "Alles besser alignen": gleich breite Spalten, volle Reihen, Rock Paper Scissors steht zuletzt (`actGrid`).
+- Kiss = Lippen, Push = Boxhandschuh; Hug, Splash und Chick bleiben, wie sie waren.
+- "Don't put date there": kein Date-Sticker mehr auf der Karte, zum Date lädt man im Freundebuch ein ("Ask on a date").
+
 ## 26 Dec 2026, late evening: a smooch for the kiss
 - Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
 - A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
