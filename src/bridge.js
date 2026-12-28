@@ -167,7 +167,17 @@
   }
 
   // an invite link (?g=<garden id>) must survive the login round trip through the email
-  try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-]{6,64}$/.test(gi)) localStorage.setItem('garden-invite', gi); } catch (e) {}
+  try { const q = new URLSearchParams(location.search), gi = q.get('g'); if (gi && /^[\w-]{6,64}$/.test(gi)) { localStorage.setItem('garden-invite', gi); localStorage.setItem('garden-invite-n', (q.get('n') || '').slice(0, 40)); } } catch (e) {}
+  // the invitation (Sisi, 28 Dec 2026): whoever follows a friend's link first sees the flower bed kept for them, one tap further the login
+  function showInvite() {
+    let n = ''; try { if (!/^[\w-]{6,64}$/.test(localStorage.getItem('garden-invite') || '')) return; n = localStorage.getItem('garden-invite-n') || ''; } catch (e) { return; }
+    if (SOLO || $('gInv')) return;
+    n = [...n].filter(c => /[\p{L}\p{N} .'\u2019_-]/u.test(c)).join('').trim().slice(0, 14);   // the name comes from the link: letters only, shown as text
+    const c = document.createElement('div'), im = document.createElement('img'), t = document.createElement('p'), b = document.createElement('button');
+    c.id = 'gInv'; im.src = 'invite/bed.png'; im.alt = ''; t.append(gLine((n || 'A friend') + ' saved you'), gLine('a flower bed')); b.type = 'button'; b.className = 'btn dark'; b.textContent = 'Come in';
+    b.onclick = () => { c.remove(); gate.classList.remove('inv'); const e = $('gEmail'); if (e && !gForm.hidden && matchMedia('(pointer: fine)').matches) e.focus(); };
+    c.append(im, t, b); gate.classList.add('inv'); gate.appendChild(c);
+  }
   // installable on the phone's home screen
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
@@ -1034,6 +1044,41 @@
       } catch (e) { return null; }
     },
   };
+  /* ---------- the friend book (Sisi, 28 Dec 2026, 10-book.js) ----------
+     gardens/<uid>/x/book, public like the hearts: a {day: answer to the question of the day}, l {friend: what you say they are}
+     data/users/<uid>/book, only you: m {friend: {moment: when it first happened}} */
+  const bookDoc = o => { o = o && typeof o === 'object' ? o : {}; const a = {}, l = {};
+    Object.keys(o.a || {}).filter(k => /^\d{5}$/.test(k)).sort((x, y) => y - x).slice(0, 120).forEach(k => { const v = Math.floor(+o.a[k]); if (v >= 0 && v < 1e4) a[k] = v; });
+    Object.keys(o.l || {}).slice(0, 300).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && /^[a-z]{1,12}$/.test(o.l[k])) l[k] = o.l[k]; });
+    return { a, l }; };
+  const momDoc = o => { const m = {}, s = o && o.m && typeof o.m === 'object' ? o.m : {};
+    Object.keys(s).slice(0, 300).forEach(f => { if (!/^[\w-]{1,64}$/.test(f) || !s[f] || typeof s[f] !== 'object') return; const r = {};
+      Object.keys(s[f]).slice(0, 20).forEach(k => { const t = Math.floor(+s[f][k]); if (/^[a-z]{1,8}\d?$/.test(k) && t > 0 && t < 4e12) r[k] = t; }); m[f] = r; }); return { m }; };
+  window.__fbook = {
+    // everybody's answers and stickers, and the style their garden wears, in one question to the database
+    async load(ids) {
+      const ok = (ids || []).filter(i => /^[\w-]{1,64}$/.test(i)).slice(0, 60), out = {}; if (!uid || !ok.length) return out;
+      const { data, error } = await sb.from('docs').select('path,data').in('path', ok.flatMap(i => ['gardens/' + i + '/x/book', 'gardens/' + i + '/x/coins']));
+      if (error) throw error;
+      ok.forEach(i => { out[i] = { a: {}, l: {}, gt: '' }; });
+      (data || []).forEach(r => { const m = /^gardens\/([\w-]+)\/x\/(book|coins)$/.exec(r.path); if (!m || !out[m[1]]) return;
+        if (m[2] === 'book') Object.assign(out[m[1]], bookDoc(r.data)); else out[m[1]].gt = String(r.data && r.data.gt || '').slice(0, 20); });
+      return out;
+    },
+    // only what is new goes in, on top of what the server has (another device may have written meanwhile)
+    async save(add) {
+      if (!uid) return false;
+      try { const d = await getDoc('gardens/' + uid + '/x/book'), s = bookDoc(d.exists ? d.data() : null), n = bookDoc(add);
+        await setDoc('gardens/' + uid + '/x/book', bookDoc({ a: Object.assign(s.a, n.a), l: Object.assign(s.l, n.l) })); return true; } catch (e) { return false; }
+    },
+    async moments() { if (!uid) return null; try { const d = await getDoc('data/users/' + uid + '/book'); return momDoc(d.exists ? d.data() : null).m; } catch (e) { return null; } },
+    async saveMoments(m) {   // a first time stays the first time
+      if (!uid) return false;
+      try { const d = await getDoc('data/users/' + uid + '/book'), s = momDoc(d.exists ? d.data() : null).m, n = momDoc({ m }).m;
+        for (const f in n) { const r = s[f] || (s[f] = {}); for (const k in n[f]) r[k] = Math.min(r[k] || 4e12, n[f][k]); }
+        await setDoc('data/users/' + uid + '/book', { m: s }); return true; } catch (e) { return false; }
+    },
+  };
   /* ---------- friendship hearts (Sisi, 15 Dec 2026): what you did for each friend (points), how far rewards were given;
      your own row gardens/<uid>/x/hearts, public so a friend's game can add both sides up ---------- */
   const heartsDoc = o => { o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
@@ -1624,7 +1669,7 @@
     if (s && forApp(s)) handOver(s);
     else if (s) { clearPending(); sbUserEmail = s.user.email || ''; launch(s); }
     else if (getTicket()) { showGate(['Finish in the new window.', 'Then come back here.'], true); watchTicket(); pickUp(); }
-    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate(GATE_HI, true); }
+    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else { showGate(GATE_HI, true); showInvite(); } }
     else if (/error_description/.test(location.hash)) { const pe = getPending(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (pe) askCode(pe, ['That link has expired.', 'Use the latest code.']); else showGate(['That link has expired.', 'Ask for a new code.'], true); }
   });
 })();
