@@ -4,10 +4,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 28 Dec 2026: Platz für 150 Pflanzen
+## 28 Dec 2026: Platz für 150 Pflanzen (live)
 - André (Wunsch 12:11): "Ich brauche mehr Pflanzen, schon wieder alles voll". Die Grenze lag bei 40, jetzt 150 (Annahme; Platz ist je nach Größe für gut 230 bis 470). 60 Bilder pro Sekunde auch mit vollem Garten, Pflanzen außerhalb des Bildes werden nicht gezeichnet.
 - Fehler behoben: Pflanzen unterhalb der oberen Farmbeete (y über 800) wurden beim Speichern nach oben auf y 800 geschoben. Schon verschobene lassen sich im Gärtnermodus umsetzen.
 
+## 28 Dec 2026: Café Puck wohnt jetzt in einer alten Eiche, mit eigenen Schichten (Sisi: "Live")
+- Sisi: "cafe puck complete redesign pls", "Soll vom vibe zum Rest passen", "Man sollte da auch selber eigene Schichten übernehmen", "whimsical". Nach acht Entwurfsrunden hat sie "Baum Café" gewählt.
+- Die Bar steckt im Stamm, darüber wacht eine Eule. Rechts ein Balkon für zwei (man hüpft über Pilzstufen hoch), links eine Schaukel, Fliegenpilze als Tische, Baumstümpfe als Hocker. Abends leuchten Eichellampen, im Dezember liegt Schnee auf der Krone. Die Karte zeigt das Café als kleine Eiche.
+- Schichten: ein Tipp auf die Tafel, man steht mit Schürze hinter der Theke, Ida macht Pause auf dem Balkon. Die Bewohner wünschen sich etwas in einer Blase, man bringt es ihnen. Bis zu drei Leute zusammen. Das Fenster "Serve" ist dafür weg.
+- Technik: Hintergrund, Theke und Krone werden einmal pro Breite und Jahreszeit gemalt, ein Bild kostet so viel wie vorher. Sitzplatznummern sind geblieben.
+- Annahmen: 70 Sekunden, 12 Gäste als Ziel, 15 Münzen wie bei Serve, höchstens dreimal am Tag. Endet die Schicht dessen, der angefangen hat, ist sie für alle vorbei. Terrasse, Garten ums Café und Kreidetafel sind raus.
 ## 28 Dec 2026: Im Bett liegt man jetzt wirklich
 - Sisi: "Figur sieht im Bett weird aus". Bisher stand der Kopf aufrecht auf dem Kissen, mit Mütze und ohne Körper.
 - Jetzt liegt der Kopf schräg auf dem Kissen (`rmSleepHead`, jede Frisur, Mütze und Brille ab), die Decke reicht bis zum Kinn und wölbt sich über dem Körper, der leise atmet (`rmDuvet`, geht mit jeder Bettform und jedem Muster, auch zu zweit).

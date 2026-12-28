@@ -97,7 +97,7 @@ function frTick(){
 }
 // in the café: Ida calls you over once, then takes the radish when you stand next to her
 function frCafe(){
-  if(!frCafeCalled){frCafeCalled=true;if(idaAwayNow())cfThing={t:'Ida is out. There is a basket on the counter for deliveries.',x:CF_IDA.x,y:88,until:performance.now()+6000};else cfIda('Is that a radish? Come over here, dear!',6000);}
+  if(!frCafeCalled){frCafeCalled=true;if(idaAwayNow())cfThing={t:'Ida is out. There is a basket on the counter for deliveries.',x:CF_IDA.x,y:112,until:performance.now()+6000};else cfIda('Is that a radish? Come over here, dear!',6000);}
   const near=houseNear&&houseNear.k==='ida';
   if(near&&cSeat===null)frDeliver();}
 function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
@@ -107,7 +107,7 @@ function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
   try{localStorage.setItem('garden-ida-met',nm);}catch(e){}
   if(idaAwayNow()){   // she is out: the radish goes into her basket, and she left an envelope for whoever brings one
     earnCoins(FR_GIFT);try{Sfx.yay();}catch(e){}
-    cfThing={t:'You leave the radish in Ida\u2019s basket. An envelope says: "For the first radish. Thank you! Ida". Inside: '+FR_GIFT+' coins.',x:CF_IDA.x,y:88,until:performance.now()+9000};
+    cfThing={t:'You leave the radish in Ida\u2019s basket. An envelope says: "For the first radish. Thank you! Ida". Inside: '+FR_GIFT+' coins.',x:CF_IDA.x,y:112,until:performance.now()+9000};
     npcEvent('ida','deliver',{item:'radish'});fnStep('deliver');frSet(FR_DONE);return;}
   npcEvent('ida','deliver',{item:'radish'});
   earnCoins(FR_GIFT);cfHeld={k:'cappuccino',at:performance.now(),until:performance.now()+CF_KEEP};try{Sfx.yay();}catch(e){}
