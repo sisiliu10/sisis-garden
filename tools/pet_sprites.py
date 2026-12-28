@@ -443,7 +443,56 @@ yyooyyy.
 ..mmmm..''')
   s.put(9,4,'o','-')
   return s.o
-ALL=[puppy,cat,bunny,hen,chick,lamb,hog,grey,duck,baby]
+# ---------- the two little ones that come with your garden level (src/game/12-levels.js) ----------
+def minihog(F):
+  s=Hand(HO,'3b2a22','6b4430'); up=F!=3
+  if up:
+    for i,x in enumerate((3,8)): s.put(x,10-(F==i+1),'gg\ngg','-')
+  s.put(1,0 if up else 2,'''...b..b....
+.b.abab.b..
+..baaabbb..
+.baaalbbbb.
+baalabbbbbb
+.albbblbbbb
+bbbblbbbbb.
+.bbbbbbbbb.
+.sbbbbbbbb.
+..sssssss..''')
+  s.put(7,4 if up else 7,'''.ffff.
+ffffff
+fEffEf
+fKffKf
+pfnnfp
+.gggg.''' if up else '''.fffff
+fkkfnf
+ppffff
+.ggggg''').put(7,3 if up else 6,'ee')
+  return s.o
+SB=dict(W,s='d9c4a3')
+def minibun(F):
+  s=Hand(SB,'6e4632','d9c4a3')
+  H='''.wwwwww.
+wwwwwwww
+wwEwwEww
+wwKwwKww
+wppwrwpp
+.cwwwwc.'''
+  if F==3:   # a flat loaf, ears laid back
+    s.put(0,10,'''..wwwwwwww
+.wwwwwwwww
+wwwwwwwwww
+.cccccccc.''')
+    s.put(1,7,'.www\nwppw').put(5,7,shut(H)); return s.o
+  s.put(0,8,'''...wwwwww.
+..wwwwwww.
+wwwwwwwww.
+wwwccwwww.
+.wwwwcwww.''')
+  s.put(2-(F==1),12,'wwww','-').put(7,12,'ww','-')
+  s.put(5,0,'ww\npw\npw\npw').put(8,0,'ww\npw\npw\npw')
+  s.put(4,4,H)
+  return s.o
+ALL=[puppy,cat,bunny,hen,chick,lamb,hog,grey,duck,baby,minihog,minibun]
 ONE=(duck,baby)   # one picture is enough
 ID=dict(cat='kitty')
 def grid(o,box):

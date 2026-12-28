@@ -1,4 +1,4 @@
-/*9475aa32fa*/
+/*cb1452163c*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -268,6 +268,7 @@ if(pbTap(lx,ly))return;
 if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}
 if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}
 if(!moving&&petTap(lx,ly))return;
+if(!moving&&lvPetTap(lx,ly))return;
 if(!moving&&tracTap(lx,ly))return;
 if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;
 if(!moving&&bhTap(lx,ly))return;

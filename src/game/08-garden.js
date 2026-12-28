@@ -268,6 +268,7 @@ function gardenDown(e){
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&petTap(lx,ly))return;   /* your animals and what they brought (10-pets.js) */
+  if(!moving&&lvPetTap(lx,ly))return;   /* the hedgehog that follows you: put down, or along again (12-levels.js) */
   if(!moving&&tracTap(lx,ly))return;   /* the tractor (10-car.js) */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!moving&&bhTap(lx,ly))return;   /* the bakehouse (10-bake.js) */

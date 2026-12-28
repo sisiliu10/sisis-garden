@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
+- Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
+- Annahmen: Abgesetzt bleiben sie auch bei Besuchen zu Hause, der Igel rollt sich dort tagsüber ein. Beide sind passend zu den anderen Tieren neu gezeichnet.
+
 ## 28 Dec 2026: Die kleinen Tiere sind neu gezeichnet
 - Sisi: "also make the small animals look better", "I look at every pixel". Hund, Katze, Hase, Küken und Igel sind Pixel für Pixel von Hand gezeichnet, dazu die graue Gartenkatze und die Enten auf dem selbst gegrabenen Teich.
 - Schlafende Tiere liegen jetzt wirklich: Katze und Hund rollen sich ein, der Hase legt die Ohren an. Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
