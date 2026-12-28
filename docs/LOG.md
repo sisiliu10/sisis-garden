@@ -12,6 +12,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Annahmen: zwei, drei, fünf Tage; heute fangen alle sauber an; gilt in jedem Stil, unter Eis sieht man nichts; Freunde sehen das Grün, sauber wird der Pool nur, wenn der Besitzer mitspielt. Man kann immer baden.
 - Annahme: Spielt ein Freund schon, zeigt die Blase über der Ente das weiter an, die Frage nennt dann den Namen.
 
+## 28 Dec 2026: Garten-Tage, eine Blume als Streak (live, Sisi: "Yes")
+- Sisi: "Bau einen Streak ein. Sowas wie: Du warst so viele Tage im Garten. Aber in more whimsical tone".
+- Oben neben den Münzen steht eine Blume: jeder Tag gibt ein Blütenblatt, nach sieben Tagen ist sie voll, die nächste Woche hat eine andere Farbe. Beim ersten Blick am Tag klappt darunter ein kleines Papier auf ("12 garden days in a row", dazu ein verspielter Satz) und geht von selbst wieder; ein Tipp auf die Blume zeigt es noch einmal.
+- Annahmen: keine Münzen dafür; nach einer Pause beginnt die Reihe neu, alle Tage zusammen bleiben gezählt. Gezählt wird ab heute, frühere Tage sind nirgends gespeichert.
+
 ## 28 Dec 2026: Die Kiste öffnet sich als kleiner Marktstand (live, Sisi: "Ja, live")
 - Sisi zur Karte "Your vegetables": "Das nicer gestalten", der Titel passe nicht, weil nicht nur Gemüse darin liegt, "sieht etwas langweilig aus".
 - Jetzt "Your stand" (auch Eier, Wolle und Gebackenes liegen darin): gestreifte Markise (im Winter mit Schnee), Regale aus hellem Holz, jede Sorte als Haufen, der mit der Menge wächst, Preis auf einem Papierschild. Ein Tipp verkauft weiter eins, unten "Sell everything".

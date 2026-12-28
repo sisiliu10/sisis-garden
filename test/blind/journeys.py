@@ -4021,6 +4021,34 @@ JOURNEYS += [
 ]
 
 
+# --- garden days (Sisi, 28 Dec 2026): a petal for every day you come, a small paper once a day, nothing lost after a break
+def garden_days(pw, chk, device):
+    c = Ctx(pw, device, frozen_clock=True); pg = c.pg
+    me = uid("dy"); D = lambda: pg.evaluate("()=>window.__days()")
+    def day(k):
+        pg.clock.set_fixed_time(c.t0 + datetime.timedelta(days=k)); pg.goto(BASE + "?u=" + me)
+        pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000)
+        return wait_text_fn(pg, lambda: D()["open"], 6000)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Dia")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(2500)
+        chk("day one: counted, the flower stands on top", D()["n"] == 1 and seen(pg.locator("#dyB")), str(D()))
+        chk("the first round goes first: no paper by itself", not D()["open"])
+        pg.evaluate("()=>window.__firstSet(9)"); pg.wait_for_timeout(1200)
+        c.press(pg.locator("#dyB")); chk("a tap on the flower shows the paper", D()["open"] and "first garden day" in D()["text"], str(D()))
+        c.press(pg.locator("#dyB")); chk("a second tap puts it away", not D()["open"])
+        up = day(1); chk("the next day: two in a row, the paper comes by itself", up and D()["n"] == 2 and "2 garden days in a row" in D()["text"], str(D()))
+        b = pg.locator("#dyP").bounding_box(); w = pg.viewport_size["width"]
+        chk("the paper is whole on the screen", b["x"] >= 0 and b["x"] + b["width"] <= w, str(b))
+        pg.goto(BASE + "?u=" + me); pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000); pg.wait_for_timeout(3500)
+        chk("the same day again: counted once, no second paper", D()["n"] == 2 and D()["t"] == 2 and not D()["open"], str(D()))
+        up = day(4); chk("after a break: a new row, all days remembered", up and D()["n"] == 1 and D()["t"] == 3 and "Welcome back" in D()["text"] and "3 days" in D()["text"], str(D()))
+        pg.evaluate("()=>window.__scene('forest')"); pg.wait_for_timeout(1500)
+        chk("the paper opens in the forest too", (c.press(pg.locator("#dyB")), pg.wait_for_timeout(1000), D()["open"])[2] or (c.press(pg.locator("#dyB")), D()["open"])[1])
+    finally:
+        c.close()
+
 # --- level rewards (Sisi, 14 Dec 2026): every level gives something, listed in the level card; tap yourself to wave or dance
 def level_rewards(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -4157,6 +4185,8 @@ def shovel(pw, chk, device):
 JOURNEYS += [("D shovel", shovel, DESKTOP), ("P shovel", shovel, PHONE)]
 
 JOURNEYS += [
+    ("D garden days", garden_days, DESKTOP),
+    ("P garden days", garden_days, PHONE),
     ("D level rewards", level_rewards, DESKTOP),
     ("P level rewards", level_rewards, PHONE),
 ]
