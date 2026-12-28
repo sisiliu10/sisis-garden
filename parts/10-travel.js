@@ -1,4 +1,4 @@
-/*051857aec3*/
+/*0f7370f311*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -10,6 +10,8 @@ let key=lastOutdoor;
 if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
 focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
 }
+
+function firstLook(){if(visiting||scene!=='garden')return;focusArea('garden');lastOutdoor='farm';try{localStorage.removeItem(travelKey());}catch(e){}}
 function focusArea(key){
 browseY=null;travelTouch=null;
 const [x,y]=outdoorStops[key];
