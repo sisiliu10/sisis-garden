@@ -382,3 +382,4 @@ harvest said who it was for. Sisi saw it on her phone and wanted it "komplett ra
 
 ## Moving things before the gardener mode (13 to 27 Dec 2026)
 A tap straight on a small decoration picked it up (`arrQuickTap`), the next tap set it down; bought big things lifted at once when dragged; a bar on top said what to do ("Tap where the flamingo should go."). A tap on a grown plant walked you over and showed a shovel bubble for 5 s (`flDig`) that dug it up. André kept picking up and digging up by accident.
+- Until 28 Dec 2026 the login had no passwords (Sisi, 6 Dec 2026: "make sign up easier, no password"); since then a password is a second way in.

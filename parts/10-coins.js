@@ -1,4 +1,4 @@
-/*e8e1dcd6ca*/
+/*dcd45a0a7d*/
 
 
 const SHOP=[
@@ -610,7 +610,7 @@ if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));r
 
 function dragLift(d){clearTimeout(d.tm);d.on=true;travelTouch=null;browseY=camY;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(e){}}
 
-function dragGo(d,e){if(d.on)return true;if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return false;clearTimeout(d.tm);return d.now?(d.lift(),true):null;}
+function dragGo(d,e){if(d.on)return true;if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=(d.slack||6))return false;clearTimeout(d.tm);return d.now?(d.lift(),true):null;}
 function dragHold(d,e,ms){if(d.now)try{cvs.setPointerCapture(e.pointerId);}catch(er){}else d.tm=setTimeout(d.lift,ms);}
 
 

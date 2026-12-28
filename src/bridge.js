@@ -1302,9 +1302,25 @@
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
+    box.appendChild(passButton(info));
     box.appendChild(deleteButton());
     if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }   // only Sisi: her admin page
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+  }
+
+  // your own password (Sisi, 28 Dec 2026): opens one field under your address; a new one simply replaces the old one
+  function passButton(info) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Password';
+    const f = document.createElement('form'); f.className = 'pwset'; f.hidden = true;
+    const u = document.createElement('input'); u.type = 'email'; u.autocomplete = 'username'; u.value = sbUserEmail; u.hidden = true;   // so the phone's password list knows whose it is
+    const i = document.createElement('input'); i.type = 'password'; i.className = 'inp'; i.autocomplete = 'new-password'; i.maxLength = 72; i.required = true; i.placeholder = 'New password'; i.setAttribute('aria-label', 'New password');
+    const s = document.createElement('button'); s.type = 'submit'; s.className = 'btn dark'; s.textContent = 'Save';
+    const m = document.createElement('div'); m.className = 'pwsay'; m.setAttribute('aria-live', 'polite');
+    f.append(u, i, s, m); info.appendChild(f);
+    b.onclick = () => { f.hidden = !f.hidden; i.value = ''; m.textContent = 'At least 8 characters.'; if (!f.hidden) i.focus(); };
+    f.onsubmit = async e => { e.preventDefault(); if (s.disabled) return; s.disabled = true; m.textContent = 'Saving\u2026'; const bad = await pwSave(i.value); s.disabled = false;
+      m.textContent = bad ? bad.join(' ') : 'Password saved.'; if (bad) { try { window.__uiErr && window.__uiErr(); } catch (e) {} } else { i.value = ''; i.blur(); } };
+    return b;
   }
 
   // Delete account (Sisi, 17 Dec 2026; the App Store asks for it, guideline 5.1.1(v)): two taps, then the server
@@ -1368,13 +1384,62 @@
     e.preventDefault();
     const email = gEmail.value.trim(); if (!email) return;
     try { clearTimeout(alpT); alpHop(2); } catch (e) {}   // the alpaca is happy someone is coming
-    await codeFlow(email);
+    if (gMode === 'pw') await pwIn(email); else if (gMode === 'new') await pwNew(); else await codeFlow(email);
   });
+  /* ---------- a password as another way in (Sisi, 28 Dec 2026: "auch mit Passwort"). The same card in three shapes (gMode):
+     '' = email and a code, 'pw' = email and password, 'new' = choose one. Nobody signs up with a password alone: no
+     password yet, or forgotten, is the same step: a code by email, then you choose one (pwWant). In the garden: Help, "Password". ---------- */
+  const gPw = $('gPw'), gPwL = $('gPwL'); let gMode = '', pwWant = false, pwSess = null;
+  function gModeSet(m) {
+    gMode = m; gPw.hidden = !m; gPw.required = !!m; gPw.value = ''; gEmail.hidden = m === 'new';
+    gPw.autocomplete = m === 'new' ? 'new-password' : 'current-password'; gPw.placeholder = m === 'new' ? 'New password' : 'Password'; gPw.setAttribute('aria-label', gPw.placeholder);
+    gBtn.textContent = m === 'new' ? 'Save password' : m ? 'Enter the garden' : 'Email me a code';
+    gPwL.textContent = m === 'new' ? 'Not now' : m ? 'No password? Get a code' : 'Use a password';
+  }
+  const gOops = (...l) => { gSay(...l); try { window.__uiErr && window.__uiErr(); } catch (e) {} };
+  gPwL.addEventListener('click', async e => {
+    e.preventDefault(); if (gBtn.disabled) return;
+    if (gMode === 'new') { pwDone(); return; }
+    if (!gMode) { pwWant = false; gModeSet('pw'); gSay('Welcome back!', 'Email and password.'); (gEmail.value.trim() ? gPw : gEmail).focus(); return; }
+    pwWant = true; gModeSet(''); const email = gEmail.value.trim();
+    if (email && gEmail.checkValidity()) await codeFlow(email); else { gSay('Enter your email.', 'I\u2019ll send you a code.'); gEmail.focus(); }
+  });
+  async function pwIn(email) {
+    gBusy(true); gSay('Checking\u2026');
+    let r; try { r = await sb.auth.signInWithPassword({ email, password: gPw.value }); } catch (e) { r = { error: e }; }
+    gBusy(false); const er = r.error;
+    if (er) {
+      if (er.status === 429 || /rate|too many/i.test(er.message || '')) gOops('Too many tries.', 'Wait a minute.');
+      else if (er.status === 400 || er.code === 'invalid_credentials') { gPw.value = ''; gOops('That didn\u2019t match.', 'Try again or get a code.'); }
+      else { console.warn('[garden] password', er.code || er.message); gOops('That didn\u2019t work.', 'Try again in a minute.'); }
+      return;
+    }
+    clearPending(); if (r.data && r.data.session) { sbUserEmail = r.data.session.user.email || ''; launch(r.data.session); }
+  }
+  // saves a password for the signed-in player: '' when done, else what to say
+  async function pwSave(pw) {
+    if (pw.length < 8) return ['Too short.', 'At least 8 characters.'];
+    let er; try { er = (await sb.auth.updateUser({ password: pw })).error; } catch (e) { er = e; }
+    if (!er || er.code === 'same_password') return '';
+    console.warn('[garden] set password', er.code || er.message);
+    if (er.code === 'weak_password') return ['Too easy to guess.', 'Try a longer one.'];
+    if (er.code === 'reauthentication_needed' || er.code === 'session_expired') return ['Sign out first.', 'Then come in with a code.'];
+    return ['That didn\u2019t work.', 'Try again in a minute.'];
+  }
+  function pwAsk(session) {
+    pwSess = session; gate.hidden = false; gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); $('gAlt').hidden = true; $('gCount').hidden = true;
+    gForm.hidden = false; gEmail.value = codeEmail; gModeSet('new'); gSay('Choose a password.', 'At least 8 characters.'); setTimeout(() => { try { gPw.focus(); } catch (e) {} }, 50);
+  }
+  function pwDone() { const s = pwSess; pwSess = null; pwWant = false; if (s) launch(s); }
+  async function pwNew() {
+    gBusy(true); gSay('Saving\u2026'); const bad = await pwSave(gPw.value); gBusy(false);
+    if (bad) gOops(...bad); else pwDone();
+  }
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
   const PEND = 'garden-pending';
-  function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now() })); } catch (e) {} }
-  function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.t < 3600000 ? p.email : ''; } catch (e) { return ''; } }
+  function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now(), pw: pwWant ? 1 : 0 })); } catch (e) {} }
+  function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); if (!p || !p.email || Date.now() - p.t >= 3600000) return ''; pwWant = !!p.pw; return p.email; } catch (e) { return ''; } }
   function clearPending() { try { localStorage.removeItem(PEND); } catch (e) {} }
   let codeEmail = '';
   const gResend = $('gResend'); let resendT = 0;
@@ -1415,7 +1480,7 @@
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
-  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
+  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); pwWant = false; gModeSet(''); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
   // the login code's length: Supabase, Authentication, Email, "Email OTP Length" (Sisi, 13 Dec 2026: 6, the shortest
   // Supabase allows). Change both together: the boxes, the input's limit, the auto-send and the check below follow it
   const CODE_LEN = 6;
@@ -1507,7 +1572,7 @@
     gTokBtn.disabled = false;
     if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gSay(...(/rate|too many/i.test(error.message || '') || error.status === 429 ? ['Too many tries.', 'Wait a minute.'] : ['That code didn\u2019t work.', 'Check it or resend.'])); return; }
     clearPending();
-    if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
+    if (data && data.session) { sbUserEmail = data.session.user.email || ''; if (pwWant) pwAsk(data.session); else launch(data.session); }
   });
   /* ---------- Google / Apple sign-in ----------
      In a normal browser tab this is a plain redirect. An iPhone home-screen app is different: the sign-in page opens in
@@ -1583,7 +1648,7 @@
   const forApp = session => !!handoffIn && !!session && !ownTicket;
   if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-  sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+  sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; if (!pwWant) launch(session); } });   // pwWant: first the new password, then the garden
   /* the link in the login email (Sisi, 27 Dec 2026: in the app it opened the browser): the Supabase template points at
      this site with ?token_hash=...&type=email|signup; the iOS app opens such links itself (Universal Link,
      .well-known/apple-app-site-association), and the page signs in here without a code */
