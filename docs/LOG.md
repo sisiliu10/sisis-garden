@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Das Freundebuch ist ein richtiges Album (Sisi: "Ja, alles")
+- Sisi: "how could you make it look nicer and like go there more often", "how could I make invite friends more appealing". Sie hat die Entwürfe gesehen und alles gewählt.
+- Freunde sind Fotos an dem Ort, an dem sie gerade sind. Jeder hat eine Seite mit Lieblingsblume, Tier und "You are", dazu "Together" mit ersten Malen, Briefen und Bildern. Jeden Tag eine Frage zum Antippen; die Antworten der Freunde öffnen sich erst nach der eigenen.
+- Einladen: der leere Rahmen "Who's missing?" führt zur Karte "Sisi saved you a flower bed". Der Link hat ein Vorschaubild, wer ihm folgt, sieht zuerst die Karte, dann die Anmeldung.
+- Annahmen: keine Münzen; erste Male zählen ab jetzt und nur für einen selbst; Antworten und "You are" sind so öffentlich wie die Herzen; Brief und Bild gibt es jetzt auch auf der Freundesseite. Die Suche steckt hinter der Lupe.
+- Technik: alle Regeln des alten Buchs in `style.css` sind raus (18 KB). Der Zurück-Pfeil bleibt beim Scrollen im Bild.
+
 ## 28 Dec 2026: Im Café mit A, B oder C antworten, zuerst bei Otto (Sisi: "answer a b and c", "never ending")
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.

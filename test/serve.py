@@ -16,7 +16,8 @@ open(OUT + '/config.js', 'w').write("window.GARDEN_CONFIG={url:'https://x.supaba
 import shutil as _sh; _sh.rmtree(OUT + '/fonts', ignore_errors=True); _sh.copytree(R + '/fonts', OUT + '/fonts')   # the game loads its pixel fonts from its own site
 _sh.rmtree(OUT + '/parts', ignore_errors=True); _sh.copytree(R + '/parts', OUT + '/parts')   # the game's files, see build.py
 for f in os.listdir(R):   # the garden behind the sign-in card
-    if f.startswith('gate-') and f.endswith('.png'): shutil.copy(R + '/' + f, OUT + '/' + f)
+    if f == 'book.png' or f.startswith('gate-') and f.endswith('.png'): shutil.copy(R + '/' + f, OUT + '/' + f)
+shutil.rmtree(OUT + '/invite', ignore_errors=True); shutil.copytree(R + '/invite', OUT + '/invite')   # the invitation's page and pictures
 # the CrazyGames build (python3 build.py writes dist/crazygames/) at /cg/; journeys put a stand-in portal SDK in front of it
 import shutil
 if os.path.isdir(R + '/dist/crazygames'):
