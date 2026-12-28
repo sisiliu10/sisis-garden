@@ -1,4 +1,4 @@
-/*03ea3c9d55*/
+/*90752f2b3a*/
 
 
 let winC=null,winT=0;
@@ -248,7 +248,7 @@ const up=jumpUp(o.pk),sq=o.pk==='me'&&av.land>0?av.land/.14:0;
 if(up){if(o.shadow!==false){ctx.fillStyle='rgba(29,26,34,.22)';const w=up>16?6:8,X0=Math.round(fx)-w/2,Y0=Math.round(fy);ctx.fillRect(X0+1,Y0-1,w-2,1);ctx.fillRect(X0,Y0,w,1);ctx.fillRect(X0+1,Y0+1,w-2,1);}fy-=up;o=Object.assign({},o,{shadow:false,run:false,frame:1});}
 else if(sq){ctx.save();ctx.translate(fx,fy);ctx.scale(1+sq*.22,1-sq*.22);ctx.translate(-fx,-fy);potAvatar(ctx,fx,fy,look,o);ctx.restore();return;}}
 if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);
-if(look.chick)return chkDraw(ctx,fx,fy,o);
+if(look.chick)return chkDraw(ctx,look.chick,fx,fy,o);
 if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
 const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
 const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
