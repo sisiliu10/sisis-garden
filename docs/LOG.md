@@ -8,6 +8,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Besserer überblick welche Briefe ich schon geöffnet habe bitte" (all of André's envelopes looked the same). New letters lie on top, coloured, with the red heart; opened ones below them, cream with brown ink and the day they came. With nothing new, the top envelope stands open with its sheet peeking out.
 - Assumed: new before opened is better than purely by time. Friends' letters are pink or mint, cream now always means opened.
 
+## 27 Dec 2026: Kiss, Duel und Push neu, schlicht wie die anderen Sticker
+- Sisi: "push sieht hässlich aus grad", "duel auch", "hug und kiss zu ähnlich", dazu ihr Bild von Lippen für Kiss. Eine Runde mit größeren, schattierten Stickern (Teddy, Milchshake) lehnte sie ab: "ich will es bei simplen icons belassen".
+- "Statt Duel bitte Rock Paper Scissors hinschreiben", "push schöner", "besserer icon", dann "bitte simpler", "soll eine Hand darstellen": eine schlichte Scheren-Hand in der eigenen Hautfarbe.
+- "Alles besser alignen": gleich breite Spalten, volle Reihen, Rock Paper Scissors steht zuletzt (`actGrid`).
+- Kiss = Lippen, Push = Boxhandschuh; Hug, Splash und Chick bleiben, wie sie waren.
+- "Don't put date there": kein Date-Sticker mehr auf der Karte, zum Date lädt man im Freundebuch ein ("Ask on a date").
+
 ## 26 Dec 2026, late evening: a smooch for the kiss
 - Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
 - A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
