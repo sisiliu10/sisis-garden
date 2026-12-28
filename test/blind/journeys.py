@@ -3385,7 +3385,7 @@ def town(pw, chk, device):
         chk("at half past seven (town time) Marta and Pia sit on the window seat", st["marta"]["place"] == "cafe" and st["pia"]["place"] == "cafe" and st["marta"]["seat"] is not None and st["pia"]["seat"] is not None, str(st))
         chk("Otto is fishing in the forest, Leon is not up yet", st["otto"]["place"] == "forest" and st["leon"]["place"] is None, str(st))
         pg.wait_for_timeout(800)
-        c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
+        pg.evaluate("()=>window.__talkDone('marta')"); c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
         chk(("tap" if c.mobile else "click") + " Marta: she says something", wait_text_fn(pg, lambda: "marta" in pg.evaluate("()=>window.__townSays()"), 3000) and pg.locator('#bubbles [data-b="res-marta"]').count() == 1)
         chk("her name hangs over her", pg.locator('[data-p="res-marta"]').inner_text().strip() == "Marta")
         st = {r["k"]: r for r in pg.evaluate("()=>window.__townAt(20.2)")}
