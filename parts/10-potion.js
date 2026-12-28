@@ -1,4 +1,4 @@
-/*e6e2e323f3*/
+/*a426851749*/
 
 
 
@@ -12,7 +12,7 @@ m:{n:'Strong potion',c:'#d9483b',spd:[1,1]},
 f:{n:'Lightning potion',c:'#ffd23f',spd:[2,1.6]},
 h:{n:'Horse potion',c:'#6a3aa0',spd:[1.6,1.25]},
 w:{n:'Wing potion',c:'#7fb2e8',spd:[1.3,1.15]},
-c:{n:'Chick',c:'#ffd23f',spd:[1,1]},
+c:{n:'Chick',c:'#ffd23f',spd:[1,1]},r:{n:'Frog',c:'#4f9e43',spd:[1,1]},s:{n:'Sheep',c:'#cfd6da',spd:[1,1]},
 };
 let potion=null,potDrink=null,potKey='';
 function potStoreKey(){return 'garden-potion-'+(myId||'me');}
@@ -27,7 +27,7 @@ function myPot(){return potK();}
 
 function potSpd(run){const k=potHere(potK());return k?POTS[k].spd[run?1:0]:1;}
 
-function potLift(k){k=potHere(k);return k==='g'?26:k==='h'?15:k==='w'?9:k==='m'?3:k==='c'?-9:0;}
+function potLift(k){k=potHere(k);return k==='g'?26:k==='h'?15:k==='w'?9:k==='m'?3:magicBy(k)?magicBy(k).lift:0;}
 
 
 function drinkPotion(k){
@@ -116,7 +116,7 @@ const t=o.t||0,X0=Math.round(fx),Y0=Math.round(fy);
 const base=Object.assign({},o);delete base.pk;delete base.pot;
 if(k==='m'){base.pot='m';base.can=false;look=Object.assign({},look,{coat:'none'});}
 if(sip){base.sip=true;base.can=false;}
-if(k==='c')chkWalk(ctx,fx,fy,s,dx,dy,mv,o);
+if(magicBy(k))chkWalk(ctx,k,fx,fy,s,dx,dy,mv,o);
 else if(k==='g'){
 const cv=potSprite(look,base,o.shadow!==false);ctx.drawImage(cv,0,0,56,56,X0-56,Y0-92,112,112);
 }else if(k==='w'){
