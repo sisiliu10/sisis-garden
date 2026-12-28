@@ -10,6 +10,8 @@ function returnOutdoors(){
   if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
   focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
 }
+/* a brand-new gardener first sees the house, the fountain and Mochi (28 Dec 2026), later on home opens on the farm as always */
+function firstLook(){if(visiting||scene!=='garden')return;focusArea('garden');lastOutdoor='farm';try{localStorage.removeItem(travelKey());}catch(e){}}
 function focusArea(key){
   browseY=null;travelTouch=null;
   const [x,y]=outdoorStops[key];
@@ -130,6 +132,7 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}   /* choosing a spot for a plant (10-flora.js) */
+  if(bqM&&scene==='garden'){bqDown(e);return;}   /* picking flowers (10-bouquet.js) */
   if(arr&&scene==='garden'&&!visiting){gkDown(e);return;}   /* the gardener mode (10-gardener.js) */
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (03-room.js) */
@@ -189,6 +192,7 @@ cvs.addEventListener('pointerup',e=>{
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
   if(p.gk!==undefined){gkTap(p.gk);return;}
+  if(p.bq){bqTap(e.clientX/S-VX,e.clientY/S+camR-OY);return;}
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
   if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
   if(scene==='garden')tapInView();

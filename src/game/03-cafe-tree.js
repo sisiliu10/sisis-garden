@@ -199,5 +199,5 @@ function renderCafe(t){const B=ctBase(),inC=livePeers().filter(p=>p.scene==='hou
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   shfTop(t);talMarks(t);drawCfSparks();dateDraw();
   g.restore();}
-function ctNoteBits(t,ist){if(!ist.out){if(ist.bake)idaTray(t);if(ist.wipe==='bar')idaCloth(ist,t);}else if(ist.away&&!shfOn())idaNote(t);}
+function ctNoteBits(t,ist){bqCounter();if(!ist.out){if(ist.bake)idaTray(t);if(ist.wipe==='bar')idaCloth(ist,t);}else if(ist.away&&!shfOn())idaNote(t);}
 window.__cafeSky=()=>({hidden:true,top:-RY-1});   /* tests: there is no sky in the picture, the crown fills it */

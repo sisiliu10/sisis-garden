@@ -142,7 +142,7 @@ function potAvatar(ctx,fx,fy,look,o){
         [[-21,7,'#fff6c8'],[-15,10,'#ffe05c'],[-9,6,'#fff6c8']].forEach(([yy,len,col],i)=>{ctx.fillStyle=col;const x0=d<0?X0-9-len-((i+ph)%2)*2:X0+9+((i+ph)%2)*2;ctx.fillRect(x0,Y0+yy,len,1);});}
     }
     s.tr=s.tr.filter(p=>now-p.t<200);
-    drawAvatar(ctx,fx,fy,look,Object.assign(base,{raw:true}));
+    drawAvatar(ctx,fx,fy,look,Object.assign(base,{raw:true}));if(!k)bqHand(id,X0,Y0,s,Object.assign({ctx},o));   /* a bouquet in the hand (10-bouquet.js) */
     if(k==='f')potSparks(ctx,X0,Y0,t,mv);
   }
   // the moment it starts or wears off: a puff in the potion's colour and a few sparkles

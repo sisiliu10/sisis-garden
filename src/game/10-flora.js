@@ -25,7 +25,7 @@ function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
     .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
   const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
   const s={};FLORA.forEach(f=>{const c=f.wild&&n(o.s&&o.s[f.k],99);if(c)s[f.k]=c;});   // wild plants you haven't sown yet; d: until when the duckling stays
-  return {p,v:n(o.v,1e9),g,s,d:n(o.d,4e12)};}
+  return {p,v:n(o.v,1e9),g,s,d:n(o.d,4e12),bq:bqClean(o.bq),vs:bqClean(o.vs)};}   // bq, vs: bouquets (10-bouquet.js)
 let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0;
 const flKey=()=>'garden-flora-'+(myId||'me');
 function flMine(){
@@ -153,7 +153,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 
 /* ---- drawing and tapping ---- */
 function floraItems(t){const own=!visiting,held=flDrag&&flDrag.on&&flDrag.q;return flPutItems(t).concat(flHere().p.map((q,i)=>{if(q===held)return {y:q.y,d:()=>{g.save();g.translate(0,-2-(Math.sin(t*5)>0?1:0));drawPlant(flPutObj(q),t);g.restore();}};   /* in your hand: full grown, like when you plant it, so a sprout is not lost under the finger */
-  const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90)return;   /* out of the picture */
+  const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90||bqHid(q))return;   /* out of the picture */
+    if(bqM&&bqCan(q)&&(t*1.6+i*.37)%1<.3)o.pos={x:q.x,y:q.y-1};   /* what you can pick nods */
     sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);
   if(!flSmall(q.k)&&(own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y,ok){const L=flHere().p;let hit=-1;L.forEach((q,i)=>{if((!ok||ok(q))&&Math.abs(x-q.x)<(flSmall(q.k)?7:9)&&y>q.y-plantTop(flObj(q,i))-4&&y<q.y+4&&(hit<0||q.y>=L[hit].y))hit=i;});return hit;}   /* the one in front */
@@ -229,10 +230,12 @@ function flIcon(k){const w=64,h=56,c=document.createElement('canvas');c.width=w;
 /* the same low tray as for the vegetables (Sisi, 26 Dec 2026): the meadow stays in sight; what you found in the forest first, then by growing time.
    Two tabs since 26 Dec 2026, else it would cover the meadow: little ones (with the forest finds) and big ones; the last one stays open */
 let flTab='small';
+function flTabs(on){const tabs=pgEl('div','fltabs','');[['small','Small'],['big','Big'],['bq','Bouquet']].forEach(([id,word])=>{const b=pgEl('button',on===id?'on':'',word);b.type='button';b.setAttribute('aria-pressed',String(on===id));
+    b.onclick=()=>{if(on===id)return;try{Sfx.tick(.3);}catch(e){}if(id==='bq'){bqOpen();return;}flTab=id;openFloraSeeds();};tabs.append(b);});return tabs;}
 function openFloraSeeds(){
   if(visiting||!home)return;const m=flMine(),coins=wallet().n,full=m.p.length>=FL_MAX,L=FLORA.filter(f=>flHave(f,m)&&(flTab==='small')===!!(f.small||f.wild)).sort((a,c)=>(c.wild||0)-(a.wild||0)||a.ms-c.ms||a.seed-c.seed);
   vgSel=[];const box=vgTrayBox('Sow a plant',L.length);box.classList.add('fl');box.classList.toggle('sm',flTab==='small');
-  const tabs=pgEl('div','fltabs','');[['small','Small'],['big','Big']].forEach(([id,word])=>{const b=pgEl('button',flTab===id?'on':'',word);b.type='button';b.setAttribute('aria-pressed',String(flTab===id));b.onclick=()=>{if(flTab===id)return;flTab=id;try{Sfx.tick(.3);}catch(e){}openFloraSeeds();};tabs.append(b);});box.appendChild(tabs);
+  box.appendChild(flTabs(flTab));
   if(full)box.appendChild(pgEl('span','vgfull','The garden is full'));
   L.forEach(f=>{const b=vgTrayBtn(f.k,flIcon(f.k),f.ms,f.wild?'x'+m.s[f.k]:f.seed,!f.wild);b.disabled=full||coins<f.seed;b.classList.toggle('short',!full&&coins<f.seed);
     b.title=flName(f.k);b.setAttribute('aria-label',flName(f.k)+', '+(f.wild?m.s[f.k]+' from the forest':f.seed+' coins')+', grows in '+vgSeedTime(f.ms));
@@ -255,7 +258,7 @@ const FL_BTN_ART=P=>{   /* a tulip in a little mound of soil; made into a sticke
   P(7,6,2,6,'#2f7a3a');P(3,7,1,2,'#4f9e43');P(4,8,1,2,'#4f9e43');P(5,9,2,2,'#3c8a3a');P(12,6,1,2,'#4f9e43');P(11,7,1,2,'#4f9e43');P(9,8,2,2,'#3c8a3a');
   P(5,1,6,4,'#e8506c');P(5,0,1,1,'#e8506c');P(7,0,2,1,'#e8506c');P(10,0,1,1,'#e8506c');P(6,5,4,1,'#c9384e');P(10,2,1,3,'#c9384e');P(6,1,1,3,'#ff8fa6');};
 /* every frame (13-loop.js): only in your own garden, and not while you move things (the Store box stands there) */
-function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!moving||riding&&!flPut;rdBtnTick();if(flBtn.hidden!==h)flBtn.hidden=h;
+function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!bqM||!!moving||riding&&!flPut;rdBtnTick();if(flBtn.hidden!==h)flBtn.hidden=h;
   const x=!!flPut&&!flPut.go;if(flBtn.classList.contains('put')!==x){flBtn.classList.toggle('put',x);flBtn.title=x?'Put it back':'Plant';flBtn.setAttribute('aria-label',flBtn.title);}
-  flPutTick();flOkTick();}
+  flPutTick();flOkTick();bqTick();}
 const FL_X_ART=P=>{for(let i=0;i<9;i++){P(3+i,3+i,3,2,'#fffdf7');P(11-i,3+i,3,2,'#fffdf7');}};   /* the × while you choose a spot */

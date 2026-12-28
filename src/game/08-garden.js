@@ -607,7 +607,7 @@ function closeCreator(){
   m.name=typed||m.name||'Me';crNew=false;
   const wasCreated=!!(home&&home.created);
   if(home) home.created=true;
-  if(home&&!wasCreated&&!home.fr1)home.fr1=1;   // a brand-new gardener: the first round starts (12-first.js)
+  if(home&&!wasCreated&&!home.fr1){home.fr1=1;firstLook();}   // a brand-new gardener: the first round starts (12-first.js)
   const first=!!home&&!wasCreated&&!homeHintSeen()&&!home.fr1;
   creator.classList.remove('show'); persist(); refreshLabels(); refreshChrome();
   if(first)setTimeout(showHomeHint,900);
@@ -633,7 +633,7 @@ const gardensM=document.getElementById('gardens');
 document.getElementById('bGardens').onclick=()=>fbkOpen();
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
-function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
+function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
   if(typeof closeModal==='function')document.querySelectorAll('.modal.show').forEach(closeModal);}   // anything not listed above (groups, the world map, …)
 
 /* ================= gardens (visiting) ================= */

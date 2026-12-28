@@ -1,4 +1,4 @@
-/*cd4c2b0cad*/
+/*8899c249d1*/
 
 
 
@@ -67,7 +67,7 @@ addEventListener('pagehide',plSend);
 
 
 
-const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
+const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM','askM'];
 function portalTick(){if(!PLAT)return;const brk=BREAK_PANELS.some(id=>{const m=document.getElementById(id);return m&&m.classList.contains('show');})||!!document.querySelector('#wmM.show');PLAT.play(!brk);}
 
 function adBreak(go){if(!PLAT||!PLAT.ads){go();return;}PLAT.play(false);PLAT.breakTime(()=>{go();});}

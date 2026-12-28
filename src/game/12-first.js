@@ -23,7 +23,10 @@ frTip.querySelector('.frx').onclick=e=>{e.stopPropagation();frSet(FR_DONE);};
 // A spot in the garden that is off screen (the bed lies below the first view on a computer or in Safari on a phone, 10 Dec
 // 2026): the tip waits at the screen's edge above the buttons, its arrow towards the spot, and a tap on it walks you there.
 let frGo=null;
-frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;vegTap(x,y);};
+frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;
+  if(av.y>600){vegTap(x,y);return;}
+  /* from up by the house: walk down first, sowing and picking happen in view (28 Dec 2026) */
+  const i=vgPlotAt(x,y);browseY=null;gGo(x,i>=0?VBEDS[vgBedOf(i)].y1+11:y+14,()=>{av.back=true;});};
 // the lowest screen y a tip may point at: the top of the buttons along the bottom (CSS px)
 function frFloor(){let f=innerHeight;for(const el of [mapBtn,flBtn,chatBtn,document.getElementById('chatbar'),document.getElementById('bHome'),document.getElementById('bShop')]){
     if(!el)continue;const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&r.top>innerHeight*.5)f=Math.min(f,r.top);}
@@ -78,7 +81,7 @@ function frTick(){
     if(scene!=='garden'){frHide();return;}
     const e=frSowPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
     /* the farm lies below the garden (14 Dec 2026), so a far tip always points down the path */
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. Sow a radish there: the first seeds are free.'});return;}
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. The first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
