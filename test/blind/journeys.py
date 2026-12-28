@@ -2048,8 +2048,14 @@ def password_login(pw, chk, device):
         pg.goto(BASE + "?u=" + uid("pw")); box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
         c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
         c.press(pg.get_by_role("button", name="Help")); pg.wait_for_timeout(600)
-        chk("Help has Sign out and nothing about passwords", wait_seen(pg, c.btn("Sign out"), 3000) and c.btn("Set password").count() == 0
-            and "password" not in pg.locator("#help").inner_text().lower())
+        chk("Help has Sign out", wait_seen(pg, c.btn("Sign out"), 3000))
+        # a password as another way in (Sisi, 28 Dec 2026): set it in Help
+        pwb = pg.get_by_role("button", name="Password", exact=True); npw = pg.locator("#help .pwset input[type=password]"); say = pg.locator("#help .pwsay")
+        c.press(pwb); chk("Help -> Password opens one field", wait_seen(pg, npw, 2000))
+        npw.fill("short"); npw.press("Enter"); pg.wait_for_timeout(300)
+        chk("a short password is refused in words", "8 characters" in say.inner_text() and not pg.evaluate("()=>!!window.__upd"), say.inner_text())
+        npw.fill("tulips-at-noon"); npw.press("Enter"); pg.wait_for_timeout(300)
+        chk("a good one is saved", say.inner_text() == "Password saved." and pg.evaluate("()=>window.__upd.password") == "tulips-at-noon" and npw.input_value() == "", say.inner_text())
         # Delete account (App Store 5.1.1(v), 17 Dec 2026): the first tap only asks, the second sends 'delete-me'
         pg.evaluate("()=>{window.__ai=[];window.__aiReply=b=>{if(b&&b.kind==='delete-me'){sessionStorage.setItem('delme','1');return{ok:true};}return null;};}")
         c.press(c.btn("Delete account")); pg.wait_for_timeout(300)
@@ -2059,7 +2065,7 @@ def password_login(pw, chk, device):
         pg.route("**/auth/v1/settings", lambda r: r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body='{"external":{"apple":true}}'))
         pg.goto(BASE + "?u=out")
         em = pg.get_by_placeholder("your@email.com")
-        chk("the login screen is one email field and one button", wait_seen(pg, em, 8000) and pg.locator("#gate input[type=password]").count() == 0
+        chk("the login screen is one email field and one button", wait_seen(pg, em, 8000) and not seen(pg.locator("#gPw"))
             and seen(c.btn("Email me a code")) and pg.locator("#gForm button").count() == 1)
         chk("it says plainly: your email, a code (no password line: Sisi, 10 Dec)", "send you a code" in pg.locator("#gMsg").inner_text().lower() and "password" not in pg.locator("#gMsg").inner_text().lower())
         banner = pg.locator("#gCount")
@@ -2099,6 +2105,22 @@ def password_login(pw, chk, device):
         pg.locator("#gTok").focus()
         pg.keyboard.type("123456"); pg.wait_for_timeout(1500)
         chk("all six typed digits go in by themselves", pg.evaluate("()=>(window.__vo||[]).some(o=>o.token==='123456')"))
+        # with a password: wrong, right, and "no password yet or forgotten" = a code, then choose one
+        pg.goto(BASE + "?u=out"); wait_seen(pg, em, 8000); pg.evaluate("()=>localStorage.removeItem('garden-pending')")
+        pg.goto(BASE + "?u=out"); wait_seen(pg, em, 8000); pg.evaluate("()=>{window.__pw={'lia@x':'tulips-at-noon'}}")
+        lnk = pg.locator("#gPwL"); pwf = pg.locator("#gPw"); msg = pg.locator("#gMsg")
+        em.fill("lia@x"); c.press(lnk); chk("'Use a password' shows the password field", seen(pwf) and seen(c.btn("Enter the garden")))
+        pwf.fill("wrong-one"); pwf.press("Enter"); pg.wait_for_timeout(400)
+        chk("a wrong password says so and stays", "didn\u2019t match" in msg.inner_text() and seen(pwf) and pwf.input_value() == "", msg.inner_text())
+        c.press(lnk); chk("no password: one tap sends the code to the address already typed", wait_seen(pg, tok, 4000) and pg.evaluate("()=>window.__otp.email") == "lia@x")
+        pg.locator("#gTok").focus(); pg.keyboard.type("123456")
+        chk("after the code you choose a password", wait_text_fn(pg, lambda: "Choose a password" in msg.inner_text(), 4000) and not seen(em) and seen(c.btn("Save password")), msg.inner_text())
+        pwf.fill("short"); pwf.press("Enter"); pg.wait_for_timeout(300); chk("too short is said", "8 characters" in msg.inner_text() and seen(pwf), msg.inner_text())
+        pwf.fill("roses-at-dawn"); pwf.press("Enter")
+        chk("saved, and you are in the garden", wait_text_fn(pg, lambda: not seen(pg.locator("#gate")), 8000) and pg.evaluate("()=>window.__upd.password") == "roses-at-dawn")
+        pg.evaluate("()=>{window.__session=null}"); pg.goto(BASE + "?u=out"); wait_seen(pg, em, 8000); pg.evaluate("()=>{window.__pw={'lia@x':'roses-at-dawn'}}")
+        em.fill("lia@x"); c.press(lnk); pwf.fill("roses-at-dawn"); pwf.press("Enter")
+        chk("email and password lead into the garden", wait_text_fn(pg, lambda: not seen(pg.locator("#gate")), 8000))
     finally:
         c.close()
 

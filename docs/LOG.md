@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Mit Passwort anmelden (live)
+- Sisi: "Man sollte sich auch mit Passwort anmelden können". Unter dem Knopf steht "Use a password": Email und Passwort. Code und Apple bleiben.
+- Noch keins oder vergessen: "No password? Get a code", nach dem Code wählt man ein Passwort und ist im Garten. Wer schon drin ist: Help, "Password".
+- Annahmen: mindestens 8 Zeichen; neue Spieler brauchen weiter einmal einen Code, so ist die Adresse sicher ihre. Privacy-Seite angepasst.
+
 ## 28 Dec 2026: Kleine Samen lassen sich leicht verschieben (live, Sisi: "Ok")
 - Sisi mit Bild von drei frischen Keimlingen: "Nicht so einfach diese kleinen Samen zu verschieben grade". Ein Keimling ist auf dem Handy nur ein paar Pixel groß und verschwindet unter dem Finger.
 - Der Finger muss nur noch in die Nähe (`floraGrab`, das Nächste zählt), beim Halten wird der Keimling zur ausgewachsenen Blume und schwebt über dem Finger. Halten dauert etwas kürzer (0,45 s), ein leichtes Wackeln bricht es nicht mehr ab, am Bildrand wandert die Ansicht mit.

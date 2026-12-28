@@ -13,7 +13,7 @@
 var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
 var h = location.hostname;
 if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-var MAP = {"g":[["01-core.js",1],["02-draw.js",536],["03-cottage.js",1360],["03-room-shapes.js",1920],["03-room.js",2103],["03-kitchen.js",2580],["03-arcart.js",2770],["03-arcroom.js",2784],["03-treehouse.js",2967],["03-forest-ground.js",3107],["03-forest.js",3202],["03-cafe.js",4165],["03-cafe-tree.js",5044],["03-focus.js",5247],["04-quiz.js",5498],["04-quiz-art.js",6137],["04-games.js",6230],["04-party.js",6432],["04-hang.js",6554],["04-hang-art.js",6711],["04-slf.js",6863],["04-doodles.js",6964],["04-draw.js",7074],["05-live.js",7386],["06-ui.js",7499],["07-world.js",7769],["07-worldmap.js",8085],["07-thought.js",8341],["07-thought2.js",8860],["07-voyage.js",9209],["07-group.js",9255],["08-garden.js",9430],["08-friendbook.js",10126],["08-ideas.js",10239],["09-cuelume.js",10325],["09-sound.js",12377],["10-play.js",12718],["10-love.js",13407],["10-duel.js",13505],["10-fish.js",13697],["10-leap.js",14121],["10-dogsheet.js",14236],["10-shiba.js",14238],["10-coins.js",14297],["10-catart.js",15111],["10-paths.js",15257],["10-dig.js",15483],["10-potion.js",15565],["10-chick.js",15839],["10-car.js",15920],["10-toys.js",16292],["10-zoo.js",16488],["10-whimsy.js",16828],["10-veg.js",17194],["10-field.js",18388],["10-gift.js",18514],["10-hearts.js",18559],["10-letter.js",18625],["10-mail.js",18796],["10-postbird.js",18931],["10-book-art.js",19039],["10-book.js",19106],["10-nye.js",19322],["10-travel.js",19355],["10-flora-small.js",19556],["10-flora.js",19630],["10-lawn.js",19891],["10-alpaca.js",20039],["10-pets-art.js",20328],["10-pets.js",20342],["10-gardener.js",20502],["10-ride.js",20605],["03-barn.js",20782],["10-folk.js",20996],["10-town.js",21037],["10-shift.js",21174],["10-tales.js",21316],["10-dive.js",21442],["10-burger.js",21784],["10-house.js",23281],["10-style.js",23604],["10-safari.js",25200],["10-cave.js",25496],["10-smith.js",25747],["10-bake-art.js",25888],["10-bake.js",25890],["10-arcade.js",26045],["10-bee.js",26235],["10-bee2.js",26440],["10-rain.js",26575],["10-crush.js",26725],["10-twofold.js",27011],["10-claw.js",27314],["10-booth.js",27516],["10-coop.js",27664],["10-egg.js",28233],["10-hive.js",28345],["11-sfx.js",28607],["12-compost-chat.js",28925],["12-chatview.js",29089],["12-safety.js",29156],["12-pinboard.js",29246],["12-records.js",29325],["12-polish.js",29369],["12-likes.js",29541],["12-levels.js",29591],["12-juice.js",29727],["12-portal.js",29948],["12-where.js",30037],["12-bars.js",30101],["12-days.js",30120],["10-talk.js",30184],["12-first.js",30314],["12-push.js",30438],["12-gc.js",30471],["13-loop.js",30506]],"gl":3,"b":2891};
+var MAP = {"g":[["01-core.js",1],["02-draw.js",536],["03-cottage.js",1360],["03-room-shapes.js",1920],["03-room.js",2103],["03-kitchen.js",2580],["03-arcart.js",2770],["03-arcroom.js",2784],["03-treehouse.js",2967],["03-forest-ground.js",3107],["03-forest.js",3202],["03-cafe.js",4165],["03-cafe-tree.js",5044],["03-focus.js",5247],["04-quiz.js",5498],["04-quiz-art.js",6137],["04-games.js",6230],["04-party.js",6432],["04-hang.js",6554],["04-hang-art.js",6711],["04-slf.js",6863],["04-doodles.js",6964],["04-draw.js",7074],["05-live.js",7386],["06-ui.js",7499],["07-world.js",7769],["07-worldmap.js",8085],["07-thought.js",8341],["07-thought2.js",8860],["07-voyage.js",9209],["07-group.js",9255],["08-garden.js",9430],["08-friendbook.js",10126],["08-ideas.js",10239],["09-cuelume.js",10325],["09-sound.js",12377],["10-play.js",12718],["10-love.js",13407],["10-duel.js",13505],["10-fish.js",13697],["10-leap.js",14121],["10-dogsheet.js",14236],["10-shiba.js",14238],["10-coins.js",14297],["10-catart.js",15111],["10-paths.js",15257],["10-dig.js",15483],["10-potion.js",15565],["10-chick.js",15839],["10-car.js",15920],["10-toys.js",16292],["10-zoo.js",16488],["10-whimsy.js",16828],["10-veg.js",17194],["10-field.js",18388],["10-gift.js",18514],["10-hearts.js",18559],["10-letter.js",18625],["10-mail.js",18796],["10-postbird.js",18931],["10-book-art.js",19039],["10-book.js",19106],["10-nye.js",19322],["10-travel.js",19355],["10-flora-small.js",19556],["10-flora.js",19630],["10-lawn.js",19891],["10-alpaca.js",20039],["10-pets-art.js",20328],["10-pets.js",20342],["10-gardener.js",20502],["10-ride.js",20605],["03-barn.js",20782],["10-folk.js",20996],["10-town.js",21037],["10-shift.js",21174],["10-tales.js",21316],["10-dive.js",21442],["10-burger.js",21784],["10-house.js",23281],["10-style.js",23604],["10-safari.js",25200],["10-cave.js",25496],["10-smith.js",25747],["10-bake-art.js",25888],["10-bake.js",25890],["10-arcade.js",26045],["10-bee.js",26235],["10-bee2.js",26440],["10-rain.js",26575],["10-crush.js",26725],["10-twofold.js",27011],["10-claw.js",27314],["10-booth.js",27516],["10-coop.js",27664],["10-egg.js",28233],["10-hive.js",28345],["11-sfx.js",28607],["12-compost-chat.js",28925],["12-chatview.js",29089],["12-safety.js",29156],["12-pinboard.js",29246],["12-records.js",29325],["12-polish.js",29369],["12-likes.js",29541],["12-levels.js",29591],["12-juice.js",29727],["12-portal.js",29948],["12-where.js",30037],["12-bars.js",30101],["12-days.js",30120],["10-talk.js",30184],["12-first.js",30314],["12-push.js",30438],["12-gc.js",30471],["13-loop.js",30506]],"gl":3,"b":2898};
 var early = [], sent = 0;
 function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
 addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@ var S = window.Sentry; if (!S || !S.init) return;
 removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
 S.init({
 dsn: DSN,
-release: 'garden@1798474812',
+release: 'garden@1798475065',
 environment: window.__solo ? 'crazygames' : 'web',
 sendDefaultPii: false,
 maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@ var q = early; early = null;
 q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
 }
 function load() {
-var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798474812'; s.async = true; s.onload = go;
+var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798475065'; s.async = true; s.onload = go;
 document.head.appendChild(s);
 }
 if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -90,7 +90,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <!-- what the start needs next, fetched while the page is still coming in, not after it (25 Dec 2026) -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" as="script">
-<link rel="preload" href="config.js?v=1798474812" as="script">
+<link rel="preload" href="config.js?v=1798475065" as="script">
 <link rel="preconnect" href="https://alwltukayrnnbqjwiidh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1983,6 +1983,9 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #help .acct,#help .hblk,#help .pfoot{position:relative;z-index:1}
 #help .acct,#help .hblk{color:#f6ead2;border-color:transparent}
 #help .hblk .btn{color:#2a2430}
+#help .pwset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#help .pwset[hidden]{display:none}
+#help .pwset .inp{flex:1 1 150px;min-width:0;height:44px;box-sizing:border-box;margin:0;font-size:17px}#help .pwset .btn{height:44px;padding:0 18px;background:#ffd23f;color:#2a2430;font-size:16px}
+#help .pwsay{flex:1 0 100%;font-size:14px;line-height:20px}
 #help .pfoot .btn,#help .pfoot .btn:not(.dark):hover{background:#1f5a2e;color:#f6ead2}
 @media (min-width:560px){.wscene{height:372px}}
 @media (min-width:560px) and (max-height:860px){.wscene{height:248px}}
@@ -2823,7 +2826,7 @@ window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01
 </div>
 
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><div class="genv" aria-hidden="true"></div><div class="gh">You’ve got mail!</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
-<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
+<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><input id="gPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" maxlength="72" hidden><button id="gBtn" class="btn dark" type="submit">Email me a code</button><a id="gPwL" href="#">Use a password</a></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
 <form id="gCode" hidden autocomplete="off"><div class="gboxes" id="gBoxes"><input id="gTok" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="The 6-digit code from the email" required><span class="gbx"></span><span class="gbx"></span><span class="gbx mid"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span></div><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><p class="gnote"><span class="gl" id="gNoteT">Check your spam folder.</span><span class="gl"><a id="gResend" href="#">Resend code</a></span></p><a id="gBack" href="#">Change email</a></form></div></div>
 <style>#gate.inv .gcard{display:none}#gInv{position:relative;box-sizing:border-box;width:267px;padding:9px;background:#fffdf7;box-shadow:0 -3px 0 #2a2430,0 3px 0 #2a2430,-3px 0 0 #2a2430,3px 0 0 #2a2430,3px 9px 0 #4f9e43;text-align:center}#gInv img{display:block;width:249px;height:222px;image-rendering:pixelated}#gInv p{margin:8px 0 6px;font:24px/40px Ink,cursive;color:#1f3fa8}#gInv .gl{display:block;white-space:nowrap}#gInv .btn{font:700 20px/24px 'Pixelify Sans',sans-serif;margin:0 0 9px;padding:9px 26px 11px;background:#4f9e43;color:#fffdf7;cursor:pointer}
@@ -2879,14 +2882,18 @@ window.__game=(()=>{const L=[["01-core.js","c92d6664c1"],["02-draw.js","921cde01
 .gcard.code .gnote{margin-top:-4px}
 /* the sign-in buttons are one set (Sisi, 25 Dec 2026: "Continue with apple besser alignen"): field and buttons the same height, the game's
    stepped corners on every button, "or" with the same air above and below, wherever Apple stands (below on the web, on top in the app) */
-#gEmail,#gBtn,#gBtn.galt,#gAlt .galt{box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;line-height:20px}
+#gEmail,#gPw,#gBtn,#gBtn.galt,#gAlt .galt{box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;line-height:20px}
 #gBtn,#gAlt .galt{clip-path:var(--sf-small-clip);box-shadow:none}
 #gBtn.galt,#gAlt .galt:not(.gapple){border-color:transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2430' d='M0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM1 1h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM3 0h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 0h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM5 1h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E") 3 3 4 3/6px 6px 8px 6px stretch}
 #gAlt .galt:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 #gAlt{gap:12px;margin:12px 0 0}#gAlt.top{margin:0 0 12px}#gAlt .gor{margin:0;line-height:16px}
-.gaLogo{line-height:1}</style>
+.gaLogo{line-height:1}
+/* signing in with a password (Sisi, 28 Dec 2026): the same field as the email, one quiet link under the button */
+#gPw{font:inherit;font-family:"Pixelify Sans",sans-serif;font-size:17px;border:2px solid #2a2430;background:#ffffff;color:#2a2430;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none}
+#gPw:focus{border-color:#4b9bd6}#gPw[hidden],#gEmail[hidden]{display:none}
+#gate #gPwL{align-self:center;margin:2px 0 0;padding:4px 8px;font-size:14px;line-height:18px;color:#4a3830;text-decoration:underline}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798474812"></script>
+<script src="config.js?v=1798475065"></script>
 <script>
 
 
@@ -3072,7 +3079,7 @@ c.append(im, t, b); gate.classList.add('inv'); gate.appendChild(c);
 if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 
-const BUILD = '28.12. 17:20';
+const BUILD = '28.12. 17:24';
 const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
 let updChip = null;
 async function checkVersion(auto) {
@@ -4183,7 +4190,7 @@ const help = document.querySelector('#help .panel'); if (!help) return;
 const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
 const info = document.createElement('div'); info.className = 'acct';
 const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 28.12. 17:20';
+const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 28.12. 17:24';
 if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
 info.appendChild(who); info.appendChild(ver);
 const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -4192,9 +4199,25 @@ out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('g
 setTimeout(() => location.reload(), 250); };
 const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
 box.appendChild(out);
+box.appendChild(passButton(info));
 box.appendChild(deleteButton());
 if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }
 if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+}
+
+
+function passButton(info) {
+const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Password';
+const f = document.createElement('form'); f.className = 'pwset'; f.hidden = true;
+const u = document.createElement('input'); u.type = 'email'; u.autocomplete = 'username'; u.value = sbUserEmail; u.hidden = true;
+const i = document.createElement('input'); i.type = 'password'; i.className = 'inp'; i.autocomplete = 'new-password'; i.maxLength = 72; i.required = true; i.placeholder = 'New password'; i.setAttribute('aria-label', 'New password');
+const s = document.createElement('button'); s.type = 'submit'; s.className = 'btn dark'; s.textContent = 'Save';
+const m = document.createElement('div'); m.className = 'pwsay'; m.setAttribute('aria-live', 'polite');
+f.append(u, i, s, m); info.appendChild(f);
+b.onclick = () => { f.hidden = !f.hidden; i.value = ''; m.textContent = 'At least 8 characters.'; if (!f.hidden) i.focus(); };
+f.onsubmit = async e => { e.preventDefault(); if (s.disabled) return; s.disabled = true; m.textContent = 'Saving\u2026'; const bad = await pwSave(i.value); s.disabled = false;
+m.textContent = bad ? bad.join(' ') : 'Password saved.'; if (bad) { try { window.__uiErr && window.__uiErr(); } catch (e) {} } else { i.value = ''; i.blur(); } };
+return b;
 }
 
 
@@ -4258,13 +4281,62 @@ gForm.addEventListener('submit', async e => {
 e.preventDefault();
 const email = gEmail.value.trim(); if (!email) return;
 try { clearTimeout(alpT); alpHop(2); } catch (e) {}
-await codeFlow(email);
+if (gMode === 'pw') await pwIn(email); else if (gMode === 'new') await pwNew(); else await codeFlow(email);
 });
+
+
+
+const gPw = $('gPw'), gPwL = $('gPwL'); let gMode = '', pwWant = false, pwSess = null;
+function gModeSet(m) {
+gMode = m; gPw.hidden = !m; gPw.required = !!m; gPw.value = ''; gEmail.hidden = m === 'new';
+gPw.autocomplete = m === 'new' ? 'new-password' : 'current-password'; gPw.placeholder = m === 'new' ? 'New password' : 'Password'; gPw.setAttribute('aria-label', gPw.placeholder);
+gBtn.textContent = m === 'new' ? 'Save password' : m ? 'Enter the garden' : 'Email me a code';
+gPwL.textContent = m === 'new' ? 'Not now' : m ? 'No password? Get a code' : 'Use a password';
+}
+const gOops = (...l) => { gSay(...l); try { window.__uiErr && window.__uiErr(); } catch (e) {} };
+gPwL.addEventListener('click', async e => {
+e.preventDefault(); if (gBtn.disabled) return;
+if (gMode === 'new') { pwDone(); return; }
+if (!gMode) { pwWant = false; gModeSet('pw'); gSay('Welcome back!', 'Email and password.'); (gEmail.value.trim() ? gPw : gEmail).focus(); return; }
+pwWant = true; gModeSet(''); const email = gEmail.value.trim();
+if (email && gEmail.checkValidity()) await codeFlow(email); else { gSay('Enter your email.', 'I\u2019ll send you a code.'); gEmail.focus(); }
+});
+async function pwIn(email) {
+gBusy(true); gSay('Checking\u2026');
+let r; try { r = await sb.auth.signInWithPassword({ email, password: gPw.value }); } catch (e) { r = { error: e }; }
+gBusy(false); const er = r.error;
+if (er) {
+if (er.status === 429 || /rate|too many/i.test(er.message || '')) gOops('Too many tries.', 'Wait a minute.');
+else if (er.status === 400 || er.code === 'invalid_credentials') { gPw.value = ''; gOops('That didn\u2019t match.', 'Try again or get a code.'); }
+else { console.warn('[garden] password', er.code || er.message); gOops('That didn\u2019t work.', 'Try again in a minute.'); }
+return;
+}
+clearPending(); if (r.data && r.data.session) { sbUserEmail = r.data.session.user.email || ''; launch(r.data.session); }
+}
+
+async function pwSave(pw) {
+if (pw.length < 8) return ['Too short.', 'At least 8 characters.'];
+let er; try { er = (await sb.auth.updateUser({ password: pw })).error; } catch (e) { er = e; }
+if (!er || er.code === 'same_password') return '';
+console.warn('[garden] set password', er.code || er.message);
+if (er.code === 'weak_password') return ['Too easy to guess.', 'Try a longer one.'];
+if (er.code === 'reauthentication_needed' || er.code === 'session_expired') return ['Sign out first.', 'Then come in with a code.'];
+return ['That didn\u2019t work.', 'Try again in a minute.'];
+}
+function pwAsk(session) {
+pwSess = session; gate.hidden = false; gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); $('gAlt').hidden = true; $('gCount').hidden = true;
+gForm.hidden = false; gEmail.value = codeEmail; gModeSet('new'); gSay('Choose a password.', 'At least 8 characters.'); setTimeout(() => { try { gPw.focus(); } catch (e) {} }, 50);
+}
+function pwDone() { const s = pwSess; pwSess = null; pwWant = false; if (s) launch(s); }
+async function pwNew() {
+gBusy(true); gSay('Saving\u2026'); const bad = await pwSave(gPw.value); gBusy(false);
+if (bad) gOops(...bad); else pwDone();
+}
 
 const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
 const PEND = 'garden-pending';
-function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now() })); } catch (e) {} }
-function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.t < 3600000 ? p.email : ''; } catch (e) { return ''; } }
+function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now(), pw: pwWant ? 1 : 0 })); } catch (e) {} }
+function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); if (!p || !p.email || Date.now() - p.t >= 3600000) return ''; pwWant = !!p.pw; return p.email; } catch (e) { return ''; } }
 function clearPending() { try { localStorage.removeItem(PEND); } catch (e) {} }
 let codeEmail = '';
 const gResend = $('gResend'); let resendT = 0;
@@ -4305,7 +4377,7 @@ else gSay('I sent a login code to', gChip(email));
 tickResend();
 gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
 }
-gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
+gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); pwWant = false; gModeSet(''); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
 
 
 const CODE_LEN = 6;
@@ -4397,7 +4469,7 @@ if (error) { const r2 = await sb.auth.verifyOtp({ email: codeEmail, token, type:
 gTokBtn.disabled = false;
 if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gSay(...(/rate|too many/i.test(error.message || '') || error.status === 429 ? ['Too many tries.', 'Wait a minute.'] : ['That code didn\u2019t work.', 'Check it or resend.'])); return; }
 clearPending();
-if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
+if (data && data.session) { sbUserEmail = data.session.user.email || ''; if (pwWant) pwAsk(data.session); else launch(data.session); }
 });
 
 
@@ -4473,7 +4545,7 @@ const ownTicket = !!handoffIn && standalone() && getTicket() === handoffIn;
 const forApp = session => !!handoffIn && !!session && !ownTicket;
 if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; if (!pwWant) launch(session); } });
 
 
 
