@@ -68,7 +68,7 @@ function pgStrip(W,players,score,mark,win){
     players.forEach(p=>{const d=pgEl('div',win&&win(p)?'win':'',p.me?'You':p.n);if(score){d.appendChild(pgEl('b','',String(score(p))));}W.nm.appendChild(d);});}
 }
 
-/* ================= Mini Games menu: arcade cards with a little pixel scene for each game ================= */
+/* ================= the games: name, a short line, how to open, who plays right now. Where they stand and their pictures: 10-places.js ================= */
 const GAMES=[
  {k:'quiz',n:'Quiz Show',s:'Answer the fastest',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
  {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
@@ -77,46 +77,3 @@ const GAMES=[
  {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
-const GART={
- // the quiz as a small stage, the same size as every other game: curtains, bulbs, the question board, a buzzer
- quiz(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
-   r(0,0,48,30,'#241650');
-   for(let i=0;i<4;i++){X.fillStyle='rgba(255,240,190,.09)';X.beginPath();X.moveTo(24,-4);X.lineTo(9+i*8,25);X.lineTo(13+i*8,25);X.fill();}
-   for(let x=0;x<48;x++){const sc=Math.round(Math.abs(Math.sin(x*Math.PI/8)));r(x,0,1,2+sc,x%4<2?'#c8344c':'#b22d43');}
-   r(0,0,48,1,'#f2c94c');
-   for(let x=8;x<40;x+=4)r(x,5,2,1,(x/4)%2<1?'#f2c94c':'#ffe9a0');
-   [[0,1],[43,-1]].forEach(([x0])=>{for(let i=0;i<5;i++)r(x0+i,0,1,25,i%3===0?'#8e2236':i%3===1?'#c8344c':'#b22d43');});
-   r(1,12,3,1,'#f2c94c');r(44,12,3,1,'#f2c94c');
-   r(0,25,48,5,'#b07a4a');r(0,25,48,1,'#d39a5e');for(let x=5;x<48;x+=9)r(x,27,1,3,'#8a5a36');
-   r(17,20,2,5,'#5a3a22');r(11,7,14,13,'#1d1238');r(12,8,12,11,'#fffdf7');
-   {const Q=[".#####.","##...##","....##.","...##..","...##..",".......","...##.."];
-    [[1,1,'#f2c94c'],[0,0,'#e8506c']].forEach(([dx,dy,c])=>{X.fillStyle=c;Q.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='#')X.fillRect(14+x+dx,9+y+dy,1,1);}));});}
-   r(29,19,12,6,'#3b2a6e');r(29,19,12,1,'#5a43a0');r(34,17,3,2,'#e8443a');r(33,18,5,1,'#7a1e2a');r(31,22,2,1,'#f2c94c');r(37,22,2,1,'#f2c94c');},
- draw(X){X.fillStyle='#2f7d7a';X.fillRect(0,0,48,30);X.fillStyle='#7a4a2a';X.fillRect(14,22,2,8);X.fillRect(32,22,2,8);X.fillRect(23,2,2,4);X.fillStyle='#5a3418';X.fillRect(12,21,24,2);
-   X.fillStyle='#fffdf7';X.fillRect(12,5,24,16);X.fillStyle='#f2c94c';X.fillRect(15,8,4,4);X.fillStyle='#3f9a4a';X.fillRect(12,17,24,4);X.fillStyle='#e8506c';X.fillRect(25,12,7,5);X.fillStyle='#b5552a';X.fillRect(24,10,9,2);X.fillStyle='#1d1238';X.fillRect(27,14,2,3);
-   X.fillStyle='#f49ab8';X.fillRect(38,9,2,10);X.fillStyle='#1d1238';X.fillRect(38,19,2,2);},
- slf(X){X.fillStyle='#c98a1e';X.fillRect(0,0,48,30);X.fillStyle='#fffdf7';X.fillRect(8,3,32,26);X.fillStyle='#b9d6f2';for(let y=9;y<28;y+=4)X.fillRect(9,y,30,1);X.fillStyle='#e8506c';X.fillRect(15,4,1,25);
-   X.fillStyle='#1d1238';[[18,5,6,1],[17,6,2,1],[17,7,6,1],[22,8,2,1],[17,9,6,1]].forEach(a=>X.fillRect(a[0],a[1]+1,a[2],a[3]));X.fillStyle='#4f7fe0';X.fillRect(18,14,12,1);X.fillRect(18,18,9,1);X.fillRect(18,22,14,1);
-   X.fillStyle='#f2c94c';X.fillRect(36,16,3,12);X.fillStyle='#1d1238';X.fillRect(36,28,3,1);X.fillStyle='#f49ab8';X.fillRect(36,14,3,2);},
- hang(X){X.fillStyle='#3a7a3a';X.fillRect(0,0,48,30);X.fillStyle='#2e6a30';for(let x=0;x<48;x+=3)X.fillRect(x,26,2,4);X.fillStyle='#5aa84a';X.fillRect(23,12,2,15);X.fillRect(19,18,4,2);
-   X.fillStyle='#f2c94c';X.fillRect(22,8,4,4);X.fillStyle='#f49ab8';[[22,4],[27,7],[27,11],[17,11],[17,7]].forEach(([x,y])=>X.fillRect(x,y,4,3));X.fillStyle='#f49ab8';X.fillRect(36,20,2,2);X.fillRect(40,24,2,1);
-   X.fillStyle='#fffdf7';for(let i=0;i<5;i++)X.fillRect(5+i*4,27,3,1);},
- bee(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7cc7ef');r(4,4,10,3,'#fff');r(30,7,12,3,'#fff');
-   r(10,0,2,9,'#3f8f3a');r(7,9,8,3,'#2f6f2a');r(34,19,2,11,'#3f8f3a');r(31,15,8,5,'#e8506c');r(33,16,4,2,'#7a4a1a');r(0,26,48,4,'#5aa84a');
-   r(19,13,8,6,'#f2c94c');r(21,13,2,6,'#2a2430');r(24,13,2,6,'#2a2430');r(20,9,4,4,'rgba(255,255,255,.9)');r(26,15,1,1,'#fff');},
- c4(X){X.fillStyle='#142456';X.fillRect(0,0,48,30);X.fillStyle='#2f5fd0';X.fillRect(8,4,32,24);
-   for(let r=0;r<4;r++)for(let c=0;c<6;c++){const v=(r===3&&c<4)||(r===2&&c===2)||(r===2&&c===3)||(r===1&&c===3);X.fillStyle=!v?'#142456':((r+c)%2?'#e8506c':'#f2c94c');X.fillRect(10+c*5,6+r*5,4,4);}},
-};
-function renderMenu(){
-  const box=document.getElementById('gPick');let best=null;
-  if(!box.dataset.built){box.dataset.built=1;box.innerHTML='';
-    GAMES.forEach(g=>{const b=pgEl('button','mcard g-'+g.k);b.type='button';b.dataset.k=g.k;
-      const cv=pgEl('canvas');cv.width=48;cv.height=30;GART[g.k](cv.getContext('2d'));b.appendChild(pxCanvas(cv,{edge:true}));
-      const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
-      b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
-  GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';
-    const t=lv?lv+': join':g.s;/* the same kind of line on every tile; records show inside the game */if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
-  return best||box.firstChild;
-}
-function askQuiz(){const f=renderMenu();askM.classList.add('show');setTimeout(()=>f&&f.focus(),30);}
-setInterval(()=>{if(askM.classList.contains('show'))renderMenu();},800);

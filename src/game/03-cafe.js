@@ -93,11 +93,12 @@ function cGo(tx,ty,cb){
    own personality where you keep discovering small things"). They have no label and no hover: you find them by looking.
    Tap one and a short line appears above it; the first time, it also says how many of them you have found. Some change
    with the day or the hour, the same for everyone. What you found stays on this device. ---- */
+const CF_JAR=[25,194];   /* beside Gerald; the tables have the games now */
 const CF_LOST=[['a guitar pick','Probably Leon\'s. Again.'],['a fishing fly','Otto says it isn\'t his. It is his.'],['a drawing of a frog','Signed "Pia + Gustav".'],
   ['one red mitten','The other one turned up last winter. In the flour.'],['a library card','Due back in 1987.'],['a rubber duck','Nobody knows. Ida keeps it anyway.'],['a tiny brass key','It fits nothing in the café. Yet.']];
 const CF_FINDS=[
   {k:'mouse',box:[22,148,40,166],x:30,y:154,say:()=>cfMouseOut()?'A mouse peeks out. Ida calls him Herr Krümel and pretends not to know.':'A tiny door in the root. Someone has put a crumb in front of it.'},
-  {k:'lost',box:[CF_TA[0]-15,CF_TA[1]-28,CF_TA[0]-3,CF_TA[1]-13],x:CF_TA[0]-9,y:CF_TA[1]-24,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
+  {k:'lost',box:[CF_JAR[0]-6,CF_JAR[1]-13,CF_JAR[0]+6,CF_JAR[1]+4],x:CF_JAR[0],y:CF_JAR[1]-10,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
   {k:'gerald',box:[CF_GER[0]-9,CF_GER[1]-29,CF_GER[0]+12,CF_GER[1]+1],x:CF_GER[0]+4,y:CF_GER[1]-26,say:()=>'This is Gerald. Ida talks to him every morning. He has grown '+(2+cfDayN()%5)+' new leaves this month.'},
   {k:'coin',box:[CF_TC[0]-7,CF_TC[1]+2,CF_TC[0]+7,CF_TC[1]+12],x:CF_TC[0],y:CF_TC[1]+2,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
   {k:'machine',box:[CF_MACH-1,92,CF_MACH+34,126],x:CF_MACH+18,y:96,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
@@ -117,7 +118,7 @@ function cafeFindAt(lx,ly){const f=CF_FINDS.find(q=>lx>=q.box[0]&&lx<=q.box[2]&&
 function drawCafeFinds(t,part){if(part==='coin'){if(cfCoinHere()&&Math.floor(t*1.2)%3===0){const cx=CF_TC[0]+9,cy=CF_TC[1]+4;R(cx,cy,2,2,'#f2c94c');R(cx+1,cy-1,1,1,'#fff6c8');}return;}
   if(cfMouseOut()){const x=30,y=161;R(x-1,y-4,4,3,'#9a96a4');R(x-1,y-5,2,1,'#9a96a4');R(x-1,y-5,1,1,'#f4a7b9');R(x,y-3,1,1,CF_INK);R(x+2,y-2,1,1,'#f4a7b9');R(x+3,y-2,2,1,'#c9c4d0');}}   /* now and then a grey head with a pink ear in the root's door */
 /* the lost-and-found jar, with today's odd thing inside */
-function cfJar(){const x=CF_TA[0]-10,y=CF_TA[1]-17;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#d8eef4');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#c9714f');
+function cfJar(){const [x,y]=CF_JAR;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#d8eef4');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#c9714f');
    const c=['#e8b84a','#4f9e43','#8fd17c','#d9483b','#f4a7b9','#f2c94c','#c8a050'][cfDayN()%CF_LOST.length];R(x-1,y-4,3,3,c);R(x-1,y-4,1,1,'#ffffff');}
 function cfFindsTop(t){   /* a heart of steam from the machine */
   if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=CF_MACH+14,y=88-Math.round(p*14);X.globalAlpha=.9*(1-p);

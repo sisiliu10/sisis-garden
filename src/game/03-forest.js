@@ -150,7 +150,7 @@ function forestBlocked(x,y){
   if(x<14||x>WD_W-14||y<108)return true;
   if(y>WD_H-24&&Math.abs(x-wdPathX(y))>13)return true;   // the trees along the bottom edge
   if(wdWater(x,y))return true;
-  if(caveBlocked(x,y)||smithBlocked(x,y))return true;
+  if(caveBlocked(x,y)||smithBlocked(x,y)||gpWoodBlocked(x,y))return true;
   const w=wdWorld();return !!w.G[(y>>1)*w.GW+(x>>1)];
 }
 const WD_OBJ=[
@@ -318,7 +318,7 @@ function forestPointer(lx,ly){
   if(elfTap(lx,ly))return;   // an elf, if one is out: it is small and in front, so it goes before the bush or liana behind it
   const fd=smFindAt(lx,ly);if(fd){wdGo(fd.x,fd.y);return;}   // a stick or a stone: you pick it up by walking over it
   if(townTap('forest',lx,ly))return;   /* a resident: small and in front of the bush they pick or the stream they fish, so before those (22 Dec 2026: a tap on Pia picked the bush behind her) */
-  for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
+  for(const o of WD_OBJ){const b=o.box;if(o.hit?o.hit(lx,ly):lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     if(o.smith){if(caveTap(lx,ly))return;smGo();return;}
@@ -899,6 +899,7 @@ function renderForest(t){
   smithItems(t).forEach(o=>list.push(o));   // the smithy, sticks and stones (10-smith.js)
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   rdItems(t).forEach(o=>list.push(o));   // what waits for you when you ride out (10-ride.js)
+  gpWoodItems().forEach(o=>list.push(o));   /* the rainbow and the camera (10-places.js) */
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands

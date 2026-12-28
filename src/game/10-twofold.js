@@ -4,7 +4,7 @@
    The board comes from the date, so all friends get the same one; it is built backwards from the last number by splitting,
    so there is always a way through. Time, hints and the streak go to gardens/<you>/x/twofold, which friends read for
    today's list. A game in the style of a daily merge puzzle, with its own name, rules text and pixel look.
-   On the arcade wall a screen shows today's board. */
+   It lies on a table in the café (10-places.js). */
 const TF_START='2026-12-03';                                              // puzzle no. 1
 const TF_SIZES=[[4,4],[3,3],[3,4],[3,5],[4,4],[3,4],[4,4]];               // rows x columns by weekday, Sunday first
 const TF_COL=['#fffdf7','#ffe6a8','#ffd23f','#ffac4a','#ff7a6a','#ff6fae','#e08cff','#a99bff','#7cb8ff','#5fdcf2','#7cf08a','#c9f26a'];
@@ -284,16 +284,10 @@ const TWOFOLD={
   },
 };
 
-/* ---------- into the arcade ---------- */
+/* ---------- into the list of games ---------- */
 ARC.two={n:'Twofold',s:'One number puzzle a day'};
 ARC_GAMES.two=TWOFOLD;
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'Merge to one',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
-// the card in the games menu: four numbered tiles, two of them about to merge
-GART.two=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1d1238');r(5,3,38,25,'#2a2430');r(6,4,36,23,'#130d2e');
-  const tile=(x,y,c,d)=>{r(x+1,y+1,10,10,'#0a0716');r(x,y,10,10,'#2a2430');r(x+1,y+1,8,8,c);r(x+1,y+1,8,1,mix(c,'#ffffff',.5));
-    const g=TF_DIG[d];for(let q=0;q<15;q++)if(g[q]==='1')r(x+4+(q%3),y+3+Math.floor(q/3),1,1,'#2a2430');};
-  tile(8,5,TF_COL[2],4);tile(19,5,TF_COL[2],4);tile(30,5,TF_COL[3],8);tile(8,16,TF_COL[1],2);tile(19,16,TF_COL[4],1);tile(30,16,TF_COL[1],2);
-  r(17,9,2,1,'#7cf08a');r(18,8,1,3,'#7cf08a');};
 
 // automated checks
 window.__tf=()=>{const G=TWOFOLD;return G.P?{st:arcState,open:arcK==='two',left:tfLeft(G.b),cells:G.P.R*G.P.C,R:G.P.R,C:G.P.C,t:Math.round(G.t*10)/10,won:G.won!==null,

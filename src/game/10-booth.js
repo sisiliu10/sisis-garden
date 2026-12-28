@@ -1,6 +1,6 @@
-/* ================= the photo booth in the arcade hall (Sisi, 3 Dec 2026) =================
+/* ================= the photo booth (Sisi, 3 Dec 2026): a camera on three legs in the forest's clearing since 28 Dec 2026 (10-places.js) =================
    Step in (two people fit), turn on your camera and take four photos. With someone else inside, a 3-2-1 runs on both
-   screens at once and each small photo goes live to the other one over the booth's own channel (Supabase realtime,
+   screens at once and each small photo goes live to the other one over this forest's own booth channel (Supabase realtime,
    never stored); both get the same strip with both faces. Without a camera, your pixel figure stands in.
    The strip is only downloaded as a PNG (on phones: handed to the phone's share sheet, to save it to Photos or send it
    where the player chooses); the game saves and sends it nowhere. Sisi chose this (3 and 5 Dec 2026). */
@@ -11,23 +11,23 @@ const boothM=document.getElementById('boothM'),boVid=document.getElementById('bo
   boWho=document.getElementById('boWho'),boCam=document.getElementById('boCam'),boGo=document.getElementById('boGo'),boBw=document.getElementById('boBw'),
   boMsg=document.getElementById('boMsg'),boOut=document.getElementById('boOut'),boImg=document.getElementById('boImg'),boDl=document.getElementById('boDl'),boShare=document.getElementById('boShare'),boAgain=document.getElementById('boAgain');
 
-function boothPeers(){return livePeers().filter(p=>p.scene==='house'&&p.hr===2&&p.bo&&!isBlocked(peerUid(p)));}
+function boothPeers(){return livePeers().filter(p=>p.scene==='house'&&p.hr===4&&p.bo&&!isBlocked(peerUid(p)));}
 const boothFull=()=>!inBooth&&boothPeers().length>=BOOTH_MAX;
 function enterBooth(){
   if(boothFull()){try{Sfx.err();}catch(e){}return;}
-  aGo(BOOTH.x,BOOTH.y+10,()=>{if(boothFull())return;inBooth=true;av.target=null;av.moving=false;av.back=true;lastPres='';try{Sfx.paper();}catch(e){}openBooth();});
+  wdGo(BOOTH.x+5*boothPeers().length,BOOTH.y+12,()=>{if(boothFull()||inBooth)return;inBooth=true;av.target=null;av.moving=false;av.back=true;lastPres='';try{Sfx.paper();}catch(e){}openBooth();});
 }
 function leaveBooth(){
   boCamOff();if(bo.chan){bo.chan.close();bo.chan=null;}bo.run=null;
-  boothM.classList.remove('show');if(inBooth){inBooth=false;av.x=BOOTH.x;av.y=BOOTH.y+10;av.back=false;lastPres='';}
+  boothM.classList.remove('show');if(inBooth){inBooth=false;av.back=false;lastPres='';}
 }
 function openBooth(){
   boothM.classList.add('show');boOut.hidden=true;boMsg.textContent='';boPaint();
-  if(!bo.chan&&window.__co)bo.chan=window.__co.open('booth',boOn,null);
+  if(!bo.chan&&window.__co)bo.chan=window.__co.open('booth-'+gardenKey(),boOn,null);
 }
 // who is in here, and what the buttons say
 function boPaint(){
-  const ps=boothPeers();boWho.textContent=ps.length?'In here: you and '+ps.map(p=>p.name).join(' and ')+'.':'Just you in here. A friend can come in too.';
+  const ps=boothPeers();boWho.textContent=ps.length?'You and '+ps.map(p=>p.name).join(' and ')+'.':'Just you. A friend can join.';
   boCam.textContent=bo.stream?'Camera off':'Turn on camera';boBw.textContent=bo.bw?'Colour':'Black & white';
   boGo.disabled=!!bo.run;boGo.textContent=bo.run?'Smile…':'Take 4 photos';
 }
@@ -121,28 +121,8 @@ function boCanShare(f){try{return !!(f&&navigator.share&&navigator.canShare&&nav
 boShare.onclick=async()=>{if(!bo.file)return;try{await navigator.share({files:[bo.file]});}catch(e){if(e&&e.name==='AbortError')return;boDl.click();}};   // only the picture: some apps drop it when text comes along
 addEventListener('keydown',e=>{if(e.key==='Escape'&&boothM.classList.contains('show'))leaveBooth();});
 addEventListener('pagehide',boCamOff);
-// the camera never stays on behind your back: not with the booth window shut, not after leaving the hall
-setInterval(()=>{if(bo.stream&&!boothM.classList.contains('show'))boCamOff();if(inBooth&&!(scene==='house'&&hroom===2))leaveBooth();},1000);
-
-/* ---------- the booth in the hall: white with a pink sign; with people inside the curtain is shut and their shoes show ---------- */
-const BOOTH_FONT={P:['111','101','111','100','100'],H:['101','101','111','101','101'],O:['111','101','101','101','111'],T:['111','010','010','010','010']};
-function drawBooth(t,n){const {x,y}=BOOTH;
-  X.globalAlpha=.3;ell(x,y+1,22,3,'#000000');X.globalAlpha=1;
-  R(x-20,y-52,40,52,'#0a0816');R(x-19,y-51,38,50,'#e8e2f0');R(x-19,y-51,38,2,'#ffffff');R(x+17,y-49,2,48,'#c8c0d8');
-  for(let i=0;i<11;i++){const c=i%2?'#fffdf7':'#e8506c';R(x-22+i*4,y-58,4,6,c);R(x-21+i*4,y-52,2,1,c);}R(x-22,y-59,44,1,'#2a2430');R(x-23,y-58,1,6,'#2a2430');R(x+22,y-58,1,6,'#2a2430');   // a striped awning, it stands at the fair
-  // the sign on top
-  R(x-17,y-49,34,9,'#2a2048');let sx=x-15;['P','H','O','T','O'].forEach((ch,i)=>{const on=n||Math.floor(t*2+i)%5;BOOTH_FONT[ch].forEach((row,j)=>[...row].forEach((c,k)=>{if(c==='1')R(sx+k,y-47+j,1,1,on?'#ff5fa8':'#6a2a4a');}));sx+=6;});
-  // the left panel: a small screen and a photo strip as an example
-  R(x-17,y-38,11,8,'#2a2430');R(x-16,y-37,9,6,'#4fd8ff');R(x-15,y-36,2,2,'#bfefff');
-  R(x-16,y-27,6,16,'#fffdf7');R(x-16,y-27,6,16,'#2a2430');R(x-15,y-26,4,14,'#fffdf7');[0,1,2].forEach(k=>R(x-14,y-25+k*5,2,3,['#ff8fc8','#7cd87a','#ffd23f'][k]));
-  // the opening with the curtain: half open and a stool inside when empty, shut with shoes underneath when someone is in
-  R(x-4,y-38,21,36,'#2a2048');
-  if(n){R(x-4,y-38,21,34,'#c8346c');for(let k=0;k<5;k++)R(x-3+k*4,y-38,1,34,'#9a2050');R(x-4,y-38,21,2,'#ff5fa8');
-    for(let k=0;k<n&&k<2;k++){const fx=x+1+k*9;R(fx,y-4,3,2,'#2a2430');R(fx+4,y-4,3,2,'#2a2430');}}
-  else{R(x+3,y-14,8,2,'#7a6ab0');R(x+5,y-12,1,8,'#5a4a8a');R(x+9,y-12,1,8,'#5a4a8a');
-    R(x-4,y-38,8,34,'#c8346c');for(let k=0;k<2;k++)R(x-3+k*3,y-38,1,34,'#9a2050');R(x-4,y-38,21,2,'#ff5fa8');}
-  R(x-20,y-3,40,3,'#c8c0d8');
-}
+// the camera never stays on behind your back: not with the booth window shut, not after leaving the forest
+setInterval(()=>{if(bo.stream&&!boothM.classList.contains('show'))boCamOff();if(inBooth&&!(scene==='house'&&hroom===4))leaveBooth();},1000);
 
 // automated checks
 window.__booth=()=>({in:inBooth,open:boothM.classList.contains('show'),cam:!!bo.stream,run:!!bo.run,strip:!boOut.hidden&&!!boImg.src,peers:boothPeers().length});

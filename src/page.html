@@ -194,7 +194,7 @@ window.__game=(()=>{const L=__PARTS__;
     <button class="btn dark arcgo" id="boGo" type="button">Take 4 photos</button>
     <div class="arcmsg" id="boMsg" aria-live="polite"></div>
     <div class="boout" id="boOut" hidden><div class="bobtns"><button class="btn dark" id="boShare" type="button" hidden>Save or share</button><a class="btn dark" id="boDl" download>Download</a><button class="btn" id="boAgain" type="button">Again</button></div><img id="boImg" alt="Your photo strip"></div>
-    <div class="bonote">Your camera picture only goes to the person in here with you. Nothing is saved.</div>
+    <div class="bonote">Your camera picture only goes to the person with you. Nothing is saved.</div>
   </div>
 </div>
 <div class="modal" id="arcM">
@@ -231,15 +231,6 @@ window.__game=(()=>{const L=__PARTS__;
     <div class="coov" id="coOv" hidden></div>
   </div>
 </div>
-<div class="modal" id="askM">
-  <div class="askp" role="dialog" aria-labelledby="askT">
-    <div class="askt" id="askT">Arcade</div>
-    <div class="gcards" id="gPick"></div>
-    <button class="gclose" id="askNo" type="button">Close</button>
-    <canvas id="askGrass" width="160" height="12" aria-hidden="true"></canvas>
-  </div>
-</div>
-
 <div class="modal" id="quizM">
   <div class="qpanel" role="dialog" aria-label="Quiz Show">
     <canvas id="qBack" aria-hidden="true"></canvas>

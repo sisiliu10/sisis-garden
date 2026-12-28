@@ -1,4 +1,4 @@
-/*3f580a1e8c*/
+/*cfb9563a56*/
 
 
 
@@ -248,11 +248,6 @@ const hy=Math.round(this.sat+30/(arcCv.getBoundingClientRect().height/this.H||2)
 ARC.hive={n:'Honey Maze',s:'Gather pollen, dodge wasps'};
 ARC_GAMES.hive=HIVE;
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'hive',n:'Honey Maze',s:'Gather pollen',open:()=>openArcade('hive'),live:()=>arcLiveLabel('hive'),rec:1});
-GART.hive=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#8fd17c');
-r(0,0,48,2,'#2f7a3a');r(0,28,48,2,'#2f7a3a');r(0,0,2,30,'#2f7a3a');r(46,0,2,30,'#2f7a3a');r(8,8,12,4,'#2f7a3a');r(28,8,12,4,'#2f7a3a');r(8,18,32,4,'#2f7a3a');
-for(let i=0;i<7;i++)r(5+i*6,4,2,2,'#ffd23f');for(let i=0;i<6;i++)r(8+i*6,24,2,2,'#ffd23f');r(41,13,4,4,'#ff5fa8');r(42,14,2,2,'#ffd23f');
-r(20,12,8,5,'#ffd23f');r(22,12,2,5,'#2a2430');r(25,12,2,5,'#2a2430');r(27,14,1,2,'#2a2430');r(21,9,4,3,'#eef3f2');
-r(4,13,6,3,'#d9483b');r(6,13,1,3,'#2a2430');r(4,14,1,1,'#d9483b');r(6,11,3,2,'#eef3f2');};
 
 
 window.__hive=()=>({open:arcK==='hive',st:arcState,score:arcScore,lv:HIVE.lv,lives:HIVE.lives,kids:HIVE.kids,dots:HIVE.dots?HIVE.dots.size:0,all:HIVE.all,bee:HIVE.bee?[HIVE.bee.c,HIVE.bee.r]:null,nectar:HIVE.nectar>0,dizzy:(HIVE.ws||[]).filter(w=>w.dz).length,blooms:(HIVE.blooms||[]).length,rooms:HIVE.M?[HIVE.M.n,HIVE.M.m]:null,

@@ -1,6 +1,5 @@
-const askM=document.getElementById('askM');
 /* ---------- Vier gewinnt ----------
-   One game per cottage. Whoever opens it first hosts (a running game beats a waiting one, then the oldest),
+   One game per garden (its café, forest and cottage too). Whoever opens it first hosts (a running game beats a waiting one, then the oldest),
    the host keeps the board and publishes it; the second player sends moves, everyone else watches.
    Alone? Play against the computer. */
 const c4M=document.getElementById('c4M'),c4JoinB=document.getElementById('c4Join');
@@ -12,7 +11,7 @@ function c4Leader(){
   if(!room) return {self:true};
   let best=null;
   if(c4H) best={self:true,r:c4Rank(c4H.id,c4H.ph,myPeer())};
-  roomPeers().forEach(p=>{if(p.isMe||p.kind!=='viewer'||!p.presence||p.presence.s!=='h')return;const q=c4Clean(p.presence.c4);if(!q)return;
+  roomPeers().forEach(p=>{if(p.isMe||p.kind!=='viewer'||!p.presence)return;const q=c4Clean(p.presence.c4);if(!q)return;
     const r=c4Rank(q.id,q.ph,p.peer);if(!best||rankLess(r,best.r))best={peer:p,r};});
   return best&&best.peer?{peer:best.peer}:{self:true};
 }
@@ -56,7 +55,7 @@ function c4BotMove(b){
   const top=pool.slice().sort((a,b)=>pref.indexOf(a)-pref.indexOf(b));
   return Math.random()<.75?top[0]:top[Math.floor(Math.random()*Math.min(3,top.length))];
 }
-function c4Peers(){return room?roomPeers().filter(p=>!p.isMe&&p.kind==='viewer'&&p.presence&&p.presence.s==='h'):[];}
+function c4Peers(){return room?roomPeers().filter(p=>!p.isMe&&p.kind==='viewer'&&p.presence):[];}
 function c4Tick(){
   // someone else's game wins while mine is still waiting: drop mine and watch or join theirs
   if(c4H&&c4H.ph==='wait'&&!c4H.p2){const L=c4Leader();if(!L.self){c4H=null;if(room)room.presence({c4:null}).catch(()=>{});}}
@@ -159,8 +158,3 @@ function renderC4(){
   }
 }
 setInterval(c4Tick,200);
-document.getElementById('askNo').onclick=()=>askM.classList.remove('show');
-(()=>{const c=document.getElementById('askGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#5aa84a';c.fillRect(0,4,160,1);
-  for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}
-  [[18,'#e85a5a'],[52,'#ffffff'],[90,'#f2c94c'],[131,'#f49ab8']].forEach(([x,col])=>{c.fillStyle=col;c.fillRect(x-1,3,3,1);c.fillRect(x,2,1,3);});})();pxCanvas(document.getElementById('askGrass'),{tile:true});
-
