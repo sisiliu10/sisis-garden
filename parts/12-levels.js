@@ -1,4 +1,4 @@
-/*fff84c1c96*/
+/*75bcdc8982*/
 
 
 
@@ -9,6 +9,7 @@ const LV_STK={"scare":[[".........abbbba.........","........abccbbda........",".
 MAGIC.forEach(M=>{const m=CHK_ART[M.k].f,h=m.length,w=m[0].length,x=(24-w)>>1,y=(24-h)>>1;LV_STK['p'+M.act]=[Array.from({length:24},(_,j)=>m[j-y]?'.'.repeat(x)+m[j-y]+'.'.repeat(24-w-x):'.'.repeat(24)),CHK_PAL[M.k]];});
 Object.assign(VEG_STK,LV_STK,{coins:GS_STK.coins});
 const LV_GIFTS=[
+{lv:3,k:'bakeh',n:'Bakehouse',w:'A bakehouse and chick magic!'},
 ...MAGIC.map(M=>({lv:M.lv,k:'p'+M.act,n:M.n+' magic',w:'Turn others into a '+M.act+'!'})),
 {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
 {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},

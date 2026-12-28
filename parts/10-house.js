@@ -1,4 +1,4 @@
-/*a0c115f1a8*/
+/*7b275b62c0*/
 
 
 
@@ -273,7 +273,7 @@ const dishHave=d=>{const b=vgCrateB();return Object.entries(d.need).every(([k,n]
 function openCookCard(msg){const have=vgCrateB(),box=vgM.querySelector('#vegL');
 vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Cook';
 box.textContent='';box.className='vegl packets pantry houses cook';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
-DISHES.forEach(d=>{const ok=dishHave(d),b=document.createElement('button');b.type='button';b.className='vegs'+(ok?'':' poor');b.dataset.k=d.k;
+DISHES.filter(d=>!d.bake).forEach(d=>{const ok=dishHave(d),b=document.createElement('button');b.type='button';b.className='vegs'+(ok?'':' poor');b.dataset.k=d.k;
 const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(d.k,4));
 const info=document.createElement('span');info.className='vginfo ckneed';
 Object.entries(d.need).forEach(([k,n])=>{const it=document.createElement('span');it.className='vegc'+((have[k]||0)>=n?'':' short');const st=vegSticker(k,VEG_STK[k]?1:2);st.className='hsw';it.append(st);if(n>1)it.append(pgEl('span','vn','×'+n));info.append(it);});
@@ -294,7 +294,8 @@ if(last===day)return false;const have=DISHES.filter(d=>m.b[d.k]>0).sort((a,b)=>b
 const d=have[0];m.b[d.k]--;if(!m.b[d.k])delete m.b[d.k];vgSave();try{localStorage.setItem('garden-ida-dish-'+(myId||'me'),day);}catch(e){}
 const pay=d.sell*2;earnCoins(pay);try{Sfx.yay();}catch(e){}buzz&&buzz('win');
 const nm=townNm();cfIda('Your '+d.n.toLowerCase()+'! It goes right on the counter'+(nm?', '+nm:'')+'. '+pay+' coins, and thank you.',7000);
-npcEvent('ida','deliver',{item:d.n.toLowerCase()});return true;}
+npcEvent('ida','deliver',{item:d.n.toLowerCase()});if(bhBy(d.k)&&bhStage(vgMine().bk))bhLearn('ida');
+return true;}
 window.__cook=k=>cookDish(k);
 window.__idaDish=()=>idaDishTake();
 

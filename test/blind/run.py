@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
+    "10-bake": ["bakehouse"], "10-bake-art": ["bakehouse"],
     "10-pets": ["animals"], "11-sfx": ["animals"],
     "01-core": ["quiet frames"], "12-first": ["quiet frames", "first round"],
     "04-quiz": ["quiz show"], "04-draw": ["doodle guess", "doodle friends"], "04-doodles": ["doodle guess", "doodle friends"], "04-party": ["doodle guess", "doodle friends", "hangman"],
