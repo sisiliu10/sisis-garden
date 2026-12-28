@@ -9,6 +9,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Tulpe unten, dritter Reiter "Bouquet": 3 bis 6 reife kleine Blumen antippen, "Tie". Der Strauß liegt in der Hand (Freunde sehen ihn) und geht an Freunde, Ida, die vier Bewohner oder in die neue Vase im Zimmer. Ein normaler Tipp pflückt nie etwas.
 - Die Frage "Still working on ...?" ist raus (sie gehörte zu den alten Projekten).
 - Annahmen: 10 Münzen pro Strauß von Ida und Bewohnern, je einmal am Tag; an Freunde zählt er zu den drei Briefen am Tag; ein Strauß auf einmal; große Pflanzen bleiben stehen.
+
 ## 28 Dec 2026: Der Einkaufswagen in der Leiste ist aus Holz (live)
 - Sisi: "think about whether the blue cart looks good in the nav bar". Das Blau mit weißem Gestell sah nach Supermarkt aus. Aus drei Holz-Varianten nahm sie dieselbe Form in Holz mit gelben Rädern.
 
