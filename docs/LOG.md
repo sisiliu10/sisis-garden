@@ -9,6 +9,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Auf der Karte öffnet der Controller eine Liste mit allen 13 Spielen. Ein grünes Licht heißt: ein Freund spielt oder wartet.
 - Die vier Dinge im Garten suchen sich selbst einen freien Platz und lassen sich verschieben. Freunde finden sich jetzt auch aus verschiedenen Gärten zum Mitspielen.
 - Annahmen: Rain Catch und Duck Dive stehen auch in der Liste; ist im Garten kein Platz frei, fehlt das Ding dort und das Spiel geht über die Liste.
+## 28 Dec 2026, evening: clear way on in the café talks, Leon redrawn
+- Sisi with a screenshot: "Not very clear where to continue", "Leon looks weird here". Cause: your own green answer looked like the button and did nothing, the real way on was a tiny arrow. Now: "You: ..." as a small line, one button "Next" ("Bye!" at the end).
+- Leon: the guitar neck looked like a paw on his hair, so it is gone; shorter hair, cardigan over a cream shirt.
 
 ## 28 Dec 2026: Claw Machine raus (Sisi: "Claw machine spiel raus")
 - Der Greifautomat steht nicht mehr in der Arcade. Gewonnene Plüschtiere bleiben gespeichert und stehen weiter auf dem Regal im Baumhaus; die blassen Umrisse der fehlenden sind weg, ohne Plüschtier gibt es kein Regal. Der Code bleibt (`CLAW_OFF`).
