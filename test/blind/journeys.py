@@ -178,7 +178,7 @@ def sow_and_water(pw, chk, device):
         chk("thirteen little plants to choose from, nothing to scroll", pg.locator("#vegL button.vegs").count() == 13 and pg.evaluate("()=>{const p=document.querySelector('#vegM .vegp');return p.scrollHeight<=p.clientHeight+1}"))
         coins = F()["coins"]
         c.press(pg.locator("#vegL button[data-k=daisy]")); pg.wait_for_timeout(1200)
-        c.point(*pg.evaluate("()=>window.__garden(60,290)")); pg.wait_for_timeout(300)
+        c.point(*pg.evaluate("()=>window.__garden(160,300)")); pg.wait_for_timeout(300)
         for i in (1, 2):
             c.press(tick)
             chk("daisy %d is in, the next one hovers beside it" % i, wait_text_fn(pg, lambda: F()["n"] == i and T() and not T()["go"], 9000), str((F(), T())))
@@ -6051,7 +6051,7 @@ def jump_everywhere(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins();window.__forestCalm(true)}")
         av = "p=>window.__avAt(...p)"
-        place("garden", av, [120, 385], [190, 300], [146, 385])
+        place("garden", av, [120, 385], [163, 292], [146, 385])
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [20, 262], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):
             pg.evaluate("k=>window.__scene(k)", scene); wait_text_fn(pg, lambda: L()["at"] != "garden", 9000); pg.wait_for_timeout(1500)
             if a is None: a, far, close = [pg.evaluate("p=>window.__rmSpot(...p)", q) for q in ([80, 74], [26, 102], [96, 66])]
