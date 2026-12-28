@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: Garten-Tage, eine Blume als Streak
+- Sisi: "Bau einen Streak ein. Sowas wie: Du warst so viele Tage im Garten. Aber in more whimsical tone".
+- Oben neben den Münzen steht eine Blume: jeder Tag gibt ein Blütenblatt, nach sieben Tagen ist sie voll, die nächste Woche hat eine andere Farbe. Beim ersten Blick am Tag klappt darunter ein kleines Papier auf ("12 garden days in a row", dazu ein verspielter Satz) und geht von selbst wieder; ein Tipp auf die Blume zeigt es noch einmal.
+- Annahmen: keine Münzen dafür; nach einer Pause beginnt die Reihe neu, alle Tage zusammen bleiben gezählt. Gezählt wird ab heute, frühere Tage sind nirgends gespeichert.
+
 ## 27 Dec 2026: Neue Kräfte ab Level: Küken, Frosch, Schaf (live, Sisi: "Live")
 - Sisi zu den Ideen, warum man aufsteigen will: "Neue Kräfte: Ab Level 3 kannst du andere in Küken verwandeln, später in einen Frosch oder ein Schaf. Das wäre wie bei Panfu. ja".
 - Auf der Karte eines Mitspielers steht statt "Chick" jetzt "Magic". Dahinter die drei Tiere nebeneinander; was man noch nicht hat, ist ein grauer Umriss mit seinem Level (ein Tipp öffnet die Levelkarte). Frosch und Schaf sind neu gezeichnet, von vorn, hinten und der Seite, mit eigenem Hüpfen und eigenem Laut.

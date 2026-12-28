@@ -307,6 +307,8 @@ login: Supabase. Email: Resend.
   the phone's share sheet. A native app needs a camera usage text.
 - Where friends are (`12-where.js`, Sisi 25 Dec 2026: "Ich will immer sehen wo der andere ist"): one sticker for a friend everywhere, their head on paper (`whHead`). Same place but out of the picture = at the edge with an arrow (`#whEdge`, a tap glides the view there);
   another place = a sign with one word under Friends (`#whBox`, a tap goes there); on the map it stands at the place (`wmFaces`), a friend's own garden gets a name at the bottom, and café/forest lead to the one the friend is in. Mutual friends online only, never blocked, only places in the game, nothing stored (lobby field `w` in `bridge.js`). Journey "friend where".
+- Garden days (`12-days.js`, Sisi 28 Dec 2026: "Bau einen Streak ein", "more whimsical tone"): a flower beside the coins (`#dyB`), one petal per day in a row, full after seven, next week another colour; the small sign = days in a row. On the first look of a day a paper under it (`#dyP`, 9 s, never on a brand-new gardener's first day) says the number and one whimsical line (`DY_FIRST`, `DY_MORE`, `DY_WEEK`, `DY_BIG`); a tap on the flower shows it again, everywhere.
+  No coins, no scolding: after a break the row starts again, the line counts all days. Saved in the private garden as `dy` {d,n,t}. Tests: `__days(n,t,ago)`. Journey "garden days".
 - Invites: "Invite to <where you are>" on an online friend's page, only over the live lobby (`garden-lobby`, 'inv',
   checked against `INV_PLACE`); a card with Go / Not now (`08-friendbook.js`); mutual friends only, never blocked people,
   nothing stored. Journey "invite".
