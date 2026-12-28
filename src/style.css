@@ -1814,10 +1814,13 @@ body.gardening :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox,.frtip){dis
 .mlt{position:relative;flex:none;width:calc(86*var(--mq));height:calc(56*var(--mq));margin:calc(-37*var(--mq)) 0 0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .mlt:first-child{margin-top:auto}
 .mlt:last-child{margin-bottom:calc(2*var(--mq))}
+.mlt.up{height:calc(76*var(--mq))}
+.mlt.read .mt{color:#6b4430}
+.mbday{position:absolute;right:calc(5*var(--mq));bottom:calc(7*var(--mq));font-size:13px;line-height:15px;color:#6b4430;white-space:nowrap}
 .mlt:active{transform:translateY(var(--mq))}
 .mlt:focus-visible{outline:none}
-.mlt .mt,.mbstage>.mt{position:absolute;left:calc(27*var(--mq));top:calc(35*var(--mq));height:calc(17*var(--mq));line-height:calc(17*var(--mq));white-space:nowrap;font-family:Ink,'Pixelify Sans',cursive;font-weight:400;color:#1f3fa8;pointer-events:none}
-.mbstage>.mt{left:0;top:0}
+.mlt .mt,.mbstage>.mt{position:absolute;left:calc(27*var(--mq));bottom:calc(4*var(--mq));height:calc(17*var(--mq));line-height:calc(17*var(--mq));white-space:nowrap;font-family:Ink,'Pixelify Sans',cursive;font-weight:400;color:#1f3fa8;pointer-events:none}
+.mbstage>.mt{left:0;top:0;bottom:auto}
 @media (hover:hover){.mlt:hover .mt{text-decoration:underline 1px;text-underline-offset:4px}}
 .mlt:focus-visible .mt{text-decoration:underline 2px;text-underline-offset:4px}
 .mbnone{margin:auto 0;text-align:center;color:#f6ead2}

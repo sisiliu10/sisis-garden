@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 28 Dec 2026: opened letters look opened
+- Sisi: "Besserer überblick welche Briefe ich schon geöffnet habe bitte" (all of André's envelopes looked the same). New letters lie on top, coloured, with the red heart; opened ones below them, cream with brown ink and the day they came. With nothing new, the top envelope stands open with its sheet peeking out.
+- Assumed: new before opened is better than purely by time. Friends' letters are pink or mint, cream now always means opened.
+
 ## 26 Dec 2026, late evening: a smooch for the kiss
 - Sisi: "so ein niedlicher Knutsch Geräusch", "nur beim Küssen". Before, the kiss was one very quiet 70 ms beep. Made live in `10-love.js` (mm, suck, pop on the peck, ah), both kissers hear it.
 - A teasing "nänänä" for the water balloon (sung, then whistled) was tried and turned down, 27 Dec: "splash Wasser Geräusch vom Anfang war schon besser". The splash stays as it was.
