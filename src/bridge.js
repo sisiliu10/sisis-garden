@@ -271,7 +271,7 @@
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
   const pingFns = [], docFns = [], invFns = [];
   const INV_PLACE = /^(arc(:bee)?|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: the arcade (or straight to Bee Flight there), the island, a garden (its café or forest, or a date in its café)
-  let docTimer = null;
+  let docTimer = null, away = document.hidden;   // away: the game isn't on the screen, so nobody sees me as online
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
   const live = {}; // per peer: newest broadcast state {at, p (merged, complete when known), h (path history), u}
@@ -324,7 +324,7 @@
   function lobbyPart() { return mine.s !== 'h' || !/^g-/.test(mine.g || '') ? null : mine.hr === 5 ? 'c' : mine.hr === 4 ? 'f' : 'h'; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
-    if (!lob || !lobOk) return;
+    if (!lob || !lobOk || away) return;
     const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]);   /* the score itself only when the round is over */
     if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
@@ -351,7 +351,7 @@
   // ---- room: the people at my place ----
   function track(now) {
     clearTimeout(trackTimer); trackTimer = null;
-    if (!rm || !rmOk) return;
+    if (!rm || !rmOk || away) return;
     const wait = now ? 0 : Math.max(0, TRACK_MS - (performance.now() - lastTrack));
     if (wait > 0) { trackTimer = setTimeout(() => track(true), wait); return; }
     lastTrack = performance.now(); const c = rm;
@@ -362,7 +362,7 @@
   }
   function cast(full) {
     clearTimeout(castTimer); castTimer = null;
-    if (!rm || !rmOk) return;
+    if (!rm || !rmOk || away) return;
     full = full || castFull; castFull = false; lastCast = performance.now();
     let p;
     if (full) p = JSON.parse(JSON.stringify(mine));
@@ -428,11 +428,19 @@
   // a tab in the background loses its live line without noticing (browsers slow its timers down);
   // coming back after a while always rejoins fresh, so friends see you again right away, no reload needed
   let hiddenAt = 0;
+  // swiped away, locked or another tab in front: say so at once, while the phone still lets us (Sisi, 28 Dec 2026). The line
+  // itself stays open, so a quick look at another app and back only signs in again
+  function signOff() {
+    away = true; clearTimeout(lobTimer); clearTimeout(trackTimer); clearTimeout(castTimer); lobTimer = trackTimer = castTimer = null;
+    for (const c of [rm, lob]) if (c) { try { const u = c.untrack(); if (u && u.catch) u.catch(() => {}); } catch (e) {} }
+  }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (document.hidden) { hiddenAt = Date.now(); signOff(); return; }
+    away = false;
     if (!connected || Date.now() - hiddenAt > 15000) connectAll();
+    else { lobSent = ''; lobbySoon(true); track(true); cast(true); }
   });
-  addEventListener('pageshow', e => { if (e.persisted) connectAll(); });
+  addEventListener('pageshow', e => { if (e.persisted) { away = document.hidden; connectAll(); } });
   // repair a channel that dropped out (no heartbeat needed: presence stays until the connection closes)
   setInterval(() => {
     if (document.hidden || !uid) return;
