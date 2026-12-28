@@ -1,6 +1,6 @@
 /* ================= the games, each where it belongs =================
    Sisi, 28 Dec 2026: no arcade as a place any more ("Ja", then "Ja, so bauen"). Every game is a thing that stands where it fits, a tap opens it:
-   garden: easel = Doodle Guess, beehive = Bee Flight and Honey Maze (it asks which), egg in a nest = The Egg,
+   garden: beehive = Bee Flight and Honey Maze (it asks which), egg in a nest = The Egg,
            and as before the bucket = Rain Catch, the duck = Duck Dive
    café: Quiz Show and Four in a Row lie on the tables. Forest: the rainbow = Sun & Rain, the camera on legs = the photo booth.
    cottage: a heart over the computer = Office Crush.
@@ -21,10 +21,6 @@ D.hive=(x,y)=>ctIt(x,y-14,()=>{box(x-13,y-4,27,3,WD);R(x-10,y-1,3,2,WD[0]);R(x+8
   [[4,3],[8,4],[10,5],[12,5],[12,5]].reduce((yy,[w,h])=>{for(let j=0;j<h;j++)for(let i=-w;i<=w;i++){if((j===0||j===h-1)&&Math.abs(i)===w)continue;const a=i/w;R(x+i,yy+j,1,1,j===h-1?ST[0]:a<-.25&&j===0?ST[3]:a>.55?ST[1]:ST[2]);}return yy+h;},y-26);
   ball(x,y-8,3,4,['#3b2a22','#3b2a22','#3b2a22','#3b2a22']);R(x-3,y-4,7,1,ST[3]);
   R(x+3,y-22,3,6,'#f2a03a');R(x+7,y-19,3,7,'#f2a03a');R(x+3,y-22,1,4,'#ffd23f');R(x+7,y-19,1,4,'#ffd23f');});
-D.draw=(x,y)=>ctIt(x,y-15,()=>{for(let i=0;i<31;i++){const k=Math.round(i*.32);R(x-3-k,y-31+i,3,1,WD[2]);R(x-3-k,y-31+i,1,1,WD[3]);R(x+1+k,y-31+i,3,1,WD[1]);}
-  box(x-12,y-28,25,19,WD);R(x-10,y-26,21,15,'#fffdf7');R(x-10,y-26,21,8,'#cfe8f0');ball(x+6,y-23,2,2,YL);
-  R(x-10,y-15,21,4,'#7dc46c');R(x-10,y-15,21,1,'#b8e0a8');R(x-3,y-18,1,6,'#3c8a3a');R(x-5,y-14,2,1,'#3c8a3a');ball(x-3,y-20,3,3,RE);
-  box(x-14,y-9,29,3,WD);R(x-9,y-11,5,2,'#d9483b');R(x-1,y-11,5,2,'#4b9bd6');R(x+6,y-11,4,2,'#ffd23f');});
 D.egg=(x,y)=>ctIt(x,y-15,()=>{for(let j=-13;j<=10;j++){const w=j<0?9*Math.sqrt(1-(j/13.5)**2):9*Math.sqrt(1-(j/11)**2);for(let i=-Math.round(w);i<=Math.round(w);i++){const v=-i/9*.5-j/13*.5;R(x+i,y-15+j,1,1,v>.42&&v<.62&&i>-7?'#fffdf7':v>-.12?'#fffdf7':v>-.45?'#f6ead2':'#d9c4a3');}}
   [[-5,-21,3,2],[2,-24,2,2],[4,-17,3,3],[-2,-15,2,2],[-7,-14,2,2],[1,-20,1,1]].forEach(([a,b,w,h])=>R(x+a,y+b,w,h,'#7fb2e8'));
   ball(x,y-5,14,5,WD,(i,j)=>j>-2);for(let i=0;i<14;i++){const a=x-13+i*2,b=y-7+(i*5)%4;R(a,b,4,1,i%3===0?ST[3]:i%3===1?ST[2]:ST[1]);R(a+1,b+3,3,1,i%2?ST[1]:ST[0]);}R(x-15,y-7,3,1,ST[2]);R(x+13,y-8,3,1,ST[2]);});
@@ -56,7 +52,7 @@ D.pad=(x,y)=>ctIt(x,y,()=>{ball(x-9,y+3,6,7,PU);ball(x+9,y+3,6,7,PU);for(let j=0
 D.bow=(cx,cy)=>{['#d9483b','#f2a03a','#ffd23f','#7dc46c','#4b9bd6','#7a5aa8'].forEach((c,i)=>{const r=33-i*2;for(let a=0;a<=180;a++){const q=a*Math.PI/180;R(Math.round(cx+Math.cos(q)*r),Math.round(cy-Math.sin(q)*r*.95),2,2,c);}});
   for(const s of [-1,1]){ell(cx+s*28,cy+1,8,4,'#fffdf7');ell(cx+s*28-3,cy-2,4,3,'#fffdf7');ell(cx+s*28+2,cy+3,6,1,'#cfd6da');}};
 D.ball=ball;D.box=box;return D;})();
-/* the easel, the hive ... for the list: 36 x 38 game pixels, z screen pixels each */
+/* the hive, the egg ... for the list: 36 x 38 game pixels, z screen pixels each */
 const gpPic=(k,z)=>{const c=ctOn(ctCanvas(36,38),17,36,()=>GP_ART[k](0,0));c.style.cssText='width:'+36*z+'px;height:'+38*z+'px;image-rendering:pixelated';return c;};
 const gpGame=k=>GAMES.find(q=>q.k===k),gpOpen=k=>{try{Sfx.click();}catch(e){}gpGame(k).open();};
 /* a friend plays it or waits for somebody: a small green light on the thing (looked up once a second) */
@@ -68,7 +64,6 @@ const gpDotOn=(x,y)=>{R(x-1,y-1,5,5,'#2a2430');R(x,y,3,3,'#7dc46c');},gpDot=(k,x
    They move like the garden's other own things (BIG_FIX, 10-coins.js; ids below). Until you move one it looks for a free spot itself, so it never
    stands on something you planted or put there; in a garden with no room left it stays away (`hid`), the list on the map still has the game. */
 const GP_SPOT={
-  gease:{k:['draw'],x:138,y:196,f:[-14,-4,14,2],h:32},
   ghive:{k:['bee','hive'],x:34,y:302,f:[-14,-5,14,2],h:28},
   gegg:{k:['egg'],x:196,y:312,f:[-15,-6,15,2],h:30}};
 Object.values(GP_SPOT).forEach(o=>{o.o=[0,0];o.hid=false;});
@@ -132,7 +127,7 @@ function gpHeart(t){if(!gpHeartOn())return;const [x,y0]=gpHeartAt(),y=y0+(Math.s
 function gpHeartTap(lx,ly){if(!gpHeartOn())return false;const [x,y]=gpHeartAt();if(Math.abs(lx-x)>9||Math.abs(ly-y)>9)return false;deskSpot();rmGo(DESK.x,DESK.y,()=>{av.back=true;gpOpen('crush');});return true;}
 
 /* ---------- all games at a glance: the controller on the map ---------- */
-const GP_LIST=[['Garden',['bee','hive','draw','egg','rain','dive']],['Café Puck',['quiz','c4']],['Cottage',['crush']],['Forest',['coop','booth']]];
+const GP_LIST=[['Garden',['bee','hive','egg','rain','dive']],['Café Puck',['quiz','c4']],['Cottage',['crush']],['Forest',['coop','booth']]];
 /* these three belong to their place and are not in GAMES */
 const GP_MORE={rain:['Rain Catch',()=>openArcade('rain')],
   dive:['Duck Dive',()=>{if(scene!=='garden')goHome();setTimeout(()=>{if(scene==='garden'&&!moving&&dvCan())dvOpen();},scene==='garden'?0:700);}],
@@ -151,7 +146,7 @@ function gpList(){
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gpM.classList.contains('show')){e.stopImmediatePropagation();gpListClose();}},true);
 {const b=document.createElement('button');b.type='button';b.id='wmGames';b.setAttribute('aria-label','Games');b.append(ctOn(ctCanvas(36,28),18,13,()=>GP_ART.pad(0,0)));b.onclick=gpList;wmStage.append(b);}
 /* one of the games' windows is open: their own tune plays (placeMood) */
-const GP_WIN=['arcM','coM','drawM','quizM','c4M','eggM'].map(id=>document.getElementById(id)).filter(Boolean);
+const GP_WIN=['arcM','coM','quizM','c4M','eggM'].map(id=>document.getElementById(id)).filter(Boolean);
 const gpPlaying=()=>GP_WIN.some(m=>m.classList.contains('show'))&&!(arcM.classList.contains('show')&&arcK==='rain');
 
 /* tests: where a thing is on the screen, and what the garden's are doing */

@@ -1,4 +1,4 @@
-/*bb777db0d2*/
+/*a32fe1bbab*/
 
 
 const PG={};
@@ -42,7 +42,7 @@ function pgBtn(cls,txt,fn){const b=pgEl('button',cls,txt);b.type='button';b.oncl
 
 
 
-const PG_FLOOR={def:['#221a42','#221a42'],'t-slf':['#eef3f2','#cfd6da'],'t-draw':['#a06c48','#a06c48']};
+const PG_FLOOR={def:['#221a42','#221a42'],'t-slf':['#eef3f2','#cfd6da']};
 function pgWindow(id,logoA,logoB,theme,onClose){
 const m=pgEl('div','modal pgm');m.id=id;
 const p=pgEl('div','gpnl '+theme);p.setAttribute('role','dialog');p.setAttribute('aria-label',logoA+' '+logoB);
@@ -71,7 +71,6 @@ players.forEach(p=>{const d=pgEl('div',win&&win(p)?'win':'',p.me?'You':p.n);if(s
 
 const GAMES=[
 {k:'quiz',n:'Quiz Show',s:'Answer the fastest',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
-{k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
 {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
 {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];

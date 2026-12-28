@@ -3,6 +3,9 @@
 The full `CLAUDE.md` as it stood on 13 Dec 2026, before it was cut down to the rules that hold today (Sisi: sessions were slow).
 How places looked step by step, and why, lives here. `CLAUDE.md` wins where the two differ.
 
+## Doodle Guess, until 28 Dec 2026 (code in git at 0159bba)
+- Doodle Guess (`04-draw.js`, pictures and guessing in `04-doodles.js`, Sisi 25 Dec 2026: whole screen, more fun): easel in a meadow, places from `dLay()`, CSS only under `#drawM`/`.dg*`. Alone six turns with a town resident: they draw (`DOODLES`, pencil strokes on 36 x 36, a new word = one line there) and you lay letter tiles, or you draw and they guess (`ddLooks`: outline, lines, colours; on the device, no AI). Party games publish copies (`pgCopy`), a round changed in place is not sent. Journeys "doodle guess", "doodle friends".
+
 ## Hangman, until 28 Dec 2026 (code in git at 55d87c0)
 - Hangman (`04-hang.js` rules and buttons, `04-hang-art.js` picture; Sisi 25 Dec 2026: whole screen, "more fun"): a big flower with a face; each wrong letter takes a petal and lets the sun sink (day, gold, dusk, night = asleep). Words in a row (`n`, `p` in the round): solved = 2 petals back, without a mistake all; one small flower in the meadow per word; four right in a row = a bee that brings a letter. Best row is an arcade record (`hang`), 5 coins a word as before. Own window, not the arcade card. Journey "hangman".
 

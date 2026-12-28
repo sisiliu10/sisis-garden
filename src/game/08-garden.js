@@ -296,7 +296,7 @@ function gardenDown(e){
   if(floraTap(lx,ly))return;   // a thirsty plant you sowed: water it; the others let the tap through
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
-  if(gpTap(lx,ly))return;   /* easel, beehive, daisy, egg: the games in the garden (10-places.js) */
+  if(gpTap(lx,ly))return;   /* beehive, egg: the games in the garden (10-places.js) */
   if(bucketAt(lx,ly)){goBucket();return;}   /* Rain Catch (10-rain.js) */
   if(grillAt(lx,ly)){goGrill();return;}
   if(onPondTap(lx,ly)){goFish();return;}

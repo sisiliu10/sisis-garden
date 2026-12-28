@@ -42,7 +42,7 @@ function pgBtn(cls,txt,fn){const b=pgEl('button',cls,txt);b.type='button';b.oncl
 
 /* a game window: dark panel with a pixel logo, the same frame for every party game */
 // each game has its own little world; the strip of players stands on its floor
-const PG_FLOOR={def:['#1d1238','#241748'],'t-slf':['#e9f0fa','#cfdcf0'],'t-draw':['#b7804e','#9a6a40']};
+const PG_FLOOR={def:['#1d1238','#241748'],'t-slf':['#e9f0fa','#cfdcf0']};
 function pgWindow(id,logoA,logoB,theme,onClose){
   const m=pgEl('div','modal pgm');m.id=id;
   const p=pgEl('div','gpnl '+theme);p.setAttribute('role','dialog');p.setAttribute('aria-label',logoA+' '+logoB);
@@ -71,7 +71,6 @@ function pgStrip(W,players,score,mark,win){
 /* ================= the games: name, a short line, how to open, who plays right now. Where they stand and their pictures: 10-places.js ================= */
 const GAMES=[
  {k:'quiz',n:'Quiz Show',s:'Answer the fastest',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
- {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
  {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
  {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
