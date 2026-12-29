@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 29 Dec 2026: the games in the world look alive and belong to their place
+- Sisi: "Sind die Spiele gut positioniert?", "sieht man visuell dass man drauf klicken kann? Nur subtle ... Sollen zu dem jeweiligen Ort passen & nicht Random aussehen".
+- Built (`10-places.js`): one small move each every 6 s, never two at once (`GP_MOVE`): egg wobbles, quiz card turns, disc drops, camera flashes, spark on the rainbow.
+- The egg lies in a grassy nest under the farm's tree (was alone on the upper lawn; one you moved yourself stays), rainbow soft without clouds, camera smaller and off the path; sticks and stones keep away from it.
+- Assumption: no hint text, no sign; the list on the map stays as it is.
+- Found, not from this step: journey "cave" misses one tap at town hour 15.04 (two Neanderthals overlap), the same on main before it.
+
 ## 28 Dec 2026: Doodle Guess raus (Sisi: "Doodle guess raus")
 - Die Staffelei steht nicht mehr im Garten, Doodle Guess ist aus der Spieleliste (jetzt 10 Spiele). Gespeicherte Bestwerte bleiben unberührt. Der Code liegt in git.
 
