@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 29 Dec 2026: Pfeil zeigt den Weg hinunter, Neandertaler schneller gezeichnet (Session 13:13)
+- Gebaut: Wer neu ist, sieht oben am Haus den Hinweis "Your farm is down the path". Sein Pfeil zeigte auf dem Handy auf den Einkaufswagen (Shop) darunter. Jetzt steht die Karte über dem Weg und der Pfeil zeigt den Weg hinunter, auch auf dem kurzen Safari-Handy und am 1280er Bildschirm. Wo die Karte sonst den Brunnen verdecken würde (1460er Bildschirm), bleibt sie wie vorher.
+- Die drei Neandertaler werden pro Haltung einmal in ein kleines Bild gemalt statt jedes Bild Pixel für Pixel (etwa 14 mal schneller für die Figuren, gleiches Bild: der Test vergleicht beide Wege Pixel für Pixel).
+- Neues Werkzeug: `test/perf.py` misst jetzt auch das Lager (`camp`), denn der Wald öffnet an seinem Fuß, wo die Neandertaler gar nicht im Bild sind.
+- Zahlen: keine neuen Spieler seit 20. Dez. Orte 16.-29. Dez: Garten 61, Café 18, Haus 14, Wald 14, Arcade 14, Besuche 9, Küche 2, Schreibtisch 1, Fotobox 1. Stimmen: pets 1. Sentry 7 Tage: nichts Neues.
+- Volle Suite auf main vor der Arbeit: drei Reisen zweimal rot unter Last (seesaw two, swipe glide, smithy), allein grün.
+
 ## 28 Dec 2026: Doodle Guess raus (Sisi: "Doodle guess raus")
 - Die Staffelei steht nicht mehr im Garten, Doodle Guess ist aus der Spieleliste (jetzt 10 Spiele). Gespeicherte Bestwerte bleiben unberührt. Der Code liegt in git.
 

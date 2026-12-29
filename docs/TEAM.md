@@ -261,9 +261,12 @@ Names in older entries below are history.
   shelf above. Watch in play. Impact 1, effort 1, no.
 - Room at night (26 Dec): the stepped light by the bed comes from the nightstand, where no lamp stands (a yellow drawer); a
   small lamp on it, or the light from the ceiling lamp only. Sisi's room from this morning: show before/after. Impact 1, effort 1, needs Sisi.
-- Forest speed (27 Dec, measured): still the slowest place on a slowed phone (day and night: full-screen light maps). Next
-  smallest steps: the Neanderthals' figures from cached pictures per pose (`caveFig` lays every pixel each frame), and
-  `wdOutline` runs every frame at the forest's entrance although nothing covers you there. Impact 2, effort 1-2, no.
+- Forest speed (27 Dec, measured; the Neanderthals' poses are cached since 29 Dec): next smallest step: `wdOutline` runs every
+  frame at the forest's entrance although nothing covers you there (it checks the foreground layer by its box). Impact 2, effort 1, no.
+- Computer 1280-1460 (29 Dec): the chat line "Say something" at the bottom centre covers the seesaw, the pool's top and the
+  hive's corner in the first view of the garden. Let the resting view end above it, or the line shorter. Impact 1, effort 1, no.
+- The Egg (29 Dec): the egg in its nest is taller than your figure's head, beside the hive it reads as a big prop. Sisi's
+  feature from yesterday: show before/after a smaller one. Impact 1, effort 1, needs Sisi.
 - Outfit book on a computer (27 Dec): one page of four hats stands alone, narrower than the other books. Fill it (more hats)
   or leave it. Impact 1, effort 1, needs Sisi (content).
 - Gardener mode (27 Dec): only a "Done" sticker, nothing says what the mode does for a first-time user. Watch whether
@@ -325,8 +328,6 @@ Names in older entries below are history.
   once-a-day gift, the crop leaves the crate. Impact 2, effort 1, no (after Sisi's answer on today's question).
 - Farm (15 Dec walk): the next bed lot's corner stakes stand alone as 1-px brown posts and read as specks: a string
   between them or nothing (Sisi's farm: show before/after). Impact 1, effort 1, needs Sisi.
-- First round on a phone: the far tip ("Your farm is down the path") covers the hedge gate, and its arrow lands left of the
-  path: centre the arrow on the path's x. Impact 1, effort 1, no.
 - New player's farm on a phone (16 Dec walk): one empty bed, then a whole screen of empty lawn down to a fence; the
   stepping stones under the bed end in the grass; small pink and yellow lawn flowers bloom there in December although the
   wild flowers are off. A new player's first screen is mostly nothing. Smallest: start the view so the bed sits in the
@@ -420,6 +421,23 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (29. Dez, Session 13:13)
+- **Plan (2 lines):** full suite on main after yesterday's twelve merges; then from playing as a new player: the tip "Your farm is
+  down the path" aims its arrow at the shop button; point it down the path. Plus the cached Neanderthal poses (forest speed). Risk: the
+  tip on other sizes covering the fountain (checked on 390x844, 390x664, 1280x800, 1460x890).
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty). Places 16-29 Dec: garden 61, café 18, home 14, forest 14,
+  arcade 14 (games list since yesterday), visits 9, kitchen 2, desk 1, photo booth 1. Votes: pets 1. Ideas 0. Sentry 7 days: nothing new.
+- **Shipped:** a new gardener's first tip now stands over the path and its arrow points down to the farm, no longer at the shop
+  button. The three Neanderthals are drawn from a little picture per pose instead of pixel by pixel (same picture, checked pixel for pixel).
+- **Found while playing (phone + desktop, December):** main is green (three journeys red twice under load only: seesaw two, swipe
+  glide, smithy; green alone). The games in their places, the games list, the café, the forest and the map look right. On a computer
+  the chat line covers seesaw and hive in the first view (backlog); the egg nest is big beside the hive (backlog, Sisi's).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload before 31 Dec (games in their places, café talks, bouquets, faster start, fireworks on New Year's Eve).
+- **Question for Sisi (one):** the place counts after two weeks: garden 61, café 18, forest 14, games 14, cottage 14; kitchen 2,
+  desk 1, photo booth 1, treehouse 0. (a) leave everything; (b) take treehouse and focus desk out of sight like island and kitchen
+  (code and data stay; the photo booth is a game in the forest now); (c) (b) and the thought-experiment island for good.
 
 ### Heute (28. Dez, Session 13:13)
 - **Plan (2 lines):** full suite on main after this morning's merges first (one red: a test set-up). Then one small finished
