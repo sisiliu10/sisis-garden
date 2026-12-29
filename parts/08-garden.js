@@ -1,4 +1,4 @@
-/*fc89c83260*/
+/*1d7266eb12*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -20,7 +20,7 @@ cat.purr=(!av.moving&&d<26&&cat.sit>2.5)?1:0;
 }
 
 function drawCat(t){
-petDraw('grey',cat.x,cat.y,cat.face,cat.moving?Math.floor(t*8)%2+1:cat.purr?3:0,(t%3.7)<.12,0);
+petDraw('grey',cat.x,cat.y,cat.face,cat.moving?Math.floor(t*8)%2+1:0,(t%3.7)<.12,0);
 if(cat.purr){const x=Math.round(cat.x)-2,y=Math.round(cat.y)-23+(Math.sin(t*3)>0?0:-1);['.r.r.','rrrrr','.rrr.','..r..'].forEach((q,b)=>[...q].forEach((c,a)=>{if(c==='r')R(x+a,y+b,1,1,'#f4a7b9');}));}
 }
 

@@ -5602,7 +5602,7 @@ def animals(pw, chk, device):
         pg.evaluate("()=>window.__avAt(150,690)"); pg.wait_for_timeout(6000); chk("the next one takes hours", not P()["hen"]["g"] and not P()["hen"]["sit"], str(P()["hen"]))
         pg.evaluate("()=>{window.__petSkip=2}"); chk("two days later: she sits down again", wait_text_fn(pg, lambda: P()["hen"]["sit"], 15000), str(P()["hen"])); chk("two days later: three eggs, never more", wait_text_fn(pg, lambda: (P()["hen"]["g"] or {}).get("n") == 3, 30000), str(P()["hen"])); pg.wait_for_timeout(2500)
         c.point(*P()["hen"]["nest"]); chk("one tap takes all three", wait_text_fn(pg, lambda: veg() == 4, 8000), str(veg())); pg.evaluate("()=>{window.__petSkip=0}")
-        chk("the hedgehog sleeps by day", wait_text_fn(pg, lambda: P()["hog"]["z"], 3000))
+        x0 = P()["hog"]["x"], P()["hog"]["y"]; chk("the hedgehog is awake by day and walks about", wait_text_fn(pg, lambda: P()["hog"]["mv"] or (P()["hog"]["x"], P()["hog"]["y"]) != x0, 12000), str(P()["hog"]))
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         chk("Mine says who is stored", "Stored" in pg.locator(".ownT", has_text="Puppy").inner_text() and "Stored" not in pg.locator(".ownT", has_text="Hen").inner_text())
         c.press(pg.locator(".ownT", has_text="Puppy")); pg.wait_for_timeout(600)

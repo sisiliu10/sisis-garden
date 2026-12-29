@@ -6,15 +6,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
 - Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
-- Annahmen: Abgesetzt bleiben sie auch bei Besuchen zu Hause, der Igel rollt sich dort tagsüber ein. Beide sind passend zu den anderen Tieren neu gezeichnet.
+- Annahmen: Abgesetzt bleiben sie auch bei Besuchen zu Hause. Beide sind passend zu den anderen Tieren neu gezeichnet.
 
 ## 28 Dec 2026: Igel, Hasen und Katzen noch einmal schöner (Sisi: "Bitte schöner")
 - Igel von der Seite: spitze Schnauze, runder Rücken mit ruhigen Stacheln statt abstehender Einzelpixel. Hasen sitzen aufrecht und schauen dich an, mit Bauch, Pfoten und Puschelschwanz. Katzen haben einen runderen Kopf ohne traurigen Mund. Die kleinen Begleiter sehen aus wie die großen.
-- Sisi: "Im schlafen weird". Neue Schlafposen: der Hase sitzt eingesunken auf seinen Pfoten und bleibt klar ein Hase, der Igel zeigt sein Gesicht, Katze und Hund haben einen runden Rücken; geschlossene Augen als kleine Bögen.
+- Sisi, 29 Dec: "Die sollen gar nicht schlafen". Alle eigenen Tiere, die graue Katze und die kleinen Begleiter bleiben jetzt wach, die Schlafbilder sind raus. Mochi macht sein Nickerchen weiter, wenn man ihn in sein Bett schickt.
 
 ## 28 Dec 2026: Die kleinen Tiere sind neu gezeichnet
 - Sisi: "also make the small animals look better", "I look at every pixel". Hund, Katze, Hase, Küken und Igel sind Pixel für Pixel von Hand gezeichnet, dazu die graue Gartenkatze und die Enten auf dem selbst gegrabenen Teich.
-- Schlafende Tiere liegen jetzt wirklich: Katze und Hund rollen sich ein, der Hase legt die Ohren an. Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
+- Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
 - Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
 
 ## 28 Dec 2026: Das Freundebuch ist ein richtiges Album (Sisi: "Ja, alles")

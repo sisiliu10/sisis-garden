@@ -18,9 +18,9 @@ function updateCat(dt){
   else{cat.moving=false;cat.sit+=dt;if(Math.abs(dx)>3)cat.face=dx>0?1:-1;}
   cat.purr=(!av.moving&&d<26&&cat.sit>2.5)?1:0;
 }
-/* drawn like the animals you own (10-pets.js): she walks, sits beside you, and curls up when you stay */
+/* drawn like the animals you own (10-pets.js): she walks, and sits beside you with a heart when you stay */
 function drawCat(t){
-  petDraw('grey',cat.x,cat.y,cat.face,cat.moving?Math.floor(t*8)%2+1:cat.purr?3:0,(t%3.7)<.12,0);
+  petDraw('grey',cat.x,cat.y,cat.face,cat.moving?Math.floor(t*8)%2+1:0,(t%3.7)<.12,0);
   if(cat.purr){const x=Math.round(cat.x)-2,y=Math.round(cat.y)-23+(Math.sin(t*3)>0?0:-1);['.r.r.','rrrrr','.rrr.','..r..'].forEach((q,b)=>[...q].forEach((c,a)=>{if(c==='r')R(x+a,y+b,1,1,'#f4a7b9');}));}
 }
 

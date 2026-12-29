@@ -1,4 +1,4 @@
-/*5fa3a877b8*/
+/*9c1da68f00*/
 
 
 
@@ -84,7 +84,7 @@ L.push({y:p.y,d:()=>petDraw(I.art,p.x,p.y,p.dir,p.mv?Math.floor(p.ph)%2+1:0,(t+i
 let lvSatHop={};
 function lvSatItems(t,L){const S0=lvSat(),l=lvHere();Object.keys(LV_PET).forEach((k,i)=>{const I=LV_PET[k],p=S0[k];if(!p||l<I.lv||lvDrag&&lvDrag.on&&lvDrag.k===k)return;
 const e=(performance.now()-(lvSatHop[k]||-1e4))/400,up=e<1?Math.round(Math.sin(e*Math.PI)*4):0;
-L.push({y:p[1],d:()=>petDraw(I.art,p[0],p[1],1,k==='hedge'&&hogDay()&&e>=4?3:0,(t+i)%3.7<.13,up)});});
+L.push({y:p[1],d:()=>petDraw(I.art,p[0],p[1],1,0,(t+i)%3.7<.13,up)});});
 if(lvDrag&&lvDrag.on)L.push({y:9998,d:()=>petDraw(LV_PET[lvDrag.k].art,lvDrag.x,lvDrag.y,1,0,false,5)});}
 
 function lvPetAt(x,y){if(scene!=='garden'||visiting||!myId||moving)return null;const l=lvMine(),f=wallet().fp||{};

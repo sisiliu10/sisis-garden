@@ -12,7 +12,7 @@ RAMP={ # light, base, shade, dark(outline)
  'grey':['cfd6da','9f9ca2','9f9ca2','2d2d35'],'white':['ffffff','fffdf7','f6ead2','6e4632'],'leg':['fffdf7','f6ead2','d9c4a3','6e4632'],
  'bean':['e9b9a9','cf9670','a06c48','5a3420']}
 class S:
-  def __init__(s,w,h,F=0): s.w,s.h=w,h; s.a={}; s.over={}; s.keep=set(); s.eyes=[]; s.F=F; s.up=False
+  def __init__(s,w,h,F=0): s.w,s.h=w,h; s.a={}; s.over={}; s.keep=set(); s.eyes=[]; s.F=F
   def e(s,cx,cy,rx,ry,r,flat=None,lo=-.38,hi=.62):
     R=RAMP[r]
     for y in range(s.h):
@@ -31,7 +31,7 @@ class S:
   def p(s,pts,c):
     for x,y in pts: s.over[x,y]=c
     return s
-  def leg(s,i,x,y,w,h,r,k=1):  # F 1 and 2: every other foot lifted, 3: asleep, no feet
+  def leg(s,i,x,y,w,h,r,k=1):  # F 1 and 2: every other foot lifted, 3: sits, no feet
     if s.F!=3: s.r(x,y,w,h-(1 if s.F==i%2+1 else 0),r,k)
     return s
   def eye(s,pts):
@@ -47,13 +47,9 @@ class S:
     o.update({k:v[0] for k,v in s.a.items()}); o.update(s.over); 
     top=[q for q in s.eyes if (q[0],q[1]+1) in s.eyes]
     for q in s.eyes: o[q]='E' if q in top else INK   # E: ink, or fur when it blinks
-    if s.F==3 and not s.up:
-      for (x,y) in s.eyes:
-        if (x,y) in top: o[x,y]=o[x,y-1]
-        else: o[x,y]=o[x+(1 if len(s.eyes)>2 else -1),y]='6e4632'
     return o
-def hen(F=0):   # F 4: sits in her nest, 3: the same with closed eyes
-  s=S(26,24,3 if F==4 else F); sit=F>2; s.up=F==4
+def hen(F=0):   # F 3: sits in her nest
+  s=S(26,24,F); sit=F>2
   s.e(2.2,8,1.7,2.3,'hen').e(4.2,5.9,1.8,3.1,'hen').e(6.4,7.6,1.6,2.2,'hen').e(4.8,9.4,3,2.8,'hen').e(8.6,9.8,3.4,2,'hen')   # three tail feathers, a soft back
   s.leg(0,8,17,2,3,'sun').leg(1,12,17,2,3,'sun')
   s.keep|={(a,q) for a in(8,9,12,13) for q in(17,18,19)}
@@ -130,21 +126,6 @@ class Hand:
     for q,c in f.items(): s.o[q]='E' if c=='E' else INK if c=='K' else s.pal[c]; s.fill.add(q)
     for (a,b) in f: pass
     return s
-def shut(rows,one=False):   # asleep: the lower half of each eye becomes a lid, two pixels wide
-  R=[list(r) for r in rows.split()]
-  for j,r in enumerate(R):
-    K=[i for i,c in enumerate(r) if c=='K']
-    for i,c in enumerate(r):
-      if c=='E': r[i]=R[j-1][i]
-    for n,i in enumerate(K): r[i]='k'; r[i+(-1 if one or n==0 else 1)]='k'
-  return '\n'.join(''.join(r) for r in R)
-def lids(rows):   # closed eyes as small smiles: k.k over .k.
-  R=[list(r) for r in rows.split()]
-  P=[(i,j) for j,r in enumerate(R) for i,c in enumerate(r) if c=='E']
-  for i,j in P:
-    R[j][i]=R[j-1][i]; R[j+1][i]='k'
-    for a in(-1,1): R[j][i+a]='k'; 
-  return '\n'.join(map(''.join,R))
 W={'w':'fffdf7','c':'f6ead2','C':'d9c4a3','p':'f4a7b9','r':'e8506c','R':'d9483b','y':'ffd23f','k':'6e4632','n':INK}
 
 # ---------- puppy ----------
@@ -181,23 +162,6 @@ PU_TAIL='''.ww.
 .bb.'''
 def puppy(F):
   s=Hand(PU,'6b4430','8a5a36')
-  if F==3:
-    s.put(0,11,'.ww\nwwb\n.bb')
-    s.put(2,6,'''.....bbbbbbb....
-...bbbbbbbbbbb..
-..bbbbbbbbbbbbb.
-.bbbbbbbbbbbbbb.
-.bbbbbbbbbbbbbbb
-.bbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-sbbbbbbbbbbbbbbb
-.sssssssssssssss''')
-    s.put(3,13,'..bbb.\n.bbbbb\nbbbbbb\n.wwwww')
-    s.put(12,15,'wwww\nwwww','-').put(17,15,'wwww\nwwww','-')
-    s.put(9,4,lids(PU_HEAD).replace('rr','ww')).put(7,5,PU_EARL).put(21,5,PU_EARR)
-    return s.o
   a=0 if F==0 else 1 if F==1 else -1
   s.put(1,8,PU_TAIL)
   far='''sss
@@ -239,24 +203,6 @@ bbppwwwrwwwppbb
 ....ccccccc....'''
 def cat(F,pal=None,line='6b4430',inner='8a5a36'):
   s=Hand(pal or KI,line,inner)
-  if F==3:   # curled up behind its tail
-    s.put(1,6,'''......bbbbb.....
-....bbsbbsbbb...
-...bbbsbbsbbbb..
-..bbbbsbbsbbbbb.
-.bbbbbbbbbbbbbb.
-bsbbbbbbbbbbbbbb
-bbsbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbb...
-.sssssssssss....''')
-    s.put(9,4,lids(KI_HEAD))
-    s.put(2,15,'''.bbsbbsbbww
-bbbsbbsbbwww
-sbbsbbsbbww.''')
-    return s.o
   a=0 if F==0 else 1 if F==1 else -1
   s.put(1,5,'''.ww.
 wwb.
@@ -311,29 +257,6 @@ bbbKbwrrwbKbbb
 bpppwwwwwwpppb
 .bbbwwwwwwbbb.
 ..ssbwwwwbss..'''
-  if F==3:   # a loaf: sunk down on its paws, ears a little lower
-    HD='''....lllbbb....
-..llllbbbbbb..
-.lllbbbbbbbbb.
-.lbbbbbbbbbbb.
-bbbbbbbbbbbbbb
-bbbEbbbbbbEbbb
-bbbKbwrrwbKbbb
-bpppwwwwwwpppb
-.bbbwwwwwwbbb.
-..ssbwwwwbss..'''
-    s.put(0,13,'.ww\nwww\nwwc')
-    s.put(2,11,'''..bbbbbbbbbbbb..
-.bbbbbbbbbbbbbb.
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-.ssssssssssssss.''')
-    s.put(3,0,'..bb.\n.bbbb\n.bppb\nbbppb\nbppb.\nbppb.').put(12,0,'.bb..\nbbbb.\nbppb.\nbppbb\n.bppb\n.bppb')
-    s.put(3,5,lids(HD))
-    s.put(6,16,'.www\nwwww','cf9670').put(10,16,'www.\nwwww','cf9670')
-    return s.o
   h=F in(1,2)
   s.put(1,17-h,'.ww\nwww\nwwc\n.c.')
   s.put(4,14,'''..bbbbbbbb..
@@ -366,10 +289,9 @@ yyyooyyy
 ..mmmmm.'''
 def chick(F):
   s=Hand(CH,'8a5a36','f2a03a')
-  if F!=3:
-    if F!=1: s.put(4,10,'o')
-    if F!=2: s.put(7,10,'o')
-  s.put(1,1,shut(CH_BODY,True) if F==3 else CH_BODY)
+  if F!=1: s.put(4,10,'o')
+  if F!=2: s.put(7,10,'o')
+  s.put(1,1,CH_BODY)
   s.put(9,5,['oo','o.'],'-')
   return s.o
 
@@ -392,19 +314,6 @@ aalaaablabblbbbbss
 ....ssssssss......'''
 def hog(F):
   s=Hand(HO,'3b2a22','6b4430')
-  if F==3:   # as it stands, only the feet tucked in
-    s.put(1,0,HO_BACK)
-    s.put(11,6,lids('''...ffff...
-.ffffff...
-.ffffff...
-.fffEfff..
-ffffKfffff
-fppfffffff
-.gfffffff.
-..gffggg..'''))
-    s.put(21,10,'n\nn','-').put(11,5,'eee\neee\n.e.')
-    s.put(13,14,'ggg','-')
-    return s.o
   for i,x in enumerate((5,13)): s.put(x,15-(F==i+1),'ggg\nggg','-')
   s.put(1,0,HO_BACK)
   s.put(11,5,'''...ffff...
@@ -464,15 +373,6 @@ abblbbblbbbbs.
 ..ssssssss....'''
 def minihog(F):
   s=Hand(HO,'3b2a22','6b4430')
-  if F==3:
-    s.put(1,0,MH_BACK)
-    s.put(9,4,lids('''..fff...
-.fffff..
-.ffEff..
-fffKffff
-fppfffff
-.gfffgg.'''))
-    s.put(17,7,'n\nn','-').put(9,3,'ee\nee'); return s.o
   for i,x in enumerate((4,10)): s.put(x,11-(F==i+1),'gg\ngg','-')
   s.put(1,0,MH_BACK)
   s.put(9,4,'''..fff...
@@ -494,21 +394,6 @@ wwEwwwEww
 wwKwrwKww
 wppwwwppw
 .cwwwwwc.'''
-  if F==3:
-    s.put(0,10,'ww\nwc')
-    s.put(1,8,'''..wwwwwww..
-.wwwwwwwww.
-wwwwwwwwwww
-wwwwcwcwwww''')
-    s.put(3,0,'www\nwpw\nwpw\nwpw').put(7,0,'www\nwpw\nwpw\nwpw')
-    s.put(2,3,shut('''..wwwww..
-.wwwwwww.
-wwwwwwwww
-wwEwwwEww
-wwKwrwKww
-wppwwwppw
-.cwwwwwc.'''))
-    return s.o
   s.put(1,13-(F>0),'ww\nwc')
   s.put(2,10,'''..wwwww..
 .wwwwwww.
@@ -529,14 +414,14 @@ def grid(o,box):
 if __name__=='__main__':
   P={'E':'E','2a2430':'K'}; LET='abcdfghijklmnopqrstuvwxyzABCDFGHIJLMNOPQRSTUVWXYZ'; A={}
   for f in ALL:
-    fr=[o if isinstance(o,dict) else o.out() for o in (f(i) for i in range(1 if f in ONE else 5 if f is hen else 4))]; xs=[x for o in fr for x,y in o]; box=(min(xs),max(xs)); A[f.__name__]=[]
+    fr=[o if isinstance(o,dict) else o.out() for o in (f(i) for i in range(1 if f in ONE else 4 if f is hen else 3))]; xs=[x for o in fr for x,y in o]; box=(min(xs),max(xs)); A[f.__name__]=[]
     foot=max(y for x,y in fr[0])
     for i,o in enumerate(fr):
       if i<3: o[box[0],foot]=o.get((box[0],foot))   # both walking frames keep the ground line
       A[f.__name__].append([''.join('.' if c is None else P.setdefault(c,LET[len(P)-2]) for c in r) for r in grid(o,box)])
   root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
   with open(os.path.join(root,'src/game/10-pets-art.js'),'w') as h:
-    h.write('/* generated by tools/pet_sprites.py; do not edit by hand. Per animal: standing, two steps, asleep (the hen: also sitting). E = eye that blinks */\n')
+    h.write('/* generated by tools/pet_sprites.py; do not edit by hand. Per animal: standing, two steps (the hen: also sitting). E = eye that blinks */\n')
     h.write('const PET_PAL='+json.dumps({v:'#'+c for c,v in P.items() if c!='E'},separators=(',',':'))+';\nconst PET_ART={\n')
     h.write(',\n'.join('  %s:%s'%(ID.get(n,n),json.dumps(v,separators=(',',':'))) for n,v in A.items())+'\n};\n')
     B,F=nest(); wd=(min(x for x,y in {**B,**F}),max(x for x,y in {**B,**F})); hy=min(y for x,y in B)
