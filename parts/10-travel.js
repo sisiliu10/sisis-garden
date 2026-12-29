@@ -1,4 +1,4 @@
-/*ace3dae746*/
+/*5657a68ea9*/
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -10,6 +10,8 @@ let key=lastOutdoor;
 if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
 focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
 }
+
+function firstLook(){if(visiting||scene!=='garden')return;focusArea('garden');lastOutdoor='farm';try{localStorage.removeItem(travelKey());}catch(e){}}
 function focusArea(key){
 browseY=null;travelTouch=null;
 const [x,y]=outdoorStops[key];
@@ -48,7 +50,7 @@ if(scene==='garden')focusArea(key);
 
 function travelTick(){
 gkTick();scrollFlingTick();ownTick();comeAlongTick();
-if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
+if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!(scene==='house'&&hroom===4))travelTouch=null;return;}
 const area=outdoorArea(av.y);
 if(!visiting&&area!==lastOutdoor){
 lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
@@ -104,15 +106,13 @@ comePut(w);gGo(w[0],w[2]);av.run=true;}
 let scrollFling=null;
 const SCR_FRICTION=3.2,SCR_MAXV=5200;
 function inCafeScroll(){return scene==='house'&&hroom===5;}
-function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof inBooth==='undefined'||!inBooth);}
 function inForestScroll(){return scene==='house'&&hroom===4&&!wdSw;}
-function scrollWhere(){return inCafeScroll()?'cafe':inForestScroll()?'forest':inArcSwipe()?'arc':scene;}
-function scrollGetY(){if(inArcSwipe())return -(arCam||0);if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function scrollWhere(){return inCafeScroll()?'cafe':inForestScroll()?'forest':scene;}
+function scrollGetY(){if(inForestScroll())return wdCam?clamp(wdCam.y,...wdCamSpan()):0;return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){
 if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
 const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
 if(inForestScroll()){if(!wdCam)return false;const c=clamp(y,...wdCamSpan());wdCam.y=c;wdBrowse=true;camTap=false;return c===y;}
-if(inArcSwipe())return arScrollTo(y);
 if(scene!=='garden')return false;
 const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
@@ -130,6 +130,7 @@ window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
 alpTools.hidden=true;
 if(scene==='garden'&&flPutDown(e)){travelTouch=null;return;}
+if(bqM&&scene==='garden'){bqDown(e);return;}
 if(arr&&scene==='garden'&&!visiting){gkDown(e);return;}
 const flung=scrollStop();
 if(scene==='house'&&hfDragDown(e))return;
@@ -137,7 +138,7 @@ if(scene==='house'&&hroom===4){
 if(!e.isPrimary)return;
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,t0:performance.now(),steer:true,mv:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
-if((inCafeScroll()||inArcSwipe())&&e.isPrimary){
+if(inCafeScroll()&&e.isPrimary){
 travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
 try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
 if(scene!=='garden'||travelBusy()){
@@ -189,6 +190,7 @@ if(p.pick)return;
 if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
 if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
 if(p.gk!==undefined){gkTap(p.gk);return;}
+if(p.bq){bqTap(e.clientX/S-VX,e.clientY/S+camR-OY);return;}
 if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
 if(inCafeScroll())camTap=true;
 if(scene==='garden')tapInView();

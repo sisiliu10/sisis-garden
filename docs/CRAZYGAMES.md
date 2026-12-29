@@ -10,7 +10,7 @@ quit, let players pick the next update, rewarded and midgame ads).
   (a player signed in to CrazyGames keeps it on every device, a guest in that browser). CrazyGames forbids other
   logins, so email, Google and Apple sign-in are gone here.
 - You play alone: no Friends, chat, visitors, who-is-here, writing to the keeper, Café Moss (Ida needs the AI server
-  and an account), no own quiz topics. Everything else is there: garden, cottage, kitchen, treehouse, forest, arcade,
+  and an account), no own quiz topics. Everything else is there: garden, cottage, treehouse, forest, the games,
   island, fishing, shop, wardrobe, photo booth (camera only if the player allows it, nothing leaves the device).
 - The avatar starts with the player's CrazyGames name (or a garden name for guests), so one tap leads into the game.
 - Fonts are bundled (`fonts/`), no Google Fonts, no update check, no home-screen app.
@@ -48,7 +48,7 @@ Sisi's Garden is a cozy pixel-art garden where your projects grow into plants. A
 work on it, and watch it bloom from a tiny seed into a flower.
 
 Between the watering there is a lot to find: fish at the pond, collect coins for a treehouse, a hammock or a flamingo,
-dress up in the wardrobe, swing across the forest stream on a liana, pick berries, play the arcade hall and the quiz,
+dress up in the wardrobe, swing across the forest stream on a liana, pick berries, play the little games and the quiz,
 and sail to Idea Island for little thought experiments. Your garden is saved, so it is waiting for you tomorrow.
 
 **Controls:**

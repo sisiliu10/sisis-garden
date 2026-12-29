@@ -4,7 +4,7 @@
    level to its own board, and a few moments of the loop are achievements (`gcAch`). "Trophies" in the menu opens Apple's
    Game Center screen. The same ids must exist in App Store Connect (docs/APPSTORE.md); an unknown id is simply ignored.
    What was already sent is remembered on the device, so nothing is sent twice. */
-const GC_BOARDS={bee:'garden.lb.bee',rain:'garden.lb.rain',hive:'garden.lb.hive',crush:'garden.lb.crush',hang:'garden.lb.hang',quiz:'garden.lb.quiz',level:'garden.lb.level'};
+const GC_BOARDS={bee:'garden.lb.bee',rain:'garden.lb.rain',hive:'garden.lb.hive',crush:'garden.lb.crush',quiz:'garden.lb.quiz',level:'garden.lb.level'};
 const GC_ACH={harvest:'garden.ach.harvest',golden:'garden.ach.golden',fish:'garden.ach.fish',letter:'garden.ach.letter',heart:'garden.ach.heart',lv5:'garden.ach.lv5',lv10:'garden.ach.lv10',lv14:'garden.ach.lv14'};
 const gcPlug=()=>{try{return !SOLO&&window.Capacitor&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable('GameCenter')?window.Capacitor.Plugins.GameCenter:null;}catch(e){return null;}};
 let gcOn=false,gcTried=false,gcSent=null;

@@ -118,7 +118,7 @@ function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type
 function ltrRender(body){
   document.getElementById('mailT').textContent='To '+ltrTo.n;
   const v=document.createElement('div');v.className='mlv ltrw';
-  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):mbEnv({k:'f',f:'letter',by:myId},true,true));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v);return;}
+  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.d?ltrSketch(ltrSent.d):ltrSent.p?ltrPicCanvas(ltrSent.p):ltrSent.b?bqCv(ltrSent.b,mbQ):mbEnv({k:'f',f:'letter',by:myId},true,true));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v);return;}
   if(ltrTo.m==='p'){const full=ltrToday(ltrTo.id)>=LTR_DAY,f2=document.createElement('div');f2.className='ltrfoot';
     if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p);return;}
     v.classList.add('ltrd');const pad=ltrPad();v.append(pad,ltrSwatches());
@@ -165,7 +165,7 @@ function ltrLook(){
   if(SOLO||visiting||!myId||!window.__letter||scene!=='garden')return;
   const now=performance.now();if(ltrAt&&now-ltrAt<60000)return;ltrAt=now;
   window.__letter.list(myId).then(rows=>{if(visiting)return;const fr=(home&&home.fr)||[],out=[],hs=[];
-    rows.forEach(r=>{if(fr.includes(r.by)&&!isBlocked(r.by))r.l.forEach(e=>out.push({by:r.by,n:r.n,t:e.t||'',p:e.p||'',d:e.d||'',g:e.g||'',y:e.y||0,at:e.at}));if(fr.includes(r.by)&&!isBlocked(r.by))(r.h||[]).forEach(e=>hs.push({by:r.by,n:r.n,at:e.at}));});
+    rows.forEach(r=>{if(fr.includes(r.by)&&!isBlocked(r.by))r.l.forEach(e=>out.push({by:r.by,n:r.n,t:e.t||'',p:e.p||'',d:e.d||'',b:e.b||null,g:e.g||'',y:e.y||0,at:e.at}));if(fr.includes(r.by)&&!isBlocked(r.by))(r.h||[]).forEach(e=>hs.push({by:r.by,n:r.n,at:e.at}));});
     ltrAll=out;ltrHearts=hs;if(!mbAnim&&mailM.classList.contains('show')&&!ltrTo&&mailOpenI==null)renderMail();}).catch(()=>{});}
 window.__ltrWrite=(id,m)=>ltrWrite(id||'',m);window.__ltrSketch=()=>skStrokes&&skCode(skStrokes);
 window.__ltrDbg=()=>({all:ltrAll.map(e=>({by:e.by,t:e.t})),to:ltrTo&&ltrTo.id,sent:!!ltrSent});   /* the tests */

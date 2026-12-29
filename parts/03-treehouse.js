@@ -1,4 +1,4 @@
-/*9ea2219947*/
+/*15dddfd418*/
 
 
 
@@ -12,6 +12,7 @@ const TH_SHELF=[8,14,86,50];let thPlush=null,thWig=0;
 function thPlushes(){if(!visiting)return plushMine().c;const id=visiting.id;
 if(!thPlush||thPlush.id!==id){thPlush={id,c:{}};if(window.__plush)window.__plush.load(id).then(d=>{if(d&&thPlush&&thPlush.id===id)thPlush.c=plushClean(d).c;}).catch(()=>{});}
 return thPlush.c;}
+function thPlushN(){const c=thPlushes();return PLUSH.filter(p=>c[p.k]).length;}
 function treeBlocked(x,y){
 if(y>RH-3&&!(Math.abs(x-RW/2)<12))return true;
 if(x<8||x>RW-8||y<WALL+8)return true;
@@ -25,8 +26,8 @@ const TH_OBJ=[
 {x:RW/2,y:66,get label(){return skyState().night>.5?'Look at the stars':'Look out';},act:()=>thLook(),box:[84,4,128,50]},
 {x:162,y:66,get label(){return thFlies?'The fireflies are out':'Let the fireflies out';},act:()=>thRelease(),box:[150,10,172,38]},
 
-{x:47,y:32,shelf:true,get label(){const c=thPlushes();return 'Plushies '+PLUSH.filter(p=>c[p.k]).length+' of '+PLUSH.length;},sub:'Won at the claw machine',
-act:()=>{thWig=1.4;try{Sfx.bub(.4);}catch(e){}},box:TH_SHELF},
+{x:47,y:32,shelf:true,get label(){const n=thPlushN();return n===1?'1 plushie':n+' plushies';},
+act:()=>{thWig=1.4;try{Sfx.bub(.4);}catch(e){}},get box(){return thPlushN()?TH_SHELF:[0,0,-1,-1];}},
 ];
 function enterTree(){
 if(scene!=='house')enterHouse();
@@ -104,11 +105,12 @@ R(RW/2+12,RH-24,6,24,'#a06c48');R(RW/2+12,RH-24,1,24,'#c99b5c');R(RW/2+13,RH-14,
 }
 
 function drawPlushShelf(t){
+if(!thPlushN())return;
 const c=thPlushes(),P=(a,b,w,h,col)=>R(a,b,w,h,col);
 R(8,15,2,36,'#6e4632');R(84,15,2,36,'#6e4632');R(10,15,1,36,'#a06c48');
 [29,47].forEach(y=>{R(8,y,78,2,'#a06c48');R(8,y,78,1,'#c99b5c');R(8,y+2,78,1,'#6b4430');});
 PLUSH.forEach((p,i)=>{const x=20+(i%4)*18,y=(i<4?29:47)-1,hop=thWig>0?Math.round(Math.abs(Math.sin(t*14+i*1.3))*2*thWig):0,have=!!c[p.k];
-if(!have)X.globalAlpha=.28;plushDraw(P,p.k,x,y-hop,!have);X.globalAlpha=1;});
+if(have)plushDraw(P,p.k,x,y-hop);});
 }
 function drawMattress(){
 const [a,b,c,d]=TH_MAT;

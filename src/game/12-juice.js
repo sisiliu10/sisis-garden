@@ -141,7 +141,7 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
   return {set,power};})();
 function placeMood(){
   if(foRunning())return ['focus','none'];   // at the desk: only the focus music, no rain hiss
-  if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
+  if(gpPlaying())return ['arcade','none'];   // a game is open: chiptune
   // every room its own tune (Sisi, 6 Dec 2026); the living room plays the record you put on
   if(scene==='house'&&hroom===4)return ['forest','birds'];   // the forest: a kalimba, birds
   if(scene==='house'&&hroom===5)return [cfRec,'none'];   // Café Ida: chill coffee-house jazz, or the record you put on there

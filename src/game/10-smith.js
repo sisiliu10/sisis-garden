@@ -131,7 +131,7 @@ function smithTop(){const {x,y}=SM_AT,b=wdBag(),d=Math.hypot(av.x-x,av.y-y),plus
   if(d>62||b.fd>=SM_DAY)return;
   smBox(x-34,y-85,69,22,x);smThing('st',x-22,y-68,b.st?null:smPale(SM_PAL));plus(x-13,y-75);smThing('sn',x-1,y-71,b.sn?null:smPale(SM_PALS));R(x+9,y-76,5,1,SK);R(x+9,y-74,5,1,SK);smArt(SM_SPEAR,SM_PALP,x+17,y-82);}
 // solid: the building (or its site) and the anvil
-const smithIn=(x,y)=>{const b=WD_OBJ[WD_OBJ.length-1].box;return x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];};
+const smithIn=(x,y)=>{const b=WD_OBJ.find(o=>o.smith).box;return x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];};
 function smithBlocked(x,y){const q=SM_AT;if(x>q.x-28&&x<q.x+28&&y>q.y-(smBuilt()?26:18)&&y<q.y+3)return true;
   return smBuilt()&&(Math.abs(x-SM_ANV.x)<10&&y>SM_ANV.y-6&&y<SM_ANV.y+2||Math.abs(x-SM_RACK.x)<10&&y>SM_RACK.y-4&&y<SM_RACK.y+2);}
 // tests and screenshots

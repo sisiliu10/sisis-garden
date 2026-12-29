@@ -1,4 +1,4 @@
-/*123c3ac083*/
+/*7141fd7b48*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -8,6 +8,7 @@ hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P
 P(4,4,2,1,'#f4a7b9');P(3,5,1,2,'#f4a7b9');P(11,6,2,2,'#e8506c');P(9,9,2,2,'#e8506c');}],
 kiss:['Kiss',P=>pxGrid(P,['...rrrr.rrrr...','..rllrrrrllrr..','.rlrrrrrrrrrrr.','rrrdddmmmdddrrr','.rrrrrrmrrrrrr.','..rrlllllrrrr..','...rrrrrrrdd...','.....ddddd.....'],0,3,ACT_PAL)],
 duel:['Rock Paper Scissors',P=>{const s=me().look&&me().look.skin||'#f7d3b5';pxGrid(P,['.ss.....ss..','.sss...sss..','.sss...sss..','..sss.sss...','..sss.sss...','..sssssss...','.ssssssssss.','.sskkkkkksss','.sssssssskss','.ssskkkkkssd','..ssssssssd.','...sssssdd..','...wwwwww...','...bbbbbb...'],2,1,Object.assign({},ACT_PAL,{s,d:shade(s,-.16),k:shade(s,-.42)}));}],
+flowers:['Flowers',P=>BQ_STK(P)],
 push:['Push',P=>pxGrid(P,['.....rrrrrr...','...rrrrrrrrr..','..rrllrrrrrrr.','..rllrrrrrrrr.','..rrrrrrrrrrr.','.kkkrrrrrrrrr.','rrrrkrrrrrrrd.','rlrrrkrrrrrrd.','rrrrrkrrrrrdd.','.rrrrrrrrrrd..','..rrrrrrrrdd..','...wwwwwwww...','...bbbbbbbb...','...wwwwwwgg...'],0,1,ACT_PAL)],
 balloon:['Splash',P=>{P(5,3,6,8,'#7fb2e8');P(4,4,8,6,'#7fb2e8');P(6,11,4,1,'#7a90c2');P(7,12,2,2,'#7a90c2');P(6,4,2,2,'#cfd6da');P(10,6,1,4,'#7a90c2');
 P(1,11,1,2,'#7fb2e8');P(14,10,1,2,'#7fb2e8');}],
@@ -15,7 +16,7 @@ magic:['Magic',P=>magicSticker(P)],
 swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c99b5c');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#4b9bd6');P(15,8,1,3,'#4b9bd6');}],
 pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6ead2');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
 P(7,6,2,1,'#d9c4a3');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#e8506c');P(5,11,1,2,'#ffd23f');P(10,11,1,2,'#ffd23f');}]};
-['hug','kiss','push','balloon','magic','swing','pill','duel'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+['flowers','hug','kiss','push','balloon','magic','swing','pill','duel'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
 const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
 b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;if(k==='magic'){try{Sfx.click();}catch(x){}magicOpen(id,...actAt);return;}closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
 function snowFight(){return scene==='garden'&&gsty().id==='gswinter';}
@@ -39,14 +40,14 @@ function closeActMenu(){actMenu.classList.remove('show');}
 function actGrid(){const b=[...actMenu.querySelectorAll('.amc')].filter(b=>!b.hidden),d=b.find(x=>x.dataset.k==='duel'),n=b.length,cols=n<5?n:n===7||n===8||n>9?4:3,two=!!d&&(n+1)%cols===0,w=Math.min(76,Math.floor((innerWidth-28)/cols));
 b.forEach(x=>{x.style.width=(x===d&&two?2:1)*w+'px';});actMenu.style.boxSizing='border-box';actMenu.style.maxWidth='none';actMenu.style.width=Math.max(cols*w,200)+16+'px';}
 function openActMenu(p,cx,cy){magicShut();actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}
-actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):k==='magic'?!!magicBy(p.pt):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actGrid();actMenu.classList.add('show');
+actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='flowers'?!bqMine().length||!ltrCan(p.u)||!!p.sg:k==='pill'?!canPillion(p):k==='magic'?!!magicBy(p.pt):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actGrid();actMenu.classList.add('show');
 actPlace(cx,cy);}
 function actPlace(cx,cy){actAt=[cx,cy];const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
 let pendAct=null,actFromId=null;
 window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__hug=()=>actFx('hug',av.x,av.y,av.x+9,av.y,false,true,null);
-function fireAct(k,id){const q=peerById(id);if(!q)return;if(k==='duel'){duAsk(id);return;}if(k==='hug'||k==='kiss')hrtAdd(q.u,k);
+function fireAct(k,id,sent){const q=peerById(id);if(!q)return;if(k==='duel'){duAsk(id);return;}if(k==='flowers'&&!sent){bqSend(q.u).then(ok=>{if(ok)fireAct(k,id,true);});return;}if(k==='hug'||k==='kiss')hrtAdd(q.u,k);
 actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};if(k==='balloon')myAct.snow=snowFight();setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
 av.back=k==='balloon'||magicAct(k)?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
 function goAct(k,id){const p=peerById(id);if(!p)return;if(av.swim||av.jump||knock)return;
@@ -67,6 +68,7 @@ function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.ran
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
 const now=performance.now();
 if(magicAct(k)){chkThrow(magicAct(k),ax,ay,bx,by,toMe,toId);return;}
+if(k==='flowers'){heartBurst(bx,by,8);if(toMe){try{Sfx.yay(.5);buzz('win');}catch(e){}}return;}
 if(k==='hug'&&(fromMe||toMe))buzzBeat('heart');
 else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
 if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
@@ -148,7 +150,7 @@ if(!room)return;const ps=roomPeers();
 const mine=myPeer(),now=Date.now();
 for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
 const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
-if(!['hug','kiss','push','balloon','swing','fling'].includes(a.k)&&!magicAct(a.k))continue;
+if(!['hug','kiss','push','balloon','swing','fling','flowers'].includes(a.k)&&!magicAct(a.k))continue;
 const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
 const from=ghosts[p.peer];if(!from)continue;
 let bx,by,toMe=a.to===mine;

@@ -1,4 +1,4 @@
-/*ee7476960d*/
+/*8e4a13db30*/
 
 
 
@@ -93,11 +93,12 @@ step(0);
 
 
 
+const CF_JAR=[25,194];
 const CF_LOST=[['a guitar pick','Probably Leon\'s. Again.'],['a fishing fly','Otto says it isn\'t his. It is his.'],['a drawing of a frog','Signed "Pia + Gustav".'],
 ['one red mitten','The other one turned up last winter. In the flour.'],['a library card','Due back in 1987.'],['a rubber duck','Nobody knows. Ida keeps it anyway.'],['a tiny brass key','It fits nothing in the café. Yet.']];
 const CF_FINDS=[
 {k:'mouse',box:[22,148,40,166],x:30,y:154,say:()=>cfMouseOut()?'A mouse peeks out. Ida calls him Herr Krümel and pretends not to know.':'A tiny door in the root. Someone has put a crumb in front of it.'},
-{k:'lost',box:[CF_TA[0]-15,CF_TA[1]-28,CF_TA[0]-3,CF_TA[1]-13],x:CF_TA[0]-9,y:CF_TA[1]-24,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
+{k:'lost',box:[CF_JAR[0]-6,CF_JAR[1]-13,CF_JAR[0]+6,CF_JAR[1]+4],x:CF_JAR[0],y:CF_JAR[1]-10,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
 {k:'gerald',box:[CF_GER[0]-9,CF_GER[1]-29,CF_GER[0]+12,CF_GER[1]+1],x:CF_GER[0]+4,y:CF_GER[1]-26,say:()=>'This is Gerald. Ida talks to him every morning. He has grown '+(2+cfDayN()%5)+' new leaves this month.'},
 {k:'coin',box:[CF_TC[0]-7,CF_TC[1]+2,CF_TC[0]+7,CF_TC[1]+12],x:CF_TC[0],y:CF_TC[1]+2,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
 {k:'machine',box:[CF_MACH-1,92,CF_MACH+34,126],x:CF_MACH+18,y:96,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
@@ -117,19 +118,20 @@ cfThing={t,x:f.x,y:f.y,until:performance.now()+5200+t.length*30};try{Sfx.paper(.
 function drawCafeFinds(t,part){if(part==='coin'){if(cfCoinHere()&&Math.floor(t*1.2)%3===0){const cx=CF_TC[0]+9,cy=CF_TC[1]+4;R(cx,cy,2,2,'#ffd23f');R(cx+1,cy-1,1,1,'#f6ead2');}return;}
 if(cfMouseOut()){const x=30,y=161;R(x-1,y-4,4,3,'#9f9ca2');R(x-1,y-5,2,1,'#9f9ca2');R(x-1,y-5,1,1,'#f4a7b9');R(x,y-3,1,1,CF_INK);R(x+2,y-2,1,1,'#f4a7b9');R(x+3,y-2,2,1,'#cfd6da');}}
 
-function cfJar(){const x=CF_TA[0]-10,y=CF_TA[1]-17;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#eef3f2');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#cf7652');
+function cfJar(){const [x,y]=CF_JAR;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#eef3f2');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#cf7652');
 const c=['#f2d16b','#4f9e43','#8fd17c','#d9483b','#f4a7b9','#ffd23f','#c99b5c'][cfDayN()%CF_LOST.length];R(x-1,y-4,3,3,c);R(x-1,y-4,1,1,'#ffffff');}
 function cfFindsTop(t){
 if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=CF_MACH+14,y=88-Math.round(p*14);X.globalAlpha=.9*(1-p);
 [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(x+a,y+b,1,1,'#ffffff'));X.globalAlpha=1;}}
 function cafePointer(lx,ly){
-if(talOn()){talClose();return;}
+if(talOn()){talBeside();return;}
 if(shfTap(lx,ly))return;
 if(cafeFindAt(lx,ly))return;
 if(cfHeldK()){
 const st=townAt('cafe',lx,ly);if(st){townGive(st,cfHeld.k);cfHeld=null;cfIdaSay=null;return;}
 const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&lx>=q.x-8&&lx<=q.x+8&&ly>=(q.cs?q.y-40:q.y-30)&&ly<=q.y+2);
 if(p){cafeGiftTo(p);return;}}
+if(bqMine().length){const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&ltrCan(q.u)&&Math.abs(lx-q.x)<=8&&ly>=q.y-(q.cs?40:30)&&ly<=q.y+2);if(p){bqSend(p.u).then(ok=>{if(ok)cfSparkOn({box:[p.x-6,p.y-34,p.x+6,p.y-6]});});return;}}
 if(townTap('cafe',lx,ly))return;
 if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){{openCafeMenu();cfSeatAsked=true;}return;}cafeStand();}
 let hit=null,hd=1e9;for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){const d=Math.hypot(lx-(b[0]+b[2])/2,ly-(b[1]+b[3])/2)-(o.k==='ida'?6:0);if(d<hd){hd=d;hit=o;}}}
@@ -230,7 +232,7 @@ function idaRetState(){const P=idaRet.P;let len=0;for(let i=1;i<P.length;i++)len
 const d=(Date.now()/1000-idaRet.t0)*IDA_SP;if(d>=len)return null;const p=idaAlong(P,d),x=Math.round(p.x),y=Math.round(p.y);
 return {x,y,out:idaOutAt(x,y),walk:true,back:p.dy<-.5};}
 function idaState(){{const q=shfIda();if(q)return q;}
-if(!idaP.hidden||idaBusy){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null,sit:c.sit,away:c.away};idaRet=null;}return idaHold;}
+if(!idaP.hidden||idaBusy||tal&&tal.k==='ida'){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null,sit:c.sit,away:c.away};idaRet=null;}return idaHold;}
 if(idaHold){if(idaHold.out&&idaHold.sit===undefined&&!idaHold.away&&idaNow().a.act==='serve'){const {x,y}=idaHold;let k=0,bd=1e9;IDA_TRIPS.forEach((T,i)=>{const d=Math.hypot(T.to[0]-x,T.to[1]-y);if(d<bd){bd=d;k=i;}});
 idaRet={t0:Date.now()/1000,P:[[x,y],...IDA_TRIPS[k].via.slice().reverse(),...IDA_HEAD.slice().reverse()]};idaSkip=true;}idaHold=null;}
 if(idaRet){const r=idaRetState();if(r)return r;idaRet=null;}
@@ -510,13 +512,16 @@ else if(!hello)idaLine('ida',IDA_LOST,true);
 function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');
 idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.querySelector('#idaAbout').hidden=k!=='about';idaP.querySelector('#idaHowV').hidden=k!=='how';
 idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
+let idaOwnWords=false;
 async function openIda(pre){
 if(!(scene==='house'&&hroom===5))return;
 if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}
+if(!idaAwayNow()&&idaTalkNow()!=='none'&&bqIda())return;
 if(!idaAwayNow()&&idaTalkNow()!=='none'&&idaDishTake())return;
 
 {const tk=idaTalkNow();if(tk==='none'){idaNoteSay();return;}
 if(tk==='brief'){const L=idaNow().a.say||['Back in a moment, dear!'];cfIda(L[Math.floor(townNow()/37)%L.length],4500);return;}}
+if(!pre&&!idaOwnWords&&talStart('ida'))return;idaOwnWords=false;
 idaP.hidden=false;idaOpenAt=performance.now();document.body.classList.add('idaon');setPrompt(null);idaFit();
 if(pre&&!idaIn.value)idaIn.value=pre;
 if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}

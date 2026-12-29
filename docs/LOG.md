@@ -17,6 +17,56 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
 - Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
 
+## 28 Dec 2026: Doodle Guess raus (Sisi: "Doodle guess raus")
+- Die Staffelei steht nicht mehr im Garten, Doodle Guess ist aus der Spieleliste (jetzt 10 Spiele). Gespeicherte Bestwerte bleiben unberührt. Der Code liegt in git.
+
+## 28 Dec 2026: Hangman und Twofold raus (Sisi: "Remove hangman game", "Twofold game raus")
+- Das Gänseblümchen mit Gesicht steht nicht mehr im Garten, auf dem Cafétisch von Twofold steht jetzt ein Gänseblümchen in einer kleinen Vase. Beide sind aus der Spieleliste (jetzt 11 Spiele). Gespeicherte Bestwerte bleiben unberührt. Der Code liegt in git.
+
+## 28 Dec 2026, night: Leon's face
+- Sisi: "His face looks bad". The long hair hung like two boards beside a narrow face. New: round face, ears, short tousled hair, thicker brows, nose without orange; the small figure has the short hair too, so both match.
+
+## 28 Dec 2026: Jedes Spiel an seinem Platz, keine Arcade mehr (Sisi: "Ja, so bauen")
+- Die Arcade als Ort ist weg. Garten: Staffelei (Doodle Guess), Bienenstock (Bee Flight, Honey Maze), Gänseblümchen mit Gesicht (Hangman), Ei im Nest. Café: Quiz Show, Four in a Row und Twofold auf den Tischen. Wald: Regenbogen (Sun & Rain) und Kamera (Fotobox). Cottage: Herz über dem Computer (Office Crush).
+- Auf der Karte öffnet der Controller eine Liste mit allen 13 Spielen. Ein grünes Licht heißt: ein Freund spielt oder wartet.
+- Die vier Dinge im Garten suchen sich selbst einen freien Platz und lassen sich verschieben. Freunde finden sich jetzt auch aus verschiedenen Gärten zum Mitspielen.
+- Annahmen: Rain Catch und Duck Dive stehen auch in der Liste; ist im Garten kein Platz frei, fehlt das Ding dort und das Spiel geht über die Liste.
+
+## 28 Dec 2026, evening: clear way on in the café talks, Leon redrawn
+- Sisi with a screenshot: "Not very clear where to continue", "Leon looks weird here". Cause: your own green answer looked like the button and did nothing, the real way on was a tiny arrow. Now: "You: ..." as a small line, one button "Next" ("Bye!" at the end).
+- Leon: the guitar neck looked like a paw on his hair, so it is gone; shorter hair, cardigan over a cream shirt.
+
+## 28 Dec 2026: Claw Machine raus (Sisi: "Claw machine spiel raus")
+- Der Greifautomat steht nicht mehr in der Arcade. Gewonnene Plüschtiere bleiben gespeichert und stehen weiter auf dem Regal im Baumhaus; die blassen Umrisse der fehlenden sind weg, ohne Plüschtier gibt es kein Regal. Der Code bleibt (`CLAW_OFF`).
+
+## 28 Dec 2026: Schnellerer Anfang (Sisi: "Live")
+- Sisis "ja" zum schnelleren Anfang. Level 2 kommt jetzt bei 30 Punkten (vorher 120, also rund 15 statt 60 Radieschen), Level 3 bei 150 (360), Level 4 bei 500 (800), Level 5 bei 1200 (1500). Ab Level 6 bleibt alles gleich, niemand verliert ein Level.
+- Wer neu ist, sieht zuerst Haus, Brunnen und Mochi. Ein Tipp auf den Hinweis führt den Weg hinunter zum Beet. Vorher hätte derselbe Tipp von oben aus gesät, ohne dass man es sieht.
+- Offen: ein sichtbarer Wunsch am Tag am Gartentor (dritter Punkt des Vorschlags).
+
+## 28 Dec 2026: Blumensträuße (Sisi: "Live")
+- Sisi: "What if everything is full already?", zum Vorschlag "Ja, bauen". Kleine Blumen pflücken, zum Strauß binden, verschenken; ihr Platz auf der Wiese ist danach frei.
+- Tulpe unten, dritter Reiter "Bouquet": 3 bis 6 reife kleine Blumen antippen, "Tie". Der Strauß liegt in der Hand (Freunde sehen ihn) und geht an Freunde, Ida, die vier Bewohner oder in die neue Vase im Zimmer. Ein normaler Tipp pflückt nie etwas.
+- Die Frage "Still working on ...?" ist raus (sie gehörte zu den alten Projekten).
+- Annahmen: 10 Münzen pro Strauß von Ida und Bewohnern, je einmal am Tag; an Freunde zählt er zu den drei Briefen am Tag; ein Strauß auf einmal; große Pflanzen bleiben stehen.
+
+## 28 Dec 2026, afternoon: Marta, Pia, Leon and Ida have their own stories too
+- Sisi's pick "Live, dann die anderen": after Otto the other four talk with answers A, B, C as well. Five chapters each plus six everyday talks from the garden, four big portraits with eight faces (`10-tales.js`, `10-talk.js`).
+- Stories: Marta gets strict little notes about her buns, Pia's frog finds a crown, a robin finishes Leon's song, Ida doesn't know who Puck was.
+- Ida: a tap starts her story, "Say it in your own words" goes to her typed talk as before (which also comes by itself once she has told everything for today). The bubble stands over her too.
+- Assumptions: up to three talks a day with each of the five; Pia never gossips about herself; portal build has no own-words button.
+- Sisi, 17:20: "Ja aber überlege ob ästhetisch", so before going live: portraits redrawn (chest and shoulders instead of cut-off heads, bigger eyes with colour, no specks), the café goes darker behind whoever speaks, A B C in the readable small font.
+- Next: more chapters before the five days are over, or talks written by the AI (a new kind in `functions/agents`, Sisi deploys).
+
+## 28 Dec 2026: Mit Passwort anmelden (live)
+- Sisi: "Man sollte sich auch mit Passwort anmelden können". Unter dem Knopf steht "Use a password": Email und Passwort. Code und Apple bleiben.
+- Noch keins oder vergessen: "No password? Get a code", nach dem Code wählt man ein Passwort und ist im Garten. Wer schon drin ist: Help, "Password".
+- Annahmen: mindestens 8 Zeichen; neue Spieler brauchen weiter einmal einen Code, so ist die Adresse sicher ihre. Privacy-Seite angepasst.
+
+## 28 Dec 2026: Kleine Samen lassen sich leicht verschieben (live, Sisi: "Ok")
+- Sisi mit Bild von drei frischen Keimlingen: "Nicht so einfach diese kleinen Samen zu verschieben grade". Ein Keimling ist auf dem Handy nur ein paar Pixel groß und verschwindet unter dem Finger.
+- Der Finger muss nur noch in die Nähe (`floraGrab`, das Nächste zählt), beim Halten wird der Keimling zur ausgewachsenen Blume und schwebt über dem Finger. Halten dauert etwas kürzer (0,45 s), ein leichtes Wackeln bricht es nicht mehr ab, am Bildrand wandert die Ansicht mit.
+
 ## 28 Dec 2026: Das Freundebuch ist ein richtiges Album (Sisi: "Ja, alles")
 - Sisi: "how could you make it look nicer and like go there more often", "how could I make invite friends more appealing". Sie hat die Entwürfe gesehen und alles gewählt.
 - Freunde sind Fotos an dem Ort, an dem sie gerade sind. Jeder hat eine Seite mit Lieblingsblume, Tier und "You are", dazu "Together" mit ersten Malen, Briefen und Bildern. Jeden Tag eine Frage zum Antippen; die Antworten der Freunde öffnen sich erst nach der eigenen.

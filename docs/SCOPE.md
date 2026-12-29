@@ -19,10 +19,10 @@ and the residents, relationships, shape garden and house; friends in every step)
 the old core; it stays in the game until Sisi decides what plants mean now.
 
 ## Around the core (exists, keep simple; only fixes, no new features)
-- Cottage: bookshelf, arcade, wardrobe, friend book, focus desk (timer; a session on a project waters it).
+- Cottage: bookshelf, wardrobe, friend book, focus desk (timer; a session on a project waters it).
 - Idea Island with small islands: Thought Experiments, Economics.
 - Group gardens (only via invite link right now).
-- Kitchen, treehouse, arcade with photo booth, potions.
+- Kitchen, treehouse, games in garden, café, forest and cottage, photo booth, potions.
 - Which of these stay in front, move behind the map or go: Sisi decides from the "Places" counts on admin.html
   (counted since 10 Dec 2026; give it about two weeks).
 

@@ -1,4 +1,4 @@
-/*824b6074a2*/
+/*f993a5d9c6*/
 
 
 
@@ -274,13 +274,5 @@ const gr=X.createLinearGradient(0,y-11,0,y);gr.addColorStop(0,'#f2d16b');gr.addC
 ARC.crush={n:'Office Crush',s:'Kiss when nobody looks'};
 ARC_GAMES.crush=CRUSH;
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Sneak a kiss',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
-
-GART.crush=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
-r(0,0,48,30,'#eef3f2');r(0,0,48,4,'#1d1a22');r(2,1,6,2,'#6fa6e3');r(36,1,10,2,'#ffd23f');
-r(36,6,9,9,'#2a2430');r(37,7,7,7,'#fffdf7');r(40,8,1,3,'#2a2430');r(40,10,3,1,'#e8506c');
-r(0,19,48,11,'#cfd6da');r(6,20,36,3,'#c69f72');r(7,23,34,7,'#a06c48');
-r(13,10,9,8,'#2a2430');r(14,9,7,4,'#1d1a22');r(14,13,7,5,'#f7d3b5');r(16,15,2,1,'#2a2430');r(19,16,1,1,'#f4a7b9');
-r(22,10,9,8,'#2a2430');r(23,9,7,4,'#6b4430');r(23,13,7,5,'#cf9670');r(26,15,2,1,'#2a2430');r(24,16,1,1,'#f4a7b9');
-[[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>r(20+a,4+b,1,1,'#e8506c'));};
 
 window.__crush=o=>{if(o&&arcState==='play')for(const k in o)k==='boss'?Object.assign(CRUSH.boss,o.boss):CRUSH[k]=o[k];return {open:arcK==='crush',st:arcState,score:arcScore,lives:CRUSH.lives,day:CRUSH.day,love:CRUSH.love,rush:CRUSH.rush,lean:CRUSH.lean,dark:CRUSH.dark,hit:CRUSH.hit,boss:CRUSH.boss&&CRUSH.boss.st,say:crSayEl.textContent};};

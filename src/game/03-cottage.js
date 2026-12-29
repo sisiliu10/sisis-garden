@@ -23,13 +23,11 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
   RX=Math.floor((W-RW)/2);
   if(scene==='house'&&hroom===0){rmOrigin();return;}   // your room (03-room.js)
-  if(scene==='house'&&hroom===2){arOrigin();return;}   // the arcade: taller than the screen, the view follows you or your swipe
   RY=Math.max(top,Math.floor(top+(avail-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
   if(hroom===1)return kitchenBlocked(x,y);
-  if(hroom===2)return arcadeBlocked(x,y);
   if(hroom===3)return treeBlocked(x,y);
   if(hroom===4)return forestBlocked(x,y);
   if(hroom===5)return cafeBlocked(x,y);
@@ -58,9 +56,16 @@ function goToDoor(){
     return;
   }
   if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
+// (café and treehouse) walk there; when something stands in the way, go round it with one stop in between
+function roomGo(blocked,stops,tx,ty,cb){
+  if(jumpWay(tx,ty,cb))return;
+  const clear=(ax,ay,bx,by)=>{for(let i=1;i<=24;i++){const k=i/24;if(blocked(ax+(bx-ax)*k,ay+(by-ay)*k))return false;}return true;};
+  if(!clear(av.x,av.y,tx,ty))for(const [wx,wy] of [[av.x,stops[0][1]],...stops])
+    if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
+  av.target={x:tx,y:ty,onArrive:cb};
+}
 function housePointer(lx,ly){
   if(hroom===1){kitchenPointer(lx,ly);return;}
-  if(hroom===2){arcadePointer(lx,ly);return;}
   if(hroom===3){treePointer(lx,ly);return;}
   if(hroom===4){forestPointer(lx,ly);return;}
   if(hroom===5){cafePointer(lx,ly);return;}
@@ -69,7 +74,6 @@ function housePointer(lx,ly){
 }
 function houseUpdate(dt,t){
   if(hroom===1){kitchenUpdate(dt,t);return;}
-  if(hroom===2){arcadeUpdate(dt,t);return;}
   if(hroom===3){treeUpdate(dt,t);return;}
   if(hroom===4){forestUpdate(dt,t);return;}
   if(hroom===5){cafeUpdate(dt,t);return;}
@@ -111,8 +115,6 @@ function goScene(k){if(k==='island'&&ISLE_OFF)return;if(voy){voy=null;document.b
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}
   if(k==='cafe'){if(!started||scene==='house'&&hroom===5)return;   // Café Ida, from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterCafe();return;}
-  if(k==='arcade'){if(!started||scene==='house'&&hroom===2)return;   // the arcade hall: a room of the cottage machinery, reached from the map
-    if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterArcade();return;}
   if(k===scene||!started)return;
   if(scene==='group'){exitGrp();if(k==='garden')return;}
   if(scene==='thought'){exitGxAll();if(k==='island')return;}
@@ -150,7 +152,6 @@ function shelfBooks(){const B=visiting?visBooks:books,L=B&&B.list?B.list:[],col=
   return shMemo={B,n:L.length,s:B&&B.saved,now:now?col(now):null,all:L.filter(b=>b!==now&&b.sh!=='to-read').concat(L.filter(b=>b.sh==='to-read')).slice(0,70).map(col)};}
 function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
-  if(hroom===2){renderArcade(t);return;}
   if(hroom===3){renderTree(t);return;}
   if(hroom===4){renderForest(t);return;}
   if(hroom===5){renderCafe(t);return;}

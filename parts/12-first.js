@@ -1,4 +1,4 @@
-/*85c7538a8a*/
+/*91f6cdbefd*/
 
 
 
@@ -23,7 +23,10 @@ frTip.querySelector('.frx').onclick=e=>{e.stopPropagation();frSet(FR_DONE);};
 
 
 let frGo=null;
-frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;vegTap(x,y);};
+frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;
+if(av.y>600){vegTap(x,y);return;}
+
+const i=vgPlotAt(x,y);browseY=null;gGo(x,i>=0?VBEDS[vgBedOf(i)].y1+11:y+14,()=>{av.back=true;});};
 
 function frFloor(){let f=innerHeight;for(const el of [mapBtn,flBtn,chatBtn,document.getElementById('chatbar'),document.getElementById('bHome'),document.getElementById('bShop')]){
 if(!el)continue;const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&r.top>innerHeight*.5)f=Math.min(f,r.top);}
@@ -78,7 +81,7 @@ if(ri>=0){frSet(3);return;}
 if(scene!=='garden'){frHide();return;}
 const e=frSowPlot();if(e<0){frSet(3);return;}
 
-const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. Sow a radish there: the first seeds are free.'});return;}
+const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. The first seeds are free.'});return;}
 if(s===3||s===4){
 if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}
 const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}

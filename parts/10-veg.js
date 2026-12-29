@@ -1,4 +1,4 @@
-/*5441273c91*/
+/*2699c62ad5*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -920,7 +920,7 @@ buzz(luck?'win':vgRun>=2?'double':'tap');vgGain(Math.max(2,v.seed)*(luck==='big'
 let vgLast=null;
 
 
-const VG_LV=[0,120,360,800,1500,2600,4000,6000,8800,12400,16800,21800,27400,33800];
+const VG_LV=[0,30,150,500,1200,2600,4000,6000,8800,12400,16800,21800,27400,33800];
 const vgXP=()=>vgHere().x||0;
 function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
 function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}

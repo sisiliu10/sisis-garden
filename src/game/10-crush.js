@@ -270,17 +270,9 @@ function crGoldWord(s,x,y){const X=arcX;X.font='16px Silkscreen, monospace';X.te
   X.fillStyle='#7a1414';for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1],[2,2]])X.fillText(s,x+a,y+b);
   const gr=X.createLinearGradient(0,y-11,0,y);gr.addColorStop(0,'#fff0a6');gr.addColorStop(.5,'#ffd034');gr.addColorStop(1,'#e08a14');X.fillStyle=gr;X.fillText(s,x,y);}
 
-/* ---------- into the arcade ---------- */
+/* ---------- into the list of games ---------- */
 ARC.crush={n:'Office Crush',s:'Kiss when nobody looks'};
 ARC_GAMES.crush=CRUSH;
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Sneak a kiss',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
-// the card in the arcade menu: mint office wall, the desk, two heads leaning in, a heart
-GART.crush=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
-  r(0,0,48,30,'#d6e6dc');r(0,0,48,4,'#000000');r(2,1,6,2,'#6f9dff');r(36,1,10,2,'#ffd034');
-  r(36,6,9,9,'#2a2430');r(37,7,7,7,'#fffdf7');r(40,8,1,3,'#2a2430');r(40,10,3,1,'#e8506c');
-  r(0,19,48,11,'#b9c1d9');r(6,20,36,3,'#c79a6a');r(7,23,34,7,'#a8784a');
-  r(13,10,9,8,'#2a2430');r(14,9,7,4,'#1d1a22');r(14,13,7,5,'#f7d3b5');r(16,15,2,1,'#2a2430');r(19,16,1,1,'#f4a7b9');
-  r(22,10,9,8,'#2a2430');r(23,9,7,4,'#6b4430');r(23,13,7,5,'#cf9670');r(26,15,2,1,'#2a2430');r(24,16,1,1,'#f4a7b9');
-  [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>r(20+a,4+b,1,1,'#e8506c'));};
 /* for the tests: what is going on, and a hand on the week */
 window.__crush=o=>{if(o&&arcState==='play')for(const k in o)k==='boss'?Object.assign(CRUSH.boss,o.boss):CRUSH[k]=o[k];return {open:arcK==='crush',st:arcState,score:arcScore,lives:CRUSH.lives,day:CRUSH.day,love:CRUSH.love,rush:CRUSH.rush,lean:CRUSH.lean,dark:CRUSH.dark,hit:CRUSH.hit,boss:CRUSH.boss&&CRUSH.boss.st,say:crSayEl.textContent};};

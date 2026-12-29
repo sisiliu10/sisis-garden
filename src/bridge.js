@@ -280,7 +280,7 @@
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
   const pingFns = [], docFns = [], invFns = [];
-  const INV_PLACE = /^(arc(:bee)?|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: the arcade (or straight to Bee Flight there), the island, a garden (its café or forest, or a date in its café)
+  const INV_PLACE = /^(arc:bee|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: a round of Bee Flight, the island, a garden (its café or forest, or a date in its café)
   let docTimer = null, away = document.hidden;   // away: the game isn't on the screen, so nobody sees me as online
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -321,7 +321,7 @@
     const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: now })];
     for (const u in best) { const { k, m, full } = best[u]; let p;
       if (full) { const lv = live[k]; p = lv && lv.at > (m.at || 0) ? Object.assign({}, m.p || {}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {}); }
-      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null }; // elsewhere in the game: only where they are
+      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null, w: m.w || null, co: m.co || null, bf: m.bf || null }; // elsewhere in the game: only where they are
       out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: now })); }
     for (const k in live) if (!rs[k] && now - live[k].at > 10000) delete live[k];
     snap = Object.freeze(out);
@@ -329,13 +329,13 @@
   function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
 
   // ---- lobby: who is online, and where ----
-  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart() }; }
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null, w: lobbyPart(), co: mine.co && mine.co.ph === 'wait' ? mine.co : null, bf: mine.bf || null };   /* co, bf: I wait for somebody to play Sun & Rain or Bee Flight with */ }
   // which part of a garden I am in (café, forest, cottage), so a friend elsewhere sees where I am (12-where.js, 25 Dec 2026)
   function lobbyPart() { return mine.s !== 'h' || !/^g-/.test(mine.g || '') ? null : mine.hr === 5 ? 'c' : mine.hr === 4 ? 'f' : 'h'; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk || away) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]);   /* the score itself only when the round is over */
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.w, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0], m.co, m.bf]);   /* the score itself only when the round is over */
     if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
@@ -819,13 +819,15 @@
      public so visitors see your plants ---------- */
   const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star', 'bell', 'fern', 'glow',
     'daisy', 'clover', 'dandy', 'crocus', 'lily', 'mushy', 'poppy', 'tulips', 'daff', 'forget', 'bluelily', 'succ', 'minirose', 'cactus'];
+  const BQ_KINDS = ['daisy', 'dandy', 'lily', 'poppy', 'tulips', 'daff', 'forget', 'bluelily', 'minirose', 'bell'];
+  const bqDoc = a => Array.isArray(a) && a.length >= 3 && a.length <= 6 && a.every(k => BQ_KINDS.includes(k)) ? a.slice() : null;
   const floraDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 150)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(1010, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
     const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
     const s = {}; ['bell', 'fern', 'glow'].forEach(k => { const c = n(o.s && o.s[k], 99); if (c) s[k] = c; });   // wild plants from the forest, not sown yet; d: until when the duckling stays
-    return { p, v: n(o.v, 1e9), g, s, d: n(o.d, 4e12) };
+    return Object.assign({ p, v: n(o.v, 1e9), g, s, d: n(o.d, 4e12) }, bqDoc(o.bq) && { bq: bqDoc(o.bq) }, bqDoc(o.vs) && { vs: bqDoc(o.vs) });   // the bouquet you carry, the one in the vase (10-bouquet.js)
   };
   window.__flora = {
     async load(id) {
@@ -887,23 +889,6 @@
     },
   };
 
-  /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
-  const tfDoc = o => {
-    o = o && typeof o === 'object' ? o : {};
-    const day = v => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : ''), int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0);
-    return { d: day(o.d), t: int(o.t, 86400), h: int(o.h, 99), s: int(o.s, 9999), b: int(o.b, 9999), n: int(o.n, 99999) };
-  };
-  window.__twofold = {
-    async load(id) {
-      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
-      try { const d = await getDoc('gardens/' + who + '/x/twofold'); return d.exists ? tfDoc(d.data()) : null; } catch (e) { return null; }
-    },
-    async save(o) {
-      if (!uid || !o) return false; const c = tfDoc(o); if (!c.d) return false;
-      try { await setDoc('gardens/' + uid + '/x/twofold', c); return true; } catch (e) { return false; }
-    },
-  };
-
   /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
   // the letters from friends you opened, on any device (26 Dec 2026): ids end in a 13-digit time, the newest 120 stay
   const zooRd = l => [...new Set((Array.isArray(l) ? l : []).filter(i => typeof i === 'string' && /^f[glwh][\w-]{1,64}\d{13}$/.test(i)))].sort((p, q) => q.slice(-13) - p.slice(-13)).slice(0, 120);
@@ -950,7 +935,8 @@
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
       const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
-      return o; }).filter(e => (e.t || e.p || e.d || e.g) && e.at) }; };
+      const b = bqDoc(e && e.b); if (b) { o.b = b; o.t = ''; }   // flowers
+      return o; }).filter(e => (e.t || e.p || e.d || e.g || e.b) && e.at) }; };
   window.__letter = {
     async list(host) {
       if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
@@ -1302,9 +1288,25 @@
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
+    box.appendChild(passButton(info));
     box.appendChild(deleteButton());
     if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }   // only Sisi: her admin page
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+  }
+
+  // your own password (Sisi, 28 Dec 2026): opens one field under your address; a new one simply replaces the old one
+  function passButton(info) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Password';
+    const f = document.createElement('form'); f.className = 'pwset'; f.hidden = true;
+    const u = document.createElement('input'); u.type = 'email'; u.autocomplete = 'username'; u.value = sbUserEmail; u.hidden = true;   // so the phone's password list knows whose it is
+    const i = document.createElement('input'); i.type = 'password'; i.className = 'inp'; i.autocomplete = 'new-password'; i.maxLength = 72; i.required = true; i.placeholder = 'New password'; i.setAttribute('aria-label', 'New password');
+    const s = document.createElement('button'); s.type = 'submit'; s.className = 'btn dark'; s.textContent = 'Save';
+    const m = document.createElement('div'); m.className = 'pwsay'; m.setAttribute('aria-live', 'polite');
+    f.append(u, i, s, m); info.appendChild(f);
+    b.onclick = () => { f.hidden = !f.hidden; i.value = ''; m.textContent = 'At least 8 characters.'; if (!f.hidden) i.focus(); };
+    f.onsubmit = async e => { e.preventDefault(); if (s.disabled) return; s.disabled = true; m.textContent = 'Saving\u2026'; const bad = await pwSave(i.value); s.disabled = false;
+      m.textContent = bad ? bad.join(' ') : 'Password saved.'; if (bad) { try { window.__uiErr && window.__uiErr(); } catch (e) {} } else { i.value = ''; i.blur(); } };
+    return b;
   }
 
   // Delete account (Sisi, 17 Dec 2026; the App Store asks for it, guideline 5.1.1(v)): two taps, then the server
@@ -1368,13 +1370,62 @@
     e.preventDefault();
     const email = gEmail.value.trim(); if (!email) return;
     try { clearTimeout(alpT); alpHop(2); } catch (e) {}   // the alpaca is happy someone is coming
-    await codeFlow(email);
+    if (gMode === 'pw') await pwIn(email); else if (gMode === 'new') await pwNew(); else await codeFlow(email);
   });
+  /* ---------- a password as another way in (Sisi, 28 Dec 2026: "auch mit Passwort"). The same card in three shapes (gMode):
+     '' = email and a code, 'pw' = email and password, 'new' = choose one. Nobody signs up with a password alone: no
+     password yet, or forgotten, is the same step: a code by email, then you choose one (pwWant). In the garden: Help, "Password". ---------- */
+  const gPw = $('gPw'), gPwL = $('gPwL'); let gMode = '', pwWant = false, pwSess = null;
+  function gModeSet(m) {
+    gMode = m; gPw.hidden = !m; gPw.required = !!m; gPw.value = ''; gEmail.hidden = m === 'new';
+    gPw.autocomplete = m === 'new' ? 'new-password' : 'current-password'; gPw.placeholder = m === 'new' ? 'New password' : 'Password'; gPw.setAttribute('aria-label', gPw.placeholder);
+    gBtn.textContent = m === 'new' ? 'Save password' : m ? 'Enter the garden' : 'Email me a code';
+    gPwL.textContent = m === 'new' ? 'Not now' : m ? 'No password? Get a code' : 'Use a password';
+  }
+  const gOops = (...l) => { gSay(...l); try { window.__uiErr && window.__uiErr(); } catch (e) {} };
+  gPwL.addEventListener('click', async e => {
+    e.preventDefault(); if (gBtn.disabled) return;
+    if (gMode === 'new') { pwDone(); return; }
+    if (!gMode) { pwWant = false; gModeSet('pw'); gSay('Welcome back!', 'Email and password.'); (gEmail.value.trim() ? gPw : gEmail).focus(); return; }
+    pwWant = true; gModeSet(''); const email = gEmail.value.trim();
+    if (email && gEmail.checkValidity()) await codeFlow(email); else { gSay('Enter your email.', 'I\u2019ll send you a code.'); gEmail.focus(); }
+  });
+  async function pwIn(email) {
+    gBusy(true); gSay('Checking\u2026');
+    let r; try { r = await sb.auth.signInWithPassword({ email, password: gPw.value }); } catch (e) { r = { error: e }; }
+    gBusy(false); const er = r.error;
+    if (er) {
+      if (er.status === 429 || /rate|too many/i.test(er.message || '')) gOops('Too many tries.', 'Wait a minute.');
+      else if (er.status === 400 || er.code === 'invalid_credentials') { gPw.value = ''; gOops('That didn\u2019t match.', 'Try again or get a code.'); }
+      else { console.warn('[garden] password', er.code || er.message); gOops('That didn\u2019t work.', 'Try again in a minute.'); }
+      return;
+    }
+    clearPending(); if (r.data && r.data.session) { sbUserEmail = r.data.session.user.email || ''; launch(r.data.session); }
+  }
+  // saves a password for the signed-in player: '' when done, else what to say
+  async function pwSave(pw) {
+    if (pw.length < 8) return ['Too short.', 'At least 8 characters.'];
+    let er; try { er = (await sb.auth.updateUser({ password: pw })).error; } catch (e) { er = e; }
+    if (!er || er.code === 'same_password') return '';
+    console.warn('[garden] set password', er.code || er.message);
+    if (er.code === 'weak_password') return ['Too easy to guess.', 'Try a longer one.'];
+    if (er.code === 'reauthentication_needed' || er.code === 'session_expired') return ['Sign out first.', 'Then come in with a code.'];
+    return ['That didn\u2019t work.', 'Try again in a minute.'];
+  }
+  function pwAsk(session) {
+    pwSess = session; gate.hidden = false; gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); $('gAlt').hidden = true; $('gCount').hidden = true;
+    gForm.hidden = false; gEmail.value = codeEmail; gModeSet('new'); gSay('Choose a password.', 'At least 8 characters.'); setTimeout(() => { try { gPw.focus(); } catch (e) {} }, 50);
+  }
+  function pwDone() { const s = pwSess; pwSess = null; pwWant = false; if (s) launch(s); }
+  async function pwNew() {
+    gBusy(true); gSay('Saving\u2026'); const bad = await pwSave(gPw.value); gBusy(false);
+    if (bad) gOops(...bad); else pwDone();
+  }
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
   const PEND = 'garden-pending';
-  function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now() })); } catch (e) {} }
-  function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.t < 3600000 ? p.email : ''; } catch (e) { return ''; } }
+  function setPending(email) { try { localStorage.setItem(PEND, JSON.stringify({ email, t: Date.now(), pw: pwWant ? 1 : 0 })); } catch (e) {} }
+  function getPending() { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); if (!p || !p.email || Date.now() - p.t >= 3600000) return ''; pwWant = !!p.pw; return p.email; } catch (e) { return ''; } }
   function clearPending() { try { localStorage.removeItem(PEND); } catch (e) {} }
   let codeEmail = '';
   const gResend = $('gResend'); let resendT = 0;
@@ -1415,7 +1466,7 @@
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
-  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
+  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); pwWant = false; gModeSet(''); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
   // the login code's length: Supabase, Authentication, Email, "Email OTP Length" (Sisi, 13 Dec 2026: 6, the shortest
   // Supabase allows). Change both together: the boxes, the input's limit, the auto-send and the check below follow it
   const CODE_LEN = 6;
@@ -1507,7 +1558,7 @@
     gTokBtn.disabled = false;
     if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gSay(...(/rate|too many/i.test(error.message || '') || error.status === 429 ? ['Too many tries.', 'Wait a minute.'] : ['That code didn\u2019t work.', 'Check it or resend.'])); return; }
     clearPending();
-    if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
+    if (data && data.session) { sbUserEmail = data.session.user.email || ''; if (pwWant) pwAsk(data.session); else launch(data.session); }
   });
   /* ---------- Google / Apple sign-in ----------
      In a normal browser tab this is a plain redirect. An iPhone home-screen app is different: the sign-in page opens in
@@ -1583,7 +1634,7 @@
   const forApp = session => !!handoffIn && !!session && !ownTicket;
   if (ownTicket) { dropTicket(); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-  sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; launch(session); } });
+  sb.auth.onAuthStateChange((ev, session) => { if (forApp(session)) { handOver(session); return; } if (session) { sbUserEmail = session.user.email || ''; if (!pwWant) launch(session); } });   // pwWant: first the new password, then the garden
   /* the link in the login email (Sisi, 27 Dec 2026: in the app it opened the browser): the Supabase template points at
      this site with ?token_hash=...&type=email|signup; the iOS app opens such links itself (Universal Link,
      .well-known/apple-app-site-association), and the page signs in here without a code */

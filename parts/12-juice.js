@@ -1,4 +1,4 @@
-/*e19f48c21c*/
+/*088aa0e148*/
 
 
 
@@ -141,7 +141,7 @@ function power(v){if(v===on)return;on=v;if(!ctx&&!init())return;out.gain.setTarg
 return {set,power};})();
 function placeMood(){
 if(foRunning())return ['focus','none'];
-if(scene==='house'&&hroom===2)return ['arcade','none'];
+if(gpPlaying())return ['arcade','none'];
 
 if(scene==='house'&&hroom===4)return ['forest','birds'];
 if(scene==='house'&&hroom===5)return [cfRec,'none'];

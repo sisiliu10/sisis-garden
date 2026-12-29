@@ -1,4 +1,4 @@
-/*cd4c2b0cad*/
+/*0ab5bcc3dd*/
 
 
 
@@ -33,7 +33,7 @@ if(home&&home.projects&&home.projects.length)fnStep('plant');
 if(home&&home.projects&&home.projects.some(p=>p.last>0))fnStep('water');
 if(scene==='house'&&hroom!==4&&hroom!==2&&hroom!==5&&hroom!==7)fnStep('cottage');
 if(wmM.classList.contains('show'))fnStep('map');
-if(scene==='island'||scene==='thought'||(scene==='house'&&(hroom===2||hroom===4||hroom===5)))fnStep('place');
+if(scene==='island'||scene==='thought'||(scene==='house'&&(hroom===4||hroom===5)))fnStep('place');
 try{if(wallet().n>0||wallet().v>0)fnStep('coin');}catch(e){}
 try{if(Object.values((myFish()||{}).c||{}).some(v=>v>0))fnStep('fish');}catch(e){}
 }
@@ -50,7 +50,7 @@ function plWhere(){
 if(scene==='garden')return visiting&&visiting.id!==OWNER_ID?'visit':'garden';
 if(scene==='island'||scene==='thought'||scene==='group')return scene;
 if(scene!=='house')return '';
-if(hroom===2)return typeof inBooth!=='undefined'&&inBooth?'booth':'arcade';
+if(inBooth)return 'booth';if(gpPlaying())return 'arcade';
 if(hroom===0&&typeof deskSit!=='undefined'&&deskSit)return 'desk';
 return ['home','kitchen','arcade','treehouse','forest','cafe'][hroom]||'';
 }
@@ -67,7 +67,7 @@ addEventListener('pagehide',plSend);
 
 
 
-const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
+const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM'];
 function portalTick(){if(!PLAT)return;const brk=BREAK_PANELS.some(id=>{const m=document.getElementById(id);return m&&m.classList.contains('show');})||!!document.querySelector('#wmM.show');PLAT.play(!brk);}
 
 function adBreak(go){if(!PLAT||!PLAT.ads){go();return;}PLAT.play(false);PLAT.breakTime(()=>{go();});}
