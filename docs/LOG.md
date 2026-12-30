@@ -4,11 +4,21 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-
 ## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln
 - Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
 - Annahmen: ohne Worte, Münzen oder Hinweis, jeder sieht nur seine eigenen, die meisten kommen nur manchmal (`GAG`). Nichts wird gespeichert.
+
+## 30 Dec 2026: Reisende Tiere am Gartentor
+- Sisi: "Wie kann andres Spielerlebnis noch gesteigert werden ... wenn man schon 2 Wochen spielt", nicht mit den Bewohnern, auch allein spielbar. Bild gezeigt, "Ja, einbauen".
+- Gebaut (`10-gate.js`): jeden Tag ein kleiner Reisender am Tor mit einem Wunsch aus deinem Garten, als Dank eine Postkarte und ein Satz von der Reise; vier Karten bringen ein Andenken für den Garten. Fünf Tiere, zwanzig Karten, ein Reisebuch am Pfosten.
+- Annahmen: ab Level 2; erstes Andenken nach acht Besuchen; wer nichts bekommt, wartet einfach; nach zwanzig Karten zahlen sie den doppelten Preis; in vollen Gärten steht das Tier am Rand oder auf dem Weg.
+- Dabei gefunden: am Backhaus wurde der Tag vom 1. bis 9. eines Monats nicht richtig gespeichert, nach dem Neuladen stand der Gast wieder da. Behoben.
+
+## 30 Dec 2026: plants click into a row
+- Sisi: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen" (three roses, each 2 or 3 px off).
+- Built (`10-flora.js`, `flSnap`, for sowing and moving): close to another plant's row or column it clicks in, at the same distance as its neighbours, with a dotted line and one tick in the hand. A few px further off nothing pulls.
+- Assumption: only plants line up with plants, not with bought things.
 
 ## 30 Dec 2026, night: café shifts nicer and more fun (Sisi: "visuell nicer und more fun")
 - Look: brighter evening while a shift runs, the four things big in a shelf in the counter (no white cards over the stools), a garland of twelve lanterns instead of "2/12", a clock on the wall instead of the bar.
@@ -27,7 +37,6 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Honey maze spiel verwirrend", gemeint ist die Steuerung. Die Biene fliegt jetzt dorthin, wo der Finger ist: antippen, halten oder den Weg zeichnen. Eine weiße Linie zeigt den Weg, am Ende bleibt sie stehen. Vorher flog sie nach einem Wisch immer weiter und hielt mal an einer Gabelung, mal nicht.
 - Fehler vom 25. Dez. behoben: Antippen rechnete mit falschem Maßstab und schickte die Biene oft in die falsche Richtung.
 - Am Anfang zeichnet eine kleine Hand einen Weg vor (Computer: Pfeile), die Wespen warten auf die erste Bewegung. Pfeiltasten: halten = fliegen, loslassen = stehen bleiben.
-
 
 ## 30 Dec 2026: moving a plant shows only Undo and Done
 - Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".

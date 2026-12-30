@@ -153,6 +153,19 @@ def sow_and_water(pw, chk, device):
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
         chk("only Undo and Done below, no stored things", seen(c.btn("Undo")) and seen(c.btn("Done")) and not paper())
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
+        # Sisi, 30 Dec 2026: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen": close to a row it clicks in, at the same distance; further off it stays free
+        pg.evaluate("()=>{[[94,290],[160,312]].forEach(p=>window.__flAdd('toadstool',...p))}")
+        W = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); last = lambda: (F()["plants"][-1]["x"], F()["plants"][-1]["y"])
+        x, y = W(160, 308); fire("pointerdown", x, y); wait_text_fn(pg, lambda: mode() is not None, 4000); lift = 0
+        def to(wx, wy):
+            """the finger so that the plant would stand at (wx,wy) without any help"""
+            X, Y = W(wx, wy - 4 - lift); fire("pointermove", (x + X) / 2, (y + Y) / 2); fire("pointermove", X, Y); pg.wait_for_timeout(80); return last()
+        far = to(160, 332); lift = far[1] - 332
+        chk("alone it goes just where the finger leads", far[0] == 160, str(far)); s1 = to(131, 294)
+        chk("near a row it clicks in, as far apart as the others", s1 == (128, 290), str(s1))
+        s2 = to(131, 300); chk("a little further off it stands freely", s2 == (131, 300), str(s2))
+        s3 = to(92, 320); chk("and in a column too", s3 == (94, 320), str(s3))
+        fire("pointerup", x, y); pg.wait_for_timeout(200); c.press(c.btn("Done")); pg.evaluate("()=>{window.__flDrop(2);window.__flDrop(1)}"); pg.wait_for_timeout(200)
         # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
         pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
         n = F()["n"]; at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); x, y = at(150, 296)
@@ -3667,7 +3680,7 @@ def gate(pw, chk, device):
         if c.mobile and not pg.evaluate("()=>window.__gateTall"):
             # phones keep the plain background until the tall picture has Vera's "ship" (7 Dec 2026)
             pg.wait_for_timeout(1500)
-            n = pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            n = pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/\\/gate-/.test(e.name)).length")
             chk("phones: no picture yet (waits for Vera), nothing loaded", pg.evaluate(GATE_PX) is None and n == 0, str(n))
             bb = pg.locator(".gcard").bounding_box(); vw = pg.viewport_size["width"]
             chk("on the phone the card stays in the middle and can be used", abs(bb["x"] + bb["width"] / 2 - vw / 2) < 4 and seen(c.btn("Email me a code")), str(bb))
@@ -3703,7 +3716,7 @@ def gate(pw, chk, device):
         c2 = Ctx(pw, device)
         try:
             c2.open(); c2.pg.wait_for_timeout(1500)
-            n = c2.pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            n = c2.pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/\\/gate-/.test(e.name)).length")
             chk("signed-in players never load the picture", n == 0, str(n))
         finally:
             c2.close()
@@ -5944,6 +5957,51 @@ JOURNEYS += [("D jump everywhere", jump_everywhere, DESKTOP), ("P jump everywher
 
 
 # ---------- the bakehouse on the farm (27 Dec 2026): build it with sticks and stones, bake, collect the neighbours' recipes ----------
+def gate_visit(pw, chk, device):
+    """the travelling animals at the garden gate (10-gate.js, 30 Dec 2026)"""
+    c = Ctx(pw, device); pg = c.pg
+    G = lambda: pg.evaluate("()=>window.__gate()")
+    row = lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/(?!b813)[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data.tv||{}:{}}")
+    crate = lambda k: pg.evaluate("k=>window.__veg_state().crate[k]||0", k)
+    near = lambda: (pg.evaluate("()=>{const g=window.__gate().at;window.__avAt(g[0]-34,g[1]+10)}"), pg.wait_for_timeout(900))
+    tap = lambda what="": c.point(*pg.evaluate("w=>window.__gateSpot(w)", what))
+    shut = lambda: (pg.evaluate("()=>document.querySelector('#gvM .mx').click()"), pg.wait_for_timeout(300))
+    paper = lambda: pg.locator("#gvM .panel").inner_text()
+    try:
+        c.enter(visit=False); pg.evaluate("()=>{window.__firstSet(9);window.__vgXP(0)}"); pg.wait_for_timeout(400)
+        chk("a new gardener has no visitor yet", not G()["on"], str(G()))
+        pg.evaluate("()=>{window.__vgXP(60);window.__gateSet(0)}"); near()
+        g = G(); chk("from level 2 the fox stands at the gate", g["here"] and g["who"] == "fox" and not g["path"], str(g))
+        have = crate(g["wish"])
+        if have: pg.evaluate("k=>window.__gateCrate(k,0)", g["wish"])
+        tap(); chk("a tap: you walk over, it says hello", wait_text_fn(pg, lambda: G()["open"], 5000) and "Would you have" in paper(), paper() if G()["open"] else "")
+        chk("without the thing there is no button, only no hurry", pg.locator("#gvM .gvb").count() == 0 and "no hurry" in paper()); shut()
+        pg.evaluate("k=>window.__gateCrate(k,2)", g["wish"]); near(); tap(); wait_text_fn(pg, lambda: G()["open"], 5000)
+        pg.locator("#gvM .gvb").click(); pg.wait_for_timeout(700)
+        chk("one is gone, a postcard comes back", crate(g["wish"]) == 1 and pg.locator("#gvM .gvc").count() == 1 and "river" in paper(), paper())
+        pg.locator("#gvM .gvb").click(); pg.wait_for_timeout(2600)
+        g = G(); chk("one a day: it has gone, the card stays", not g["here"] and g["n"] == 1 and g["cards"][0] == 1 and not g["open"], str(g))
+        chk("saved", wait_text_fn(pg, lambda: row().get("n") == 1 and row().get("d", 0) > 20000, 4000), str(row()))
+        near(); tap("post"); chk("the post opens the travel book", wait_text_fn(pg, lambda: G()["open"], 5000) and "Fox's journey" in paper(), "")
+        chk("one card, three still open", pg.locator("#gvM .gvs1:not(.no)").count() == 1 and pg.locator("#gvM .gvs1.no").count() == 3)
+        box = pg.evaluate("()=>{const p=document.querySelector('#gvM .panel');return [p.scrollHeight-p.clientHeight,p.scrollWidth-p.clientWidth]}"); chk("the book fits without scrolling", max(box) <= 1, str(box))
+        pg.locator("#gvM .gvs1:not(.no)").click(); pg.wait_for_timeout(200); chk("a card can be read again", "river" in paper() and "Travel book" in paper()); shut()
+        # the fourth card brings the keepsake
+        pg.evaluate("()=>{window.__gateSet(7);const k=window.__gate().wish;window.__gateCrate(k,1)}"); near(); tap(); wait_text_fn(pg, lambda: G()["open"], 5000)
+        pg.locator("#gvM .gvb").click(); pg.wait_for_timeout(300); pg.locator("#gvM .gvb").click()
+        chk("the fourth card: a lighthouse for the garden", wait_text_fn(pg, lambda: G()["keeps"].get("lh", {}).get("hid") is False, 6000), str(G()["keeps"]))
+        pg.wait_for_timeout(5500); pg.evaluate("()=>{const k=window.__gate().keeps.lh;window.__avAt(k.x,k.y+24)}"); pg.wait_for_timeout(900); tap("lh")
+        chk("a tap on it opens its journey, all four cards", wait_text_fn(pg, lambda: G()["open"], 5000) and pg.locator("#gvM .gvs1:not(.no)").count() == 4); shut()
+        # when all twenty are there they still come by, and pay
+        pg.evaluate("()=>{window.__gateSet(20);const k=window.__gate().wish;window.__gateCrate(k,1)}"); near()
+        chk("all five keepsakes have a place", len(G()["keeps"]) == 5 and not any(k["hid"] for k in G()["keeps"].values()), str(G()["keeps"]))
+        tap(); wait_text_fn(pg, lambda: G()["open"], 5000); pg.locator("#gvM .gvb").click(); pg.wait_for_timeout(300); pg.locator("#gvM .gvb").click(); pg.wait_for_timeout(500)
+        chk("then too: one a day", G()["n"] == 21 and not G()["here"], str(G()))
+        chk("no errors", not getattr(c,'errs',None), str(getattr(c,'errs','')))
+    finally:
+        c.close()
+
+
 def bakehouse(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     B = lambda: pg.evaluate("()=>window.__bake()")
@@ -6001,6 +6059,7 @@ def bakehouse(pw, chk, device):
         c.close()
 
 
+JOURNEYS += [("D gate visit", gate_visit, DESKTOP), ("P gate visit", gate_visit, PHONE)]
 JOURNEYS += [("D bakehouse", bakehouse, DESKTOP), ("P bakehouse", bakehouse, PHONE)]
 
 
