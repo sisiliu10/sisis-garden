@@ -1,4 +1,4 @@
-/*2f3f794771*/
+/*b500ed2a68*/
 
 
 
@@ -21,7 +21,7 @@ function smSpotList(){if(smSpots)return smSpots;const w=wdWorld(),r=rng(6203),L=
 const under=(x,y)=>w.T.some(t=>t.y>y-2&&t.y-WD_KIND[t.k].up(t.h)-6<y&&Math.abs(t.x-x)<WD_KIND[t.k].hw(t.h)+9);
 for(let i=0;i<4000&&L.length<44;i++){const x=Math.round(30+r()*(WD_W-60)),y=Math.round(206+r()*(WD_H-260));
 if([[0,0],[-8,0],[8,0],[0,-6],[0,5]].some(([a,b])=>forestBlocked(x+a,y+b))||under(x,y)||wdOnBridge(x,y,10)||wdStreamD(x,y)<9||[...WD_SIGNS,...WD_BUSH,...w.M,...w.U].some(o=>Math.hypot(o.x-x,o.y-y)<18)
-||Math.hypot(x-SM_STAND[0],y-SM_STAND[1])<34||wdSegD(x,y,WD_TRAIL)>64||wdSegD(x,y,WD_TRAIL)<15||wdSegD(x,y,WD_GTR)<15||Math.hypot(x-150,y-222)<22||L.some(o=>Math.hypot(o.x-x,o.y-y)<20))continue;
+||Math.hypot(x-SM_STAND[0],y-SM_STAND[1])<34||wdSegD(x,y,WD_TRAIL)>64||wdSegD(x,y,WD_TRAIL)<15||wdSegD(x,y,WD_GTR)<15||Math.hypot(x-150,y-222)<22||Math.hypot(x-BOOTH.x,y-BOOTH.y+6)<30||L.some(o=>Math.hypot(o.x-x,o.y-y)<20))continue;
 L.push({x,y});}
 return smSpots=L;}
 

@@ -899,7 +899,7 @@ function renderForest(t){
   smithItems(t).forEach(o=>list.push(o));   // the smithy, sticks and stones (10-smith.js)
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   rdItems(t).forEach(o=>list.push(o));   // what waits for you when you ride out (10-ride.js)
-  gpWoodItems().forEach(o=>list.push(o));   /* the rainbow and the camera (10-places.js) */
+  gpWoodItems(t).forEach(o=>list.push(o));   /* the rainbow and the camera (10-places.js) */
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
