@@ -4,8 +4,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 30 Dec 2026: Tiny Trail liegt versteckter
-- Sisi: "Tiny Train spiel auch versteckter so wie die anderen". Statt des großen Topfhauses mit Tür neben dem Kompost liegt ein kleiner umgefallener Blumentopf im Gras neben der Gemüsekiste, ab und zu schaut ein Marienkäfer heraus. Das Bild in der Spieleliste zeigt denselben Topf.
+## 30 Dec 2026: Tiny Trail steht versteckter
+- Sisi: "Tiny Train spiel auch versteckter so wie die anderen". Statt des großen Topfhauses mit Tür neben dem Kompost steht eine junge Bohne im Tontopf neben der Gemüsekiste, ab und zu läuft ein Marienkäfer über den Rand. Das Bild in der Spieleliste zeigt dieselbe Pflanze. Ein umgefallener Topf davor: "Sieht komisch aus".
 - Annahme: beim Gemüse, weil die Levels dort spielen; wer den Topf schon verschoben hat, behält seine Stelle.
 
 ## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln

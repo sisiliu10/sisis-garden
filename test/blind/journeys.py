@@ -373,7 +373,7 @@ def open_game(c, k, p=None):
     """go to the place where a game stands and tap the thing (the hive has two games: its little paper asks which)"""
     pg = p or c.pg
     pg.evaluate("s=>{if(s!=='garden'||window.__sceneNow()!==s)window.__scene(s)}", GAME_AT[k]); pg.wait_for_timeout(1200)
-    if GAME_AT[k] == "garden": pg.evaluate("k=>window.__area(k==='egg'||k==='tiny'?'farm':'garden')", k)   # the egg lies by the farm's tree, the pot by the crate
+    if GAME_AT[k] == "garden": pg.evaluate("k=>window.__area(k==='egg'||k==='tiny'?'farm':'garden')", k)   # the egg lies by the farm's tree, the bean by the crate
     if GAME_AT[k] == "forest": pg.evaluate("k=>window.__avAt(...(k==='coop'?[104,500]:[130,650]))", k)   # the view follows you
     prev = None
     for _ in range(30):   # the view glides into place
@@ -1587,7 +1587,7 @@ def burgermeister(pw, chk, device):
 
 # --- every game where it belongs, and one list of them all on the map (Sisi, 28 Dec 2026) --------------
 def tiny_trail(pw, chk, device):
-    """Tiny Trail (10-tiny.js): the fallen flowerpot, one finger, a level to its end, the next leaf. That every level can be done: node test/tiny_levels.js"""
+    """Tiny Trail (10-tiny.js): the bean in its flowerpot, one finger, a level to its end, the next leaf. That every level can be done: node test/tiny_levels.js"""
     c = Ctx(pw, device); pg = c.pg; errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     T = lambda: pg.evaluate("()=>window.__tiny()")
     def leaf(i):
@@ -1603,7 +1603,7 @@ def tiny_trail(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         open_game(c, "tiny")
-        chk(("tap" if c.mobile else "click") + " the fallen flowerpot: the beanstalk with one leaf", wait_text_fn(pg, lambda: T()["open"] and T()["ph"] == "map" and T()["leaves"] == 1, 12000), str(T()))
+        chk(("tap" if c.mobile else "click") + " the bean in its flowerpot: the beanstalk with one leaf", wait_text_fn(pg, lambda: T()["open"] and T()["ph"] == "map" and T()["leaves"] == 1, 12000), str(T()))
         bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
         chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
         leaf(0); chk("a tap on the leaf starts level 1, you run by yourself", wait_text_fn(pg, lambda: T()["ph"] == "run" and T()["x"] > 60, 4000), str(T()))
@@ -1634,8 +1634,8 @@ def games_places(pw, chk, device):
     G = lambda: pg.evaluate("()=>window.__games()")
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        chk("the hive, the egg and the fallen flowerpot are in the garden", len(G()["spots"]) == 3 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
-        po = G()["spots"]["gpot"]; chk("the flowerpot lies on the farm, beside the vegetable crate", abs(po["x"] - 90) < 30 and abs(po["y"] - 688) < 30, str(po))
+        chk("the hive, the egg and the bean in its flowerpot are in the garden", len(G()["spots"]) == 3 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
+        po = G()["spots"]["gpot"]; chk("the bean stands on the farm, beside the vegetable crate", abs(po["x"] - 90) < 30 and abs(po["y"] - 688) < 30, str(po))
         eg = G()["spots"]["gegg"]; chk("the egg lies at the foot of the farm's tree", abs(eg["x"] - 182) < 30 and abs(eg["y"] - 640) < 30, str(eg))
         # every game moves a little of its own now and then, never two of them at the same moment
         mv = pg.evaluate("()=>window.__gameMoves()")

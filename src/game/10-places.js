@@ -125,8 +125,9 @@ function gpItems(t){return Object.entries(GP_SPOT).filter(([,o])=>!o.hid&&o.k.le
   X.globalAlpha=.25;ell(x,y+1,w,2,'#1e3a1e');X.globalAlpha=1;
   if(id==='gegg'){const m=gpMove(t,...GP_MOVE.egg),dx=m<0?0:[0,-1,0,1,0,-1,0,1,0,0,0][Math.floor(m*10)];   /* somebody inside is awake */
     sqDraw('gp'+id,x,y,44,42,()=>{ctSpr('gpeggs',24,28,12,24,()=>GP_ART.eggs(0,0))(x+dx,y+2-(dx?1:0));const bare=['gsneon','gswinter'].includes(gsty().id);ctSpr('gpnest'+bare,34,18,17,13,()=>GP_ART.nest(0,0,bare))(x,y);});}
-  else if(id==='gpot'){const m=gpMove(t,...GP_MOVE.pot),bare=['gsneon','gswinter'].includes(gsty().id);sqDraw('gp'+id,x,y,44,42,()=>ctSpr('gppots'+bare,34,36,17,31,()=>GP_ART.pots(0,0,bare))(x,y));
-    if(m>=0)ctSpr('gplady',14,12,4,8,()=>ctIt(0,0,()=>GP_ART.lady(0,0)))(x-6+Math.round(m*4),y-8);}   /* the ladybird walks along the rim */
+  else if(id==='gpot'){const m=gpMove(t,...GP_MOVE.pot),bare=['gsneon','gswinter'].includes(gsty().id),up=m>.2&&m<1.6;   /* a ladybird climbs out of the pot, walks along the rim, climbs in again */
+    const lady=()=>ctSpr('gplady',14,12,4,8,()=>ctIt(0,0,()=>GP_ART.lady(0,0)))(x-6+Math.round(Math.max(0,Math.min(1.4,m-.2))*5),y-(up?9:7));
+    if(m>=0&&!up)lady();sqDraw('gp'+id,x,y,44,42,()=>ctSpr('gppots'+bare,34,36,17,31,()=>GP_ART.pots(0,0,bare))(x,y));if(up)lady();}
   else{const pic=ctSpr('gp'+k[k.length-1],44,42,21,38,()=>GP_ART[k[k.length-1]](0,0));sqDraw('gp'+id,x,y,44,42,()=>pic(x,y));}
   if(id==='ghive')for(let i=0;i<2;i++){const a=t*1.3+i*3,bx=Math.round(x+Math.sin(a)*19),by=Math.round(y-24+Math.cos(a*1.4)*7);R(bx,by,3,2,'#ffd23f');R(bx+1,by,1,2,'#2a2430');R(bx,by-1,2,1,'#fffdf7');}
   k.forEach((q,i)=>gpDot(q,x+w-3-i*7,y-o.h));}}));}
