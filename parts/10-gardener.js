@@ -1,4 +1,4 @@
-/*df64408a79*/
+/*47e424e422*/
 
 
 
@@ -9,9 +9,10 @@ const gkAsk=document.createElement('div');gkAsk.id='gkAsk';gkAsk.hidden=true;doc
 const GK_DIG=P=>{
 P(5,0,6,1,'#cf7652');P(5,1,1,2,'#cf7652');P(10,1,1,2,'#cf7652');P(5,3,6,1,'#cf7652');P(7,4,2,5,'#c99b5c');P(7,4,1,5,'#dfa868');
 P(4,8,8,1,'#9f9ca2');P(4,9,8,4,'#cfd6da');P(4,9,2,4,'#fffdf7');P(5,13,6,1,'#cfd6da');P(6,14,4,1,'#9f9ca2');P(11,9,1,4,'#9f9ca2');};
+const gkOff=()=>JSON.stringify(wallet().off||{});
 let flDrag=null,gkAskKey='',gkLook=0;
-function gkStart(){if(arr||!arrCanStart())return;if(pth)pthStop();if(fish)fish=null;av.target=null;scrollFling=null;browseY=camY;
-arr={sel:null,undo:[],last:gkSnap()};document.body.classList.add('gardening');gkPaint();}
+function gkStart(held){if(arr||!arrCanStart())return;if(pth)pthStop();if(fish)fish=null;av.target=null;scrollFling=null;browseY=camY;
+arr={sel:null,undo:[],last:gkSnap(),had:held?gkOff():''};document.body.classList.add('gardening');gkPaint();}
 function gkStop(){if(!arr)return;gkCheck();arr=null;gkBar.hidden=gkAsk.hidden=true;document.body.classList.remove('gardening');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&arr&&!document.querySelector('.modal.show'))gkStop();});
 const gkSame=(a,b)=>!!a&&!!b&&a.k===b.k&&a.t===b.t&&a.id===b.id&&(!a.h||a.h.id===b.h.id&&(a.h.id==='lant'||a.h.i===b.h.i));
@@ -46,7 +47,7 @@ const FL_HOLD=450;
 const FL_LIFT=30;
 function flDragDown(e,T,now=true){const q=flMine().p[gkFl(T)];if(!q||!e.isPrimary)return false;
 const d=flDrag={pid:e.pointerId,id:T.t,q,now,slack:now?6:8,cx:e.clientX,cy:e.clientY,on:false,x0:q.x,y0:q.y,ox:q.x-(e.clientX/S-VX),oy:q.y-(e.clientY/S+camR-OY)};
-d.lift=()=>{if(flDrag!==d)return;if(!now){if(!flMine().p.includes(q)){flDrag=null;return;}gkStart();if(!arr){flDrag=null;return;}sqHit('fl'+q.x+','+q.y,1);}dragLift(d);};
+d.lift=()=>{if(flDrag!==d)return;if(!now){if(!flMine().p.includes(q)){flDrag=null;return;}gkStart(true);if(!arr){flDrag=null;return;}sqHit('fl'+q.x+','+q.y,1);}dragLift(d);};
 dragHold(d,e,FL_HOLD);return true;}
 const flHoldDown=(e,x,y)=>{const T=arrCanStart()&&gkAt(x,y);return !!T&&T.k==='fl'&&flDragDown(e,T,false);};
 cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId)return;const go=dragGo(d,e);if(go===null)flDrag=null;if(!go||!d.on)return;
@@ -80,11 +81,12 @@ Object.keys(PETS).forEach(id=>{if(JSON.stringify((w.pl||{})[id])!==JSON.stringif
 s.p.forEach(o=>{const q=m.p.find(v=>v.t===o.t);if(q){q.x=o.x;q.y=o.y;}else if(m.p.length<FL_MAX)m.p.push(o);});flSave();
 arr.last=gkSnap();try{Sfx.lift();}catch(e){}buzz('tap');gkPaint();}
 
+
 function gkPaint(){if(!arr)return;gkBar.hidden=false;gkBar.textContent='';const row=document.createElement('div');row.className='gkT';
 const btn=(k,f,off)=>{const b=document.createElement('button'),i=document.createElement('img'),t=document.createElement('b');b.type='button';b.className='acell'+(off?' off':'');b.setAttribute('aria-label',PTH_ART[k][0]);
 i.src=hudSticker(PTH_ART[k][1]);i.alt='';t.textContent=PTH_ART[k][0];b.append(i,t);b.onclick=e=>{e.stopPropagation();f();};row.appendChild(b);};
 btn('undo',gkUndo,!arr.undo.length);btn('done',()=>{buzz('tap');gkStop();});gkBar.appendChild(row);
-if(storedIds().length){const p=document.createElement('div');p.className='gkP';p.appendChild(storedTiles(gkOut));gkBar.appendChild(p);}}
+if(storedIds().length&&gkOff()!==arr.had){const p=document.createElement('div');p.className='gkP';p.appendChild(storedTiles(gkOut));gkBar.appendChild(p);}}
 function gkTick(){if(!arr)return;if(scene!=='garden'||visiting||!home){gkStop();return;}
 const held=[decoDrag,bigDrag,vbDrag,petDrag,flDrag].some(d=>d&&d.on),now=performance.now();if(browseY===null)browseY=camY;
 if(flDrag&&flDrag.mv){const v=flDrag.py<SAT+90?-1:flDrag.py>innerHeight-SAB-90?1:0;if(v){scrollSetY(camY+v*3);flDragMove(flDrag);}}
@@ -100,4 +102,4 @@ let y=y0-h-14;if(y<top)y=y1+14;gkAsk.style.left=Math.round(clamp(cx-w/2,8,innerW
 function gkMarks(t){if(!arr)return [];const d=flDrag;
 if(d&&d.on)return [{y:d.q.y-.1,d:()=>dashEll(d.q.x,d.q.y+1,flSmall(d.q.k)?9:11,5,'#fffdf7')}];
 const b=arr.sel&&!(petDrag&&petDrag.on)&&gkBox(arr.sel);return b?ownCorners(b,t):[];}
-window.__gk={start:gkStart,stop:gkStop,undo:gkUndo,box:()=>arr&&arr.sel&&gkBox(arr.sel)};
+window.__gk={start:()=>gkStart(),put:id=>{arr.sel={k:'big',id};gkAct();},stop:gkStop,undo:gkUndo,box:()=>arr&&arr.sel&&gkBox(arr.sel)};
