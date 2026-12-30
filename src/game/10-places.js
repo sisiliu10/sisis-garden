@@ -1,7 +1,7 @@
 /* ================= the games, each where it belongs =================
    Sisi, 28 Dec 2026: no arcade as a place any more ("Ja", then "Ja, so bauen"). Every game is a thing that stands where it fits, a tap opens it:
    garden: beehive = Bee Flight and Honey Maze (it asks which), egg in a nest = The Egg,
-           upturned flowerpot with a door beside the compost = Tiny Trail,
+           bean in a flowerpot beside the vegetable crate = Tiny Trail,
            and as before the bucket = Rain Catch, the duck = Duck Dive
    café: Quiz Show and Four in a Row lie on the tables. Forest: the rainbow = Sun & Rain, the camera on legs = the photo booth.
    cottage: a heart over the computer = Office Crush.
@@ -26,15 +26,21 @@ D.hive=(x,y)=>ctIt(x,y-14,()=>{box(x-13,y-4,27,3,WD);R(x-10,y-1,3,2,WD[0]);R(x+8
   [[4,3],[8,4],[10,5],[12,5],[12,5]].reduce((yy,[w,h])=>{for(let j=0;j<h;j++)for(let i=-w;i<=w;i++){if((j===0||j===h-1)&&Math.abs(i)===w)continue;const a=i/w;R(x+i,yy+j,1,1,j===h-1?ST[0]:a<-.25&&j===0?ST[3]:a>.55?ST[1]:ST[2]);}return yy+h;},y-26);
   ball(x,y-8,3,4,['#3b2a22','#3b2a22','#3b2a22','#3b2a22']);R(x-3,y-4,7,1,ST[3]);
   R(x+3,y-22,3,6,'#f2a03a');R(x+7,y-19,3,7,'#f2a03a');R(x+3,y-22,1,4,'#ffd23f');R(x+7,y-19,1,4,'#ffd23f');});
-/* a flowerpot left lying on its side, a ladybird lives in it (as small as you are in the game) */
-D.tiny=(x,y)=>{ctIt(x,y-14,()=>{const T=['#8a5a36','#cf7652','#dfa868','#e9b9a9'],c=y-15;for(let i=-15;i<=3;i++){const h=6+Math.round((i+15)*.3)-(i<-14);for(let j=-h;j<=h;j++)R(x+i,c+j,1,1,j<-h*.55?T[2]:j>h*.5?T[0]:T[1]);R(x+i,c-h,1,1,T[3]);}
-    for(let i=4;i<=9;i++)for(let j=-14;j<=14;j++){if((i===4||i===9)&&Math.abs(j)===14)continue;R(x+i,c+j,1,1,j<-11?T[3]:j<-6?T[2]:j>8?T[0]:T[1]);}
-    ball(x+9,c,5,14,T.map(()=>T[2]));ball(x+9,c,4,12,['#3b2a22','#3b2a22','#3b2a22','#4a3830']);});
-  ctIt(x,y-14,()=>{ball(x+5,y-5,7,5,['#8a2f2a','#d9483b','#e8506c','#f4a7b9'],(i,j)=>j<=3);R(x+4,y-10,1,8,IN);R(x,y-7,2,2,IN);R(x+7,y-7,2,2,IN);ball(x+12,y-5,3,3,[IN,IN,IN,IN]);R(x+13,y-6,1,2,'#fffdf7');});};
-/* as it lies in the grass beside the vegetable crate, in the size of the people; the ladybird comes out now and then */
-D.pots=(x,y,bare)=>{ctIt(x,y-7,()=>{const T=['#8a5a36','#cf7652','#dfa868','#e9b9a9'],c=y-6;for(let i=-9;i<=3;i++){const h=3+(i>-6)+(i>0);R(x+i,c-h,1,h*2+1,T[1]);R(x+i,c-h,1,3,T[2]);R(x+i,c+h-2,1,3,T[0]);}
-    R(x+4,c-6,3,13,T[1]);R(x+4,c-6,3,3,T[2]);R(x+4,c-6,3,1,T[3]);R(x+4,c+4,3,3,T[0]);ball(x+7,c,3,6,T.map(()=>T[2]));ball(x+7,c,2,5,T.map(()=>'#3b2a22'));});
-  if(bare)return;for(const [a,h] of [[-11,3],[-9,5],[-7,3],[-4,2],[0,3],[2,4],[5,2]])R(x+a,y+2-h,1,h,h>3?'#4f9e43':'#3c8a3a');};
+/* a young bean growing out of a clay pot: the beanstalk whose leaves are the levels (Sisi, 30 Dec 2026: a pot lying on its side looked odd) */
+const CLAY=['#8a5a36','#cf7652','#dfa868','#e9b9a9'],LF=['#3c8a3a','#4f9e43','#7dc46c','#b8e0a8'];
+D.tiny=(x,y)=>{ctIt(x,y-14,()=>{R(x,y-35,2,24,WD[2]);R(x,y-35,1,24,WD[3]);
+    for(let j=0;j<22;j++)R(x+Math.round(Math.sin(j/3.2)*2.4),y-11-j,2,1,LF[1]);
+    for(const [a,b,rx,ry] of [[-7,-17,6,4],[8,-21,6,4],[-6,-27,5,4],[7,-31,4,3]]){ball(x+a,y+b,rx,ry,LF);R(x+a-rx+2,y+b,rx*2-3,1,LF[1]);}
+    ball(x+4,y-15,2,2,RE);ball(x-3,y-34,2,2,RE);
+    for(let j=0;j<9;j++){const w=9-Math.floor(j/3);for(let i=-w;i<=w;i++)R(x+i,y-8+j,1,1,j<1?CLAY[0]:i<-w*.45?CLAY[2]:i>w*.5?CLAY[0]:CLAY[1]);}
+    for(let i=-11;i<=11;i++)for(let j=0;j<5;j++)R(x+i,y-13+j,1,1,j===0?CLAY[3]:i<-5?CLAY[2]:i>6?CLAY[0]:CLAY[1]);});
+  ctIt(x,y-14,()=>{ball(x-4,y-15,4,3,RE,(i,j)=>j<=2);R(x-4,y-18,1,5,IN);R(x-6,y-16,1,1,IN);R(x-2,y-16,1,1,IN);R(x+1,y-15,2,3,IN);R(x+2,y-15,1,1,'#fffdf7');});};
+/* the same in the size of the people, beside the vegetable crate; the ladybird walks along the rim now and then */
+D.pots=(x,y,bare)=>{ctIt(x,y-7,()=>ctRows(x-8,y-26,[
+  '.........vv......','........v..v.....','........v........','..gggg..v........','.gLLLgg.v........','.gLLggDv..gggg...','..gggDDv.gLLLgg..','...DDv.v.gLLgggD.','......vvv.gggDD..','.......v.v.DD....',
+  '..gggg.v.........','.gLLLggv.........','.gLLgggDv..gg....','..gggDD.v.gLLg...','...DD..vv.gLgD...','.......vvv.DD....','.......vv........'],{v:LF[1],g:LF[1],L:LF[2],D:LF[0]}),'#1e4a24');
+  ctIt(x,y-7,()=>ctRows(x-8,y-9,['.hhhhhhhhhhhhhhh.','.lllllmmmmmmmddd.','.lllllmmmmmmmddd.','..ddddddddddddd..','..lllmmmmmmmddd..','..lllmmmmmmmddd..','...llmmmmmmddd...','...llmmmmmmddd...','...llmmmmmmddd...'],{d:CLAY[0],h:CLAY[3],l:CLAY[2],m:CLAY[1]}));
+  if(bare)return;for(const [a,h] of [[-9,3],[-7,2],[6,2],[8,4],[10,2]])R(x+a,y+2-h,1,h,h>3?'#4f9e43':'#3c8a3a');};
 D.lady=(x,y)=>{R(x,y-3,4,3,'#d9483b');R(x+1,y-4,2,1,'#e8506c');R(x+1,y-3,1,1,IN);R(x+4,y-3,2,3,IN);R(x+5,y-3,1,1,'#fffdf7');};
 D.egg=(x,y)=>ctIt(x,y-15,()=>{for(let j=-13;j<=10;j++){const w=j<0?9*Math.sqrt(1-(j/13.5)**2):9*Math.sqrt(1-(j/11)**2);for(let i=-Math.round(w);i<=Math.round(w);i++){const v=-i/9*.5-j/13*.5;R(x+i,y-15+j,1,1,v>.42&&v<.62&&i>-7?'#fffdf7':v>-.12?'#fffdf7':v>-.45?'#f6ead2':'#d9c4a3');}}
   [[-5,-21,3,2],[2,-24,2,2],[4,-17,3,3],[-2,-15,2,2],[-7,-14,2,2],[1,-20,1,1]].forEach(([a,b,w,h])=>R(x+a,y+b,w,h,'#7fb2e8'));
@@ -93,7 +99,7 @@ const gpDotOn=(x,y)=>{R(x-1,y-1,5,5,'#2a2430');R(x,y,3,3,'#7dc46c');},gpDot=(k,x
    stands on something you planted or put there; in a garden with no room left it stays away (`hid`), the list on the map still has the game. */
 const GP_SPOT={
   ghive:{k:['bee','hive'],x:34,y:302,f:[-14,-5,14,2],h:28},
-  gpot:{k:['tiny'],x:28,y:212,f:[-11,-4,9,2],h:14,p:[62,470],hits:(a,b)=>{const o=GP_SPOT.gpot;return Math.abs(a-o.x)<16&&b>o.y-20&&b<o.y+7;}},
+  gpot:{k:['tiny'],x:28,y:212,f:[-8,-4,8,2],h:26,p:[62,470],hits:(a,b)=>{const o=GP_SPOT.gpot;return Math.abs(a-o.x)<15&&b>o.y-28&&b<o.y+7;}},
   gegg:{k:['egg'],x:196,y:312,f:[-12,-5,12,2],h:21,p:[-14,328]},
   /* the traveller at the gate with its post, and the keepsakes of its journeys (10-gate.js gives them their `on`); ps = places to look from, one after the other */
   gpost:{k:[],x:160,y:450,f:[-14,-6,27,3],h:33,ps:[[0,0],[-90,2],[0,50],[-90,50],[0,-60],[-100,-60]]},
@@ -119,8 +125,8 @@ function gpItems(t){return Object.entries(GP_SPOT).filter(([,o])=>!o.hid&&o.k.le
   X.globalAlpha=.25;ell(x,y+1,w,2,'#1e3a1e');X.globalAlpha=1;
   if(id==='gegg'){const m=gpMove(t,...GP_MOVE.egg),dx=m<0?0:[0,-1,0,1,0,-1,0,1,0,0,0][Math.floor(m*10)];   /* somebody inside is awake */
     sqDraw('gp'+id,x,y,44,42,()=>{ctSpr('gpeggs',24,28,12,24,()=>GP_ART.eggs(0,0))(x+dx,y+2-(dx?1:0));const bare=['gsneon','gswinter'].includes(gsty().id);ctSpr('gpnest'+bare,34,18,17,13,()=>GP_ART.nest(0,0,bare))(x,y);});}
-  else if(id==='gpot'){const m=gpMove(t,...GP_MOVE.pot),bare=['gsneon','gswinter'].includes(gsty().id);sqDraw('gp'+id,x,y,44,42,()=>ctSpr('gppots'+bare,34,24,17,20,()=>GP_ART.pots(0,0,bare))(x,y));
-    if(m>=0)GP_ART.lady(x+6+Math.round(6*Math.min(1,m/.5,(1.8-m)/.5)),y+1);}   /* the ladybird looks out */
+  else if(id==='gpot'){const m=gpMove(t,...GP_MOVE.pot),bare=['gsneon','gswinter'].includes(gsty().id);sqDraw('gp'+id,x,y,44,42,()=>ctSpr('gppots'+bare,34,36,17,31,()=>GP_ART.pots(0,0,bare))(x,y));
+    if(m>=0)ctSpr('gplady',14,12,4,8,()=>ctIt(0,0,()=>GP_ART.lady(0,0)))(x-6+Math.round(m*4),y-8);}   /* the ladybird walks along the rim */
   else{const pic=ctSpr('gp'+k[k.length-1],44,42,21,38,()=>GP_ART[k[k.length-1]](0,0));sqDraw('gp'+id,x,y,44,42,()=>pic(x,y));}
   if(id==='ghive')for(let i=0;i<2;i++){const a=t*1.3+i*3,bx=Math.round(x+Math.sin(a)*19),by=Math.round(y-24+Math.cos(a*1.4)*7);R(bx,by,3,2,'#ffd23f');R(bx+1,by,1,2,'#2a2430');R(bx,by-1,2,1,'#fffdf7');}
   k.forEach((q,i)=>gpDot(q,x+w-3-i*7,y-o.h));}}));}
