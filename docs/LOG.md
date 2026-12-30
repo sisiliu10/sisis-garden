@@ -37,7 +37,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Es ist nicht so einfach die Ente zu klicken im Pool". Sie war nur 10 x 5 Pixel klein. Jetzt schwimmt dort die kleine gelbe Ente, die auch auf dem selbst gegrabenen Teich schwimmt, doppelt so hoch, in jedem Gartenstil dieselbe, auch auf dem Eis.
 - Der Finger darf rund herum etwas daneben treffen (gut 24 x 22 Pixel statt 20 x 15). Der übrige Pool bleibt zum Reinspringen.
 
-(Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
+(Sieben Überraschungen: live seit 30. Dez., Sisi: "Live". Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
 ## 30 Dec 2026: Fenster vom Backhaus aufgeräumt (live)
 - Sisi: "View sieht weird aus". Ursache: Wer vorher die Kiste offen hatte, dem blieb deren Größe im Fenster hängen, auch bei den Samen und Pflanzen. Die Größe gehört jetzt nur noch der Kiste.
