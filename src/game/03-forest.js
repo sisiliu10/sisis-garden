@@ -973,7 +973,7 @@ window.__forestSpot=k=>{
 // tests only: stand next to a thing in the forest, the view jumps there
 window.__forestNear=k=>{let p=null;
   if(k==='vine')p=[WD_VX[1]+12,WD_VG];else if(k==='exit')p=[wdPathX(WD_H-30),WD_H-30];
-  else if(k==='animal'){const a=wdAnimals.find(q=>!q.gone);if(a)p=[a.x-60,a.y];}
+  else if(k==='animal'){const a=wdAnimals.find(q=>!q.gone);if(a)p=[a.x>70?a.x-60:a.x+60,a.y];}   /* the side with room: from x<0 the spear counted as gone at once (30 Dec 2026) */
   else{const b=WD_BUSH[+String(k).replace('bush','')||0];p=[b.x+(b.x<WD_CLEAR.x?18:-18),b.y+2];}
   if(!p)return false;av.x=p[0];av.y=p[1];av.target=null;wdCam=null;return true;};
 window.__forestSnow=()=>{const o={};[['giant',120],['aoak',84],['pine',110],['fir',50],['oak',46]].forEach(([k,h])=>{const v=wdSpr(k,h,1,0,0),c=v.cv||v,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]&&d[i]>200&&d[i+1]>200&&d[i+2]>200)n++;o[k]=n;});return o;};   // white pixels per kind of tree

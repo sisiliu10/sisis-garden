@@ -1,4 +1,4 @@
-/*43fc9e4f00*/
+/*49f6863b6e*/
 
 
 
@@ -20,7 +20,11 @@ const DY_BIG={30:'Thirty! The ants are planning a parade.',50:'Fifty! The gnomes
 function dyDay(){const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
 
 const dyOld=y=>y.t===1&&!!home.since&&new Date(home.since).toDateString()!==new Date().toDateString();
-function dyLine(y){const n=y.n;if(dyOld(y))return 'From today it counts your days. The snail offered its fingers. It has none.';if(n===1&&y.t>1)return 'The garden kept your spot warm. '+y.t+' days counted so far.';
+
+
+const DY_CAL={'11-31':'Last day of the year. The owls promised to stay up late.','0-1':'Happy New Year! The fireworks were the bees\' idea.'};
+function dyCal(){const d=new Date();return DY_CAL[d.getMonth()+'-'+d.getDate()]||'';}
+function dyLine(y){const n=y.n;if(dyOld(y))return 'From today it counts your days. The snail offered its fingers. It has none.';if(dyCal())return dyCal();if(n===1&&y.t>1)return 'The garden kept your spot warm. '+y.t+' days counted so far.';
 return DY_BIG[n]||DY_FIRST[n-1]||(n%7===0?DY_WEEK[(n/7)%DY_WEEK.length]:DY_MORE[n%DY_MORE.length]);}
 function dyHead(y){return y.n>1?y.n+' garden days in a row':y.t>1?'Welcome back':dyOld(y)?'The garden can count!':'Your first garden day';}
 

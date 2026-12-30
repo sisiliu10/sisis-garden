@@ -4236,6 +4236,18 @@ def garden_days(pw, chk, device):
         up = day(4); chk("after a break: a new row, all days remembered", up and D()["n"] == 1 and D()["t"] == 3 and "Welcome back" in D()["text"] and "3 days" in D()["text"], str(D()))
         pg.evaluate("()=>window.__scene('forest')"); pg.wait_for_timeout(1500)
         chk("the paper opens in the forest too", (c.press(pg.locator("#dyB")), pg.wait_for_timeout(1000), D()["open"])[2] or (c.press(pg.locator("#dyB")), D()["open"])[1])
+        # the turn of the year (30 Dec 2026): its own line on 31 Dec, and at midnight the new year's paper comes while you stay in the garden
+        pg.clock.set_fixed_time(datetime.datetime(2027, 12, 31, 23, 59, 0)); pg.goto(BASE + "?u=" + me)
+        pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000)
+        up = wait_text_fn(pg, lambda: D()["open"], 6000)
+        chk("on New Year's Eve the day's paper has its own line", up and "Last day of the year" in D()["text"] and D()["n"] == 1, str(D()))
+        c.press(pg.locator("#dyB")); pg.wait_for_timeout(500)
+        pg.clock.set_fixed_time(datetime.datetime(2028, 1, 1, 0, 0, 30))
+        up = wait_text_fn(pg, lambda: D()["open"], 8000)
+        chk("at midnight, still in the garden: two in a row and a happy new year", up and D()["n"] == 2 and "Happy New Year" in D()["text"] and "2 garden days in a row" in D()["text"], str(D()))
+        pg.clock.set_fixed_time(datetime.datetime(2028, 1, 2, 10, 0, 0)); pg.goto(BASE + "?u=" + me)
+        pg.wait_for_function("()=>window.__days&&window.__days().n", timeout=10000); up = wait_text_fn(pg, lambda: D()["open"], 6000)
+        chk("the day after, the usual lines again", up and D()["n"] == 3 and "Happy New Year" not in D()["text"] and "Last day" not in D()["text"], str(D()))
     finally:
         c.close()
 
