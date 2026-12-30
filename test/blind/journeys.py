@@ -5660,7 +5660,7 @@ def pool_dive(pw, chk, device):
             if ok: c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
             return ok
         # Sisi (28 Dec 2026): only the duck itself, jumping in must not be disturbed
-        for dx, dy in ((3, -13), (15, 0), (22, -10)):
+        for dx, dy in ((3, -17), (17, 0), (24, -10)):
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             pg.evaluate("()=>window.__diveSpot()"); chk(f"a tap in the water beside the duck asks nothing {dx},{dy}", not opens(dx, dy) and D() is None)
         pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
@@ -5669,6 +5669,9 @@ def pool_dive(pw, chk, device):
         chk("a tap beside closes the question and you jump into the pool", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__pool().swim"), 6000) and not play(pg).is_visible() and D() is None, str(pg.evaluate("()=>window.__pool()")))
         pg.evaluate("()=>{window.__poolPut(60,270);window.__avAt(60,270)}"); pg.wait_for_timeout(1200)
         chk("and the duck from far away", opens())
+        # Sisi (30 Dec 2026): "nicht so einfach die Ente zu klicken": a finger may land well beside it
+        for dx, dy in ((-11, 0), (11, 0), (0, -10), (0, 8)):
+            chk(f"a finger a little off still means the duck {dx},{dy}", opens(dx, dy))
         q = pg.evaluate("()=>window.__big.screen('pool')"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300)
         pg.mouse.move(q[0] - 60 * sc, q[1], steps=5); pg.mouse.move(q[0] - 126 * sc, q[1], steps=5); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("and with the pool on the other side of the garden", pg.evaluate("()=>window.__big.at('pool')[0]") < -100 and opens())
