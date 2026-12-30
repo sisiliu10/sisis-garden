@@ -56,7 +56,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 ## How to find good ideas
 - Ask what would make a player come back tomorrow, bring a friend, or smile. When a place moves, grep every tip that
   names where it is.
-- Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`; 6 Dec it was a blank screen).
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
@@ -73,8 +72,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Follow each thing a player collects to where it is used (grep its counter): a dead end in the loop (forest berries,
   11 Dec; the hunt's meat after "grill only fish", fixed 21 Dec) is a cheap fix that feeds the core places. `grep -n Offen
   docs/LOG.md`: open ends Sisi's sessions left behind are ready-made picks.
-- Sisi works in her own sessions most mornings (garden styles, farm, café). Read today's commits first; pick work in
-  files she isn't touching today, and leave "next" items she agreed in her session to her.
+- Sisi works in her own sessions, lately late at night: read the commits since the last session first, pick files she isn't
+  touching, and leave "next" items she agreed in her session to her. A brand-new visitor's view: `test/serve.py` with `?out=1`.
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
   `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone). Fetch fails: "not read" in "Heute".
   A day missing from `places` means nobody played, not a broken function. Sum `places` over days with a few lines of Python.
@@ -147,6 +146,12 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   once-drawn front layer (`B.front`) cover whoever stands behind them; derive stand spots from the props' constants, not by hand.
 - Random pick-ups (smithy sticks, coins) land under a journey's tap point now and then, and a tap on them walks there: a journey
   that taps open ground clears them first (`__smithAway`, `__noGroundCoins`; 28 Dec, "jump everywhere").
-- Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
-  in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
+- Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. A fix that hides or moves our own sticker beats moving
+  Sisi's camera or constants.
+- Measure a backlog claim before building on it (30 Dec: "the forest outline runs for nothing at the entrance" was wrong, the wood's
+  edge covers your feet there; one `probe.py` read saved a pointless ship). Dropping an experiment with `git checkout <file>` also drops
+  earlier fixes in that file: commit small fixes first.
+- Test hooks that put you next to something random (`__forestNear('animal')`) must stay inside the place: 30 Dec the boar at the left
+  edge put you at x -5 and the spear was "gone" at once. Date features: `pg.clock.set_fixed_time` keeps timers running, so a midnight
+  can be crossed without a reload (garden days journey).
 - To look at one state quickly: `SHOT=<dir> NAME=x python3 test/probe.py "<setup>" "<read>"` saves a shot per size (27 Dec).

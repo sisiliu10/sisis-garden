@@ -261,8 +261,14 @@ Names in older entries below are history.
   shelf above. Watch in play. Impact 1, effort 1, no.
 - Room at night (26 Dec): the stepped light by the bed comes from the nightstand, where no lamp stands (a yellow drawer); a
   small lamp on it, or the light from the ceiling lamp only. Sisi's room from this morning: show before/after. Impact 1, effort 1, needs Sisi.
-- Forest speed (27 Dec, measured; the Neanderthals' poses are cached since 29 Dec): next smallest step: `wdOutline` runs every
-  frame at the forest's entrance although nothing covers you there (it checks the foreground layer by its box). Impact 2, effort 1, no.
+- Forest speed (27 Dec; measured again 30 Dec): `wdOutline` at the forest's foot is real work, the wood's front edge covers your feet
+  where you come in (43 px of it in your box); skipping it would only help between y 690 and 728. Dropped. Impact 1, effort 1, no.
+- Gate traveller (30 Dec, Sisi's new feature): its wish bubble stands on the hedge and over the pool's lower corner (phone and
+  computer). One step lower or beside the animal. Impact 1, effort 1, needs Sisi.
+- The egg in its nest at the farm tree's foot (30 Dec): when that tree stands at the bottom of a phone's view, the egg sits between
+  tulip and map in the bottom bar and reads as a fifth button. Impact 1, effort 1, needs Sisi.
+- Midnight on 31 Dec (30 Dec): the new year's paper stands over the phone's sky for 9 s while the rockets burst there. Watch what Sisi
+  says; a shorter paper at midnight would do. Impact 1, effort 1, no.
 - Computer 1280-1460 (29 Dec): the chat line "Say something" at the bottom centre covers the seesaw, the pool's top and the
   hive's corner in the first view of the garden. Let the resting view end above it, or the line shorter. Impact 1, effort 1, no.
 - The Egg (29 Dec): the egg in its nest is taller than your figure's head, beside the hive it reads as a big prop. Sisi's
@@ -421,6 +427,23 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (30. Dez, Session 13:13)
+- **Plan (2 lines):** full suite on main after last night's many merges; then a small thing for the turn of the year: the garden-days
+  paper gets its own line on 31 Dec and 1 Jan, and at midnight it comes right under the fireworks. Risk: none (two lines, a date check).
+- **Players' signals:** no new players since 20 Dec (funnel `days` empty). Places 17-30 Dec: garden 55, café 14, home 14, forest 14,
+  games 12, visits 10, desk 2, kitchen 2, photo booth 1. Votes: pets 1. Ideas 0. Sentry 7 days: nothing new.
+- **Shipped:** on New Year's Eve the day's paper says "Last day of the year. The owls promised to stay up late."; on 1 January
+  "Happy New Year! The fireworks were the bees' idea." Who stands in the garden at midnight gets it right then, while the rockets fly.
+  Test fix: the forest journey threw its spear from outside the forest when the boar stood at the left edge.
+- **Found while playing (phone + desktop, December):** main green but for that test. Last night's features look right: wardrobe,
+  travellers at the gate (the mouse with its leaf hat), Tiny Trail. The traveller's wish bubble stands on the hedge and the pool's
+  corner; the egg nest can read as a fifth bottom button (both backlog, Sisi's). The forest speed idea was measured and dropped.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload (wardrobe, gate travellers, Tiny Trail, gags, games in their places, New Year's lines).
+- **Question for Sisi (one, still open):** the place counts after two weeks: garden 55, café 14, cottage 14, forest 14, games 12;
+  kitchen 2, desk 2, photo booth 1, treehouse 0. (a) leave everything; (b) take treehouse and focus desk out of sight like island and
+  kitchen (code and data stay); (c) (b) and the thought-experiment island for good.
 
 ### Heute (29. Dez, Session 13:13)
 - **Plan (2 lines):** full suite on main after yesterday's twelve merges; then from playing as a new player: the tip "Your farm is

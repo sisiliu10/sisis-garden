@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Ein eigener Satz zum Jahreswechsel (Session 13:13)
+- Gebaut (`12-days.js`, `DY_CAL`): an Silvester sagt der Zettel der Gartentage "Last day of the year. The owls promised to stay up late.", am 1. Januar "Happy New Year! The fireworks were the bees' idea." Wer um Mitternacht im eigenen Garten steht, bekommt den Neujahrszettel sofort, unter dem Feuerwerk. Die Reise "garden days" prüft Silvester, die Mitternacht ohne Neuladen und den Tag danach.
+- Test repariert: "D forest" war auf main zweimal rot. Der Test stellte dich 60 px links vom Wildschwein auf; stand es am linken Rand, warfst du von außerhalb des Waldes und der Speer galt sofort als daneben. Kein Spielfehler.
+- Gemessen und verworfen: die Wald-Umrisslinie am Eingang ist echte Arbeit (der vordere Waldrand verdeckt dort deine Füße).
+- Zahlen: keine neuen Spieler seit 20. Dez. Orte 17.-30. Dez: Garten 55, Café 14, Haus 14, Wald 14, Spiele 12, Besuche 10, Schreibtisch 2, Küche 2, Fotobox 1. Stimmen: pets 1. Sentry 7 Tage: nichts Neues.
+- Annahme: der Satz ersetzt an den zwei Tagen auch "Welcome back ... days counted"; Überschrift und Zahl bleiben.
+
 ## 30 Dec 2026: Ein Tipp läuft, ein Doppeltipp springt (live)
 - Sisi: "Finde Navigation der Figur bisschen verwirrend", "Im Wald". Nachgemessen: drei von vier Tipps begannen mit einem Sprung, danach ging es oft laufend weiter; ein Tipp über den Bach schickte die Figur erst zurück zur Brücke; an jeder Kurve bremste sie.
 - Jetzt: ein Tipp = hinlaufen, weit weg = rennen, neuer Tipp = sofort umdrehen, Doppeltipp = Sprung. Über den Bach geht es geradeaus mit einem Satz. Ein langsamer Tipp zählt auch als Tipp.
