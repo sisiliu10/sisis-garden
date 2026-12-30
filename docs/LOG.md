@@ -4,6 +4,21 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+(Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
+
+## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
+- Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
+- Annahmen: Abgesetzt bleiben sie auch bei Besuchen zu Hause. Beide sind passend zu den anderen Tieren neu gezeichnet.
+
+## 28 Dec 2026: Igel, Hasen und Katzen noch einmal schöner (Sisi: "Bitte schöner")
+- Igel von der Seite: spitze Schnauze, runder Rücken mit ruhigen Stacheln statt abstehender Einzelpixel. Hasen sitzen aufrecht und schauen dich an, mit Bauch, Pfoten und Puschelschwanz. Katzen haben einen runderen Kopf ohne traurigen Mund. Die kleinen Begleiter sehen aus wie die großen.
+- Sisi, 29 Dec: "Die sollen gar nicht schlafen". Alle eigenen Tiere, die graue Katze und die kleinen Begleiter bleiben jetzt wach, die Schlafbilder sind raus. Mochi macht sein Nickerchen weiter, wenn man ihn in sein Bett schickt.
+
+## 28 Dec 2026: Die kleinen Tiere sind neu gezeichnet
+- Sisi: "also make the small animals look better", "I look at every pixel". Hund, Katze, Hase, Küken und Igel sind Pixel für Pixel von Hand gezeichnet, dazu die graue Gartenkatze und die Enten auf dem selbst gegrabenen Teich.
+- Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
+- Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
+
 ## 29 Dec 2026: the games in the world look alive and belong to their place
 - Sisi: "Sind die Spiele gut positioniert?", "sieht man visuell dass man drauf klicken kann? Nur subtle ... Sollen zu dem jeweiligen Ort passen & nicht Random aussehen".
 - Built (`10-places.js`): one small move each every 6 s, never two at once (`GP_MOVE`): egg wobbles, quiz card turns, disc drops, camera flashes, spark on the rainbow.
@@ -58,6 +73,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Assumptions: up to three talks a day with each of the five; Pia never gossips about herself; portal build has no own-words button.
 - Sisi, 17:20: "Ja aber überlege ob ästhetisch", so before going live: portraits redrawn (chest and shoulders instead of cut-off heads, bigger eyes with colour, no specks), the café goes darker behind whoever speaks, A B C in the readable small font.
 - Next: more chapters before the five days are over, or talks written by the AI (a new kind in `functions/agents`, Sisi deploys).
+
 ## 28 Dec 2026: Mit Passwort anmelden (live)
 - Sisi: "Man sollte sich auch mit Passwort anmelden können". Unter dem Knopf steht "Use a password": Email und Passwort. Code und Apple bleiben.
 - Noch keins oder vergessen: "No password? Get a code", nach dem Code wählt man ein Passwort und ist im Garten. Wer schon drin ist: Help, "Password".
@@ -78,6 +94,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Ein Tipp auf Otto öffnet ein Gespräch: er steht groß hinter einem Blatt Papier, man wählt aus drei Antworten, er reagiert mit Gesicht, Satz und Herzen. Fünf Kapitel Geschichte (der Hecht, der Knopf, Rosa), eins am Tag, dazu zehn Alltagsgespräche, die Regen, Ernte, Fische, Tiere und Gartentage kennen.
 - Er merkt sich alles: nach frechen Antworten ist er beim nächsten Mal beleidigt, und Pia weiß Bescheid.
 - Annahmen: zu den Schichten dazu statt ersetzen, keine Münzen, zwei Alltagsgespräche am Tag, keine KI. Offen: die anderen Bewohner und KI-Gespräche als Nachschub.
+
 ## 28 Dec 2026, Session 13:13: In der Schicht sieht man sich wieder ganz
 - Rückblick: volle Suite auf main nach den Merges vom Vormittag, eine Rote: "jump everywhere" im Wald. Kein Fehler im Spiel: ein zufällig gelegter Stock der Schmiede lag unter dem Tipp-Punkt des Tests, und ein Tipp auf einen Stock läuft (richtig) zum Stock. Der Test räumt die Funde jetzt vorher weg (`__smithAway`).
 - Beim Spielen gefunden (Sisis neue Schicht im Baum-Café): bei Cappuccino und Croissant stand man genau hinter dem Schokoladen- bzw. dem weißen Kuchen auf der Theke, vom eigenen Gesicht sah man nur den Haarrand. Jetzt stehen die vier Plätze hinter der Theke zwischen den beiden Kuchen (`shfStand` aus `CT_CAKES`), man sieht sich an jeder Kachel ganz, mit Schürze. Theke, Kacheln und Kuchen sind unverändert. Neue Prüfung in "shift".
@@ -98,6 +115,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Schichten: ein Tipp auf die Tafel, man steht mit Schürze hinter der Theke, Ida macht Pause auf dem Balkon. Die Bewohner wünschen sich etwas in einer Blase, man bringt es ihnen. Bis zu drei Leute zusammen. Das Fenster "Serve" ist dafür weg.
 - Technik: Hintergrund, Theke und Krone werden einmal pro Breite und Jahreszeit gemalt, ein Bild kostet so viel wie vorher. Sitzplatznummern sind geblieben.
 - Annahmen: 70 Sekunden, 12 Gäste als Ziel, 15 Münzen wie bei Serve, höchstens dreimal am Tag. Endet die Schicht dessen, der angefangen hat, ist sie für alle vorbei. Terrasse, Garten ums Café und Kreidetafel sind raus.
+
 ## 28 Dec 2026: Im Bett liegt man jetzt wirklich
 - Sisi: "Figur sieht im Bett weird aus". Bisher stand der Kopf aufrecht auf dem Kissen, mit Mütze und ohne Körper.
 - Jetzt liegt der Kopf schräg auf dem Kissen (`rmSleepHead`, jede Frisur, Mütze und Brille ab), die Decke reicht bis zum Kinn und wölbt sich über dem Körper, der leise atmet (`rmDuvet`, geht mit jeder Bettform und jedem Muster, auch zu zweit).
@@ -214,6 +232,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 27 Dec 2026: Das Schaf neu gezeichnet (live)
 - Sisi: "Schaf redesign", ihre Wahl aus drei Entwürfen: das Wolkenschaf. Helles Gesicht, Hängeohren, Locken am Rand, zwei dunkle Hufe, gleicher Stil wie Huhn und Hase. Vorher braunes Gesicht mit runden Ohren.
 - Nicht gewählt: dunkles Gesicht, Wollknäuel mit Blume.
+
 ## 27 Dec 2026, iOS app: notifications and Game Center (for 1.0.2)
 - Built: Sisi's "ja pls enable" and "Ja mach das". Plugins `GardenPush` and `GameCenter` in `CapacitorView.swift` (no npm package),
   `12-push.js` (question at the first sowing or letter, local note for ripe crops, letter push through agents 'push-letter' and APNs),
@@ -278,6 +297,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - André (Wunsch 19:40): "Man kann dich nicht auf die Parkbank setzen". Sisi: "Fix". Ein Tipp auf die gekaufte Bank hob sie hoch, im Garten von Freunden passierte nichts.
 - Jetzt läuft man hin und setzt sich, im eigenen Garten und bei Freunden, auch zu zweit nebeneinander. Tipp daneben oder Pfeiltaste = aufstehen. Verschieben geht weiter durch Ziehen.
 - Gebaut mit den Plätzen vom Lagerfeuer (Platz 2 bis 4), nichts Neues gespeichert.
+
 ## 26 Dec 2026: Gelesene Briefe bleiben gelesen (live)
 - André (Wunsch 19:41): "Die Briefe sind immer wieder ungelesen in der Post".
 - Zwei Ursachen: Was gelesen ist, stand nur im Browser des einen Geräts (anderes Gerät, App oder gelöschter Browserspeicher = alles wieder ungelesen). Und jede gegossene Pflanze machte aus der Gieß-Nachricht eine neue.
