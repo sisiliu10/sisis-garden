@@ -13,10 +13,10 @@ const CFW=232,CF_DX=116,CF_TB=316;   /* as wide as a phone; CF_TB = where the pa
 const CF_INK='#2a2430',CF_IDA={x:120,y:132},CF_BAR=[58,150,146],CF_BARGAP=158,CF_MACH=73;   /* the bar: its left and right end, the row up to which you are behind it; the way round its right end */
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
 const CF_TA=[52,224],CF_T2=[182,250],CF_TC=[54,288],CF_LOVE=[180,304],CF_RUG=[116,240],CF_STAGE=[146,196];   /* the four mushroom tables; the open spot under the lamps */
-const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[136,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];   /* the cat, Gerald, the way out, the board with the shifts, the toadstools at the bar, the foot of the mushroom steps */
+const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[134,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];   /* the cat, Gerald, the way out, the board with the shifts, the toadstools at the bar, the foot of the mushroom steps */
 /* the seats: x, y of the sitter's feet, the kind, and where you stand when you get up. The numbers are older than the tree:
    'gone' ones keep their place, so saved and live seat numbers keep their meaning. */
-const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-23,ty+1,'stump',tx-23,ty+11],[tx+23,ty+1,'stump',tx+23,ty+11]];
+const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-27,ty+1,'stump',tx-27,ty+11],[tx+27,ty+1,'stump',tx+27,ty+11]];   /* 27: the cap ends beside whoever sits there, it never cuts through them (Sisi, 30 Dec 2026) */
 const CF_SEATS=[...cfTwo(CF_TA),CF_GONE,...cfTwo(CF_TC),CF_GONE,CF_GONE,...cfTwo(CF_LOVE),...cfTwo(CF_T2),
   [186,62,'balc',...CF_FOOT],[220,62,'balc',...CF_FOOT],[23,112,'swing',29,172],...CF_STOOLS.map(([x,y])=>[x,y,'stool',x,y+11]),CF_GONE,CF_GONE,CF_GONE];   /* 0-1 and 3-4 left, 9-10 and 7-8 right (7-8 with the candle), 11-12 the balcony, 13 the swing, 14-16 the bar */
 let cSeat=null;

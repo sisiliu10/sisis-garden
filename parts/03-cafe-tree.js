@@ -1,4 +1,4 @@
-/*6c9c56c728*/
+/*4f5a7d8ddb*/
 
 
 
@@ -40,7 +40,7 @@ const ctTable=c=>ctSpr('tab'+c,52,36,26,28,wn=>{X.globalAlpha=.25;ell(1,1,18,3,'
 ctIt(0,-10,()=>{R(-5,-13,11,13,'#f6ead2');R(3,-13,3,13,'#d9c4a3');R(-6,-3,13,3,'#f6ead2');ell(0,-14,21,6,shade(c,-.25));ell(0,-17,21,6,c);});[[-14,-17],[-4,-21],[7,-14],[14,-18],[-9,-14],[3,-22]].forEach(([p,q])=>ell(p,q,2,1,'#fffdf7'));});
 
 const ctStool=()=>ctSpr('stool',26,30,13,26,()=>{X.globalAlpha=.25;ell(1,1,8,2,'#10241a');X.globalAlpha=1;ctIt(0,-10,()=>{R(-2,-15,5,15,'#f6ead2');R(2,-15,1,15,'#d9c4a3');R(-3,-2,7,2,'#f6ead2');ell(0,-16,8,3,'#d9483b');ell(0,-18,8,3,'#d9483b');});R(-5,-19,2,1,'#fffdf7');R(1,-20,3,1,'#fffdf7');R(4,-17,2,1,'#fffdf7');});
-const ctStump=()=>ctSpr('stump',24,20,12,17,()=>{X.globalAlpha=.22;ell(1,1,9,2,'#10241a');X.globalAlpha=1;const c=stumpCv();X.drawImage(c,-(c.width>>1),1-c.height);});
+const ctStump=()=>ctSpr('stump',24,20,12,17,()=>{X.globalAlpha=.22;ell(1,1,9,2,'#10241a');X.globalAlpha=1;const c=stumpCv(true);X.drawImage(c,-(c.width>>1),1-c.height);});
 
 const ctGerald=()=>ctSpr('ger',34,42,16,38,()=>{X.globalAlpha=.25;ell(1,1,8,2,'#10241a');X.globalAlpha=1;ctIt(0,-16,()=>{R(-5,-7,11,7,'#a06c48');R(-4,-1,9,1,'#6b4430');R(-7,-10,15,4,'#6b4430');for(let i=-6;i<8;i+=3)R(i,-9,2,1,'#a06c48');
 [[-6,-15,'#3c8a3a'],[6,-14,'#3c8a3a'],[-2,-20,'#4f9e43'],[4,-22,'#4f9e43'],[-7,-22,'#4f9e43'],[0,-27,'#84bc52'],[8,-19,'#4f9e43']].forEach(([a,b,c])=>{ell(a,b,4,2,c);R(a-2,b-1,2,1,shade(c,.25));R(a,b,1,1,shade(c,-.25));});R(0,-20,1,10,'#2f7a3a');});
@@ -159,7 +159,7 @@ g.save();g.beginPath();g.rect(x-24,hip-46,48,46);g.clip();drawAvatar(g,x,hip+5,l
 if(k==='swing'){ctSwing(t,dx=>cfSitBody(x+dx,y+7,y-3,look,t,bl,sp,i));return;}
 ctStump()(x,y);cfSitBody(x,y,y-10,look,t,bl,sp,i);}
 function cfSitBody(x,y,top,look,t,bl,sp,i){
-if(look.chick){x+=i===undefined?0:({0:-4,3:-4,7:-4,9:-4,1:4,4:4,8:4,10:4})[i]||0;drawAvatar(g,x,top+6,look,{sit:true,t,blink:bl});return;}
+if(look.chick){drawAvatar(g,x,top+6,look,{sit:true,t,blink:bl});return;}
 g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();
 if(sp&&((t+i*1.7)%7)<1.3){const cy=top-11;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#8a5a36');R(x+7,cy+1,2,2,CF_INK);}
 g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();cfLegs(x,y,top,look);}
@@ -180,7 +180,7 @@ CF_SEATS.forEach(([x,y,k],i)=>{if(k==='gone'||sat.has(i)||k==='stool'&&mine)retu
 [['TA',CF_TA,'#d9483b'],['T2',CF_T2,'#f2a03a'],['TC',CF_TC,'#f2a03a'],['LO',CF_LOVE,'#d9483b']].forEach(([k,[x,y],c])=>list.push({y:y+1.5,d:()=>{ctTable(c)(x,y);if(!shfOn())ctOnTable(k,x,y,t);if(k==='TC')drawCafeFinds(t,'coin');}}));
 list.push({y:57,d:()=>{const x=CF_DX+87;ctSpr('btab',26,22,13,18,()=>{ctIt(0,-7,()=>{ell(0,-11,8,2,'#fffdf7');R(-1,-9,3,9,'#8a5a36');});ctCup(-3,-14,'#4b9bd6');})(x,62);}},{y:64,d:ctRail},
 {y:CF_GER[1],d:()=>ctGerald()(...CF_GER)},{y:CF_JAR[1],d:cfJar},{y:CF_CAT[1],d:()=>ctCat(...CF_CAT,t)},{y:CF_SIGN[1],d:()=>ctExit()(...CF_SIGN)},{y:CF_PLAN[1],d:()=>shfBoard(t)});
-const seated=(i,look,bl,sp,after)=>list.push({y:CF_SEATS[i][1]+(look.chick?2:.2),d:()=>{const up=i===cSeat&&look===mineLook?cfClimbAt():null;if(up){if(CF_SEATS[i][2]!=='swing')ctStump()(CF_SEATS[i][0],CF_SEATS[i][1]);else ctSwing(t);drawAvatar(g,up[0],up[1],look,{shadow:false,t,blink:bl,frame:1});return;}cfSitDraw(i,look,t,bl,sp);after&&CF_SEATS[i][2]!=='stool'&&after(CF_SEATS[i][0],cfHandY(i));}});
+const seated=(i,look,bl,sp,after)=>list.push({y:CF_SEATS[i][1]+(CF_SEATS[i][2]==='stump'?1:.2),d:()=>{const up=i===cSeat&&look===mineLook?cfClimbAt():null;if(up){if(CF_SEATS[i][2]!=='swing')ctStump()(CF_SEATS[i][0],CF_SEATS[i][1]);else ctSwing(t);drawAvatar(g,up[0],up[1],look,{shadow:false,t,blink:bl,frame:1});return;}cfSitDraw(i,look,t,bl,sp);after&&CF_SEATS[i][2]!=='stool'&&after(CF_SEATS[i][0],cfHandY(i));}});
 const mineLook=meLook();
 if(cSeat!==null)seated(cSeat,mineLook,blink,false,(x,y)=>cfHeldDraw(x,y,t,true));
 else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;

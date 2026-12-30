@@ -1,4 +1,4 @@
-/*cd532f5293*/
+/*e771869b78*/
 
 
 
@@ -13,10 +13,10 @@ const CFW=232,CF_DX=116,CF_TB=316;
 const CF_INK='#2a2430',CF_IDA={x:120,y:132},CF_BAR=[58,150,146],CF_BARGAP=158,CF_MACH=73;
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#9f9ca2',top:'#5f9a50',shirt:'tee',bottom:'pants',bottomColor:'#4a3830',acc:'none',hat:'none',feet:'shoes',coat:'none'};
 const CF_TA=[52,224],CF_T2=[182,250],CF_TC=[54,288],CF_LOVE=[180,304],CF_RUG=[116,240],CF_STAGE=[146,196];
-const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[136,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];
+const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[134,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];
 
 
-const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-23,ty+1,'stump',tx-23,ty+11],[tx+23,ty+1,'stump',tx+23,ty+11]];
+const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-27,ty+1,'stump',tx-27,ty+11],[tx+27,ty+1,'stump',tx+27,ty+11]];
 const CF_SEATS=[...cfTwo(CF_TA),CF_GONE,...cfTwo(CF_TC),CF_GONE,CF_GONE,...cfTwo(CF_LOVE),...cfTwo(CF_T2),
 [186,62,'balc',...CF_FOOT],[220,62,'balc',...CF_FOOT],[23,112,'swing',29,172],...CF_STOOLS.map(([x,y])=>[x,y,'stool',x,y+11]),CF_GONE,CF_GONE,CF_GONE];
 let cSeat=null;
