@@ -3615,7 +3615,7 @@ def gate(pw, chk, device):
         if c.mobile and not pg.evaluate("()=>window.__gateTall"):
             # phones keep the plain background until the tall picture has Vera's "ship" (7 Dec 2026)
             pg.wait_for_timeout(1500)
-            n = pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            n = pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/\\/gate-/.test(e.name)).length")
             chk("phones: no picture yet (waits for Vera), nothing loaded", pg.evaluate(GATE_PX) is None and n == 0, str(n))
             bb = pg.locator(".gcard").bounding_box(); vw = pg.viewport_size["width"]
             chk("on the phone the card stays in the middle and can be used", abs(bb["x"] + bb["width"] / 2 - vw / 2) < 4 and seen(c.btn("Email me a code")), str(bb))
@@ -3651,7 +3651,7 @@ def gate(pw, chk, device):
         c2 = Ctx(pw, device)
         try:
             c2.open(); c2.pg.wait_for_timeout(1500)
-            n = c2.pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            n = c2.pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/\\/gate-/.test(e.name)).length")
             chk("signed-in players never load the picture", n == 0, str(n))
         finally:
             c2.close()
