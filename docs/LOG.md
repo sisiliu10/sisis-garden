@@ -10,6 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi dazu: "Die Figur springt nur noch meist", "Fand davor besser", "Im Wald bewegt sich die Figur manchmal von alleine ein Stück weiter": nach einem Sprung lief sie den Rest des Wegs, Tipps im Sprung wirkten erst nach der Landung, und ein Wisch zur Seite zog sie ein Stück mit. Alles drei ist weg, der Finger führt sie erst, wenn er 0,35 s ruht.
 - Annahmen: gilt überall gleich, nicht nur im Wald; Brücke und Liane bleiben, auf Mochi geht es über die Brücke.
 
+## 30 Dec 2026: Die Tiere am Gartentor laufen hin und her
+- Sisi: "Die Fuchs Figur soll so hin und herlaufen".
+- Gebaut (`10-gate.js`): alle fünf reisenden Tiere spazieren links von ihrem Platz auf und ab, mit Schritten und in ihrem eigenen Tempo (Schildkröte langsam, Maus flink, Frosch hüpft), und machen Pausen. Kommst du näher, liegt der Finger auf ihnen oder ist ihr Papier offen, bleiben sie stehen und schauen zu dir.
+- Annahme: gilt für alle fünf, nicht nur für den Fuchs.
+
 ## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln
 - Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.

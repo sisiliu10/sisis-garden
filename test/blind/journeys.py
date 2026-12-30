@@ -6026,6 +6026,11 @@ def gate_visit(pw, chk, device):
         chk("a new gardener has no visitor yet", not G()["on"], str(G()))
         pg.evaluate("()=>{window.__vgXP(60);window.__gateSet(0)}"); near()
         g = G(); chk("from level 2 the fox stands at the gate", g["here"] and g["who"] == "fox" and not g["path"], str(g))
+        pg.evaluate("()=>window.__avAt(120,330)"); xs = []
+        for _ in range(26): xs.append((lambda q: (q["at"][0], q["go"]))(G())); pg.wait_for_timeout(250)
+        chk("it strolls to and fro", max(x for x, _ in xs) - min(x for x, _ in xs) >= 12 and any(go for _, go in xs), str(xs))
+        near(); a = G(); pg.wait_for_timeout(1500); b = G()
+        chk("you come near: it stops and looks at you", a["at"] == b["at"] and not b["go"] and b["dir"] == -1, str([a, b]))
         have = crate(g["wish"])
         if have: pg.evaluate("k=>window.__gateCrate(k,0)", g["wish"])
         tap(); chk("a tap: you walk over, it says hello", wait_text_fn(pg, lambda: G()["open"], 5000) and "Would you have" in paper(), paper() if G()["open"] else "")
