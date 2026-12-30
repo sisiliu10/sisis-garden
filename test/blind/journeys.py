@@ -156,7 +156,7 @@ def sow_and_water(pw, chk, device):
         # Sisi, 30 Dec 2026: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen": close to a row it clicks in, at the same distance; further off it stays free
         pg.evaluate("()=>{[[94,290],[160,312]].forEach(p=>window.__flAdd('toadstool',...p))}")
         W = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); last = lambda: (F()["plants"][-1]["x"], F()["plants"][-1]["y"])
-        x, y = W(160, 308); fire("pointerdown", x, y); pg.wait_for_timeout(750); lift = 0
+        x, y = W(160, 308); fire("pointerdown", x, y); wait_text_fn(pg, lambda: mode() is not None, 4000); lift = 0
         def to(wx, wy):
             """the finger so that the plant would stand at (wx,wy) without any help"""
             X, Y = W(wx, wy - 4 - lift); fire("pointermove", (x + X) / 2, (y + Y) / 2); fire("pointermove", X, Y); pg.wait_for_timeout(80); return last()
