@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Sun & Rain allein mit nur einer Figur
+- Sisi: "Wenn man hier alleine spielt sollte man nur eine Figur weiterbewegen müssen". Allein steuerst du Sunny, Drip läuft von selbst in deinen Schritten hinterher und kann nicht hineinfallen. Der Knopf zum Wechseln ist weg.
+- Sunny sammelt auch die blauen Tropfen, Platten und Hebel bleiben an, Aufzüge fahren hin und her, eine der beiden Türen reicht. Auf Drips Kopf springen geht weiter: in der Luft wartet Drip.
+- Geprüft: alle zwölf Level im echten Spielablauf allein mit drei Sternen geschafft (Zufallsspieler mit der Physik des Spiels). Zu zweit ist alles wie vorher.
+- Annahme: allein ist man immer Sunny; in Root Cellar und Two Towers schaltet eine Platte allein den Aufzug auf der eigenen Seite.
+
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
