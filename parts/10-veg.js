@@ -1,4 +1,4 @@
-/*720f1b1c91*/
+/*1306e873dc*/
 const VEG=[
 {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
 {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
@@ -1105,7 +1105,7 @@ if(!(vgM.classList.contains('show')&&box.classList.contains('vgstand')))vgStandK
 VEG.forEach(v=>{if(b[v.k]&&!vgStandK.includes(v.k))vgStandK.push(v.k);});
 const F=vgStandFit(vgStandK.length),u=F.u;p.classList.remove('wide');
 vgM.querySelector('#vegT').textContent=visiting?'Their stand':'Your stand';box.textContent='';box.className='vegl vgstand';p.style.setProperty('--vu',u+'px');
-box.style.width=(F.W+6)*u+'px';box.style.height=F.H*u+'px';box.append(vgStandBack(F));
+p.style.setProperty('--sw',(F.W+6)*u+'px');p.style.setProperty('--sh',F.H*u+'px');box.append(vgStandBack(F));
 const at=(e,x,y,w,h)=>{e.style.left=x*u+'px';e.style.top=y*u+'px';e.style.width=w*u+'px';e.style.height=h*u+'px';return e;};
 let all=0,cnt=0;const x0=8+Math.floor((F.W-10-F.c*F.cell)/2);
 vgStandK.forEach((k,i)=>{const v=vegBy(k),n=b[k]||0;if(!n)return;const e=document.createElement(visiting?'div':'button');e.className='vgst';e.dataset.k=k;
