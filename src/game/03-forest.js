@@ -573,9 +573,9 @@ function underCv(k,s,p){const r=rng(s*17+p*5+k.length),sn=wdSnowNow;
   if(k==='bell')return wdPaint(15,12,c=>{[[2,5],[5,2],[8,4],[11,3],[13,6]].forEach(([x,y],i)=>{cR(c,x,y,1,11-y,'#4f9e43');cR(c,x-1,y,2,2,i%2?'#c9a6e8':'#8fa0d6');cR(c,x+1,y+3,1,1,i%2?'#8fa0d6':'#c9a6e8');});cR(c,3,9,9,2,'#3c8a3a');},'#10241a');
   return wdPaint(15,12,c=>{[[4,5,3],[10,7,2]].forEach(([x,y,a])=>{cR(c,x,y,1,11-y,'#eef3f2');cR(c,x-a,y-1,2*a+1,2,'#52a3b4');cR(c,x-a+1,y-2,2*a-1,1,'#a8e0da');cR(c,x-a,y-1,a,1,'#a8e0da');});},'#2a2430');}
 const WD_UNDER={fern:1,shrub:1,rock:1,bell:1,glow:1};
-function stumpCv(){return wdPaint(18,15,c=>{cR(c,3,6,12,7,'#6a4a30');cR(c,3,6,2,7,'#8a6a44');cR(c,13,6,2,7,'#4a3220');cR(c,2,12,14,2,'#5e4030');cR(c,1,13,3,1,'#5e4030');cR(c,14,13,3,1,'#4a3220');
+function stumpCv(clean){return wdPaint(18,15,c=>{cR(c,3,6,12,7,'#6a4a30');cR(c,3,6,2,7,'#8a6a44');cR(c,13,6,2,7,'#4a3220');cR(c,2,12,14,2,'#5e4030');cR(c,1,13,3,1,'#5e4030');cR(c,14,13,3,1,'#4a3220');
   cR(c,4,3,10,1,'#c9a46a');cR(c,3,4,12,2,'#c9a46a');cR(c,4,6,10,1,'#b8935c');cR(c,6,4,6,1,'#a8844e');cR(c,8,4,2,1,'#c9a46a');cR(c,5,5,1,1,'#a8844e');cR(c,12,5,1,1,'#a8844e');
-  cR(c,3,7,2,3,'#5e9a40');cR(c,4,3,3,1,'#5e9a40');
+  if(clean!==true){cR(c,3,7,2,3,'#5e9a40');cR(c,4,3,3,1,'#5e9a40');}   /* moss */
   if(wdSnowNow){cR(c,4,2,10,1,SNW.hi);cR(c,3,3,12,1,SNW.hi);cR(c,3,4,12,1,SNW.b);cR(c,12,3,3,2,SNW.b);for(let x=3;x<15;x++)if(x%3)cR(c,x,5,1,1,SNW.sh);}},'#2a2430');}
 // fly agarics (Sisi: "Fliegenpilze sollten da auch sein"): a red cap with white flecks, a cream stem with a little
 // skirt and a bulb at the foot. Sizes: big dome, medium, wide and flat (older), small.

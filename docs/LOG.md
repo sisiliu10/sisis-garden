@@ -4,10 +4,30 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+
 ## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln
 - Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
 - Annahmen: ohne Worte, Münzen oder Hinweis, jeder sieht nur seine eigenen, die meisten kommen nur manchmal (`GAG`). Nichts wird gespeichert.
+
+## 30 Dec 2026, night: café shifts nicer and more fun (Sisi: "visuell nicer und more fun")
+- Look: brighter evening while a shift runs, the four things big in a shelf in the counter (no white cards over the stools), a garland of twelve lanterns instead of "2/12", a clock on the wall instead of the bar.
+- Fun: six forest animals as guests, you run, five in a row = sugar rush with double counting, guests with two wishes, Herr Krümel steals from the cake (tap him), three hearts at 12/24/36, a crown for your best round.
+- From the balcony you climb down mushroom by mushroom (Sisi: "bitte Treppen runtersteigen"), Ida too, on her break; from the swing you jump.
+- Fixed: the table's cap cut through whoever sat at it (Sisi: "Visual mistake"); stools a little further out, no moss on them.
+- Assumption: coins stay as they were (15 at 12 guests, three times a day).
+
+## 30 Dec 2026: Sun & Rain allein mit nur einer Figur
+- Sisi: "Wenn man hier alleine spielt sollte man nur eine Figur weiterbewegen müssen". Allein steuerst du Sunny, Drip läuft von selbst in deinen Schritten hinterher und kann nicht hineinfallen. Der Knopf zum Wechseln ist weg.
+- Sunny sammelt auch die blauen Tropfen, Platten und Hebel bleiben an, Aufzüge fahren hin und her, eine der beiden Türen reicht. Auf Drips Kopf springen geht weiter: in der Luft wartet Drip.
+- Geprüft: alle zwölf Level im echten Spielablauf allein mit drei Sternen geschafft (Zufallsspieler mit der Physik des Spiels). Zu zweit ist alles wie vorher.
+- Annahme: allein ist man immer Sunny; in Root Cellar und Two Towers schaltet eine Platte allein den Aufzug auf der eigenen Seite.
+
+## 30 Dec 2026: Honey Maze steuert sich mit dem Finger statt mit Wischen (live)
+- Sisi: "Honey maze spiel verwirrend", gemeint ist die Steuerung. Die Biene fliegt jetzt dorthin, wo der Finger ist: antippen, halten oder den Weg zeichnen. Eine weiße Linie zeigt den Weg, am Ende bleibt sie stehen. Vorher flog sie nach einem Wisch immer weiter und hielt mal an einer Gabelung, mal nicht.
+- Fehler vom 25. Dez. behoben: Antippen rechnete mit falschem Maßstab und schickte die Biene oft in die falsche Richtung.
+- Am Anfang zeichnet eine kleine Hand einen Weg vor (Computer: Pfeile), die Wespen warten auf die erste Bewegung. Pfeiltasten: halten = fliegen, loslassen = stehen bleiben.
+
 
 ## 30 Dec 2026: moving a plant shows only Undo and Done
 - Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".

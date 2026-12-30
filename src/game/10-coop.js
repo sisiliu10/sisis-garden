@@ -5,12 +5,15 @@
 // follows you; every gem lets a rainbow grow across the sky, grass blooms where both have walked, a jump on the other one's
 // head throws you high up (that is how you reach the rainbow star), mushrooms ('b') too, and a fall only costs a second.
 // Play: online with someone at the same place (each on their own phone or laptop), two at one keyboard (WASD + arrows),
-// two on one tablet (two sets of buttons), or alone (switch between the two). Online, each player moves their own
+// two on one tablet (two sets of buttons), or alone (Sisi, 30 Dec 2026: only one of them to move): you are Sunny, Drip runs
+// after you in your steps, nothing hurts Drip, Sunny takes both kinds of gems, a plate stays down, lifts and rafts go to and
+// fro by themselves, either door will do. Online, each player moves their own
 // character and sends it on a small channel of its own (bridge: window.__co); plates follow both characters on every
 // screen, levers and gems travel as events, a fall restarts the level for both.
 const CO_T=8,CO_C=30,CO_R=20,CO_LW=240,CO_LH=160;
 const CO_G=560,CO_JUMP=-164,CO_HEAD=-215,CO_SHROOM=-232,CO_RUN=64,CO_FALL=260,CO_CW=8,CO_CH=11;
 const CO_NAME={sun:'Sunny',rain:'Drip'};
+// (one = the hint when you play alone, oneg = alone, which plate or lever starts which lift)
 // levels: a grid filled with rectangles (# solid, f embers, w water, m mud), then the things in it (tile coordinates)
 const CO_LEVELS=[
   {n:'Morning Dew',m:0,star:[3,5],
@@ -20,19 +23,19 @@ const CO_LEVELS=[
    start:{sun:[2,17],rain:[4,17]},door:{sun:[3,2],rain:[6,2]},
    gem:[['sun',10,17],['sun',21,16],['sun',9,12],['sun',11,7],['sun',17,2],['rain',15,17],['rain',22,17],['rain',17,12],['rain',18,7],['rain',19,2]],
    btn:[[19,12,1]],lev:[[13,2,1]],plat:[{c:22,r:8,w:4,h:1,tc:22,tr:3,g:1}],
-   tip:'Stand on the plate: the lift goes up'},
+   tip:'Stand on the plate: the lift goes up',one:'The plate starts the lift'},
   {n:'The Long Pond',m:0,star:[16,6],
    fill:[['#',1,18,28,18],['m',9,18,20,18],['#',24,16,25,17],['#',26,14,28,17],['#',12,13,23,13],['f',19,13,20,13],['w',15,13,16,13]],
    start:{sun:[2,17],rain:[4,17]},door:{sun:[13,12],rain:[17,12]},
    gem:[['rain',11,16],['sun',16,16],['sun',21,17],['rain',22,17],['sun',20,12],['rain',15,12]],
    btn:[[3,17,1],[23,17,1]],lev:[],plat:[{c:6,r:17,w:3,h:1,tc:18,tr:17,g:1}],
-   tip:'One holds the plate, one rides'},
+   tip:'One holds the plate, one rides',one:'The plate starts the raft'},
   {n:'Root Cellar',m:1,star:[14,3],
    fill:[['#',1,18,28,18],['#',14,10,15,17],['#',1,9,9,9],['#',14,9,15,9],['#',20,9,28,9],['w',4,9,5,9],['f',24,9,25,9],['m',7,18,8,18],['m',21,18,22,18]],
    start:{sun:[2,17],rain:[27,17]},door:{sun:[6,8],rain:[23,8]},
    gem:[['sun',5,17],['sun',11,13],['sun',9,8],['sun',27,8],['rain',24,17],['rain',18,13],['rain',20,8],['rain',2,8]],
    btn:[[20,17,1],[6,17,2]],lev:[[3,8,2],[26,8,1]],plat:[{c:10,r:17,w:4,h:1,tc:10,tr:9,g:1},{c:16,r:17,w:4,h:1,tc:16,tr:9,g:2}],
-   tip:'You lift each other up'},
+   tip:'You lift each other up',one:'The plate starts the lift',oneg:[2,1]},
   // levels 4 to 8 (2 Dec 2026): each was checked with the game's own physics (every gem and both doors reachable, no
   // step can be skipped without the other one's help)
   {n:'Stepping Stones',m:0,star:[15,3],
@@ -40,13 +43,13 @@ const CO_LEVELS=[
    start:{sun:[2,17],rain:[4,17]},door:{sun:[3,11],rain:[5,11]},
    gem:[['sun',7,15],['rain',11,15],['sun',14,16],['rain',15,16],['rain',18,17],['sun',21,17],['rain',22,9],['sun',18,9],['sun',15,9],['rain',16,9],['sun',9,9],['rain',10,9]],
    btn:[],lev:[],plat:[],
-   tip:'Sunny likes embers, Drip likes water'},
+   tip:'Sunny likes embers, Drip likes water',one:'Embers are cosy, water is not'},
   {n:'Drawbridge',m:2,star:[9,2],
    fill:[['#',8,9,9,11],['#',1,11,5,11],['m',6,11,7,11],['f',10,11,11,11],['#',12,11,13,11],['w',14,11,15,11],['#',16,11,21,11],['#',1,18,9,18],['m',10,18,17,18],['#',18,18,28,18]],
    start:{sun:[2,17],rain:[4,17]},door:{sun:[2,10],rain:[4,10]},
    gem:[['sun',5,15],['rain',3,15],['sun',12,15],['rain',15,15],['sun',25,13],['rain',24,13],['rain',11,8],['sun',15,8],['sun',8,7],['rain',9,7],['rain',6,9]],
    btn:[[7,17,1],[21,17,2]],lev:[[19,17,1],[18,10,2]],plat:[{c:10,r:15,w:8,h:1,tc:10,tr:18,g:1},{c:23,r:17,w:4,h:1,tc:23,tr:11,g:2}],
-   tip:'The plate lowers the bridge'},
+   tip:'The plate lowers the bridge',one:'The plate starts the bridge'},
   {n:'Raft Ride',m:1,star:[14,10],
    fill:[['#',26,16,28,18],['#',1,18,3,18],['m',4,18,12,18],['#',13,18,15,18],['m',16,18,23,18],['w',24,18,24,18],['#',25,18,25,18]],
    start:{sun:[1,17],rain:[2,17]},door:{sun:[26,15],rain:[28,15]},
@@ -58,7 +61,7 @@ const CO_LEVELS=[
    start:{sun:[2,17],rain:[27,17]},door:{sun:[13,3],rain:[16,3]},
    gem:[['sun',5,17],['sun',8,15],['sun',6,11],['sun',6,6],['sun',10,4],['sun',2,5],['rain',24,17],['rain',21,15],['rain',23,11],['rain',23,6],['rain',19,4],['rain',27,5]],
    btn:[[3,17,1],[22,12,2],[7,12,3],[22,7,4]],lev:[],plat:[{c:10,r:17,w:4,h:1,tc:10,tr:13,g:2},{c:1,r:13,w:4,h:1,tc:1,tr:8,g:4},{c:16,r:17,w:4,h:1,tc:16,tr:13,g:1},{c:25,r:13,w:4,h:1,tc:25,tr:8,g:3}],
-   tip:'Every plate moves a lift'},
+   tip:'Every plate moves a lift',oneg:[1,3,2,4]},
   {n:'The Long Way Up',m:3,star:[24,6],
    fill:[['#',4,5,7,5],['w',8,5,9,5],['#',10,5,11,5],['f',12,5,13,5],['#',14,5,15,5],['m',16,5,17,5],['#',18,5,19,5],['w',20,5,21,5],['f',22,5,23,5],['#',24,5,28,5],['#',1,6,2,12],['#',3,8,3,12],['#',4,10,4,12],['f',5,12,5,12],['w',6,12,6,12],['#',7,12,7,12],['m',8,12,13,12],['#',14,12,14,12],['w',15,12,16,12],['#',17,12,17,12],['f',18,12,19,12],['#',20,12,22,12],['#',1,18,7,18],['m',8,18,19,18],['#',20,18,28,18]],
    start:{sun:[2,17],rain:[4,17]},door:{sun:[26,4],rain:[28,4]},
@@ -71,7 +74,7 @@ const CO_LEVELS=[
    start:{sun:[2,17],rain:[4,17]},door:{sun:[24,12],rain:[27,12]},
    gem:[['rain',7,16],['sun',10,15],['sun',12,16],['rain',15,15],['sun',18,12],['rain',20,11]],
    btn:[],lev:[],plat:[],
-   tip:'Hop on a head and fly'},
+   tip:'Hop on a head and fly',one:'Hop on Drip and fly'},
   {n:'Mushroom Lane',m:1,star:[5,3],
    fill:[['#',1,18,6,18],['m',7,18,10,18],['#',11,18,12,18],['b',11,17,12,17],['m',13,18,17,18],['#',18,18,19,18],['b',18,17,19,17],['m',20,18,22,18],['#',23,18,28,18],
      ['b',24,17,24,17],['#',26,12,28,12],['#',18,10,23,10],['f',20,10,21,10],['#',2,10,7,10]],
@@ -84,7 +87,7 @@ const CO_LEVELS=[
    start:{sun:[2,17],rain:[4,17]},door:{sun:[25,7],rain:[27,7]},
    gem:[['sun',3,12],['rain',5,12],['rain',13,11],['sun',14,10],['sun',19,7],['rain',18,7],['sun',22,5],['rain',23,5]],
    btn:[],lev:[[11,12,1],[22,7,2]],plat:[{c:6,r:17,w:4,h:1,tc:6,tr:13,g:1},{c:17,r:12,w:4,h:1,tc:17,tr:8,g:2}],
-   tip:'Too high? Hop on a head'},
+   tip:'Too high? Hop on a head',one:'Too high? Hop on Drip'},
   {n:'Rainbow Hill',m:3,star:[20,1],
    fill:[['#',1,18,6,18],['m',7,18,9,18],['#',10,18,11,18],['b',10,17,11,17],['m',12,18,14,18],['#',15,18,16,18],['b',15,17,16,17],['m',17,18,18,18],['#',19,18,28,18],
      ['#',24,13,28,17],['b',28,12,28,12],['#',16,7,25,7],['w',18,7,19,7],['f',21,7,22,7],['#',1,7,6,7]],
@@ -118,13 +121,14 @@ function coLevel(n,mode,role){
   n=Math.max(0,Math.min(CO_LEVELS.length-1,n|0));   // a partner on an older version may send a level we do not have
   const L=CO_LEVELS[n],g=coGrid(n);
   const ch=k=>({k,x:L.start[k][0]*CO_T,y:(L.start[k][1]+1)*CO_T-CO_CH,vx:0,vy:0,f:k==='sun'?1:-1,g:true,coy:0,buf:0,on:null,door:false,dead:false,rt:0,anim:0,sq:0,sx0:0,safe:[L.start[k][0]*CO_T,(L.start[k][1]+1)*CO_T-CO_CH],calm:0,back:0,fell:0});
-  co={n,L,g,mode,role:role||'sun',act:'sun',t:0,ph:'play',winT:0,bow:0,star:{x:L.star[0]*CO_T+4,y:L.star[1]*CO_T+4,got:false,gt:0},grass:{},row:0,rowT:0,
+  co={n,L,g,mode,role:role||'sun',t:0,ph:'play',winT:0,bow:0,star:{x:L.star[0]*CO_T+4,y:L.star[1]*CO_T+4,got:false,gt:0},grass:{},row:0,rowT:0,
     ch:{sun:ch('sun'),rain:ch('rain')},
     gems:L.gem.map(([k,c,r])=>({k,x:c*CO_T+4,y:r*CO_T+4,got:false,gt:0})),
     btns:L.btn.map(([c,r,gr])=>({c,r,g:gr,on:false})),levs:L.lev.map(([c,r,gr])=>({c,r,g:gr,v:0})),
-    plats:L.plat.map(p=>({x0:p.c*CO_T,y0:p.r*CO_T,x1:p.tc*CO_T,y1:p.tr*CO_T,w:p.w*CO_T,h:p.h*CO_T,g:p.g,k:0,x:p.c*CO_T,y:p.r*CO_T,dx:0,dy:0})),
+    plats:L.plat.map((p,i)=>({x0:p.c*CO_T,y0:p.r*CO_T,x1:p.tc*CO_T,y1:p.tr*CO_T,w:p.w*CO_T,h:p.h*CO_T,g:mode==='solo'&&L.oneg?L.oneg[i]:p.g,k:0,x:p.c*CO_T,y:p.r*CO_T,dx:0,dy:0,dir:1,rest:0})),
     boing:{},parts:[],sendT:0,sent:''};
-  coCam=null;coShowOv(null);coPaintCtl();coHud();coSay(coBest[n]?'':L.tip,5);
+  if(mode==='solo')coTrailNew();
+  coCam=null;coShowOv(null);coPaintCtl();coHud();coSay(coBest[n]?'':mode==='solo'&&L.one||L.tip,5);
 }
 const coMine=k=>!co||co.mode!=='online'||co.role===k;   // characters this screen moves itself
 
@@ -169,18 +173,25 @@ function coMove(c,inp,dt){
     else if(c.vy<0){ny=s[1]+s[3];c.vy=0;}}
   const o=co.ch[c.k==='sun'?'rain':'sun'],y0=c.y;c.y=ny;
   if(shroom&&fall>40){coFling(c,CO_SHROOM);co.boing[shroom[0]+'_'+shroom[1]]=co.t;return;}
-  if(fall>40&&!c.g&&!o.dead&&Math.abs(o.x-c.x)<CO_CW-1&&y0+CO_CH<=o.y+4&&ny+CO_CH>=o.y){coFling(c,CO_HEAD);o.sq=1;return;}
+  if(fall>40&&!c.g&&!o.dead&&(o.g||co.mode!=='solo')&&Math.abs(o.x-c.x)<(co.mode==='solo'?CO_CW+2:CO_CW-1)&&y0+CO_CH<=o.y+4&&ny+CO_CH>=o.y){coFling(c,CO_HEAD);o.sq=1;return;}
   if(!c.g){for(const s of coSolids(c.x,c.y+1,CO_CW,CO_CH,CO_TMP))if(coHit([c.x,c.y+1,CO_CW,CO_CH],s)&&c.y+CO_CH<=s[1]+.5){c.g=true;c.on=s[4];break;}}
   c.anim+=dt*(Math.abs(c.vx)>8?1:0);
 }
+// alone: once started, a lift goes to and fro and rests at both ends; it never comes down on you
+const CO_REST=1.3;
+function coShuttle(p,len,dt){
+  if(p.rest>0){p.rest-=dt;return p.k;}
+  let k=clamp(p.k+p.dir*30/len*dt,0,1);const c=co.ch.sun,at=q=>[Math.round(p.x0+(p.x1-p.x0)*q),Math.round(p.y0+(p.y1-p.y0)*q),p.w,p.h],b=at(k);
+  if(b[1]>p.y&&!c.dead&&c.on!==p&&c.y>p.y&&coHit([c.x,c.y-1,CO_CW,CO_CH],b)){p.dir=-p.dir;return p.k;}
+  if(k===0||k===1){p.dir=k?-1:1;p.rest=CO_REST;}return k;}
 function coPlatStep(dt){
   const act={};co.btns.forEach(b=>{if(b.on)act[b.g]=1;});co.levs.forEach(l=>{if(l.v)act[l.g]=1;});
   co.plats.forEach(p=>{const len=Math.hypot(p.x1-p.x0,p.y1-p.y0)||1,want=act[p.g]?1:0,k0=p.k;
-    p.k=want>p.k?Math.min(1,p.k+30/len*dt):Math.max(0,p.k-30/len*dt);
+    p.k=co.mode==='solo'?(want?coShuttle(p,len,dt):p.k):want>p.k?Math.min(1,p.k+30/len*dt):Math.max(0,p.k-30/len*dt);
     const nx=Math.round(p.x0+(p.x1-p.x0)*p.k),ny=Math.round(p.y0+(p.y1-p.y0)*p.k);p.dx=nx-p.x;p.dy=ny-p.y;p.x=nx;p.y=ny;
     if(p.k!==k0&&!p.hum){p.hum=1;coSfx('lift');}if(p.k===k0)p.hum=0;});
   // riders go along; anyone the platform runs into is pushed out of its way
-  for(const k in co.ch){const c=co.ch[k];if(c.dead)continue;
+  for(const k in co.ch){const c=co.ch[k];if(c.dead||(k==='rain'&&co.mode==='solo'))continue;
     const p=c.on;if(p&&(p.dx||p.dy)){c.x+=p.dx;c.y+=p.dy;}
     co.plats.forEach(q=>{if(!coHit([c.x,c.y,CO_CW,CO_CH],[q.x,q.y,q.w,q.h]))return;
       if(c.y+CO_CH/2<q.y+q.h/2){c.y=q.y-CO_CH;c.vy=Math.min(c.vy,0);c.g=true;c.on=q;}else if(q.dy>0){c.y=q.y+q.h;}else{c.x=c.x+CO_CW/2<q.x+q.w/2?q.x-CO_CW:q.x+q.w;}});}
@@ -193,13 +204,37 @@ function coTouchStep(c,own){
   if(own)for(let r=r0;r<=r1;r++)for(let cc=c0;cc<=c1;cc++){const t=coTile(cc,r);if(t!=='f'&&t!=='w'&&t!=='m')continue;
     if(!coHit(b,[cc*CO_T,r*CO_T+3,CO_T,5]))continue;
     if(t==='m'||(t==='w'&&c.k==='sun')||(t==='f'&&c.k==='rain')){coDie(c,t,true);return;}}
-  if(own)co.gems.forEach((gm,i)=>{if(gm.got||gm.k!==c.k)return;if(Math.abs(c.x+CO_CW/2-gm.x)<7&&Math.abs(c.y+CO_CH/2-gm.y)<8){coGem(i,true);}});
+  if(own)co.gems.forEach((gm,i)=>{if(gm.got||(gm.k!==c.k&&co.mode!=='solo'))return;if(Math.abs(c.x+CO_CW/2-gm.x)<7&&Math.abs(c.y+CO_CH/2-gm.y)<8){coGem(i,true);}});
   if(own&&!co.star.got&&Math.abs(c.x+CO_CW/2-co.star.x)<8&&Math.abs(c.y+CO_CH/2-co.star.y)<9){coStar(true);}
   if(own)co.levs.forEach((l,i)=>{if(!coHit([c.x,c.y,CO_CW,CO_CH],[l.c*CO_T,l.r*CO_T,CO_T,CO_T]))return;
-    const v=c.vx>15?1:c.vx<-15?0:l.v;if(v!==l.v){l.v=v;coSfx('lever');coSend({t:'lev',i,v});}});
-  const d=co.L.door[c.k],dr=[d[0]*CO_T-2,(d[1]-1)*CO_T,CO_T+4,CO_T*2];
-  c.door=c.g&&coHit([c.x+2,c.y,CO_CW-4,CO_CH],dr);
+    const v=co.mode==='solo'?1:c.vx>15?1:c.vx<-15?0:l.v;if(v!==l.v){l.v=v;coSfx('lever');coSend({t:'lev',i,v});}});
+  const at=k=>{const d=co.L.door[k];return c.g&&coHit([c.x+2,c.y,CO_CW-4,CO_CH],[d[0]*CO_T-2,(d[1]-1)*CO_T,CO_T+4,CO_T*2]);};
+  if(co.mode==='solo'){const on=(at('sun')||at('rain'))&&Math.abs(c.vx)<5;co.ch.sun.door=co.ch.rain.door=on;}   // stop at a door; running past is fine
+  else c.door=at(c.k);
 }
+/* ---------- alone: Drip runs after you in your own steps ---------- */
+// The trail holds where Sunny was; a point on a lift is kept relative to the lift. While Sunny is in the air Drip waits,
+// so you can turn round and hop on Drip's head.
+const CO_LAG=13;
+function coTrailNew(){const s=co.ch.sun,d=co.ch.rain;d.x=s.x;d.y=s.y;co.trail=[{p:null,x:s.x-CO_LAG,y:s.y,g:true,d:0}];if(s.x-CO_LAG<CO_T)co.trail[0].x=s.x+CO_LAG;coTrailAdd();coFriendTo(co.trail[0],0);}
+const coTrailAt=q=>q.p?[q.p.x+q.x,q.p.y+q.y]:[q.x,q.y];
+function coTrailAdd(){const T=co.trail,s=co.ch.sun,p=s.on||null,q={p,x:s.x-(p?p.x:0),y:s.y-(p?p.y:0),g:s.g,d:0},l=T[T.length-1],a=coTrailAt(l),b=coTrailAt(q);
+  if(l.p===p&&l.g===q.g&&Math.abs(l.x-q.x)+Math.abs(l.y-q.y)<.3)return;q.d=Math.hypot(a[0]-b[0],a[1]-b[1]);T.push(q);}
+function coFriendTo(q,dt){const d=co.ch.rain,[x0,y]=coTrailAt(q),x=x0+(co.off||0),on=q.g?q.p:null,mx=x-d.x-(on&&on===d.on?on.dx:0);
+  if(dt){d.vx=mx/dt;d.vy=q.g?0:(y-d.y)/dt;if(Math.abs(mx)>.2)d.f=mx>0?1:-1;else if(q.g)d.f=co.ch.sun.x<x?-1:1;if(Math.abs(d.vx)>8)d.anim+=dt;}
+  d.x=x;d.y=y;d.g=q.g;d.on=on;}
+function coFriend(dt){
+  const T=co.trail,s=co.ch.sun;if(!s.dead)coTrailAdd();let lag=0;for(let i=1;i<T.length;i++)lag+=T[i].d;
+  const step0=Math.max(CO_RUN*1.1,(lag-CO_LAG)*5)*dt;let step=step0;
+  while(T.length>1){const q=T[0],far=s.g&&!s.dead?lag>CO_LAG||q.p!==(s.on||null):lag>60;
+    if((q.g&&!far)||step<=0)break;step-=T[1].d;lag-=T[1].d;T.shift();}
+  // your steps ended right where you stand (a jump onto a ledge, a fall): Drip makes room beside you, where there is ground
+  const q=T[0];let want=0;co.off=co.off||0;
+  if(q.g&&!s.g&&!s.dead)want=co.off;else if(q.g&&!s.dead&&q.p===(s.on||null)&&lag<CO_LAG){
+    const ok=e=>{const x=coTrailAt(q)[0]+e*CO_LAG;if(q.p)return x>=q.p.x-2&&x+CO_CW<=q.p.x+q.p.w+2;const n=Math.floor((q.y+CO_CH+2)/CO_T);return [x,x+CO_CW-1].every(a=>coTile(Math.floor(a/CO_T),n)==='#'&&coTile(Math.floor(a/CO_T),n-1)===' ');};
+    const e=co.off?Math.sign(co.off):-s.f;want=(ok(e)?e:ok(-e)?-e:0)*(CO_LAG-lag);}
+  co.off+=clamp(want-co.off,-CO_RUN*dt,CO_RUN*dt);
+  coFriendTo(T[0],dt);}
 function coDie(c,t,own){
   if(c.dead||co.ph!=='play')return;c.dead=true;c.back=.65;coBuzz(c,'double');
   coPuff(c.x+4,c.y+6,c.k==='sun'?['#ffd23f','#f2a03a','#fffdf7']:['#7fb2e8','#9fc4ef','#ffffff'],14);
@@ -232,13 +267,14 @@ function coStep(dt){
   if(co.mode==='online'){const o=co.ch[co.role==='sun'?'rain':'sun'],age=Math.min(.25,(performance.now()-o.rt)/1000);
     if(o.rt){const px=o.sx+o.svx*age,py=o.sy+(o.sg?0:o.svy*age+.5*CO_G*age*age);o.x+=(px-o.x)*Math.min(1,dt*14);o.y+=(py-o.y)*Math.min(1,dt*14);o.vx=o.svx;o.g=o.sg;if(Math.abs(o.svx)>8)o.anim+=dt;}}
   // plates follow whoever stands on them, on every screen
-  co.btns.forEach(b=>{const was=b.on;b.on=Object.values(co.ch).some(c=>!c.dead&&c.g&&coHit([c.x,c.y,CO_CW,CO_CH],[b.c*CO_T+1,b.r*CO_T+3,CO_T-2,CO_T-3]));if(b.on&&!was)coSfx('plate');});
+  co.btns.forEach(b=>{const was=b.on;b.on=(was&&co.mode==='solo')||Object.values(co.ch).some(c=>!c.dead&&c.g&&coHit([c.x,c.y,CO_CW,CO_CH],[b.c*CO_T+1,b.r*CO_T+3,CO_T-2,CO_T-3]));if(b.on&&!was)coSfx('plate');});
   coPlatStep(dt);
-  for(const k of ['sun','rain']){const c=co.ch[k];if(!coMine(k))continue;
-    const inp=co.mode==='solo'?(co.act===k?coIn.any:CO_IDLE):co.mode==='local'?coIn[k]:coIn.any;
+  for(const k of ['sun','rain']){const c=co.ch[k];if(!coMine(k)||(k==='rain'&&co.mode==='solo'))continue;
+    const inp=co.mode==='local'?coIn[k]:coIn.any;
     if(c.dead){if((c.back-=dt)<=0)coBack(c);else continue;}
     let left=dt;while(left>0){const s=Math.min(left,1/120);coMove(c,inp,s);left-=s;}
     coTouchStep(c,true);coSafe(c,dt);}
+  if(co.mode==='solo')coFriend(dt);
   for(const k in co.ch)coWalked(co.ch[k]);
   if(co.mode==='online'){const o=co.ch[co.role==='sun'?'rain':'sun'];if(!o.dead)coTouchStep(o,false);else if((o.back-=dt)<-6)o.dead=false;if(!co.ch[co.role].dead)coSendMe(dt);}
   // both at their doors: done
@@ -247,7 +283,6 @@ function coStep(dt){
 // sun and rain make things grow: a tuft of grass remembers who walked over it, after both it blooms
 function coWalked(c){if(c.dead||!c.g||c.on)return;const r=Math.floor((c.y+CO_CH+2)/CO_T),q=Math.floor((c.x+CO_CW/2)/CO_T);if(coTile(q,r)!=='#'||q<1||q>CO_C-2)return;
   const k=q+'_'+r,G=co.grass,w=G[k]||(G[k]={c:q,r,b:0,t:0}),b=w.b|(c.k==='sun'?1:2);if(b===w.b)return;w.b=b;w.t=co.t;if(b===3){coPuff(q*CO_T+4,r*CO_T-3,['#f4a7b9','#ffd23f'],3);coSfx('bloom');}}
-const CO_IDLE={l:0,r:0,j:0};
 
 /* ---------- online: my character out, theirs in ---------- */
 function coSend(m){if(coLink&&co&&co.mode==='online')coLink.send(m);}
@@ -296,7 +331,7 @@ function coJoin(of){
 }
 
 /* ---------- restart, win, the end of a level ---------- */
-function coRestart(tell){if(!co)return;const n=co.n,mode=co.mode,role=co.role,act=co.act;coLevel(n,mode,role);co.act=act;if(tell)coSend({t:'restart'});}
+function coRestart(tell){if(!co)return;const n=co.n,mode=co.mode,role=co.role;coLevel(n,mode,role);if(tell)coSend({t:'restart'});}
 function coWin(tell){
   if(!co||co.ph!=='play')return;co.ph='win';co.winT=0;if(tell)coSend({t:'win'});try{Sfx.yay();buzzLive('win');}catch(e){}
   const got=co.gems.filter(g=>g.got).length,all=co.gems.length,stars=1+(got===all?1:0)+(co.star.got?1:0),b=coBest[co.n],rec=!b||!b.t||co.t<b.t;
@@ -394,7 +429,7 @@ function coDraw(){
   const X=coX,V=coV,t=performance.now()/1000,n=co?co.n:CO_ORD[coPick],A=coScene(n),B=A.back,L=CO_LEVELS[n],gy=A.gy;
   // where to look: with you (or whoever moves), before a round slowly along the level
   let lx=V.lx;
-  if(V.follow){const max=CO_LW-V.W,want=!co?max*(.5-.5*Math.cos(t*.22)):co.ph==='win'?(co.ch.sun.x+co.ch.rain.x)/2+4-V.W/2:(c=>c.x+4+c.f*10-V.W/2)(co.ch[co.mode==='online'?co.role:co.act]),w=clamp(want,-2,max+2);
+  if(V.follow){const max=CO_LW-V.W,want=!co?max*(.5-.5*Math.cos(t*.22)):co.ph==='win'?(co.ch.sun.x+co.ch.rain.x)/2+4-V.W/2:(c=>c.x+4+c.f*10-V.W/2)(co.ch[co.role]),w=clamp(want,-2,max+2);
     coCam=coCam===null?w:coCam+(w-coCam)*Math.min(1,coDt*(co?5.5:2));lx=-Math.round(coCam);}
   const ly=V.ly,far=V.follow?coCam:0,run=(c,s,y)=>{for(let a=-(((Math.floor(s))%c.width+c.width)%c.width);a<V.W;a+=c.width)X.drawImage(c,a,y);};
   X.drawImage(B.sky,0,0);if(co)coBowDraw(A,co.bow);
@@ -427,11 +462,11 @@ function coDraw(){
     if(!co){coDrawFig(k,L0[k][0]*CO_T+4,(L0[k][1]+1)*CO_T,k==='sun'?1:-1,{t,q:0});continue;}
     const c=co.ch[k];if(c.dead)continue;const run=Math.abs(c.vx)>8&&c.g,glad=co.ph==='win',hop=glad?Math.abs(Math.sin(co.winT*7+(k==='sun'?0:1.2)))*7:0;
     coDrawFig(k,Math.round(c.x+CO_CW/2),Math.round(c.y+CO_CH-hop),c.f,{t,q:c.sq>.35?1:c.sq<-.35||(!c.g&&c.vy<-90)?-1:0,step:run?1+Math.floor(c.anim*10)%2:0});
-    if(co.mode==='solo'&&co.ph==='play'&&co.act===k){const a=Math.round(c.x+4),y=Math.round(c.y)-13+Math.round(Math.sin(t*5));R2(a-3,y-1,7,3,BEE_INK);R2(a-2,y+1,5,2,BEE_INK);R2(a-1,y+3,3,1,BEE_INK);R2(a-2,y,5,1,'#fffdf7');R2(a-1,y+1,3,1,'#fffdf7');R2(a,y+2,1,1,'#fffdf7');}}
+    if(co.mode==='solo'&&co.ph==='play'&&k==='sun'&&co.t<4){const a=Math.round(c.x+4),y=Math.round(c.y)-13+Math.round(Math.sin(t*5));R2(a-3,y-1,7,3,BEE_INK);R2(a-2,y+1,5,2,BEE_INK);R2(a-1,y+3,3,1,BEE_INK);R2(a-2,y,5,1,'#fffdf7');R2(a-1,y+1,3,1,'#fffdf7');R2(a,y+2,1,1,'#fffdf7');}}
   if(co)co.parts.forEach(p=>R2(p.x,p.y,p.t<p.l*.6?2:1,p.t<p.l*.6?2:1,p.c));
   X.restore();
   // the other one is out of the picture: a round window at the edge
-  if(co&&V.follow&&co.ph==='play'){const k=(co.mode==='online'?co.role:co.act)==='sun'?'rain':'sun',c=co.ch[k],a=c.x+4+lx;if(!c.dead&&(a<-3||a>V.W+3)){const s=a<0?-1:1,cx=s<0?14:V.W-15,cy=clamp(Math.round(c.y+6+ly),V.sat+50,V.H-60);
+  if(co&&V.follow&&co.ph==='play'){const k=(co.role)==='sun'?'rain':'sun',c=co.ch[k],a=c.x+4+lx;if(!c.dead&&(a<-3||a>V.W+3)){const s=a<0?-1:1,cx=s<0?14:V.W-15,cy=clamp(Math.round(c.y+6+ly),V.sat+50,V.H-60);
       beeDisc(X,cx,cy,12,BEE_INK);beeR(X,cx+s*12,cy-2,s>0?3:-3,5,BEE_INK);beeDisc(X,cx,cy,11,'#fffdf7');coDrawFig(k,cx,cy+8,-s,{t});}}
 }
 const P0=t=>t<=0?0:Math.min(1,t*4);
@@ -497,9 +532,8 @@ let coPick=0;
 function coClock(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function coGo(n){if(!co)return;const mode=co.mode,role=co.role,go=()=>{coPick=Math.max(0,CO_ORD.indexOf(n));coLevel(n,mode,role);if(mode==='online')coSend({t:'go',lv:n,n:(me().name||'Me').slice(0,14)});};go();}
 function coAgain(){if(co&&co.ph==='play')coRestart(true);}
-function coSwap(){if(!co||co.mode!=='solo'||co.ph!=='play')return;co.act=co.act==='sun'?'rain':'sun';coIn.any={l:0,r:0,j:0};coSfx('lever');coFace();}
 function coLocal(mode){coEndOnline(true);coIn.sun={l:0,r:0,j:0};coIn.rain={l:0,r:0,j:0};coIn.any={l:0,r:0,j:0};const id=CO_ORD[coPick];coLevel(id,mode,'sun');
-  if(!coTouch()&&!coBest[id])coSay(mode==='solo'?'Tab: switch    '+CO_LEVELS[id].tip:'Sunny: W A D    Drip: arrows',6);}
+  if(!coTouch()&&!coBest[id])coSay(mode==='solo'?CO_LEVELS[id].one||CO_LEVELS[id].tip:'Sunny: W A D    Drip: arrows',6);}
 function coMenu(){co=null;coCam=null;coShowOv('menu');coPaintCtl();coSay('');}
 
 /* ---------- controls: keys on a laptop, big buttons on a phone ---------- */
@@ -511,8 +545,6 @@ function coKey(e,down){
   if(k==='escape'&&down){coClose();return;}
   if(k==='r'&&down&&!e.repeat){coAgain();return;}
   if((k==='enter'||k===' ')&&down&&!coOv.hidden){const b=coOv.querySelector('.cogo');if(b&&document.activeElement!==b&&!e.repeat){e.preventDefault();b.click();}return;}
-  if(k==='tab'&&!coOv.hidden)return;
-  if(k==='tab'||k==='q'){e.preventDefault();if(down&&!e.repeat)coSwap();return;}
   const m=CO_KEYS[k];if(!m)return;e.preventDefault();
   if(co&&co.mode==='local'){if(m[0]!=='any')coIn[m[0]][m[1]]=down?1:0;return;}
   coIn.any[m[1]]=down?1:0;
@@ -521,25 +553,24 @@ addEventListener('keydown',e=>coKey(e,true));addEventListener('keyup',e=>coKey(e
 addEventListener('blur',()=>{coIn.any={l:0,r:0,j:0};coIn.sun={l:0,r:0,j:0};coIn.rain={l:0,r:0,j:0};});
 /* round drawn buttons in the soil; a thumb may slide from one to the next, and beside a button counts too */
 const CO_ARR={l:["....#..","...##..","..###..",".####..","..###..","...##..","....#.."],r:["..#....","..##...","..###..","..####.","..###..","..##...","..#...."],j:["...#...","..###..",".#####.","#######","..###..","..###..","..###.."]};
-function coDisc(k,who,down){const r=k==='j'?13:11,C=k==='sw'?['#fffdf7','#cfd6da']:who==='sun'?['#ffd23f','#f2a03a']:who==='rain'?['#9fc4ef','#6fa6e3']:k==='j'?['#ffd23f','#f2a03a']:['#f6ead2','#d9c4a3'];
+function coDisc(k,who,down){const r=k==='j'?13:11,C=who==='sun'?['#ffd23f','#f2a03a']:who==='rain'?['#9fc4ef','#6fa6e3']:k==='j'?['#ffd23f','#f2a03a']:['#f6ead2','#d9c4a3'];
   return beeArt(r*2+5,r*2+7,x=>{const c=r+2,y=c+(down?2:0);beeDisc(x,c,c+2,r,C[1]);beeDisc(x,c,y,r,C[0]);
-    if(k==='sw'){x.drawImage(coFig(who,0,0,false,0),c-11,y-14);return;}CO_ARR[k].forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='#')beeR(x,c-3+i,y-3+j,1,1,BEE_INK);}));});}
+    CO_ARR[k].forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='#')beeR(x,c-3+i,y-3+j,1,1,BEE_INK);}));});}
 let coKeys=[],coTouches=new Map();
-function coFace(){const s=coKeys.find(q=>q.k==='sw');if(s&&co){const f=co.act==='sun'?'rain':'sun';s.pic=[coDisc('sw',f,0),coDisc('sw',f,1)];s.show(s.dn);}}
 function coPaintCtl(){
   coCtl.textContent='';coKeys=[];coTouches.clear();const touch=coTouch();coCtl.hidden=!touch||!co||co.ph!=='play';if(coCtl.hidden){coFit();return;}
   const small=co.mode==='local'&&Math.min(innerWidth,innerHeight)<600,z=small?2:3;
-  const set=(who,lab,ks)=>{const g=coEl('coset '+who);ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cob cob-'+k;b.tabIndex=-1;b.setAttribute('aria-label',{l:'Left',r:'Right',j:'Jump',sw:'Switch'}[k]+(lab?' '+lab:''));
-      const e={k,who,b,dn:0,pic:[coDisc(k,k==='sw'?'rain':who,0),coDisc(k,k==='sw'?'rain':who,1)],show(d){e.dn=d;const c=coPic(e.pic[d?1:0],z);b.textContent='';b.appendChild(c);}};e.show(0);coKeys.push(e);g.appendChild(b);});coCtl.appendChild(g);};
+  const set=(who,lab,ks)=>{const g=coEl('coset '+who);ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cob cob-'+k;b.tabIndex=-1;b.setAttribute('aria-label',{l:'Left',r:'Right',j:'Jump'}[k]+(lab?' '+lab:''));
+      const e={k,who,b,dn:0,pic:[coDisc(k,who,0),coDisc(k,who,1)],show(d){e.dn=d;const c=coPic(e.pic[d?1:0],z);b.textContent='';b.appendChild(c);}};e.show(0);coKeys.push(e);g.appendChild(b);});coCtl.appendChild(g);};
   if(co.mode==='local'){set('sun','Sunny',['l','r','j']);set('rain','Drip',['l','r','j']);}
-  else{set('any','',['l','r']);set('any','',co.mode==='solo'?['sw','j']:['j']);coFace();}
+  else{set('any','',['l','r']);set('any','',['j']);}
   coFit();
 }
 function coPress(){   // which buttons are down now, from all fingers together
-  const on=new Set(coTouches.values());coKeys.forEach(e=>{const d=on.has(e)?1:0;if(d===e.dn)return;e.show(d);if(e.k==='sw'){if(d)coSwap();}else coIn[e.who][e.k]=d;});}
-function coUnder(ev,old){let best=null,bd=1e9;coKeys.forEach(e=>{const r=e.b.getBoundingClientRect(),d=Math.hypot(ev.clientX-r.left-r.width/2,ev.clientY-r.top-r.height/2)/(r.width/2);if(old&&(e.k==='sw')!==(old.k==='sw'))return;if(d<bd){bd=d;best=e;}});return bd<1.7?best:null;}
+  const on=new Set(coTouches.values());coKeys.forEach(e=>{const d=on.has(e)?1:0;if(d===e.dn)return;e.show(d);coIn[e.who][e.k]=d;});}
+function coUnder(ev){let best=null,bd=1e9;coKeys.forEach(e=>{const r=e.b.getBoundingClientRect(),d=Math.hypot(ev.clientX-r.left-r.width/2,ev.clientY-r.top-r.height/2)/(r.width/2);if(d<bd){bd=d;best=e;}});return bd<1.7?best:null;}
 coM.addEventListener('pointerdown',ev=>{if(coCtl.hidden||ev.target.closest('.arctop,.coov'))return;ev.preventDefault();const e=coUnder(ev);if(e){coTouches.set(ev.pointerId,e);coPress();}});
-coM.addEventListener('pointermove',ev=>{if(!coTouches.has(ev.pointerId))return;const o=coTouches.get(ev.pointerId),e=coUnder(ev,o);if(e&&e!==o){coTouches.set(ev.pointerId,e);coPress();}});
+coM.addEventListener('pointermove',ev=>{if(!coTouches.has(ev.pointerId))return;const o=coTouches.get(ev.pointerId),e=coUnder(ev);if(e&&e!==o){coTouches.set(ev.pointerId,e);coPress();}});
 ['pointerup','pointercancel'].forEach(k=>addEventListener(k,ev=>{if(coTouches.delete(ev.pointerId))coPress();}));
 coM.addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -551,7 +582,7 @@ document.getElementById('coClose').onclick=()=>coClose();
 {const b=document.getElementById('coAgain');b.appendChild(coPic(beeStrip(13,13,x=>["....###..#...","..##...###...",".#......##...",".#.....###...","#............","#...........#","#...........#",".#.........#.",".#.........#.","..##.....##..","....#####...."].forEach((l,j)=>[...l].forEach((c,i)=>{if(c==='#')beeR(x,i,j+1,1,1,BEE_INK);}))),2));}
 document.getElementById('coAgain').onclick=e=>{e.currentTarget.blur();coAgain();};
 /* for the tests: what is going on; put someone somewhere (tile), which level */
-window.__coop=()=>({open:coM.classList.contains('show'),mode:co&&co.mode,role:co&&co.role,act:co&&co.act,n:co?co.n:CO_ORD[coPick],ph:co&&co.ph,star:!!(co&&co.star.got),got:co?co.gems.filter(g=>g.got).length:0,bow:co?co.bow:0,bloom:co?Object.values(co.grass).filter(w=>w.b===3).length:0,sun:co&&{x:co.ch.sun.x,y:co.ch.sun.y,dead:co.ch.sun.dead},rain:co&&{x:co.ch.rain.x,y:co.ch.rain.y,dead:co.ch.rain.dead}});
+window.__coop=()=>({open:coM.classList.contains('show'),mode:co&&co.mode,role:co&&co.role,n:co?co.n:CO_ORD[coPick],ph:co&&co.ph,star:!!(co&&co.star.got),got:co?co.gems.filter(g=>g.got).length:0,bow:co?co.bow:0,bloom:co?Object.values(co.grass).filter(w=>w.b===3).length:0,sun:co&&{x:co.ch.sun.x,y:co.ch.sun.y,dead:co.ch.sun.dead},rain:co&&{x:co.ch.rain.x,y:co.ch.rain.y,dead:co.ch.rain.dead}});
 window.__coopPut=(k,c,r)=>{const q=co.ch[k];q.x=c*CO_T;q.y=(r+1)*CO_T-CO_CH;q.vx=q.vy=0;};
 (function coFrame(now){requestAnimationFrame(coFrame);if(!coM.classList.contains('show'))return;
   const dt=Math.max(0,Math.min(.05,(now-coLast)/1000));coLast=now;coDt=dt;coStep(dt);coDraw();

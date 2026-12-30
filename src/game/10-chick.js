@@ -34,7 +34,7 @@ function chkLook(l,k){if(!l||l.chick===k)return l;let m=chkLooks.get(l);if(!m)ch
 function meLook(){const k=potK();return magicBy(k)?chkLook(me().look,k):gagLook(me().look);}   /* gagLook: hat gone, red nose (10-gags.js) */
 /* fx, fy: where the feet stand, like drawAvatar. o: back, side + dir, mv (hops along), blink, sit (no feet), shadow, t */
 function chkDraw(ctx,k,fx,fy,o){
-  const M=magicBy(k),pal=CHK_PAL[k],view=o.side?'s':o.back?'b':'f',m=CHK_ART[k][view],w=m[0].length>>1,top=-m.length-2;
+  const M=magicBy(k)||SHF_BEAST[k],pal=CHK_PAL[k],view=o.side?'s':o.back?'b':'f',m=CHK_ART[k][view],w=m[0].length>>1,top=-m.length-2;
   const t=o.t||0,st=o.mv?Math.floor(t*M.beat)%2:0,up=st?M.hop:0,x=Math.round(fx),y=Math.round(fy)-(o.sit?1:0),flip=o.side&&o.dir<0,
     r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(flip?x-a-w+1:x+a,y+b,w,h);};
   if(o.shadow!==false&&!o.sit){const e=w-7;ctx.fillStyle='rgba(40,80,40,.28)';ctx.fillRect(x-4-e,y-1,9+2*e,1);ctx.fillRect(x-5-e,y,11+2*e,1);ctx.fillRect(x-4-e,y+1,9+2*e,1);}
