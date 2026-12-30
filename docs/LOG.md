@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Reisende Tiere am Gartentor
+- Sisi: "Wie kann andres Spielerlebnis noch gesteigert werden ... wenn man schon 2 Wochen spielt", nicht mit den Bewohnern, auch allein spielbar. Bild gezeigt, "Ja, einbauen".
+- Gebaut (`10-gate.js`): jeden Tag ein kleiner Reisender am Tor mit einem Wunsch aus deinem Garten, als Dank eine Postkarte und ein Satz von der Reise; vier Karten bringen ein Andenken für den Garten. Fünf Tiere, zwanzig Karten, ein Reisebuch am Pfosten.
+- Annahmen: ab Level 2; erstes Andenken nach acht Besuchen; wer nichts bekommt, wartet einfach; nach zwanzig Karten zahlen sie den doppelten Preis; in vollen Gärten steht das Tier am Rand oder auf dem Weg.
+- Dabei gefunden: am Backhaus wurde der Tag vom 1. bis 9. eines Monats nicht richtig gespeichert, nach dem Neuladen stand der Gast wieder da. Behoben.
+
 ## 30 Dec 2026: plants click into a row
 - Sisi: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen" (three roses, each 2 or 3 px off).
 - Built (`10-flora.js`, `flSnap`, for sowing and moving): close to another plant's row or column it clicks in, at the same distance as its neighbours, with a dotted line and one tick in the hand. A few px further off nothing pulls.
