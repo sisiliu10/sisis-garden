@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Die Tiere am Gartentor laufen hin und her
+- Sisi: "Die Fuchs Figur soll so hin und herlaufen".
+- Gebaut (`10-gate.js`): alle fünf reisenden Tiere spazieren links von ihrem Platz auf und ab, mit Schritten und in ihrem eigenen Tempo (Schildkröte langsam, Maus flink, Frosch hüpft), und machen Pausen. Kommst du näher, liegt der Finger auf ihnen oder ist ihr Papier offen, bleiben sie stehen und schauen zu dir.
+- Annahme: gilt für alle fünf, nicht nur für den Fuchs.
+
 ## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln
 - Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
