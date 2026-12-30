@@ -1,4 +1,4 @@
-/*aea1c44775*/
+/*3b54a33541*/
 
 
 
@@ -22,7 +22,7 @@ av.target={x,y,onArrive:cb,w:1};}
 
 const JUMP_FAR=70;
 const jumpPlace=()=>scene+(scene==='house'?hroom:'');
-const jumpOk=()=>!(riding||drive||av.swim||av.jump||av.hop||passOf||av.water>0||voy||wdSteerOn||wdSw||slide||fling||knock||climb);
+const jumpOk=()=>!(riding||drive||av.swim||av.jump||av.hop||passOf||av.water>0||voy||wdSteerOn||wdSw||slide||fling||knock||climb||cfDown);
 function jumpTo(x,y){const d=Math.hypot(x-av.x,y-av.y);startHop(x,y,{go:1,leap:true,h:clamp(d*.2,9,28),d:clamp(.2+d/800,.26,.5)});}
 function jumpCheck(){const q=av.target;if(!q||q.j||!jumpOk())return;q.j=1;
 const dbl=av.dbl,run=av.run;av.dbl=false;const L=Math.hypot(q.x-av.x,q.y-av.y);
