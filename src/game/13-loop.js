@@ -92,7 +92,7 @@ function update(dt,t){
     updateCat(dt);return updateRest(dt,t);}
   if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}   /* down the café's mushroom steps */
   leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
-  {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}   // no nearer for a while: something is in the way, stop shuffling in front of it
+  {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();}   /* a hair short of it (a thing stands close by): that counts as there */ }}   // no nearer for a while: something is in the way, stop shuffling in front of it
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
   if(av.water>0){dx=dy=0;}

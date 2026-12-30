@@ -1,4 +1,4 @@
-/*3e5493392b*/
+/*6374d84eb4*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -92,7 +92,7 @@ if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,und
 updateCat(dt);return updateRest(dt,t);}
 if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}
 leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
-{const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
+{const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();} }}
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
 if(av.water>0){dx=dy=0;}
