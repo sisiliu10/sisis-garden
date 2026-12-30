@@ -13,10 +13,10 @@ const CFW=232,CF_DX=116,CF_TB=316;   /* as wide as a phone; CF_TB = where the pa
 const CF_INK='#2a2430',CF_IDA={x:120,y:132},CF_BAR=[58,150,146],CF_BARGAP=158,CF_MACH=73;   /* the bar: its left and right end, the row up to which you are behind it; the way round its right end */
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
 const CF_TA=[52,224],CF_T2=[182,250],CF_TC=[54,288],CF_LOVE=[180,304],CF_RUG=[116,240],CF_STAGE=[146,196];   /* the four mushroom tables; the open spot under the lamps */
-const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[136,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];   /* the cat, Gerald, the way out, the board with the shifts, the toadstools at the bar, the foot of the mushroom steps */
+const CF_CAT=[46,185],CF_GER=[10,190],CF_SIGN=[134,312],CF_PLAN=[197,216],CF_STOOLS=[[74,170],[98,170],[142,170]],CF_FOOT=[186,172];   /* the cat, Gerald, the way out, the board with the shifts, the toadstools at the bar, the foot of the mushroom steps */
 /* the seats: x, y of the sitter's feet, the kind, and where you stand when you get up. The numbers are older than the tree:
    'gone' ones keep their place, so saved and live seat numbers keep their meaning. */
-const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-23,ty+1,'stump',tx-23,ty+11],[tx+23,ty+1,'stump',tx+23,ty+11]];
+const CF_GONE=[-999,-999,'gone',-999,-999],cfTwo=([tx,ty])=>[[tx-27,ty+1,'stump',tx-27,ty+11],[tx+27,ty+1,'stump',tx+27,ty+11]];   /* 27: the cap ends beside whoever sits there, it never cuts through them (Sisi, 30 Dec 2026) */
 const CF_SEATS=[...cfTwo(CF_TA),CF_GONE,...cfTwo(CF_TC),CF_GONE,CF_GONE,...cfTwo(CF_LOVE),...cfTwo(CF_T2),
   [186,62,'balc',...CF_FOOT],[220,62,'balc',...CF_FOOT],[23,112,'swing',29,172],...CF_STOOLS.map(([x,y])=>[x,y,'stool',x,y+11]),CF_GONE,CF_GONE,CF_GONE];   /* 0-1 and 3-4 left, 9-10 and 7-8 right (7-8 with the candle), 11-12 the balcony, 13 the swing, 14-16 the bar */
 let cSeat=null;
@@ -40,13 +40,19 @@ let cfClimb=null;const CF_STEPS=[[186,132],[182,116],[186,100],[184,84]];
 function cfClimbAt(){const c=cfClimb;if(!c||c.i!==cSeat)return null;const s=CF_SEATS[c.i],P=[[c.x,c.y],...(s[2]==='balc'?CF_STEPS:[]),[s[0],s[1]+(s[2]==='swing'?4:0)]],u=(performance.now()-c.t0)/170,i=Math.floor(u);if(i>=P.length-1){cfClimb=null;return null;}
   const f=u-i,[ax,ay]=P[i],[bx,by]=P[i+1];return [Math.round(ax+(bx-ax)*f),Math.round(ay+(by-ay)*f-Math.sin(f*Math.PI)*8)];}
 // getting up: you step onto the floor beside your seat
-function cafeStand(){if(cSeat===null)return;const s=CF_SEATS[cSeat];av.x=s[3];av.y=s[4];cSeat=null;lastPres='';}
+function cafeStand(){if(cSeat===null)return;const s=CF_SEATS[cSeat],k=s[2];cfClimb=null;cfDown=k==='balc'||k==='swing'?{t0:performance.now(),n:0,P:[[s[0],s[1]],...(k==='balc'?[...CF_STEPS].reverse():[]),[s[3],s[4]]]}:null;av.x=s[3];av.y=s[4];cSeat=null;lastPres='';}
+/* down again (Sisi, 30 Dec 2026: "bitte Treppen runtersteigen"): from mushroom to mushroom, a short rest on each; this is where you really are, so friends see it. Whatever you tapped meanwhile waits until you stand on the grass (13-loop.js, cGo) */
+let cfDown=null;const CF_DOWNT=.27;
+function cfDownTick(){const c=cfDown;if(!c)return false;if(scene!=='house'||hroom!==5||cSeat!==null){cfDown=null;return false;}
+  const P=c.P,u=(performance.now()-c.t0)/1000/CF_DOWNT,i=Math.floor(u);if(i!==c.n){c.n=i;try{Sfx.hop(.8);}catch(e){}buzz('tick');}
+  if(i>=P.length-1){[av.x,av.y]=P[P.length-1];cfDown=null;av.vx=av.vy=0;return false;}
+  const f=Math.min(1,(u-i)/.72),[ax,ay]=P[i],[bx,by]=P[i+1];av.x=ax+(bx-ax)*f;av.y=ay+(by-ay)*f-Math.sin(f*Math.PI)*6;av.moving=f<1;av.back=false;return true;}
 let cfEmote=null,cfSteam=0;
 function enterCafe(){
   if(scene!=='house')enterHouse();
   hroom=5;kSeat=null;cSeat=null;napping=false;deskSit=false;tLie=false;
   /* you arrive on the path in front of the bar, the view begins at the café's name under the crown */
-  av.x=116;av.y=196;av.back=false;av.target=null;lastPres='';camR=-1;cfCam=null;cfCamTop=true;cfClimb=null;setPrompt(null);
+  av.x=116;av.y=196;av.back=false;av.target=null;lastPres='';camR=-1;cfCam=null;cfCamTop=true;cfClimb=cfDown=null;setPrompt(null);
   idaReset();try{Sfx.door(.4);}catch(e){}
 }
 function exitCafe(){cSeat=null;shfLeave();closeIda();idaReset();exitHouse();}
@@ -71,6 +77,7 @@ function cafeBlocked(x,y){
 // a real path on a 4 px grid (the room has corners), straightened, like in the arcade hall
 const CF_STOPS=[[116,180],[116,212],[116,240],[116,268],[116,CF_TB-6],[158,180],[150,276],[86,256],[20,256]];
 function cGo(tx,ty,cb){
+  if(cfDown)[av.x,av.y]=cfDown.P[cfDown.P.length-1];   /* still on the steps: the way begins at their foot */
   if((av.y>=168&&ty>=168||shfMe())&&jumpWay(tx,ty,cb))return;   /* round the counter you walk */
   const C=4,x0=CF_DX-172,y0=122,nx=Math.ceil(344/C)+1,ny=Math.ceil((CF_TB-y0)/C)+1,blk=cafeBlocked;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
@@ -855,7 +862,7 @@ function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30
   let best=null,bd=1e9;for(let dy=-40;dy<=120;dy+=4)for(let dx=-40;dx<=40;dx+=4){const ax=x+dx,ay=y+dy;if(cafeBlocked(ax,ay)||ay>CF_TB-8)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=[ax,ay];}}
   if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;cfCam=null;roomOrigin();}}
 window.__cafeBox=k=>{const [x0,x1,y0,y1]=k?[50,180,-56,-26]:[140,164,264,280];if(!k)cafeFocus((x0+x1)/2,y1);return [(RX+x0)*S,(RY+y0)*S,(RX+x1)*S,(RY+y1)*S];};   /* tests: a patch of flowers in the clearing, or the crown above the bar, in screen pixels */
-window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
+window.__cafeSit=i=>cafeSit(i);window.__cafeStand=()=>cafeStand();window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
 window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;if(av.target&&!av.target.onArrive&&cSeat===null){av.x=av.target.x;av.y=av.target.y;av.target=null;av.hop=null;av.moving=false;}cfCam=null;roomOrigin();   // tests: the view rests before a spot is read (it glided on while you still walked in)
   const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};

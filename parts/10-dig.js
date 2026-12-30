@@ -1,4 +1,4 @@
-/*36ea1c7a1a*/
+/*c8119f6031*/
 
 
 
@@ -48,18 +48,14 @@ try{Sfx.tick(.22);}catch(e){}buzzLive('tick');}
 function dgDone(q){if(q.k==='w'&&Math.random()<.6)for(let i=0;i<3;i++)spawn({kind:'splash',x:q.x+(Math.random()*8-4),y:q.y,vx:(Math.random()-.5)*20,vy:-18,floor:q.y+2,life:.4});
 if(q.end){try{Sfx.drop();}catch(e){}buzzNow('drop');}}
 
-const dgPix=(rows,pal)=>{const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>[...r].forEach((q,i)=>{if(pal[q]){x.fillStyle=pal[q];x.fillRect(i,j,1,1);}}));return c;};
-let dgDuckC=null;
-const dgDuckCv=()=>dgDuckC||(dgDuckC=dgPix(['....kkk...','...kwwwk..','...kwkwoo.','...kwwwk..','k..kwwwkk.','kkkwwwwwwk','kwwsswwwwk','.kwwsswwk.','..kkkkkk..'],{k:'#4a3830',w:'#fffdf7',o:'#f2a03a',s:'#cfd6da'}));
-let dgBabyC=null;
-const dgBabyCv=()=>dgBabyC||(dgBabyC=dgPix(['...kkk.','..kyyyk','..kykyo','kkyyyk.','kyyyyk.','.kkkk..'],{k:'#8a5a36',y:'#ffd23f',o:'#f2a03a'}));
+const dgDuckCv=()=>petCv('duck',0),dgBabyCv=()=>petCv('baby',0);
 let dgLf={m:null,v:-1,duck:null,lily:[],reed:[],fly:[]};
 function dgLife(){const M=grMap();if(dgLf.m===M&&dgLf.v===dgVer)return dgLf;const S0=dgShown()[1],old=dgLf.duck,F={m:M,v:dgVer,duck:null,lily:[],reed:[],fly:[]},deep=new Set();
 const cr=k=>[Math.floor(k/1000)-100,k%1000];
 S0.forEach((t,k)=>{if(t===2&&[1,-1,1000,-1000,1001,999,-1001,-999].every(o=>S0.get(k+o)===2))deep.add(k);});
 
 let best=null;deep.forEach(k=>{if(deep.has(k-1000))return;let n=0;while(deep.has(k+n*1000))n++;if(!n)return;let up=0,dn=0;const m=k+(n>>1)*1000;while(deep.has(m-up-1))up++;while(deep.has(m+dn+1))dn++;const s=Math.min(n,14)*2+Math.min(up,dn)*3;if(n>=5&&up+dn>=2&&(!best||s>best.s))best={s,k,n};});
-if(best){const [c,r]=cr(best.k),x0=c*PTH_C,x1=(c+best.n)*PTH_C;F.duck={x:(x0+x1)/2,y:r*PTH_C+4,a:Math.max(2,Math.min(26,(x1-x0)/2-14)),t0:old?old.t0:pth&&pth.dig?performance.now():0};
+if(best){const [c,r]=cr(best.k),x0=c*PTH_C,x1=(c+best.n)*PTH_C;F.duck={x:(x0+x1)/2,y:r*PTH_C+4,a:Math.max(2,Math.min(26,(x1-x0)/2-18)),t0:old?old.t0:pth&&pth.dig?performance.now():0};
 let lo=c,hi=c;while(S0.get(pthKey(lo-1,r))===2)lo--;while(S0.get(pthKey(hi+1,r))===2)hi++;F.reed.push([lo*PTH_C+5,r*PTH_C+4,1],[hi*PTH_C,r*PTH_C+10,3]);
 const far=[...deep].filter(k=>{const [a,b]=cr(k);return Math.abs(b-r)>=2&&a*PTH_C>x0-30&&a*PTH_C<x1+30;}).map(k=>{const [a,b]=cr(k);return [a*PTH_C+3,b*PTH_C+3];});
 if(far.length){const A=far.reduce((p,q)=>q[0]*.8+q[1]<p[0]*.8+p[1]?q:p),B=far.reduce((p,q)=>q[0]*.8+q[1]>p[0]*.8+p[1]?q:p);F.lily.push([...A,1]);if(Math.hypot(A[0]-B[0],A[1]-B[1])>24)F.lily.push([...B,0]);}}
@@ -74,7 +70,7 @@ dgOpen.forEach(q=>q.cells.forEach(k=>{const x=(Math.floor(k/1000)-100)*PTH_C,y=k
 F.lily.forEach(([x,y,fl])=>L.push({y:-50,d:()=>{ell(x,y,4,1,'#4f9e43');ell(x,y-1,3,1,'#6f9f4a');R(x+1,y-2,2,2,'#4796a8');R(x-2,y-1,2,1,'#7dc46c');if(fl){R(x-2,y-3,4,2,'#eba3bb');R(x-1,y-4,2,1,'#cfd6da');R(x-1,y-3,2,1,'#f2d16b');}}}));
 F.reed.forEach(([x,y,i])=>L.push({y,d:()=>drawReeds(x,y,i,t)}));
 if(F.duck){const D=F.duck,age=(performance.now()-D.t0)/1000,fall=Math.max(0,1-age/.7),x=D.x+Math.sin(t*.25)*D.a,dir=Math.cos(t*.25)>=0?1:-1,h=Math.round(fall*fall*70),b=Math.sin(t*2.2)>.3?1:0;
-L.push({y:-40,d:()=>{if(!h){R(Math.round(x)-6,D.y+1,12,1,'#a8e0da');R(Math.round(x-dir*13)-4,D.y+2,8,1,'#a8e0da');rdPut(dgBabyCv(),x-dir*13,D.y+1+(b?1:0),dir);}rdPut(dgDuckCv(),x,D.y+1-h-b,dir);}});}
+L.push({y:-40,d:()=>{if(!h){R(Math.round(x)-6,D.y+1,12,1,'#a8e0da');R(Math.round(x-dir*17)-4,D.y+2,8,1,'#a8e0da');rdPut(dgBabyCv(),x-dir*17,D.y+1+(b?1:0),dir);}rdPut(dgDuckCv(),x,D.y+1-h-b,dir);}});}
 if(skyState().night<.3)F.fly.forEach(([x,y,c],i)=>{const q=t*.9+i*2.1,px=Math.round(x+Math.sin(q)*9),py=Math.round(y+Math.cos(q*1.6)*5),up=Math.floor(t*7+i)%3;L.push({y:y+30,d:()=>{if(up){R(px-1,py-1,1,3,c);R(px+1,py-1,1,3,c);}R(px,py,1,1,'#4a3830');if(!up)R(px,py-1,1,1,c);}});});
 if(dgBits.length)L.push({y:9000,d:()=>dgBits.forEach(b=>R(Math.round(b.x),Math.round(b.y),b.s,b.s,b.c))});
 if(dgMine())L.push({y:av.y+.3,d:()=>drawShovel(Math.round(av.x)+(dgQ.length||dgOpen.length?(av.dir||1)*8:9),Math.round(av.y+(dgBob>0?2:dgQ.length?-3:0)),true)});

@@ -57,7 +57,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),pg:cleanPg(o.pg),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),gr:cleanGr(o.gr),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),pg:cleanPg(o.pg),fp:cleanFp(o.fp),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),rm:cleanRm(o.rm),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),gr:cleanGr(o.gr),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',gt:typeof o.gt==='string'&&/^[a-z]{2,8}$/.test(o.gt)?o.gt:'',gp:typeof o.gp==='string'&&/^([a-z]:[a-z]{0,8},?){0,8}$/.test(o.gp)?o.gp.replace(/,$/,''):'',
     /* this device only (never sent): coins and bait at the last sync with the server, its stamp, unsent changes */
     sy:o.sy===1?1:0,b:n(o.b),bb:n(o.bb),ss:Number.isFinite(+o.ss)&&o.ss!==null?+o.ss:null,dt:o.dt===1?1:0,gd:n(o.gd)};
 }
@@ -346,7 +346,7 @@ function shopPreview(it,bare){
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
-    else if(it.g==='Animals'){petDraw(it.id,it.id==='hen'?12:16,24,1,0);if(it.id==='hen')petDraw('chick',26,24,1,0);}
+    else if(it.g==='Animals'){petDraw(it.id,it.id==='hen'?10:16,24,1,0);if(it.id==='hen')petDraw('chick',26,24,1,0);}
     else if(it.g==='Alpaca')c.drawImage(slpPic(it.id,'e'),-5,abedH(it.id)-47);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant'){drawLantern(9,27,0,false);drawLantern(22,27,0,false);}
@@ -526,7 +526,7 @@ function ownPage(pan,pg){
     b.onclick=()=>ownShow(it.id);box.append(b);});}
 let ownAt=null;   /* {id, t0, seen: when the view got there} */
 function ownShow(id){const it=SHOP.find(s=>s.id===id);if(!it||!owns(id))return;closeShop();try{Sfx.pop();}catch(e){}
-  if(it.acc){openCreator(true);wTab='acc';buildCreator();return;}
+  if(it.acc){openCreator(true);wxCat=WX_HATACC.includes(id)?'hat':'acc';buildCreator();return;}
   const w=wallet();if(w.off&&w.off[id]>=ownCount(id)){w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();petRoom(id);}
   if(visiting)goHome();
   if(it.g==='Cottage'){if(scene==='house'&&hroom!==0)goScene('garden');goScene('house');return;}

@@ -12,7 +12,7 @@ RAMP={ # light, base, shade, dark(outline)
  'grey':['cfd6da','9f9ca2','9f9ca2','2d2d35'],'white':['ffffff','fffdf7','f6ead2','6e4632'],'leg':['fffdf7','f6ead2','d9c4a3','6e4632'],
  'bean':['e9b9a9','cf9670','a06c48','5a3420']}
 class S:
-  def __init__(s,w,h,F=0): s.w,s.h=w,h; s.a={}; s.over={}; s.keep=set(); s.eyes=[]; s.F=F; s.up=False
+  def __init__(s,w,h,F=0): s.w,s.h=w,h; s.a={}; s.over={}; s.keep=set(); s.eyes=[]; s.F=F
   def e(s,cx,cy,rx,ry,r,flat=None,lo=-.38,hi=.62):
     R=RAMP[r]
     for y in range(s.h):
@@ -31,7 +31,7 @@ class S:
   def p(s,pts,c):
     for x,y in pts: s.over[x,y]=c
     return s
-  def leg(s,i,x,y,w,h,r,k=1):  # F 1 and 2: every other foot lifted, 3: asleep, no feet
+  def leg(s,i,x,y,w,h,r,k=1):  # F 1 and 2: every other foot lifted, 3: sits, no feet
     if s.F!=3: s.r(x,y,w,h-(1 if s.F==i%2+1 else 0),r,k)
     return s
   def eye(s,pts):
@@ -47,54 +47,9 @@ class S:
     o.update({k:v[0] for k,v in s.a.items()}); o.update(s.over); 
     top=[q for q in s.eyes if (q[0],q[1]+1) in s.eyes]
     for q in s.eyes: o[q]='E' if q in top else INK   # E: ink, or fur when it blinks
-    if s.F==3 and not s.up:
-      for (x,y) in s.eyes:
-        if (x,y) in top: o[x,y]=o[x,y-1]
-        else: o[x,y]=o[x+(1 if len(s.eyes)>2 else -1),y]='6e4632'
     return o
-def puppy(F=0):
-  s=S(24,21,F)
-  s.e(3.5,9.5,1.5,2.6,'gold').e(4.6,11.5,1.6,1.6,'gold')           # tail
-  s.leg(1,5,16,3,3,'gold',2).leg(0,12,16,3,3,'gold',2)                       # far legs
-  s.e(9.5,13.5,6.2,4.2,'gold')
-  s.e(13,14.6,2.6,2.8,'white')
-  s.leg(0,7,17,3,2,'white',1).leg(1,14,17,3,2,'white',1)
-  s.e(15,7.6,6,5.4,'gold')
-  s.e(17.4,10,3.6,2.7,'white')
-  s.e(9.8,8.3,1.9,4,'bean'); s.e(20.6,8,1.4,3.4,'bean')
-  s.eye([(14,7),(14,8),(19,7),(19,8)]).p([(16,9),(17,9)],INK).p([(13,10),(20,10)],'f4a7b9').p([(16,11),(17,11)],'e8506c')
-  s.p([(11,13),(12,13),(13,13),(14,13),(15,13),(16,13)],'d9483b').p([(15,14)],'ffd23f')
-  return s
-def cat(F=0):
-  s=S(24,22,F)
-  for x,y in((3,16),(2.6,14),(2.6,12),(3.2,10)): s.e(x,y,1.3,1.6,'ging')
-  s.leg(1,6,17,3,2,'ging',2).leg(0,12,17,3,2,'ging',2)
-  s.e(9.4,14.4,6,4,'ging',lo=-.12)
-  s.leg(0,7,18,3,2,'white',1).leg(1,14,18,3,2,'white',1)
-  s.e(14,15.5,2.4,2.6,'white')
-  s.p([(6,11),(6,12),(8,11),(8,12)],'cf7652')
-  for i in range(4): s.r(10,3+i,1+i,1,'ging').r(20-i,3+i,1+i,1,'ging')
-  s.keep|={(10,3),(20,3)}
-  s.e(15,9.4,6,4.6,'ging',lo=-.25)
-  s.e(15.5,11.3,3.4,2.1,'white')
-  s.p([(11,5),(19,5)],'f4a7b9').p([(13,5),(15,5),(15,6),(17,5)],'cf7652')
-  s.eye([(13,8),(13,9),(18,8),(18,9)]).p([(15,10),(16,10)],'e8506c').p([(12,11),(19,11)],'f4a7b9')
-  return s
-def bunny(F=0):
-  s=S(22,23,F)
-  s.e(3.4,16.4,2,2,'white')
-  s.e(8.5,16,5.6,4.6,'bun')
-  s.e(7,18.4,3.4,2.4,'bun')
-  s.e(12.6,17.2,2.4,3,'white').r(13,6,1,1,'bun',1)
-  s.r(5,20,4,1,'white',1).r(12,20,3,1,'white',1)
-  s.e(10.8,4.6,1.7,4.2,'bun').e(15.6,4.6,1.7,4.2,'bun')
-  s.p([(10,3),(10,4),(10,5),(10,6),(15,3),(15,4),(15,5),(15,6)],'f4a7b9')
-  s.e(13.3,11.2,5.3,4.6,'bun')
-  s.e(14,13.4,2.9,1.9,'white')
-  s.eye([(11,10),(11,11),(16,10),(16,11)]).p([(13,12),(14,12)],'e8506c').p([(10,13),(17,13)],'f4a7b9')
-  return s
-def hen(F=0):   # F 4: sits in her nest, 3: the same with closed eyes
-  s=S(26,24,3 if F==4 else F); sit=F>2; s.up=F==4
+def hen(F=0):   # F 3: sits in her nest
+  s=S(26,24,F); sit=F>2
   s.e(2.2,8,1.7,2.3,'hen').e(4.2,5.9,1.8,3.1,'hen').e(6.4,7.6,1.6,2.2,'hen').e(4.8,9.4,3,2.8,'hen').e(8.6,9.8,3.4,2,'hen')   # three tail feathers, a soft back
   s.leg(0,8,17,2,3,'sun').leg(1,12,17,2,3,'sun')
   s.keep|={(a,q) for a in(8,9,12,13) for q in(17,18,19)}
@@ -107,14 +62,8 @@ def hen(F=0):   # F 4: sits in her nest, 3: the same with closed eyes
   s.e(17.6,10.4,1,1.6,'red')
   s.eye([(16,6),(16,7)]).p([(14,8),(15,8)],'f4a7b9')
   w=1 if sit else 0                                          # the wing: a soft drop with feather tips
-  s.p([(4,11+w),(5,12+w),(6,13+w),(7,13+w),(8,14+w),(9,14+w),(10,13+w),(11,12+w),(11,11+w)],'d9c4a3')
-  s.p([(7,11+w),(8,12+w),(9,11+w)],'d9c4a3').p([(3,7),(5,7)],'d9c4a3')
-  return s
-def chick(F=0):
-  s=S(10,10,F)
-  s.e(4.2,5.6,3,2.6,'chick',lo=-.6).e(5.6,3.6,2.3,2.2,'chick',lo=-.6)
-  s.keep|={(8,4),(3,8),(5,8)};s.r(8,4,1,1,'sun',1).r(3,8,1,1,'sun',1).r(5,8,1,1,'sun',1)
-  s.eye([(6,3)]).p([(2,5),(3,6),(4,6)],'f2a03a')
+  s.p([(4,11+w),(4,12+w),(5,13+w),(6,13+w),(6,14+w),(7,14+w),(8,14+w),(9,14+w),(10,13+w),(11,13+w),(11,12+w),(11,11+w)],'d9c4a3')
+  s.p([(3,7),(3,8),(5,7),(5,8)],'d9c4a3')
   return s
 def lamb(F=0):   # redrawn 26 Dec 2026 (Sisi: "Schaf redesign"): a cloud of curls, light face, hanging ears, two dark hooves
   s=S(28,24,F)
@@ -132,26 +81,6 @@ def lamb(F=0):   # redrawn 26 Dec 2026 (Sisi: "Schaf redesign"): a cloud of curl
   s.e(19.5,11.7,4.1,3.6,'skin',flat=1).e(19.5,13,3.6,2.9,'skin',flat=1)
   for x,y,r in((16.1,8.2,2.1),(19.5,6.8,2.5),(22.9,8.2,2.1)): s.e(x,y,r,r,'curl',flat=1)
   s.eye([(17,11),(17,12),(22,11),(22,12)]).p([(19,13),(20,13)],'e8506c').p([(16,13),(23,13)],'f4a7b9')
-  return s
-def hog(F=0):
-  s=S(22,16,F)
-  if F==3:   # rolled up: a ball of spines, only the nose looks out
-    s.e(10,8.4,7,6.4,'hog')
-    T=((3,3),(6,1),(10,1),(14,2),(17,5),(2,7),(2,11)); s.keep|=set(T)
-    for x,y in T: s.a[x,y]=('6b4430','3b2a22')
-    s.e(14.4,12,2.6,1.9,'tan')
-    s.p([(17,12)],INK).p([(13,11),(14,11)],'6b4430').p([(12,12)],'f4a7b9')
-    return s.p([(5,5),(6,4),(9,3),(10,2),(9,6),(8,7),(5,9),(6,8),(12,5),(11,6),(8,10),(7,11),(14,7),(13,8),(4,7)],'caa476')
-  s.keep|={(a,14) for a in(5,6,13,14)}
-  s.leg(0,5,14,2,1,'tan',2).leg(1,13,14,2,1,'tan',2)
-  s.e(9,8,7.6,6.4,'hog')
-  T=((2,3),(5,1),(9,0),(13,1),(1,7),(1,10))
-  s.keep|=set(T)
-  for x,y in T: s.a[x,y]=('6b4430','3b2a22')
-  s.e(15,9.8,4,3.6,'tan').e(18.6,11,1.8,1.4,'tan')
-  s.e(12.2,7,1.3,1.4,'bean')
-  s.p([(20,10),(20,11)],INK).eye([(16,8),(16,9)]).p([(15,11),(14,11)],'f4a7b9')
-  s.p([(4,5),(5,4),(8,3),(9,2),(8,6),(7,7),(4,9),(5,8),(10,5),(8,10),(7,11),(11,4),(3,7)],'caa476')
   return s
 # her nest (Sisi, 26 Dec 2026: "Visuell schoener pls"): straws laid one by one round a hollow; back and front half, the eggs or she between them
 def nest():
@@ -177,28 +106,328 @@ def nest():
 EGG=['...aa...','..awwa..','.awwbba.','.awbbba.','awwbbbca','awbbbbca','abbbbcca','.abbcca.','..aaaa..']
 def egg(r): return {(x,y):dict(w=r[0],b=r[1],c=r[2],a=r[3])[c] for y,q in enumerate(EGG) for x,c in enumerate(q) if c!='.'}
 EGGS=[['ffffff','fffdf7','d9c4a3','8a5a36'],['fffdf7','fde4d0','e9b9a9','8a5a36'],['f6ead2','eab892','cf9670','8a5a36']]
-ALL=[puppy,cat,bunny,hen,chick,lamb,hog]
+# ================= drawn by hand (Sisi, 28 Dec 2026: "make the small animals look better, I look at every pixel") =================
+# One letter per pixel, without the outline: every part gets one closed dark line round itself, and where it lies on another
+# part of the same animal the line is a softer brown. E and K: the upper and lower half of an eye.
+class Hand:
+  def __init__(s,pal,line,inner): s.pal=pal; s.line=line; s.inner=inner; s.o={}; s.fill=set()
+  def put(s,x,y,rows,inner=None,sub=None,edge=True,line=None):
+    f={}
+    for j,r in enumerate(rows if isinstance(rows,list) else rows.split()):
+      for i,c in enumerate(r):
+        if c!='.': f[x+i,y+j]=(sub or {}).get(c,c)
+    if edge:
+      for (a,b) in list(f):
+        for q in((a+1,b),(a-1,b),(a,b+1),(a,b-1)):
+          if q in f: continue
+          if q in s.fill:
+            if inner!='-': s.o[q]=inner or s.inner
+          else: s.o[q]=line or s.line
+    for q,c in f.items(): s.o[q]='E' if c=='E' else INK if c=='K' else s.pal[c]; s.fill.add(q)
+    for (a,b) in f: pass
+    return s
+W={'w':'fffdf7','c':'f6ead2','C':'d9c4a3','p':'f4a7b9','r':'e8506c','R':'d9483b','y':'ffd23f','k':'6e4632','n':INK}
+
+# ---------- puppy ----------
+PU=dict(W,l='f2d16b',b='dfa868',s='c99b5c',e='a06c48',d='8a5a36')
+PU_HEAD='''...blllbbbb...
+..bllllbbbbb..
+.bbllbbbbbbbb.
+.bbbbbwwbbbbb.
+.bbbbbwwbbbbb.
+.bbbEbwwbEbbb.
+.bbbKwwwwKbbb.
+.bppwwnnwwppb.
+.sbwwwwwwwwbs.
+..swwwrrwwws..
+...ccccccc....'''
+PU_EARL='''..ee
+.eee
+eeee
+eeed
+eeed
+eed.
+.d..'''
+PU_EARR='''ee..
+eee.
+eeed
+eeed
+eedd
+.edd
+..d.'''
+PU_TAIL='''.ww.
+.wbb
+..bb
+.bbb
+.bb.'''
+def puppy(F):
+  s=Hand(PU,'6b4430','8a5a36')
+  a=0 if F==0 else 1 if F==1 else -1
+  s.put(1,8,PU_TAIL)
+  far='''sss
+sss
+ccc'''
+  s.put(6-a,16,far).put(min(13,13-a),16,far)
+  s.put(2,10,'''..bllllbbbbbbb.
+.bllllbbbbbbbbb
+bbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbs
+sbbbbbbbbbbbbbw
+.ssssssssssbcc.''').put(11,12,'''RRyyRR
+wwyyww
+wwwwww
+wwwwww
+.cwwc.''',edge=False)
+  near='''bbb
+bbb
+bbb
+www'''
+  s.put(3+a,15-(F==1),near,'-');s.put(11+a,15-(F==2),near,'-')
+  s.put(8,0,PU_HEAD).put(6,1,PU_EARL).put(20,1,PU_EARR)
+  return s.o
+
+# ---------- cat ----------
+KI=dict(W,b='f2a03a',s='cf7652')
+KI_HEAD='''..b.........b..
+.bpb.......bpb.
+.bppbbbsbbbppb.
+.bpbsbbsbbsbpb.
+bbbbsbbsbbsbbbb
+bbbbbbbbbbbbbbb
+sbbbEbbbbbEbbbs
+bbbbKbwwwbKbbbb
+bbppwwwrwwwppbb
+.bbwwwwwwwwwbb.
+..swwwwwwwwws..
+....ccccccc....'''
+def cat(F,pal=None,line='6b4430',inner='8a5a36'):
+  s=Hand(pal or KI,line,inner)
+  a=0 if F==0 else 1 if F==1 else -1
+  s.put(1,5,'''.ww.
+wwb.
+sb..
+bb..
+bs..
+bb..
+sbb.
+.bbb''')
+  far='''sss
+sss
+ccc'''
+  s.put(6-a,17,far).put(min(13,13-a),17,far)
+  s.put(3,11,'''..bbsbbsbbbbb.
+.bbbsbbsbbbbbb
+bbbbbbsbbbbbbb
+bbbbbbbbbbbbbb
+bbbbbbbbbbbbbb
+sbbbbbbbbbbbbc
+.ssssssssbbcc.''').put(12,12,'''.wwww
+wwwww
+wwwww
+.wwwc
+..cc.''',edge=False)
+  near='''bbb
+bbb
+bbb
+www'''
+  s.put(4+a,16-(F==1),near,'-');s.put(11+a,16-(F==2),near,'-')
+  s.put(8,0,KI_HEAD)
+  return s.o
+
+# ---------- bunny ----------
+BU=dict(W,l='fde4d0',b='f7d3b5',s='e9b9a9',d='cf9670')
+BU_EAR='''.bb.
+bbbb
+bppb
+bppb
+bppb
+bppb
+bpps
+bpps'''
+def bunny(F):
+  s=Hand(BU,'6e4632','cf9670')
+  HD='''....lllbbb....
+..llllbbbbbb..
+.lllbbbbbbbbb.
+.lbbbbbbbbbbb.
+bbbbbbbbbbbbbb
+bbbEbbbbbbEbbb
+bbbKbwrrwbKbbb
+bpppwwwwwwpppb
+.bbbwwwwwwbbb.
+..ssbwwwwbss..'''
+  h=F in(1,2)
+  s.put(1,17-h,'.ww\nwww\nwwc\n.c.')
+  s.put(4,14,'''..bbbbbbbb..
+.lbbbbbbbbb.
+.lbbbbbbbbb.
+lbbbbbbbbbbb
+bbbbbbbbbbbb
+bbbbbbbbbbbb
+bbbbbbbbbbbb
+.ssbbbbbbss.''').put(7,14,'''wwwwww
+wwwwww
+wwwwww
+wwwwww
+wwwwww
+.wwww.''',edge=False)
+  s.put(4-(F==1),19,'.ww.\nwwww\nwwww','cf9670').put(12+(F==2),19,'.ww.\nwwww\nwwww','cf9670')
+  s.put(4,0,BU_EAR).put(12,0,BU_EAR)
+  s.put(3,6,HD); return s.o
+
+# ---------- chick ----------
+CH=dict(W,l='f2d16b',m='f2d16b',o='f2a03a')
+CH_BODY='''...yyyy.
+..yyyyyy
+..yyyyyy
+y.yyyyEy
+yyyyyyKy
+yyoooppy
+yyyooyyy
+.yyyyymm
+..mmmmm.'''
+def chick(F):
+  s=Hand(CH,'8a5a36','f2a03a')
+  if F!=1: s.put(4,10,'o')
+  if F!=2: s.put(7,10,'o')
+  s.put(1,1,CH_BODY)
+  s.put(9,5,['oo','o.'],'-')
+  return s.o
+
+# ---------- hedgehog ----------
+HO=dict(W,a='a06c48',b='8a5a36',l='caa476',s='6b4430',f='f6ead2',g='dab78c',e='cf9670')
+HO_BACK='''......aa..aa......
+....aaaaaaaaaa....
+..aaaaaaaaaaabb...
+..aalaaalaaabbbb..
+.aalaaalaaabbbbbb.
+.aaaaaaaaaabbbbbbb
+aaaaalaaalabbbbbbb
+aaaalaaalabblbbbbb
+.aaaaaaaabblbbbbbs
+aaalaaalabbbbbbbbs
+aalaaablabblbbbbss
+.aaaabbbbblbbbbbs.
+.sbbbbbbbbbbbbss..
+..ssbbbbbbbbsss...
+....ssssssss......'''
+def hog(F):
+  s=Hand(HO,'3b2a22','6b4430')
+  for i,x in enumerate((5,13)): s.put(x,15-(F==i+1),'ggg\nggg','-')
+  s.put(1,0,HO_BACK)
+  s.put(11,5,'''...ffff...
+.ffffff...
+.ffffff...
+.fffEfff..
+ffffKfffff
+fppfffffff
+.gfffffff.
+..gffggg..
+...ggg....''')
+  s.put(21,9,'n\nn','-').put(11,4,'eee\neee\n.e.')
+  return s.o
+
+def grey(F): return cat(F,dict(W,b='cfd6da',s='9f9ca2',C='9f9ca2'),'4a3830','9f9ca2')   # the garden's own cat, a silver tabby
+# ---------- on the water: a white duck and her little one; their lower edge lies in the pond ----------
+DU=dict(W,o='f2a03a',t='cfd6da',y='ffd23f',m='f2d16b')
+def duck(F=0):
+  s=Hand(DU,'4a3830','d9c4a3')
+  s.put(1,1,'''.......wwww.
+......wwwwww
+......wwwwww
+......wwwwEw
+......wwwwKw
+w.....wwwppw
+ww..wwwwwww.
+wwwwwwwwwwww
+wwCwwwwCwwww
+cwwCCCCwwwwc
+.cwwwwwwwwc.
+..cccccccc..''')
+  s.put(13,5,['oo','o.'],'-')
+  return s.o
+def baby(F=0):
+  s=Hand(DU,'8a5a36','f2a03a')
+  s.put(1,1,'''...yyyy
+..yyyyyy
+..yyyyEy
+y.yyyyKy
+yyyyyppy
+yyooyyy.
+.yyyyym.
+..mmmm..''')
+  s.put(9,4,'o','-')
+  return s.o
+# ---------- the two little ones that come with your garden level (src/game/12-levels.js) ----------
+MH_BACK='''....aa..aa....
+..aaaaaaaab...
+.aaalaaalabb..
+.aalaaalaabbb.
+aaaaaaaaaabbbb
+aalaaalaabbbbb
+.laaalaablbbbb
+aaaaaaabblbbbs
+abblbbblbbbbs.
+.sblbbbbbbss..
+..ssssssss....'''
+def minihog(F):
+  s=Hand(HO,'3b2a22','6b4430')
+  for i,x in enumerate((4,10)): s.put(x,11-(F==i+1),'gg\ngg','-')
+  s.put(1,0,MH_BACK)
+  s.put(9,4,'''..fff...
+.fffff..
+.ffEff..
+fffKffff
+fppfffff
+.gfffgg.
+..ggg...''')
+  s.put(17,7,'n\nn','-').put(9,3,'ee\nee')
+  return s.o
+SB=dict(W,s='d9c4a3')
+def minibun(F):
+  s=Hand(SB,'6e4632','d9c4a3')
+  HD='''..wwwww..
+.wwwwwww.
+wwwwwwwww
+wwEwwwEww
+wwKwrwKww
+wppwwwppw
+.cwwwwwc.'''
+  s.put(1,13-(F>0),'ww\nwc')
+  s.put(2,10,'''..wwwww..
+.wwwwwww.
+.wwwwwww.
+wwwwwwwww
+wwwcwcwww
+wwwcwcwww''')
+  if F==1: s.put(1,15,'w','-')
+  if F==2: s.put(11,15,'w','-')
+  s.put(3,0,'www\nwpw\nwpw\nwpw\nwpw').put(7,0,'www\nwpw\nwpw\nwpw\nwpw')
+  s.put(2,4,HD); return s.o
+ALL=[puppy,cat,bunny,hen,chick,lamb,hog,grey,duck,baby,minihog,minibun]
+ONE=(duck,baby)   # one picture is enough
 ID=dict(cat='kitty')
 def grid(o,box):
   x0,x1=box; y1=max(y for x,y in o); y0=min(y for x,y in o)
   return [[o.get((x,y)) for x in range(x0,x1+1)] for y in range(y0,y1+1)]
 if __name__=='__main__':
-  P={'E':'E'}; CH='abcdfghijklmnopqrstuvwxyzABCDFGHIJKLMNOPQRSTUVWXYZ'; A={}
+  P={'E':'E','2a2430':'K'}; LET='abcdfghijklmnopqrstuvwxyzABCDFGHIJLMNOPQRSTUVWXYZ'; A={}
   for f in ALL:
-    fr=[f(i).out() for i in range(5 if f is hen else 4)]; xs=[x for o in fr for x,y in o]; box=(min(xs),max(xs)); A[f.__name__]=[]
+    fr=[o if isinstance(o,dict) else o.out() for o in (f(i) for i in range(1 if f in ONE else 4 if f is hen else 3))]; xs=[x for o in fr for x,y in o]; box=(min(xs),max(xs)); A[f.__name__]=[]
     foot=max(y for x,y in fr[0])
     for i,o in enumerate(fr):
       if i<3: o[box[0],foot]=o.get((box[0],foot))   # both walking frames keep the ground line
-      A[f.__name__].append([''.join('.' if c is None else P.setdefault(c,CH[len(P)-1]) for c in r) for r in grid(o,box)])
+      A[f.__name__].append([''.join('.' if c is None else P.setdefault(c,LET[len(P)-2]) for c in r) for r in grid(o,box)])
   root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
   with open(os.path.join(root,'src/game/10-pets-art.js'),'w') as h:
-    h.write('/* generated by tools/pet_sprites.py; do not edit by hand. Per animal: standing, two steps, asleep (the hen: also sitting). E = eye that blinks */\n')
+    h.write('/* generated by tools/pet_sprites.py; do not edit by hand. Per animal: standing, two steps (the hen: also sitting). E = eye that blinks */\n')
     h.write('const PET_PAL='+json.dumps({v:'#'+c for c,v in P.items() if c!='E'},separators=(',',':'))+';\nconst PET_ART={\n')
     h.write(',\n'.join('  %s:%s'%(ID.get(n,n),json.dumps(v,separators=(',',':'))) for n,v in A.items())+'\n};\n')
     B,F=nest(); wd=(min(x for x,y in {**B,**F}),max(x for x,y in {**B,**F})); hy=min(y for x,y in B)
     N={'egg%d'%i:egg(EGGS[i]) for i in range(3)}; J={}
     for n,o in dict(back=B,front=F,**N).items():
-      y0=min(y for x,y in o); J[n]=[y0-hy if n in('back','front') else 0,[''.join('.' if c is None else P.setdefault(c,CH[len(P)-1]) for c in r) for r in grid(o,wd if n in('back','front') else (min(x for x,y in o),max(x for x,y in o)))]]
+      y0=min(y for x,y in o); J[n]=[y0-hy if n in('back','front') else 0,[''.join('.' if c is None else P.setdefault(c,LET[len(P)-2]) for c in r) for r in grid(o,wd if n in('back','front') else (min(x for x,y in o),max(x for x,y in o)))]]
     h.write('/* the hen\'s nest: its back and front half and three eggs, each [first row, rows] */\nconst NEST_ART='+json.dumps(J,separators=(',',':'))+';\nObject.assign(PET_PAL,'+json.dumps({v:'#'+c for c,v in P.items() if c!='E'},separators=(',',':'))+');\n')
   if len(sys.argv)>1:
     k=8; im=Image.new('RGB',(5*28*k,len(ALL)*25*k),'#7dc46c'); inv={v:c for c,v in P.items()}

@@ -14,7 +14,7 @@ def first_visit(pw, chk, device):
         chk("asked for a name on first visit", seen(box))
         # a new avatar is one simple sheet (Sisi, 24 Dec 2026): girl or boy, the name, the way in; no mirror, no tabs
         chk("the first sheet shows only girl or boy, the name and the way in", seen(c.btn("Girl")) and seen(c.btn("Boy")) and seen(c.btn("Into the garden →"))
-            and not seen(pg.get_by_role("tab", name="Hair")) and not seen(c.btn("✦ Surprise me")))
+            and not seen(pg.get_by_role("tab", name="Hair")) and not seen(c.btn("Surprise me")))
         box.fill("Tessa"); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(600)
         chk("girl or boy must be picked first: the avatar stays open without it", seen(box) and seen(c.btn("Boy")))
         c.body("Boy"); pg.wait_for_timeout(300)
@@ -144,10 +144,14 @@ def sow_and_water(pw, chk, device):
         x, y = pg.evaluate("()=>window.__floraSpot(0)")
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointerup", x, y); pg.wait_for_timeout(300)
         chk("held, the gardener mode opens and the plant is picked", mode() is not None and seen(c.btn("Dig up")) and F()["n"] == 1 and F()["plants"][0]["x"] == q["x"])
+        # Sisi, 30 Dec 2026: shovel and washing line below while you only move a plant are confusing
+        paper = lambda: seen(pg.locator("#gkBar .gkP")); pg.evaluate("()=>window.__gk.put('line')"); pg.wait_for_timeout(300)
+        chk("what you put away now lies on the paper", paper())
         c.press(c.btn("Done")); pg.wait_for_timeout(300); x, y = pg.evaluate("()=>window.__floraSpot(0)")
         a, b = pg.evaluate("()=>window.__garden(24,0)"), pg.evaluate("()=>window.__garden(0,0)"); dx = a[0] - b[0]
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointermove", x + dx / 2, y); fire("pointermove", x + dx, y); fire("pointerup", x + dx, y); pg.wait_for_timeout(300)
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
+        chk("only Undo and Done below, no stored things", seen(c.btn("Undo")) and seen(c.btn("Done")) and not paper())
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
         # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
         pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
@@ -162,6 +166,7 @@ def sow_and_water(pw, chk, device):
         chk("in a dense patch the one under the finger moves, no other", len(moved) == 1 and (was[0]["x"], was[0]["y"]) == (62, 311), "%s %s" % (was, moved))
         c.press(c.btn("Done")); pg.evaluate("n=>{while(--n)window.__flDrop(n)}", n); pg.wait_for_timeout(300)
         c.press(pg.locator("#bAdd")); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
+        chk("from + Add the stored things are there", paper())
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(300)
         chk("in the gardener mode a tap only picks it", F()["n"] == 1 and seen(c.btn("Dig up")))
         c.press(c.btn("Dig up")); chk("Dig up takes it out", wait_text_fn(pg, lambda: F()["n"] == 0, 3000), str(F()))
@@ -682,41 +687,29 @@ def chat_and_panels(pw, chk, device):
         # tap the wardrobe on the right wall of the cottage, like a person would
         pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')"))   # a walk through the whole room first
         chk("the wardrobe opens the outfit editor", wait_seen(pg, pg.get_by_role("heading", name=re.compile("wardrobe", re.I)), 8000) and
-            seen(c.btn("✦ Surprise me")))
-        # Clothes has four drawers (tops, bottoms, shoes, coats), one tap each, no scrolling through everything
-        c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)
-        drawers = [t for t in ("Tops", "Bottoms", "Shoes", "Coats") if seen(pg.get_by_role("tab", name=t, exact=True))]
-        chk("Clothes opens four drawers: tops, bottoms, shoes and coats", len(drawers) == 4, str(drawers))
-        # tops come in cuts, not only colours, hanging on a rail, with the colour right under them
-        hood = pg.locator('button.witem[aria-label="Hoodie"]')
-        if hood.count(): c.press(hood); pg.wait_for_timeout(400)
-        cuts = pg.locator(".wrail button.witem").count()
-        chk("tops come in different cuts (hoodie, stripes, tank top ...) with the colour picked separately",
-            cuts >= 8 and "on" in (hood.get_attribute("class") or "") and seen(pg.locator(".wcol").get_by_text("Colour", exact=True)), str(cuts))
-        chk("Y2K top: a star cami on the rail", pg.locator('button.witem[aria-label="Star cami"]').count() == 1)
-        # bottoms hang as garments now (not cut-outs of the figure): pick the dress
-        c.press(pg.get_by_role("tab", name="Bottoms", exact=True)); pg.wait_for_timeout(400)
-        dress = pg.locator('.wrail button.witem[aria-label="Dress"]')
-        if dress.count(): c.press(dress); pg.wait_for_timeout(400)
-        chk("the dress hangs on the rail and goes on with one tap", dress.count() == 1 and "on" in (dress.get_attribute("class") or ""))
-        # the fur coat: under Coats, one tap and the figure in the mirror wears it
-        c.press(pg.get_by_role("tab", name="Coats", exact=True)); pg.wait_for_timeout(400)
-        coat = pg.locator('button.witem[aria-label="Fur coat"]')
-        if coat.count(): c.press(coat); pg.wait_for_timeout(400)
-        chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
-        chk("Y2K coat: a shrug next to it", pg.locator('button.witem[aria-label="Shrug"]').count() == 1)
-        # shoes stand in pairs on a shelf
-        c.press(pg.get_by_role("tab", name="Shoes", exact=True)); pg.wait_for_timeout(400)
-        boots = pg.locator('.wshelf button.witem[aria-label="Tall boots"]')
-        if boots.count(): c.press(boots); pg.wait_for_timeout(400)
-        chk("tall black boots to put on, from the shoe shelf", boots.count() == 1 and "on" in (boots.get_attribute("class") or ""))
-        chk("the panel needs no scrolling on this screen: Ready is in view", pg.evaluate(
-            "()=>{const b=document.getElementById('done').getBoundingClientRect();return b.bottom<=innerHeight&&b.top>=0}"))
-        c.press(pg.get_by_role("tab", name="Accessories")); pg.wait_for_timeout(400)
-        bob = pg.locator('button.witem[aria-label="Bobble hat"]')
-        if bob.count(): bob.scroll_into_view_if_needed(); c.press(bob); pg.wait_for_timeout(400)
-        chk("a knitted bobble hat to put on", bob.count() == 1 and "on" in (bob.get_attribute("class") or ""))
-        c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
+            seen(c.btn("Surprise me")))
+        # the whole screen is the wardrobe (Sisi, 30 Dec 2026): eight kinds on its two doors, their things on the paper below
+        tab = lambda n: pg.get_by_role("tab", name=n, exact=True)
+        kinds = ("You", "Hair", "Hats", "Extras", "Tops", "Coats", "Bottoms", "Shoes")
+        chk("eight kinds hang on the doors", all(seen(tab(n)) for n in kinds))
+        def put_on(kind, name):
+            c.press(tab(kind)); pg.wait_for_timeout(200); it = pg.locator(f'.wxit[aria-label="{name}"]')
+            if it.count(): c.press(it); pg.wait_for_timeout(200)
+            return it.count() == 1 and "on" in (it.get_attribute("class") or "").split()
+        chk("a hoodie goes on with one tap, its colours right below", put_on("Tops", "Hoodie") and pg.locator(".wxit").count() >= 8 and pg.locator(".wxdabs button").count() >= 8)
+        chk("Y2K top: a star cami", pg.locator('.wxit[aria-label="Star cami"]').count() == 1)
+        chk("the dress goes on", put_on("Bottoms", "Dress"))
+        chk("picking a top takes the dress off, so you see the top", put_on("Tops", "Stripes") and (c.press(tab("Bottoms")) or True) and pg.locator('.wxit.on[aria-label="Dress"]').count() == 0)
+        chk("the fur coat goes on, a shrug next to it", put_on("Coats", "Fur coat") and pg.locator('.wxit[aria-label="Shrug"]').count() == 1)
+        chk("tall black boots", put_on("Shoes", "Tall boots"))
+        chk("a knitted bobble hat", put_on("Hats", "Bobble hat"))
+        chk("sunglasses leave the hat on", put_on("Extras", "Sunglasses") and (c.press(tab("Hats")) or True) and pg.locator('.wxit.on[aria-label="Bobble hat"]').count() == 1)
+        c.press(tab("You")); pg.wait_for_timeout(200)
+        chk("You: girl or boy, skin and name", seen(c.btn("Girl")) and pg.locator(".wxdabs button").count() == 6 and seen(pg.locator("#nm")))
+        out = pg.evaluate("""()=>{const R=[...document.querySelectorAll('#creator .wxcat,#creator .wxcat span,#wTray button,#nm,#rnd,#creator .mx')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());
+            return R.filter(r=>r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1).length}""")
+        chk("everything is on the screen without scrolling", out == 0, str(out))
+        c.press(pg.locator("#creator .mx"))
         pg.wait_for_timeout(800)
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
         c.press(c.btn("Friends")); pg.wait_for_timeout(800)
@@ -1268,11 +1261,12 @@ def honey_maze(pw, chk, device):
         pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
         chk("Fly starts a round with three hearts", wait_text_fn(pg, lambda: H()["st"] == "play" and H()["lives"] == 3, 3000), str(H()))
         pg.wait_for_timeout(900); d0, b0 = H()["dots"], H()["bee"]; way = H()["ways"][0]; dx, dy = dict(l=(-1, 0), r=(1, 0), u=(0, -1), d=(0, 1))[way]
-        if c.mobile:   # a swipe toward an open path
-            x, y = vp["width"] / 2, vp["height"] / 2
-            pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx * 30, y + dy * 30, steps=4); pg.mouse.move(x + dx * 60, y + dy * 60, steps=4); pg.mouse.up()
+        if c.mobile:   # a tap on a tile round the corner: the bee flies there and stops
+            t = pg.evaluate("()=>{const H=__hiveG(),L=H.demo,k=L[L.length-1],r=document.getElementById('arcCv').getBoundingClientRect(),q=r.width/H.W;return {k:[k%H.M.C,Math.floor(k/H.M.C)],x:(H.ox+(k%H.M.C)*16)*q,y:(H.oy+Math.floor(k/H.M.C)*16)*q}}")
+            pg.touchscreen.tap(t["x"], t["y"])
+            chk("a tap on the maze: the bee flies there and stops", wait_text_fn(pg, lambda: H()["bee"] == t["k"], 4000), str((t, H())))
         else: pg.keyboard.press(dict(l="ArrowLeft", r="ArrowRight", u="ArrowUp", d="ArrowDown")[way])
-        chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee, it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
+        chk(("on its way" if c.mobile else "the arrow key steers the bee,") + " it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
         late = pg.evaluate("""()=>{const H=__hiveG(),M=H.M,b=H.bee,keep=Object.assign({},b);   // a turn 12 px after the corner still takes it
           for(let r=3;r<M.R-1;r+=2)for(let c=3;c<M.C-2;c+=2)if(H.open(c-1,r)&&H.open(c+1,r)&&H.open(c,r-1)){Object.assign(b,{c,r,dx:1,dy:0,p:11,want:null});H.steer('u');const ok=b.dy===-1&&b.c===c&&b.r===r;Object.assign(b,keep);return ok;}}""")
         chk("a turn a moment too late still takes the corner", late is True, str(late))
@@ -2177,7 +2171,14 @@ def shift(pw, chk, device):
         chk("a guest gets what they wish for from the counter", serve_one(a), str(Q()))
         st = a.evaluate("()=>window.__shiftStand()")
         chk("behind the counter no cake hides you, at any of the four tiles", st["at"] == sorted(st["at"]) and all(abs(x - k) >= 15 for x in st["at"] for k in st["cakes"]), str(st))
-        n = Q()["count"]; g = next((g for g in Q()["guests"] if g["st"] == "wait"), None)
+        wait_text_fn(a, lambda: any(g["st"] == "wait" for g in Q()["guests"]), 6000)
+        i = a.evaluate("()=>{window.__shiftSet({tray:[0,1],left:60,row:4,rush:0});return window.__shiftWant({w:0,w2:1,t0:performance.now()/1000})}"); n = Q()["count"]
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*at({"id": i}))
+        chk("a guest with two wishes gets both at once, the fifth in a row starts the sugar rush", wait_text_fn(a, lambda: Q()["count"] == n + 3 and Q()["rush"] > 0, 6000), str(Q()))
+        a.evaluate("()=>window.__shiftSet({left:50})"); a.wait_for_timeout(900); n = Q()["count"]
+        chk("Herr Krümel is on the counter", Q()["mouse"], str(Q()))
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*at("mouse"))
+        chk("a tap catches him", wait_text_fn(a, lambda: Q()["count"] >= n + 2 and not Q()["mouse"], 3000), str(Q()))
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
         if seen(b.locator("#nm")): b.fill("#nm", "André"); b.click('#wBody button[aria-label="Boy"]'); b.click("#done"); b.wait_for_timeout(700)
         b.evaluate("()=>{window.__townAt(9.5);window.__scene('cafe')}"); b.wait_for_timeout(1800)
@@ -2191,6 +2192,9 @@ def shift(pw, chk, device):
         chk("the goal pays 15 coins", wait_text_fn(a, lambda: (Q()["end"] or {}).get("pay") == 15 and a.evaluate("()=>window.__cafe().coins") == coins + 15, 5000), str(Q()))
         chk("the shift is over, you stand in the clearing", not Q()["me"] and a.evaluate("()=>window.__cafe().y") >= 168, str(a.evaluate("()=>window.__cafe()")))
         chk("the friend's shift ends with it", wait_text_fn(b, lambda: not Q(b)["me"], 6000), str(Q(b)))
+        a.evaluate("()=>window.__cafeSit(12)"); a.wait_for_timeout(1200)
+        ys = a.evaluate("()=>new Promise(r=>{const L=[],t=setInterval(()=>L.push(Math.round(window.__cafe().y)),40);window.__cafeStand();window.__cafeWalk(116,240);setTimeout(()=>{clearInterval(t);r(L)},1800)})")
+        chk("from the balcony you come down over the mushroom steps", sum(1 for s in (84, 100, 116, 132) if any(abs(y - s) <= 4 for y in ys)) >= 3 and ys[-1] >= 168, str(ys))
         a.evaluate("()=>window.__cafeSpot('exit')"); a.wait_for_timeout(500); c.point(*at("board")); wait_text_fn(a, lambda: Q()["me"], 8000)
         c.point(*at("board")); chk("a second tap on the board ends it early", wait_text_fn(a, lambda: not Q()["me"], 4000), str(Q()))
     finally:
@@ -4157,6 +4161,18 @@ def level_rewards(pw, chk, device):
         pg.wait_for_timeout(500)
         chk("tapping yourself shows no Wave or Dance (Sisi: ganz raus)", pg.get_by_role("button", name="Wave").count() == 0 and pg.get_by_role("button", name="Dance").count() == 0)
         pg.evaluate("()=>window.__vgXP(13000)"); pg.wait_for_timeout(600)
+        # put the hedgehog down, and take it along again (Sisi, 28 Dec 2026)
+        Q = lambda: pg.evaluate("()=>window.__lvPet('hedge')")
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__alpAt(200,200);window.__avAt(60,300)}"); pg.wait_for_timeout(1500)
+        c.point(*Q()["at"]); chk("a tap puts the hedgehog down", wait_text_fn(pg, lambda: Q()["sat"], 2000), str(Q())); q0 = Q()
+        pg.evaluate("()=>window.__avAt(150,320)"); pg.wait_for_timeout(1200)
+        chk("it stays there when you go", Q()["sat"] and (Q()["x"], Q()["y"]) == (q0["x"], q0["y"]) and "mehedge" not in V()["pets"] and "mebunny" in V()["pets"], str((q0, Q(), V()["pets"])))
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        x, y = Q()["at"]; pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600); pg.mouse.move(x + 25 * k, y, steps=6); pg.mouse.up(); pg.wait_for_timeout(400)
+        chk("held and dragged, it stays where you let go", Q()["sat"] and abs(Q()["x"] - q0["x"] - 25) < 6, str((q0, Q())))
+        pg.reload(); pg.wait_for_timeout(3500); chk("still there after a reload", wait_text_fn(pg, lambda: (Q() or {}).get("sat"), 5000), str(Q()))
+        pg.evaluate("()=>{window.__alpAt(200,200);window.__avAt(150,320)}"); pg.wait_for_timeout(1200)
+        c.point(*Q()["at"]); chk("a tap on it: it comes along again", wait_text_fn(pg, lambda: not Q()["sat"] and abs(Q()["x"] - 150) < 30, 5000), str(Q()))
         tag = pg.evaluate("()=>{window.__tagFor({id:'q-1',name:'Mia',x:100,y:100,lv:7});const e=document.querySelector('[data-p=\"q-1\"]');return [e.textContent,getComputedStyle(e,'::before').content];}")
         chk("no level over other players, only the name", tag[0] == "Mia" and tag[1] in ("none", "normal"), str(tag))
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
@@ -5204,18 +5220,17 @@ def sun_rain(pw, chk, device):
         pg.wait_for_timeout(600)
         chk("holding right walks Sunny to the right, letting go stops", G()["sun"]["x"] > x0 + 8, f"{x0} {G()}")
         x1 = G()["sun"]["x"]; pg.wait_for_timeout(300); chk("standing still", abs(G()["sun"]["x"] - x1) < 1.5)
-        if c.mobile: c.press(pg.locator(".cob-sw"))
-        else: pg.keyboard.press("Tab")
-        chk("the switch hands over to Drip", wait_text_fn(pg, lambda: G()["act"] == "rain", 1000))
-        put("rain", 18, 12); pg.wait_for_timeout(100); put("rain", 7, 16); pg.wait_for_timeout(300)
-        chk("Drip picks up a drop, the rainbow begins", G()["got"] >= 1 and G()["bow"] > 0, str(G()))
-        n = G()["got"]; put("rain", 10, 17); put("sun", 7, 16)
+        chk("alone there is nobody to switch to: Drip runs after Sunny", pg.locator(".cob-sw").count() == 0 and wait_text_fn(pg, lambda: 6 < abs(G()["sun"]["x"] - G()["rain"]["x"]) < 20, 2000), str(G()))
+        put("sun", 18, 12); pg.wait_for_timeout(200); put("sun", 15, 14); pg.wait_for_timeout(200)
+        chk("Sunny picks up Drip's drop too, the rainbow begins", G()["got"] >= 1 and G()["bow"] > 0, str(G()))
+        pg.wait_for_timeout(500); put("sun", 5, 17); pg.wait_for_timeout(1200)
+        n = G()["got"]; put("sun", 7, 16)
         chk("Sunny falls into the water", wait_text_fn(pg, lambda: G()["sun"]["dead"], 2000))
         chk("a moment later Sunny is back, nothing is lost", wait_text_fn(pg, lambda: not G()["sun"]["dead"] and G()["ph"] == "play", 2500) and G()["got"] >= n and G()["sun"]["y"] > 100, str(G()))
-        put("rain", 4, 17); pg.wait_for_timeout(200); put("sun", 4, 13)
+        put("sun", 4, 17); pg.wait_for_timeout(1200); x = G()["rain"]["x"]; put("sun", x / 8, 14)
         chk("landing on Drip's head throws Sunny up to the rainbow star", wait_text_fn(pg, lambda: G()["star"], 2500), str(G()))
-        pg.wait_for_timeout(900); put("sun", 24, 12); put("rain", 27, 12)
-        chk("both at their doors: the rainbow closes, then the card", wait_text_fn(pg, lambda: G()["ph"] == "win", 3000) and wait_seen(pg, c.btn("Next"), 4000))
+        pg.wait_for_timeout(900); put("sun", 27, 12)
+        chk("Sunny stops at one of the doors: the rainbow closes, then the card", wait_text_fn(pg, lambda: G()["ph"] == "win", 3000) and wait_seen(pg, c.btn("Next"), 4000))
         chk("three stars on the card", pg.locator(".costars canvas").count() == 3)
         pg.wait_for_timeout(500); c.press(c.btn("Next"))
         chk("Next opens the second level", wait_text_fn(pg, lambda: G()["ph"] == "play" and G()["n"] == 3, 3000), str(G()))
@@ -5366,8 +5381,8 @@ def own_things(pw, chk, device):
         chk("a tap on it: out of the box, and you see it", led() and not pg.evaluate("()=>window.__arr.off().fire"))
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         c.press(pg.locator(".ownT", has_text="Straw hat"))
-        chk("a hat: the wardrobe", wait_seen(pg, pg.get_by_text("Your wardrobe"), 4000))
-        c.press(pg.locator("#done")); pg.wait_for_timeout(500)
+        chk("a hat: the wardrobe, open at the hats", wait_seen(pg, pg.get_by_text("Your wardrobe"), 4000) and pg.locator('.wxit[aria-label="Straw hat"]').count() == 1)
+        c.press(pg.locator("#creator .mx")); pg.wait_for_timeout(500)
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         c.press(pg.locator(".ownT", has_text="Sofa"))
         chk("furniture: the cottage", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__sceneNow()") == "house", 5000))
@@ -5514,7 +5529,7 @@ def animals(pw, chk, device):
         pg.evaluate("()=>window.__avAt(150,690)"); pg.wait_for_timeout(6000); chk("the next one takes hours", not P()["hen"]["g"] and not P()["hen"]["sit"], str(P()["hen"]))
         pg.evaluate("()=>{window.__petSkip=2}"); chk("two days later: she sits down again", wait_text_fn(pg, lambda: P()["hen"]["sit"], 15000), str(P()["hen"])); chk("two days later: three eggs, never more", wait_text_fn(pg, lambda: (P()["hen"]["g"] or {}).get("n") == 3, 30000), str(P()["hen"])); pg.wait_for_timeout(2500)
         c.point(*P()["hen"]["nest"]); chk("one tap takes all three", wait_text_fn(pg, lambda: veg() == 4, 8000), str(veg())); pg.evaluate("()=>{window.__petSkip=0}")
-        chk("the hedgehog sleeps by day", wait_text_fn(pg, lambda: P()["hog"]["z"], 3000))
+        x0 = P()["hog"]["x"], P()["hog"]["y"]; chk("the hedgehog is awake by day and walks about", wait_text_fn(pg, lambda: P()["hog"]["mv"] or (P()["hog"]["x"], P()["hog"]["y"]) != x0, 12000), str(P()["hog"]))
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         chk("Mine says who is stored", "Stored" in pg.locator(".ownT", has_text="Puppy").inner_text() and "Stored" not in pg.locator(".ownT", has_text="Hen").inner_text())
         c.press(pg.locator(".ownT", has_text="Puppy")); pg.wait_for_timeout(600)
@@ -5657,7 +5672,7 @@ def pool_dive(pw, chk, device):
             if ok: c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
             return ok
         # Sisi (28 Dec 2026): only the duck itself, jumping in must not be disturbed
-        for dx, dy in ((3, -13), (15, 0), (22, -10)):
+        for dx, dy in ((3, -17), (17, 0), (24, -10)):
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             pg.evaluate("()=>window.__diveSpot()"); chk(f"a tap in the water beside the duck asks nothing {dx},{dy}", not opens(dx, dy) and D() is None)
         pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
@@ -5666,6 +5681,9 @@ def pool_dive(pw, chk, device):
         chk("a tap beside closes the question and you jump into the pool", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__pool().swim"), 6000) and not play(pg).is_visible() and D() is None, str(pg.evaluate("()=>window.__pool()")))
         pg.evaluate("()=>{window.__poolPut(60,270);window.__avAt(60,270)}"); pg.wait_for_timeout(1200)
         chk("and the duck from far away", opens())
+        # Sisi (30 Dec 2026): "nicht so einfach die Ente zu klicken": a finger may land well beside it
+        for dx, dy in ((-11, 0), (11, 0), (0, -10), (0, 8)):
+            chk(f"a finger a little off still means the duck {dx},{dy}", opens(dx, dy))
         q = pg.evaluate("()=>window.__big.screen('pool')"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300)
         pg.mouse.move(q[0] - 60 * sc, q[1], steps=5); pg.mouse.move(q[0] - 126 * sc, q[1], steps=5); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("and with the pool on the other side of the garden", pg.evaluate("()=>window.__big.at('pool')[0]") < -100 and opens())
