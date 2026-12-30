@@ -1,4 +1,4 @@
-/*bf14769f82*/
+/*935a49d18a*/
 
 
 
@@ -169,7 +169,7 @@ if(F.ph==='show'&&F.t>=2.4){fish=null;}
 }
 
 function landFish(sp,left){
-if(sp.id==='boot'){sayFish('Just an old boot',2200);return;}
+if(sp.id==='boot'){sayFish('Just an old boot',2200);gagBoot();return;}
 const b=myFish(),isNew=!b.c[sp.id];b.c[sp.id]=(b.c[sp.id]||0)+1;saveFish();gcAch('fish');
 fishStreak++;const perfect=(left||0)>1.5,bonus=(perfect?Math.ceil(sp.coin/2):0)+(fishStreak>=3?Math.min(5,fishStreak-2):0);
 sayFish((isNew?'New: ':'')+sp.n+'!'+(perfect?' Perfect!':'')+(fishStreak>=3?' '+fishStreak+' in a row':''),2600);

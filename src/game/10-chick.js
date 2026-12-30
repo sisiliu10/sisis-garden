@@ -31,7 +31,7 @@ s:{
 /* the look for everything that draws a person without knowing about potions */
 const chkLooks=new WeakMap();
 function chkLook(l,k){if(!l||l.chick===k)return l;let m=chkLooks.get(l);if(!m)chkLooks.set(l,m={});return m[k]||(m[k]=Object.assign({},l,{chick:k}));}
-function meLook(){const k=potK();return magicBy(k)?chkLook(me().look,k):me().look;}
+function meLook(){const k=potK();return magicBy(k)?chkLook(me().look,k):gagLook(me().look);}   /* gagLook: hat gone, red nose (10-gags.js) */
 /* fx, fy: where the feet stand, like drawAvatar. o: back, side + dir, mv (hops along), blink, sit (no feet), shadow, t */
 function chkDraw(ctx,k,fx,fy,o){
   const M=magicBy(k),pal=CHK_PAL[k],view=o.side?'s':o.back?'b':'f',m=CHK_ART[k][view],w=m[0].length>>1,top=-m.length-2;

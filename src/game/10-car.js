@@ -142,6 +142,7 @@ function carSim(dt){
   const psi=Math.atan2(CAR_SQ*Math.sin(D.phi),Math.cos(D.phi)),c=Math.cos(psi),s=Math.sin(psi);
   const nx=D.x+c*D.v*dt,ny=D.y+s*D.v*dt,fx=nx+c*19,fy=ny+s*11;
   if(nx<-OX+14||nx>CW+OX-14||ny<150||ny>WORLD_H-8||rigWorse(D.x,D.y,nx,ny,...carBody(c,s))){
+    if(D.v>40&&gagBump(D.x,D.y))return D.v=0,D.tx=null,true;   /* the hive, a tree (10-gags.js) */
     if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;if((D.bump=(D.bump||0)+dt)>2.5)D.tx=null;}   /* held up on the way to a tap: it turns on the spot and tries on, two and a half seconds */
   else{D.x=nx;D.y=ny;if(D.v>50&&Math.random()<dt*14)spawn({kind:'puff',x:D.x-c*20,y:D.y-s*11-1,vy:-2,life:.35});}
   av.x=D.x;av.y=D.y;av.moving=false;av.target=null;av.kh=0;av.dir=c<0?-1:1;

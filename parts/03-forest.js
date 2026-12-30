@@ -1,4 +1,4 @@
-/*779697a8c7*/
+/*b2c0de5eb7*/
 
 
 
@@ -310,6 +310,7 @@ const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+3);}
 function forestPointer(lx,ly){
 if(wdSw)return;
+if(gagBushTap(lx,ly))return;
 if(smForge&&smithIn(lx,ly)){smGo();return;}
 const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
 if(riding&&Math.abs(lx-av.x)<14&&ly>av.y-36&&ly<av.y+4){rdOff();return;}
@@ -337,7 +338,7 @@ if(a&&(!space||Math.hypot(a.x-av.x,a.y-av.y)<110))wdAim(a);else if(space)jumpKey
 function forestUpdate(dt,t){
 wdSteerTick(dt);
 if(av.y>WD_H+1){exitForest();return;}
-wdSwingUpdate(dt);rdTick(dt);elfTick();
+wdSwingUpdate(dt);rdTick(dt);elfTick();gagBushTick(dt);
 houseNear=null;
 if(wdSw)setPrompt(null);
 else{let bd=1e9;for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -899,6 +900,7 @@ townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));
 smithItems(t).forEach(o=>list.push(o));
 caveItems(t,nb).forEach(o=>list.push(o));
 rdItems(t).forEach(o=>list.push(o));
+gagBushItems(t).forEach(o=>list.push(o));
 gpWoodItems(t).forEach(o=>list.push(o));
 elfItems(t,nb).forEach(o=>list.push(o));
 wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));

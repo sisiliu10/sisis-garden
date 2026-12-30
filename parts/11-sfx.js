@@ -1,4 +1,4 @@
-/*388391fd07*/
+/*84724fc89e*/
 
 
 const UiCue=(()=>{
@@ -195,6 +195,9 @@ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain
 
 function putt(){const c=ready();if(!c)return;const t0=c.currentTime+.01;[0,.17,.31,.43,.54,.64,.74,.84].forEach((d,i)=>{const t=t0+d,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';lp.type='lowpass';lp.frequency.value=420;
 o.frequency.setValueAtTime(95+i*5,t);o.frequency.exponentialRampToValueAtTime(48,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.13*(1-i*.08),t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.12);});}
+
+function swarm(){const c=ready();if(!c)return;const t=c.currentTime+.01,out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;out.gain.setValueAtTime(.0001,t);out.gain.linearRampToValueAtTime(.035,t+.5);out.gain.setValueAtTime(.03,t+1.6);out.gain.exponentialRampToValueAtTime(.0004,t+3.2);lp.connect(out);out.connect(c.destination);
+for(const [f,w] of [[172,7],[191,9],[214,6]]){const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain();o.type='sawtooth';o.frequency.value=f;l.frequency.value=w;lg.gain.value=9;l.connect(lg);lg.connect(o.frequency);o.connect(lp);o.start(t);l.start(t);o.stop(t+3.3);l.stop(t+3.3);}}
 function hop(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.05,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(720,t+.16);
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
 
@@ -313,6 +316,6 @@ function pluck(){const c=ready();if(!c)return;const t=c.currentTime+.005;
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
 {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
 g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-return {pet,pft,putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,boing,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,peep,ribbit,baa,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+return {pet,pft,putt,swarm,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,boing,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,peep,ribbit,baa,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

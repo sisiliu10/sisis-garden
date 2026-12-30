@@ -1,4 +1,4 @@
-/*d09a9c0db8*/
+/*30d12b2b86*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -124,6 +124,7 @@ if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,
 
 const rig=drive&&drive.tr&&scene==='garden',stuck=!rig&&blocked(av.x,av.y),blocked1=(x,y)=>rig?rigWorse(av.x,av.y,x,y):blocked(x,y),ox=av.x,oy=av.y;
 if(stuck||!blocked1(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked1(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
+if(rig&&spd>25&&!(mx&&my))gagBump(av.x,av.y);
 if(rig&&mx&&my)drive.stk=Math.max(0,(drive.stk||0)-dt*.2);
 if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;const aside=rig?(drive.stk=(drive.stk||0)+dt)<1.2&&[[sx,sy],[av.x-uy*sp,av.y+ux*sp]].find(p=>!blocked1(...p)):!blocked(sx,sy)&&[sx,sy];
 if(aside){[av.x,av.y]=aside;}
@@ -148,7 +149,7 @@ if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
 if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
 if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
 if(av.x>55&&av.x<65&&av.y<(gsty().house==='pavilion'&&!houseKind()?160:150.5)){if(riding)dismount();enterHouse();return;}
-fishUpdate(dt);coinsUpdate(dt);petsUpdate(dt);
+fishUpdate(dt);coinsUpdate(dt);petsUpdate(dt);gagTick(dt);
 setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
 smokeT+=dt;const smk=houseSmokeAt();if(smk&&smokeT>.45){smokeT=0;spawn({kind:'smoke',x:smk[0]+Math.random()*2,y:smk[1],vx:3+Math.random()*3,vy:-6-Math.random()*3,life:2.2});}
 let best=null,bd=1e9;
@@ -254,6 +255,7 @@ rdPondItems(t).forEach(o=>list.push(o));
 abedItems().concat(ownMark(t)).forEach(o=>list.push(o));
 gpItems(t).forEach(o=>list.push(o));
 bakeItems(t).forEach(o=>list.push(o));
+gagItems(t).forEach(o=>list.push(o));
 petItems(t).forEach(o=>list.push(o));
 alpFeedItems(t).forEach(o=>list.push(o));
 list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));
@@ -298,7 +300,7 @@ list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 
 if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);
 livePeers().forEach(p=>{if(p.scene==='garden'&&!p.swim&&!p.sg&&!p.ws)lawnFront(p.x,p.y);});
-drawMyFishing(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
+drawMyFishing(t);if(gFrog)gagFrogDraw(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
 items().forEach(p=>{const s=scaleOf(p);drawFlies(p,fliesOf(p),t,s);drawThirst(p,t);});
 drawCan();
 parts.forEach(q=>{
