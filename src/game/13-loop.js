@@ -90,6 +90,7 @@ function update(dt,t){
   if(av.jump&&scene==='garden'){const J=av.jump;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
     if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,undefined,riding||undefined);}
     updateCat(dt);return updateRest(dt,t);}
+  if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}   /* down the café's mushroom steps */
   leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
   {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}   // no nearer for a while: something is in the way, stop shuffling in front of it
   let dx=0,dy=0;
