@@ -1,4 +1,4 @@
-/*a5afa62a8c*/
+/*e52a60ca7e*/
 
 
 
@@ -53,17 +53,37 @@ const gvHave=k=>(vgCrateB()[k]||0)>0;
 
 
 const GV_POST=20;
-Object.assign(GP_SPOT.gpost,{on:gvOpen,hits:(x,y)=>{const o=GP_SPOT.gpost;return gvHere()&&x>o.x-17&&x<o.x+15&&y>o.y-64&&y<o.y+4||gvRow().n>0&&x>o.x+GV_POST-9&&x<o.x+GV_POST+9&&y>o.y-26&&y<o.y+4;},
-bl:(x,y)=>{const o=GP_SPOT.gpost;return y>o.y-4&&y<o.y+2&&(gvHere()&&Math.abs(x-o.x)<9||gvRow().n>0&&Math.abs(x-o.x-GV_POST)<4);}});
+Object.assign(GP_SPOT.gpost,{on:gvOpen,hits:(x,y)=>{const o=GP_SPOT.gpost,q=o.x+Math.round(gvW.o);if(gvHere()&&x>q-17&&x<q+16&&y>o.y-64&&y<o.y+4){gvW.hold=performance.now()+3000;return true;}return gvRow().n>0&&x>o.x+GV_POST-9&&x<o.x+GV_POST+9&&y>o.y-26&&y<o.y+4;},
+bl:(x,y)=>{const o=GP_SPOT.gpost;return y>o.y-4&&y<o.y+2&&(gvHere()&&!gvW.look&&Math.abs(x-o.x-gvW.o)<9||gvRow().n>0&&Math.abs(x-o.x-GV_POST)<4);}});
 GV.forEach((G,i)=>{GP_SPOT['g'+G.keep].on=()=>gvCards(i)>3;});
 
 function gvAt(){const o=GP_SPOT.gpost;return o.hid?[Math.round(CW/2),444,true]:[o.x,o.y,false];}
 
 
+const GV_GO={fox:{v:15,w:[1.4,3]},tort:{v:5,w:[2,4]},mouse:{v:23,w:[.7,2.2]},badger:{v:9,w:[2,4]},frog:{v:26,w:[1,2.6],hop:1}},GV_WAY=28,GV_NEAR=42;
+const gvW={o:0,to:0,wait:1.5,dir:1,d:0,hold:0,at:0,on:false,look:false,u:0};
+function gvXY(){const [x,y,path]=gvAt();return [x+Math.round(gvW.o),y,path];}
+
+function gvFar(x,y,to){let o=gvW.o;const q=Math.sign(to-o);gvW.look=true;while(q&&(to-o)*q>0&&!blocked(x+o+q*9,y))o+=q;gvW.look=false;return (to-o)*q<=0?to:o;}
+function gvWalk(){const n=performance.now(),dt=Math.min(.05,(n-gvW.at)/1000);gvW.at=n;gvW.on=false;if(!gvHere()||scene!=='garden')return;
+const [x,y]=gvXY(),G=GV_GO[GV[gvWho()].k],still=gvM.classList.contains('show')||n<gvW.hold,near=Math.hypot(av.x-x,(av.y-y)*1.3)<GV_NEAR;
+if(G.hop&&gvW.u>0&&gvW.u<.45);
+else if(still||near){if(av.x!==x)gvW.dir=av.x<x?-1:1;gvW.to=gvW.o;gvW.d=gvW.u=0;gvW.wait=Math.max(gvW.wait,1);return;}
+if(gvW.to===gvW.o){gvW.d=gvW.u=0;if((gvW.wait-=dt)>0)return;const b=gvAt()[0];gvW.to=Math.round(gvFar(b,y,gvW.o<-GV_WAY/2?-Math.random()*8:-GV_WAY+Math.random()*8));
+gvW.wait=G.w[0]+Math.random()*(G.w[1]-G.w[0]);if(Math.abs(gvW.to-gvW.o)<4){gvW.to=gvW.o;return;}gvW.dir=gvW.to<gvW.o?-1:1;}
+if(G.hop){gvW.u=(gvW.u+dt)%.95;if(gvW.u>.45)return;}
+const st=Math.min(G.v*dt,Math.abs(gvW.to-gvW.o));gvW.o+=st*gvW.dir;gvW.d+=st;if(Math.abs(gvW.to-gvW.o)<.01)gvW.o=gvW.to;gvW.on=true;}
+
+
 const gvCv={};
 function gvPic(k,blink,sil){const id=k+(blink?1:0)+(sil||'');if(gvCv[id])return gvCv[id];const a=GV_ART[k],c=gvCv[id]=document.createElement('canvas');c.width=a[0].length;c.height=a.length;const x=c.getContext('2d');
 a.forEach((r,j)=>[...r].forEach((q,i)=>{if(q==='.')return;x.fillStyle=sil||(q==='E'?(blink&&a[j+1]&&a[j+1][i]==='E'?GV_PAL[a[j][i-1]]:'#2a2430'):GV_PAL[q]);x.fillRect(i,j,1,1);}));return c;}
-const gvPut=(k,x,y,blink)=>{const c=gvPic(k,blink);X.drawImage(c,Math.round(x-c.width/2),Math.round(y)-c.height+1);};
+
+const GV_LEG={fox:[30,8,12,14,18],tort:[28,5,12,17,25],mouse:[27,6,10,11,15],badger:[24,3,8,9,15]};
+function gvStep(k,f,blink){const L=GV_LEG[k];if(!L)return gvPic(k,blink);const id=k+'s'+f+(blink?1:0);if(gvCv[id])return gvCv[id];const p=gvPic(k,blink),w=p.width,h=p.height,c=gvCv[id]=ctCanvas(w,h),x=c.getContext('2d'),[y,a,b,d,e]=L,up=f%2;
+[[a,b,f===0?1:f===2?-1:0],[d,e,f===2?1:f===0?-1:0]].forEach(([i,j,q])=>x.drawImage(p,i,y-2,j-i+1,h-y+2,i+q,y-2-(q>0?2:0),j-i+1,h-y+2));
+x.drawImage(p,0,0,w,y,0,-up,w,y);[[0,a],[b+1,d],[e+1,w]].forEach(([i,j])=>{if(j>i)x.drawImage(p,i,y,j-i,h-y,i,y-up,j-i,h-y);});return c;}
+const gvPut=(k,x,y,blink,dir,f)=>{const c=f===undefined?gvPic(k,blink):gvStep(k,f,blink),l=Math.round(x-c.width/2),t=Math.round(y)-c.height+1;if(dir<0){X.save();X.translate(2*l+c.width,0);X.scale(-1,1);X.drawImage(c,l,t);X.restore();}else X.drawImage(c,l,t);};
 const gvEl=(k,z,sil)=>{const p=gvPic(k,false,sil),c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);c.style.cssText=`width:${p.width*z}px;height:${p.height*z}px`;return c;};
 const gvShade=(x,y,w)=>{X.globalAlpha=.25;ell(x,y,w,2,'#10241a');X.globalAlpha=1;};
 
@@ -76,21 +96,21 @@ if(dark){if(k==='lh')nightLight(x,y-33,16);if(k==='cry')nightLight(x,y-12,18);if
 let gvGo=null;
 function gvItems(t){const L=[];if(scene!=='garden')return L;
 GV.forEach(G=>{const id='g'+G.keep,o=GP_SPOT[id];if(!o.hid&&o.on())L.push({y:o.y,d:()=>gvKeepDraw(G.keep,o,t)});});
-if(!gvOpen())return L;const [x,y,path]=gvAt(),k=GV[gvWho()].k;
-if(!path&&gvRow().n>0)L.push({y,d:()=>gvPostDraw(x+GV_POST,y)});
-if(gvHere()){const m=t%6,up=m<.5?Math.round(Math.sin(m/.5*Math.PI)*2):0,w=gvWish(),h=GV_ART[k].length;
-L.push({y,d:()=>{gvShade(x,y+1,10);sqDraw('gvis',x,y,44,40,()=>gvPut(k,x,y-up,t%3.7<.13));}});
+if(!gvOpen())return L;const [x0,y,path]=gvAt(),[x]=gvXY(),k=GV[gvWho()].k;
+if(!path&&gvRow().n>0)L.push({y,d:()=>gvPostDraw(x0+GV_POST,y)});
+if(gvHere()){const m=t%6,go=gvW.on,hop=GV_GO[k].hop,up=go?(hop?Math.round(Math.sin(gvW.u/.45*Math.PI)*6):0):m<.5?Math.round(Math.sin(m/.5*Math.PI)*2):0,w=gvWish(),h=GV_ART[k].length;
+L.push({y,d:()=>{gvShade(x,y+1,10);sqDraw('gvis',x,y,44,40,()=>gvPut(k,x,y-up,t%3.7<.13,gvW.dir,go&&!hop?Math.floor(gvW.d/3)%4:undefined));}});
 if(!gvM.classList.contains('show'))L.push({y:9995,d:()=>sqDraw('gvbub',x,y-h-4,40,34,()=>{const top=y-h-33;smBox(x-15,top,30,26,x);bhStk(w,x-12,top+1);})});}
 if(gvGo){const u=(performance.now()-gvGo.t)/1000,q=clamp((u-.3)/1.7,0,1);if(u>2)gvGo=null;
-else L.push({y:gvGo.y+1,d:()=>{const X0=Math.round(gvGo.x+(CW/2-gvGo.x)*q),Y0=Math.round(gvGo.y-34*q*q);gvShade(X0,Y0+1,9);gvPut(gvGo.k,X0,Y0-Math.round(Math.abs(Math.sin(u*8))*5));}});}
+else L.push({y:gvGo.y+1,d:()=>{const X0=Math.round(gvGo.x+(CW/2-gvGo.x)*q),Y0=Math.round(gvGo.y-34*q*q);gvShade(X0,Y0+1,9);gvPut(gvGo.k,X0,Y0-Math.round(Math.abs(Math.sin(u*8))*5),false,gvGo.x>CW/2?-1:1);}});}
 return L;}
 function gvTap(lx,ly){if(moving||scene!=='garden'||peerAt(lx,ly))return false;
 const kp=GV.findIndex(G=>{const o=GP_SPOT['g'+G.keep];return o.on()&&gpHits('g'+G.keep,lx,ly);});
 if(kp>=0){const o=GP_SPOT['g'+GV[kp].keep];av.run=false;sqHit('gp'+o.id,.6);buzz('tap');gGo(...gvSide(o.x,o.y,o.f[2]+6),()=>{av.back=av.y>o.y;gvBook(kp);});return true;}
-if(!gvOpen())return false;const [x,y,path]=gvAt(),an=gvHere()&&Math.abs(lx-x)<16&&ly>y-66&&ly<y+4;
+if(!gvOpen())return false;const [x0,y,path]=gvAt(),[x]=gvXY(),an=gvHere()&&Math.abs(lx-x)<17&&ly>y-66&&ly<y+4;
 if(!an&&(path||!gpHits('gpost',lx,ly)))return false;
-av.run=false;buzz('tap');if(an){sqHit('gvis',.7);gGo(...gvSide(x,y,17),()=>{av.back=false;av.dir=av.x<x?1:-1;gvHello();});}
-else gGo(...gvSide(x+GV_POST,y,11),()=>{av.back=av.y>y;gvBook();});return true;}
+av.run=false;buzz('tap');if(an){gvW.hold=performance.now()+6000;sqHit('gvis',.7);gGo(...gvSide(x,y,17),()=>{av.back=false;av.dir=av.x<x?1:-1;gvHello();});}
+else gGo(...gvSide(x0+GV_POST,y,11),()=>{av.back=av.y>y;gvBook();});return true;}
 const gvSide=(x,y,w)=>[[-w,1],[0,9],[w,1],[0,-9]].map(([a,b])=>[x+a,y+b]).find(p=>!blocked(...p))||[x,y+9];
 
 
@@ -105,11 +125,11 @@ const has=gvHave(k),ask=pgEl('p','gvq','Would you have '+GV_ASK[k]+' for me?');
 gvPaper(a,pgEl('p','',done?'Hello, old friend. I am only passing through.':G.h[c]),ask,has?gvBtn('Here you are!',gvGive,vegSticker(k)):pgEl('p','gvs','There is no hurry. I like it here.'));}
 function gvGive(){const k=gvWish();if(!gvHere()||!gvHave(k))return;const r=gvRow(),a=gvWho(),c=gvCards(a),done=r.n>=GV_ORD.length;
 vgTake(k,1);r.d=dyDay();r.n++;vgSave();gpLook=0;buzz('win');try{Sfx.yay();}catch(e){}
-const [x,y]=gvAt(),pay=done?vegBy(k).sell*2:0,G=GV[a];gvLeave={k:G.k,x,y,a,keep:!done&&c===3,pay};
+const [x,y]=gvXY(),pay=done?vegBy(k).sell*2:0,G=GV[a];gvLeave={k:G.k,x,y,a,keep:!done&&c===3,pay};
 if(done){gvPaper(a,pgEl('p','','Thank you! The world is big, and this is the nicest gate in it.'),gvBtn('Safe travels!',gvClose));return;}
 const card=gvCard(a,c,4);card.classList.add('gvnew');gvPaper(a,card,pgEl('p','',G.s[c]),pgEl('p','',G.x[c]),gvBtn('Safe travels!',gvClose));}
 let gvLeave=null;
-function gvTick(){if(!gvLeave||gvM.classList.contains('show'))return;const q=gvLeave;gvLeave=null;if(scene!=='garden'||visiting)return;
+function gvTick(){gvWalk();if(!gvLeave||gvM.classList.contains('show'))return;const q=gvLeave;gvLeave=null;if(scene!=='garden'||visiting)return;
 gvGo={k:q.k,x:q.x,y:q.y,t:performance.now()};for(let i=0;i<5;i++)spawn({kind:'heart',x:q.x+(Math.random()*12-6),y:q.y-26,vx:Math.random()*16-8,vy:-14-Math.random()*8,life:1.2});
 if(q.pay)earnCoins(q.pay,q.x,q.y-34);
 if(q.keep){const G=GV[q.a];gpTick();setTimeout(()=>{upWow('A PRESENT!',gvPic(G.keep,false,'')&&gvBig(G.keep),G.kn+' from '+G.n);if(scene==='garden'&&!visiting&&!GP_SPOT['g'+G.keep].hid)ownAt={id:'g'+G.keep,t0:performance.now(),seen:0};},1500);}}
@@ -130,7 +150,7 @@ const tabs=pgEl('div','gvt');GV.forEach((Q,i)=>{const n=gvCards(i),b=pgEl('butto
 p.append(pgEl('h2','',G.n+"'s journey"),st,tabs);gvM.replaceChildren(p);gvM.classList.add('show');mxFit(gvM);if(!had)try{Sfx.paper(1);}catch(e){}}
 
 
-window.__gate=()=>{const [x,y,path]=gvAt();return {on:gvOpen(),here:gvHere(),who:GV[gvWho()].k,wish:gvWish(),n:gvRow().n,cards:GV.map((_,i)=>gvCards(i)),at:[x,y],path,open:gvM.classList.contains('show'),keeps:Object.fromEntries(GV.map(G=>[G.keep,GP_SPOT['g'+G.keep]]).filter(([,o])=>o.on()).map(([k,o])=>[k,{x:o.x,y:o.y,hid:o.hid}]))};};
-window.__gateSet=(n,d)=>{const m=vgMine();m.tv=gvClean({n,d:d?dyDay():0});vgSave();gpLook=0;gpTick();return window.__gate();};
-window.__gateSpot=what=>{const [x,y]=gvAt(),o=what&&what!=='post'&&GP_SPOT['g'+what];return o?window.__garden(o.x,o.y-10):what==='post'?window.__garden(x+GV_POST,y-16):window.__garden(x,y-14);};
+window.__gate=()=>{const [x,y,path]=gvXY();return {go:gvW.on,dir:gvW.dir,on:gvOpen(),here:gvHere(),who:GV[gvWho()].k,wish:gvWish(),n:gvRow().n,cards:GV.map((_,i)=>gvCards(i)),at:[x,y],path,open:gvM.classList.contains('show'),keeps:Object.fromEntries(GV.map(G=>[G.keep,GP_SPOT['g'+G.keep]]).filter(([,o])=>o.on()).map(([k,o])=>[k,{x:o.x,y:o.y,hid:o.hid}]))};};
+window.__gateSet=(n,d)=>{const m=vgMine();gvW.o=gvW.to=gvW.u=0;m.tv=gvClean({n,d:d?dyDay():0});vgSave();gpLook=0;gpTick();return window.__gate();};
+window.__gateSpot=what=>{const [x]=gvXY(),[x0,y]=gvAt(),o=what&&what!=='post'&&GP_SPOT['g'+what];return o?window.__garden(o.x,o.y-10):what==='post'?window.__garden(x0+GV_POST,y-16):window.__garden(x,y-14);};
 window.__gateCrate=(k,n)=>{const m=vgMine();if(n)m.b[k]=n;else{delete m.b[k];if(k==='berry')wdBag().b=0;}vgSave();};
