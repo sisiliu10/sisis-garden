@@ -61,7 +61,7 @@ function roomGo(blocked,stops,tx,ty,cb){
   if(jumpWay(tx,ty,cb))return;
   const clear=(ax,ay,bx,by)=>{for(let i=1;i<=24;i++){const k=i/24;if(blocked(ax+(bx-ax)*k,ay+(by-ay)*k))return false;}return true;};
   if(!clear(av.x,av.y,tx,ty))for(const [wx,wy] of [[av.x,stops[0][1]],...stops])
-    if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
+    if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,via:1,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
   av.target={x:tx,y:ty,onArrive:cb};
 }
 function housePointer(lx,ly){

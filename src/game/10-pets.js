@@ -136,7 +136,7 @@ const petGiftAt=(x,y)=>Object.values(petSt).find(P=>P.g&&Math.abs(x-P.g.x)<9&&y>
 function petHit(x,y){const P=petAt(x,y);if(!P)return null;const p=peerAt(x,y);if(p&&p.y>=P.y)return null;if(alpHit(x,y)&&alp.y>P.y)return null;
   const i=floraTapAt(x,y);if(i>=0&&flHere().p[i].y>P.y)return null;return P;}
 function petTap(x,y){if(scene!=='garden')return false;const G=petGiftAt(x,y);
-  if(G&&!visiting){av.run=false;if(Math.hypot(av.x-G.g.x,av.y-G.g.y)<9)petTake(G,PETS[G.id]);else gGo(G.g.x,G.g.y);return true;}
+  if(G&&!visiting){if(Math.hypot(av.x-G.g.x,av.y-G.g.y)<9)petTake(G,PETS[G.id]);else gGo(G.g.x,G.g.y);return true;}
   const P=petHit(x,y);if(!P)return false;if(!P.sit)P.hop=.4;P.z=0;P.mv=false;P.next=performance.now()+3500;if(Math.abs(av.x-P.x)>3)P.dir=av.x>P.x?1:-1;
   spawn({kind:'heart',x:P.x,y:P.y-petCv(P.id,0).height-2,vy:-10,life:1});buzz('double');
   try{P.id==='puppy'?Sfx.woof():P.id==='bunny'||P.id==='hog'?Sfx.hop():Sfx.pet(P.id);}catch(e){}return true;}

@@ -11,14 +11,14 @@ const leapOk=()=>scene==='garden'&&!drive&&!av.swim&&!av.jump&&!av.hop&&!passOf&
 const leapFree=(a,b)=>!isWater(a,b)&&!blocked(a,b)&&!blocked(a-1,b)&&!blocked(a+1,b)&&!blocked(a,b-1)&&!blocked(a,b+1);
 let leapPushT=0;
 function leapTo(x,y,cb){
-  const d=Math.hypot(x-av.x,y-av.y);startHop(x,y);leapPushT=0;
+  const d=Math.hypot(x-av.x,y-av.y),r=av.run;startHop(x,y);av.run=r;leapPushT=0;   /* you run on after it */
   if(av.hop)Object.assign(av.hop,{leap:true,h:16+d*.16,d:.42+d/320});
   av.target={x,y,onArrive:cb,w:1};}   /* kept during the flight: whoever waits for you to arrive goes on waiting */
 /* ---------- one way of moving everywhere (Sisi, 26 Dec 2026: "Bewegung des Avatar überall gleich, d.h. im Garten bitte z.B. auch
-   springen können"): like at the fair, what is near you walk to, what is far away you reach with one quick jump, in every place;
-   a double tap jumps on a short way too, space jumps where nothing else is to do. Every way is an `av.target`, so it is looked at
-   once here (`jumpCheck`): far away means one jump
-   straight over whatever stands in between (`jumpWay`); only the forest's ways keep to bridge and path, long straight parts are jumped. Steering, stalking an animal, riding,
+   springen können"; 30 Dec 2026: "Navigation der Figur bisschen verwirrend", three taps in four had begun with a jump): one tap goes
+   there, near = walk, farther than JUMP_FAR = run, and a new tap turns you at once; a double tap jumps there, space jumps where
+   nothing else is to do. Every way is an `av.target`, so it is looked at once here (`jumpCheck`): after a double tap one jump
+   straight over whatever stands in between (`jumpWay`). Steering, stalking an animal, riding,
    driving and swimming stay as they are. */
 const JUMP_FAR=70;
 const jumpPlace=()=>scene+(scene==='house'?hroom:'');
@@ -26,11 +26,11 @@ const jumpOk=()=>!(riding||drive||av.swim||av.jump||av.hop||passOf||av.water>0||
 function jumpTo(x,y){const d=Math.hypot(x-av.x,y-av.y);startHop(x,y,{go:1,leap:true,h:clamp(d*.2,9,28),d:clamp(.2+d/800,.26,.5)});}
 function jumpCheck(){const q=av.target;if(!q||q.j||!jumpOk())return;q.j=1;
   const dbl=av.dbl,run=av.run;av.dbl=false;const L=Math.hypot(q.x-av.x,q.y-av.y);
-  if(q.wk||L<(dbl?14:JUMP_FAR)||scene==='garden'&&isWater(q.x,q.y))return;
+  if(q.wk||!dbl||L<14||scene==='garden'&&isWater(q.x,q.y))return;
   /* something solid at the end (a machine, a bush): down right in front of it */
   for(let r=L;r>L*.5;r-=2){const x=av.x+(q.x-av.x)*r/L,y=av.y+(q.y-av.y)*r/L;
     if(!blocked(x,y)&&!(scene==='garden'&&isWater(x,y))){jumpTo(x,y);q.w=1;av.target=q;av.run=run;return;}}}
-function jumpWay(x,y,cb){if(Math.hypot(x-av.x,y-av.y)<JUMP_FAR||!jumpOk()||!(scene!=='garden'||leapOk())||blocked(x,y))return false;   /* a solid end: the path knows from which side */
+function jumpWay(x,y,cb){if(!av.dbl||Math.hypot(x-av.x,y-av.y)<14||!jumpOk()||!(scene!=='garden'||leapOk())||blocked(x,y))return false;   /* a solid end: the path knows from which side */
   const was=av.target;av.target={x,y,onArrive:cb,w:1};jumpCheck();if(av.hop)return true;av.target=was;return false;}
 /* space: a little jump, on the spot or the way the arrow keys point */
 const jumpSits=()=>scene==='house'&&(napping||deskSit||rmSeatOn()||tLie||inBooth||cSeat!==null||kSeat!==null)||scene==='garden'&&comeBusy();
@@ -45,10 +45,10 @@ function jumpUp(id){const J=id==='me'?av.hop:hopGh[id];if(!J||scene==='garden')r
 function hedgeSpot(x,max){for(let i=0;i<=max;i++)for(const s of i?[1,-1]:[1]){const a=Math.round(x)+i*s;if(leapFree(a,HEDGE.top)&&leapFree(a,HEDGE.bot))return a;}return null;}
 function hedgeWay(tx,ty,cb){
   const up=av.y>HEDGE.mid;if(up===ty>HEDGE.mid)return false;
-  const on=()=>gGo(tx,ty,cb),ty1=up?HEDGE.top:HEDGE.bot,x=av.x+(tx-av.x)*(HEDGE.mid-av.y)/(ty-av.y||1);
+  const r=av.run,on=()=>{av.run=r;gGo(tx,ty,cb);},ty1=up?HEDGE.top:HEDGE.bot,x=av.x+(tx-av.x)*(HEDGE.mid-av.y)/(ty-av.y||1);
   const hx=hedgeLow()&&Math.abs(x-FOUNT.x)>13?hedgeSpot(clamp(x,-OX+12,CW+OX-12),60):null;
   if(hx===null){gGo1(120,ty1+(up?-3:3),on);return true;}   /* through the gate */
-  const go=()=>leapTo(hx,ty1,on);
+  const go=()=>{av.run=r;leapTo(hx,ty1,on);};
   if(Math.abs(av.x-hx)<4&&Math.abs(av.y-HEDGE.mid)<18)go();else gGo(hx,up?HEDGE.bot:HEDGE.top,go);
   return true;}
 /* the first free spot on the bank on the straight way from the jetty (x,y) towards (tx,ty) */
@@ -64,9 +64,9 @@ function pondWay(tx,ty,cb){
   const via=(x,y)=>Math.hypot(x-av.x,y-av.y)+Math.hypot(tx-x,ty-y),side=POND.rx+8;
   if(!onto&&via(jx,jy)>Math.min(via(POND.x-side,POND.y),via(POND.x+side,POND.y)))return false;
   const b=down?pondBank(jx,jy,tx,ty):pondBank(jx,jy,av.x,av.y);if(!b)return false;
-  const on=()=>gGo(tx,ty,cb);
-  if(down){const go=()=>leapTo(b[0],b[1],on);if(end)go();else gGo1(jx,jy,go);}
-  else gGo1(b[0],b[1],()=>leapTo(jx,jy,on));
+  const r=av.run,on=()=>{av.run=r;gGo(tx,ty,cb);};
+  if(down){const go=()=>{av.run=r;leapTo(b[0],b[1],on);};if(end)go();else gGo1(jx,jy,go);}
+  else gGo1(b[0],b[1],()=>{av.run=r;leapTo(jx,jy,on);});
   return true;}
 /* true = the way leads over hedge or pond and you are on it */
 const leapWay=(tx,ty,cb)=>leapOk()&&(hedgeWay(tx,ty,cb)||pondWay(tx,ty,cb));

@@ -1,4 +1,4 @@
-/*8e4a13db30*/
+/*af2c151c05*/
 
 
 
@@ -86,7 +86,7 @@ if(!found){roomGo(cafeBlocked,CF_STOPS,tx,ty,cb);return;}
 const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
 const pts=[];let fx=av.x,fy=av.y,i=0;
 while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
-const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
+const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,via:1,onArrive:()=>step(k+1)};};
 step(0);
 }
 

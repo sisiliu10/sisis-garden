@@ -197,7 +197,7 @@ function rmGo(x,y,cb){if(jumpWay(x,y,cb))return;const G=3,n=Math.floor(RM_N/G),f
   if(bd<=9&&!rmSolid(tu,tv))W.push([tu,tv]);
   const clear=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(d/2);for(let i=1;i<m;i++)if(rmSolid(a[0]+(b[0]-a[0])*i/m,a[1]+(b[1]-a[1])*i/m,1.5))return false;return true;};
   const S2=[];let p=[au,av0],i=0;while(i<W.length){let j=W.length-1;while(j>i&&!clear(p,W[j]))j--;S2.push(W[j]);p=W[j];i=j+1;}
-  const run=av.run,step=k=>{const [a,b]=rmXY(...S2[k]);av.run=run;av.target={x:a,y:b,onArrive:k<S2.length-1?()=>step(k+1):cb};};step(0);}
+  const run=av.run,step=k=>{const [a,b]=rmXY(...S2[k]);av.run=run;av.target={x:a,y:b,via:k<S2.length-1,onArrive:k<S2.length-1?()=>step(k+1):cb};};step(0);}
 /* arrow keys against a slanted wall: slide along it */
 function rmSlide(ux,uy,d){for(const [a,b] of [[.894,.447],[-.894,-.447],[.894,-.447],[-.894,.447]])if(a*ux+b*uy>.3&&!rmBlocked(av.x+a*d,av.y+b*d)){av.x+=a*d;av.y+=b*d;return true;}return false;}
 

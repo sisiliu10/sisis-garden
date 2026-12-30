@@ -165,7 +165,7 @@ cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   scrollTrack(p,e);
   if(p.steer){const dx=e.clientX-p.x,dy=e.clientY-p.y;p.cx=e.clientX;p.cy=e.clientY;
-    if(!wdSteerOn&&!p.mv&&performance.now()-p.t0<260&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&inForestScroll()){p.steer=false;p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* moved before it rested: a swipe */
+    if(!wdSteerOn&&performance.now()-p.t0<WD_REST&&Math.hypot(dx,dy)>8)p.steer=false;   /* moved before it rested: a swipe, it never moves you (Sisi, 30 Dec 2026: "bewegt sich manchmal von alleine ein Stück weiter") */
     else{if(Math.hypot(dx,dy)>14)p.mv=true;return;}}
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
   /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
@@ -184,7 +184,7 @@ cvs.addEventListener('pointermove',e=>{
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
-  if(p.steer){if(p.noTap&&!wdSteerOn)return;camTap=true;if(wdSteerTap(p)||performance.now()-p.t0<350&&!wdSteerOn){wdSteerOn=false;gardenDown(e);}else wdSteerStop();return;}
+  if(p.steer){if(p.noTap&&!wdSteerOn)return;camTap=true;if(wdSteerTap(p)||performance.now()-p.t0<WD_TAP&&!wdSteerOn){wdSteerOn=false;gardenDown(e);}else wdSteerStop();return;}
   if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.pick)return;
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
@@ -192,7 +192,7 @@ cvs.addEventListener('pointerup',e=>{
   if(p.gk!==undefined){gkTap(p.gk);return;}
   if(p.bq){bqTap(e.clientX/S-VX,e.clientY/S+camR-OY);return;}
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
-  if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
+  if(inCafeScroll()||inForestScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
   if(scene==='garden')tapInView();
   gardenDown(e);
 });

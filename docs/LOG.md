@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Ein Tipp läuft, ein Doppeltipp springt
+- Sisi: "Finde Navigation der Figur bisschen verwirrend", "Im Wald". Nachgemessen: drei von vier Tipps begannen mit einem Sprung, danach ging es oft laufend weiter; ein Tipp über den Bach schickte die Figur erst zurück zur Brücke; an jeder Kurve bremste sie.
+- Jetzt: ein Tipp = hinlaufen, weit weg = rennen, neuer Tipp = sofort umdrehen, Doppeltipp = Sprung. Über den Bach geht es geradeaus mit einem Satz. Ein langsamer Tipp zählt auch als Tipp.
+- Sisi dazu: "Die Figur springt nur noch meist", "Fand davor besser", "Im Wald bewegt sich die Figur manchmal von alleine ein Stück weiter": nach einem Sprung lief sie den Rest des Wegs, Tipps im Sprung wirkten erst nach der Landung, und ein Wisch zur Seite zog sie ein Stück mit. Alles drei ist weg, der Finger führt sie erst, wenn er 0,35 s ruht.
+- Annahmen: gilt überall gleich, nicht nur im Wald; Brücke und Liane bleiben, auf Mochi geht es über die Brücke.
+
 ## 29 Dec 2026: the games in the world look alive and belong to their place
 - Sisi: "Sind die Spiele gut positioniert?", "sieht man visuell dass man drauf klicken kann? Nur subtle ... Sollen zu dem jeweiligen Ort passen & nicht Random aussehen".
 - Built (`10-places.js`): one small move each every 6 s, never two at once (`GP_MOVE`): egg wobbles, quiz card turns, disc drops, camera flashes, spark on the rainbow.

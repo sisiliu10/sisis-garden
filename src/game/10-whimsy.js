@@ -43,7 +43,7 @@ function gGo1(tx,ty,cb){
   const path=[];for(let k=S0,d=0;k!==T0;k=prev[k]){const n=prev[k];if(n-k!==d&&k!==S0)path.push(P(k%nx,(k-k%nx)/nx));d=n-k;}path.push([tx,ty]);   /* only where it turns */
   const pts=[];let fx=av.x,fy=av.y,i=0;
   while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
-  const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
+  const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,via:1,onArrive:()=>step(k+1)};};
   step(0);
 }
 
@@ -54,7 +54,7 @@ function goHam(){
   if(hamOn){hamOff();return;}
   if(toyBusy())return;if(riding)dismount();if(gun)gunPut();if(fireSeat!==null)fireOff();
   if(hamTaken()){try{Sfx.err();}catch(e){}return;}
-  pendHam=true;av.run=false;gGo(HAM_MID,HAM.y+5);
+  pendHam=true;gGo(HAM_MID,HAM.y+5);
 }
 function hamIn(){pendHam=false;hamOn=true;hamT=0;hamZ=[];ice=null;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}}
 function hamOff(walkTo){if(!hamOn)return;hamOn=false;hamZ=[];av.x=HAM_MID;av.y=HAM.y+5;lastPres='';
@@ -95,7 +95,7 @@ function drawLying(ctx,x,y,look,blink,t){
 const ICE_F=[['#f4a0b8','#d8708e'],['#a8e8c8','#6cc4a0'],['#8a5a3a','#5e3a24'],['#fff2c8','#e2c88a'],['#b8c0f4','#8090dc']];
 function onIceCart(lx,ly){return hereOwns('ice')&&Math.abs(lx-ICE.x)<15&&ly>ICE.y-36&&ly<ICE.y+3;}
 function goIce(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();
-  pendIce=true;av.run=false;gGo(ICE.x+(av.x<ICE.x?-17:17),ICE.y+3);}
+  pendIce=true;gGo(ICE.x+(av.x<ICE.x?-17:17),ICE.y+3);}
 function iceGet(){pendIce=false;av.target=null;if(gun)gunPut();iceN++;const f=(iceN*3+Math.floor(Date.now()/864e5))%5;ice={f,g:(f+2)%5,s:2};lastPres='';
   try{Sfx.tick();}catch(e){}spawn({kind:'heart',x:av.x,y:av.y-30,vy:-12,life:1});}
 function iceBite(){if(!ice)return;lastPres='';
@@ -139,7 +139,7 @@ function drawIceIcon(){
 /* ---------- the telescope ---------- */
 function onScope(lx,ly){return hereOwns('scope')&&Math.abs(lx-SCOPE.x)<9&&ly>SCOPE.y-24&&ly<SCOPE.y+3;}
 function goScope(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();
-  av.run=false;gGo(SCOPE.x-10,SCOPE.y+4,()=>{av.dir=1;if(skyState().night>.5)openSky();else sayFish('Too bright for stars. Come back tonight.',2600);});}
+  gGo(SCOPE.x-10,SCOPE.y+4,()=>{av.dir=1;if(skyState().night>.5)openSky();else sayFish('Too bright for stars. Come back tonight.',2600);});}
 function drawScope(x,y,t,night){
   X.globalAlpha=.22;ell(x,y,6,1,'#1e3a1e');X.globalAlpha=1;
   const L='#5a5060';for(let i=0;i<12;i++){R(x-Math.round(i*5/12),y-12+i,1,1,L);R(x+Math.round(i*5/12),y-12+i,1,1,L);}R(x,y-12,1,13,'#6a6070');
@@ -152,7 +152,7 @@ function drawScope(x,y,t,night){
 /* ---------- the treehouse tree ---------- */
 function onTree(lx,ly){return hereOwns('tree')&&Math.abs(lx-TREE.x)<28&&ly>TREE.y-84&&ly<TREE.y+3;}
 function goTree(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();if(gun)gunPut();
-  av.run=false;gGo(TREE.x,TREE.y+4,()=>{climb={t:0,up:true};av.back=true;ice=null;lastPres='';try{Sfx.hop(.3);}catch(e){}});}
+  gGo(TREE.x,TREE.y+4,()=>{climb={t:0,up:true};av.back=true;ice=null;lastPres='';try{Sfx.hop(.3);}catch(e){}});}
 function climbSim(dt){
   if(!climb)return false;
   if(scene!=='garden'){climb=null;return false;}
