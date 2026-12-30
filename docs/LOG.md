@@ -39,6 +39,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
+## 30 Dec 2026: Fenster vom Backhaus aufgeräumt (live)
+- Sisi: "View sieht weird aus". Ursache: Wer vorher die Kiste offen hatte, dem blieb deren Größe im Fenster hängen, auch bei den Samen und Pflanzen. Die Größe gehört jetzt nur noch der Kiste.
+- Neu geordnet: oben, was man backen kann, in Farbe und mit 1/3 bei den Zutaten. Darunter "Recipes from neighbours" mit den Köpfen der Nachbarn neben ihrem grauen Gebäck. Antippen sagt in einer Zeile, wie man das Rezept bekommt.
+- Sisi dazu: "Love", dann "Bissel unklar tho still". Jetzt steht bei jedem Rezept der Name und ein goldenes "Bake 10 min" oder "Need 2 more"; darunter, wie viele Stöcke und Steine dem Haus noch fehlen und wie man an neue Rezepte kommt.
+
 ## 30 Dec 2026: Der Kleiderschrank ist ein echter Schrank
 - Sisi zum alten Fenster: "Nicht schön"; zum Bild vom neuen: "Ja, so bauen". Der offene Schrank füllt den Bildschirm, du stehst groß davor, an den Türen hängt, was du trägst, unten liegen nur Kleider und Farben. Alle Kleidungsstücke sind neu gezeichnet (`08-wardrobe.js`).
 - Behoben: Mit Kleid oder Badeanzug sah man ein neu gewähltes Oberteil nicht. Jetzt zieht es das Kleid aus.
