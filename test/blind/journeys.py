@@ -5922,7 +5922,7 @@ def bakehouse(pw, chk, device):
         chk("a neighbour's recipe says how to get it", wait_text_fn(pg, lambda: "Pia" in pg.locator("#vegM .bhsay").text_content(), 2000) and B()["open"])
         low = pg.locator("#vegM .vegp").bounding_box()["height"]
         pg.evaluate("()=>{document.querySelector('#vegX').click();window.__vegFill({potato:4,corn:2});document.querySelector('#vegX').click()}"); near(); tap(); wait_text_fn(pg, lambda: B()["open"], 5000)
-        chk("the crate leaves nothing of its size behind", abs(pg.locator("#vegM .vegp").bounding_box()["height"] - low) < 2 and low < 320, str(low))
+        chk("the crate leaves nothing of its size behind", abs(pg.locator("#vegM .vegp").bounding_box()["height"] - low) < 2 and low < 340, str(low))
         bb = pg.locator("#vegM .vegp").bounding_box(); spot = pg.evaluate("()=>window.__bakeSpot()")
         chk("the oven stays in sight over the tray", bb["y"] > spot[1], f"{bb} {spot}")
         c.press(tray("bread"))

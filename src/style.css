@@ -2180,10 +2180,17 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 .bhtray .bhmine button.vegs:disabled .vgwin{opacity:1}
 .bhtray .bhkeep .vgwin{height:52px}.bhtray .bhkeep .locked .vgwin{filter:none;opacity:1}
 .bhtray .bhkeep .on .vgmeta{color:var(--ink);text-decoration:underline 2px;text-underline-offset:3px}
-.bhsay{margin:12px 8px 8px;padding-top:12px;border-top:2px dotted #e3d8c3;text-align:center;font:600 15px/18px 'Pixelify Sans',sans-serif;color:#5a5560}
+.bhmine .vegs{gap:2px}.bhname{font:600 14px/17px 'Pixelify Sans',sans-serif;color:var(--ink)}
+.bhgo{margin-top:2px;padding:4px 9px 5px;background:#ffd23f;font:600 14px/16px PxNum,'Pixelify Sans',sans-serif;color:#2a2430;white-space:nowrap;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+.bhmine button.vegs:disabled .bhgo{background:none;color:#5a5560}
+.bhmore{display:flex;align-items:center;justify-content:center;gap:12px;min-height:30px;margin:10px 8px 0;padding-top:8px;border-top:2px dotted #e3d8c3;font:600 17px/22px 'Pixelify Sans',sans-serif;color:var(--ink)}
+.bhmore .bhsay{margin:0;font-size:16px;line-height:20px;color:var(--ink)}
+@media (max-height:700px){.bhmine{gap:6px 0}.bhtray .bhmine .vgwin{height:42px}.bhmore{margin-top:4px;padding-top:4px}}
+.bhmore b{font-weight:600}.bhmat{display:flex;align-items:center;gap:3px;font:700 14px/16px PxNum,'Pixelify Sans',sans-serif}
+.bhsay{margin:2px 4px 8px;text-align:center;font:600 14px/17px 'Pixelify Sans',sans-serif;color:#5a5560}
 .vgtray .bkneed{display:flex;align-items:center;justify-content:center;gap:0 4px;min-height:30px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
 .vgtray .bkneed>span{display:flex;align-items:center;gap:1px}.vgtray .bkneed .miss{color:#c96f6f}
-@media (max-width:380px){.vgtray .bkneed{flex-wrap:wrap;max-width:64px}}   /* two ingredients under each other */
+@media (max-width:380px){.vgtray .bkneed{flex-wrap:wrap;max-width:64px}.bhname{font-size:13px;line-height:15px}.bhgo{font-size:12px;padding:4px 6px 5px}.bhmine .vgwin{height:44px}}   /* two ingredients under each other */
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}

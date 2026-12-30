@@ -83,18 +83,23 @@ function bhKeeper(d){const w=FOLK.find(f=>f.k===d.by),c=document.createElement('
   const a=document.createElement('canvas');a.width=20;a.height=36;const keep=X;try{X=a.getContext('2d');drawAvatar(X,10,34,w.look||CF_LOOK,{shadow:false,t:0});}finally{X=keep;}
   x.drawImage(a,1,0,18,21,0,5,18,21);
   c.style.width=c.width*2+'px';c.style.height=c.height*2+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
-const bhHow=(d,n)=>d.by==='ida'?'Bake something for Ida':bhStage(bhHere())>1?'Bake for '+n+' at your door':'Build the house, then '+n+' visits';
-/* what you can bake on top, in full colour (a missing ingredient is red); below, the recipes the neighbours still keep. A tap on one says how to get it */
-function bhOpen(){const b=bhHere();if(!bhStage(b))return;const have=vgCrateB(),box=vgTrayBox('Bake',BH_REC.length),mine=pgEl('div','bhmine',''),keep=pgEl('div','bhkeep','');box.classList.add('bhtray');
-  const say=pgEl('p','bhsay','Recipes from neighbours');say.setAttribute('aria-live','polite');
+const bhHow=(d,n)=>d.by==='ida'?'Bring Ida something from your oven':bhStage(bhHere())>1?'Bake what '+n+' wishes for at your door':n+' visits once the house stands';
+/* a stick or a stone as a small sticker */
+function bhMat(k){const c=document.createElement('canvas');c.width=14;c.height=14;const keep=X;try{X=c.getContext('2d');smThing(k,7,k==='st'?13:11);}finally{X=keep;}c.style.width=c.style.height='28px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+/* what you can bake on top: name, what goes in (red = missing) and a gold Bake with its time (Sisi, 30 Dec 2026: "Bissel unklar");
+   below, how you get more: what the house still needs, then the neighbours with the recipes they keep. A tap on one says how to get it */
+function bhOpen(){const b=bhHere(),st=bhStage(b);if(!st)return;const have=vgCrateB(),box=vgTrayBox('Bake',BH_REC.length),mine=pgEl('div','bhmine',''),keep=pgEl('div','bhkeep','');box.classList.add('bhtray');
+  const more=pgEl('div','bhmore',''),say=pgEl('p','bhsay',st>1?'Bake a wish, get a recipe':'Neighbours then visit and bring their recipes');say.setAttribute('aria-live','polite');
+  if(st<2)more.append(pgEl('b','','Build the house'));
+  if(st<2)[['st','w','sticks'],['sn','s','stones']].forEach(([m,q,w])=>{const e=pgEl('span','bhmat',''),h=Math.min(b[q],BH_NEED[1]);e.append(bhMat(m),pgEl('span','vn',h+'/'+BH_NEED[1]));e.title=h+' of '+BH_NEED[1]+' '+w+' from the forest';more.append(e);});
   BH_REC.forEach((d,i)=>{const e=document.createElement('button'),win=document.createElement('span');e.type='button';e.dataset.k=d.k;win.className='vgwin';
     if(!bhKnows(b,i)){const n=(FOLK.find(f=>f.k===d.by)||{n:''}).n;e.className='vegs locked';e.setAttribute('aria-label',d.n+', a recipe from '+n);win.append(bhKeeper(d));e.append(win,pgEl('span','vgmeta',n));
       e.onclick=()=>{say.textContent=bhHow(d,n);keep.querySelectorAll('.on').forEach(q=>q.classList.remove('on'));e.classList.add('on');buzz('tap');try{Sfx.tick(.3);}catch(er){}};keep.appendChild(e);return;}
-    const ok=dishHave(d),nd=document.createElement('span');e.className='vegs';e.disabled=!ok;win.append(vegSticker(d.k));
+    const ok=dishHave(d),lack=Object.entries(d.need).reduce((a,[k,n])=>a+Math.max(0,n-(have[k]||0)),0),nd=document.createElement('span');e.className='vegs';e.disabled=!ok;win.append(vegSticker(d.k));
     nd.className='bkneed';Object.entries(d.need).forEach(([k,n])=>{const s=document.createElement('span'),h=Math.min(n,have[k]||0);s.className=h>=n?'':'miss';s.append(vegSticker(k,VEG_STK[k]?1:2),pgEl('span','vn',h+'/'+n));nd.append(s);});
-    e.setAttribute('aria-label',d.n+', takes '+Object.entries(d.need).map(([k,n])=>n+' '+vegBy(k).n).join(' and ')+', bakes '+vgSeedTime(d.b)+(ok?'':', not enough yet'));e.title=d.n;
-    e.append(win,pgEl('span','vgmeta',vgSeedTime(d.b)),nd);e.onclick=()=>{if(bhBake(d.k))vgClose();};mine.appendChild(e);});
-  box.append(mine);if(keep.children.length)box.append(say,keep);
+    e.setAttribute('aria-label',d.n+', takes '+Object.entries(d.need).map(([k,n])=>n+' '+vegBy(k).n).join(' and ')+', bakes '+vgSeedTime(d.b)+(ok?'':', not enough yet'));
+    e.append(win,pgEl('span','bhname',d.n),nd,pgEl('span','bhgo',ok?'Bake '+vgSeedTime(d.b):'Need '+lack+' more'));e.onclick=()=>{if(bhBake(d.k))vgClose();};mine.appendChild(e);});
+  box.append(mine);if(keep.children.length){if(st>1)more.append(say);box.append(more);if(st<2)box.append(say);box.append(keep);};
   vgTrayShow([BH.y-72,BH.y+12]);}
 
 /* ---------- the pictures: x,y = the middle of the foot ---------- */
