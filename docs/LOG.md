@@ -11,11 +11,31 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Fixed: the table's cap cut through whoever sat at it (Sisi: "Visual mistake"); stools a little further out, no moss on them.
 - Assumption: coins stay as they were (15 at 12 guests, three times a day).
 
+## 30 Dec 2026: Sun & Rain allein mit nur einer Figur
+- Sisi: "Wenn man hier alleine spielt sollte man nur eine Figur weiterbewegen müssen". Allein steuerst du Sunny, Drip läuft von selbst in deinen Schritten hinterher und kann nicht hineinfallen. Der Knopf zum Wechseln ist weg.
+- Sunny sammelt auch die blauen Tropfen, Platten und Hebel bleiben an, Aufzüge fahren hin und her, eine der beiden Türen reicht. Auf Drips Kopf springen geht weiter: in der Luft wartet Drip.
+- Geprüft: alle zwölf Level im echten Spielablauf allein mit drei Sternen geschafft (Zufallsspieler mit der Physik des Spiels). Zu zweit ist alles wie vorher.
+- Annahme: allein ist man immer Sunny; in Root Cellar und Two Towers schaltet eine Platte allein den Aufzug auf der eigenen Seite.
+
+## 30 Dec 2026: Honey Maze steuert sich mit dem Finger statt mit Wischen (live)
+- Sisi: "Honey maze spiel verwirrend", gemeint ist die Steuerung. Die Biene fliegt jetzt dorthin, wo der Finger ist: antippen, halten oder den Weg zeichnen. Eine weiße Linie zeigt den Weg, am Ende bleibt sie stehen. Vorher flog sie nach einem Wisch immer weiter und hielt mal an einer Gabelung, mal nicht.
+- Fehler vom 25. Dez. behoben: Antippen rechnete mit falschem Maßstab und schickte die Biene oft in die falsche Richtung.
+- Am Anfang zeichnet eine kleine Hand einen Weg vor (Computer: Pfeile), die Wespen warten auf die erste Bewegung. Pfeiltasten: halten = fliegen, loslassen = stehen bleiben.
+
+## 30 Dec 2026: moving a plant shows only Undo and Done
+- Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".
+- Built (`10-gardener.js`, `arr.had`): came in by holding a plant = no paper with the stored things below; it comes once you put something away. From "+ Add" -> Gardener it is there as before, and "+ Add" itself still lists what is stored.
+
 ## 30 Dec 2026: Die Ente im Pool ist größer und leichter anzutippen
 - Sisi: "Es ist nicht so einfach die Ente zu klicken im Pool". Sie war nur 10 x 5 Pixel klein. Jetzt schwimmt dort die kleine gelbe Ente, die auch auf dem selbst gegrabenen Teich schwimmt, doppelt so hoch, in jedem Gartenstil dieselbe, auch auf dem Eis.
 - Der Finger darf rund herum etwas daneben treffen (gut 24 x 22 Pixel statt 20 x 15). Der übrige Pool bleibt zum Reinspringen.
 
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
+
+## 30 Dec 2026: Der Kleiderschrank ist ein echter Schrank
+- Sisi zum alten Fenster: "Nicht schön"; zum Bild vom neuen: "Ja, so bauen". Der offene Schrank füllt den Bildschirm, du stehst groß davor, an den Türen hängt, was du trägst, unten liegen nur Kleider und Farben. Alle Kleidungsstücke sind neu gezeichnet (`08-wardrobe.js`).
+- Behoben: Mit Kleid oder Badeanzug sah man ein neu gewähltes Oberteil nicht. Jetzt zieht es das Kleid aus.
+- Annahmen: keine Namen unter den Kleidern, kein "Ready" (das × schließt), Hüte aus dem Shop liegen bei den Hüten.
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
 - Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
