@@ -1,4 +1,4 @@
-/*d09a9c0db8*/
+/*acfc72e11a*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -90,6 +90,7 @@ if(av.land>0)av.land=Math.max(0,av.land-dt);
 if(av.jump&&scene==='garden'){const J=av.jump;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
 if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,undefined,riding||undefined);}
 updateCat(dt);return updateRest(dt,t);}
+if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}
 leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
 {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
 let dx=0,dy=0;

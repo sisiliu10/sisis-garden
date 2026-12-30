@@ -1,4 +1,4 @@
-/*bcb1a3000f*/
+/*6c9c56c728*/
 
 
 
@@ -184,7 +184,7 @@ const seated=(i,look,bl,sp,after)=>list.push({y:CF_SEATS[i][1]+(look.chick?2:.2)
 const mineLook=meLook();
 if(cSeat!==null)seated(cSeat,mineLook,blink,false,(x,y)=>cfHeldDraw(x,y,t,true));
 else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-put(av.hop?999:av.x,av.y,()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});const up=jumpUp('me');if(!av.back&&!magicBy(myPot()))cfHeldDraw(Math.round(av.x),Math.round(av.y)-up,t,false);if(mine)shfApron(Math.round(av.x),Math.round(av.y)-up,av.back,shfTray(),t);});}
+put(av.hop||cfDown?999:av.x,av.y,()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{shadow:!cfDown,pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});const up=jumpUp('me');if(!av.back&&!magicBy(myPot()))cfHeldDraw(Math.round(av.x),Math.round(av.y)-up,t,false);if(mine)shfApron(Math.round(av.x),Math.round(av.y)-up,av.back,shfTray(),t);});}
 const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null,cuE=p=>{const id=p.id+':'+p.cu,now=performance.now();if(!cfPeerAt[id])cfPeerAt[id]=now;return (now-cfPeerAt[id])/1000;};
 if(mine)list.push({y:158,d:()=>shfShelf(t)});
 inC.forEach(p=>{const bl=((t+p.x)%4)<.12,k=cuK(p);if(p.cs&&p.cs-1!==cSeat){seated(p.cs-1,p.look,bl,false,k&&((x,y)=>cfHand(k,x,y,t+p.x,true,cuE(p))));return;}if(p.cs)return;
