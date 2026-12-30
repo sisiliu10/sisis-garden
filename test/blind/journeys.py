@@ -1261,11 +1261,12 @@ def honey_maze(pw, chk, device):
         pg.wait_for_timeout(700); c.press(pg.locator("#arcGo"))
         chk("Fly starts a round with three hearts", wait_text_fn(pg, lambda: H()["st"] == "play" and H()["lives"] == 3, 3000), str(H()))
         pg.wait_for_timeout(900); d0, b0 = H()["dots"], H()["bee"]; way = H()["ways"][0]; dx, dy = dict(l=(-1, 0), r=(1, 0), u=(0, -1), d=(0, 1))[way]
-        if c.mobile:   # a swipe toward an open path
-            x, y = vp["width"] / 2, vp["height"] / 2
-            pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx * 30, y + dy * 30, steps=4); pg.mouse.move(x + dx * 60, y + dy * 60, steps=4); pg.mouse.up()
+        if c.mobile:   # a tap on a tile round the corner: the bee flies there and stops
+            t = pg.evaluate("()=>{const H=__hiveG(),L=H.demo,k=L[L.length-1],r=document.getElementById('arcCv').getBoundingClientRect(),q=r.width/H.W;return {k:[k%H.M.C,Math.floor(k/H.M.C)],x:(H.ox+(k%H.M.C)*16)*q,y:(H.oy+Math.floor(k/H.M.C)*16)*q}}")
+            pg.touchscreen.tap(t["x"], t["y"])
+            chk("a tap on the maze: the bee flies there and stops", wait_text_fn(pg, lambda: H()["bee"] == t["k"], 4000), str((t, H())))
         else: pg.keyboard.press(dict(l="ArrowLeft", r="ArrowRight", u="ArrowUp", d="ArrowDown")[way])
-        chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee, it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
+        chk(("on its way" if c.mobile else "the arrow key steers the bee,") + " it gathers pollen and the hedge blooms", wait_text_fn(pg, lambda: H()["bee"] != b0 and H()["dots"] < d0 and H()["blooms"] > 0, 3000), str(H()))
         late = pg.evaluate("""()=>{const H=__hiveG(),M=H.M,b=H.bee,keep=Object.assign({},b);   // a turn 12 px after the corner still takes it
           for(let r=3;r<M.R-1;r+=2)for(let c=3;c<M.C-2;c+=2)if(H.open(c-1,r)&&H.open(c+1,r)&&H.open(c,r-1)){Object.assign(b,{c,r,dx:1,dy:0,p:11,want:null});H.steer('u');const ok=b.dy===-1&&b.c===c&&b.r===r;Object.assign(b,keep);return ok;}}""")
         chk("a turn a moment too late still takes the corner", late is True, str(late))
