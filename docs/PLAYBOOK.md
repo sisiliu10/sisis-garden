@@ -47,7 +47,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   (22 Dec: "Berries for Marta's tart!" wrapped, "Berries for Marta!" fit); write lines to that length. When something new shows next to an existing marker (coin,
   star), check every pixel of both in a crop: they stack into one shape.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
-  centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
+  centred arrow flush with the card, so place the CARD over what it means (the path down, 29 Dec: centred on the plot it sat on the
+  shop button for weeks). Check 390x844, 390x664, 1280x800, 1460x890: a centred card can cover the fountain. Mouse text says "Click".
 - A pattern that repeats every n pixels (snow dots, pickets, bumps) reads as a comb or zigzag: runs of different lengths
   with irregular gaps, from the box's own `rng(seed)` (12 and 18 Dec).
 - When a thing moves by an offset constant, grep every coordinate of its old spot, also outside its `translate` block (19 Dec:
@@ -85,15 +86,14 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   Office Crush's `this.up` = upright threw on every finger lift). Name state after grepping the host's hooks
   (`grep -oh "arcG\.[a-z]*"`), and the host checks `typeof ...==='function'`. A journey that collects `pageerror` catches it.
 - Round things: one oval helper per place (forest `wdPad`, café `ct*`), never two `ell` calls offset by a pixel (lumpy outline). Small props: letter rows, outline every piece, the material's darker step for shade. Sisi calls flat filled rectangles "not finished".
-- `earnCoins` outside the garden shows a centred "+n" pop that lands on speech bubbles: where someone speaks as they pay
-  (camp, elves) add to `wallet()` + `saveWallet()` and bump `coinBtn` instead (21 Dec).
-- `visiting` is set in the forest and café when you came from someone else's garden (new players start in Sisi's): your own
-  bag, wallet and crate never depend on it there. Test fixtures (`c.enter()`) arrive as visitors too (21 Dec).
 
 ## Speed (25 Dec: the café ran at ~30 fps on a slowed phone, everything else at 60)
 - Once a week, and after anything that draws every frame: `python3 test/perf.py` (4x slowed phone; 8 for headroom), before and
   after with `INDEX=` (a `dist/whole.html` built in a `git worktree` of origin/main). Frame times snap to 16.7 ms steps and wobble
   ~30 % on the cloud box: compare the `js` column over three before/after pairs, and say "a little" when they overlap (27 Dec). A place far behind the garden is a real bug for older phones, even when the shots look fine.
+- `perf.py` measures each place where it opens: a thing out of view there (the camp at the forest's top) shows no gain. Add a view
+  (`camp`), alternate before/after order (the second run of a pair was slower all three times, 29 Dec), and prove a draw change with a
+  probe loop: the same draw 2000 times both ways (`caveFig`: 678 ms -> 49 ms).
 - To find who eats the frame: a CDP profile (`Profiler.start`) per place, sorted by inclusive time per function. Line numbers
   point into `dist/whole.html` minus a fixed offset (find it from one known function). Static props drawn with `R` every frame
   (the camp) go into a once-drawn canvas; prove it pixel for pixel by drawing both ways into two test canvases (27 Dec). Look first
@@ -103,8 +103,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   count over 2 s (`quiet frames` journey, `__pxRuns()`).
 
 ## Testing
-- Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~30 min since 27 Dec (219 journeys;
-  start it in the background, poll with `sleep 115`, a foreground call dies at 2 min); a subset: `run.py <name> ...`.
+- Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~34 min (223 journeys, 29 Dec; background,
+  poll with `sleep 115`); a subset: `run.py <name> ...`. Under load seesaw two, swipe glide and smithy fail twice now and then: rerun alone.
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
   `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
 - In scenes that scroll, give tests a hook to stand next to the thing first (`__forestNear`, `__caveVisit`), then tap it.
@@ -113,8 +113,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   `__gk` silently replaced the Game Center journey's fake plugin, and main went red after the merges.
 - When a merge changes how a gesture works (gardener mode: move only after a hold), grep the journeys for that gesture
   (`mouse.down(); ... mouse.move`) and update them in the same change; the morning sessions run only `--quick`.
-- When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
-  few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
 - Tests must not depend on the hour or date they run: `garden-season`/`garden-hour` overrides, `Ctx(season=...)`.
 - After a push, check the deploy, not only the push: `gh api "repos/sisiliu10/sisis-garden/actions/runs?per_page=3"` (19 Dec: Pages
   had failed since 11:35 on a dangling symlink; `curl .../version.txt` showed the old build). Never commit symlinks.
@@ -136,8 +134,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
-- Shots of a moment right after entering a place: the place banner covers bubbles for 2.9 s; time the moment past it
-  (`setTimeout(...,3200)` in the view's steps, settle 3.4 s; `forest-berry` in `EXTRA`).
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` (`helpers.py`) on a clip from `__garden()`, both
   seasons in one journey (17 Dec). Colours from a screenshot, not the code (`build.py` moves them to Garden 72).
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build (`git show origin/main:index.html > before.html`);
@@ -153,5 +149,4 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   that taps open ground clears them first (`__smithAway`, `__noGroundCoins`; 28 Dec, "jump everywhere").
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
-- A small canvas drawn 1:1 (the world map's `wmCv`): read its pixels with `getImageData`, no screenshot.
 - To look at one state quickly: `SHOT=<dir> NAME=x python3 test/probe.py "<setup>" "<read>"` saves a shot per size (27 Dec).

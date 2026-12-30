@@ -3155,6 +3155,9 @@ def first_round(pw, chk, device):
         # a brand-new gardener starts by the house, fountain and Mochi (28 Dec 2026); a tap on the tip at the edge walks down to the farm
         chk("the first look is the house and the fountain, the tip at the edge leads down to the farm", tip("down the path") and F()["step"] == 2 and F()["edge"]
             and pg.evaluate("()=>window.__cam()")["top"] < 200, str(F()) + str(pg.evaluate("()=>window.__cam()")))
+        tb = pg.locator(".frtip").bounding_box(); gx, fy = pg.evaluate("()=>window.__garden(120,270)")
+        # the card stands over the path and its arrow points down it, not at the shop below (29 Dec 2026); unless it would cover the fountain
+        chk("the tip's arrow points down the path", fy > tb["y"] or abs(tb["x"] + tb["width"] / 2 - gx) < 8, str(tb) + str((gx, fy)))
         c.press(pg.locator(".frtip .frt"))
         wait_text_fn(pg, lambda: not F()["edge"], 12000); pg.wait_for_timeout(1500)
         chk("a tap on it walks you down, nothing is sown out of sight; there it sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and not F()["edge"], str(F()))
@@ -3929,6 +3932,9 @@ def cave(pw, chk, device):
         # over a whole town day they cross each other's way: a tap on one always reaches that one, also behind another (27 Dec 2026)
         miss = pg.evaluate("()=>{const out=[];for(let h=5.1;h<20.9;h+=.01){window.__townAt(h);if(!window.__caveHits())out.push(+h.toFixed(2));}window.__townAt(10);return out;}")
         chk("where two overlap, a tap reaches the one you tapped", miss == [], str(miss[:10]))
+        # each pose is drawn once into a little picture (29 Dec 2026, speed): it must look exactly like the pixels laid one by one
+        d = pg.evaluate("()=>window.__caveSame()")
+        chk("the figures from their cached poses are the same, pixel for pixel", d == 0, str(d))
         def said(k):
             c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
             return wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 2000)

@@ -17,7 +17,7 @@ h = open(os.environ.get('INDEX') or R + '/dist/whole.html').read(); a = "functio
 open(TMP + '/index.html', 'w').write(h.replace(a, "window.__t={ev:(s)=>eval(s)};" + a))
 if not os.path.exists(TMP + '/fonts'): os.symlink(R + '/fonts', TMP + '/fonts')
 FIX = json.load(open(R + '/test/fixture.json'))
-PLACES = [('garden', "home.fr1=9;persist();goHome()"), ('farm', "goHome();__area('farm')"), ('cafe', "goScene('cafe')"), ('forest', "goScene('forest')")]
+PLACES = [('garden', "home.fr1=9;persist();goHome()"), ('farm', "goHome();__area('farm')"), ('cafe', "goScene('cafe')"), ('forest', "goScene('forest')"), ('camp', "__townAt(10);__caveVisit()")]   # camp: the Neanderthals in view (the forest opens at its foot)
 MEASURE = """()=>new Promise(res=>{const d=[];let l=performance.now();const f=n=>{d.push(n-l);l=n;if(d.length<240)requestAnimationFrame(f);
   else{const m=d.reduce((a,b)=>a+b,0)/d.length;d.sort((a,b)=>a-b);res(`mean ${m.toFixed(1)}  med ${d[120].toFixed(1)}  p90 ${d[216].toFixed(1)}  slow ${d.filter(x=>x>20).length}/240`);}};requestAnimationFrame(f);})"""
 

@@ -46,6 +46,7 @@ function frSowPlot(){const m=vgMine(),free=i=>!m.p[i]&&vgOwnedPlot(i);
   for(let k=0;k<VBEDS.length;k++)for(const j of [4,3,5])if(free(k*6+j))return k*6+j;
   return frEmptyPlot();}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
+const FR_PATH=120;   /* the path through the hedge gate (08-garden.js: open from x 105 to 135) */
 function frShow(text,at){
   let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
   if(!at.el){cx=(VX+at.x)*S;cy=(at.y+OY-camR)*S;const fl=frFloor();off=cy>fl-8?1:cy<8?-1:0;}
@@ -57,7 +58,11 @@ function frShow(text,at){
   if(at.el){const r=at.el.getBoundingClientRect();if(!r.width){frTip.hidden=true;return;}
     const ex=r.left+r.width/2;down=r.top>innerHeight/2;   // a button low on the screen: the tip sits above it
     x=clamp(ex-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=ex-x;}
-  else if(off){x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
+  else if(off){
+    /* the farm lies down the path: the card stands over the path and its arrow points down it, not at a button below (29 Dec 2026:
+       it aimed at the shop); not where the card would then cover the fountain (a computer's view ends above the hedge) */
+    if(off>0&&frGo&&at.far&&scene==='garden'&&(FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
+    x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
     y=down?frFloor()-h-20:Math.max(6,(document.getElementById('title')?.getBoundingClientRect().bottom||0)+8);}
   else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
     if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
