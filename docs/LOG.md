@@ -4,6 +4,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Tiny Trail, ein Jump and Run mit Levels (PR offen, wartet auf Sisis "Live")
+- Sisi: "Kann man irgendwo noch was einbauen was so bissel Mario luigi nintendo style ist mit Levels", nach den Bildern: "Ja, erst 3 Level bauen".
+- Gebaut (`10-tiny.js`): Blumentopf mit Tür neben dem Kompost, Ranke mit einem Blatt je Level, drei Level im Gemüsebeet, ein Finger (Tippen springt, Halten springt höher), je drei versteckte Marienkäfer. Eigene Figuren.
+- `node test/tiny_levels.js` beweist mit der Physik des Spiels, dass jedes Level und jeder Marienkäfer schaffbar ist.
+- Annahmen: Niemand stirbt (Pfütze = ein Stück zurück, Stoß = bis zu fünf Körner weg); Münzen wie bei den anderen Spielen, höchstens 6 je Runde und 30 am Tag. Als Nächstes Teich und Café-Tisch, wenn sie will.
+
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen

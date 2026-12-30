@@ -2058,6 +2058,7 @@ body.chatKb #whBox,body:has(#creator.show) :is(#whBox,#whEdge),body:has(.modal.s
 #arcM.full .arcgo{margin:0;font-size:24px;font-weight:700;background:#ffd23f!important;color:#2a2430!important}
 #arcM.full[data-st=idle] .arcgo{width:180px;margin:0 auto}
 #arcM.full .arcboard{margin:14px 0 0}
+#arcM.full[data-g=tiny] .arcnum{display:none!important}   /* Tiny Trail draws its own (10-tiny.js) */
 /* Bee Flight for two: the second button, and who can come along */
 #arcM:not([data-g=bee]) .arcduo,#arcM.duowait #arcGo,#arcM.duowait .arcmsg,#arcM.duowait .arcboard{display:none!important}
 #arcM.full .arcduo:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}

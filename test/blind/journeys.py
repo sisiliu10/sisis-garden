@@ -347,7 +347,7 @@ def menu_and_cottage(pw, chk, device):
         c.close()
 
 
-GAME_AT = {"hive": "garden", "bee": "garden", "egg": "garden", "quiz": "cafe", "c4": "cafe",
+GAME_AT = {"tiny": "garden", "hive": "garden", "bee": "garden", "egg": "garden", "quiz": "cafe", "c4": "cafe",
            "coop": "forest", "booth": "forest", "crush": "house"}
 
 
@@ -1537,12 +1537,51 @@ def burgermeister(pw, chk, device):
 
 
 # --- every game where it belongs, and one list of them all on the map (Sisi, 28 Dec 2026) --------------
+def tiny_trail(pw, chk, device):
+    """Tiny Trail (10-tiny.js): the flowerpot's door, one finger, a level to its end, the next leaf. That every level can be done: node test/tiny_levels.js"""
+    c = Ctx(pw, device); pg = c.pg; errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    T = lambda: pg.evaluate("()=>window.__tiny()")
+    def leaf(i):
+        t = T(); x, y = [v * t["k"] for v in t["at"][i]]; (pg.touchscreen.tap if c.mobile else pg.mouse.click)(x, y)
+    def top(hold):   # one jump from the ground, how high it goes
+        pg.evaluate("()=>window.__tinyPut(40)"); pg.wait_for_timeout(150)
+        pg.keyboard.down(" ") if not c.mobile else pg.mouse.down()
+        if not hold: pg.wait_for_timeout(30); pg.keyboard.up(" ") if not c.mobile else pg.mouse.up()
+        m = 0
+        for _ in range(14): m = max(m, T()["h"]); pg.wait_for_timeout(35)
+        if hold: pg.keyboard.up(" ") if not c.mobile else pg.mouse.up()
+        pg.wait_for_timeout(250); return m
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        open_game(c, "tiny")
+        chk(("tap" if c.mobile else "click") + " the flowerpot with the door: the beanstalk with one leaf", wait_text_fn(pg, lambda: T()["open"] and T()["ph"] == "map" and T()["leaves"] == 1, 12000), str(T()))
+        bb = pg.locator("#arcCv").bounding_box(); vp = pg.viewport_size
+        chk("the game fills the screen to every edge", bb["x"] <= 0 and bb["y"] <= 0 and bb["x"] + bb["width"] >= vp["width"] and bb["y"] + bb["height"] >= vp["height"], str(bb))
+        leaf(0); chk("a tap on the leaf starts level 1, you run by yourself", wait_text_fn(pg, lambda: T()["ph"] == "run" and T()["x"] > 60, 4000), str(T()))
+        pg.mouse.move(vp["width"] / 2, vp["height"] / 2)
+        lo, hi = top(False), top(True)
+        chk("a tap jumps, holding jumps higher", 8 < lo < hi - 8, f"{lo} {hi}")
+        n = T()["n"]; pg.evaluate("()=>window.__tinyPut(415)")
+        chk("a puddle only carries you back a few steps", wait_text_fn(pg, lambda: T()["ph"] == "back", 2500) and wait_text_fn(pg, lambda: T()["ph"] == "run" and T()["x"] < 430, 3000), str(T()))
+        pg.evaluate("()=>window.__tinyPut(1715,85)"); chk("a ladybird comes along", wait_text_fn(pg, lambda: T()["bugs"] == 4, 2000), str(T()))
+        chk("the big dandelion carries you off", wait_text_fn(pg, lambda: T()["ph"] == "fly", 4000), str(T()))
+        chk("back at the beanstalk the next leaf has grown, the ladybird is kept", wait_text_fn(pg, lambda: T()["ph"] == "map" and T()["leaves"] == 2 and T()["got"][0] == 12 and T()["lv"] == 1, 7000), str(T()))
+        pg.wait_for_timeout(1300); leaf(1); wait_text_fn(pg, lambda: T()["ph"] == "run" and T()["lv"] == 1, 3000)
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(300)
+        chk("the x leads out of the level first", T()["open"] and T()["ph"] == "map", str(T()))
+        c.press(pg.locator("#arcX")); pg.wait_for_timeout(400)
+        chk("and then out of the game", not seen(pg.locator("#arcM")))
+        chk("no errors", not errs, "; ".join(errs[:3]))
+    finally:
+        c.close()
+
+
 def games_places(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     G = lambda: pg.evaluate("()=>window.__games()")
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        chk("the hive and the egg stand in the garden", len(G()["spots"]) == 2 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
+        chk("the hive, the egg and the little flowerpot house stand in the garden", len(G()["spots"]) == 3 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
         eg = G()["spots"]["gegg"]; chk("the egg lies at the foot of the farm's tree", abs(eg["x"] - 182) < 30 and abs(eg["y"] - 640) < 30, str(eg))
         # every game moves a little of its own now and then, never two of them at the same moment
         mv = pg.evaluate("()=>window.__gameMoves()")
@@ -1551,7 +1590,7 @@ def games_places(pw, chk, device):
         c.menu(); chk("the map has no arcade any more", pg.locator(".wml", has_text="Arcade").count() == 0)
         c.press(pg.locator("#wmGames")); b = pg.locator("#gpM .gpb")
         vp = pg.viewport_size; bb = [b.nth(i).bounding_box() for i in range(b.count())]
-        chk("the controller on the map shows every game at once, with its name", b.count() == 10 and all(x["x"] >= 0 and x["x"] + x["width"] <= vp["width"] + 1 and x["y"] >= 0 and x["y"] + x["height"] <= vp["height"] for x in bb), str(b.all_inner_texts()))
+        chk("the controller on the map shows every game at once, with its name", b.count() == 11 and all(x["x"] >= 0 and x["x"] + x["width"] <= vp["width"] + 1 and x["y"] >= 0 and x["y"] + x["height"] <= vp["height"] for x in bb), str(b.all_inner_texts()))
         chk("one x closes it", pg.locator("#gpM button[aria-label=Close]").count() == 1)
         c.press(b.filter(has_text="Quiz Show"))
         chk("a tap on a game opens it", wait_text_fn(pg, lambda: G()["open"] == ["quizM"], 6000) and not G()["list"], str(G()))
@@ -3012,6 +3051,8 @@ JOURNEYS = [
     # ("P claw machine", claw_machine, PHONE),
     ("D office crush", office_crush, DESKTOP),
     ("P office crush", office_crush, PHONE),
+    ("D tiny trail", tiny_trail, DESKTOP),
+    ("P tiny trail", tiny_trail, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
