@@ -153,6 +153,19 @@ def sow_and_water(pw, chk, device):
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
         chk("only Undo and Done below, no stored things", seen(c.btn("Undo")) and seen(c.btn("Done")) and not paper())
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
+        # Sisi, 30 Dec 2026: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen": close to a row it clicks in, at the same distance; further off it stays free
+        pg.evaluate("()=>{[[94,290],[160,312]].forEach(p=>window.__flAdd('toadstool',...p))}")
+        W = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); last = lambda: (F()["plants"][-1]["x"], F()["plants"][-1]["y"])
+        x, y = W(160, 308); fire("pointerdown", x, y); wait_text_fn(pg, lambda: mode() is not None, 4000); lift = 0
+        def to(wx, wy):
+            """the finger so that the plant would stand at (wx,wy) without any help"""
+            X, Y = W(wx, wy - 4 - lift); fire("pointermove", (x + X) / 2, (y + Y) / 2); fire("pointermove", X, Y); pg.wait_for_timeout(80); return last()
+        far = to(160, 332); lift = far[1] - 332
+        chk("alone it goes just where the finger leads", far[0] == 160, str(far)); s1 = to(131, 294)
+        chk("near a row it clicks in, as far apart as the others", s1 == (128, 290), str(s1))
+        s2 = to(131, 300); chk("a little further off it stands freely", s2 == (131, 300), str(s2))
+        s3 = to(92, 320); chk("and in a column too", s3 == (94, 320), str(s3))
+        fire("pointerup", x, y); pg.wait_for_timeout(200); c.press(c.btn("Done")); pg.evaluate("()=>{window.__flDrop(2);window.__flDrop(1)}"); pg.wait_for_timeout(200)
         # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
         pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
         n = F()["n"]; at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); x, y = at(150, 296)

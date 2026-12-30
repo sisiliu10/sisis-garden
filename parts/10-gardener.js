@@ -1,4 +1,4 @@
-/*47e424e422*/
+/*fab60919f2*/
 
 
 
@@ -54,7 +54,7 @@ cvs.addEventListener('pointermove',e=>{const d=flDrag;if(!d||d.pid!==e.pointerId
 if(!d.mv&&Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<=6)return;
 if(!d.mv){d.mv=true;if(e.pointerType!=='mouse'&&plantTop(flObj(d.q,0))<24)d.oy=Math.min(d.oy,-FL_LIFT/S);}d.px=e.clientX;d.py=e.clientY;flDragMove(d);});
 function flDragMove(d){const m=flMine(),q=d.q,x=q.x,y=q.y;
-q.x=q.y=-9999;const s=flNear(m,d.px/S-VX+d.ox,d.py/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];
+q.x=q.y=-9999;const s=flSnap(m,d.px/S-VX+d.ox,d.py/S+camR-OY+d.oy,q.k);[q.x,q.y]=s||[x,y];flClick(d,q.x,q.y,q);
 if(Math.hypot(q.x-(d.lx||d.x0),q.y-(d.ly||d.y0))>=10){d.lx=q.x;d.ly=q.y;try{Sfx.tick(.2);}catch(er){}}}
 function flDragEnd(e,back){const d=flDrag;if(!d||d.pid!==e.pointerId)return;flDrag=null;clearTimeout(d.tm);const q=d.q;
 if(back){q.x=d.x0;q.y=d.y0;return;}if(!d.mv){gkTap({k:'fl',t:q.t});return;}
@@ -100,6 +100,6 @@ const w=gkAsk.offsetWidth,h=gkAsk.offsetHeight,top=SAT+8,low=gkBar.getBoundingCl
 let y=y0-h-14;if(y<top)y=y1+14;gkAsk.style.left=Math.round(clamp(cx-w/2,8,innerWidth-w-8))+'px';gkAsk.style.top=Math.round(clamp(y,top,Math.max(top,low)))+'px';}
 
 function gkMarks(t){if(!arr)return [];const d=flDrag;
-if(d&&d.on)return [{y:d.q.y-.1,d:()=>dashEll(d.q.x,d.q.y+1,flSmall(d.q.k)?9:11,5,'#fffdf7')}];
+if(d&&d.on)return [{y:d.q.y-.1,d:()=>{dashEll(d.q.x,d.q.y+1,flSmall(d.q.k)?9:11,5,'#fffdf7');flLineDraw(d.q.x,d.q.y,d.q.k,d.q);}}];
 const b=arr.sel&&!(petDrag&&petDrag.on)&&gkBox(arr.sel);return b?ownCorners(b,t):[];}
 window.__gk={start:()=>gkStart(),put:id=>{arr.sel={k:'big',id};gkAct();},stop:gkStop,undo:gkUndo,box:()=>arr&&arr.sel&&gkBox(arr.sel)};
