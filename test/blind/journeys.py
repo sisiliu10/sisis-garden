@@ -1165,6 +1165,48 @@ def tractor_mochi(pw, chk, device):
         c.close()
 
 
+def gags(pw, chk, device):
+    """Little surprises (10-gags.js, Sisi, 30 Dec 2026): bees, a nest, Mochi with your hat, the mole, the ice thief, the frog, the bush."""
+    c = Ctx(pw, device); pg = c.pg; errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    G = lambda k=None: pg.evaluate("(k)=>window.__gag(k)", k); T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
+        # the mole: three taps, then the white flag
+        G("mole")
+        for n in range(1, 4):
+            chk(f"the mole is up ({n})", wait_text_fn(pg, lambda: (G()["mole"] or {}).get("ph") == "up", 4000)); pg.wait_for_timeout(250)
+            c.point(*G()["mole"]["at"]); chk(f"tapped he ducks ({n})", wait_text_fn(pg, lambda: (G()["mole"] or {}).get("n") == n, 1500), str(G()["mole"]))
+        chk("no seed card opened", pg.evaluate("()=>!document.querySelector('.vgtray.show')"))
+        chk("then he is gone", wait_text_fn(pg, lambda: G()["mole"] is None, 8000))
+        # the old boot
+        G("boot"); chk("the frog hops out of the boot", wait_text_fn(pg, lambda: G()["frog"] == 1, 4000)); chk("and is away", wait_text_fn(pg, lambda: G()["frog"] is None, 3000))
+        # tractor into a tree, then into the hive, with ordinary taps from the seat
+        c.point(*T("spot"))
+        if not wait_text_fn(pg, lambda: T("on"), 12000): chk("in the tractor", False); return
+        a, b, f = [q for q in G()["tree"] if q[0] > 150 and 600 < q[2] < 700][0]
+        pg.evaluate("([x,y])=>window.__rigPut(x,y)", [a - 60, f + 6]); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("([x,y])=>window.__garden(x,y)", [(a + b) / 2, f - 8]))
+        chk("drive to the tree: a nest lands on your head", wait_text_fn(pg, lambda: G()["nest"] == 1, 9000), str(G()["nest"]))
+        hx, hy = G()["hive"]; pg.evaluate("([x,y])=>window.__rigPut(x,y)", [hx + 70, hy + 12]); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("([x,y])=>window.__garden(x,y)", [hx, hy - 12]))
+        chk("drive to the hive: the bees come", wait_text_fn(pg, lambda: G()["bee"] == 0, 9000), str(G()["bee"]))
+        chk("a red nose, and the bees go home", wait_text_fn(pg, lambda: G()["sore"], 12000) and wait_text_fn(pg, lambda: G()["bee"] is None, 10000))
+        chk("you can drive on", T("on"))
+        # the bush in the forest
+        pg.evaluate("()=>window.__scene('forest')"); pg.wait_for_timeout(2500); G("bush")
+        if wait_text_fn(pg, lambda: G()["bush"] is not None, 3000):
+            for _ in range(20):   # the view still glides after coming in: tap once it stands
+                p = G()["bush"]["at"]; pg.wait_for_timeout(350)
+                if G()["bush"]["at"] == p: break
+            c.point(*G()["bush"]["at"])
+            chk("a tap and the bush runs off", wait_text_fn(pg, lambda: (G()["bush"] or {"st": "run"})["st"] == "run", 3000)); chk("and is gone", wait_text_fn(pg, lambda: G()["bush"] is None, 6000))
+        else: chk("the bush stands in the forest", False)
+        chk("no errors", not errs, str(errs))
+    finally:
+        c.close()
+
+
 # --- treehouse, telescope, hammock, ice cream cart -------------------------------------------------------
 def whimsy(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -5324,6 +5366,8 @@ JOURNEYS += [
     ("D sun and rain", sun_rain, DESKTOP),
     ("P sun and rain", sun_rain, PHONE),
     ("D sun and rain two", sun_rain_two, DESKTOP),
+    ("D gags", gags, DESKTOP),
+    ("P gags", gags, PHONE),
 ]
 
 

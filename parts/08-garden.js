@@ -1,4 +1,4 @@
-/*54a2087bed*/
+/*4b075ee48e*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -246,8 +246,8 @@ pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=f
 if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;
 if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
 if(fldHold(lx0,ly0))return;
-if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
-if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
+if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gagAim(lx0,ly0),gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
+if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{gagAim(lx0,ly0);carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
 if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
 if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
 if(fireSeat<2&&onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){fireEat();return;}if(!peerAt(lx0,ly0)){fireOff({x:lx0,y:ly0});return;}}
@@ -265,6 +265,7 @@ if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='re
 if(moving){av.run=false;placeAt(lx,ly);return;}
 if(passOf){hopOff();return;}
 if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+if(gagTap(lx,ly))return;
 if(pbTap(lx,ly))return;
 if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}
 if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}
