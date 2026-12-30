@@ -4,6 +4,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: moving a plant shows only Undo and Done
+- Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".
+- Built (`10-gardener.js`, `arr.had`): came in by holding a plant = no paper with the stored things below; it comes once you put something away. From "+ Add" -> Gardener it is there as before, and "+ Add" itself still lists what is stored.
+
 ## 29 Dec 2026: the games in the world look alive and belong to their place
 - Sisi: "Sind die Spiele gut positioniert?", "sieht man visuell dass man drauf klicken kann? Nur subtle ... Sollen zu dem jeweiligen Ort passen & nicht Random aussehen".
 - Built (`10-places.js`): one small move each every 6 s, never two at once (`GP_MOVE`): egg wobbles, quiz card turns, disc drops, camera flashes, spark on the rainbow.
