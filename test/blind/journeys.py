@@ -355,7 +355,7 @@ def open_game(c, k, p=None):
     """go to the place where a game stands and tap the thing (the hive has two games: its little paper asks which)"""
     pg = p or c.pg
     pg.evaluate("s=>{if(s!=='garden'||window.__sceneNow()!==s)window.__scene(s)}", GAME_AT[k]); pg.wait_for_timeout(1200)
-    if GAME_AT[k] == "garden": pg.evaluate("()=>window.__area('garden')")
+    if GAME_AT[k] == "garden": pg.evaluate("k=>window.__area(k==='egg'?'farm':'garden')", k)   # the egg lies by the farm's tree
     if GAME_AT[k] == "forest": pg.evaluate("k=>window.__avAt(...(k==='coop'?[104,500]:[130,650]))", k)   # the view follows you
     prev = None
     for _ in range(30):   # the view glides into place
@@ -1543,6 +1543,11 @@ def games_places(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         chk("the hive and the egg stand in the garden", len(G()["spots"]) == 2 and not any(o["hid"] for o in G()["spots"].values()), str(G()["spots"]))
+        eg = G()["spots"]["gegg"]; chk("the egg lies at the foot of the farm's tree", abs(eg["x"] - 182) < 30 and abs(eg["y"] - 640) < 30, str(eg))
+        # every game moves a little of its own now and then, never two of them at the same moment
+        mv = pg.evaluate("()=>window.__gameMoves()")
+        chk("egg, card, disc, camera and rainbow each move once in a while", all(any(r[i] for r in mv) and not all(r[i] for r in mv) for i in range(5)), str(mv[:3]))
+        chk("never two that you see at the same moment", not any(r[1] and r[2] or r[3] and r[4] for r in mv))
         c.menu(); chk("the map has no arcade any more", pg.locator(".wml", has_text="Arcade").count() == 0)
         c.press(pg.locator("#wmGames")); b = pg.locator("#gpM .gpb")
         vp = pg.viewport_size; bb = [b.nth(i).bounding_box() for i in range(b.count())]

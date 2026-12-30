@@ -19,6 +19,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Beim Huhn sind nur Flügel und Schwanz aufgeräumt, das Schaf ist unverändert (von ihr gerade erst ausgesucht).
 - Annahme: Die graue Katze ist jetzt so groß wie die anderen Tiere und hält etwas mehr Abstand zu dir.
 
+## 29 Dec 2026: the games in the world look alive and belong to their place
+- Sisi: "Sind die Spiele gut positioniert?", "sieht man visuell dass man drauf klicken kann? Nur subtle ... Sollen zu dem jeweiligen Ort passen & nicht Random aussehen".
+- Built (`10-places.js`): one small move each every 6 s, never two at once (`GP_MOVE`): egg wobbles, quiz card turns, disc drops, camera flashes, spark on the rainbow.
+- The egg lies in a grassy nest under the farm's tree (was alone on the upper lawn; one you moved yourself stays), rainbow soft without clouds, camera smaller and off the path; sticks and stones keep away from it.
+- Assumption: no hint text, no sign; the list on the map stays as it is.
+- Found, not from this step: journey "cave" misses one tap at town hour 15.04 (two Neanderthals overlap), the same on main before it.
+
 ## 29 Dec 2026: Pfeil zeigt den Weg hinunter, Neandertaler schneller gezeichnet (Session 13:13)
 - Gebaut: Wer neu ist, sieht oben am Haus den Hinweis "Your farm is down the path". Sein Pfeil zeigte auf dem Handy auf den Einkaufswagen (Shop) darunter. Jetzt steht die Karte über dem Weg und der Pfeil zeigt den Weg hinunter, auch auf dem kurzen Safari-Handy und am 1280er Bildschirm. Wo die Karte sonst den Brunnen verdecken würde (1460er Bildschirm), bleibt sie wie vorher.
 - Die drei Neandertaler werden pro Haltung einmal in ein kleines Bild gemalt statt jedes Bild Pixel für Pixel (etwa 14 mal schneller für die Figuren, gleiches Bild: der Test vergleicht beide Wege Pixel für Pixel).

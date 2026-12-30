@@ -1,4 +1,4 @@
-/*31b8ae89f8*/
+/*779697a8c7*/
 
 
 
@@ -899,7 +899,7 @@ townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));
 smithItems(t).forEach(o=>list.push(o));
 caveItems(t,nb).forEach(o=>list.push(o));
 rdItems(t).forEach(o=>list.push(o));
-gpWoodItems().forEach(o=>list.push(o));
+gpWoodItems(t).forEach(o=>list.push(o));
 elfItems(t,nb).forEach(o=>list.push(o));
 wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
 
