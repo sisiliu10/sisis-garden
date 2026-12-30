@@ -14,7 +14,7 @@ def first_visit(pw, chk, device):
         chk("asked for a name on first visit", seen(box))
         # a new avatar is one simple sheet (Sisi, 24 Dec 2026): girl or boy, the name, the way in; no mirror, no tabs
         chk("the first sheet shows only girl or boy, the name and the way in", seen(c.btn("Girl")) and seen(c.btn("Boy")) and seen(c.btn("Into the garden →"))
-            and not seen(pg.get_by_role("tab", name="Hair")) and not seen(c.btn("✦ Surprise me")))
+            and not seen(pg.get_by_role("tab", name="Hair")) and not seen(c.btn("Surprise me")))
         box.fill("Tessa"); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(600)
         chk("girl or boy must be picked first: the avatar stays open without it", seen(box) and seen(c.btn("Boy")))
         c.body("Boy"); pg.wait_for_timeout(300)
@@ -687,41 +687,29 @@ def chat_and_panels(pw, chk, device):
         # tap the wardrobe on the right wall of the cottage, like a person would
         pg.mouse.click(*pg.evaluate("()=>window.__hf.screen('ward')"))   # a walk through the whole room first
         chk("the wardrobe opens the outfit editor", wait_seen(pg, pg.get_by_role("heading", name=re.compile("wardrobe", re.I)), 8000) and
-            seen(c.btn("✦ Surprise me")))
-        # Clothes has four drawers (tops, bottoms, shoes, coats), one tap each, no scrolling through everything
-        c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)
-        drawers = [t for t in ("Tops", "Bottoms", "Shoes", "Coats") if seen(pg.get_by_role("tab", name=t, exact=True))]
-        chk("Clothes opens four drawers: tops, bottoms, shoes and coats", len(drawers) == 4, str(drawers))
-        # tops come in cuts, not only colours, hanging on a rail, with the colour right under them
-        hood = pg.locator('button.witem[aria-label="Hoodie"]')
-        if hood.count(): c.press(hood); pg.wait_for_timeout(400)
-        cuts = pg.locator(".wrail button.witem").count()
-        chk("tops come in different cuts (hoodie, stripes, tank top ...) with the colour picked separately",
-            cuts >= 8 and "on" in (hood.get_attribute("class") or "") and seen(pg.locator(".wcol").get_by_text("Colour", exact=True)), str(cuts))
-        chk("Y2K top: a star cami on the rail", pg.locator('button.witem[aria-label="Star cami"]').count() == 1)
-        # bottoms hang as garments now (not cut-outs of the figure): pick the dress
-        c.press(pg.get_by_role("tab", name="Bottoms", exact=True)); pg.wait_for_timeout(400)
-        dress = pg.locator('.wrail button.witem[aria-label="Dress"]')
-        if dress.count(): c.press(dress); pg.wait_for_timeout(400)
-        chk("the dress hangs on the rail and goes on with one tap", dress.count() == 1 and "on" in (dress.get_attribute("class") or ""))
-        # the fur coat: under Coats, one tap and the figure in the mirror wears it
-        c.press(pg.get_by_role("tab", name="Coats", exact=True)); pg.wait_for_timeout(400)
-        coat = pg.locator('button.witem[aria-label="Fur coat"]')
-        if coat.count(): c.press(coat); pg.wait_for_timeout(400)
-        chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
-        chk("Y2K coat: a shrug next to it", pg.locator('button.witem[aria-label="Shrug"]').count() == 1)
-        # shoes stand in pairs on a shelf
-        c.press(pg.get_by_role("tab", name="Shoes", exact=True)); pg.wait_for_timeout(400)
-        boots = pg.locator('.wshelf button.witem[aria-label="Tall boots"]')
-        if boots.count(): c.press(boots); pg.wait_for_timeout(400)
-        chk("tall black boots to put on, from the shoe shelf", boots.count() == 1 and "on" in (boots.get_attribute("class") or ""))
-        chk("the panel needs no scrolling on this screen: Ready is in view", pg.evaluate(
-            "()=>{const b=document.getElementById('done').getBoundingClientRect();return b.bottom<=innerHeight&&b.top>=0}"))
-        c.press(pg.get_by_role("tab", name="Accessories")); pg.wait_for_timeout(400)
-        bob = pg.locator('button.witem[aria-label="Bobble hat"]')
-        if bob.count(): bob.scroll_into_view_if_needed(); c.press(bob); pg.wait_for_timeout(400)
-        chk("a knitted bobble hat to put on", bob.count() == 1 and "on" in (bob.get_attribute("class") or ""))
-        c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
+            seen(c.btn("Surprise me")))
+        # the whole screen is the wardrobe (Sisi, 30 Dec 2026): eight kinds on its two doors, their things on the paper below
+        tab = lambda n: pg.get_by_role("tab", name=n, exact=True)
+        kinds = ("You", "Hair", "Hats", "Extras", "Tops", "Coats", "Bottoms", "Shoes")
+        chk("eight kinds hang on the doors", all(seen(tab(n)) for n in kinds))
+        def put_on(kind, name):
+            c.press(tab(kind)); pg.wait_for_timeout(200); it = pg.locator(f'.wxit[aria-label="{name}"]')
+            if it.count(): c.press(it); pg.wait_for_timeout(200)
+            return it.count() == 1 and "on" in (it.get_attribute("class") or "").split()
+        chk("a hoodie goes on with one tap, its colours right below", put_on("Tops", "Hoodie") and pg.locator(".wxit").count() >= 8 and pg.locator(".wxdabs button").count() >= 8)
+        chk("Y2K top: a star cami", pg.locator('.wxit[aria-label="Star cami"]').count() == 1)
+        chk("the dress goes on", put_on("Bottoms", "Dress"))
+        chk("picking a top takes the dress off, so you see the top", put_on("Tops", "Stripes") and (c.press(tab("Bottoms")) or True) and pg.locator('.wxit.on[aria-label="Dress"]').count() == 0)
+        chk("the fur coat goes on, a shrug next to it", put_on("Coats", "Fur coat") and pg.locator('.wxit[aria-label="Shrug"]').count() == 1)
+        chk("tall black boots", put_on("Shoes", "Tall boots"))
+        chk("a knitted bobble hat", put_on("Hats", "Bobble hat"))
+        chk("sunglasses leave the hat on", put_on("Extras", "Sunglasses") and (c.press(tab("Hats")) or True) and pg.locator('.wxit.on[aria-label="Bobble hat"]').count() == 1)
+        c.press(tab("You")); pg.wait_for_timeout(200)
+        chk("You: girl or boy, skin and name", seen(c.btn("Girl")) and pg.locator(".wxdabs button").count() == 6 and seen(pg.locator("#nm")))
+        out = pg.evaluate("""()=>{const R=[...document.querySelectorAll('#creator .wxcat,#creator .wxcat span,#wTray button,#nm,#rnd,#creator .mx')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());
+            return R.filter(r=>r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1).length}""")
+        chk("everything is on the screen without scrolling", out == 0, str(out))
+        c.press(pg.locator("#creator .mx"))
         pg.wait_for_timeout(800)
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
         c.press(c.btn("Friends")); pg.wait_for_timeout(800)
@@ -5375,8 +5363,8 @@ def own_things(pw, chk, device):
         chk("a tap on it: out of the box, and you see it", led() and not pg.evaluate("()=>window.__arr.off().fire"))
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         c.press(pg.locator(".ownT", has_text="Straw hat"))
-        chk("a hat: the wardrobe", wait_seen(pg, pg.get_by_text("Your wardrobe"), 4000))
-        c.press(pg.locator("#done")); pg.wait_for_timeout(500)
+        chk("a hat: the wardrobe, open at the hats", wait_seen(pg, pg.get_by_text("Your wardrobe"), 4000) and pg.locator('.wxit[aria-label="Straw hat"]').count() == 1)
+        c.press(pg.locator("#creator .mx")); pg.wait_for_timeout(500)
         c.press(pg.get_by_role("button", name="Coins and shop")); pg.wait_for_timeout(300); c.press(pg.locator(".cattab[data-k=mine]")); pg.wait_for_timeout(300)
         c.press(pg.locator(".ownT", has_text="Sofa"))
         chk("furniture: the cottage", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__sceneNow()") == "house", 5000))

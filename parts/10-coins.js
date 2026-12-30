@@ -1,4 +1,4 @@
-/*20e9d11553*/
+/*c4538001e5*/
 
 
 const SHOP=[
@@ -526,7 +526,7 @@ if(off>=n){const s=document.createElement('i');s.textContent='Stored';b.append(s
 b.onclick=()=>ownShow(it.id);box.append(b);});}
 let ownAt=null;
 function ownShow(id){const it=SHOP.find(s=>s.id===id);if(!it||!owns(id))return;closeShop();try{Sfx.pop();}catch(e){}
-if(it.acc){openCreator(true);wTab='acc';buildCreator();return;}
+if(it.acc){openCreator(true);wxCat=WX_HATACC.includes(id)?'hat':'acc';buildCreator();return;}
 const w=wallet();if(w.off&&w.off[id]>=ownCount(id)){w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();petRoom(id);}
 if(visiting)goHome();
 if(it.g==='Cottage'){if(scene==='house'&&hroom!==0)goScene('garden');goScene('house');return;}

@@ -19,6 +19,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
+## 30 Dec 2026: Der Kleiderschrank ist ein echter Schrank
+- Sisi zum alten Fenster: "Nicht schön"; zum Bild vom neuen: "Ja, so bauen". Der offene Schrank füllt den Bildschirm, du stehst groß davor, an den Türen hängt, was du trägst, unten liegen nur Kleider und Farben. Alle Kleidungsstücke sind neu gezeichnet (`08-wardrobe.js`).
+- Behoben: Mit Kleid oder Badeanzug sah man ein neu gewähltes Oberteil nicht. Jetzt zieht es das Kleid aus.
+- Annahmen: keine Namen unter den Kleidern, kein "Ready" (das × schließt), Hüte aus dem Shop liegen bei den Hüten.
+
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
 - Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
 - Annahmen: Abgesetzt bleiben sie auch bei Besuchen zu Hause. Beide sind passend zu den anderen Tieren neu gezeichnet.
