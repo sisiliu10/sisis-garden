@@ -1183,7 +1183,10 @@ def gags(pw, chk, device):
         # the bush in the forest
         pg.evaluate("()=>window.__scene('forest')"); pg.wait_for_timeout(2500); G("bush")
         if wait_text_fn(pg, lambda: G()["bush"] is not None, 3000):
-            pg.wait_for_timeout(300); c.point(*G()["bush"]["at"])
+            for _ in range(20):   # the view still glides after coming in: tap once it stands
+                p = G()["bush"]["at"]; pg.wait_for_timeout(350)
+                if G()["bush"]["at"] == p: break
+            c.point(*G()["bush"]["at"])
             chk("a tap and the bush runs off", wait_text_fn(pg, lambda: (G()["bush"] or {"st": "run"})["st"] == "run", 3000)); chk("and is gone", wait_text_fn(pg, lambda: G()["bush"] is None, 6000))
         else: chk("the bush stands in the forest", False)
         chk("no errors", not errs, str(errs))
