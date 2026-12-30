@@ -1,4 +1,4 @@
-/*4b73863a97*/
+/*390774e787*/
 
 
 
@@ -67,10 +67,11 @@ const dvStarCv=()=>dvCv('star',11,11,P=>{P(5,1,1,9,'#ffd23f');P(4,3,3,5,'#ffd23f
 
 const DV_DIG=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111'];
 
-const dvBare=()=>['gsneon','gsgoth','gszh','gssafari','gswinter'].includes(gsty().id)||['savanna','neon'].includes(gsty().deck);
-const dvIdleAt=()=>poolIce()&&!dvBare()&&pdk?[Math.round(pdk.x)+3,POOL.y1-12]:[POOL.x0+18,POOL.y1-10];
-function dvIdleDuck(t){if(!dvBare())return;const x=POOL.x0+14,y=POOL.y1-10-(poolIce()||Math.sin(t*2)>0?0:1);
-R(x,y,6,3,'#ffd23f');R(x+5,y-2,3,3,'#ffd23f');R(x+8,y-1,2,1,'#f2a03a');R(x+6,y-2,1,1,'#2a2430');}
+
+const dvSlides=()=>poolIce()&&pdk&&gsty().id!=='gswinter';
+const dvIdleAt=()=>dvSlides()?[Math.round(pdk.x)+3,POOL.y1-14]:[POOL.x0+18,POOL.y1-11];
+function dvIdleDuck(t){const [x,y]=dvIdleAt(),ice=poolIce(),b=ice||Math.sin(t*2)>0?0:1;
+if(ice)R(x-4,y+5,8,1,'#7fb2e8');else R(x-6,y+4,13,1,'#9fc4ef');rdPut(petCv('baby',0,t%4.3<.14),x,y+4+b,dvSlides()?pdk.dir:1);}
 
 
 
@@ -95,14 +96,14 @@ X.drawImage(c,cx-50,cy-36);}
 
 
 
-const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-1)<10&&ly>y-8&&ly<y+7;};
+const dvNear=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x)<12.5&&ly>y-12&&ly<y+10;};
 
 const dvCan=()=>!(av.jump||av.hop||knock||fling||slide||passOf||arr||climb);
 
 const dvHost=()=>livePeers().find(p=>p.scene==='garden'&&p.dv&&!p.dv[6]);
 
 const dvCall=()=>{const [x,y]=dvIdleAt();return !!dvHost()&&Math.hypot(av.x-x,av.y-y)<170;};
-const dvCallHit=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-3)<8&&ly>y-18&&ly<=y-3&&dvCall();};
+const dvCallHit=(lx,ly)=>{const [x,y]=dvIdleAt();return Math.abs(lx-x-3)<8&&ly>y-22&&ly<=y-7&&dvCall();};
 function dvTap(lx,ly){if(moving||!(dvNear(lx,ly)||dvCallHit(lx,ly))||!dvCan()||peerAt(lx,ly))return false;dvAsk();return true;}
 
 let dvAskEl=null;
@@ -113,7 +114,7 @@ giftCard.textContent='';giftCard.append(dvAskEl,giftCell('Play',c,()=>{giftClose
 
 function dvAskPut(){const [sx,sy]=window.__garden(dvIdleAt()[0]+1,POOL.y1+10),up=window.__garden(0,POOL.y0-10)[1],w=giftCard.offsetWidth,h=giftCard.offsetHeight;
 giftCard.style.left=Math.round(clamp(sx-w/2,6,innerWidth-w-6))+'px';giftCard.style.top=Math.round(sy+h+90<innerHeight?sy:Math.max(6,up-h))+'px';}
-function dvItems(t){poolFirst();if(dvAsking())dvAskPut();if(!dvOn()&&dvCan()&&!moving&&dvCall()){const [x,y]=dvIdleAt();ACTB.push([x+3,y-3,'dive',t]);}return [];}
+function dvItems(t){poolFirst();if(dvAsking())dvAskPut();if(!dvOn()&&dvCan()&&!moving&&dvCall()){const [x,y]=dvIdleAt();ACTB.push([x+3,y-7,'dive',t]);}return [];}
 
 
 const dvM=document.getElementById('dvM'),dvCan0=document.getElementById('dvCv'),dvG=dvCan0.getContext('2d'),dvTitle=document.getElementById('dvT'),dvEndEl=document.getElementById('dvEnd'),dvPts=document.getElementById('dvPts'),dvAgain=document.getElementById('dvAgain'),dvSeeds=document.getElementById('dvBar');
@@ -336,7 +337,7 @@ else if(/^arrow|^[wasd]$/.test(k)){e.preventDefault();e.stopImmediatePropagation
 
 window.__dive=()=>dvOn()&&dv?{own:dv.own,ph:dv.ph,n:dv.n,dh:dv.dh,H:dv.H,lv:dv.lv,st:dv.st.slice(),win:dv.win,tn:dv.tn,mate:!!dv.mate,mine:dvMyTurn(),mark:dvMark(),stuck:dvStuck(),peak:Math.round(dvBn.pk),busy:!!(dvFly.length||dv.hop),leaps:dvLeap,pay:dv.pay}:null;
 window.__diveLv=n=>{dvLv=n;dvStart();};
-window.__diveSpot=()=>{const [x,y]=dvIdleAt();return window.__garden(x,y-1);};
+window.__diveSpot=()=>{const [x,y]=dvIdleAt();return window.__garden(x,y);};
 window.__diveAsk=()=>dvAsking()?dvAskEl.textContent:'';
 window.__poolCare=d=>{if(d!==undefined){const w=wallet();w.pg=w.pg||{};w.pg.pool=petDay()-d;saveWallet();}return {green:poolGreen(),stage:poolStage(),day:(wallet().pg||{}).pool,game:dvGreen};};
 window.__diveMood=n=>{dvMood=n;dvLeap=0;};
