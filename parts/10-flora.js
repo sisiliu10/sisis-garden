@@ -1,4 +1,4 @@
-/*831b3f2407*/
+/*69565a485a*/
 
 
 
@@ -74,6 +74,29 @@ return null;}
 
 
 
+const FL_ROW=72,FL_COL=48;
+
+function flEven(v,L,gap){const lo=L.filter(a=>a<=v).sort((a,b)=>b-a),hi=L.filter(a=>a>v).sort((a,b)=>a-b),c=[];
+if(lo.length&&v-lo[0]<gap)v=lo[0]+gap;else if(hi.length&&hi[0]-v<gap)v=hi[0]-gap;
+if(lo.length>1)c.push(2*lo[0]-lo[1]);if(hi.length>1)c.push(2*hi[0]-hi[1]);if(lo.length&&hi.length)c.push(Math.round((lo[0]+hi[0])/2));
+const b=c.sort((a,d)=>Math.abs(a-v)-Math.abs(d-v))[0];return b!==undefined&&Math.abs(b-v)<=5?b:v;}
+function flSnap(m,ax,ay,k){const x=Math.round(ax),y=Math.round(ay),gap=(a,f)=>Math.ceil(Math.max(...a.map(q=>flGapOf(k,q.k)))/f),
+L=m.p.filter(q=>Math.abs(q.x-x)<=FL_ROW&&Math.abs(q.y-y)<=FL_ROW),best=(a,n)=>a.sort((p,q)=>n(p)-n(q))[0],
+row=best(L.filter(q=>Math.abs(q.y-y)<=5),q=>Math.abs(q.y-y)*8+Math.abs(q.x-x)),col=best(L.filter(q=>Math.abs(q.x-x)<=4&&Math.abs(q.y-y)<=FL_COL),q=>Math.abs(q.x-x)*8+Math.abs(q.y-y));
+if(!row&&!col)return flNear(m,x,y,k);let sx=x,sy=y;
+if(row){const a=L.filter(q=>q.y===row.y);sy=row.y;sx=flEven(x,a.map(q=>q.x),gap(a,1));if(sx===x&&col)sx=col.x;}
+else{const a=L.filter(q=>q.x===col.x);sx=col.x;sy=flEven(y,a.map(q=>q.y),gap(a,1.4));}
+return [[sx,sy],[x,sy],[sx,y]].find(c=>(c[0]!==x||c[1]!==y)&&flFree(c[0],c[1],m,k))||flNear(m,x,y,k);}
+
+const flInLine=(x,y,own)=>{const L=flMine().p.filter(q=>q!==own),near=(a,n)=>[-1,1].map(s=>a.map(n).filter(v=>v*s>0).sort((p,q)=>p*s-q*s)[0]);
+return [near(L.filter(q=>q.y===y&&Math.abs(q.x-x)<=FL_ROW),q=>q.x-x),near(L.filter(q=>q.x===x&&Math.abs(q.y-y)<=FL_COL),q=>q.y-y)];};
+const flLined=(x,y,own)=>flInLine(x,y,own).flat().some(v=>v!==undefined);
+function flLineDraw(x,y,k,own){const r=flSmall(k)?11:13;flInLine(x,y,own).forEach((a,up)=>a.forEach(v=>{if(v===undefined)return;const s=Math.sign(v),n=Math.abs(v);
+for(let i=up?8:r;i<n-(up?2:4);i+=4)R(up?x:x+s*i-(s<0?1:0),up?y+1+s*i-(s<0?1:0):y+1,up?1:2,up?2:1,'#fffdf7');}));}
+function flClick(d,x,y,own){const key=flInLine(x,y,own).map(a=>a.some(v=>v!==undefined)?1:0).join('');if(key!==d.line&&key!=='00')buzz('tap');d.line=key;}
+
+
+
 
 
 
@@ -89,8 +112,8 @@ function flPutStop(){if(!flPut)return;flPut=null;try{Sfx.tick(.3);}catch(e){}}
 const flPutXY=e=>[e.clientX/S-VX,e.clientY/S+camR-OY];
 const flPutObj=d=>flObj({k:d.k,x:d.x,y:d.y,t:0,b:0,w:0},'put');
 function flPutOn(e){const d=flPut,[x,y]=flPutXY(e);return Math.abs(x-d.x)<16&&y>d.y-plantTop(flPutObj(d))-8&&y<d.y+12;}
-function flPutMove(e){const d=flPut,[x,y]=flPutXY(e),s=flNear(flMine(),x+(d.ox||0),y+(d.oy||0),d.k);if(!s)return;
-if(Math.hypot(s[0]-(d.lx||d.x),s[1]-(d.ly||d.y))>=10){d.lx=s[0];d.ly=s[1];try{Sfx.tick(.2);}catch(er){}}d.x=s[0];d.y=s[1];}
+function flPutMove(e){const d=flPut,[x,y]=flPutXY(e),s=flSnap(flMine(),x+(d.ox||0),y+(d.oy||0),d.k);if(!s)return;
+if(Math.hypot(s[0]-(d.lx||d.x),s[1]-(d.ly||d.y))>=10){d.lx=s[0];d.ly=s[1];try{Sfx.tick(.2);}catch(er){}}d.x=s[0];d.y=s[1];flClick(d,d.x,d.y);}
 
 function flPutDown(e){const d=flPut;if(!d)return false;if(d.go){if(flPutOn(e))return true;flPut=null;return false;}if(!e.isPrimary)return true;
 const [x,y]=flPutXY(e),on=flPutOn(e);scrollFling=null;
@@ -128,8 +151,8 @@ for(let n=0;n<6;n++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y+(Math.random
 vgSayAt(x,y-8,flName(k)+', grown in '+vgTime(f.ms));
 if(f.small&&mine)flPutStart(k,[x+13,y]);});}
 
-function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go?0:2+(Math.sin(t*5)>0?1:0);
-return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;
+function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go||flLined(x,y)?0:2+(Math.sin(t*5)>0?1:0);
+return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;flLineDraw(x,y,d.k);
 g.save();g.translate(0,-up);drawPlant(flPutObj(d),t);g.restore();}}];}
 window.__flAdd=(k,x,y)=>{flMine().p.push({k,x,y,t:flNow()-flMine().p.length,b:0,w:0});flSave();};
 window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
@@ -152,7 +175,7 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 
-function floraItems(t){const own=!visiting,held=flDrag&&flDrag.on&&flDrag.q;return flPutItems(t).concat(flHere().p.map((q,i)=>{if(q===held)return {y:q.y,d:()=>{g.save();g.translate(0,-2-(Math.sin(t*5)>0?1:0));drawPlant(flPutObj(q),t);g.restore();}};
+function floraItems(t){const own=!visiting,held=flDrag&&flDrag.on&&flDrag.q;return flPutItems(t).concat(flHere().p.map((q,i)=>{if(q===held)return {y:q.y,d:()=>{g.save();g.translate(0,flLined(q.x,q.y,q)?0:-2-(Math.sin(t*5)>0?1:0));drawPlant(flPutObj(q),t);g.restore();}};
 const o=flObj(q,i);return {y:q.y,d:()=>{const sy=q.y+OY-camR;if(sy<-8||sy>H+90||bqHid(q))return;
 if(bqM&&bqCan(q)&&(t*1.6+i*.37)%1<.3)o.pos={x:q.x,y:q.y-1};
 sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));if(q.k==='glow'&&flProg(q)>=1&&skyState().night>.3)rdGlow.push([q.x,q.y]);

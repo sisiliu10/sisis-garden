@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: plants click into a row
+- Sisi: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen" (three roses, each 2 or 3 px off).
+- Built (`10-flora.js`, `flSnap`, for sowing and moving): close to another plant's row or column it clicks in, at the same distance as its neighbours, with a dotted line and one tick in the hand. A few px further off nothing pulls.
+- Assumption: only plants line up with plants, not with bought things.
+
 ## 30 Dec 2026: moving a plant shows only Undo and Done
 - Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".
 - Built (`10-gardener.js`, `arr.had`): came in by holding a plant = no paper with the stored things below; it comes once you put something away. From "+ Add" -> Gardener it is there as before, and "+ Add" itself still lists what is stored.

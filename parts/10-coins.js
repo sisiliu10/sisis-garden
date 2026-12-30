@@ -1,4 +1,4 @@
-/*20e9d11553*/
+/*96a01d1f2c*/
 
 
 const SHOP=[
@@ -553,7 +553,7 @@ window.__ownBox=id=>{const b=ownBox(id);return b&&window.__garden(b[0],b[1]-b[3]
 
 window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
 
-window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;browseY=null;scrollFling=null;};
+window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=av.hop=null;browseY=null;scrollFling=null;};
 window.__decoOwn=(id,n)=>{const w=wallet();w.own=w.own.filter(x=>x!==id).concat(Array(n).fill(id));saveWallet();if(visiting){const v=String(visiting.id||"");visOwn[v]=(visOwn[v]||[]).filter(x=>x!==id).concat(Array(n).fill(id));}return {spots:decoSpots(id),own:ownCount(id),vis:visiting?String(visiting.id):null};};
 
 
