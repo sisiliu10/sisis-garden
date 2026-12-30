@@ -9,6 +9,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Gebaut (`10-tiny.js`): Blumentopf mit Tür neben dem Kompost, Ranke mit einem Blatt je Level, drei Level im Gemüsebeet, ein Finger (Tippen springt, Halten springt höher), je drei versteckte Marienkäfer. Eigene Figuren.
 - `node test/tiny_levels.js` beweist mit der Physik des Spiels, dass jedes Level und jeder Marienkäfer schaffbar ist.
 - Annahmen: Niemand stirbt (Pfütze = ein Stück zurück, Stoß = bis zu fünf Körner weg); Münzen wie bei den anderen Spielen, höchstens 6 je Runde und 30 am Tag. Als Nächstes Teich und Café-Tisch, wenn sie will.
+- Danach (Sisi: "Nah dran an Mario?", "Jo" zu zwei Vorschlägen): Erdklumpen zum Anstoßen mit Körnern drin, einer pro Level mit einem Blatt zum Gleiten. Annahme: das Blatt bleibt, bis man angestoßen wird.
+
 ## 30 Dec 2026, night: café shifts nicer and more fun (Sisi: "visuell nicer und more fun")
 - Look: brighter evening while a shift runs, the four things big in a shelf in the counter (no white cards over the stools), a garland of twelve lanterns instead of "2/12", a clock on the wall instead of the bar.
 - Fun: six forest animals as guests, you run, five in a row = sugar rush with double counting, guests with two wishes, Herr Krümel steals from the cake (tap him), three hearts at 12/24/36, a crown for your best round.

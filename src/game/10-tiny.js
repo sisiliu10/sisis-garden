@@ -3,31 +3,34 @@
    with one finger: you run by yourself, a tap jumps, holding jumps higher (arcHold). It lives in the arcade window (`full:true`) and is always
    in its state 'play'; its own phases are `ph`: map (the beanstalk), run, back (after a splash), fly (hanging on a dandelion seed, the way out).
    Nobody dies: a puddle carries you back a few steps, a bump makes you drop up to five seeds. Three ladybirds hide in each level.
+   Closer to the games she means (Sisi, same night: "Nah dran an Mario?", "Jo" to two more things): clods of earth hanging from bent shoots, knocked open with
+   your head, seeds fall out; the one with a sprout holds a leaf: you carry it on your back, hold in the air = glide. A bump costs the leaf instead of seeds.
    Levels are plain data (TY_LV). `tyStep` is all the physics and only touches the state it is given, in fixed steps of 1/60 s, so
    `node test/tiny_levels.js` can prove with the game's own rules that every level can be finished and every ladybird reached. Run it after any change to
    a level or to a number below. Kept: per level one number in the arcade row (`tya`, `tyb`, ...): 8 = finished, plus one bit per ladybird. */
-const TY_RUN=80,TY_UP=205,TY_G=800,TY_GH=420,TY_HOP=225,TY_CARROT=322,TY_WATER=-13;   // speeds and gravity in game pixels; GH = while you hold on the way up
+const TY_RUN=80,TY_UP=205,TY_G=800,TY_GH=420,TY_HOP=225,TY_CARROT=322,TY_WATER=-13,TY_GLIDE=-46,TY_HEAD=30,TY_CLOD=[14,17];   // speeds and gravity in game pixels; GH = while you hold on the way up, HEAD = your height, CLOD = half its width and its height
 const TY_PROP={pot:[34,26],pump:[72,38]};   // things to step on: width, height
 /* w = time of day (BEE_SKIES), end = the big dandelion, g ground from..to (puddles between), p props, l leaves on stems [middle, height, width, sway up and down],
-   c carrots (their green throws you up), m moles with a flowerpot on, k caterpillars [middle, how far], b ladybirds, s seeds [from x, h, to x, h, how many, bow], t signs */
+   c carrots (their green throws you up), m moles with a flowerpot on, k caterpillars [middle, how far], b ladybirds, s seeds [from x, h, to x, h, how many, bow], t signs,
+   e clods of earth [middle, height of its underside, seeds inside; 0 = the leaf] */
 const TY_LV=[
  {w:0,end:1800,g:[[0,430],[472,860],[906,1240],[1290,1920]],p:[['pot',290],['pump',610],['pot',1370],['pump',1450]],
   l:[[716,76,54],[1040,84,56],[1140,104,52],[1560,74,54]],c:[975],m:[1190,1680],k:[],b:[[722,96],[1150,126],[1722,98]],
-  s:[[96,12,166,12,6,0],[262,40,318,40,4,0],[424,20,480,20,5,24],[590,54,630,54,4,0],[770,12,840,12,6,0],[855,20,912,20,5,24],[1018,98,1062,98,4,0],[1236,20,1296,20,5,26],[1362,42,1378,42,2,0],[1428,54,1472,54,4,0],[1540,90,1580,90,4,0]],t:[[60,'Tap'],[226,'Hold']]},
+  s:[[96,12,166,12,6,0],[262,40,318,40,4,0],[424,20,480,20,5,24],[590,54,630,54,4,0],[770,12,840,12,6,0],[855,20,912,20,5,24],[1018,98,1062,98,4,0],[1236,20,1296,20,5,26],[1362,42,1378,42,2,0],[1428,54,1472,54,4,0],[1540,90,1580,90,4,0],[1182,124,1312,52,8,0]],t:[[60,'Tap'],[226,'Hold']],e:[[140,54,3],[186,54,3],[530,54,4],[806,54,0]]},
  {w:1,end:2000,g:[[0,260],[590,850],[1130,1330],[1610,2120]],p:[['pot',650],['pump',1790]],
   l:[[292,12,46],[366,26,46],[440,38,46],[520,18,54],[800,84,54],[905,98,54],[1000,104,50],[885,10,48],[966,24,48],[1056,16,56],[1366,22,48,12],[1452,34,48,14],[1546,22,54,10],[1880,76,54]],
   c:[728],m:[1200,1270,1700],k:[],b:[[446,102],[1004,146],[1886,120]],
-  s:[[110,12,200,12,7,0],[276,28,308,28,3,0],[350,42,382,42,3,0],[424,54,456,54,3,0],[504,34,536,34,3,0],[642,42,658,42,2,0],[784,98,816,98,3,0],[889,112,921,112,3,0],[870,26,900,26,3,0],[951,40,981,40,3,0],[1040,32,1072,32,3,0],[1190,64,1280,64,6,8],[1350,54,1382,54,3,0],[1436,68,1468,68,3,0],[1530,52,1562,52,3,0],[1768,54,1812,54,4,0]],t:[]},
+  s:[[110,12,200,12,7,0],[276,28,308,28,3,0],[350,42,382,42,3,0],[424,54,456,54,3,0],[504,34,536,34,3,0],[642,42,658,42,2,0],[784,98,816,98,3,0],[889,112,921,112,3,0],[870,26,900,26,3,0],[951,40,981,40,3,0],[1040,32,1072,32,3,0],[1190,64,1280,64,6,8],[1350,54,1382,54,3,0],[1436,68,1468,68,3,0],[1530,52,1562,52,3,0],[1768,54,1812,54,4,0]],t:[],e:[[136,54,3],[182,54,3],[1158,54,0],[1650,54,4],[1945,54,4]]},
  {w:2,end:2420,g:[[0,440],[490,880],[1210,1580],[1636,2540]],p:[['pump',760],['pump',1760],['pot',2010]],
   l:[[700,82,50],[920,34,46],[1000,50,46,16],[1084,62,46,14],[1166,34,54],[1340,84,52],[1430,106,50],[1520,122,46],[1850,72,56],[1940,96,50]],
   c:[1276],m:[560,630,1500,2230],k:[[250,26],[370,26],[1400,24],[2100,30],[2290,24]],b:[[706,128],[1090,132],[1526,144]],
-  s:[[90,12,170,12,6,0],[230,46,390,46,8,10],[436,20,496,20,5,26],[545,62,645,62,6,8],[738,54,782,54,4,0],[906,50,934,50,3,0],[985,82,1015,82,3,0],[1069,94,1099,94,3,0],[1150,50,1182,50,3,0],[1322,98,1358,98,3,0],[1414,120,1446,120,3,0],[1574,20,1642,20,5,26],[1738,54,1782,54,4,0],[1834,88,1866,88,3,0],[1924,112,1956,112,3,0],[2080,46,2310,46,10,10]],t:[]}];
+  s:[[90,12,170,12,6,0],[230,46,390,46,8,10],[436,20,496,20,5,26],[545,62,645,62,6,8],[738,54,782,54,4,0],[906,50,934,50,3,0],[985,82,1015,82,3,0],[1069,94,1099,94,3,0],[1150,50,1182,50,3,0],[1322,98,1358,98,3,0],[1414,120,1446,120,3,0],[1574,20,1642,20,5,26],[1738,54,1782,54,4,0],[1834,88,1866,88,3,0],[1924,112,1956,112,3,0],[2080,46,2310,46,10,10],[1986,126,2060,85,5,0]],t:[],e:[[130,54,3],[176,54,3],[836,54,0],[1680,54,4],[2176,60,4]]}];
 TY_LV.forEach(L=>{const on=x=>{const g=L.g.find(q=>x>=q[0]&&x<=q[1]);return g?0:TY_WATER;};
   L.sol=L.g.map(([a,b])=>({a,b,h:0,g:1})).concat(L.p.map(([k,x])=>({a:x-TY_PROP[k][0]/2+4,b:x+TY_PROP[k][0]/2-4,h:TY_PROP[k][1]})));
   L.seeds=L.s.flatMap(([a,h,b,k,n,up])=>Array.from({length:n},(_,i)=>{const f=n>1?i/(n-1):0;return [Math.round(a+(b-a)*f),Math.round(h+(k-h)*f+up*4*f*(1-f))];}));L.on=on;});
 const tyLeafH=(l,t)=>l[1]+(l[3]?Math.sin(t*1.9+l[0])*l[3]:0),tyCatX=(k,t)=>k[0]+Math.sin(t*.9+k[0])*k[1];
 const tyMoleUp=(s,x)=>s.x>x-125&&!(s.t<(s.duck[x]||0));
-const tyNew=()=>({x:30,h:0,vy:0,t:0,on:1,coy:0,buf:0,free:0,kn:0,inv:0,safe:30,duck:{},ev:[]});
+const tyNew=()=>({x:30,h:0,vy:0,t:0,on:1,coy:0,buf:0,free:0,kn:0,inv:0,safe:30,duck:{},br:0,wing:0,gl:0,ev:[]});
 /* one step of 1/60 s: s = the runner (h = feet above the ground), press = just tapped, hold = finger down. What happened goes into s.ev */
 function tyStep(L,s,press,hold){
   const dt=1/60,ev=s.ev=[],was=s.h;s.t+=dt;s.buf=press?.13:Math.max(0,s.buf-dt);s.coy=s.on?.09:Math.max(0,s.coy-dt);s.inv=Math.max(0,s.inv-dt);s.kn=Math.max(0,s.kn-dt);
@@ -36,15 +39,18 @@ function tyStep(L,s,press,hold){
   s.x=Math.max(8,x);
   if(s.buf>0&&s.coy>0&&s.kn<=0){s.vy=TY_UP;s.on=0;s.coy=s.buf=0;s.free=0;ev.push('jump');}
   s.vy=Math.max(-330,s.vy-(s.vy>0&&(s.free||hold)?s.free||TY_GH:TY_G)*dt);if(s.vy<=0)s.free=0;
+  s.gl=s.wing&&hold&&s.vy<TY_GLIDE&&s.kn<=0?1:0;if(s.gl)s.vy=TY_GLIDE;
   s.h+=s.vy*dt;s.on=0;
   if(s.vy<=0){let top=-99;
     for(const q of L.sol)if(s.x+4>q.a&&s.x-4<q.b&&was>=q.h-4&&s.h<=q.h&&q.h>top){top=q.h;if(q.g&&s.x>q.a+14&&s.x<q.b-40)s.safe=s.x;}
     for(const l of L.l){const h=tyLeafH(l,s.t);if(Math.abs(s.x-l[0])<l[2]/2+2&&was>=h-3-(l[3]?1.5:0)&&s.h<=h+(l[3]&&s.leaf===l?1.5:0)&&h>top){top=h;s.leaf=l;}}
+    L.e.forEach(([a,u],i)=>{const h=u+TY_CLOD[1];if(!(s.br>>i&1)&&Math.abs(s.x-a)<TY_CLOD[0]+3&&was>=h-3&&s.h<=h&&h>top)top=h;});
     if(top>-99){if(s.vy<-120)ev.push('land');s.h=top;s.vy=0;s.on=1;}else s.leaf=null;}
+  L.e.forEach(([a,u,n],i)=>{if(s.br>>i&1||Math.abs(s.x-a)>TY_CLOD[0]+4||s.h+TY_HEAD<u||s.h>=u+TY_CLOD[1]-1)return;s.br|=1<<i;if(s.vy>0)s.vy=-20;s.free=0;if(!n)s.wing=1;ev.push('clod',i);});
   for(const c of L.c)if(Math.abs(s.x-c)<9&&s.h<12&&s.vy<=0){s.vy=TY_CARROT;s.free=520;s.on=0;ev.push('carrot',c);}
   const foe=(fx,r,top,id)=>{if(Math.abs(s.x-fx)>r||s.h>top+2)return;
     if(s.vy<0&&s.h>top-11){s.h=top;s.vy=TY_HOP;s.free=hold?420:640;s.on=0;s.duck[id]=s.t+1.4;ev.push('hop',id);}
-    else if(s.inv<=0){s.inv=1.5;s.kn=.3;s.vy=110;s.free=0;s.on=0;ev.push('bump');}};
+    else if(s.inv<=0){s.inv=1.5;s.kn=.3;s.vy=110;s.free=0;s.on=0;ev.push(s.wing?'lose':'bump');s.wing=0;}};
   for(const m of L.m)if(tyMoleUp(s,m))foe(m,13,33,m);
   for(const k of L.k)if(!(s.t<(s.duck[k[0]]||0)))foe(tyCatX(k,s.t),13,13,k[0]);
   if(s.h<TY_WATER)ev.push('splash');
@@ -76,6 +82,11 @@ function tyArt(){if(TYA)return TYA;const r=beeR,IN=BEE_INK,A={};
   A.tuft=beeArt(36,34,x=>{[[-12,14],[-6,6],[0,2],[7,7],[12,15]].forEach(([a,t])=>{for(let k=0;k<=1;k+=.04)r(x,17+a*k*k**.3,32-(32-t)*k,2,2,'#3c8a3a');bl(x,17+a,t+2,4,4,LL);bl(x,17+Math.round(a*.7),t+9,3,3,LF);});});
   A.carrot=beeArt(26,64,x=>{for(let j=0;j<60;j++){const w=Math.max(0,Math.round(10*Math.sqrt(1-(j/61)**1.7)));r(x,12-w,2+j,w*2+1,1,'#f2a03a');r(x,12-w,2+j,Math.max(1,w*.6),1,j<38?'#f2d16b':'#f2a03a');r(x,12+Math.round(w*.5),2+j,w-Math.round(w*.5)+1,1,'#cf7652');}[12,22,33,45].forEach((j,i)=>r(x,i%2?13:5,j,6,1,'#cf7652'));});
   A.worm=beeArt(30,16,x=>{for(let i=0;i<24;i++){const y=8+Math.round(Math.sin(i/24*6.28)*3);r(x,2+i,y,2,4,'#eba3bb');r(x,2+i,y,2,1,'#f7d3b5');if(i%5===4)r(x,2+i,y,1,4,'#b97a8c');}r(x,25,6,1,2,IN);});
+  A.clod=[0,1].map(l=>beeArt(34,46,x=>{r(x,15,20,2,8,'#a06c48');[9,22].forEach((a,i)=>{r(x,a,39,1,5,'#a06c48');r(x,a+(i?1:-1),42,1,2,'#a06c48');});bl(x,16,33,13,8,EA);bl(x,8,34,6,6,EA);bl(x,24,34,6,6,EA);bl(x,16,31,9,5,EA);r(x,10,37,2,2,'#5a3420');r(x,21,38,3,2,'#5a3420');
+    if(l){bl(x,10,34,4,2,LL);bl(x,22,34,4,2,LL);bl(x,16,30,2,3,LL);r(x,15,33,2,8,'#5c9a3c');}else [[8,33],[16,30],[23,35]].forEach(([a,b])=>{r(x,a,b,2,3,'#ffd23f');r(x,a,b,1,1,'#fffdf7');});}));
+  A.hook=u=>A['h'+u]||(A['h'+u]=beeArt(44,u+38,x=>{const H=u+36;for(let k=0;k<=1;k+=.004){const e=k<.72?k/.72:1,q=k<.72?0:(k-.72)/.28,a=4+e*e*6+Math.sin(q*1.57)*18+(q>.8?(q-.8)*15:0),y=H-e*(H-14)-Math.sin(q*2.5)*11;r(x,a,y,3-(q>.5),3-(q>.5),'#5c9a3c');r(x,a,y,1,1,'#8fd17c');}bl(x,8,Math.round(H*.55),5,2,LL);}));   // a bent shoot, the clod hangs from its tip
+  A.glide=beeArt(48,20,x=>{for(let i=0;i<42;i++){const k=i/41,h=Math.round(Math.sin(Math.min(1,k*1.03)*3.05)**.7*7),y=12-Math.round(Math.sin(k*3.14)*4);r(x,3+i,y-h,1,h+3,LL[1]);r(x,3+i,y-h,1,Math.max(1,Math.round(h*.6)),LL[2]);r(x,3+i,y-h,1,1,LL[3]);r(x,3+i,y+2,1,1,LL[0]);if(i%8===6&&h>3)r(x,3+i,y-h+2,1,h-1,LL[1]);}});
+  A.back=beeArt(15,24,x=>{bl(x,7,10,5,8,LL);r(x,7,4,1,17,LL[0]);});
   A.stones=[[6,4],[8,5],[4,3]].map(([w,h])=>beeArt(w*2+5,h*2+5,x=>bl(x,w+2,h+2,w,h,['#9f9ca2','#b5aa93','#cfd6da','#eef3f2'])));
   A.umb=beeArt(41,24,x=>{const s=17;for(let i=-s;i<=s;i++){const h=Math.round(Math.sqrt(s*s-i*i)*.72);if(h<1)continue;r(x,20+i,20-h,1,h,i<-3?'#ffffff':'#eef3f2');if((i+s)%5===4&&h>3)r(x,20+i,22-h,1,h-2,'#cfd6da');}});
   /* the big dandelion at the end */
@@ -130,6 +141,10 @@ const TINY={
       if(e==='carrot'){this.squash[E[i+1]]=this.clock;this.puff(s.x,16,['#8fd17c','#5c9a3c'],7,0);buzz('tap');this.snd('boing',1);}
       if(e==='hop'){this.puff(s.x,4,['#ffd23f','#fffdf7'],6,s.h);buzz('tap');this.snd('boing',.6);}
       if(e==='bump')this.spill();
+      if(e==='lose'){this.bits.push({x:s.x,y:-(s.h+20),vx:-40,vy:-60,t:.9,g:60,c:'#7dc46c',b:5});buzz('double');this.snd('drop');}
+      if(e==='clod'){const [a,u,n]=L.e[E[i+1]];this.puff(a,8,['#8a5a36','#6b4430','#a06c48'],12,u);buzz('tap');
+        if(n){this.n+=n;for(let k=0;k<n;k++)this.bits.push({x:a,y:-(u+14),vx:(k-(n-1)/2)*20,vy:-85-k%2*14,t:.65,c:'#ffd23f',b:3});this.snd('drop');try{Sfx.harvest(3);}catch(q){}}
+        else{this.puff(a,10,['#7dc46c','#b8e0a8'],8,u);this.snd('magic');}}
       if(e==='splash'){this.puff(s.x,4,['#9fc4ef','#ffffff','#4b9bd6'],12,TY_WATER);this.snd('splash');this.spill(1);this.ph='back';this.phT=0;s.x=s.safe;s.h=0;s.vy=0;s.on=1;s.kn=0;s.buf=0;s.leaf=null;arcHold=false;}
       if(e==='end')this.finish();});
     if(this.ph!=='run')return;
@@ -167,6 +182,7 @@ const TINY={
     L.l.forEach(l=>{if(!see(l[0],60))return;const sink=s.leaf===l&&s.on?2:0,y=Math.round(gy-tyLeafH(l,s.t))+sink;x.drawImage(A.stem,X0(l[0])-4,y+6);x.drawImage(A.leaf(l[2]),X0(l[0]-l[2]/2)-2,y-2);});
     if(see(L.end,90))x.drawImage(A.clock,X0(L.end)-40,gy-188);
     x.drawImage(G.c,-cam,gy-G.up);
+    L.e.forEach(([a,u,n],i)=>{if(!see(a,24))return;const k=s.br>>i&1;x.drawImage(A.hook(u),X0(a)-33,gy-u-36-(k?4:0));if(!k)x.drawImage(A.clod[n?0:1],X0(a)-16,gy-u-43);});
     L.c.forEach(c=>{if(!see(c,30))return;const k=this.clock-(this.squash[c]===undefined?-9:this.squash[c]),d=k<.1?-9:k<.22?5:k<.32?-3:0;x.drawImage(A.tuft,X0(c)-18,gy-31-d,36,34+d);});
     L.m.forEach(m=>{if(!see(m,30))return;this.up=this.up||{};const want=this.ph!=='map'&&tyMoleUp(s,m)?1:0,o=this.up[this.lv+'_'+m]||0,n=clamp(o+(want?1:-1)*.12,0,1);this.up[this.lv+'_'+m]=n;const h=Math.round(n*33);
       if(h>2)x.drawImage(A.mole,0,0,30,h,X0(m)-14,gy-h-2,30,h);x.drawImage(A.mound,X0(m)-19,gy-10);});
@@ -177,7 +193,8 @@ const TINY={
     let hx=X0(s.x),hy=Math.round(gy-s.h);
     if(this.ph==='back'){const k=clamp(this.phT/.75,0,1),y=Math.round(hy-70*(1-k)*(1-k));x.drawImage(A.umb,hx-14,y-68);beeR(x,hx+6,y-48,2,34,'#fffdf7');this.me(x,hx,y,{hold:true});}
     else if(fly){hy-=6;x.drawImage(A.umb,hx-14,hy-68);beeR(x,hx+6,hy-48,2,34,'#fffdf7');this.me(x,hx,hy,{hold:true,happy:true});}
-    else if(!(s.inv>0&&Math.floor(this.clock*14)%2)||s.kn>0)this.me(x,hx,hy,{frame:s.on?[1,0,2,0][Math.floor(s.t*10)%4]:2,happy:s.vy>120||s.kn>0});
+    else if(s.gl){x.drawImage(A.glide,hx-22,hy-43+Math.round(Math.sin(this.clock*7)));this.me(x,hx,hy,{hold:true,happy:true});}
+    else if(!(s.inv>0&&Math.floor(this.clock*14)%2)||s.kn>0){if(s.wing)x.drawImage(A.back,hx-15,hy-27);this.me(x,hx,hy,{frame:s.on?[1,0,2,0][Math.floor(s.t*10)%4]:2,happy:s.vy>120||s.kn>0});}
     this.bits.forEach(b=>beeR(x,b.x-cam,gy+b.y,b.b,b.b,b.c));
     /* on top: seeds and the three ladybirds */
     const y=this.sat+10;x.drawImage(A.seed,7,y);x.drawImage(tyWord(String(this.n),16,'#fffdf7',true),16,y-6);[0,1,2].forEach(i=>x.drawImage(this.bugs>>i&1?A.bug[0]:A.bugNo,Math.round(W/2)-27+i*19,y-1));
@@ -202,6 +219,6 @@ ARC_GAMES.tiny=TINY;
 ARC.tiny={n:'Tiny Trail',s:'Run and jump'};
 GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'tiny',n:'Tiny Trail',s:'Run and jump',open:()=>openArcade('tiny'),live:()=>arcLiveLabel('tiny')});
 /* tests */
-window.__tiny=()=>({open:arcK==='tiny',ph:TINY.ph,lv:TINY.lv,leaves:tyOpenTo()+1,got:TY_LV.map((_,i)=>tyGot(i)),n:TINY.n,bugs:TINY.bugs,x:TINY.s&&TINY.s.x,h:TINY.s&&TINY.s.h,w:TINY.W,ht:TINY.H,k:arcCv.getBoundingClientRect().width/TINY.W,at:TINY.leaves().map(q=>[q.cx,q.y])});
+window.__tiny=()=>({open:arcK==='tiny',ph:TINY.ph,lv:TINY.lv,leaves:tyOpenTo()+1,got:TY_LV.map((_,i)=>tyGot(i)),n:TINY.n,bugs:TINY.bugs,x:TINY.s&&TINY.s.x,h:TINY.s&&TINY.s.h,wing:TINY.s&&TINY.s.wing,gl:TINY.s&&TINY.s.gl,br:TINY.s&&TINY.s.br,w:TINY.W,ht:TINY.H,k:arcCv.getBoundingClientRect().width/TINY.W,at:TINY.leaves().map(q=>[q.cx,q.y])});
 window.__tinyPut=(x,h,b)=>{Object.assign(TINY.s,{x,h:h||0,vy:0});if(b!==undefined)TINY.bugs=b;};
 window.__tinyG=()=>({TY_LV,tyStep,tyNew,TINY});
