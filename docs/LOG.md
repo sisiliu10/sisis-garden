@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Honey Maze steuert sich mit dem Finger statt mit Wischen (live)
+- Sisi: "Honey maze spiel verwirrend", gemeint ist die Steuerung. Die Biene fliegt jetzt dorthin, wo der Finger ist: antippen, halten oder den Weg zeichnen. Eine weiße Linie zeigt den Weg, am Ende bleibt sie stehen. Vorher flog sie nach einem Wisch immer weiter und hielt mal an einer Gabelung, mal nicht.
+- Fehler vom 25. Dez. behoben: Antippen rechnete mit falschem Maßstab und schickte die Biene oft in die falsche Richtung.
+- Am Anfang zeichnet eine kleine Hand einen Weg vor (Computer: Pfeile), die Wespen warten auf die erste Bewegung. Pfeiltasten: halten = fliegen, loslassen = stehen bleiben.
+
 ## 30 Dec 2026: moving a plant shows only Undo and Done
 - Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".
 - Built (`10-gardener.js`, `arr.had`): came in by holding a plant = no paper with the stored things below; it comes once you put something away. From "+ Add" -> Gardener it is there as before, and "+ Add" itself still lists what is stored.
