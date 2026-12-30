@@ -144,10 +144,14 @@ def sow_and_water(pw, chk, device):
         x, y = pg.evaluate("()=>window.__floraSpot(0)")
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointerup", x, y); pg.wait_for_timeout(300)
         chk("held, the gardener mode opens and the plant is picked", mode() is not None and seen(c.btn("Dig up")) and F()["n"] == 1 and F()["plants"][0]["x"] == q["x"])
+        # Sisi, 30 Dec 2026: shovel and washing line below while you only move a plant are confusing
+        paper = lambda: seen(pg.locator("#gkBar .gkP")); pg.evaluate("()=>window.__gk.put('line')"); pg.wait_for_timeout(300)
+        chk("what you put away now lies on the paper", paper())
         c.press(c.btn("Done")); pg.wait_for_timeout(300); x, y = pg.evaluate("()=>window.__floraSpot(0)")
         a, b = pg.evaluate("()=>window.__garden(24,0)"), pg.evaluate("()=>window.__garden(0,0)"); dx = a[0] - b[0]
         fire("pointerdown", x, y); pg.wait_for_timeout(750); fire("pointermove", x + dx / 2, y); fire("pointermove", x + dx, y); fire("pointerup", x + dx, y); pg.wait_for_timeout(300)
         chk("held and dragged in one go, it moves", mode() is not None and abs(F()["plants"][0]["x"] - q["x"] - 24) <= 2, "%s %s" % (q, F()))
+        chk("only Undo and Done below, no stored things", seen(c.btn("Undo")) and seen(c.btn("Done")) and not paper())
         c.press(c.btn("Undo")); chk("Undo brings it back", F()["plants"][0]["x"] == q["x"]); c.press(c.btn("Done")); pg.wait_for_timeout(300)
         # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
         pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
@@ -162,6 +166,7 @@ def sow_and_water(pw, chk, device):
         chk("in a dense patch the one under the finger moves, no other", len(moved) == 1 and (was[0]["x"], was[0]["y"]) == (62, 311), "%s %s" % (was, moved))
         c.press(c.btn("Done")); pg.evaluate("n=>{while(--n)window.__flDrop(n)}", n); pg.wait_for_timeout(300)
         c.press(pg.locator("#bAdd")); c.press(c.btn("Gardener")); pg.wait_for_timeout(300)
+        chk("from + Add the stored things are there", paper())
         c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(300)
         chk("in the gardener mode a tap only picks it", F()["n"] == 1 and seen(c.btn("Dig up")))
         c.press(c.btn("Dig up")); chk("Dig up takes it out", wait_text_fn(pg, lambda: F()["n"] == 0, 3000), str(F()))
@@ -5660,7 +5665,7 @@ def pool_dive(pw, chk, device):
             if ok: c.press(pg.locator("#dvX")); pg.wait_for_timeout(300)
             return ok
         # Sisi (28 Dec 2026): only the duck itself, jumping in must not be disturbed
-        for dx, dy in ((3, -13), (15, 0), (22, -10)):
+        for dx, dy in ((3, -17), (17, 0), (24, -10)):
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             pg.evaluate("()=>window.__diveSpot()"); chk(f"a tap in the water beside the duck asks nothing {dx},{dy}", not opens(dx, dy) and D() is None)
         pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
@@ -5669,6 +5674,9 @@ def pool_dive(pw, chk, device):
         chk("a tap beside closes the question and you jump into the pool", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__pool().swim"), 6000) and not play(pg).is_visible() and D() is None, str(pg.evaluate("()=>window.__pool()")))
         pg.evaluate("()=>{window.__poolPut(60,270);window.__avAt(60,270)}"); pg.wait_for_timeout(1200)
         chk("and the duck from far away", opens())
+        # Sisi (30 Dec 2026): "nicht so einfach die Ente zu klicken": a finger may land well beside it
+        for dx, dy in ((-11, 0), (11, 0), (0, -10), (0, 8)):
+            chk(f"a finger a little off still means the duck {dx},{dy}", opens(dx, dy))
         q = pg.evaluate("()=>window.__big.screen('pool')"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300)
         pg.mouse.move(q[0] - 60 * sc, q[1], steps=5); pg.mouse.move(q[0] - 126 * sc, q[1], steps=5); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(500)
         chk("and with the pool on the other side of the garden", pg.evaluate("()=>window.__big.at('pool')[0]") < -100 and opens())
