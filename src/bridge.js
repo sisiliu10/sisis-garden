@@ -770,7 +770,7 @@
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
     const gs = {}; Object.keys((o.gs && typeof o.gs === 'object') ? o.gs : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) gs[k] = n(o.gs[k], 4e12); });   // friends' gifts taken up to this time
     const q = o.bk && typeof o.bk === 'object' ? o.bk : {}, bk = { w: n(q.w, 20), s: n(q.s, 20), r: n(q.r, 63), k: ['bread', 'muffin', 'cornb', 'carrotc', 'pie', 'strawc'].includes(q.k) ? q.k : '', t: n(q.t, 4e12), d: /^\d{4}-\d\d-\d\d$/.test(q.d) ? q.d : '' };   // the bakehouse (10-bake.js)
-    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', x: n(o.x, 1e7), gs, bk };   // x: garden experience
+    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', x: n(o.x, 1e7), gs, bk, tv: { d: n(o.tv && o.tv.d, 1e6), n: n(o.tv && o.tv.n, 1e6) } };   // x: garden experience
   };
   window.__veg = {
     async load(id) {

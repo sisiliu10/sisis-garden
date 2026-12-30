@@ -246,8 +246,8 @@ function gardenDown(e){
   if(scene==='garden'&&dvTap(e.clientX/S-VX,e.clientY/S+camR-OY))return;   /* the pool's duck: Duck Dive, also from a seat or the tractor (10-dive.js) */
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
     if(fldHold(lx0,ly0))return;
-    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
-  if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
+    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else if(!fldTap(lx0,ly0))gagAim(lx0,ly0),gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(hedgeTap(lx0,ly0),175,WORLD_H-8)));return;}
+  if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{gagAim(lx0,ly0);carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
     if(fireSeat<2&&onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){fireEat();return;}if(!peerAt(lx0,ly0)){fireOff({x:lx0,y:ly0});return;}}
@@ -266,6 +266,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(gagTap(lx,ly))return;   /* the mole (10-gags.js) */
   if(pbTap(lx,ly))return;   /* the robin with an envelope (10-postbird.js) */
   if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
@@ -283,6 +284,7 @@ function gardenDown(e){
   if(floraTap(lx,ly))return;   // a thirsty plant you sowed: water it; the others let the tap through
   vgPullLetGo(lx,ly);   // a tap that isn't on a ripe plot lets go of the crop being pulled
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
+  if(gvTap(lx,ly))return;   /* the traveller at the gate, its post, the keepsakes (10-gate.js) */
   if(gpTap(lx,ly))return;   /* beehive, egg: the games in the garden (10-places.js) */
   if(bucketAt(lx,ly)){goBucket();return;}   /* Rain Catch (10-rain.js) */
   if(grillAt(lx,ly)){goGrill();return;}

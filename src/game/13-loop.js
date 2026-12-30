@@ -55,7 +55,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();abedTick();bakeTick();gpTick();gpAskTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();abedTick();bakeTick();gpTick();gpAskTick();gvTick();vbTick();pthTick();gsTick();update(dt,t);dgTick(dt);dvTick(dt);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged&&!(arcM.classList.contains('show')&&arcM.classList.contains('full'))&&!dvOn()){render(t);drawVoyFade();juiceFrame(t);present();}chatViewTick(dt);drawBubbles();whTick(now);hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -92,7 +92,7 @@ function update(dt,t){
     updateCat(dt);return updateRest(dt,t);}
   if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}   /* down the café's mushroom steps */
   leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
-  {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();}   /* a hair short of it (a thing stands close by): that counts as there */ }}   // no nearer for a while: something is in the way, stop shuffling in front of it
+  {const q=av.target;if(q&&(!drive||drive.tr)&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:drive?1.2:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();}   /* a hair short of it (a thing stands close by): that counts as there */ }}   // no nearer for a while: something is in the way, stop shuffling in front of it
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
   if(av.water>0){dx=dy=0;}
@@ -125,6 +125,7 @@ function update(dt,t){
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
     const rig=drive&&drive.tr&&scene==='garden',stuck=!rig&&blocked(av.x,av.y),blocked1=(x,y)=>rig?rigWorse(av.x,av.y,x,y):blocked(x,y),ox=av.x,oy=av.y;
     if(stuck||!blocked1(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked1(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
+    if(rig&&spd>25&&!(mx&&my))gagBump(av.x,av.y);   /* the hive, a tree (10-gags.js) */
     if(rig&&mx&&my)drive.stk=Math.max(0,(drive.stk||0)-dt*.2);   // a tractor edges past a corner, but not for ever
     if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;const aside=rig?(drive.stk=(drive.stk||0)+dt)<1.2&&[[sx,sy],[av.x-uy*sp,av.y+ux*sp]].find(p=>!blocked1(...p)):!blocked(sx,sy)&&[sx,sy];
       if(aside){[av.x,av.y]=aside;}
@@ -149,7 +150,7 @@ function updateRest(dt,t){
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
   if(av.x>55&&av.x<65&&av.y<(gsty().house==='pavilion'&&!houseKind()?160:150.5)){if(riding)dismount();enterHouse();return;}
-  fishUpdate(dt);coinsUpdate(dt);petsUpdate(dt);
+  fishUpdate(dt);coinsUpdate(dt);petsUpdate(dt);gagTick(dt);   /* little surprises (10-gags.js) */
   setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
   smokeT+=dt;const smk=houseSmokeAt();if(smk&&smokeT>.45){smokeT=0;spawn({kind:'smoke',x:smk[0]+Math.random()*2,y:smk[1],vx:3+Math.random()*3,vy:-6-Math.random()*3,life:2.2});}
   let best=null,bd=1e9;
@@ -254,7 +255,9 @@ function render(t){
   rdPondItems(t).forEach(o=>list.push(o));   /* the duckling on the pond (10-ride.js) */
   abedItems().concat(ownMark(t)).forEach(o=>list.push(o));   /* Mochi's bed; the frame round a thing you were led to (10-coins.js) */
   gpItems(t).forEach(o=>list.push(o));   /* the games in the garden (10-places.js) */
+  gvItems(t).forEach(o=>list.push(o));   /* the traveller at the gate (10-gate.js) */
   bakeItems(t).forEach(o=>list.push(o));   /* the bakehouse (10-bake.js) */
+  gagItems(t).forEach(o=>list.push(o));   /* little surprises (10-gags.js) */
   petItems(t).forEach(o=>list.push(o));   /* your animals (10-pets.js) */
   alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
@@ -299,7 +302,7 @@ function render(t){
   // tall grass rooted in front of her feet covers her (10-lawn.js)
   if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);
   livePeers().forEach(p=>{if(p.scene==='garden'&&!p.swim&&!p.sg&&!p.ws)lawnFront(p.x,p.y);});
-  drawMyFishing(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
+  drawMyFishing(t);if(gFrog)gagFrogDraw(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
   items().forEach(p=>{const s=scaleOf(p);drawFlies(p,fliesOf(p),t,s);drawThirst(p,t);});
   drawCan();
   parts.forEach(q=>{

@@ -160,6 +160,7 @@ function alpHit(x,y){
   return scene==='garden'&&alpIdle()&&Math.abs(x-alp.x)<16&&y>alp.y-33&&y<alp.y+5;
 }
 function alpTap(){
+  if(gagHatBack())return;   /* he has your hat on (10-gags.js) */
   alpTools.hidden=true;
   if(visiting){if(alpCanPat())alpPat();else heartBurst(alp.x,alp.y-9,2);return;}
   pendSit=null;pendAct=null;pendSlide=false;pendWs=null;pendDrive=false;pendGun=false;pendFire=null;pendTramp=false;

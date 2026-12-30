@@ -324,6 +324,7 @@ function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+3);}   // straight on the animal: a tap beside it is a walk, not a spear
 function forestPointer(lx,ly){
   if(wdSw)return;
+  if(gagBushTap(lx,ly))return;   // the bush that follows you (10-gags.js)
   if(smForge&&smithIn(lx,ly)){smGo();return;}   // the next stroke of the hammer
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   if(riding&&Math.abs(lx-av.x)<14&&ly>av.y-36&&ly<av.y+4){rdOff();return;}   /* a tap on yourself: off; on Mochi: up again */
@@ -351,7 +352,7 @@ function forestAct(space){
 function forestUpdate(dt,t){
   wdSteerTick(dt);
   if(av.y>WD_H+1){exitForest();return;}
-  wdSwingUpdate(dt);rdTick(dt);elfTick();   // shy elves vanish when you come near
+  wdSwingUpdate(dt);rdTick(dt);elfTick();gagBushTick(dt);   // shy elves vanish when you come near
   houseNear=null;
   if(wdSw)setPrompt(null);
   else{let bd=1e9;for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -913,6 +914,7 @@ function renderForest(t){
   smithItems(t).forEach(o=>list.push(o));   // the smithy, sticks and stones (10-smith.js)
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   rdItems(t).forEach(o=>list.push(o));   // what waits for you when you ride out (10-ride.js)
+  gagBushItems(t).forEach(o=>list.push(o));   // a bush that isn't one (10-gags.js)
   gpWoodItems(t).forEach(o=>list.push(o));   /* the rainbow and the camera (10-places.js) */
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));

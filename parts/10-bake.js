@@ -1,4 +1,4 @@
-/*dcd6d818d7*/
+/*b76c918436*/
 
 
 
@@ -41,14 +41,14 @@ const bhProgress=b=>b.k?clamp((vgNow()-b.t)/bhBy(b.k).b,0,1):0;
 let bhGoing=null;
 
 
-function bhGuest(){const b=bhHere();if(visiting||bhStage(b)<2||b.d===today())return null;const h=hsHash(today()+'bake'+(myId||'me')),pg=porchGuest();
+function bhGuest(){const b=bhHere();if(visiting||bhStage(b)<2||b.d===wdDay())return null;const h=hsHash(today()+'bake'+(myId||'me')),pg=porchGuest();
 const L=TOWN.map((_,i)=>TOWN[(h+i)%TOWN.length]),news=R0=>BH_REC.some((d,i)=>d.by===R0.k&&!bhKnows(b,i));
 return L.filter(news).concat(L.filter(R0=>!news(R0))).find(R0=>{if(pg===R0)return false;try{return !townRes(R0);}catch(e){return false;}})||null;}
 function bhWish(){const b=bhHere(),L=BH_REC.filter((d,i)=>bhKnows(b,i));return L[hsHash(today()+'cake'+(myId||'me'))%L.length];}
 function bhLearn(who){const b=bhHere(),i=BH_REC.findIndex(d=>d.by===who);if(i<0||bhKnows(b,i))return false;
 b.r|=1<<i;vgSave();const d=BH_REC[i],G=FOLK.find(f=>f.k===who);setTimeout(()=>upWow('NEW RECIPE!',vegSticker(d.k,1),d.n+', from '+(G?G.n:'a friend')),900);return true;}
 function bhServe(G){const b=bhHere(),d=bhWish(),m=vgMine();if(!(m.b[d.k]>0)){sqHit('bkbub',.7);bhOpen();return;}
-vgTake(d.k,1);b.d=today();vgSave();bhGoing={G,t:performance.now()};earnCoins(d.sell*2,BH.x-9,BH.y-34);const mem=townMem(G.k);mem.h=(mem.h||0)+1;townMemSave();
+vgTake(d.k,1);b.d=wdDay();vgSave();bhGoing={G,t:performance.now()};earnCoins(d.sell*2,BH.x-9,BH.y-34);const mem=townMem(G.k);mem.h=(mem.h||0)+1;townMemSave();
 for(let i=0;i<5;i++)spawn({kind:'heart',x:BH.x-9+(Math.random()*10-5),y:BH.y-22,vx:Math.random()*16-8,vy:-14-Math.random()*8,life:1.2});
 try{Sfx.yay();}catch(e){}buzz('win');npcEvent(G.k,'gift',{item:d.n.toLowerCase(),fav:false});bhLearn(G.k);}
 

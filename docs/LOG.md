@@ -4,11 +4,34 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 30 Dec 2026: Ein Tipp läuft, ein Doppeltipp springt
+## 30 Dec 2026: Ein Tipp läuft, ein Doppeltipp springt (live)
 - Sisi: "Finde Navigation der Figur bisschen verwirrend", "Im Wald". Nachgemessen: drei von vier Tipps begannen mit einem Sprung, danach ging es oft laufend weiter; ein Tipp über den Bach schickte die Figur erst zurück zur Brücke; an jeder Kurve bremste sie.
 - Jetzt: ein Tipp = hinlaufen, weit weg = rennen, neuer Tipp = sofort umdrehen, Doppeltipp = Sprung. Über den Bach geht es geradeaus mit einem Satz. Ein langsamer Tipp zählt auch als Tipp.
 - Sisi dazu: "Die Figur springt nur noch meist", "Fand davor besser", "Im Wald bewegt sich die Figur manchmal von alleine ein Stück weiter": nach einem Sprung lief sie den Rest des Wegs, Tipps im Sprung wirkten erst nach der Landung, und ein Wisch zur Seite zog sie ein Stück mit. Alles drei ist weg, der Finger führt sie erst, wenn er 0,35 s ruht.
 - Annahmen: gilt überall gleich, nicht nur im Wald; Brücke und Liane bleiben, auf Mochi geht es über die Brücke.
+
+## 30 Dec 2026: Sieben kleine Überraschungen zum Schmunzeln
+- Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
+- Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
+- Annahmen: ohne Worte, Münzen oder Hinweis, jeder sieht nur seine eigenen, die meisten kommen nur manchmal (`GAG`). Nichts wird gespeichert.
+
+## 30 Dec 2026: Tiny Trail, ein Jump and Run mit Levels (Sisi: "Live")
+- Sisi: "Kann man irgendwo noch was einbauen was so bissel Mario luigi nintendo style ist mit Levels", nach den Bildern: "Ja, erst 3 Level bauen".
+- Gebaut (`10-tiny.js`): Blumentopf mit Tür neben dem Kompost, Ranke mit einem Blatt je Level, drei Level im Gemüsebeet, ein Finger (Tippen springt, Halten springt höher), je drei versteckte Marienkäfer. Eigene Figuren.
+- `node test/tiny_levels.js` beweist mit der Physik des Spiels, dass jedes Level und jeder Marienkäfer schaffbar ist.
+- Annahmen: Niemand stirbt (Pfütze = ein Stück zurück, Stoß = bis zu fünf Körner weg); Münzen wie bei den anderen Spielen, höchstens 6 je Runde und 30 am Tag. Als Nächstes Teich und Café-Tisch, wenn sie will.
+- Danach (Sisi: "Nah dran an Mario?", "Jo" zu zwei Vorschlägen): Erdklumpen zum Anstoßen mit Körnern drin, einer pro Level mit einem Blatt zum Gleiten. Annahme: das Blatt bleibt, bis man angestoßen wird.
+
+## 30 Dec 2026: Reisende Tiere am Gartentor
+- Sisi: "Wie kann andres Spielerlebnis noch gesteigert werden ... wenn man schon 2 Wochen spielt", nicht mit den Bewohnern, auch allein spielbar. Bild gezeigt, "Ja, einbauen".
+- Gebaut (`10-gate.js`): jeden Tag ein kleiner Reisender am Tor mit einem Wunsch aus deinem Garten, als Dank eine Postkarte und ein Satz von der Reise; vier Karten bringen ein Andenken für den Garten. Fünf Tiere, zwanzig Karten, ein Reisebuch am Pfosten.
+- Annahmen: ab Level 2; erstes Andenken nach acht Besuchen; wer nichts bekommt, wartet einfach; nach zwanzig Karten zahlen sie den doppelten Preis; in vollen Gärten steht das Tier am Rand oder auf dem Weg.
+- Dabei gefunden: am Backhaus wurde der Tag vom 1. bis 9. eines Monats nicht richtig gespeichert, nach dem Neuladen stand der Gast wieder da. Behoben.
+
+## 30 Dec 2026: plants click into a row
+- Sisi: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen" (three roses, each 2 or 3 px off).
+- Built (`10-flora.js`, `flSnap`, for sowing and moving): close to another plant's row or column it clicks in, at the same distance as its neighbours, with a dotted line and one tick in the hand. A few px further off nothing pulls.
+- Assumption: only plants line up with plants, not with bought things.
 
 ## 30 Dec 2026, night: café shifts nicer and more fun (Sisi: "visuell nicer und more fun")
 - Look: brighter evening while a shift runs, the four things big in a shelf in the counter (no white cards over the stools), a garland of twelve lanterns instead of "2/12", a clock on the wall instead of the bar.
@@ -36,7 +59,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Es ist nicht so einfach die Ente zu klicken im Pool". Sie war nur 10 x 5 Pixel klein. Jetzt schwimmt dort die kleine gelbe Ente, die auch auf dem selbst gegrabenen Teich schwimmt, doppelt so hoch, in jedem Gartenstil dieselbe, auch auf dem Eis.
 - Der Finger darf rund herum etwas daneben treffen (gut 24 x 22 Pixel statt 20 x 15). Der übrige Pool bleibt zum Reinspringen.
 
-(Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
+(Sieben Überraschungen: live seit 30. Dez., Sisi: "Live". Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
 ## 30 Dec 2026: Fenster vom Backhaus aufgeräumt (live)
 - Sisi: "View sieht weird aus". Ursache: Wer vorher die Kiste offen hatte, dem blieb deren Größe im Fenster hängen, auch bei den Samen und Pflanzen. Die Größe gehört jetzt nur noch der Kiste.

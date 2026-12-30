@@ -175,7 +175,7 @@ function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
   const gs={};Object.keys(o.gs&&typeof o.gs==='object'?o.gs:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))gs[k]=n(o.gs[k],4e12);});   /* friends' gifts taken up to (10-gift.js) */
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7),gs,bk:bhClean(o.bk)};}   // x: garden experience
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7),gs,bk:bhClean(o.bk),tv:gvClean(o.tv)};}   // x: garden experience
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMeLoaded=false,vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
@@ -244,7 +244,7 @@ function treeAdd(x,y,draw){draw();
   if(low<0)return;
   for(let v=Math.max(0,low-2);v<=low;v++)for(let u=0;u<TREE_W;u++)if(px[v*TREE_W+u]){a=Math.min(a,u);b=Math.max(b,u);}
   c.putImageData(im,0,0);TREES.push({x:ox,y:oy,cv,foot:[ox+a,ox+b,oy+low+1],px});}
-const treeItems=()=>TREES.filter(q=>q.y+q.cv.height>camR-OY&&q.y<camR-OY+H).map(q=>({y:q.foot[2],d:()=>g.drawImage(q.cv,q.x,q.y)}));
+const treeItems=()=>TREES.filter(q=>q.y+q.cv.height>camR-OY&&q.y<camR-OY+H).map(q=>({y:q.foot[2],d:()=>g.drawImage(q.cv,q.x+(q.shake>performance.now()?Math.floor(performance.now()/60)%2*2-1:0),q.y)}));   /* shake: something drove into it (10-gags.js) */
 /* a trunk or a bush in the way? pad: how much wider than a person you are */
 const farmTreeBlocked=(x,y,pad)=>TREES.some(({foot:[a,b,f]})=>y>f-5&&y<f+1&&x>a-2-(pad||0)&&x<b+2+(pad||0));
 /* behind a crown: a thing put down here would be hidden */
@@ -905,7 +905,7 @@ window.__vgPull=()=>vgPull?{i:vgPull.i,ph:vgPull.ph,q:vgPullQ.slice()}:null;
 function vgLuck(){const r=Math.random();return r<.03?'gold':r<.11?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();   /* never in the first round; tests set __vgLuck */
-  m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();gcAch('harvest');if(luck==='gold')gcAch('golden');gcLevel();
+  m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();gagMole(i);gcAch('harvest');if(luck==='gold')gcAch('golden');gcLevel();
   const [cx,cy]=VPLOTS[i],ff=vgFlyFrom;vgFlyFrom=null;if(luck!=='gold')vgFly.push({c:q.c,n:luck==='big'?2:1,x:ff?ff.x:cx,y:ff?ff.y:cy,t:performance.now()+(ff?ff.d:0),d:ff?700:820,h:(ff?18:34)+Math.min(18,Math.abs(VCRATE.x-cx)/3)});sqHit('vg'+i,.8);if(!ff)for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
