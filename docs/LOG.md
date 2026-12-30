@@ -4,11 +4,19 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Tiny Trail, ein Jump and Run mit Levels (Sisi: "Live")
+- Sisi: "Kann man irgendwo noch was einbauen was so bissel Mario luigi nintendo style ist mit Levels", nach den Bildern: "Ja, erst 3 Level bauen".
+- Gebaut (`10-tiny.js`): Blumentopf mit Tür neben dem Kompost, Ranke mit einem Blatt je Level, drei Level im Gemüsebeet, ein Finger (Tippen springt, Halten springt höher), je drei versteckte Marienkäfer. Eigene Figuren.
+- `node test/tiny_levels.js` beweist mit der Physik des Spiels, dass jedes Level und jeder Marienkäfer schaffbar ist.
+- Annahmen: Niemand stirbt (Pfütze = ein Stück zurück, Stoß = bis zu fünf Körner weg); Münzen wie bei den anderen Spielen, höchstens 6 je Runde und 30 am Tag. Als Nächstes Teich und Café-Tisch, wenn sie will.
+- Danach (Sisi: "Nah dran an Mario?", "Jo" zu zwei Vorschlägen): Erdklumpen zum Anstoßen mit Körnern drin, einer pro Level mit einem Blatt zum Gleiten. Annahme: das Blatt bleibt, bis man angestoßen wird.
+
 ## 30 Dec 2026: Reisende Tiere am Gartentor
 - Sisi: "Wie kann andres Spielerlebnis noch gesteigert werden ... wenn man schon 2 Wochen spielt", nicht mit den Bewohnern, auch allein spielbar. Bild gezeigt, "Ja, einbauen".
 - Gebaut (`10-gate.js`): jeden Tag ein kleiner Reisender am Tor mit einem Wunsch aus deinem Garten, als Dank eine Postkarte und ein Satz von der Reise; vier Karten bringen ein Andenken für den Garten. Fünf Tiere, zwanzig Karten, ein Reisebuch am Pfosten.
 - Annahmen: ab Level 2; erstes Andenken nach acht Besuchen; wer nichts bekommt, wartet einfach; nach zwanzig Karten zahlen sie den doppelten Preis; in vollen Gärten steht das Tier am Rand oder auf dem Weg.
 - Dabei gefunden: am Backhaus wurde der Tag vom 1. bis 9. eines Monats nicht richtig gespeichert, nach dem Neuladen stand der Gast wieder da. Behoben.
+
 
 ## 30 Dec 2026: plants click into a row
 - Sisi: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen" (three roses, each 2 or 3 px off).

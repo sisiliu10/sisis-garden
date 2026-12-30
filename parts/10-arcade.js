@@ -1,4 +1,4 @@
-/*cd668a8bd9*/
+/*ba0bb537e2*/
 
 
 
@@ -117,6 +117,7 @@ function arcPoints(n){arcScore+=n;arcNum.textContent=arcSum();arcNum.classList.r
 function arcResult(rec,c){arcMsg.textContent='';const add=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;arcMsg.appendChild(s);};
 add('bn',String(arcScore));add(rec?'br new':'br',rec?'New record!':'Best '+arcBest(arcK));if(c)add('bc','+'+c+(c===1?' coin':' coins'));if(rec)buzz('win');}
 function arcClose(){if(arcG&&arcG.closed)arcG.closed();arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
+const arcLeave=()=>{if(!(arcG&&typeof arcG.leave==='function'&&arcG.leave()))arcClose();};
 function arcStart(){if(arcG.full&&arcState==='over'&&performance.now()-arcOverT<550)return;
 if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
 if(arcG.gate&&arcG.gate())return;
@@ -157,13 +158,13 @@ arcCv.addEventListener('contextmenu',e=>e.preventDefault());
 arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const [x,y]=arcXY(e);arcPtr=x;arcG.aim&&arcG.aim(x);arcG.move&&arcG.move(x,y);});
 const arcKeys={};
 addEventListener('keydown',e=>{if(!arcM.classList.contains('show'))return;
-if(e.key==='Escape'){arcClose();return;}
+if(e.key==='Escape'){arcLeave();return;}
 if(arcState==='play'&&arcG&&arcG.key&&arcG.key(e)){e.preventDefault();return;}
 if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();arcHold=true;if(e.repeat&&arcG&&arcG.ownHud)return;if(arcState==='play')arcG.tap&&arcG.tap();else if(arcG.full?!e.repeat:document.activeElement!==arcGo)arcStart();}
 arcKeys[e.key]=true;});
 addEventListener('keyup',e=>{arcKeys[e.key]=false;if(e.key===' '||e.key==='ArrowUp'||e.key==='w')arcHold=false;});
 arcGo.onclick=()=>arcStart();
-arcX0.onclick=()=>arcClose();
+arcX0.onclick=()=>arcLeave();
 arcM.addEventListener('click',e=>{if(e.target===arcM)arcClose();});
 
 
