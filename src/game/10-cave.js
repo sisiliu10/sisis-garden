@@ -42,17 +42,23 @@ const CV_ART={arn:{m:['......kk.kk.kk......','....kkHHkHHkHHkk....','...kHHhhHhh
   kiko:{m:['.......k.kk.k.......','.....kkHkHHkHkk.....','....kHhhhhhhhhhk....','....khhhhhhhhhhk....','....khsssssssshk....','....khswksswkshk....','....khskksskkshk....','.....kpssmmsspk.....','.....kksssssskk.....','...ksskssSSsskssk...','...ksskFfFfFfkssk...','...kkkfFfdfFfdkkk...','....kfkfkfkfkfk.....','.....kssk..kssk.....','....kSssk..kssSk....','....kkkkk..kkkkk....'],face:[4,7],eye:5,leg:13}};
 function cavePal(F,nb){const sh=c=>c;   // like the avatars, the figures are not darkened at dusk
   return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2]),r:sh('#d9483b'),w:'#fffdf7',p:'#f5a0ac',m:'#c75b6c',y:'#f6ead2'};}
+const caveFigC={};let caveRaw=false;
+function caveBody(st,A,P,rows,left,top,face,fr,bob){rows.forEach((r,j)=>{for(let i=0;i<20;i++){let c=r[i];if(c==='.')continue;
+    if(st.back&&j>=A.face[0]&&j<=A.face[1]&&'sSkwpm'.includes(c)&&i>3&&i<16)c='h';   // seen from behind: all mane
+    if(st.act==='doze'&&j===A.eye&&'kw'.includes(c)&&i>3&&i<16)c='s';   // eyes shut: only the lower line stays
+    const xi=face<0?19-i:i;let yy=top+j;
+    if(j<A.leg)yy-=bob;else if(st.walk&&((fr===1&&xi<10)||(fr===0&&xi>=10)))yy-=1;   // the body bobs, one foot lifts
+    R(left+xi,yy,1,1,P[c]);}});}
 function caveFig(st,t,nb){const F=st.F,P=cavePal(F,nb),A=CV_ART[F.k],sit=st.act==='sit',x=st.x,y=st.y;
   if(st.act==='sleep'){caveLying(st,t,P);return;}
   const rows=sit?A.m.slice(0,A.leg):A.m,top=y-rows.length+(sit?3:0),left=x-10,face=st.face||1;
   const fr=st.walk?Math.floor(t*7+x)%2:0,bob=st.act==='play'?Math.round(Math.abs(Math.sin(t*6+x))*2):(st.walk&&fr?1:0);
   if(!st.noShadow){X.globalAlpha=.25;ell(x,y,8,2,'#13240f');X.globalAlpha=1;}
-  rows.forEach((r,j)=>{for(let i=0;i<20;i++){let c=r[i];if(c==='.')continue;
-    if(st.back&&j>=A.face[0]&&j<=A.face[1]&&'sSkwpm'.includes(c)&&i>3&&i<16)c='h';   // seen from behind: all mane
-    if(st.act==='doze'&&j===A.eye&&'kw'.includes(c)&&i>3&&i<16)c='s';   // eyes shut: only the lower line stays   // eyes shut
-    const xi=face<0?19-i:i;let yy=top+j;
-    if(j<A.leg)yy-=bob;else if(st.walk&&((fr===1&&xi<10)||(fr===0&&xi>=10)))yy-=1;   // the body bobs, one foot lifts
-    R(left+xi,yy,1,1,P[c]);}});
+  if(caveRaw)caveBody(st,A,P,rows,left,top,face,fr,bob);
+  else{const k=[F.k,rows.length,st.back?1:0,st.act==='doze'?1:0,face,st.walk?fr+1:0,bob].join();let c=caveFigC[k];   // the body as a little picture per pose (27 Dec 2026: every pixel was laid each frame)
+    if(!c){c=caveFigC[k]=document.createElement('canvas');c.width=20;c.height=rows.length+2;const cx=c.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;
+      try{X=cx;caveBody(st,A,P,rows,0,2,face,fr,bob);}finally{X=keep;}}
+    X.drawImage(c,left,top-2);}
   if(sit){const ly=top+rows.length;R(left+4,ly-1,12,2,P.k);R(left+5,ly-1,4,1,P.s);R(left+11,ly-1,4,1,P.s);}   // folded legs, knees forward
   if(st.noProps)return;
   // what they hold
@@ -203,6 +209,9 @@ window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)
 window.__caveMeat=(boar,rabbit)=>{const b=wdBag();b.m.boar=boar|0;b.m.rabbit=rabbit|0;wdSave();return b.m;};   // tests fill the bag
 window.__caveRoast=()=>!!(caveRoast&&caveRoast.until>performance.now())&&caveRoast.k;
 window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
+window.__caveSame=()=>{const pic=raw=>{const c=document.createElement('canvas');c.width=40*16;c.height=40*16;const cx=c.getContext('2d'),keep=X;caveRaw=raw;   /* tests: the cached poses look exactly like the pixels laid one by one */
+  try{X=cx;let n=0;CV_FAM.forEach((F,i)=>['stand','sit','doze','play',''].forEach(act=>[0,1].forEach(back=>[1,-1].forEach(face=>[0,.07,.21,.33].forEach(t=>{const q=n++;caveFig({F,x:20+40*(q%16),y:34+40*Math.floor(q/16),act,walk:!act,back:!!back,face},t,0);})))));}finally{X=keep;caveRaw=false;}
+  return cx.getImageData(0,0,c.width,c.height).data;};const a=pic(true),b=pic(false);let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d;};
 window.__caveHits=()=>caveAll().every(st=>{const h=caveFigAt(st.x,st.y-(st.F.kid?9:14));return !!h&&h.F.k===st.F.k;});   // tests: a tap on each one reaches that one
 window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
 window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||92;av.y=y||204;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp

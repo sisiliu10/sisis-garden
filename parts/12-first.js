@@ -1,4 +1,4 @@
-/*91f6cdbefd*/
+/*22795c4a89*/
 
 
 
@@ -46,6 +46,7 @@ function frSowPlot(){const m=vgMine(),free=i=>!m.p[i]&&vgOwnedPlot(i);
 for(let k=0;k<VBEDS.length;k++)for(const j of [4,3,5])if(free(k*6+j))return k*6+j;
 return frEmptyPlot();}
 
+const FR_PATH=120;
 function frShow(text,at){
 let off=0,cx=0,cy=0;
 if(!at.el){cx=(VX+at.x)*S;cy=(at.y+OY-camR)*S;const fl=frFloor();off=cy>fl-8?1:cy<8?-1:0;}
@@ -57,7 +58,11 @@ const w=frTip.offsetWidth,h=frTip.offsetHeight;let x,y,down=true,ax;
 if(at.el){const r=at.el.getBoundingClientRect();if(!r.width){frTip.hidden=true;return;}
 const ex=r.left+r.width/2;down=r.top>innerHeight/2;
 x=clamp(ex-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=ex-x;}
-else if(off){x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
+else if(off){
+
+
+if(off>0&&frGo&&at.far&&scene==='garden'&&(FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
+x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
 y=down?frFloor()-h-20:Math.max(6,(document.getElementById('title')?.getBoundingClientRect().bottom||0)+8);}
 else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
 if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
