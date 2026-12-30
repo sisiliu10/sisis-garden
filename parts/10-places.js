@@ -1,4 +1,4 @@
-/*a89cdc0297*/
+/*ccbe3fe294*/
 
 
 
@@ -92,21 +92,28 @@ const gpDotOn=(x,y)=>{R(x-1,y-1,5,5,'#2a2430');R(x,y,3,3,'#7dc46c');},gpDot=(k,x
 const GP_SPOT={
 ghive:{k:['bee','hive'],x:34,y:302,f:[-14,-5,14,2],h:28},
 gpot:{k:['tiny'],x:28,y:212,f:[-16,-5,16,2],h:34},
-gegg:{k:['egg'],x:196,y:312,f:[-12,-5,12,2],h:21,p:[-14,328]}};
-Object.values(GP_SPOT).forEach(o=>{o.o=o.p||[0,0];o.hid=false;});
-const gpHits=(id,x,y)=>{const o=GP_SPOT[id];return !o.hid&&x>=o.x+o.f[0]-1&&x<=o.x+o.f[2]+1&&y>o.y-o.h&&y<o.y+3;};
+gegg:{k:['egg'],x:196,y:312,f:[-12,-5,12,2],h:21,p:[-14,328]},
+
+gpost:{k:[],x:160,y:450,f:[-14,-6,27,3],h:33,ps:[[0,0],[-90,2],[0,50],[-90,50],[0,-60],[-100,-60]]},
+glh:{k:[],x:36,y:560,f:[-9,-5,9,2],h:39,ps:[[0,0],[170,0],[0,-200],[170,-200],[150,110]]},
+gwm:{k:[],x:204,y:500,f:[-10,-5,10,2],h:38,ps:[[0,0],[-170,0],[0,-190],[-160,150]]},
+gclk:{k:[],x:20,y:384,f:[-8,-5,8,2],h:38,ps:[[0,0],[0,-120],[100,0],[0,300]]},
+gcry:{k:[],x:214,y:560,f:[-13,-6,13,2],h:29,ps:[[0,0],[-176,0],[0,-250],[0,100]]},
+gpar:{k:[],x:212,y:368,f:[-14,-5,14,2],h:39,ps:[[0,0],[-6,-90],[-190,-20],[0,300]]}};
+Object.entries(GP_SPOT).forEach(([id,o])=>{o.id=id;o.ps=o.ps||[o.p||[0,0]];o.o=o.ps[0];o.on=()=>true;o.hid=!o.k.length;});
+const gpHits=(id,x,y)=>{const o=GP_SPOT[id];return !o.hid&&(o.hits?o.hits(x,y):x>=o.x+o.f[0]-1&&x<=o.x+o.f[2]+1&&y>o.y-o.h&&y<o.y+3);};
 const gpFix=()=>Object.fromEntries(Object.entries(GP_SPOT).map(([id,o])=>[id,{a:()=>[o.x,o.y],s:(x,y)=>{o.x=x;o.y=y;},f:o.f,on:()=>!o.hid,hit:(x,y)=>gpHits(id,x,y)}]));
-const gpBlocked=(x,y)=>Object.values(GP_SPOT).some(o=>!o.hid&&x>o.x+o.f[0]&&x<o.x+o.f[2]&&y>o.y+o.f[1]&&y<o.y+o.f[3]);
+const gpBlocked=(x,y)=>Object.values(GP_SPOT).some(o=>!o.hid&&(o.bl?o.bl(x,y):x>o.x+o.f[0]&&x<o.x+o.f[2]&&y>o.y+o.f[1]&&y<o.y+o.f[3]));
 
 const gpThings=()=>BIG_IDS.filter(id=>!BIG_FIX[id]&&hereOwns(id)).map(ownBox).concat(BIG_FIX.abed.on()?[ownBox('abed')]:[],...DECO_MOVE.map(id=>decoSpots(id).map(p=>[p[0],p[1],18,OWN_H[id]]))).filter(Boolean);
-const gpOver=(id,x,y)=>{const o=GP_SPOT[id],x0=x+o.f[0],x1=x+o.f[2];return flHere().p.some(q=>q.x>x0-3&&q.x<x1+3&&q.y>y-o.h&&q.y<y+4)||
-gpThings().some(([a,b,w,h])=>a+w/2>x0&&a-w/2<x1&&b>y-o.h&&b-h<y);};
+const gpOver=(id,x,y)=>{const o=GP_SPOT[id],x0=x+o.f[0],x1=x+o.f[2];return flHere().p.some(q=>q.x>x0-3&&q.x<x1+3&&q.y>y-o.h&&q.y<y+(o.k.length?4:16))||
+gpThings().concat(o.k.length?[]:Object.keys(BIG_FIX).filter(q=>q!==id&&q!=='abed'&&!rigOut(q)).map(q=>gkBox({k:'big',id:q}))).some(([a,b,w,h])=>a+w/2>x0&&a-w/2<x1&&b>y-o.h&&b-h<y);};
 let gpFor='',gpLook=0;
-function gpTick(){const who=visiting?String(visiting.id||''):'';if(who!==gpFor){gpFor=who;gpLook=0;Object.values(GP_SPOT).forEach(o=>{o.o=o.p||[0,0];o.hid=false;});}
+function gpTick(){const who=visiting?String(visiting.id||''):'';if(who!==gpFor){gpFor=who;gpLook=0;Object.values(GP_SPOT).forEach(o=>{o.o=o.ps[0];o.hid=!o.k.length;});}
 if(scene!=='garden'||bigDrag||decoDrag||vbDrag||performance.now()<gpLook)return;gpLook=performance.now()+3000;
-for(const id in GP_SPOT){const o=GP_SPOT[id];if((hereW().bg||{})[id]){o.hid=false;continue;}
-if(!o.hid&&bigFree(id,...o.o))continue;const p=bigNear(id,...(o.p||[0,0]));o.hid=!p;if(p)o.o=p;}}
-function gpItems(t){return Object.entries(GP_SPOT).filter(([,o])=>!o.hid).map(([id,o])=>({y:o.y,d:()=>{const {x,y,k}=o,w=o.f[2]+1;
+for(const id in GP_SPOT){const o=GP_SPOT[id];if(!o.on()){o.hid=true;continue;}if((hereW().bg||{})[id]){o.hid=false;continue;}
+if(!o.hid&&bigFree(id,...o.o))continue;let p=null;for(const q of o.ps)if(p=bigNear(id,...q))break;o.hid=!p;if(p)o.o=p;}}
+function gpItems(t){return Object.entries(GP_SPOT).filter(([,o])=>!o.hid&&o.k.length).map(([id,o])=>({y:o.y,d:()=>{const {x,y,k}=o,w=o.f[2]+1;
 X.globalAlpha=.25;ell(x,y+1,w,2,'#10241a');X.globalAlpha=1;
 if(id==='gegg'){const m=gpMove(t,...GP_MOVE.egg),dx=m<0?0:[0,-1,0,1,0,-1,0,1,0,0,0][Math.floor(m*10)];
 sqDraw('gp'+id,x,y,44,42,()=>{ctSpr('gpeggs',24,28,12,24,()=>GP_ART.eggs(0,0))(x+dx,y+2-(dx?1:0));const bare=['gsneon','gswinter'].includes(gsty().id);ctSpr('gpnest'+bare,34,18,17,13,()=>GP_ART.nest(0,0,bare))(x,y);});}
@@ -114,7 +121,7 @@ else if(id==='gpot'){const o=gpMove(t,...GP_MOVE.pot)>=0;sqDraw('gp'+id,x,y,44,4
 else{const pic=ctSpr('gp'+k[k.length-1],44,42,21,38,()=>GP_ART[k[k.length-1]](0,0));sqDraw('gp'+id,x,y,44,42,()=>pic(x,y));}
 if(id==='ghive')for(let i=0;i<2;i++){const a=t*1.3+i*3,bx=Math.round(x+Math.sin(a)*19),by=Math.round(y-24+Math.cos(a*1.4)*7);R(bx,by,3,2,'#ffd23f');R(bx+1,by,1,2,'#2a2430');R(bx,by-1,2,1,'#fffdf7');}
 k.forEach((q,i)=>gpDot(q,x+w-3-i*7,y-o.h));}}));}
-function gpTap(lx,ly){const id=moving?null:Object.keys(GP_SPOT).filter(q=>gpHits(q,lx,ly)).sort((a,b)=>GP_SPOT[b].y-GP_SPOT[a].y)[0];if(!id||peerAt(lx,ly))return false;
+function gpTap(lx,ly){const id=moving?null:Object.keys(GP_SPOT).filter(q=>GP_SPOT[q].k.length&&gpHits(q,lx,ly)).sort((a,b)=>GP_SPOT[b].y-GP_SPOT[a].y)[0];if(!id||peerAt(lx,ly))return false;
 const o=GP_SPOT[id],w=o.f[2]+7,[x,y]=[[0,9],[-w,3],[w,3],[0,-9]].map(([a,b])=>[o.x+a,o.y+b]).find(p=>!blocked(...p))||[o.x,o.y+9];
 av.run=false;sqHit('gp'+id,.6);buzz('tap');
 if(o.k.length>1){gpAsk(id);return true;}
@@ -187,7 +194,7 @@ const GP_WIN=['arcM','coM','quizM','c4M','eggM'].map(id=>document.getElementById
 const gpPlaying=()=>GP_WIN.some(m=>m.classList.contains('show'))&&!(arcM.classList.contains('show')&&arcK==='rain');
 
 
-window.__games=()=>({open:GP_WIN.filter(m=>m.classList.contains('show')).map(m=>m.id),list:gpM.classList.contains('show'),spots:Object.fromEntries(Object.entries(GP_SPOT).map(([id,o])=>[id,{x:o.x,y:o.y,hid:o.hid}]))});
+window.__games=()=>({open:GP_WIN.filter(m=>m.classList.contains('show')).map(m=>m.id),list:gpM.classList.contains('show'),spots:Object.fromEntries(Object.entries(GP_SPOT).filter(([,o])=>o.k.length).map(([id,o])=>[id,{x:o.x,y:o.y,hid:o.hid}]))});
 
 window.__gameMoves=()=>Array.from({length:60},(_,i)=>[GP_MOVE.egg,GP_MOVE.card,GP_MOVE.disc,GP_MOVE.cam,GP_MOVE.bow].map(m=>gpMove(i/10,...m)>=0));
 window.__gameAt=k=>{const s=Object.entries(GP_SPOT).find(([,o])=>o.k.includes(k));if(s)return window.__garden(s[1].x,s[1].y-12);
