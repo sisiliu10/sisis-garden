@@ -1,4 +1,4 @@
-/*de35aad7a2*/
+/*25fc1a9b3a*/
 
 
 
@@ -76,13 +76,25 @@ function bhBake(k){const b=bhHere(),i=BH_REC.findIndex(d=>d.k===k),d=BH_REC[i];i
 Object.entries(d.need).forEach(([q,n])=>vgTake(q,n));b.k=k;b.t=vgNow();vgSave();sqHit('bake',.8);
 try{Sfx.sizzle&&Sfx.sizzle(.6);}catch(e){}buzz('double');for(let j=0;j<5;j++)spawn({kind:'spark',x:BH.x-4+(Math.random()*16-8),y:BH.y-20,vy:-14,life:.5});return true;}
 
-function bhOpen(){const b=bhHere();if(!bhStage(b))return;const have=vgCrateB(),box=vgTrayBox('Bake',BH_REC.length);box.classList.add('bk');
-BH_REC.forEach((d,i)=>{const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(d.k));
-if(!bhKnows(b,i)){const e=document.createElement('div'),who=(FOLK.find(f=>f.k===d.by)||{n:''}).n;e.className='vegs locked';e.dataset.k=d.k;e.setAttribute('aria-label',d.n+', a recipe from '+who);e.append(win,pgEl('span','vgmeta',who));box.appendChild(e);return;}
-const ok=dishHave(d),e=document.createElement('button');e.type='button';e.className='vegs';e.dataset.k=d.k;e.disabled=!ok;
-const nd=document.createElement('span');nd.className='bkneed';Object.entries(d.need).forEach(([k,n])=>{const s=document.createElement('span');s.className=(have[k]||0)>=n?'':'miss';s.append(vegSticker(k,VEG_STK[k]?1:2),pgEl('span','vn','×'+n));nd.append(s);});
+
+function bhKeeper(d){const w=FOLK.find(f=>f.k===d.by),c=document.createElement('canvas');c.width=38;c.height=26;const x=c.getContext('2d');
+const [rows,pal]=VEG_STK[d.k],grey=h=>{const n=parseInt(h.slice(1),16),l=(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11;return l<130?'#9f9ca2':l<215?'#cfd6da':'#eef3f2';};
+rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=grey(pal[ch]);x.fillRect(i+14,y+1,1,1);}}));
+const a=document.createElement('canvas');a.width=20;a.height=36;const keep=X;try{X=a.getContext('2d');drawAvatar(X,10,34,w.look||CF_LOOK,{shadow:false,t:0});}finally{X=keep;}
+x.drawImage(a,1,0,18,21,0,5,18,21);
+c.style.width=c.width*2+'px';c.style.height=c.height*2+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+const bhHow=(d,n)=>d.by==='ida'?'Bake something for Ida':bhStage(bhHere())>1?'Bake for '+n+' at your door':'Build the house, then '+n+' visits';
+
+function bhOpen(){const b=bhHere();if(!bhStage(b))return;const have=vgCrateB(),box=vgTrayBox('Bake',BH_REC.length),mine=pgEl('div','bhmine',''),keep=pgEl('div','bhkeep','');box.classList.add('bhtray');
+const say=pgEl('p','bhsay','Recipes from neighbours');say.setAttribute('aria-live','polite');
+BH_REC.forEach((d,i)=>{const e=document.createElement('button'),win=document.createElement('span');e.type='button';e.dataset.k=d.k;win.className='vgwin';
+if(!bhKnows(b,i)){const n=(FOLK.find(f=>f.k===d.by)||{n:''}).n;e.className='vegs locked';e.setAttribute('aria-label',d.n+', a recipe from '+n);win.append(bhKeeper(d));e.append(win,pgEl('span','vgmeta',n));
+e.onclick=()=>{say.textContent=bhHow(d,n);keep.querySelectorAll('.on').forEach(q=>q.classList.remove('on'));e.classList.add('on');buzz('tap');try{Sfx.tick(.3);}catch(er){}};keep.appendChild(e);return;}
+const ok=dishHave(d),nd=document.createElement('span');e.className='vegs';e.disabled=!ok;win.append(vegSticker(d.k));
+nd.className='bkneed';Object.entries(d.need).forEach(([k,n])=>{const s=document.createElement('span'),h=Math.min(n,have[k]||0);s.className=h>=n?'':'miss';s.append(vegSticker(k,VEG_STK[k]?1:2),pgEl('span','vn',h+'/'+n));nd.append(s);});
 e.setAttribute('aria-label',d.n+', takes '+Object.entries(d.need).map(([k,n])=>n+' '+vegBy(k).n).join(' and ')+', bakes '+vgSeedTime(d.b)+(ok?'':', not enough yet'));e.title=d.n;
-e.append(win,pgEl('span','vgmeta',vgSeedTime(d.b)),nd);e.onclick=()=>{if(bhBake(d.k))vgClose();};box.appendChild(e);});
+e.append(win,pgEl('span','vgmeta',vgSeedTime(d.b)),nd);e.onclick=()=>{if(bhBake(d.k))vgClose();};mine.appendChild(e);});
+box.append(mine);if(keep.children.length)box.append(say,keep);
 vgTrayShow([BH.y-72,BH.y+12]);}
 
 
@@ -150,6 +162,6 @@ function bakeTick(){const who=visiting?String(visiting.id||''):'';if(who!==bhFor
 if(scene!=='garden'||!bhOn()||(hereW().bg||{}).bake||bigDrag||performance.now()<bhLook)return;bhLook=performance.now()+4000;
 const c=bhAuto||[0,0];if(!bigFree('bake',c[0],c[1]))bhAuto=bigNear('bake',0,0)||c;}
 
-window.__bake=()=>{const b=bhHere(),G=bhGuest();return {on:bhOn(),stage:bhStage(b),w:b.w,s:b.s,k:b.k,p:bhProgress(b),rec:BH_REC.filter((d,i)=>bhKnows(b,i)).map(d=>d.k),guest:G&&G.k,wish:bhStage(b)>1?bhWish().k:null,at:[BH.x,BH.y],open:vgTrayOn()&&vgM.querySelector('#vegL').classList.contains('bk')};};
+window.__bake=()=>{const b=bhHere(),G=bhGuest();return {on:bhOn(),stage:bhStage(b),w:b.w,s:b.s,k:b.k,p:bhProgress(b),rec:BH_REC.filter((d,i)=>bhKnows(b,i)).map(d=>d.k),guest:G&&G.k,wish:bhStage(b)>1?bhWish().k:null,at:[BH.x,BH.y],open:vgTrayOn()&&vgM.querySelector('#vegL').classList.contains('bhtray')};};
 window.__bakeSet=o=>{Object.assign(bhHere(),o);vgSave();return window.__bake();};
 window.__bakeSpot=()=>window.__garden(BH.x+8,BH.y-12);

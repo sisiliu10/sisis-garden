@@ -1590,7 +1590,7 @@ body.gardening :is(#barB,#barT,.hud,.chatbar,#chatWin,#prompt,#whBox,.frtip){dis
 #vegM .vegp:has(.vgstand){max-height:96vh;width:auto;max-width:none;padding:0;margin:0;border:0;border-image:none;background:none;clip-path:none;overflow:hidden auto;scrollbar-width:none;position:relative}
 .vegp:has(.vgstand)>.askt{position:absolute;left:0;right:0;top:calc(17*var(--vu));height:calc(18*var(--vu));margin:0;padding:0;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--ink);line-height:1;pointer-events:none}
 #vegM .vegp:has(.vgstand) .mx{position:absolute;top:calc(26*var(--vu) - 17px);right:calc(9*var(--vu));margin:0;z-index:5}
-.vegl.vgstand{display:block;position:relative;margin:0;padding:0;max-height:none;overflow:hidden}
+.vegl.vgstand{display:block;position:relative;width:var(--sw);height:var(--sh);margin:0;padding:0;max-height:none;overflow:hidden}
 .vegl.vgstand canvas{display:block;image-rendering:pixelated}
 .vegl.vgstand>canvas{position:absolute;left:0;top:0;pointer-events:none}
 .vgst{position:absolute;display:block;padding:0;margin:0;border:0;background:none;color:var(--ink);font:inherit}
@@ -2199,9 +2199,17 @@ body:has(#vegM.show .vgtray) :is(#barB,.chatbar,#chatWin,#prompt){visibility:hid
 #mailM .bqcv{display:block;margin:0 auto}
 .ltrstk.mbvase:disabled{opacity:.45;cursor:default}
 .vgtray.many{grid-template-columns:repeat(6,minmax(0,1fr))}
-.vegl.vgtray.bk{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vgtray .bkneed{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
-.vgtray .bkneed>span{display:flex;align-items:center;gap:1px}.vgtray .bkneed .miss{opacity:.45}
+.vegl.vgtray.bhtray{display:block}
+#vegM .panel.vegp:has(.vgtray.bhtray){width:min(430px,100%)}
+.bhmine,.bhkeep{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0}
+.bhmine .vegs{width:33.33%}.bhkeep .vegs{width:20%;cursor:pointer}
+.bhtray .bhmine button.vegs:disabled .vgwin{opacity:1}
+.bhtray .bhkeep .vgwin{height:52px}.bhtray .bhkeep .locked .vgwin{filter:none;opacity:1}
+.bhtray .bhkeep .on .vgmeta{color:var(--ink);text-decoration:underline 2px;text-underline-offset:3px}
+.bhsay{margin:12px 8px 8px;padding-top:12px;border-top:2px dotted #e3d8c3;text-align:center;font:600 15px/18px 'Pixelify Sans',sans-serif;color:#5a5560}
+.vgtray .bkneed{display:flex;align-items:center;justify-content:center;gap:0 4px;min-height:30px;font:700 14px/14px PxNum,'Pixelify Sans',sans-serif;color:var(--ink)}
+.vgtray .bkneed>span{display:flex;align-items:center;gap:1px}.vgtray .bkneed .miss{color:#c96f6f}
+@media (max-width:380px){.vgtray .bkneed{flex-wrap:wrap;max-width:64px}}   /* two ingredients under each other */
 .vgtray .vgfull{grid-column:1/-1;text-align:center;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
 @media (min-width:700px){#vegM .panel.vegp:has(.vgtray){width:min(640px,100%)}.vegl.vgtray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (min-width:1160px){#vegM .panel.vegp:has(.vgtray){width:calc(var(--tn,15)*74px + 20px)}.vegl.vgtray,.vegl.vgtray.many{grid-template-columns:repeat(var(--tn,15),minmax(0,1fr))}}
