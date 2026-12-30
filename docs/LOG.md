@@ -8,8 +8,20 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Bau noch mehr unerwartete gimmiks ein worüber man schmunzelt (wie das man von Lama angespuckt wird z.B. wenn man gegen ihn fährt)".
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
 - Annahmen: ohne Worte, Münzen oder Hinweis, jeder sieht nur seine eigenen, die meisten kommen nur manchmal (`GAG`). Nichts wird gespeichert.
+## 30 Dec 2026: moving a plant shows only Undo and Done
+- Sisi: "Es ist etwas verwirrend dass wenn man Pflanze verschiebt shovel & clothing line unten kommt".
+- Built (`10-gardener.js`, `arr.had`): came in by holding a plant = no paper with the stored things below; it comes once you put something away. From "+ Add" -> Gardener it is there as before, and "+ Add" itself still lists what is stored.
+
+## 30 Dec 2026: Die Ente im Pool ist größer und leichter anzutippen
+- Sisi: "Es ist nicht so einfach die Ente zu klicken im Pool". Sie war nur 10 x 5 Pixel klein. Jetzt schwimmt dort die kleine gelbe Ente, die auch auf dem selbst gegrabenen Teich schwimmt, doppelt so hoch, in jedem Gartenstil dieselbe, auch auf dem Eis.
+- Der Finger darf rund herum etwas daneben treffen (gut 24 x 22 Pixel statt 20 x 15). Der übrige Pool bleibt zum Reinspringen.
 
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
+
+## 30 Dec 2026: Der Kleiderschrank ist ein echter Schrank
+- Sisi zum alten Fenster: "Nicht schön"; zum Bild vom neuen: "Ja, so bauen". Der offene Schrank füllt den Bildschirm, du stehst groß davor, an den Türen hängt, was du trägst, unten liegen nur Kleider und Farben. Alle Kleidungsstücke sind neu gezeichnet (`08-wardrobe.js`).
+- Behoben: Mit Kleid oder Badeanzug sah man ein neu gewähltes Oberteil nicht. Jetzt zieht es das Kleid aus.
+- Annahmen: keine Namen unter den Kleidern, kein "Ready" (das × schließt), Hüte aus dem Shop liegen bei den Hüten.
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
 - Sisi: "Der Igel sollte abgelegt werden können der hinter meinem her läuft". Es ist der Igel aus Level 5; der Hase aus Level 9 lief genauso immer mit. Antippen oder festhalten und ziehen setzt sie ab, noch einmal antippen und sie kommen wieder mit.
