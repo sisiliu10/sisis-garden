@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026, night: café shifts nicer and more fun (Sisi: "visuell nicer und more fun")
+- Look: brighter evening while a shift runs, the four things big in a shelf in the counter (no white cards over the stools), a garland of twelve lanterns instead of "2/12", a clock on the wall instead of the bar.
+- Fun: six forest animals as guests, you run, five in a row = sugar rush with double counting, guests with two wishes, Herr Krümel steals from the cake (tap him), three hearts at 12/24/36, a crown for your best round.
+- From the balcony you climb down mushroom by mushroom (Sisi: "bitte Treppen runtersteigen"), Ida too, on her break; from the swing you jump.
+- Fixed: the table's cap cut through whoever sat at it (Sisi: "Visual mistake"); stools a little further out, no moss on them.
+- Assumption: coins stay as they were (15 at 12 guests, three times a day).
+
 ## 30 Dec 2026: Sun & Rain allein mit nur einer Figur
 - Sisi: "Wenn man hier alleine spielt sollte man nur eine Figur weiterbewegen müssen". Allein steuerst du Sunny, Drip läuft von selbst in deinen Schritten hinterher und kann nicht hineinfallen. Der Knopf zum Wechseln ist weg.
 - Sunny sammelt auch die blauen Tropfen, Platten und Hebel bleiben an, Aufzüge fahren hin und her, eine der beiden Türen reicht. Auf Drips Kopf springen geht weiter: in der Luft wartet Drip.

@@ -2171,7 +2171,14 @@ def shift(pw, chk, device):
         chk("a guest gets what they wish for from the counter", serve_one(a), str(Q()))
         st = a.evaluate("()=>window.__shiftStand()")
         chk("behind the counter no cake hides you, at any of the four tiles", st["at"] == sorted(st["at"]) and all(abs(x - k) >= 15 for x in st["at"] for k in st["cakes"]), str(st))
-        n = Q()["count"]; g = next((g for g in Q()["guests"] if g["st"] == "wait"), None)
+        wait_text_fn(a, lambda: any(g["st"] == "wait" for g in Q()["guests"]), 6000)
+        i = a.evaluate("()=>{window.__shiftSet({tray:[0,1],left:60,row:4,rush:0});return window.__shiftWant({w:0,w2:1,t0:performance.now()/1000})}"); n = Q()["count"]
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*at({"id": i}))
+        chk("a guest with two wishes gets both at once, the fifth in a row starts the sugar rush", wait_text_fn(a, lambda: Q()["count"] == n + 3 and Q()["rush"] > 0, 6000), str(Q()))
+        a.evaluate("()=>window.__shiftSet({left:50})"); a.wait_for_timeout(900); n = Q()["count"]
+        chk("Herr Krümel is on the counter", Q()["mouse"], str(Q()))
+        (a.touchscreen.tap if c.mobile else a.mouse.click)(*at("mouse"))
+        chk("a tap catches him", wait_text_fn(a, lambda: Q()["count"] >= n + 2 and not Q()["mouse"], 3000), str(Q()))
         b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(3000)
         if seen(b.locator("#nm")): b.fill("#nm", "André"); b.click('#wBody button[aria-label="Boy"]'); b.click("#done"); b.wait_for_timeout(700)
         b.evaluate("()=>{window.__townAt(9.5);window.__scene('cafe')}"); b.wait_for_timeout(1800)
@@ -2185,6 +2192,9 @@ def shift(pw, chk, device):
         chk("the goal pays 15 coins", wait_text_fn(a, lambda: (Q()["end"] or {}).get("pay") == 15 and a.evaluate("()=>window.__cafe().coins") == coins + 15, 5000), str(Q()))
         chk("the shift is over, you stand in the clearing", not Q()["me"] and a.evaluate("()=>window.__cafe().y") >= 168, str(a.evaluate("()=>window.__cafe()")))
         chk("the friend's shift ends with it", wait_text_fn(b, lambda: not Q(b)["me"], 6000), str(Q(b)))
+        a.evaluate("()=>window.__cafeSit(12)"); a.wait_for_timeout(1200)
+        ys = a.evaluate("()=>new Promise(r=>{const L=[],t=setInterval(()=>L.push(Math.round(window.__cafe().y)),40);window.__cafeStand();window.__cafeWalk(116,240);setTimeout(()=>{clearInterval(t);r(L)},1800)})")
+        chk("from the balcony you come down over the mushroom steps", sum(1 for s in (84, 100, 116, 132) if any(abs(y - s) <= 4 for y in ys)) >= 3 and ys[-1] >= 168, str(ys))
         a.evaluate("()=>window.__cafeSpot('exit')"); a.wait_for_timeout(500); c.point(*at("board")); wait_text_fn(a, lambda: Q()["me"], 8000)
         c.point(*at("board")); chk("a second tap on the board ends it early", wait_text_fn(a, lambda: not Q()["me"], 4000), str(Q()))
     finally:
