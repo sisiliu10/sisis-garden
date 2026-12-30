@@ -1,4 +1,4 @@
-/*f2eeae2232*/
+/*4b8c82aae7*/
 
 
 
@@ -61,7 +61,7 @@ if(withGun)drawGun(x-4,y-6,1);
 }
 function onGunCrate(lx,ly){if(!hereOwns('gun'))return false;const [x,y]=GUN_AT;return Math.abs(lx-x)<10&&ly>y-15&&ly<y+3;}
 function goGun(){if(toyBusy())return;if(riding)dismount();if(fireSeat!==null)fireOff();
-const [x,y]=GUN_AT;pendGun=true;av.run=false;gGo(x+(av.x<x&&x>20?-11:11),y+2);}
+const [x,y]=GUN_AT;pendGun=true;gGo(x+(av.x<x&&x>20?-11:11),y+2);}
 function gunPick(){pendGun=false;av.target=null;gun={e:0};gunKey=gardenKey();lastPres='';try{Sfx.click();}catch(e){}
 for(let i=0;i<6;i++){const [mx,my]=gunMuzzle(av.x,av.y,av.dir||1);addBubble(mx,my,av.dir||1,true);}}
 function gunPut(){if(!gun)return;gun=null;pendGun=false;lastPres='';try{Sfx.click();}catch(e){}}
@@ -79,7 +79,7 @@ function benchTap(lx,ly){const h=arrDecoAt(lx,ly);if(!h||h.id!=='bench')return f
 if(ly<y-14||peerAt(lx,ly)&&(ly<y-9||benchSitters(s).length>1))return false;
 if(toyBusy())return true;if(riding)dismount();if(gun)gunPut();
 if(benchSitters(s).length>1){try{Sfx.err();}catch(e){}return true;}
-pendFire=s;av.run=false;gGo(decoSpots('bench')[h.i][0],y+5);return true;}
+pendFire=s;gGo(decoSpots('bench')[h.i][0],y+5);return true;}
 const FLAMES=[
 ['....r......','....r...r..','...ro...r..','...roo.ro..','..rooo.ro..','..royoorr..','.rroyyoor..','.royyyyoor.','.royywyyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.'],
 ['......r....','.....rr....','..r..ro....','..r.roo..r.','..rrooo..r.','..roooyorr.','.rooyyyoor.','.royyyyyor.','royywwyyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.'],
@@ -119,7 +119,7 @@ if(fireSeat!==null){fireEat();return;}
 if(toyBusy())return;if(riding)dismount();if(gun)gunPut();
 const taken=fireSeatsTaken();let s=[0,1].filter(i=>!taken.has(i));if(!s.length){try{Sfx.err();}catch(e){}return;}
 if(s.length>1&&av.x<FIRE.x)s=[1];
-const [x,y]=FIRE_SEATS[s[0]];pendFire=s[0];av.run=false;av.target={x,y:y+5};
+const [x,y]=FIRE_SEATS[s[0]];pendFire=s[0];av.target={x,y:y+5};
 }
 function fireOn(seat){pendFire=null;fireSeat=seat;mallow={t:0};av.target=null;av.moving=false;av.back=false;const [x,y]=seatXY(seat,myPeer());av.x=x;av.y=y;lastPres='';try{Sfx.sit(.6);}catch(e){}}
 function fireOff(walkTo){if(fireSeat===null)return;const [x,y]=seatXY(fireSeat,myPeer());fireSeat=null;av.x=x;av.y=y+5;lastPres='';

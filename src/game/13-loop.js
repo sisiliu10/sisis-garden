@@ -92,11 +92,11 @@ function update(dt,t){
     updateCat(dt);return updateRest(dt,t);}
   if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}   /* down the café's mushroom steps */
   leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
-  {const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}   // no nearer for a while: something is in the way, stop shuffling in front of it
+  {const q=av.target;if(q&&(!drive||drive.tr)&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:drive?1.2:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();}   /* a hair short of it (a thing stands close by): that counts as there */ }}   // no nearer for a while: something is in the way, stop shuffling in front of it
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
   if(av.water>0){dx=dy=0;}
-  else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}}/* at the end of the way: stand still (waypoints keep the pace) */else{dx=tx/dd;dy=ty/dd;}}
+  else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<(av.target.via?Math.max(1.2,Math.hypot(av.vx||0,av.vy||0)*dt):1.2)){const cb=av.target.onArrive;if(av.target.via){av.x=av.target.x;av.y=av.target.y;}else av.run=false;av.target=null;if(cb)cb();if(!av.target){av.vx=av.vy=0;}}/* at the end of the way: stand still (waypoints keep the pace) */else{dx=tx/dd;dy=ty/dd;}}
   const len=Math.hypot(dx,dy); av.moving=false;
   // standing still: face the viewer (the back view is only for walking away, watering or throwing upwards)
   if(len===0&&av.water<=0&&performance.now()>(av.backHold||0)&&!slide)av.back=false;
@@ -110,7 +110,7 @@ function update(dt,t){
   if(len>0&&!av.target&&leapPush(dt,dx/len,dy/len)){updateCat(dt);return updateRest(dt,t);}
   const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
   let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
-    if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
+    if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);if(!av.target.via)want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}   /* a bend on the way (via) is passed at full pace */
   if(!held&&av.target&&len>0){   // walking to a tapped spot: the path is planned for sharp turns, so only the speed ramps,
     const cur=Math.hypot(av.vx,av.vy),ns=want>cur?Math.min(want,cur+acc*dt):Math.max(want,cur-fric*dt);av.vx=ux*ns;av.vy=uy*ns;}   // the heading follows the path
   else{const wx=ux*want,wy=uy*want,ddx=wx-av.vx,ddy=wy-av.vy,dl=Math.hypot(ddx,ddy),against=len>0&&(av.vx*ux+av.vy*uy)<0;

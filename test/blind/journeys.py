@@ -5275,7 +5275,16 @@ def forest_steer(pw, chk, device):
         for k in range(1, 7): move(x, y + k * 25); pg.wait_for_timeout(16)
         up(); pg.wait_for_timeout(900); g = F()
         chk("a quick swipe looks around, like in the garden: you stay where you are", g["view"]["ry"] > v0 + 40 and abs(g["x"] - 150) + abs(g["y"] - 610) < 2, f"{v0} -> {g['view']['ry']}, {g['x']},{g['y']}")
+        put(150, 610); x, y = at(150, 640); down(x, y)   # Sisi, 30 Dec 2026: "bewegt sich manchmal von alleine ein Stück weiter"
+        for k in range(1, 9): move(x - k * 12, y + k * 4); pg.wait_for_timeout(16)
+        pg.wait_for_timeout(500); up(); pg.wait_for_timeout(700); g = F()
+        chk("a swipe to the side never moves you, also when the finger stays down after it", abs(g["x"] - 150) + abs(g["y"] - 610) < 2, f"{g['x']},{g['y']}")
         chk("the forest is as narrow as the garden: no view to the sides", abs(g["view"]["rx"] * 2 - (g["view"]["w"] - 240)) < 2, str(g["view"]))
+        put(110, 540); L = lambda: pg.evaluate("()=>window.__leap()"); n = L()["n"]; c.point(*at(170, 440)); far = 0   # Sisi, 30 Dec 2026: no running back to the bridge first
+        for _ in range(40):
+            pg.wait_for_timeout(80); far = max(far, F()["x"])
+            if not L()["go"] and not L()["on"]: break
+        chk("tap the other bank: straight there, one leap over the stream", L()["n"] == n + 1 and far < 180 and F()["side"] == 1, str((L(), far)))
         put(190, 590); c.point(*at(214, 552))
         chk("tap the sign with the fire: you go to the camp", wait_text_fn(pg, lambda: F()["y"] < 225, 9000), str((F()["x"], F()["y"])))
         put(118, 640); an = [q for q in F()["animals"]][0]; put(an["x"] - 60, an["y"]); sp = F()["spears"]; an = min(F()["animals"], key=lambda q: abs(q["x"] - an["x"]) + abs(q["y"] - an["y"]))
@@ -5976,7 +5985,7 @@ def jump_everywhere(pw, chk, device):
         pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*close)
         chk(f"{name}: a tap close by walks", n == 0 and near(l, *close), str((l, n)))
         pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*far)
-        chk(f"{name}: a tap far away jumps", n >= 1 and near(l, *far), str((l, n)))
+        chk(f"{name}: a tap far away runs there, no jump", n == 0 and near(l, *far), str((l, n)))
         pg.evaluate(put, a); pg.wait_for_timeout(700); l, n = go(*close, twice=True)
         chk(f"{name}: a double tap close by jumps", n == 1 and near(l, *close), str((l, n)))
         if not c.mobile:
@@ -5985,7 +5994,7 @@ def jump_everywhere(pw, chk, device):
             chk(f"{name}: space jumps on the spot", l["n"] - n == 1 and near(l, *a) and (pk > 8 or name == "garden"), str((l, n, pk)))
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins();window.__forestCalm(true)}")
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins&&window.__noGroundCoins();window.__forestCalm(true);window.__townAt(1)}")
         av = "p=>window.__avAt(...p)"
         place("garden", av, [120, 385], [163, 292], [146, 385])
         for name, scene, a, far, close in (("cottage", "house", None, None, None), ("cafe", "cafe", [116, 250], [20, 262], [130, 262]), ("forest", "forest", [130, 384], [150, 300], [150, 396])):

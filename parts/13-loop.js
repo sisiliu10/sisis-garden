@@ -1,4 +1,4 @@
-/*3fd987982d*/
+/*b48923109e*/
 
 const wetCache=new WeakMap();
 function wetLook(look){if(!look)return look;let w=wetCache.get(look);if(!w){const d=c=>/^#[0-9a-f]{6}$/i.test(c||'')?mix(c,'#221a42',.3):c;
@@ -92,11 +92,11 @@ if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,und
 updateCat(dt);return updateRest(dt,t);}
 if(cfDownTick()){updateCat(dt);return updateRest(dt,t);}
 leapCheck();jumpCheck();if(av.hop){updateCat(dt);return updateRest(dt,t);}
-{const q=av.target;if(q&&!drive&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>.8)av.target=null;}}
+{const q=av.target;if(q&&(!drive||drive.tr)&&scene==='garden'){const d=Math.hypot(q.x-av.x,q.y-av.y);if(!(d>q.bd-1)){q.bd=d;q.bt=0;}else if((q.bt+=dt)>(d<4?.1:drive?1.2:.8)){av.target=null;if(d<4&&q.onArrive)q.onArrive();} }}
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
 if(av.water>0){dx=dy=0;}
-else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}} else{dx=tx/dd;dy=ty/dd;}}
+else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<(av.target.via?Math.max(1.2,Math.hypot(av.vx||0,av.vy||0)*dt):1.2)){const cb=av.target.onArrive;if(av.target.via){av.x=av.target.x;av.y=av.target.y;}else av.run=false;av.target=null;if(cb)cb();if(!av.target){av.vx=av.vy=0;}} else{dx=tx/dd;dy=ty/dd;}}
 const len=Math.hypot(dx,dy); av.moving=false;
 
 if(len===0&&av.water<=0&&performance.now()>(av.backHold||0)&&!slide)av.back=false;
@@ -110,7 +110,7 @@ const top=(av.swim?38:drive?88:riding?(av.run?185:112):(av.run?150:70)*potSpd(av
 if(len>0&&!av.target&&leapPush(dt,dx/len,dy/len)){updateCat(dt);return updateRest(dt,t);}
 const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
 let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
-if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
+if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);if(!av.target.via)want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
 if(!held&&av.target&&len>0){
 const cur=Math.hypot(av.vx,av.vy),ns=want>cur?Math.min(want,cur+acc*dt):Math.max(want,cur-fric*dt);av.vx=ux*ns;av.vy=uy*ns;}
 else{const wx=ux*want,wy=uy*want,ddx=wx-av.vx,ddy=wy-av.vy,dl=Math.hypot(ddx,ddy),against=len>0&&(av.vx*ux+av.vy*uy)<0;

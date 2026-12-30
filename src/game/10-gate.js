@@ -106,10 +106,10 @@ function gvItems(t){const L=[];if(scene!=='garden')return L;
   return L;}
 function gvTap(lx,ly){if(moving||scene!=='garden'||peerAt(lx,ly))return false;
   const kp=GV.findIndex(G=>{const o=GP_SPOT['g'+G.keep];return o.on()&&gpHits('g'+G.keep,lx,ly);});
-  if(kp>=0){const o=GP_SPOT['g'+GV[kp].keep];av.run=false;sqHit('gp'+o.id,.6);buzz('tap');gGo(...gvSide(o.x,o.y,o.f[2]+6),()=>{av.back=av.y>o.y;gvBook(kp);});return true;}
+  if(kp>=0){const o=GP_SPOT['g'+GV[kp].keep];sqHit('gp'+o.id,.6);buzz('tap');gGo(...gvSide(o.x,o.y,o.f[2]+6),()=>{av.back=av.y>o.y;gvBook(kp);});return true;}
   if(!gvOpen())return false;const [x0,y,path]=gvAt(),[x]=gvXY(),an=gvHere()&&Math.abs(lx-x)<17&&ly>y-66&&ly<y+4;
   if(!an&&(path||!gpHits('gpost',lx,ly)))return false;
-  av.run=false;buzz('tap');if(an){gvW.hold=performance.now()+6000;sqHit('gvis',.7);gGo(...gvSide(x,y,17),()=>{av.back=false;av.dir=av.x<x?1:-1;gvHello();});}
+  buzz('tap');if(an){gvW.hold=performance.now()+6000;sqHit('gvis',.7);gGo(...gvSide(x,y,17),()=>{av.back=false;av.dir=av.x<x?1:-1;gvHello();});}
   else gGo(...gvSide(x0+GV_POST,y,11),()=>{av.back=av.y>y;gvBook();});return true;}
 const gvSide=(x,y,w)=>[[-w,1],[0,9],[w,1],[0,-9]].map(([a,b])=>[x+a,y+b]).find(p=>!blocked(...p))||[x,y+9];
 

@@ -1,4 +1,4 @@
-/*6fc3601b14*/
+/*18136961b4*/
 let myAct=null,actN=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 
@@ -301,7 +301,7 @@ if(duck)rdPut(rdDuckCv(false),x-dir*10,y-sy-5-bob,dir);
 let passOf=null,pendPass=null;
 function passengerOf(id){return id===myPeer()?livePeers().find(p=>p.pl===id&&p.scene==='garden'):passOf===id?{me:true,look:meLook()}:livePeers().find(p=>p.pl===id&&p.scene==='garden');}
 function canPillion(p){return !!p&&p.ride&&!p.swim&&p.scene==='garden'&&!riding&&!passOf&&mySeat===null&&!passengerOf(p.id);}
-function goPillion(id){const p=peerById(id);if(!canPillion(p)||av.swim||av.jump||knock)return;pendPass=id;av.run=false;av.target={x:p.x,y:p.y+3};}
+function goPillion(id){const p=peerById(id);if(!canPillion(p)||av.swim||av.jump||knock)return;pendPass=id;av.target={x:p.x,y:p.y+3};}
 function hopOn(id){pendPass=null;passOf=id;av.target=null;Sfx.sit();lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function hopOff(){if(!passOf)return;const d=peerById(passOf),dir=(d&&ghosts[d.id]&&ghosts[d.id].dir)||1;passOf=null;
 const nx=av.x-dir*13;if(scene==='garden'&&!blocked(nx,av.y+3)&&!isWater(nx,av.y+3)){av.x=nx;av.y+=3;}lastPres='';}
@@ -372,7 +372,7 @@ let slide=null,pendSlide=false;
 const slBase=()=>daPlay()?[SL.x-6,SL.y+2]:[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}
 function onSlide(lx,ly){return lx>SL.x-30&&lx<SL.x+36&&ly>SL.y-48&&ly<SL.y+9;}
-function goSlide(){if(av.swim||av.jump||knock||slide)return;if(riding)dismount();pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
+function goSlide(){if(av.swim||av.jump||knock||slide)return;if(riding)dismount();pendSlide=true;const [bx,by]=slBase();av.target={x:bx,y:by};}
 function updateSlide(dt){
 const S=slide;
 if(daPlay()){S.ph='slide';S.t=Math.min(1,S.t+dt/4);const a=Math.sin(S.t*4*Math.PI)*.52;av.x=SL.x-6+31*Math.sin(a);av.y=SL.y-36+31*Math.cos(a);av.back=av.moving=false;if(S.t>=1){slide=null;av.y=SL.y+6;}return;}
@@ -425,7 +425,7 @@ return r;}
 function goSeesaw(lx){
 if(av.swim||av.jump||knock||slide||passOf)return;if(riding)dismount();
 const r=wsRiders();let i=lx<WS.x?0:1;if(r[i])i=1-i;if(r[i]){const [gx,gy]=wsStand(lx<WS.x?0:1);av.target={x:gx,y:gy+4};return;}
-pendWs=i;av.run=false;const [gx,gy]=wsStand(i);gGo(gx,gy);}
+pendWs=i;const [gx,gy]=wsStand(i);gGo(gx,gy);}
 function wsSit(i){pendWs=null;wsSeat=i;av.target=null;av.moving=false;av.swim=false;wsN=0;lastPres='';Sfx.sit(.6);
 const r=wsRiders();if(!r[1-i])wsDown=i;}
 function wsStandUp(walkTo){if(wsSeat===null)return;const [gx,gy]=wsStand(wsSeat);wsSeat=null;av.x=gx;av.y=gy;av.dir=gx<WS.x?-1:1;lastPres='';
@@ -502,7 +502,7 @@ drawAvatar(g,sx,sy+1,look,{sit:true,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs
 let tramp=null,pendTramp=false;
 function onTramp(lx,ly){if(!hereOwns('tramp'))return false;const [x,y]=DECO_AT.tramp;return Math.abs(lx-x)<18&&ly>y-28-(tramp?av.kh:0)&&ly<y+4;}
 function goTramp(){if(tramp){trampFlip();return;}if(av.swim||av.jump||knock||fling||slide||passOf||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
-const [x,y]=DECO_AT.tramp;pendTramp=true;av.run=false;av.target={x,y:y+7};}
+const [x,y]=DECO_AT.tramp;pendTramp=true;av.target={x,y:y+7};}
 function trampOn(){pendTramp=false;av.target=null;tramp={t:0,n:0,big:0,d:.5,h:6};av.moving=false;av.back=false;lastPres='';try{Sfx.hop(.35);}catch(e){}}
 function trampOff(walkTo){if(!tramp)return;const [x,y]=DECO_AT.tramp;tramp=null;av.kh=0;av.x=x;av.y=y+8;lastPres='';
 for(let i=0;i<4;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-4,life:.35});

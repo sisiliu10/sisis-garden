@@ -123,7 +123,7 @@ function gpItems(t){return Object.entries(GP_SPOT).filter(([,o])=>!o.hid&&o.k.le
   k.forEach((q,i)=>gpDot(q,x+w-3-i*7,y-o.h));}}));}
 function gpTap(lx,ly){const id=moving?null:Object.keys(GP_SPOT).filter(q=>GP_SPOT[q].k.length&&gpHits(q,lx,ly)).sort((a,b)=>GP_SPOT[b].y-GP_SPOT[a].y)[0];if(!id||peerAt(lx,ly))return false;
   const o=GP_SPOT[id],w=o.f[2]+7,[x,y]=[[0,9],[-w,3],[w,3],[0,-9]].map(([a,b])=>[o.x+a,o.y+b]).find(p=>!blocked(...p))||[o.x,o.y+9];
-  av.run=false;sqHit('gp'+id,.6);buzz('tap');
+  sqHit('gp'+id,.6);buzz('tap');
   if(o.k.length>1){gpAsk(id);return true;}
   gGo(x,y,()=>{av.back=y>o.y;gpOpen(o.k[0]);});return true;}
 /* two games in one thing: a small paper asks which */

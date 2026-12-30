@@ -1,4 +1,4 @@
-/*4c44aae5c5*/
+/*0ea37c444c*/
 
 
 
@@ -175,14 +175,27 @@ const own=one||(wdBanner()||!promptEl.hidden?null:items.find(npc));return items.
 function wdSayAt(t){sayFish(t,1800);}
 
 
+
+
+function wdOver(tx,ty,cb,walk){
+if(walk===true||riding||wdSw||av.hop||wdSideOf(av.x,av.y)===wdSideOf(tx,ty)||forestBlocked(tx,ty))return false;
+if([[av.x,av.y],[tx,ty]].some(([x,y])=>Math.abs(x-WD_BR.x)<WD_BR.hw+6&&Math.abs(y-WD_BR.y)<WD_BR.l+14))return false;
+const L=Math.hypot(tx-av.x,ty-av.y),free=(x,y)=>!forestBlocked(x,y)&&!forestBlocked(x-2,y)&&!forestBlocked(x+2,y),at=r=>[av.x+(tx-av.x)*r/L,av.y+(ty-av.y)*r/L];
+let m=0;while(m<L&&wdStreamD(...at(m))>0)m+=2;if(m>=L)return false;
+const [mx,my]=at(m),bank=s=>{let b=null,bd=48;for(let y=-46;y<=46;y+=3)for(let x=-46;x<=46;x+=3){const d=Math.hypot(x,y);if(d<bd&&wdSideOf(mx+x,my+y)===s&&!wdWater(mx+x,my+y)&&free(mx+x,my+y)){bd=d;b=[mx+x,my+y];}}return b;};
+const s0=wdSideOf(av.x,av.y),a=bank(s0),b=bank(1-s0);if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])>75)return false;
+const r=walk==='run'||!walk&&(av.run||L>JUMP_FAR),on=()=>{av.run=r;wdGo(tx,ty,cb,walk);},go=()=>{av.run=r;leapTo(b[0],b[1],on);};
+if(Math.hypot(av.x-a[0],av.y-a[1])<5)go();else{av.run=r;wdGo(a[0],a[1],go,walk);}
+if(!walk)wdMark={x:tx,y:ty};return true;}
 function wdGo(tx,ty,cb,walk){
+if(wdOver(tx,ty,cb,walk))return;
 const C=4,nx=Math.ceil(WD_W/C)+1,ny=Math.ceil((WD_H+4)/C)+1,blk=forestBlocked,run0=av.run;
 const ci=(x,y)=>[clamp(Math.round(x/C),0,nx-1),clamp(Math.round(y/C),0,ny-1)],P=(i,j)=>[i*C,j*C];
 const ok=(x,y)=>!blk(x,y)&&!blk(x-2,y)&&!blk(x+2,y)&&!blk(x,y-2)&&!blk(x,y+2);
 const clear=(ax,ay,bx,by,f)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!f(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
 
-const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=walk==='run'||!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>150);wdMark=walk?null:{x:lx,y:ly};
-const step=k=>{const [x,y]=pts[k];av.run=rn;av.target={x,y,wk:!!walk,onArrive:k===pts.length-1?cb:()=>step(k+1)};};step(0);};
+const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=walk==='run'||!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>JUMP_FAR);wdMark=walk?null:{x:lx,y:ly};
+const step=k=>{const [x,y]=pts[k];av.run=rn;av.target={x,y,wk:!!walk,via:k<pts.length-1,onArrive:k===pts.length-1?cb:()=>step(k+1)};};step(0);};
 if(clear(av.x,av.y,tx,ty,(x,y)=>!blk(x,y))){go([[tx,ty]]);return;}
 const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false,end=ti+tj*nx,best=1e9;
 for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx,far=Math.hypot(i-ti,j-tj);if(far<best){best=far;end=c;}
@@ -206,10 +219,11 @@ return [bx,by];}
 
 let wdBrowse=false,wdAvY=0;
 let wdMark=null,wdSteerOn=false,wdSteerT=0;
-const wdSteerTap=p=>performance.now()-p.t0<350&&!p.mv;
+const WD_REST=350,WD_TAP=500;
+const wdSteerTap=p=>performance.now()-p.t0<WD_TAP&&!p.mv;
 function wdSteerStop(){if(!wdSteerOn)return;wdSteerOn=false;av.target=null;av.run=false;}
 function wdSteerTick(dt){const p=travelTouch&&travelTouch.steer?travelTouch:null;
-if(!p||wdSw||!p.mv&&performance.now()-p.t0<260){if(!p||wdSw)wdSteerStop();return;}
+if(!p||wdSw||performance.now()-p.t0<WD_REST){if(!p||wdSw)wdSteerStop();return;}
 const x=p.cx/S-RX,y=p.cy/S-RY,d=Math.hypot(x-av.x,y-av.y);
 if(!wdSteerOn){wdSteerOn=true;wdSteerT=0;wdMark=null;}
 if(d<9){av.target=null;av.run=false;return;}

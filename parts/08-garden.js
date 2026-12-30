@@ -1,4 +1,4 @@
-/*4b075ee48e*/
+/*f9db90204a*/
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
 function streakDays(){
@@ -254,7 +254,8 @@ if(fireSeat<2&&onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){f
 if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
 if(onSeesaw(lx0,ly0)){wsPush();return;}if(!pp0){wsStandUp({x:lx0,y:ly0});return;}}
 if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
-{const now=performance.now(),dbl=!e.buffered&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=av.dbl=dbl;}
+{const now=performance.now(),dbl=!e.buffered&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.dbl=dbl;
+const at=scene==='garden'?[e.clientX/S-VX,e.clientY/S+camR-OY]:scene==='house'?[e.clientX/S-RX,e.clientY/S-RY]:null;av.run=dbl||!riding&&!!at&&Math.hypot(at[0]-av.x,at[1]-av.y)>JUMP_FAR;}
 if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();
 if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
 if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
@@ -288,10 +289,10 @@ if(gpTap(lx,ly))return;
 if(bucketAt(lx,ly)){goBucket();return;}
 if(grillAt(lx,ly)){goGrill();return;}
 if(onPondTap(lx,ly)){goFish();return;}
-if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
+if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
 if(!moving&&abedTap(lx,ly))return;
-if(!moving&&catStandAt(lx,ly)){av.run=false;av.target={x:CAT_STAND.x+14,y:CAT_STAND.y+2,onArrive:()=>{av.dir=-1;openShop();}};try{Sfx.click();}catch(e){}return;}
-if(!moving&&mailboxAt(lx,ly)&&(!visiting||giftFriend())){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}
+if(!moving&&catStandAt(lx,ly)){av.target={x:CAT_STAND.x+14,y:CAT_STAND.y+2,onArrive:()=>{av.dir=-1;openShop();}};try{Sfx.click();}catch(e){}return;}
+if(!moving&&mailboxAt(lx,ly)&&(!visiting||giftFriend())){av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}
 if(porchTap(lx,ly))return;
 if(gsty().house==='conservatory'&&Math.abs(lx-HX)<59&&ly>HB-78&&ly<HB+2){
 if(Math.hypot(lx-HX,ly-HB+49)<17)daSecret();else goToDoor();return;}
@@ -306,9 +307,9 @@ if(!moving&&onSeesaw(lx,ly)){goSeesaw(lx);return;}
 if(!moving&&onTramp(lx,ly)){goTramp();return;}
 if(!moving&&onCar(lx,ly)){goCar();return;}
 if(!moving&&onFire(lx,ly)){goFire();return;}
-if(!moving&&onGunCrate(lx,ly)){goGun();return;}
 if(gun&&!moving&&Math.abs(lx-av.x)<8&&ly>av.y-26&&ly<av.y+3){gunBurst();return;}
-if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}
+if(!moving&&onGunCrate(lx,ly)){goGun();return;}
+if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}
 if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
 if(hit){av.target=besideTarget(hit);return;}
 if(!gsty().camp&&Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){gGo(FOUNT.x,FOUNT.y+(drive?22:16));return;}
@@ -322,10 +323,10 @@ gGo(120,ty>=416?424:394);return;
 }
 }
 
-if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
+if(av.dbl&&!riding&&!av.swim&&!passOf&&!av.hop){
 if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
 if(!blocked(tx,ty)){jumpTo(tx,ty);return;}}
-if((ly>600||av.y>600)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
+if(!riding&&!blocked(tx,ty)&&!(tx>POOL.x0&&tx<POOL.x1&&ty>POOL.y0&&ty<POOL.y1)){gGo(tx,ty);return;}
 av.target={x:tx,y:ty};}
 }
 

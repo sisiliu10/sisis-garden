@@ -1,4 +1,4 @@
-/*935a49d18a*/
+/*d133e60221*/
 
 
 
@@ -103,7 +103,7 @@ function atSpot(){return Math.hypot(av.x-FSPOT.x,av.y-FSPOT.y)<3;}
 function goFish(){
 if(fish||scene!=='garden')return;
 if(riding)dismount();
-av.run=false;fishPickSpot();
+fishPickSpot();
 if(atSpot()){castLine();return;}
 gGo(FSPOT.x,FSPOT.y,castLine);
 }

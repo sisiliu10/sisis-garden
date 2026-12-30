@@ -1,4 +1,4 @@
-/*66c07d2a5e*/
+/*0829f402b0*/
 
 
 
@@ -43,7 +43,7 @@ if(!(S0!==T0&&(search(ok)||rig&&search((x,y)=>rigFits(x,y,22,4,1)&&!isWater(x,y)
 const path=[];for(let k=S0,d=0;k!==T0;k=prev[k]){const n=prev[k];if(n-k!==d&&k!==S0)path.push(P(k%nx,(k-k%nx)/nx));d=n-k;}path.push([tx,ty]);
 const pts=[];let fx=av.x,fy=av.y,i=0;
 while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
-const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
+const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,via:1,onArrive:()=>step(k+1)};};
 step(0);
 }
 
@@ -54,7 +54,7 @@ function goHam(){
 if(hamOn){hamOff();return;}
 if(toyBusy())return;if(riding)dismount();if(gun)gunPut();if(fireSeat!==null)fireOff();
 if(hamTaken()){try{Sfx.err();}catch(e){}return;}
-pendHam=true;av.run=false;gGo(HAM_MID,HAM.y+5);
+pendHam=true;gGo(HAM_MID,HAM.y+5);
 }
 function hamIn(){pendHam=false;hamOn=true;hamT=0;hamZ=[];ice=null;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}}
 function hamOff(walkTo){if(!hamOn)return;hamOn=false;hamZ=[];av.x=HAM_MID;av.y=HAM.y+5;lastPres='';
@@ -95,7 +95,7 @@ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(-Math.PI/2);ctx
 const ICE_F=[['#f4a7b9','#c96f6f'],['#a8e0da','#b8e0a8'],['#8a5a36','#5a3420'],['#f6ead2','#dab78c'],['#9fc4ef','#8fa0d6']];
 function onIceCart(lx,ly){return hereOwns('ice')&&Math.abs(lx-ICE.x)<15&&ly>ICE.y-36&&ly<ICE.y+3;}
 function goIce(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();
-pendIce=true;av.run=false;gGo(ICE.x+(av.x<ICE.x?-17:17),ICE.y+3);}
+pendIce=true;gGo(ICE.x+(av.x<ICE.x?-17:17),ICE.y+3);}
 function iceGet(){pendIce=false;av.target=null;if(gun)gunPut();iceN++;const f=(iceN*3+Math.floor(Date.now()/864e5))%5;ice={f,g:(f+2)%5,s:2};lastPres='';
 try{Sfx.tick();}catch(e){}spawn({kind:'heart',x:av.x,y:av.y-30,vy:-12,life:1});}
 function iceBite(){if(!ice)return;lastPres='';
@@ -139,7 +139,7 @@ for(const wx of [10,22]){disc(wx,23,2,'#2d2d35');R(wx,23,1,1,'#cfd6da');}
 
 function onScope(lx,ly){return hereOwns('scope')&&Math.abs(lx-SCOPE.x)<9&&ly>SCOPE.y-24&&ly<SCOPE.y+3;}
 function goScope(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();
-av.run=false;gGo(SCOPE.x-10,SCOPE.y+4,()=>{av.dir=1;if(skyState().night>.5)openSky();else sayFish('Too bright for stars. Come back tonight.',2600);});}
+gGo(SCOPE.x-10,SCOPE.y+4,()=>{av.dir=1;if(skyState().night>.5)openSky();else sayFish('Too bright for stars. Come back tonight.',2600);});}
 function drawScope(x,y,t,night){
 X.globalAlpha=.22;ell(x,y,6,1,'#10241a');X.globalAlpha=1;
 const L='#2d2d35';for(let i=0;i<12;i++){R(x-Math.round(i*5/12),y-12+i,1,1,L);R(x+Math.round(i*5/12),y-12+i,1,1,L);}R(x,y-12,1,13,'#4a3830');
@@ -152,7 +152,7 @@ if(night&&Math.floor(t*1.3)%3===0){R(x+9,y-25,1,3,'#f6ead2');R(x+8,y-24,3,1,'#f6
 
 function onTree(lx,ly){return hereOwns('tree')&&Math.abs(lx-TREE.x)<28&&ly>TREE.y-84&&ly<TREE.y+3;}
 function goTree(){if(toyBusy()||hamOn)return;if(riding)dismount();if(fireSeat!==null)fireOff();if(gun)gunPut();
-av.run=false;gGo(TREE.x,TREE.y+4,()=>{climb={t:0,up:true};av.back=true;ice=null;lastPres='';try{Sfx.hop(.3);}catch(e){}});}
+gGo(TREE.x,TREE.y+4,()=>{climb={t:0,up:true};av.back=true;ice=null;lastPres='';try{Sfx.hop(.3);}catch(e){}});}
 function climbSim(dt){
 if(!climb)return false;
 if(scene!=='garden'){climb=null;return false;}
