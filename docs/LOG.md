@@ -4,6 +4,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 30 Dec 2026: Honey Maze steuert sich mit dem Finger statt mit Wischen
+- Sisi: "Honey maze spiel verwirrend", gemeint ist die Steuerung. Die Biene fliegt jetzt dorthin, wo der Finger ist: antippen, halten oder den Weg zeichnen. Eine weiße Linie zeigt den Weg, am Ende bleibt sie stehen. Vorher flog sie nach einem Wisch immer weiter und hielt mal an einer Gabelung, mal nicht.
+- Fehler vom 25. Dez. behoben: Antippen rechnete mit falschem Maßstab und schickte die Biene oft in die falsche Richtung.
+- Am Anfang zeichnet eine kleine Hand einen Weg vor (Computer: Pfeile), die Wespen warten auf die erste Bewegung. Pfeiltasten: halten = fliegen, loslassen = stehen bleiben.
+
 (Die drei Einträge zu den Tieren: live seit 30. Dez., Sisi: "Ja, live".)
 
 ## 28 Dec 2026: Igel und Hase, die dir hinterherlaufen, lassen sich absetzen
