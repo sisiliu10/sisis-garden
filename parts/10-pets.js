@@ -1,4 +1,4 @@
-/*b489b0514e*/
+/*d36a824ee3*/
 
 
 
@@ -7,12 +7,12 @@
 
 const PET_MAX=2;
 const PETS={
-puppy:{z:[40,200,180,330],sp:34,nap:.1,g:'coin',n:5,d:1},
-kitty:{z:[26,104,176,232],sp:24,nap:.6,g:'',n:0,d:0},
-hen:{z:[78,106,652,704],sp:16,nap:.08,g:'egg',n:1,d:0},
-bunny:{z:[34,96,232,330],sp:32,nap:.15,g:'seed',n:1,d:3},
-lamb:{z:[142,212,270,334],sp:13,nap:.25,g:'wool',n:3,d:3},
-hog:{z:[16,60,176,222],sp:12,nap:.1,g:'berry',n:2,d:1}};
+puppy:{z:[40,200,180,330],sp:34,g:'coin',n:5,d:1},
+kitty:{z:[26,104,176,232],sp:24,g:'',n:0,d:0},
+hen:{z:[78,106,652,704],sp:16,g:'egg',n:1,d:0},
+bunny:{z:[34,96,232,330],sp:32,g:'seed',n:1,d:3},
+lamb:{z:[142,212,270,334],sp:13,g:'wool',n:3,d:3},
+hog:{z:[16,60,176,222],sp:12,g:'berry',n:2,d:1}};
 const petDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)+(window.__petSkip||0);};
 function cleanPg(o){const r={};if(o&&typeof o==='object')Object.keys(PETS).concat('pool').forEach(k=>{const v=Math.floor(+o[k]);if(v>0&&v<1e5)r[k]=v;});return r;}
 const petsOut=()=>{const own=visiting?(hereW(),visOwn[String(visiting.id||'')]||[]):wallet().own;return own.filter(id=>PETS[id]&&hereOwns(id)).slice(-PET_MAX);};
@@ -54,7 +54,7 @@ const w=wallet();w.pg=w.pg||{};if(!w.pg.hen){w.pg.hen=henStep()-1;saveWallet();}
 try{Sfx.pet('hen');}catch(e){}
 for(let k=0;k<5;k++)spawn({kind:'puff',x:N.x+(Math.random()*16-8),y:N.y-2,vy:-7,life:.45});return true;}
 if(P.out){if(petStep(P,dt,26)){P.out=false;P.dir=N.x>P.x?1:-1;P.next=now+2500;}return true;}
-if(!P.lay){const sy=N.y-camR+OY;if(have>=due||now<P.gAt||sy<30||sy>H-30)return false;P.lay=true;P.z=0;}
+if(!P.lay){const sy=N.y-camR+OY;if(have>=due||now<P.gAt||sy<30||sy>H-30)return false;P.lay=true;}
 P.tx=N.x;P.ty=N.y;if(petStep(P,dt,22)){P.x=N.x;P.y=N.y;P.sit=.001;}return true;}
 const nestArt=(k,x,y)=>{const [dy,rows]=NEST_ART[k];rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')R(x+i,y+dy+j,1,1,PET_PAL[c]);}));};
 function nestItems(P,t){const {x,y}=P.nest,n=P.g?P.g.n:0;return [
@@ -64,12 +64,11 @@ if(P.sit)return;if(n>1){e(1,-5,1);e(2,5,1);}if(n&&n!==2)e(0,0,3);if(n&&t%2.4<.3)
 
 function petNew(id){const p=((hereW().pl||{})[id]||[])[0],s=p&&petFree(...p)?p:petSpot(id)||[(PETS[id].z[0]+PETS[id].z[1])/2,(PETS[id].z[2]+PETS[id].z[3])/2];
 const Z=petZone(id);
-return {id,nest:id==='hen'?henNest((Z[0]+Z[1])/2,(Z[2]+Z[3])/2):null,x:s[0],y:s[1],tx:s[0],ty:s[1],dir:Math.random()<.5?1:-1,mv:false,z:0,next:performance.now()+1500+Math.random()*4000,hop:0,far:0,ph:Math.random()*9,g:null,gAt:performance.now()+2500,
+return {id,nest:id==='hen'?henNest((Z[0]+Z[1])/2,(Z[2]+Z[3])/2):null,x:s[0],y:s[1],tx:s[0],ty:s[1],dir:Math.random()<.5?1:-1,mv:false,next:performance.now()+1500+Math.random()*4000,hop:0,far:0,ph:Math.random()*9,g:null,gAt:performance.now()+2500,
 kids:id==='hen'?[{x:s[0]-13,y:s[1]+1,d:1},{x:s[0]+12,y:s[1]+4,d:-1}]:null};}
 
 function petMaster(){if(!visiting)return av;return livePeers().find(p=>p.scene==='garden'&&isHostPeer(p))||null;}
 const petSeated=()=>!visiting&&(mySeat!==null||hamOn||fireSeat!==null);
-const hogDay=()=>{const h=hourNow();return h>=8&&h<16.5;};
 
 function petStep(P,dt,sp){const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy);if(d<1.5){P.mv=false;return true;}
 const k=Math.min(1,sp*dt/d),nx=P.x+dx*k,ny=P.y+dy*k;let mv=false;
@@ -82,27 +81,24 @@ if(who!==petFor){petFor=who;petSt={};petDrag=null;}
 const out=petsOut();Object.keys(petSt).forEach(id=>{if(!out.includes(id))delete petSt[id];});
 out.forEach(id=>{const P=petSt[id]||(petSt[id]=petNew(id)),I=PETS[id];P.hop=Math.max(0,P.hop-dt);
 if(petDrag&&petDrag.on&&petDrag.id===id){P.mv=false;return;}
-if(ownAt&&ownAt.id===id){P.mv=false;P.z=0;P.next=now+2500;}
+if(ownAt&&ownAt.id===id){P.mv=false;P.next=now+2500;}
 else if(!P.nest||!henLay(P,dt,now))petLive(P,I,dt,now);
 if(P.kids)P.kids.forEach((c,i)=>{const s=i?1:-1,gx=P.mv?P.x-P.dir*(13+i*9):P.x+s*(P.sit?20:13),gy=P.y+(P.mv?0:P.sit?i?9:7:i?4:1),dx=gx-c.x,dy=gy-c.y,d=Math.hypot(dx,dy);
 c.mv=d>(P.mv?2:4)||c.mv&&d>1;if(c.mv&&d>.5){const k=Math.min(1,24*dt/d);c.x+=dx*k;c.y+=dy*k;if(Math.abs(dx)>1)c.d=dx>0?1:-1;}});
 petGift(P,I,now);});}
 function petLive(P,I,dt,now){const id=P.id,M=id==='puppy'?petMaster():id==='kitty'&&petSeated()?av:null;
-if(M){P.z=0;const side=P.x<M.x?-1:1,dx=M.x+side*15-P.x,dy=M.y+2-P.y,d=Math.hypot(dx,dy);
+if(M){const side=P.x<M.x?-1:1,dx=M.x+side*15-P.x,dy=M.y+2-P.y,d=Math.hypot(dx,dy);
 if(d>(P.mv?4:20)){P.tx=M.x+side*15;P.ty=M.y+2;const stuck=petStep(P,dt,Math.min(105,26+d*1.5));
 P.far=d>150||stuck&&d>34?P.far+dt:0;
 if(P.far>1.5){P.far=0;for(const [a,b] of [[-16,3],[16,3],[0,14],[-26,8],[26,8]])if(petFree(M.x+a,M.y+b)){P.x=M.x+a;P.y=M.y+b;for(let k=0;k<4;k++)spawn({kind:'puff',x:P.x+(Math.random()*10-5),y:P.y,vy:-5,life:.4});break;}}}
 else{P.mv=false;P.far=0;if(Math.abs(M.x-P.x)>3)P.dir=M.x>P.x?1:-1;}
 return;}
-if(id==='hog'&&hogDay()){P.z=now+4000;P.mv=false;return;}
-if(P.z>now){P.mv=false;return;}P.z=0;
 if(P.mv){if(petStep(P,dt,I.sp))P.next=now+(P.mv=false,1800+Math.random()*5000);return;}
 if(now<P.next)return;
-if(Math.random()<I.nap){P.z=now+14000+Math.random()*16000;P.next=P.z+1500;return;}
 const s=petSpot(id);P.next=now+3000;if(s&&!(P.nest&&Math.hypot(s[0]-P.nest.x,s[1]-P.nest.y)<27)){P.tx=s[0];P.ty=s[1];P.mv=true;}}
 
 function petGift(P,I,now){if(visiting||!myId||!I.g)return;const w=wallet();
-if(!P.g){if(P.nest||now<P.gAt||P.mv||P.z>now&&P.id!=='hog')return;P.gAt=now+3000;if(petDay()-((w.pg||{})[P.id]||0)<I.d)return;
+if(!P.g){if(P.nest||now<P.gAt||P.mv)return;P.gAt=now+3000;if(petDay()-((w.pg||{})[P.id]||0)<I.d)return;
 for(const [a,b] of [[15,3],[-15,3],[0,9],[20,-4],[-20,-4]]){const x=P.x+a*P.dir,y=P.y+b;if(petFree(x,y)&&!arrBad(x,y)&&Math.hypot(x-av.x,y-av.y)>12){P.g={x:Math.round(x),y:Math.round(y),t:now};P.hop=.4;
 for(let k=0;k<5;k++)spawn({kind:'puff',x:x+(Math.random()*10-5),y,vy:-6,life:.45});break;}}
 return;}
@@ -121,11 +117,11 @@ else vegArt((a,b,c)=>R(a,b,1,1,c),k,x,y-up);
 if(t%2.4<.3){R(x+5,y-10,1,3,'#fffdf7');R(x+4,y-9,3,1,'#fffdf7');}}
 
 function petItems(t){if(scene!=='garden')return [];const L=[],now=performance.now();
-Object.values(petSt).forEach(P=>{const f0=Math.floor(t*(P.id==='puppy'?9:6)+P.ph)%2+1,blink=(t+P.ph)%3.7<.13,asleep=P.z>now&&P.hop<=0;
-let up=P.hop>0?Math.round(Math.sin(P.hop/.4*Math.PI)*5):0,f=P.sit?(P.sit>2?3:4):asleep?3:P.mv?f0:0;if(P.sit)up=-1;const wr=P.sit>2?Math.round(Math.sin(P.sit*22)):0;const held=petDrag&&petDrag.on&&petDrag.id===P.id;if(held)up=5;
+Object.values(petSt).forEach(P=>{const f0=Math.floor(t*(P.id==='puppy'?9:6)+P.ph)%2+1,blink=(t+P.ph)%3.7<.13;
+let up=P.hop>0?Math.round(Math.sin(P.hop/.4*Math.PI)*5):0,f=P.sit?3:P.mv?f0:0;if(P.sit)up=-1;const wr=P.sit>2?Math.round(Math.sin(P.sit*22)):0;const held=petDrag&&petDrag.on&&petDrag.id===P.id;if(held)up=5;
 if(P.id==='bunny'&&P.mv)up=Math.max(up,Math.round(Math.abs(Math.sin(t*7+P.ph))*5));
-L.push({y:held?9998:P.y,d:()=>{petDraw(P.id,P.x+wr,P.y,P.dir,f,blink,up);if(asleep&&P.id!=='hog')alpZs(R,Math.round(P.x)+P.dir*7,Math.round(P.y)-19,t+P.ph,P.dir,'#2a2430');}});
-if(P.kids&&!held)P.kids.forEach((c,i)=>L.push({y:c.y,d:()=>petDraw('chick',c.x,c.y,c.d,asleep?3:0,(t+i*1.3)%3.1<.13,c.mv?Math.floor(t*8+i)%2:P.hop>0?up>>1:0)}));
+L.push({y:held?9998:P.y,d:()=>petDraw(P.id,P.x+wr,P.y,P.dir,f,blink,up)});
+if(P.kids&&!held)P.kids.forEach((c,i)=>L.push({y:c.y,d:()=>petDraw('chick',c.x,c.y,c.d,0,(t+i*1.3)%3.1<.13,c.mv?Math.floor(t*8+i)%2:P.hop>0?up>>1:0)}));
 if(P.nest)L.push(...nestItems(P,t));else if(P.g)L.push({y:P.g.y,d:()=>petGiftDraw(PETS[P.id].g,P.g,t)});});
 return L;}
 
@@ -137,7 +133,7 @@ function petHit(x,y){const P=petAt(x,y);if(!P)return null;const p=peerAt(x,y);if
 const i=floraTapAt(x,y);if(i>=0&&flHere().p[i].y>P.y)return null;return P;}
 function petTap(x,y){if(scene!=='garden')return false;const G=petGiftAt(x,y);
 if(G&&!visiting){av.run=false;if(Math.hypot(av.x-G.g.x,av.y-G.g.y)<9)petTake(G,PETS[G.id]);else gGo(G.g.x,G.g.y);return true;}
-const P=petHit(x,y);if(!P)return false;if(!P.sit)P.hop=.4;P.z=0;P.mv=false;P.next=performance.now()+3500;if(Math.abs(av.x-P.x)>3)P.dir=av.x>P.x?1:-1;
+const P=petHit(x,y);if(!P)return false;if(!P.sit)P.hop=.4;P.mv=false;P.next=performance.now()+3500;if(Math.abs(av.x-P.x)>3)P.dir=av.x>P.x?1:-1;
 spawn({kind:'heart',x:P.x,y:P.y-petCv(P.id,0).height-2,vy:-10,life:1});buzz('double');
 try{P.id==='puppy'?Sfx.woof():P.id==='bunny'||P.id==='hog'?Sfx.hop():Sfx.pet(P.id);}catch(e){}return true;}
 
@@ -156,5 +152,5 @@ P.x=P.tx=x;P.y=P.ty=y;P.mv=false;P.next=performance.now()+4000;if(back)return;if
 try{Sfx.drop();}catch(er){}buzz('drop');for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y,vy:-5,life:.4});}
 cvs.addEventListener('pointerup',e=>petDrop(e,false));cvs.addEventListener('pointercancel',e=>petDrop(e,true));
 
-window.__pets=()=>Object.values(petSt).map(P=>({id:P.id,x:Math.round(P.x),y:Math.round(P.y),at:window.__garden(P.x,P.y-7),mv:P.mv,z:P.z>performance.now(),hop:P.hop>0,nest:P.nest&&window.__garden(P.nest.x,P.nest.y-2),sit:!!P.sit,g:P.g&&{k:PETS[P.id].g,n:P.g.n||1,at:window.__garden(P.g.x,P.g.y-4)}}));
-window.__petPut=(id,x,y)=>{const P=petSt[id];if(!P)return;P.x=P.tx=x;P.y=P.ty=y;P.mv=false;P.z=0;P.next=performance.now()+1e9;P.gAt=0;};
+window.__pets=()=>Object.values(petSt).map(P=>({id:P.id,x:Math.round(P.x),y:Math.round(P.y),at:window.__garden(P.x,P.y-7),mv:P.mv,hop:P.hop>0,nest:P.nest&&window.__garden(P.nest.x,P.nest.y-2),sit:!!P.sit,g:P.g&&{k:PETS[P.id].g,n:P.g.n||1,at:window.__garden(P.g.x,P.g.y-4)}}));
+window.__petPut=(id,x,y)=>{const P=petSt[id];if(!P)return;P.x=P.tx=x;P.y=P.ty=y;P.mv=false;P.next=performance.now()+1e9;P.gAt=0;};
