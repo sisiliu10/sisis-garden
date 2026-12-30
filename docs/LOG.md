@@ -9,6 +9,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Gebaut (`10-gags.js`): Bienen jagen dich, wenn du in den Bienenkorb fährst (rote Nase, der Pool rettet dich); Vogelnest auf dem Kopf, wenn du gegen einen Baum fährst; Mochi klaut deinen Hut; Maulwurf im geernteten Beet mit weißer Fahne; Rotkehlchen klaut die oberste Eiskugel; Frosch im geangelten Stiefel; ein Busch im Wald, der dir nachschleicht.
 - Annahmen: ohne Worte, Münzen oder Hinweis, jeder sieht nur seine eigenen, die meisten kommen nur manchmal (`GAG`). Nichts wird gespeichert.
 
+## 30 Dec 2026: Tiny Trail, ein Jump and Run mit Levels (Sisi: "Live")
+- Sisi: "Kann man irgendwo noch was einbauen was so bissel Mario luigi nintendo style ist mit Levels", nach den Bildern: "Ja, erst 3 Level bauen".
+- Gebaut (`10-tiny.js`): Blumentopf mit Tür neben dem Kompost, Ranke mit einem Blatt je Level, drei Level im Gemüsebeet, ein Finger (Tippen springt, Halten springt höher), je drei versteckte Marienkäfer. Eigene Figuren.
+- `node test/tiny_levels.js` beweist mit der Physik des Spiels, dass jedes Level und jeder Marienkäfer schaffbar ist.
+- Annahmen: Niemand stirbt (Pfütze = ein Stück zurück, Stoß = bis zu fünf Körner weg); Münzen wie bei den anderen Spielen, höchstens 6 je Runde und 30 am Tag. Als Nächstes Teich und Café-Tisch, wenn sie will.
+- Danach (Sisi: "Nah dran an Mario?", "Jo" zu zwei Vorschlägen): Erdklumpen zum Anstoßen mit Körnern drin, einer pro Level mit einem Blatt zum Gleiten. Annahme: das Blatt bleibt, bis man angestoßen wird.
+
 ## 30 Dec 2026: Reisende Tiere am Gartentor
 - Sisi: "Wie kann andres Spielerlebnis noch gesteigert werden ... wenn man schon 2 Wochen spielt", nicht mit den Bewohnern, auch allein spielbar. Bild gezeigt, "Ja, einbauen".
 - Gebaut (`10-gate.js`): jeden Tag ein kleiner Reisender am Tor mit einem Wunsch aus deinem Garten, als Dank eine Postkarte und ein Satz von der Reise; vier Karten bringen ein Andenken für den Garten. Fünf Tiere, zwanzig Karten, ein Reisebuch am Pfosten.
