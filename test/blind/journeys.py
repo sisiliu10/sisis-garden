@@ -5963,7 +5963,12 @@ def new_year(pw, chk, device):
     N = lambda o=None: pg.evaluate("o=>window.__nye(o)", o)
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
-        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden')}"); pg.wait_for_timeout(800)
+        o = N(); chk("that night home opens at the house under the sky, not on the farm", o["camY"] == 0 and o["area"] == "garden" and o["looked"] == "eve", str(o))
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('farm')}"); pg.wait_for_timeout(500)
+        o = N("home"); chk("only once: coming home again keeps the farm", o["area"] == "farm" and o["camY"] > 300, str(o))
+        pg.evaluate("()=>localStorage.setItem('garden-hour','23.9')"); pg.wait_for_timeout(300)
+        o = N("home"); chk("round midnight it opens under the sky once more", o["area"] == "garden" and o["camY"] == 0 and o["looked"] == "mid", str(o))
+        pg.evaluate("()=>{localStorage.setItem('garden-hour','22');window.__area('garden')}"); pg.wait_for_timeout(800)
         chk("New Year's Eve at night: fireworks are on in the garden", N()["on"], str(N()))
         chk("rockets go up and burst by themselves", wait_text_fn(pg, lambda: N()["n"] >= 1, 8000), str(N()))
         xs = []
@@ -5975,6 +5980,8 @@ def new_year(pw, chk, device):
         chk("by day: none", not N()["on"] and wait_text_fn(pg, lambda: N()["live"] == 0, 2000), str(N()))
         pg.evaluate("()=>{localStorage.setItem('garden-hour','22');localStorage.setItem('garden-nye','0')}"); pg.wait_for_timeout(600)
         chk("another night of the year: none", not N()["on"], str(N()))
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(300)
+        o = N("home"); chk("and home opens on the farm as always", o["area"] == "farm" and o["camY"] > 300, str(o))
     finally:
         c.close()
 

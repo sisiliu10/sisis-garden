@@ -33,6 +33,8 @@ class Ctx:
         self.context.set_default_timeout(10000)
         # the garden has snow in December; journeys pick the season so they don't depend on the date ('winter', 'none', None = date)
         if season: self.context.add_init_script("try{localStorage.setItem('garden-season','%s')}catch(e){}" % season)
+        # New Year's Eve changes where home opens (10-nye.js): off unless a journey turns it on, so tests run the same on 31 Dec at night
+        self.context.add_init_script("try{localStorage.setItem('garden-nye','0')}catch(e){}")
         self.pg = self.context.new_page()
         self.t0 = datetime.datetime.now()
         if frozen_clock:  # wall clock (Date) fixed from the start so we can later jump days ahead

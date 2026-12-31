@@ -8,7 +8,7 @@ function returnOutdoors(){
   if(visiting){focusArea('garden');return;}   /* a visit opens at the host's cottage and title: you see whose garden it is */
   let key=lastOutdoor;
   if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
-  focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
+  focusArea(nyeLook()?'garden':Object.hasOwn(outdoorStops,key)?key:'farm');   /* New Year's Eve: the sky with the rockets first (10-nye.js) */
 }
 /* a brand-new gardener first sees the house, the fountain and Mochi (28 Dec 2026), later on home opens on the farm as always */
 function firstLook(){if(visiting||scene!=='garden')return;focusArea('garden');lastOutdoor='farm';try{localStorage.removeItem(travelKey());}catch(e){}}

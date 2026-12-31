@@ -1,4 +1,4 @@
-/*68ef01438e*/
+/*c991c04161*/
 
 
 
@@ -7,7 +7,12 @@ const NYE_COL=[['#ffffff','#ffd23f','#f2a03a','#cf7652'],['#ffffff','#f4a7b9','#
 let nyeRk=[],nyeSp=[],nyeNext=1.2,nyeT=null,nyeN=0;
 function nyeDay(){let o=null;try{o=localStorage.getItem('garden-nye');}catch(e){}const h=hourNow();
 if(o==='1')return h>=17||h<1.5;if(o==='0')return false;const d=new Date(),m=d.getMonth(),n=d.getDate();return (m===11&&n===31&&h>=17)||(m===0&&n===1&&h<1.5);}
-function nyeOn(){if(scene!=='garden'||gsty().city||['neon','fairy','gothic','savanna'].includes(gsty().back))return false;return skyState().night>.6&&nyeDay();}
+function nyeSky(){if(gsty().city||['neon','fairy','gothic','savanna'].includes(gsty().back))return false;return skyState().night>.6&&nyeDay();}
+function nyeOn(){return scene==='garden'&&nyeSky();}
+
+
+let nyeLooked='';
+function nyeLook(){if(visiting||!nyeSky())return false;const h=hourNow(),p=h>=23.75||h<.25?'mid':'eve';if(nyeLooked===p||nyeLooked==='mid')return false;nyeLooked=p;return true;}
 
 function nyeLaunch(){const by=48+Math.random()*24,tree=hereOwns('tree')?VX+TREE.x:null;
 for(let i=0;i<8;i++){const x=Math.round(8+Math.random()*(W-16));if(x>W*.32&&x<W*.68)continue;if(tree!==null&&Math.abs(x-tree)<74)continue;
@@ -30,4 +35,4 @@ const c=s.c[k<.18?0:k<.48?1:k<.74?2:3],x=Math.round(s.x),y=Y(s.y);
 if(k<.5)[.05,.1].forEach((q,j)=>{const bx=Math.round(s.x-s.vx*q),by=Y(s.y-s.vy*q);if(bx!==x||by!==y)R(bx,by,1,1,s.c[Math.min(3,(k<.18?1:2)+j)]);});
 R(x,y,1,1,c);
 return true;});}
-window.__nye=o=>{if(o==='go'&&nyeOn()){for(let i=0;i<3;i++)nyeLaunch();nyeRk.forEach((r,i)=>r.y=r.by+4+i*14);}return {on:nyeOn(),n:nyeN,live:nyeSp.length+nyeRk.length,xs:nyeRk.map(r=>r.x),W,tree:hereOwns('tree')?VX+TREE.x:null};};
+window.__nye=o=>{if(o==='home'&&scene==='garden')returnOutdoors();if(o==='go'&&nyeOn()){for(let i=0;i<3;i++)nyeLaunch();nyeRk.forEach((r,i)=>r.y=r.by+4+i*14);}return {on:nyeOn(),n:nyeN,live:nyeSp.length+nyeRk.length,xs:nyeRk.map(r=>r.x),W,tree:hereOwns('tree')?VX+TREE.x:null,area:lastOutdoor,camY:Math.round(camY),looked:nyeLooked};};
