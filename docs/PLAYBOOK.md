@@ -106,13 +106,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   poll with `sleep 115`); a subset: `run.py <name> ...`. Under load seesaw two, swipe glide and smithy fail twice now and then: rerun alone.
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
   `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
-- In scenes that scroll, give tests a hook to stand next to the thing first (`__forestNear`, `__caveVisit`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`.
 - Test hooks share `window` with the game: before naming one (`window.__gk`), grep `src/game` for it. 27 Dec: the gardener mode's
   `__gk` silently replaced the Game Center journey's fake plugin, and main went red after the merges.
 - When a merge changes how a gesture works (gardener mode: move only after a hold), grep the journeys for that gesture
   (`mouse.down(); ... mouse.move`) and update them in the same change; the morning sessions run only `--quick`.
-- Tests must not depend on the hour or date they run: `garden-season`/`garden-hour` overrides, `Ctx(season=...)`.
 - After a push, check the deploy, not only the push: `gh api "repos/sisiliu10/sisis-garden/actions/runs?per_page=3"` (19 Dec: Pages
   had failed since 11:35 on a dangling symlink; `curl .../version.txt` showed the old build). Never commit symlinks.
 - Another session may push while you test (15 Dec: ~110 commits by 13:00): fetch right before pushing, `git rebase
@@ -148,6 +146,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   that taps open ground clears them first (`__smithAway`, `__noGroundCoins`; 28 Dec, "jump everywhere").
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. A fix that hides or moves our own sticker beats moving
   Sisi's camera or constants.
+- A feature that lives in one spot (the fireworks in the top sky) breaks silently when someone later moves the opening view (28 Dec: home
+  opens on the farm). On a date feature's day, play it as a RETURNING player from the real first view (31 Dec: nobody would have seen a rocket).
+  Tests must not depend on the hour or date: `garden-season`/`garden-hour`/`garden-nye` (`Ctx` pins nye off, else journeys start elsewhere that night).
 - Measure a backlog claim before building on it (30 Dec: "the forest outline runs for nothing at the entrance" was wrong, the wood's
   edge covers your feet there; one `probe.py` read saved a pointless ship). Dropping an experiment with `git checkout <file>` also drops
   earlier fixes in that file: commit small fixes first.

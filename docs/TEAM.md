@@ -267,6 +267,12 @@ Names in older entries below are history.
   computer). One step lower or beside the animal. Impact 1, effort 1, needs Sisi.
 - The egg in its nest at the farm tree's foot (30 Dec): when that tree stands at the bottom of a phone's view, the egg sits between
   tulip and map in the bottom bar and reads as a fifth button. Impact 1, effort 1, needs Sisi.
+- Flaky (31 Dec): "D sow+water" checks of the row snapping ("near a row it clicks in", (160, 312)) failed together on the first try under
+  3 workers, passed alone. Find the cause (a plant sown before the snap target settled?). Impact 1, effort 1, no.
+  Same full run (229 journeys, ALL PASS): catalogue ("Buy leads you to the bench", seen false), trampoline ("a friend sees the somersault")
+  and ride out passed only on the second try, on both devices. If one shows up again, find its cause.
+- New players (31 Dec): the one new player of 30 Dec left after 3 minutes, having gone to the map and a place; the deployed steps stop at
+  `place`/`min3`, so we can't tell whether they sowed. Goes with the `play` deploy question (sow, harvest, deliver). Impact 2, effort 1, needs Sisi (deploy).
 - Midnight on 31 Dec (30 Dec): the new year's paper stands over the phone's sky for 9 s while the rockets burst there. Watch what Sisi
   says; a shorter paper at midnight would do. Impact 1, effort 1, no.
 - Computer 1280-1460 (29 Dec): the chat line "Say something" at the bottom centre covers the seesaw, the pool's top and the
@@ -427,6 +433,21 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (31. Dez, Session 13:13)
+- **Plan (2 lines):** tonight's fireworks were invisible: home opens on the farm since 28 Dec, the rockets fly in the sky at the top.
+  Smallest fix: coming home that night opens once at the house under the sky, once more at midnight. Risk: tests run on the real date (pinned off).
+- **Players' signals:** one new player on 30 Dec (phone, web): name, walk, coin, map, a place, 3 minutes; not 10. Places 18-30 Dec: garden 54,
+  café 14, cottage 14, forest 14, games 12, visits 10, desk 2, kitchen 2, photo booth 1. Votes: pets 1. Sentry 7 days: nothing new.
+- **Shipped:** tonight, coming home after dark (start, café, forest, cottage) puts you at the house under the sky where the rockets burst,
+  the first time and once more round midnight; otherwise home opens where you were, as always.
+- **Found while playing (phone + desktop, December):** last night's look holds (wardrobe, café, forest, map, games card). The farm's apple
+  trees still carry red apples in the snow (backlog, Sisi's). "D sow+water" (the new row snapping) failed once on the first try.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** still worth one upload (wardrobe, gate travellers, Tiny Trail, gags, New Year's lines); tonight's fix only matters until 1:30.
+- **Question for Sisi (one, still open from yesterday):** the place counts after two weeks: garden 54, café 14, cottage 14, forest 14, games 12;
+  kitchen 2, desk 2, photo booth 1, treehouse 0. (a) leave everything; (b) take treehouse and focus desk out of sight like island and
+  kitchen (code and data stay); (c) (b) and the thought-experiment island for good.
 
 ### Heute (30. Dez, Session 13:13)
 - **Plan (2 lines):** full suite on main after last night's many merges; then a small thing for the turn of the year: the garden-days

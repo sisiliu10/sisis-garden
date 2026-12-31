@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 31 Dec 2026: Heimkommen an Silvester unter dem Feuerwerk (Session 13:13)
+- Gefunden: das Feuerwerk (seit 26. Dez) steht nur im Himmel ganz oben im Garten, aber seit dem 28. Dez öffnet der Garten für alle außer brandneuen Spielern auf dem Hof. Heute Abend hätte also fast niemand eine Rakete gesehen, ohne selbst hochzuwischen. Nachgemessen um 18 Uhr: 28 Funken in der Luft, keiner im Bild.
+- Gebaut (`10-nye.js` `nyeLook`, `10-travel.js` `returnOutdoors`): wer heute nach Einbruch der Dunkelheit heimkommt (Start, aus Café, Wald, Haus), steht beim ersten Mal oben beim Haus unter dem Himmel; um Mitternacht (23:45 bis 0:15) noch einmal. Sonst wie immer dorthin, wo man war. Nichts gespeichert, ab 1:30 vorbei.
+- Tests: laufen mit der echten Uhr, also hätten heute Abend viele Reisen oben statt auf dem Hof begonnen. `Ctx` setzt jetzt `garden-nye=0`, nur die Reise "new year" schaltet es ein; sie prüft jetzt auch das Heimkommen (einmal, Mitternacht, sonst Hof).
+- Zahlen: ein neuer Spieler am 30. Dez (Handy, Web): Name, Laufen, Münze, Karte, ein Ort, 3 Minuten; nicht bis 10 Minuten. Orte 18.-30. Dez: Garten 54, Café 14, Haus 14, Wald 14, Spiele 12, Besuche 10, Schreibtisch 2, Küche 2, Fotobox 1. Stimmen: pets 1. Sentry 7 Tage: nichts Neues.
+- Annahme: einmal am Abend und einmal um Mitternacht reicht; wer danach auf den Hof geht, bleibt dort.
+
 ## 30 Dec 2026: Ein eigener Satz zum Jahreswechsel (Session 13:13)
 - Gebaut (`12-days.js`, `DY_CAL`): an Silvester sagt der Zettel der Gartentage "Last day of the year. The owls promised to stay up late.", am 1. Januar "Happy New Year! The fireworks were the bees' idea." Wer um Mitternacht im eigenen Garten steht, bekommt den Neujahrszettel sofort, unter dem Feuerwerk. Die Reise "garden days" prüft Silvester, die Mitternacht ohne Neuladen und den Tag danach.
 - Test repariert: "D forest" war auf main zweimal rot. Der Test stellte dich 60 px links vom Wildschwein auf; stand es am linken Rand, warfst du von außerhalb des Waldes und der Speer galt sofort als daneben. Kein Spielfehler.
