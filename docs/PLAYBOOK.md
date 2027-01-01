@@ -149,6 +149,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A feature that lives in one spot (the fireworks in the top sky) breaks silently when someone later moves the opening view (28 Dec: home
   opens on the farm). On a date feature's day, play it as a RETURNING player from the real first view (31 Dec: nobody would have seen a rocket).
   Tests must not depend on the hour or date: `garden-season`/`garden-hour`/`garden-nye` (`Ctx` pins nye off, else journeys start elsewhere that night).
+- On the first day of a month, play the live game WITHOUT `SEASON=` first (`probe.py` with `SHOT=`): the whole look hangs on the date.
+  1 Jan 2027: `shots.py` pinned winter and looked fine while the real game had lost its snow overnight. grep `getMonth` for every date rule.
 - Measure a backlog claim before building on it (30 Dec: "the forest outline runs for nothing at the entrance" was wrong, the wood's
   edge covers your feet there; one `probe.py` read saved a pointless ship). Dropping an experiment with `git checkout <file>` also drops
   earlier fixes in that file: commit small fixes first.

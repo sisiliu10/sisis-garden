@@ -4,6 +4,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 1 Jan 2027: Der Winter bleibt bis Ende Februar (Session 13:13)
+- Gefunden: am Neujahrsmorgen war der Schnee im ganzen Spiel weg (Winter hieß bisher "Monat ist Dezember"). Die Hecken blühten rot und orange, der Pool war offen, und der Weihnachtsbaum stand noch (bis 6. Januar).
+- Gebaut (`02-draw.js`, `winMonth`): Winter ist jetzt Dezember bis Februar, wie beim Iglu (`hsWinter` nutzt dieselbe Zeile). Schnee auf Hecken, Dächern, der Krone des Cafés, den alten Bäumen im Wald und auf der Karte, keine Blumen im Schnee, Eis bei 0 °C in München. Keine neue Grafik: es ist das Bild vom Dezember.
+- Test: die Reise "winter" prüft jetzt, dass Dezember, Januar und Februar Winter sind (`__winMonths`).
+- Zahlen: kein neuer Spieler seit 30. Dez.; für den 31. Dez. keine Ortszählung (niemand hat an Silvester gespielt). Orte 19.-30. Dez.: Garten 47, Wald 14, Haus 14, Café 12, Spiele 10, Besuche 10, Küche 2, Schreibtisch 2, Fotobox 1. Stimmen: pets 1. Sentry 7 Tage: nichts Neues.
+- Annahme: Ende Februar ist der Winter vorbei; ob Sisi ihn so lang will, steht in der Frage.
+
 ## 31 Dec 2026: Heimkommen an Silvester unter dem Feuerwerk (Session 13:13)
 - Gefunden: das Feuerwerk (seit 26. Dez) steht nur im Himmel ganz oben im Garten, aber seit dem 28. Dez öffnet der Garten für alle außer brandneuen Spielern auf dem Hof. Heute Abend hätte also fast niemand eine Rakete gesehen, ohne selbst hochzuwischen. Nachgemessen um 18 Uhr: 28 Funken in der Luft, keiner im Bild.
 - Gebaut (`10-nye.js` `nyeLook`, `10-travel.js` `returnOutdoors`): wer heute nach Einbruch der Dunkelheit heimkommt (Start, aus Café, Wald, Haus), steht beim ersten Mal oben beim Haus unter dem Himmel; um Mitternacht (23:45 bis 0:15) noch einmal. Sonst wie immer dorthin, wo man war. Nichts gespeichert, ab 1:30 vorbei.

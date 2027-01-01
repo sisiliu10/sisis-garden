@@ -1,9 +1,12 @@
-/* ================= winter: snow in December (Sisi, 4 Dec 2026), only on the hedges, mountains and the roof; the lawn
-   stays green (Sisi, 6 Dec 2026: the white lawn "doesn't look that good") ================= */
+/* ================= winter: snow from December to February (Sisi, 4 Dec 2026, snow in December; the team, 1 Jan 2027: on
+   New Year's Day the snow vanished under the Christmas tree, so winter lasts like the igloo's `hsWinter`), only on the hedges,
+   mountains and the roof; the lawn stays green (Sisi, 6 Dec 2026: the white lawn "doesn't look that good") ================= */
 // From the device date; 'garden-season' in localStorage ('winter' or 'none') overrides it for tests and screenshots.
 let winC=null,winT=0;
 function winterOn(){const n=Date.now();if(winC!==null&&n-winT<60000)return winC;winT=n;let o=null;try{o=localStorage.getItem('garden-season');}catch(e){}
-  winC=o==='winter'?true:o==='none'?false:new Date().getMonth()===11;return winC;}
+  winC=o==='winter'?true:o==='none'?false:winMonth(new Date().getMonth());return winC;}
+function winMonth(m){return m===11||m<=1;}   /* December, January, February */
+window.__winMonths=()=>[...Array(12).keys()].filter(winMonth);   /* tests: journey "winter" */
 const SNW={hi:'#ffffff',b:'#edf3f9',lo:'#d2dfeb',sh:'#c4d3e3',dk:'#a9bbd0'};
 // a snow cap on a round bush drawn with disc(cx,cy,r): two or three white rows, the lowest one ragged and shaded
 function snowCap(cx,cy,r){const cap=r>=5?3:2;

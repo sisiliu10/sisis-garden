@@ -255,6 +255,10 @@ Names in older entries below are history.
 - **Status:** shipped 13 Dec. Vera: ship (round 1).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Spring (1 Jan 2027): from March the garden has no season of its own; a light spring look (blossoms on the farm trees, a few more lawn
+  flowers in March and April) would make coming back feel new again, like the snow did. Impact 2, effort 2, needs Sisi (her garden's look).
+- Christmas in January (1 Jan 2027): `xmasOn` keeps the tree and lights until 6 Jan (Epiphany). Fine with the snow now; check on 7 Jan that
+  everything Christmas goes away together. Impact 1, effort 1, no.
 - Shift (28 Dec): the mint tea tile (a tall green glass) reads as a jar of pickles at phone size; a cup with a tea bag tag would
   read as tea. Sisi's art from this morning: show before/after. Impact 1, effort 1, needs Sisi.
 - Shift (28 Dec): the taken things float on a little board above your head (`shfApron`); fine, but on a phone it touches the
@@ -433,6 +437,23 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (1. Jan 2027, Session 13:13)
+- **Plan (2 lines):** on New Year's Day the snow vanished from the whole game (winter was `getMonth()===11`) while the Christmas tree stays
+  until 6 Jan and Munich is in deep winter. Smallest fix: winter = December to February, like the igloo. Risk: journeys on the real date (they passed in December).
+- **Players' signals:** no new player since 30 Dec; no place counts for 31 Dec (nobody played on New Year's Eve). Places 19-30 Dec: garden 47,
+  forest 14, cottage 14, café 12, games 10, visits 10, kitchen 2, desk 2, photo booth 1. Votes: pets 1. Ideas 0. Sentry 7 days: nothing new
+  (only the old `arcG.up`, fixed 26 Dec).
+- **Shipped:** the winter stays until the end of February: snow on hedges, roofs, the café's crown, the forest's old trees and the map,
+  no flowers between the snow, pool and fountain freeze when Munich is at 0 °C. Before today it switched to full summer bloom on 1 January.
+- **Found while playing (phone + desktop, today's live build):** hedges in red and orange bloom and an open pool under a Christmas tree;
+  the rest of yesterday's look holds (wardrobe, café, forest, map, games card). New Year's lines on the garden-days paper are there.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload now (wardrobe, gate travellers, Tiny Trail, gags, and the winter that no longer ends on 1 January).
+- **Question for Sisi (one, combined):** (1) winter: (a) until the end of February, as now; (b) only January, then spring; (c) December only
+  as before. (2) still open: the place counts after two weeks (garden 47, café 12, cottage 14, forest 14, games 10; kitchen 2, desk 2, photo
+  booth 1, treehouse 0): (a) leave everything; (b) treehouse and focus desk out of sight like island and kitchen; (c) (b) and the
+  thought-experiment island for good.
 
 ### Heute (31. Dez, Session 13:13)
 - **Plan (2 lines):** tonight's fireworks were invisible: home opens on the farm since 28 Dec, the rockets fly in the sky at the top.

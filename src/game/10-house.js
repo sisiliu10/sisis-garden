@@ -21,7 +21,7 @@ const HOUSES=[
 const HUPS=[{id:'porch',n:'Bench',p:400,wood:10}];
 HOUSES.concat(HUPS).forEach(h=>{if(h.id)SHOP.push({id:h.id,n:h.n,p:h.p,g:'House'});});
 const houseKind=()=>{const s=hereW().hs||'';return HOUSES.some(h=>h.id===s)&&(s===''||hereOwns(s))?s:'';};
-const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
+const hsWinter=()=>winMonth(new Date().getMonth());
 const hsWood=()=>(vgMine().b.wood||0);
 
 /* ---- the art: every house drawn from the same base line HB, door at HX ---- */

@@ -1939,6 +1939,8 @@ def winter(pw, chk, device):
             fl = lambda: pg.evaluate("()=>window.__flakes()")
             flakes[season] = wait_text_fn(pg, lambda: fl()["ago"] < 500 and fl()["n"] > 0 and fl()["where"] == "garden", 3000)
             if season == "winter":
+                # 1 Jan 2027: the snow vanished on New Year's Day under the Christmas tree; winter is December to February
+                chk("winter runs from December to February (the date itself, not the test switch)", pg.evaluate("()=>window.__winMonths()") == [0, 1, 11], str(pg.evaluate("()=>window.__winMonths()")))
                 col = pg.evaluate("()=>{const l=document.querySelector('.label');return l?getComputedStyle(l).color:''}")
                 chk("in December the plant names keep their usual colour (the lawn is green)", col != "rgb(47, 95, 42)", col)
                 c.menu()

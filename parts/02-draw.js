@@ -1,9 +1,12 @@
-/*a36acb71be*/
+/*10011e4389*/
+
 
 
 let winC=null,winT=0;
 function winterOn(){const n=Date.now();if(winC!==null&&n-winT<60000)return winC;winT=n;let o=null;try{o=localStorage.getItem('garden-season');}catch(e){}
-winC=o==='winter'?true:o==='none'?false:new Date().getMonth()===11;return winC;}
+winC=o==='winter'?true:o==='none'?false:winMonth(new Date().getMonth());return winC;}
+function winMonth(m){return m===11||m<=1;}
+window.__winMonths=()=>[...Array(12).keys()].filter(winMonth);
 const SNW={hi:'#ffffff',b:'#eef3f2',lo:'#cfd6da',sh:'#cfd6da',dk:'#9fc4ef'};
 
 function snowCap(cx,cy,r){const cap=r>=5?3:2;
