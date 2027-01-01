@@ -130,7 +130,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   a foreground call dies at 2 min and leaves the stash behind). 26 Dec: "house" checked a card that had moved, not a bug.
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
-- Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
+- Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait (`wait_seen`), or a `wait_text_fn`
+  whose False nobody checks (1 Jan: the hold missed, the next check passed on x alone). Use its result in the chk.
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` (`helpers.py`) on a clip from `__garden()`, both
   seasons in one journey (17 Dec). Colours from a screenshot, not the code (`build.py` moves them to Garden 72).
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build (`git show origin/main:index.html > before.html`);
