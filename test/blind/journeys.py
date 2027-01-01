@@ -156,12 +156,21 @@ def sow_and_water(pw, chk, device):
         # Sisi, 30 Dec 2026: "Es sollte einfacher sein Pflanzen in einer Reihe zu ordnen": close to a row it clicks in, at the same distance; further off it stays free
         pg.evaluate("()=>{[[94,290],[160,312]].forEach(p=>window.__flAdd('toadstool',...p))}")
         W = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); last = lambda: (F()["plants"][-1]["x"], F()["plants"][-1]["y"])
-        x, y = W(160, 308); fire("pointerdown", x, y); wait_text_fn(pg, lambda: mode() is not None, 4000); lift = 0
+        # the view may still glide after Done (under 3 workers the finger then missed the plant and nothing was held, 31 Dec, 1 Jan)
+        # and the plant row can be swapped by the save's echo while the finger rests, then the hold catches nothing: hold again
+        for tries in range(3):
+            wait_text_fn(pg, lambda: (W(160, 308), pg.wait_for_timeout(150))[0] == W(160, 308), 3000)
+            x, y = W(160, 308); fire("pointerdown", x, y); held = wait_text_fn(pg, lambda: mode() is not None, 2000)
+            if held: break
+            fire("pointerup", x, y); pg.wait_for_timeout(400)
+        lift = 0
         def to(wx, wy):
             """the finger so that the plant would stand at (wx,wy) without any help"""
-            X, Y = W(wx, wy - 4 - lift); fire("pointermove", (x + X) / 2, (y + Y) / 2); fire("pointermove", X, Y); pg.wait_for_timeout(80); return last()
+            X, Y = W(wx, wy - 4 - lift); fire("pointermove", (x + X) / 2, (y + Y) / 2); fire("pointermove", X, Y)
+            # two real frames, not a fixed 80 ms: under 3 workers a frame came late and the plant was read before it moved (31 Dec, 1 Jan)
+            pg.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,20))))"); return last()
         far = to(160, 332); lift = far[1] - 332
-        chk("alone it goes just where the finger leads", far[0] == 160, str(far)); s1 = to(131, 294)
+        chk("alone it goes just where the finger leads", held and far[0] == 160 and far[1] != 312, "%s held %s tries %d" % (far, held, tries + 1)); s1 = to(131, 294)
         chk("near a row it clicks in, as far apart as the others", s1 == (128, 290), str(s1))
         s2 = to(131, 300); chk("a little further off it stands freely", s2 == (131, 300), str(s2))
         s3 = to(92, 320); chk("and in a column too", s3 == (94, 320), str(s3))

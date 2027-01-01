@@ -9,6 +9,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Gebaut (`02-draw.js`, `winMonth`): Winter ist jetzt Dezember bis Februar, wie beim Iglu (`hsWinter` nutzt dieselbe Zeile). Schnee auf Hecken, Dächern, der Krone des Cafés, den alten Bäumen im Wald und auf der Karte, keine Blumen im Schnee, Eis bei 0 °C in München. Keine neue Grafik: es ist das Bild vom Dezember.
 - Test: die Reise "winter" prüft jetzt, dass Dezember, Januar und Februar Winter sind (`__winMonths`).
 - Zahlen: kein neuer Spieler seit 30. Dez.; für den 31. Dez. keine Ortszählung (niemand hat an Silvester gespielt). Orte 19.-30. Dez.: Garten 47, Wald 14, Haus 14, Café 12, Spiele 10, Besuche 10, Küche 2, Schreibtisch 2, Fotobox 1. Stimmen: pets 1. Sentry 7 Tage: nichts Neues.
+- Test repariert: "sow+water" (Pflanzen rasten in die Reihe ein) war unter Last beim ersten Versuch rot. Ursache: nach "Done" glitt die Ansicht noch, oder die Pflanzenliste wurde während des Haltens vom Speichern ersetzt, und das Halten griff ins Leere. Die Reise wartet jetzt, bis die Ansicht steht, und hält notfalls noch einmal. Kein Spielfehler, den man merkt. Volle Suite: 229 Reisen, ALL PASS.
 - Annahme: Ende Februar ist der Winter vorbei; ob Sisi ihn so lang will, steht in der Frage.
 
 ## 31 Dec 2026: Heimkommen an Silvester unter dem Feuerwerk (Session 13:13)

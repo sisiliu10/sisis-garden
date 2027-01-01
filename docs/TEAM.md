@@ -271,8 +271,10 @@ Names in older entries below are history.
   computer). One step lower or beside the animal. Impact 1, effort 1, needs Sisi.
 - The egg in its nest at the farm tree's foot (30 Dec): when that tree stands at the bottom of a phone's view, the egg sits between
   tulip and map in the bottom bar and reads as a fifth button. Impact 1, effort 1, needs Sisi.
-- Flaky (31 Dec): "D sow+water" checks of the row snapping ("near a row it clicks in", (160, 312)) failed together on the first try under
-  3 workers, passed alone. Find the cause (a plant sown before the snap target settled?). Impact 1, effort 1, no.
+- Flaky (31 Dec), fixed 1 Jan 2027: "sow+water" row snapping ((160, 312) = the plant never moved). Under 3 workers the view still glided
+  after Done and the hold missed, or the plant row was swapped by the save's echo during the 450 ms hold (`flDragDown` then drops it).
+  The journey waits for a still view and holds again; the "far" check now fails when nothing was held. Still first-try reds under load
+  (1 Jan full run, 229 ALL PASS): "D shift" (second place), "P swipe glide", "D ride out", "D hug and kiss". Impact 1, effort 1, no.
   Same full run (229 journeys, ALL PASS): catalogue ("Buy leads you to the bench", seen false), trampoline ("a friend sees the somersault")
   and ride out passed only on the second try, on both devices. If one shows up again, find its cause.
 - New players (31 Dec): the one new player of 30 Dec left after 3 minutes, having gone to the map and a place; the deployed steps stop at
@@ -448,6 +450,8 @@ Names in older entries below are history.
   no flowers between the snow, pool and fountain freeze when Munich is at 0 °C. Before today it switched to full summer bloom on 1 January.
 - **Found while playing (phone + desktop, today's live build):** hedges in red and orange bloom and an open pool under a Christmas tree;
   the rest of yesterday's look holds (wardrobe, café, forest, map, games card). New Year's lines on the garden-days paper are there.
+- **Tests:** full suite 229 journeys ALL PASS after the push. The flaky row-snapping check of "sow+water" has its cause (the hold missed
+  under load) and a steady journey.
 - **In progress:** nothing half-built. **Blocked:** nothing.
 - **CrazyGames:** worth one upload now (wardrobe, gate travellers, Tiny Trail, gags, and the winter that no longer ends on 1 January).
 - **Question for Sisi (one, combined):** (1) winter: (a) until the end of February, as now; (b) only January, then spring; (c) December only
