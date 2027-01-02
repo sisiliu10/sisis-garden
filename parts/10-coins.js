@@ -1,4 +1,4 @@
-/*b3bf8a852c*/
+/*a9f7839188*/
 
 
 const SHOP=[
@@ -812,4 +812,4 @@ const d=decoDrag;if(!d||!d.on||binEl.classList.contains('hot'))return gkMarks(t)
 const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;
 return [{y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}}];}
 window.__arr={start:()=>gkStart(),stop:()=>gkStop(),spots:id=>decoSpots(id),pick:storedPick,off:()=>Object.assign({},wallet().off||{}),
-state:()=>arr?{sel:arr.sel,undo:arr.undo.length}:null,drag:()=>{const d=[decoDrag,bigDrag,vbDrag,petDrag,flDrag].find(Boolean);return d?{on:d.on,id:d.h?d.h.id:d.id||d.k}:null;}};
+state:()=>arr?{sel:arr.sel,undo:arr.undo.length}:null,drag:()=>{const d=[decoDrag,bigDrag,vbDrag,petDrag,flDrag].find(Boolean);return d?{on:d.on,id:d.h?d.h.id:d.id||d.k,q:d===flDrag?[d.q.x,d.q.y]:null}:null;}};

@@ -1385,6 +1385,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
   /* off screen: no tail (it read as a tooltip for the button below it, Vera), a little pixel arrow under the card's middle */
   .frtip.go:after{left:50%;margin-left:-7px;top:auto;bottom:-2px;width:2px;height:2px;border:0;background:transparent;
     box-shadow:4px 0px var(--ink,#2a2430),6px 0px var(--ink,#2a2430),8px 0px var(--ink,#2a2430),4px 2px var(--ink,#2a2430),6px 2px var(--ink,#2a2430),8px 2px var(--ink,#2a2430),4px 4px var(--ink,#2a2430),6px 4px var(--ink,#2a2430),8px 4px var(--ink,#2a2430),0px 6px var(--ink,#2a2430),2px 6px var(--ink,#2a2430),4px 6px var(--ink,#2a2430),6px 6px var(--ink,#2a2430),8px 6px var(--ink,#2a2430),10px 6px var(--ink,#2a2430),12px 6px var(--ink,#2a2430),2px 8px var(--ink,#2a2430),4px 8px var(--ink,#2a2430),6px 8px var(--ink,#2a2430),8px 8px var(--ink,#2a2430),10px 8px var(--ink,#2a2430),4px 10px var(--ink,#2a2430),6px 10px var(--ink,#2a2430),8px 10px var(--ink,#2a2430),6px 12px var(--ink,#2a2430)}
+  .frtip.go.sd:after{left:var(--ax)}   /* beside the fountain: the arrow at the end nearest the path (12-first.js) */
   @keyframes frbob{50%{translate:0 -2px}}
   @media (prefers-reduced-motion:reduce){.frtip{animation:none}}
 /* a friend's invite (Sisi, 10 Dec 2026): a small paper card at the top, Go and Not now */

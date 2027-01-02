@@ -154,7 +154,7 @@ function flSow(){const d=flPut,m=flMine(),{k,x,y}=d;d.go=true;d.idle=0;tapInView
 function flPutItems(t){const d=flPut;if(!d||visiting)return [];const {x,y}=d,up=d.go||flLined(x,y)?0:2+(Math.sin(t*5)>0?1:0);
   return [{y:y-.1,d:()=>{g.globalAlpha=.25;const r=flSmall(d.k)?8:10;ell(x,y+1,r,4,'#2a2430');g.globalAlpha=1;dashEll(x,y+1,r+1,5,'#fffdf7');if(d.go)return;flLineDraw(x,y,d.k);
     g.save();g.translate(0,-up);drawPlant(flPutObj(d),t);g.restore();}}];}
-window.__flAdd=(k,x,y)=>{flMine().p.push({k,x,y,t:flNow()-flMine().p.length,b:0,w:0});flSave();};
+window.__flAdd=(k,x,y)=>{const p=flMine().p;let t=flNow()-p.length;while(p.some(q=>q.t===t))t--;p.push({k,x,y,t,b:0,w:0});flSave();};   /* t is a plant's id: two added 1 ms apart got the same one and a hold took the other (2 Jan 2027) */
 window.__flDrop=i=>{flMine().p.splice(i,1);flSave();};
 window.__flPut=()=>flPut&&{k:flPut.k,x:flPut.x,y:flPut.y,go:!!flPut.go};
 const flGap=()=>!visiting&&toolLv('can')>=3?FL_WATER_GAP/2:FL_WATER_GAP;   /* the watering can's level 3: twice as often */

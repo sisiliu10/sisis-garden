@@ -158,9 +158,12 @@ def sow_and_water(pw, chk, device):
         W = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); last = lambda: (F()["plants"][-1]["x"], F()["plants"][-1]["y"])
         # the view may still glide after Done (under 3 workers the finger then missed the plant and nothing was held, 31 Dec, 1 Jan)
         # and the plant row can be swapped by the save's echo while the finger rests, then the hold catches nothing: hold again
+        # and "Done" must really have closed the mode: under load it was still open, so "held" was true without a hold (2 Jan 2027)
+        if not wait_text_fn(pg, lambda: mode() is None, 2000) and seen(c.btn("Done")): c.press(c.btn("Done")); wait_text_fn(pg, lambda: mode() is None, 2000)
+        drag = lambda: (pg.evaluate("()=>window.__arr.drag()") or {}).get("on")
         for tries in range(3):
             wait_text_fn(pg, lambda: (W(160, 308), pg.wait_for_timeout(150))[0] == W(160, 308), 3000)
-            x, y = W(160, 308); fire("pointerdown", x, y); held = wait_text_fn(pg, lambda: mode() is not None, 2000)
+            x, y = W(160, 308); fire("pointerdown", x, y); held = wait_text_fn(pg, lambda: mode() is not None and drag(), 2000)
             if held: break
             fire("pointerup", x, y); pg.wait_for_timeout(400)
         lift = 0
@@ -170,12 +173,13 @@ def sow_and_water(pw, chk, device):
             # two real frames, not a fixed 80 ms: under 3 workers a frame came late and the plant was read before it moved (31 Dec, 1 Jan)
             pg.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,20))))"); return last()
         far = to(160, 332); lift = far[1] - 332
-        chk("alone it goes just where the finger leads", held and far[0] == 160 and far[1] != 312, "%s held %s tries %d" % (far, held, tries + 1)); s1 = to(131, 294)
+        chk("alone it goes just where the finger leads", held and far[0] == 160 and far[1] != 312, "%s held %s tries %d %s %s %s" % (far, held, tries + 1, mode(), pg.evaluate("()=>window.__arr.drag()"), [(q["x"], q["y"]) for q in F()["plants"]])); s1 = to(131, 294)
         chk("near a row it clicks in, as far apart as the others", s1 == (128, 290), str(s1))
         s2 = to(131, 300); chk("a little further off it stands freely", s2 == (131, 300), str(s2))
         s3 = to(92, 320); chk("and in a column too", s3 == (94, 320), str(s3))
         fire("pointerup", x, y); pg.wait_for_timeout(200); c.press(c.btn("Done")); pg.evaluate("()=>{window.__flDrop(2);window.__flDrop(1)}"); pg.wait_for_timeout(200)
         # Sisi, 28 Dec 2026: "Nicht so einfach diese kleinen Samen zu verschieben": fresh sprouts in a dense patch, held a little beside with a shaky finger
+        if not wait_text_fn(pg, lambda: mode() is None, 2000) and seen(c.btn("Done")): c.press(c.btn("Done")); wait_text_fn(pg, lambda: mode() is None, 2000)
         pg.evaluate("()=>{let n=0;for(let y=300;y<330;y+=11)for(let x=40;x<90;x+=11){window.__flAdd('daisy',x,y);n++;}window.__flAdd('daisy',150,300);}")
         n = F()["n"]; at = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y]); x, y = at(150, 296)
         fire("pointerdown", x + 20, y); fire("pointermove", x + 24, y + 5); pg.wait_for_timeout(600)
@@ -6222,3 +6226,32 @@ def friend_book(pw, chk, device):
 
 
 JOURNEYS += [("D friend book", friend_book, DESKTOP), ("P friend book", friend_book, PHONE)]
+
+
+# --- the first tip on a wide computer (2 Jan 2027): at 1460 x 890 there is no room under the fountain, so the card stood at the plot's
+#     x and its arrow pointed down at the beehive (a game); now it stands beside the fountain, its arrow at the end nearest the path ----
+def first_tip_wide(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__first()")
+    try:
+        pg.goto(BASE + "?u=" + uid("first"))
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
+        ok = wait_text_fn(pg, lambda: "down the path" in F()["tip"] and seen(pg.locator(".frtip")), 8000); pg.wait_for_timeout(800)
+        chk("a new gardener's first look: the tip at the edge sends you down the path", ok and F()["edge"], str(F()))
+        t = pg.evaluate("""()=>{const e=document.querySelector('.frtip'),r=e.getBoundingClientRect(),a=getComputedStyle(e,'::after');
+          return {x:r.left,y:r.top,r:r.right,b:r.bottom,ax:r.left+parseFloat(a.left)+7}}""")
+        fx, fy = pg.evaluate("()=>window.__garden(120,258)")
+        f0 = pg.evaluate("()=>window.__garden(94,248)"); f1 = pg.evaluate("()=>window.__garden(146,268)")
+        chk("the card doesn't cover the fountain", t["r"] <= f0[0] or t["x"] >= f1[0] or t["b"] <= f0[1] or t["y"] >= f1[1], str(t) + str((f0, f1)))
+        h = pg.evaluate("()=>window.__gameAt('bee')")
+        h0, h1 = h[0] - 90, h[0] + 90   # the hive's picture (about 80 screen px wide here) and the air round it
+        chk("its arrow doesn't point at the beehive", not (h0 <= t["ax"] <= h1 and h[1] > t["b"]), str(t) + " hive " + str(h))
+        chk("the arrow stays near the path, beside the fountain", abs(t["ax"] - fx) < 200, str(t) + str((fx, fy)))
+        c.press(pg.locator(".frtip .frt"))
+        chk("a tap on it still walks you down to the farm", wait_text_fn(pg, lambda: not F()["edge"], 12000), str(F()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D first round wide", first_tip_wide, dict(viewport={"width": 1460, "height": 890}))]

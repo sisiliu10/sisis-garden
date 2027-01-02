@@ -1,4 +1,4 @@
-/*22795c4a89*/
+/*c544fabd45*/
 
 
 
@@ -47,8 +47,9 @@ for(let k=0;k<VBEDS.length;k++)for(const j of [4,3,5])if(free(k*6+j))return k*6+
 return frEmptyPlot();}
 
 const FR_PATH=120;
+const FR_FW=26;
 function frShow(text,at){
-let off=0,cx=0,cy=0;
+let off=0,cx=0,cy=0,side=0;
 if(!at.el){cx=(VX+at.x)*S;cy=(at.y+OY-camR)*S;const fl=frFloor();off=cy>fl-8?1:cy<8?-1:0;}
 frGo=off&&at.go?at.go:null;frTip.classList.toggle('go',!!frGo);
 if(off>0&&frGo&&at.far)text=at.far;
@@ -61,12 +62,16 @@ x=clamp(ex-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=ex-x;}
 else if(off){
 
 
-if(off>0&&frGo&&at.far&&scene==='garden'&&(FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
-x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
+if(off>0&&frGo&&at.far&&scene==='garden'){
+if((FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
+
+
+else{const l=(VX+FOUNT.x-FR_FW)*S-8-w;side=l>=6?-1:1;x=side<0?l:Math.min(innerWidth-w-6,(VX+FOUNT.x+FR_FW)*S+8);ax=side<0?w-18:18;}}
+if(!side){x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;}down=off>0;
 y=down?frFloor()-h-20:Math.max(6,(document.getElementById('title')?.getBoundingClientRect().bottom||0)+8);}
 else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
 if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
-frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
+frTip.classList.toggle('sd',!!side);frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
 frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
 function frHide(){if(!frTip.hidden)frTip.hidden=true;frGo=null;}
 function frTick(){

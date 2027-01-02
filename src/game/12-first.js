@@ -47,8 +47,9 @@ function frSowPlot(){const m=vgMine(),free=i=>!m.p[i]&&vgOwnedPlot(i);
   return frEmptyPlot();}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
 const FR_PATH=120;   /* the path through the hedge gate (08-garden.js: open from x 105 to 135) */
+const FR_FW=26;   /* half the fountain's width (drawFountain's rim) */
 function frShow(text,at){
-  let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
+  let off=0,cx=0,cy=0,side=0;   // off: the world spot lies below (1) or above (-1) what you see
   if(!at.el){cx=(VX+at.x)*S;cy=(at.y+OY-camR)*S;const fl=frFloor();off=cy>fl-8?1:cy<8?-1:0;}
   frGo=off&&at.go?at.go:null;frTip.classList.toggle('go',!!frGo);
   if(off>0&&frGo&&at.far)text=at.far;   // "here" would point at nothing
@@ -61,12 +62,16 @@ function frShow(text,at){
   else if(off){
     /* the farm lies down the path: the card stands over the path and its arrow points down it, not at a button below (29 Dec 2026:
        it aimed at the shop); not where the card would then cover the fountain (a computer's view ends above the hedge) */
-    if(off>0&&frGo&&at.far&&scene==='garden'&&(FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
-    x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
+    if(off>0&&frGo&&at.far&&scene==='garden'){
+      if((FOUNT.y+12+OY-camR)*S<frFloor()-h-20)cx=(VX+FR_PATH)*S;
+      /* no room under the fountain (1460 x 890): the card stands beside it, its arrow at the end nearest the path; it used to keep the plot's
+         x and point at the hive (2 Jan 2027). Left first, the right if the left is off the screen. */
+      else{const l=(VX+FOUNT.x-FR_FW)*S-8-w;side=l>=6?-1:1;x=side<0?l:Math.min(innerWidth-w-6,(VX+FOUNT.x+FR_FW)*S+8);ax=side<0?w-18:18;}}
+    if(!side){x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;}down=off>0;
     y=down?frFloor()-h-20:Math.max(6,(document.getElementById('title')?.getBoundingClientRect().bottom||0)+8);}
   else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
     if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
-  frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
+  frTip.classList.toggle('sd',!!side);frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
   frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
 function frHide(){if(!frTip.hidden)frTip.hidden=true;frGo=null;}   /* only when it changes: every write wakes the pixel canvases' watcher (01-core.js) */
 function frTick(){
