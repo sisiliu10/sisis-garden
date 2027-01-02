@@ -49,6 +49,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, so place the CARD over what it means (the path down, 29 Dec: centred on the plot it sat on the
   shop button for weeks). Check 390x844, 390x664, 1280x800, 1460x890: a centred card can cover the fountain. Mouse text says "Click".
+  A placement rule with a fallback is only as good as the fallback: find the widths where it kicks in (`SIZES=1366x768,1440x900,1600x900
+  python3 test/newplayer_shots.py`, it prints where the arrow lands) and look at what lies under the arrow there. 2 Jan 2027: from 29 Dec the
+  far tip's arrow pointed at the beehive at 1440-1600, while the journeys (1280) and the phone were fine.
 - A pattern that repeats every n pixels (snow dots, pickets, bumps) reads as a comb or zigzag: runs of different lengths
   with irregular gaps, from the box's own `rng(seed)` (12 and 18 Dec).
 - When a thing moves by an offset constant, grep every coordinate of its old spot, also outside its `translate` block (19 Dec:
@@ -87,19 +90,13 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Round things: one oval helper per place (forest `wdPad`, café `ct*`), never two `ell` calls offset by a pixel (lumpy outline). Small props: letter rows, outline every piece, the material's darker step for shade. Sisi calls flat filled rectangles "not finished".
 
 ## Speed (25 Dec: the café ran at ~30 fps on a slowed phone, everything else at 60)
-- Once a week, and after anything that draws every frame: `python3 test/perf.py` (4x slowed phone; 8 for headroom), before and
-  after with `INDEX=` (a `dist/whole.html` built in a `git worktree` of origin/main). Frame times snap to 16.7 ms steps and wobble
-  ~30 % on the cloud box: compare the `js` column over three before/after pairs, and say "a little" when they overlap (27 Dec). A place far behind the garden is a real bug for older phones, even when the shots look fine.
-- `perf.py` measures each place where it opens: a thing out of view there (the camp at the forest's top) shows no gain. Add a view
-  (`camp`), alternate before/after order (the second run of a pair was slower all three times, 29 Dec), and prove a draw change with a
-  probe loop: the same draw 2000 times both ways (`caveFig`: 678 ms -> 49 ms).
-- To find who eats the frame: a CDP profile (`Profiler.start`) per place, sorted by inclusive time per function. Line numbers
-  point into `dist/whole.html` minus a fixed offset (find it from one known function). Static props drawn with `R` every frame
-  (the camp) go into a once-drawn canvas; prove it pixel for pixel by drawing both ways into two test canvases (27 Dec). Look first
-  for work nobody sees: layers painted over by something drawn later (the café's sky behind its own wall).
-- Never write a DOM property every frame "just in case" (`el.hidden=true` each frame): every write is a mutation, and the
-  pixel-canvas watcher (`01-core.js`) re-laid ~90 pictures each time. Write only on change; check with a MutationObserver
-  count over 2 s (`quiet frames` journey, `__pxRuns()`).
+- Once a week and after anything drawn every frame: `python3 test/perf.py` (4x slowed phone), before/after with `INDEX=` (a `dist/whole.html`
+  from a `git worktree` of origin/main); compare the `js` column over three pairs in alternating order, say "a little" when they overlap.
+  It measures each place where it opens (add a view like `camp`); prove a draw change with a probe loop (same draw 2000 times both ways).
+- Who eats the frame: a CDP profile (`Profiler.start`) per place. Static props drawn with `R` every frame go into a once-drawn canvas (prove
+  it pixel for pixel); look first for layers painted over by something drawn later.
+- Never write a DOM property every frame "just in case": each write is a mutation and the pixel-canvas watcher (`01-core.js`) re-lays
+  ~90 pictures. Write only on change; check with a MutationObserver count over 2 s (`quiet frames`, `__pxRuns()`).
 
 ## Testing
 - Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~34 min (223 journeys, 29 Dec; background,
@@ -131,7 +128,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait (`wait_seen`), or a `wait_text_fn`
-  whose False nobody checks (1 Jan: the hold missed, the next check passed on x alone). Use its result in the chk.
+  whose False nobody checks (1 Jan). Use its result in the chk. Put what the game itself holds into the failure line (2 Jan: `__arr.drag()`
+  showed the hold had the wrong plant at once; two days of guessing before). Test hooks that make things in a loop need unique ids (`__flAdd`).
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` (`helpers.py`) on a clip from `__garden()`, both
   seasons in one journey (17 Dec). Colours from a screenshot, not the code (`build.py` moves them to Garden 72).
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build (`git show origin/main:index.html > before.html`);

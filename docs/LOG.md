@@ -4,6 +4,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 2 Jan 2027: Der erste Tipp auf breiten Computern zeigt nicht mehr auf den Bienenkorb (Session 13:13)
+- Gefunden (Neuling, 1460 x 890): der Zettel "Your farm is down the path" stand über dem Rand des Brunnens, sein Pfeil zeigte nach unten auf den Bienenkorb, also auf ein Spiel. Passiert auf Computern 1440 bis 1600 breit: dort passt die Karte nicht unter den Brunnen, und sie blieb an der x-Stelle des Beets (seit 29. Dez). 1280, 1366, 1920 und Handys waren richtig.
+- Gebaut (`12-first.js`, `FR_FW`; `style.css` `.frtip.go.sd`): hat die Karte unter dem Brunnen keinen Platz, steht sie links daneben (rechts, wenn links kein Platz ist), der Pfeil am Ende zum Weg hin. Ein Tipp darauf führt weiter zum Hof.
+- Test: neue Reise "D first round wide" (1460 x 890): Karte nicht über dem Brunnen, Pfeil nicht auf dem Bienenkorb, nah am Weg, Tipp führt hinunter. Auf dem Stand von gestern rot. `test/newplayer_shots.py` kann jetzt `SIZES=` und sagt, wo der Pfeil landet.
+- Test repariert, diesmal mit Ursache: "sow+water" war in der vollen Suite auf beiden Geräten zweimal rot. Die Test-Hilfe `__flAdd` gab zwei Pflanzen, die in derselben Millisekunde dazukamen, dieselbe Kennung; das Halten der zweiten nahm dann die erste. Jetzt bekommt jede eine eigene. Beim echten Säen kann das nicht passieren. Volle Suite 230 Reisen sonst grün, danach `--quick` ALL PASS.
+- Zahlen: kein neuer Spieler seit 30. Dez.; am 31. Dez. und 1. Jan. keine Ortszählung (niemand hat gespielt), Sentry 7 Tage: gar keine Fehler. Orte 20.-30. Dez: Garten 39, Wald 12, Haus 12, Café 11, Spiele 9, Besuche 9, Küche 2, Schreibtisch 2, Fotobox 1. Stimmen: pets 1.
+- Annahme: links neben dem Brunnen ist der bessere Platz (rechts grast Mochi).
+
 ## 1 Jan 2027: Der Winter bleibt bis Ende Februar (Session 13:13)
 - Gefunden: am Neujahrsmorgen war der Schnee im ganzen Spiel weg (Winter hieß bisher "Monat ist Dezember"). Die Hecken blühten rot und orange, der Pool war offen, und der Weihnachtsbaum stand noch (bis 6. Januar).
 - Gebaut (`02-draw.js`, `winMonth`): Winter ist jetzt Dezember bis Februar, wie beim Iglu (`hsWinter` nutzt dieselbe Zeile). Schnee auf Hecken, Dächern, der Krone des Cafés, den alten Bäumen im Wald und auf der Karte, keine Blumen im Schnee, Eis bei 0 °C in München. Keine neue Grafik: es ist das Bild vom Dezember.

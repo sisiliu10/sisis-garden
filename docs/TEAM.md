@@ -255,6 +255,11 @@ Names in older entries below are history.
 - **Status:** shipped 13 Dec. Vera: ship (round 1).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- First view on a computer 1440-1600 wide (2 Jan 2027): the beehive (Bee Flight, Honey Maze) finds its free place left under the fountain,
+  so a brand-new gardener sees it cut by the screen's bottom edge and half under the chat line "Say something". A free place a little
+  higher (`GP_SPOT.ghive`) would show it whole. Impact 1, effort 1, no (show before/after, Sisi placed the games on 28 Dec).
+- Flaky "sow+water" (31 Dec to 2 Jan 2027), cause found 2 Jan: the test hook `__flAdd` gave two plants added 1 ms apart the same id
+  (`t`), so a hold on the second picked the first. Fixed in the hook (unique `t`); three loaded reruns green. Real sowing uses its own time, no bug for players.
 - Spring (1 Jan 2027): from March the garden has no season of its own; a light spring look (blossoms on the farm trees, a few more lawn
   flowers in March and April) would make coming back feel new again, like the snow did. Impact 2, effort 2, needs Sisi (her garden's look).
 - Christmas in January (1 Jan 2027): `xmasOn` keeps the tree and lights until 6 Jan (Epiphany). Fine with the snow now; check on 7 Jan that
@@ -428,8 +433,6 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - The alpaca's home (176,244) lies inside the plant meadow (`FL_ZONE`): a plant sown there is hidden under the alpaca
   whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
-- World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
-  pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
 - Flaky: "D/P garden level" ("it says which seed is new") fails on the first try in every full run (19-22 Dec), even with
   the 6 s wait. Find the cause (the line or the level card's timing). Impact 1, effort 1, no.
 - Mochi's trough (24 Dec, after the polish): when the carrot lies in it, the carrot sticker is as long as the trough and
@@ -439,6 +442,25 @@ Names in older entries below are history.
   the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (2. Jan 2027, Session 13:13)
+- **Plan (2 lines):** on a 1440-1600 wide computer a brand-new gardener's first tip ("Your farm is down the path") kept its plot's x, covered
+  the fountain's rim and pointed down at the beehive (a game). Smallest fix: there the card stands beside the fountain, arrow nearest the path. Risk: none (one placement case).
+- **Players' signals:** no new player since 30 Dec; no place counts for 31 Dec and 1 Jan (nobody played on two days; Sentry 7 days: no
+  errors at all, live build and deploy fine). Places 20-30 Dec: garden 39, forest 12, cottage 12, café 11, games 9, visits 9, kitchen 2, desk 2,
+  photo booth 1. Votes: pets 1. Ideas 0.
+- **Shipped:** on computers 1440 to 1600 wide a new gardener's first tip no longer covers the fountain or points at the beehive: it stands
+  beside the fountain with its arrow towards the path; a tap still walks you down to the farm. 1280, 1366, 1920 and phones as before.
+- **Found while playing (phone + desktop, winter look):** snow on hedges, roofs, café crown and map holds in January; wardrobe, café,
+  forest, games card fine. On 1440-1600 the beehive stands half under the chat line in the first view (backlog).
+- **Tests:** new journey "D first round wide" (1460 x 890; red on yesterday's build, green now). Full suite 230 journeys: all green but
+  "sow+water" (red twice on both devices). Its cause: the test hook `__flAdd` gave two plants added 1 ms apart the same id, a hold then
+  took the other plant. Hook fixed, three loaded reruns green, then `--quick` ALL PASS. `test/newplayer_shots.py` takes `SIZES=` and prints where the arrow lands.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** still worth one upload (wardrobe, gate travellers, Tiny Trail, gags, the long winter); today's fix is small.
+- **Question for Sisi (one, combined, still open):** (1) winter: (a) until the end of February, as now; (b) only January, then spring;
+  (c) December only. (2) the place counts after two weeks (garden 39, forest 12, cottage 12, café 11, games 9; kitchen 2, desk 2, photo booth 1,
+  treehouse 0): (a) leave everything; (b) treehouse and focus desk out of sight like island and kitchen; (c) (b) and the thought-experiment island for good.
 
 ### Heute (1. Jan 2027, Session 13:13)
 - **Plan (2 lines):** on New Year's Day the snow vanished from the whole game (winter was `getMonth()===11`) while the Christmas tree stays
